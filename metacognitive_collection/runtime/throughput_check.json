@@ -1,0 +1,58 @@
+[
+  {
+    "batch_size": 1,
+    "repeat": 0,
+    "seconds": 2.127906536916271,
+    "output_tokens": 103,
+    "prompt_tokens": 1194
+  },
+  {
+    "batch_size": 8,
+    "repeat": 0,
+    "seconds": 3.135096749989316,
+    "output_tokens": 862,
+    "prompt_tokens": 10130
+  },
+  {
+    "batch_size": 32,
+    "repeat": 0,
+    "seconds": 5.17755899799522,
+    "output_tokens": 3398,
+    "prompt_tokens": 40278
+  },
+  {
+    "batch_size": 48,
+    "repeat": 0,
+    "seconds": 5.193397974013351,
+    "output_tokens": 5150,
+    "prompt_tokens": 60402
+  },
+  {
+    "batch_size": 1,
+    "repeat": 1,
+    "seconds": 2.1311992399860173,
+    "output_tokens": 103,
+    "prompt_tokens": 1194
+  },
+  {
+    "batch_size": 8,
+    "repeat": 1,
+    "seconds": 2.7067462139530107,
+    "output_tokens": 863,
+    "prompt_tokens": 10130
+  },
+  {
+    "batch_size": 32,
+    "repeat": 1,
+    "seconds": 3.7511649020016193,
+    "output_tokens": 3380,
+    "prompt_tokens": 40278
+  },
+  {
+    "batch_size": 48,
+    "repeat": 1,
+    "seconds": 4.2781202759360895,
+    "output_tokens": 5123,
+    "prompt_tokens": 60402
+  }
+]

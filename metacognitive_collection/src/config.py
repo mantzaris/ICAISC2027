@@ -2,8 +2,8 @@ from dataclasses import asdict, dataclass
 
 SOURCES = ("A", "B", "C", "D")
 CAUSES = ("nominal", "world_change", "fault_A", "fault_B", "fault_C", "fault_D", "unresolved")
-METHODS = ("raw", "aggregate", "attributed", "prose", "shuffled", "fixed", "bed", "bed_cost", "bed_soft", "bed_recent", "gate_only", "proposed")
-ALL_METHODS = METHODS + ("no_reopen", "no_reserve", "fixed_alarm", "no_diagnostic", "no_age", "no_centering")
+METHODS = ("raw", "aggregate", "attributed", "prose", "shuffled", "fixed", "bed", "bed_cost", "bed_soft", "bed_recent", "gate_only", "proposed", "feedback")
+ALL_METHODS = METHODS + ("no_reopen", "no_reserve", "fixed_alarm", "no_diagnostic", "no_age", "no_centering", "fb_no_source", "fb_no_common", "fb_shuffled")
 REGIMES = ("stable", "world_change", "drift", "false_reports")
 
 
@@ -15,6 +15,8 @@ class Scenario:
     reopening_max: float = 0.4
     fixed_gate: float = 0.2
     bed_half_life: float = 8.0
+    feedback_beta: float = 6.0
+    feedback_gamma: float = 4.0
     tick_scale: int = 10
     energy: float = 96.0
     bandwidth: float = 96.0
@@ -46,6 +48,8 @@ class Scenario:
             raise ValueError("Time scales and shrinkage must be positive")
         if min(self.energy,self.bandwidth,self.active,self.budget_scale,self.jitter)<0:
             raise ValueError("Resources and delays must be nonnegative")
+        if min(self.feedback_beta,self.feedback_gamma)<0:
+            raise ValueError("Feedback strengths must be nonnegative")
         if not 0 <= self.missing <= 1 or not 0 <= self.diagnostic_dependence <= 1 or not 0 <= self.exploration <= 1:
             raise ValueError("Invalid probability")
 

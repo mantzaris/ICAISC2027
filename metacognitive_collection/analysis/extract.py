@@ -16,6 +16,7 @@ def read_lines(path):
 def extract_run(root,run_id,condition=None):
     folder=root/'runs'/run_id
     manifest=json.loads((folder/'manifest.json').read_text())
+    completion=json.loads((folder/'complete.json').read_text())
     condition=condition or run_id
     summaries,steps,forecasts=[],[],[]
     hashes={}
@@ -38,14 +39,20 @@ def extract_run(root,run_id,condition=None):
             cause=b.sum(0)
             step={**common,'epoch':a['epoch'],'onset':onset,'relative_epoch':a['epoch']-onset,
                   'true_state':v['true_state'],'probability_one':v['probability_one'],'brier':v['brier'],
-                  'action':a['action'],'gate':a['trace']['gate'],'reopening':a.get('reopening',0),
+                  'action':a['action'],'gate':a['trace']['gate'],'control_gate':a['trace'].get('control_gate',a['trace']['gate']),
+                  'selection_rule':a['trace'].get('selection_rule','legacy'), 'reopening':a.get('reopening',0),
                   'fault_probability':cause[2:6].sum().item(),
                   'world_change_probability':cause[1].item(),'unresolved_probability':cause[-1].item(),
                   'remaining_energy':a['view']['remaining'][0],'remaining_bandwidth':a['view']['remaining'][1],
                   'remaining_active':a['view']['remaining'][2],'invalid':a['parse_error'] is not None,
+                  'energy_spent_before':summary['config']['energy']*summary['config']['budget_scale']-a['view']['remaining'][0],
+                  'bandwidth_spent_before':summary['config']['bandwidth']*summary['config']['budget_scale']-a['view']['remaining'][1],
                   'generated':a['generation']['text'] is not None,
                   'prompt_tokens':a['generation']['prompt_tokens'],'output_tokens':a['generation']['output_tokens'],
                   'allocated_inference_seconds':a['generation']['batch_seconds']/a['generation']['batch_size']}
+            feedback=(a['baseline_filter'] or {}).get('feedback') or {}
+            step['common_error']=feedback.get('common_error',0)
+            step['effective_half_life']=feedback.get('effective_half_life',summary['config']['bed_half_life'])
             for s in range(4):
                 step[f'residual_{s}']=a['trace']['source_excess_error'][s]
             steps.append(step)
@@ -73,6 +80,9 @@ def extract_run(root,run_id,condition=None):
              'active_spent':summary['resources_spent'][2],'diagnostic_count':summary['diagnostic_count'],
              'first_post_diagnostic_delay':summary['first_post_diagnostic_delay'],
              'budget_scale':summary['config']['budget_scale'],'missing':summary['config']['missing'],
+             'mean_gate':tensor([s['gate'] for s in local]).mean().item(),
+             'active_gate_fraction':(tensor([s['gate'] for s in local])>summary['config']['diagnostic_floor']+1e-4).double().mean().item(),
+             'mean_reopening':tensor([s['reopening'] for s in local]).mean().item(),
              'diagnostic_dependence':summary['config']['diagnostic_dependence'],'belief_period':summary['config']['belief_period'],
              'empty_filters':int(tensor([bool(a['baseline_filter'] and a['baseline_filter'].get('empty_filter')) for a in agent]).sum().item())}
         for s,count in enumerate(summary['source_counts']): row[f'count_{s}']=count
@@ -84,8 +94,16 @@ def extract_run(root,run_id,condition=None):
         for name in ('summary.json','agent.jsonl.gz','evaluation.jsonl.gz'):
             hashes[str((path.parent/name).relative_to(root))]=hashlib.sha256((path.parent/name).read_bytes()).hexdigest()
     expected=len(__import__('src.runner',fromlist=['parse_seeds']).parse_seeds(manifest['arguments']['seeds']))*len(manifest['arguments']['regimes'].split(','))*len(manifest['arguments']['methods'].split(','))
-    if len(summaries)!=expected:
+    if len(summaries)!=expected or completion['episodes']!=expected:
         raise ValueError(f'{run_id}: expected {expected} complete episodes, found {len(summaries)}')
+    from src.config import REGIMES
+    from src.runner import parse_seeds
+    expected_keys={(regime,seed+REGIMES.index(regime)*100000,method)
+                   for seed in parse_seeds(manifest['arguments']['seeds'])
+                   for regime in manifest['arguments']['regimes'].split(',')
+                   for method in manifest['arguments']['methods'].split(',')}
+    observed_keys={(r['regime'],r['seed'],r['method']) for r in summaries}
+    if observed_keys!=expected_keys: raise ValueError(f'Incorrect world/method coverage: {run_id}')
     telemetry=[]
     if (folder/'telemetry.jsonl').exists():
         telemetry=[json.loads(s) for s in (folder/'telemetry.jsonl').read_text().splitlines()]

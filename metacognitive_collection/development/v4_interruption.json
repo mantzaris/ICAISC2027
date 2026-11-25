@@ -1,0 +1,4 @@
+{
+  "time_unix": 1795634686.838806,
+  "reason": "Development stopped to constrain citation count during decoding; valid four-ID citations were rejected by the three-ID parser limit. Preserve all attempts; no held-out evaluation occurred."
+}

@@ -15,7 +15,7 @@ import torch
 
 from .acquisition import choose, decision_belief
 from .baseline import filtered_belief
-from .baseline_recent import tempered_belief
+from .baseline_recent import tempered_belief, FEEDBACK_METHODS
 from .config import ALL_METHODS, METHODS, REGIMES, Scenario
 from .metrics import sustained_recovery
 from .memory import memory_record, parse_belief, prompt_messages
@@ -116,7 +116,7 @@ def run_batch(model, specs, config, run_dir, max_epochs, decode_offset, bed_thre
                     parse_error = str(exc)
                     invalid[j] += 1
                 filter_record = None
-                if e.method == "bed_recent" and parse_error is None:
+                if e.method in ("bed_recent",)+FEEDBACK_METHODS and parse_error is None:
                     belief, filter_record = tempered_belief(belief,e,model,half_life=e.config.bed_half_life)
                 elif e.method in ("bed", "bed_cost", "bed_soft") and parse_error is None:
                     belief, filter_record = filtered_belief(belief, e, model, threshold=bed_threshold,

@@ -11,3 +11,7 @@ The candidate diagnostic D is a noisy measurement with a two-epoch delay and an 
 Every decision record contains generated text, prompt checksum, normalized belief, cited evidence, source residuals, gate, component information gains, cost denominator, feasibility, nondominated options, and action. Replay checks recompute the numeric ranking and committed forecasts without reading evaluator labels. This establishes procedural reproducibility, not the faithfulness of every generated sentence to internal model reasoning.
 
 The benchmark is a synthetic binary environmental-monitoring proxy. It does not process satellite pixels, acoustic waveforms, SIGINT, AIS, real targets, or operational collection systems. Resource units and simulated epochs are abstract. Claims about deployment require a separate study.
+
+## Numerical precision of shared feedback
+
+All arms receive the same retained observation IDs and the same committed forecasts. Raw prompt forecasts are serialized to four decimal places; error summaries are calculated from the full stored forecast and rounded to three decimals. The controls therefore match underlying evidence, not bit-identical arithmetic precision. The executable numerical monitor uses full stored values. Prompt hashes and both serializations are retained for replay.

@@ -1,0 +1,7 @@
+{
+  "source_run": "dev_core_v4",
+  "rule": "95th percentile of maximum source excess error; stable attributed arm, epochs >=4",
+  "kappa": 0.4635111689567566,
+  "epochs": 720,
+  "statistical_test": false
+}

@@ -1,6 +1,7 @@
 """Run a declared suite while retaining one frozen model on the GPU."""
 import argparse
 import gzip
+import hashlib
 import json
 import platform
 import random
@@ -135,6 +136,10 @@ def main():
         protocol=json.loads((root/'preregistration.json').read_text())
         if source_hash(root)!=protocol['source_sha256']: raise RuntimeError('Implementation differs from frozen protocol')
         if schedule!=protocol['schedule']: raise RuntimeError('Schedule differs from frozen protocol')
+        if args.batch_size!=protocol['batch_size']: raise RuntimeError('Batch size differs from frozen protocol')
+        for relative,digest in protocol['model_file_sha256'].items():
+            if hashlib.sha256((root/relative).read_bytes()).hexdigest()!=digest:
+                raise RuntimeError(f'Frozen model metadata or probability table differs: {relative}')
         for task in schedule: execute(model,task,phase=task.get('phase','evaluation'),batch_size=args.batch_size)
 
 if __name__=='__main__': main()

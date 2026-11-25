@@ -1,0 +1,325 @@
+{
+  "run_id": "dev_pilot_v3",
+  "groups": [
+    {
+      "regime": "drift",
+      "method": "aggregate",
+      "n": 2,
+      "post_brier": 0.19493333995342255,
+      "invalid": 1.0,
+      "diagnostics": 1.0,
+      "waits": 18.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        39.0,
+        0.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "regime": "drift",
+      "method": "attributed",
+      "n": 2,
+      "post_brier": 0.4789583384990692,
+      "invalid": 0.0,
+      "diagnostics": 2.0,
+      "waits": 35.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        23.0,
+        0.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "regime": "drift",
+      "method": "bed_cost",
+      "n": 2,
+      "post_brier": 0.25,
+      "invalid": 0.5,
+      "diagnostics": 1.5,
+      "waits": 7.5,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        48.0,
+        0.0,
+        7.0,
+        1.5
+      ]
+    },
+    {
+      "regime": "drift",
+      "method": "bed_soft",
+      "n": 2,
+      "post_brier": 2.4563788503240147e-12,
+      "invalid": 0.5,
+      "diagnostics": 3.5,
+      "waits": 20.0,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        14.0,
+        22.5,
+        4.0,
+        3.5
+      ]
+    },
+    {
+      "regime": "drift",
+      "method": "proposed",
+      "n": 2,
+      "post_brier": 0.37773334980010986,
+      "invalid": 0.0,
+      "diagnostics": 3.0,
+      "waits": 31.0,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        24.5,
+        1.5,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "regime": "false_reports",
+      "method": "aggregate",
+      "n": 2,
+      "post_brier": 0.6413666605949402,
+      "invalid": 0.5,
+      "diagnostics": 1.5,
+      "waits": 27.5,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        29.0,
+        1.0,
+        5.0,
+        1.5
+      ]
+    },
+    {
+      "regime": "false_reports",
+      "method": "attributed",
+      "n": 2,
+      "post_brier": 0.5841916799545288,
+      "invalid": 0.0,
+      "diagnostics": 2.0,
+      "waits": 27.0,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        30.0,
+        0.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "regime": "false_reports",
+      "method": "bed_cost",
+      "n": 2,
+      "post_brier": 0.30484747886657715,
+      "invalid": 1.0,
+      "diagnostics": 1.0,
+      "waits": 10.0,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        46.0,
+        0.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "regime": "false_reports",
+      "method": "bed_soft",
+      "n": 2,
+      "post_brier": 0.06633222103118896,
+      "invalid": 0.5,
+      "diagnostics": 4.0,
+      "waits": 23.0,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        15.5,
+        16.0,
+        5.5,
+        4.0
+      ]
+    },
+    {
+      "regime": "false_reports",
+      "method": "proposed",
+      "n": 2,
+      "post_brier": 0.6202333569526672,
+      "invalid": 0.0,
+      "diagnostics": 3.5,
+      "waits": 27.0,
+      "seconds": 4.005239963531494,
+      "source_counts": [
+        29.0,
+        0.0,
+        4.5,
+        3.5
+      ]
+    },
+    {
+      "regime": "stable",
+      "method": "aggregate",
+      "n": 2,
+      "post_brier": 0.023725001141428947,
+      "invalid": 0.5,
+      "diagnostics": 3.0,
+      "waits": 29.5,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        26.5,
+        0.0,
+        5.0,
+        3.0
+      ]
+    },
+    {
+      "regime": "stable",
+      "method": "attributed",
+      "n": 2,
+      "post_brier": 0.08290000259876251,
+      "invalid": 0.5,
+      "diagnostics": 1.5,
+      "waits": 37.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        22.0,
+        0.0,
+        3.5,
+        1.5
+      ]
+    },
+    {
+      "regime": "stable",
+      "method": "bed_cost",
+      "n": 2,
+      "post_brier": 0.18388430774211884,
+      "invalid": 0.5,
+      "diagnostics": 1.5,
+      "waits": 13.5,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        42.0,
+        0.0,
+        7.0,
+        1.5
+      ]
+    },
+    {
+      "regime": "stable",
+      "method": "bed_soft",
+      "n": 2,
+      "post_brier": 2.7599155599800085e-11,
+      "invalid": 1.0,
+      "diagnostics": 3.0,
+      "waits": 28.5,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        16.5,
+        12.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "regime": "stable",
+      "method": "proposed",
+      "n": 2,
+      "post_brier": 0.026075001806020737,
+      "invalid": 1.0,
+      "diagnostics": 1.0,
+      "waits": 37.5,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        22.0,
+        0.0,
+        3.5,
+        1.0
+      ]
+    },
+    {
+      "regime": "world_change",
+      "method": "aggregate",
+      "n": 2,
+      "post_brier": 0.19472500681877136,
+      "invalid": 0.5,
+      "diagnostics": 2.0,
+      "waits": 23.5,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        33.5,
+        0.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "regime": "world_change",
+      "method": "attributed",
+      "n": 2,
+      "post_brier": 0.18711668252944946,
+      "invalid": 0.5,
+      "diagnostics": 1.0,
+      "waits": 39.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        21.0,
+        0.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "regime": "world_change",
+      "method": "bed_cost",
+      "n": 2,
+      "post_brier": 0.23553720116615295,
+      "invalid": 2.0,
+      "diagnostics": 1.0,
+      "waits": 11.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        45.0,
+        0.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "regime": "world_change",
+      "method": "bed_soft",
+      "n": 2,
+      "post_brier": 0.7003105282783508,
+      "invalid": 0.5,
+      "diagnostics": 3.5,
+      "waits": 19.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        20.0,
+        15.5,
+        6.0,
+        3.5
+      ]
+    },
+    {
+      "regime": "world_change",
+      "method": "proposed",
+      "n": 2,
+      "post_brier": 0.16298335790634155,
+      "invalid": 0.5,
+      "diagnostics": 1.5,
+      "waits": 39.0,
+      "seconds": 2.264798879623413,
+      "source_counts": [
+        20.5,
+        0.0,
+        3.0,
+        1.5
+      ]
+    }
+  ]
+}

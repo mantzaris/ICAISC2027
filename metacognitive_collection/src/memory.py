@@ -58,7 +58,7 @@ def memory_record(episode):
                           "brier": round(float((y - q).square().mean().item()), 3),
                           "last_acquisition_epoch": rows[-1].acquisition_tick / episode.config.tick_scale})
     method = episode.method
-    if method in ("raw", "fixed", "bed", "bed_cost", "bed_soft", "bed_recent"):
+    if method in ("raw", "fixed", "bed", "bed_cost", "bed_soft", "bed_recent", "feedback", "fb_no_source", "fb_no_common", "fb_shuffled"):
         return {"explicit_error_summary": "not supplied"}
     if method == "aggregate":
         rows = [o for s in range(4) for o in [x for x in episode.observations if x.source == s and x.value is not None][-episode.config.per_source_memory:]]

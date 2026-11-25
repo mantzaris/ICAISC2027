@@ -1,0 +1,211 @@
+{
+  "selected_proposal": {
+    "task": {
+      "run_id": "dev_gate_v5_h8_w1",
+      "seeds": "12000:12012",
+      "methods": "proposed",
+      "config": {
+        "half_life": 8,
+        "diagnostic_weight": 1,
+        "gate_threshold": 0.4635111689567566
+      }
+    },
+    "corruption_brier": 0.23917417228221893,
+    "guard_violation": 0
+  },
+  "selected_filter": {
+    "run_id": "dev_filter_v5_0.1",
+    "seeds": "12000:12012",
+    "methods": "bed_cost",
+    "bed_threshold": 0.1
+  },
+  "all_proposals": [
+    {
+      "task": {
+        "run_id": "dev_gate_v5_h8_w1",
+        "seeds": "12000:12012",
+        "methods": "proposed",
+        "config": {
+          "half_life": 8,
+          "diagnostic_weight": 1,
+          "gate_threshold": 0.4635111689567566
+        }
+      },
+      "corruption_brier": 0.23917417228221893,
+      "guard_violation": 0
+    },
+    {
+      "task": {
+        "run_id": "dev_gate_v5_h8_w0.5",
+        "seeds": "12000:12012",
+        "methods": "proposed",
+        "config": {
+          "half_life": 8,
+          "diagnostic_weight": 0.5,
+          "gate_threshold": 0.4635111689567566
+        }
+      },
+      "corruption_brier": 0.2438589259982109,
+      "guard_violation": 0
+    },
+    {
+      "task": {
+        "run_id": "dev_gate_v5_h8_w2",
+        "seeds": "12000:12012",
+        "methods": "proposed",
+        "config": {
+          "half_life": 8,
+          "diagnostic_weight": 2,
+          "gate_threshold": 0.4635111689567566
+        }
+      },
+      "corruption_brier": 0.26058298349380493,
+      "guard_violation": 0
+    },
+    {
+      "task": {
+        "run_id": "dev_gate_v5_h4_w2",
+        "seeds": "12000:12012",
+        "methods": "proposed",
+        "config": {
+          "half_life": 4,
+          "diagnostic_weight": 2,
+          "gate_threshold": 0.4635111689567566
+        }
+      },
+      "corruption_brier": 0.2693798094987869,
+      "guard_violation": 0.008731748461723327
+    },
+    {
+      "task": {
+        "run_id": "dev_gate_v5_h4_w1",
+        "seeds": "12000:12012",
+        "methods": "proposed",
+        "config": {
+          "half_life": 4,
+          "diagnostic_weight": 1,
+          "gate_threshold": 0.4635111689567566
+        }
+      },
+      "corruption_brier": 0.27140679955482483,
+      "guard_violation": 0.02214911162853241
+    },
+    {
+      "task": {
+        "run_id": "dev_gate_v5_h4_w0.5",
+        "seeds": "12000:12012",
+        "methods": "proposed",
+        "config": {
+          "half_life": 4,
+          "diagnostic_weight": 0.5,
+          "gate_threshold": 0.4635111689567566
+        }
+      },
+      "corruption_brier": 0.2489398866891861,
+      "guard_violation": 0.030494596362113952
+    }
+  ],
+  "selected_recent": {
+    "run_id": "dev_recent_v5_h4",
+    "seeds": "12000:12012",
+    "methods": "bed_recent",
+    "config": {
+      "bed_half_life": 4
+    }
+  },
+  "fixed_gate": 0.10001397132873535,
+  "scores": {
+    "dev_core_v5": {
+      "gate_only:drift": 0.12564854323863983,
+      "aggregate:stable": 0.11420368403196335,
+      "aggregate:world_change": 0.2525433301925659,
+      "bed_soft:false_reports": 0.05393962562084198,
+      "attributed:drift": 0.18637967109680176,
+      "attributed:false_reports": 0.19611088931560516,
+      "gate_only:world_change": 0.2366275042295456,
+      "bed_soft:drift": 0.009122689254581928,
+      "gate_only:false_reports": 0.21211114525794983,
+      "gate_only:stable": 0.15906620025634766,
+      "attributed:world_change": 0.2414628565311432,
+      "bed_soft:world_change": 0.6352351903915405,
+      "aggregate:drift": 0.21063761413097382,
+      "aggregate:false_reports": 0.22726497054100037,
+      "attributed:stable": 0.16014957427978516,
+      "bed_soft:stable": 0.00010031268902821466
+    },
+    "dev_gate_v5_h4_w0.5": {
+      "proposed:drift": 0.22111740708351135,
+      "proposed:stable": 0.2106441706418991,
+      "proposed:world_change": 0.18117189407348633,
+      "proposed:false_reports": 0.27676236629486084
+    },
+    "dev_gate_v5_h4_w1": {
+      "proposed:drift": 0.23336446285247803,
+      "proposed:stable": 0.20229868590831757,
+      "proposed:world_change": 0.17652861773967743,
+      "proposed:false_reports": 0.30944913625717163
+    },
+    "dev_gate_v5_h4_w2": {
+      "proposed:drift": 0.2606872320175171,
+      "proposed:stable": 0.18888132274150848,
+      "proposed:world_change": 0.18565702438354492,
+      "proposed:false_reports": 0.27807238698005676
+    },
+    "dev_gate_v5_h8_w0.5": {
+      "proposed:drift": 0.2553139328956604,
+      "proposed:stable": 0.1788490265607834,
+      "proposed:world_change": 0.17089006304740906,
+      "proposed:false_reports": 0.2324039191007614
+    },
+    "dev_gate_v5_h8_w1": {
+      "proposed:drift": 0.24594442546367645,
+      "proposed:stable": 0.1788490265607834,
+      "proposed:world_change": 0.17089006304740906,
+      "proposed:false_reports": 0.2324039191007614
+    },
+    "dev_gate_v5_h8_w2": {
+      "proposed:drift": 0.2375430464744568,
+      "proposed:stable": 0.16765594482421875,
+      "proposed:world_change": 0.17894034087657928,
+      "proposed:false_reports": 0.2836229205131531
+    },
+    "dev_filter_v5_0.02": {
+      "bed_cost:drift": 0.24780991673469543,
+      "bed_cost:stable": 0.2514429986476898,
+      "bed_cost:world_change": 0.2681450843811035,
+      "bed_cost:false_reports": 0.24986803531646729
+    },
+    "dev_filter_v5_0.1": {
+      "bed_cost:drift": 0.050427086651325226,
+      "bed_cost:stable": 0.02526354044675827,
+      "bed_cost:world_change": 0.4021041989326477,
+      "bed_cost:false_reports": 0.08339999616146088
+    },
+    "dev_filter_v5_0.3": {
+      "bed_cost:drift": 0.24132291972637177,
+      "bed_cost:stable": 0.21702709794044495,
+      "bed_cost:world_change": 0.25,
+      "bed_cost:false_reports": 0.24652919173240662
+    },
+    "dev_filter_v5_0.7": {
+      "bed_cost:drift": 0.24132291972637177,
+      "bed_cost:stable": 0.216159388422966,
+      "bed_cost:world_change": 0.25,
+      "bed_cost:false_reports": 0.24652919173240662
+    },
+    "dev_recent_v5_h4": {
+      "bed_recent:drift": 0.09470313787460327,
+      "bed_recent:stable": 0.00744323804974556,
+      "bed_recent:world_change": 0.18548491597175598,
+      "bed_recent:false_reports": 0.1280260980129242
+    },
+    "dev_recent_v5_h8": {
+      "bed_recent:drift": 0.06269429624080658,
+      "bed_recent:stable": 0.001808603759855032,
+      "bed_recent:world_change": 0.3017532229423523,
+      "bed_recent:false_reports": 0.09659004211425781
+    }
+  },
+  "selection_time_unix": 1795637281.66521,
+  "scope": "Development only; no evaluation seeds have been run."
+}

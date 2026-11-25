@@ -1,0 +1,63 @@
+# Generative metacognitive collection study
+
+An ICAISC 2027 research project on whether a frozen generative agent can use its own committed forecast errors to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change.
+
+**Current status:** see [progress.md](progress.md). The manuscript is not a completed submission until the full evaluation, claim audit, figures, and PDF are present. Positive results are not assumed.
+
+## Study map
+
+| Artifact | Purpose |
+| --- | --- |
+| [research_description.md](research_description.md), [execution_plan.md](execution_plan.md) | Original question, application fit, literature, and execution plan; retained as planning history. |
+| [preregistration.md](preregistration.md), `preregistration.json` | Final prospective local protocol, exact seeds/configurations, implementation hash, and statistical comparisons. |
+| [docs/method_revision.md](docs/method_revision.md) | Reserve-and-reopening controller, retained even if it fails. |
+| [docs/feedback_update.md](docs/feedback_update.md) | Final source/common-error evidence update and its relation to prior methods. |
+| [docs/development_log.md](docs/development_log.md) | Failed interfaces, development changes, and their timing. |
+| [baselines/bed_llm_adaptation.md](baselines/bed_llm_adaptation.md) | Pinned BED-LLM code and explicit domain adaptations. |
+| `src/`, `tests/` | CUDA simulator, frozen-model interface, memory, acquisition, feedback, and scientific checks. |
+| `configs/`, `development/`, `runtime/` | Frozen schedule, all tuning results, dependency/model locks, and GPU runtime measurements. |
+| `results/`, `figures/data/` | Compact audit tables, paired intervals, mechanisms, and plotting data after completed runs. |
+| `figures/`, `paper/` | Five scientific figures and the anonymous Springer-format manuscript. |
+| `runs/` | Full compressed agent/evaluator records and source snapshots; intentionally outside Git. |
+
+The primary study compares thirteen methods on 42 worlds per regime. Separate component ablations and eleven stress conditions bring the declared total to 4,032 episodes and 277,248 decision epochs. The four regimes are stable, genuine state change, source drift, and false reports. All sensing budgets are hard constraints. This is a synthetic binary proxy, with no operational collection data or deployment claim.
+
+## Reproduce
+
+Use a clean study copy on a CUDA-capable host with sufficient memory for the pinned Qwen3-8B BF16 configuration. The original hardware is one RTX PRO 4500 Blackwell with approximately 32 GB VRAM. All caches and the environment remain under this directory.
+
+```bash
+bash runtime/provision.sh
+source runtime/env.sh
+.venv/bin/python -m pytest -q tests
+.venv/bin/python -u -m runtime.finish_suite
+make -C paper
+```
+
+`runtime/provision.sh` documents installation; `runtime/requirements.lock.txt` records the actual executed environment. The model revision is in `runtime/model_manifest.json`. Do not regenerate the protocol to reproduce a published run: use its committed JSON and configurations. The suite refuses changed scientific source, schedule, or batch size. Existing completed episodes are skipped; incomplete attempts are preserved and rerun under their declared seeds. Never mix results from different source snapshots.
+
+The pipeline runs rollouts, same-history probes, extraction, numerical replay, CUDA bootstrap statistics, secondary tables, trace selection, figures, and LaTeX tables sequentially. GPU telemetry covers rollout tasks; it excludes model startup, postprocessing, and the separate probes. It is sampled gross board energy, not an estimate of total project electricity. Keep other GPU workloads off the device during the rollout phase.
+
+For analysis of preserved records without regenerating responses:
+
+```bash
+source runtime/env.sh
+.venv/bin/python -m analysis.extract --catalog configs/result_catalog.json
+.venv/bin/python -m analysis.replay
+.venv/bin/python -m analysis.report
+.venv/bin/python -m analysis.landmarks
+.venv/bin/python -m analysis.select_traces
+.venv/bin/python -m analysis.plot_figures
+.venv/bin/python -m analysis.paper_tables
+make -C paper
+```
+
+Extraction requires exact complete world/method coverage. It records SHA-256 checksums for every input record. Numerical replay uses the saved generated responses, reconstructs the world and all received data, verifies prompts and actions, and checks resource feasibility. It does not claim bit-identical language resampling across inference engines or batching arrangements. Plotting alone can run on a CPU from the committed figure tables; numerical inference, simulation, scoring, metrics, and bootstrap reductions require CUDA.
+
+## Interpretation and provenance
+
+The LLM supplies candidate explanations, state forecasts, revisions linked to received evidence, and counterfactual response probabilities. Numeric controllers make the executed action and its alternatives reproducible. Neither an eloquent revision nor an internally consistent score is evidence of a correct world model. The feedback-tempered method uses the same raw prompt and candidate procedure as BED recent; its distinction is the update's use of committed errors.
+
+The main endpoint, five confirmatory comparisons, ten specificity guards, secondary outcomes, and trace-selection rule are fixed in the local protocol. The repeated-cycle experiment retains memory and depletes resources; it is not an isolated learning-rate test. Stress conditions have only twelve corrupted worlds each. Generalized Bayes, adaptive forgetting, diagnostic information, and likelihood tempering are established ideas; novelty claims must refer to the tested combination and application evidence.
+
+No branches or remote pushes are created. Bulk weights, credentials, runtime caches, and raw runs are not committed. The pinned upstream BED-LLM files retain their MIT license. Manuscript authorship, affiliations, final disclosure, and conference submission remain the researcher's responsibility; the work product is an anonymous review package.

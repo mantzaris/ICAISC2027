@@ -1,0 +1,8 @@
+{
+  "command": ".venv/bin/python -m pytest -q tests",
+  "device": "CUDA, RTX PRO 4500 Blackwell",
+  "passed": 26,
+  "elapsed_seconds": 2.5,
+  "phase": "Before held-out evaluation",
+  "scope": "Includes information identities, causal visibility, costs, source pairing, format validation, recovery, temporal filtering, feedback limiting cases, and statistical checks."
+}

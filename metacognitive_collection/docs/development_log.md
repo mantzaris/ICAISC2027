@@ -34,6 +34,8 @@ The v4 development suite was stopped after an audit identified a format artifact
 
 Recovery reporting was prospectively clarified as retrospective final sustained recovery within a common 36-epoch post-event follow-up: five-epoch mean Brier <=0.1 for three consecutive windows, with no later relapse. Episodes without a post-event excursion receive zero; persistent failures are censored. The primary endpoint remains mean Brier over the first 24 post-event epochs.
 
+The development log inspection also identified an absent optional NVML binding: early telemetry threads failed while numerical experiments continued. Development energy is therefore unavailable and must not be reconstructed from unrelated power readings. Before evaluation, `nvidia-ml-py` is installed and locked, and telemetry initialization is changed to fail synchronously. A measured telemetry smoke check is required before the final study.
+
 ## Prior-method scope
 
 The pinned BED-LLM source is revision `476d6df917d7b91ad8869667192b06a2e0f22b80` (MIT). The sensor benchmark changes its action space, hypothesis vocabulary, timing, and noisy-answer filtering. Results will be labeled a domain adaptation. A soft-likelihood update is an additional stronger sensitivity comparator, not attributed to the BED-LLM authors. The main matched fixed-joint arm independently isolates the proposed acquisition equation.
@@ -41,3 +43,7 @@ The pinned BED-LLM source is revision `476d6df917d7b91ad8869667192b06a2e0f22b80`
 ## Diagnostic-dependence implementation
 
 Before any stress runs, the shared disturbance was corrected to reuse the affected routine source's latent corruption draw for D, with the declared mixing probability. D retains its own nominal observation noise. Correlation is indexed by acquisition tick; asynchronous samples need not share the same disturbance. This stress tests a violation of the agent's stated independence model.
+
+## Final feedback extension before evaluation
+
+The v5 suite selected half-life 8, diagnostic weight 1, kappa 0.46351117, compatibility acceptance 0.1, and BED recent half-life 4. Its selected reserve controller had mean gate 0.10001397, nearly the quiet floor, and corrupted-world Brier 0.239 versus 0.111 for BED recent in the earlier grid. These are development results only. The final extension in [feedback_update.md](feedback_update.md) tests direct evidence tempering over the same development split and preserves the original controller as a comparator. This is the last method-design round before evaluation.

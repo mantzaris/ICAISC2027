@@ -1,0 +1,107 @@
+[
+  {
+    "run_id": "dev_core_v5",
+    "seeds": "12000:12012",
+    "methods": "aggregate,attributed,bed_soft,gate_only"
+  },
+  {
+    "run_id": "dev_gate_v5_h4_w0.5",
+    "seeds": "12000:12012",
+    "methods": "proposed",
+    "config": {
+      "half_life": 4,
+      "diagnostic_weight": 0.5,
+      "gate_threshold": 0.4635111689567566
+    }
+  },
+  {
+    "run_id": "dev_gate_v5_h4_w1",
+    "seeds": "12000:12012",
+    "methods": "proposed",
+    "config": {
+      "half_life": 4,
+      "diagnostic_weight": 1,
+      "gate_threshold": 0.4635111689567566
+    }
+  },
+  {
+    "run_id": "dev_gate_v5_h4_w2",
+    "seeds": "12000:12012",
+    "methods": "proposed",
+    "config": {
+      "half_life": 4,
+      "diagnostic_weight": 2,
+      "gate_threshold": 0.4635111689567566
+    }
+  },
+  {
+    "run_id": "dev_gate_v5_h8_w0.5",
+    "seeds": "12000:12012",
+    "methods": "proposed",
+    "config": {
+      "half_life": 8,
+      "diagnostic_weight": 0.5,
+      "gate_threshold": 0.4635111689567566
+    }
+  },
+  {
+    "run_id": "dev_gate_v5_h8_w1",
+    "seeds": "12000:12012",
+    "methods": "proposed",
+    "config": {
+      "half_life": 8,
+      "diagnostic_weight": 1,
+      "gate_threshold": 0.4635111689567566
+    }
+  },
+  {
+    "run_id": "dev_gate_v5_h8_w2",
+    "seeds": "12000:12012",
+    "methods": "proposed",
+    "config": {
+      "half_life": 8,
+      "diagnostic_weight": 2,
+      "gate_threshold": 0.4635111689567566
+    }
+  },
+  {
+    "run_id": "dev_filter_v5_0.02",
+    "seeds": "12000:12012",
+    "methods": "bed_cost",
+    "bed_threshold": 0.02
+  },
+  {
+    "run_id": "dev_filter_v5_0.1",
+    "seeds": "12000:12012",
+    "methods": "bed_cost",
+    "bed_threshold": 0.1
+  },
+  {
+    "run_id": "dev_filter_v5_0.3",
+    "seeds": "12000:12012",
+    "methods": "bed_cost",
+    "bed_threshold": 0.3
+  },
+  {
+    "run_id": "dev_filter_v5_0.7",
+    "seeds": "12000:12012",
+    "methods": "bed_cost",
+    "bed_threshold": 0.7
+  },
+  {
+    "run_id": "dev_recent_v5_h4",
+    "seeds": "12000:12012",
+    "methods": "bed_recent",
+    "config": {
+      "bed_half_life": 4
+    }
+  },
+  {
+    "run_id": "dev_recent_v5_h8",
+    "seeds": "12000:12012",
+    "methods": "bed_recent",
+    "config": {
+      "bed_half_life": 8
+    }
+  }
+]

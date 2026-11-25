@@ -1,0 +1,28 @@
+"""Typeset already-computed result tables; no new statistical calculations."""
+from pathlib import Path
+import pandas as pd
+from .plot_figures import LABELS
+
+def main():
+    root=Path(__file__).resolve().parents[1];data=root/'figures/data';paper=root/'paper'
+    summary=pd.read_csv(data/'primary_summary.csv')
+    methods=['raw','aggregate','attributed','prose','shuffled','fixed','bed','bed_cost','bed_soft','bed_recent','gate_only','proposed','feedback']
+    lines=[r'\begin{tabular}{lrrrr}',r'\toprule',r'Method & Stable & Change & Drift & False reports \\',r'\midrule']
+    for method in methods:
+        values=[]
+        for regime in ['stable','world_change','drift','false_reports']:
+            row=summary[(summary.method==method)&(summary.regime==regime)&(summary.metric=='post_brier')].iloc[0]
+            values.append(f'{row["mean"]:.3f}')
+        lines.append(LABELS[method]+' & '+' & '.join(values)+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}']
+    (paper/'table_primary.tex').write_text('\n'.join(lines)+'\n')
+    effects=pd.read_csv(data/'confirmatory_effects.csv')
+    lines=[r'\begin{tabular}{lp{27mm}r}',r'\toprule',r'Contrast (first minus second) & Difference [99\% CI] & Holm $p$ \\',r'\midrule']
+    for _,row in effects.iterrows():
+        label=LABELS[row.method_a]+' -- '+LABELS[row.method_b]
+        p='<0.001' if row.holm_p<.001 else f'{row.holm_p:.3f}'
+        lines.append(f'{label} & {row.difference:+.3f} [{row.low:+.3f}, {row.high:+.3f}] & ${p}$'+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}']
+    (paper/'table_effects.tex').write_text('\n'.join(lines)+'\n')
+
+if __name__=='__main__': main()

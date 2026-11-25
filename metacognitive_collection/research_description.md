@@ -2,6 +2,8 @@
 
 Research plan for ICAISC 2027. Prepared November 25, 2026.
 
+**Execution status:** This initial proposal is retained as planning history. The [local evaluation protocol](preregistration.md), [method revision](docs/method_revision.md), and [development log](docs/development_log.md) document the implemented design and prospective changes, including numeric likelihood elicitation, the stronger temporal comparator, and the final evaluation counts. Consult [progress](progress.md) for measured completion status.
+
 The [execution plan](execution_plan.md) specifies implementation milestones, the prior-method comparison, a proposed acquisition-rule extension, and five required manuscript figures. Its detailed experiment configuration refines the provisional choices below before preregistration.
 
 **Recommended research question:** Can a frozen generative AI agent use a source-linked record of its own forecast errors to distinguish sensor drift from a real environmental change, and choose diagnostic observations that reduce decision error under a fixed collection budget?

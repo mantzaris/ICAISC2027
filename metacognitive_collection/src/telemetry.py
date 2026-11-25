@@ -11,13 +11,17 @@ class Telemetry:
         self.thread = threading.Thread(target=self._run, daemon=True)
 
     def start(self):
+        # Fail before experiments start if power logging cannot initialize.
+        import pynvml
+        pynvml.nvmlInit()
+        self.device = pynvml.nvmlDeviceGetHandleByIndex(0)
+        pynvml.nvmlDeviceGetPowerUsage(self.device)
         self.thread.start()
         return self
 
     def _run(self):
         import pynvml
-        pynvml.nvmlInit()
-        device = pynvml.nvmlDeviceGetHandleByIndex(0)
+        device = self.device
         with self.path.open('a') as stream:
             while not self.stop.is_set():
                 record = {'unix':time.time(), 'watts':pynvml.nvmlDeviceGetPowerUsage(device)/1000,

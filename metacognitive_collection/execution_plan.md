@@ -2,6 +2,8 @@
 
 Prepared November 25, 2026, for the ICAISC 2027 submission.
 
+**Execution amendment:** The [local evaluation protocol](preregistration.md) is the final specification. It records all changes made before held-out evaluation: factored generative beliefs, numeric likelihood elicitation after the logit-interface failure, belief reopening and diagnostic reservation, twelve primary arms, 42 balanced worlds per regime, and the fixed stress subset. The original equation remains a `gate_only` comparison. This document is preserved as the original execution plan; it is not evidence that its proposed experiments succeeded.
+
 This plan turns [the research description](research_description.md) into implementation, evaluation, and manuscript deliverables. The central question remains whether a frozen generative agent can distinguish source failure from real environmental change and improve its next collection choice. The execution adds a literature-based method comparison, a proposed acquisition equation, and **five required figures**, including both methodological and empirical panels.
 
 The new acquisition rule is a hypothesis to test. Improved robustness and originality must be established through the comparisons below; neither follows merely from introducing an equation. All experiments use the RTX PRO 4500 GPU, and all study artifacts belong in this directory. Work stays on `main`; the user performs any push.
