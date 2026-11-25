@@ -27,14 +27,19 @@ The primary study compares thirteen methods on 42 worlds per regime. Separate co
 Use a clean study copy on a CUDA-capable host with sufficient memory for the pinned Qwen3-8B BF16 configuration. The original hardware is one RTX PRO 4500 Blackwell with approximately 32 GB VRAM. All caches and the environment remain under this directory.
 
 ```bash
-bash runtime/provision.sh
 source runtime/env.sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0
+.venv/bin/python -m pip install -r runtime/reproduction_requirements.txt
+.venv/bin/python -m runtime.prepare_reproduction
 .venv/bin/python -m pytest -q tests
 .venv/bin/python -u -m runtime.finish_suite
 make -C paper
 ```
 
-`runtime/provision.sh` documents installation; `runtime/requirements.lock.txt` records the actual executed environment. The model revision is in `runtime/model_manifest.json`. Do not regenerate the protocol to reproduce a published run: use its committed JSON and configurations. The suite refuses changed scientific source, schedule, or batch size. Existing completed episodes are skipped; incomplete attempts are preserved and rerun under their declared seeds. Never mix results from different source snapshots.
+The original host used Ubuntu 24.04 and Python 3.12.3. `runtime/provision.sh` and `runtime/download_model.py` preserve the original development setup procedure; do not rerun them for a frozen reproduction, because they resolve the then-current model and record a new environment. `runtime/prepare_reproduction.py` instead downloads the exact committed model revision and leaves its metadata unchanged. `runtime/requirements.lock.txt` records the complete observed environment, including unrelated packages inherited from the Pod image; the smaller reproduction requirements list direct study dependencies. A compatible CUDA driver and a local LaTeX installation are also required.
+
+Do not regenerate the protocol to reproduce a published run: use its committed JSON and configurations. The suite refuses changed scientific source, schedule, or batch size. Existing completed episodes are skipped; incomplete attempts are preserved and rerun under their declared seeds. Never mix results from different source snapshots.
 
 The pipeline runs rollouts, same-history probes, extraction, numerical replay, CUDA bootstrap statistics, secondary tables, trace selection, figures, and LaTeX tables sequentially. GPU telemetry covers rollout tasks; it excludes model startup, postprocessing, and the separate probes. It is sampled gross board energy, not an estimate of total project electricity. Keep other GPU workloads off the device during the rollout phase.
 

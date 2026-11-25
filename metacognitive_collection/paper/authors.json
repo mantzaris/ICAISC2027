@@ -1,0 +1,18 @@
+{
+  "source": "Author details supplied by the user on November 25, 2026",
+  "corresponding_author": "Alexander V. Mantzaris",
+  "authors": [
+    {
+      "name": "Alexander V. Mantzaris",
+      "email": "alexander.mantzaris@ucf.edu",
+      "school": "Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences",
+      "institution": "University of Central Florida",
+      "address": "4000 University Blvd, Orlando, FL 32816, USA"
+    },
+    {
+      "name": "James H. Korris",
+      "email": "james.korris@cretecinc.com",
+      "institution": "Creative Technologies Inc."
+    }
+  ]
+}

@@ -6,12 +6,12 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\I}{\mathcal{I}}
 \newcommand{\clip}{\operatorname{clip}}
+\newif\ifanonymous
+\anonymoustrue
 \begin{document}
 \title{Forecast-Error Attribution for Budgeted Generative Collection under Sensor Drift}
 \titlerunning{Forecast-Error Attribution for Generative Collection}
-\author{Anonymous submission}
-\authorrunning{Anonymous submission}
-\institute{Anonymous institution}
+\input{authors.tex}
 \maketitle
 \begin{abstract}
 \input{abstract_text.tex}
@@ -25,7 +25,7 @@ We study a bounded version of this problem using synthetic environmental reports
 
 There are two reasons that adding a verbal reflection is insufficient. First, a generated explanation can be plausible while its probability assignment is poor. Second, even an internally consistent acquisition score can stop checking a model once its beliefs become concentrated. An independent measurement also has little future value if its budget was exhausted earlier. We therefore separate generated beliefs, measured feedback, hard constraints, and the deterministic selection rule.
 
-The contributions are a paired asynchronous benchmark that separates environmental change from source failure; a resource-constrained acquisition rule that combines attributed forecast errors, reopening of alternative explanations, and reservation of active checks; and a controlled comparison with adaptations of BED-LLM~\cite{bedllm}, memory controls, and component ablations. The experiments test the utility of this combination. They do not establish the first generative experimental designer or an operational intelligence capability.
+The contributions are a paired asynchronous benchmark that separates environmental change from source failure; a feedback-tempered generative evidence update with an error-dependent reserve controller as an alternative; and a controlled comparison with adaptations of BED-LLM~\cite{bedllm}, memory controls, and component ablations. The experiments test where feedback belongs in the collection loop. They do not establish the first generative experimental designer or an operational intelligence capability.
 
 \section{Related Work}
 Information-based diagnostic test selection predates language models. Liu et al.~\cite{diagnosis} formulate probe and test selection using mutual information and discuss the role of action cost. BED-LLM~\cite{bedllm} supplies hypotheses and response probabilities from an LLM, filters candidates against observed history, and maximizes full expected information gain (EIG). We retain that acquisition principle and explicitly subtract conditional outcome entropy; a noisy source does not become valuable merely because its outcomes are unpredictable.
@@ -34,11 +34,11 @@ Reflexion~\cite{reflexion} motivates feedback retained in context without changi
 
 Bayesian Model Discovery~\cite{bmd} already combines generated model families, numerical evaluation, residual feedback, and joint information gain. Our distinction is narrower: source attribution under asynchronous faults and genuine changes, with fixed sensing budgets and an auditable action calculation. LLM elicitation for active feature acquisition~\cite{elicitation} likewise separates the information supplied by a language model from numerical acquisition decisions. Finally, work on adaptive experimentation~\cite{hiddenerror} shows that informative parameter learning can leave model errors untested and reports mixed empirical gains from corrective policies. These precedents motivate explicit probing controls, a stronger likelihood-based comparator, and tests that violate the diagnostic-independence assumption.
 
-Power-likelihood updates~\cite{generalbayes} and adaptive forgetting~\cite{forgetting} are established mechanisms for controlling the influence of observations. Shinohara et al.~\cite{ambiguous} explicitly study whether prediction errors arise from environmental changes or outliers. We do not claim that distinction as new. Our additional experiment asks whether the cross-source structure of committed forecast errors improves a time-weighted, LLM-derived evidence update under active collection constraints.
+Power-likelihood updates~\cite{generalbayes} and adaptive forgetting~\cite{forgetting} are established mechanisms for controlling the influence of observations. The weighted observation likelihood filter (WoLF)~\cite{wolf} uses prediction-dependent observation weights and establishes robustness for specified state-space filters. Our heuristic does not inherit those guarantees. Shinohara et al.~\cite{ambiguous} explicitly study whether prediction errors arise from environmental changes or outliers. We do not claim that distinction or residual-weighted evidence as new. Our additional experiment asks whether the cross-source structure of committed forecast errors improves a time-weighted, LLM-derived evidence update under active collection constraints.
 
 \section{Method}
 \subsection{Generated Beliefs and Committed Feedback}
-Let $D_t$ contain only reports received by epoch $t$, their source and acquisition/arrival times, and previously committed forecasts. The latent state is $Z\in\{0,1\}$. The explanation $H$ ranges over nominal operation, genuine change, four single-source faults, and an unresolved case. A frozen Qwen3-8B model~\cite{qwen} generates $p_t(Z=1)$, explanation weights conditional on each state, a short revision, and evidence identifiers. Normalizing the two conditional rows yields $b_t(z,h)=p_t(z)b_t(h\mid z)$. A zero conditional row uses a uniform distribution; an invalid state probability, weight vector, or evidence identifier triggers the declared fallback.
+Let $D_t$ contain only reports received by epoch $t$, their source and acquisition/arrival times, and previously committed forecasts. The latent state is $Z\in\{0,1\}$. The explanation $H$ ranges over nominal operation, genuine change, four single-source faults, and an unresolved case. A frozen Qwen3-8B model~\cite{qwen} generates $p_t(Z=1)$, explanation weights conditional on each state, a short revision, and evidence identifiers. Normalizing the two conditional rows yields $b_t(z,h)=p_t(z)b_t(h\mid z)$. Direct-prediction arms use this joint belief; BED arms use its positive support to construct the history-based beliefs below. A zero conditional row uses a uniform distribution; an invalid state probability, weight vector, or evidence identifier triggers the declared fallback.
 
 The factored interface was selected during development after direct joint-weight generation produced weak state discrimination. A separate, fixed counterfactual elicitation supplies $L_t(y\mid z,h,a)$ for binary report $y$ and request $a$, indexed by source and sample age. It uses public nominal source descriptions and hypothetical causes, never the hidden intervention schedule. Numerical elicitation replaced an unsuccessful token-logit interface during development; both failed interfaces are retained in the artifact record. Neither model-generated probability interface is assumed calibrated merely because it is normalized.
 
@@ -56,8 +56,8 @@ g_t&=\eta+(1-\eta)\clip\!\left(\frac{\max_s r_{s,t}-\kappa}{1-\kappa},0,1\right)
 \end{align}
 Here $\nu=1$ shrinks sparse evidence and $\eta=0.1$ is a diagnostic-weight floor. The nominal development arm sets $\kappa$; the half-life is selected before evaluation. Subtracting $q_i(1-q_i)$ centers each residual in conditional expectation when its forecast is correct. Clipping, maximization, and adaptive selection do not preserve a calibrated null distribution. The monitor is therefore a control signal, not a source-health test. In particular, it is identically zero for $q_i=0.5$, and a real environmental change can activate it. Decay means that old evidence is weaker, not that a source has recovered.
 
-\subsection{Reopening Alternatives and Reserving Diagnostic Capacity}
-All arms mix their constructed belief with a fixed uniform support floor $\epsilon=0.02$. This prevents exact point masses from making every acquisition gain zero. The proposed method increases this mixture after unexpected errors:
+\subsection{Alternative: Reopening Beliefs and Reserving Checks}
+All arms mix their constructed belief with a fixed uniform support floor $\epsilon=0.02$. This prevents exact point masses from making every acquisition gain zero. The reserve controller increases this mixture after unexpected errors:
 \begin{align}
 v_t&=(g_t-\eta)/(1-\eta), &
 \rho_t&=\epsilon+(1-\epsilon)\rho_{\max}v_t, &
@@ -72,7 +72,7 @@ Finite sums on the GPU give the established EIG identity
 I_t(Z,H;Y_a)=\mathcal H_t(Y_a)-\E_{Z,H}\mathcal H_t(Y_a\mid Z,H)
 =I_t(Z;Y_a)+I_t(H;Y_a\mid Z).\label{eq:eig}
 \end{equation}
-The proposed domain-specific acquisition rule is
+The reserve acquisition rule is
 \begin{equation}
 S_t(a)=\frac{I_t(Z;Y_a)+\lambda g_t I_t(H;Y_a\mid Z)}
 {1+e_a/R_t^E+b_a/R_t^B+m_a/(R_t^A g_t)+\delta_a/(T-t)},
@@ -85,13 +85,13 @@ At the quiet gate floor, the active-resource ratio is multiplied by ten. Unexpec
 \frac{\partial S}{\partial g}=
 \frac{WM+\lambda Dc g^2+2\lambda DMg}{(cg+M)^2}\geq0.
 \end{equation}
-This local property explains the reserve mechanism; it does not prove a ranking improvement when beliefs also change. Uniform mixtures, EIG, and diagnostic probing are established ingredients. The proposed contribution is their received-error-dependent combination and its measured behavior.
+This local property explains the reserve mechanism; it does not prove a ranking improvement when beliefs also change. Uniform mixtures, EIG, and diagnostic probing are established ingredients. We evaluate their received-error-dependent combination.
 
 The original \emph{gate-only} rule uses the numerator of Eq.~\eqref{eq:reserve}, a fixed support mixture, and $m_a/R_t^A$ in the denominator. The fixed-joint attributed control instead uses Eq.~\eqref{eq:eig} with that ordinary denominator. Component ablations remove reopening, reservation, conditional diagnostic information, age decay, or noise centering. A constant-alarm control fixes the gate at its development mean to test whether error-dependent timing matters. All retain the same hard budgets. A positive gate floor alone cannot guarantee coverage or correct a missing hypothesis family.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\textwidth]{fig01_method.pdf}
-\caption{The collection loop and its information boundary. Generated beliefs, observed errors, and computed action scores are distinct. Forecasts precede arrivals; hidden state and interventions remain evaluator-only. The recorded example shows selected, feasible alternative, and infeasible options with numeric reasons.}
+\caption{The collection loop and information boundary. The LLM supplies candidate beliefs and likelihoods; received errors modify evidence weights before joint-information selection. Forecasts precede arrivals, and hidden truth remains evaluator-only. Panels B and D use the prospectively selected median-effect trace; masks override hypothetical scores for infeasible options.}
 \label{fig:method}
 \end{figure}
 
@@ -106,7 +106,7 @@ b_t^{\mathrm{FB}}(z,h)&\propto\mathbf 1\{(z,h)\in\mathcal C_t\}
 \end{align}
 Common discrepancies shorten the memory half-life to $h_B/(1+\gamma c_t)$, while isolated discrepancies attenuate a source's likelihood power. This is a continuous use of forecast feedback, without the high-quantile gate. The method retains BED recent's raw prompt, candidate construction, likelihood table, support floor, and cost-normalized joint EIG. Hence their difference isolates the numerical feedback update, rather than an additional prose reflection or inference call.
 
-At $\beta=\gamma=0$, Eq.~\eqref{eq:feedback} recovers BED recent. A single positive source residual reduces only its evidence weight; equal residuals shorten memory without source penalties. The selected setting has $\beta=6$ and $\gamma=0$: common-error subtraction protects coordinated surprises from source penalties, while the extra shortening option is inactive. Ablations set $\beta=0$, remove common-error centering ($c_t=0$), or shuffle residual-source links. The specific combination in Eq.~\eqref{eq:feedbackweight} is the domain proposal, not a new theory of generalized Bayes. We recompute data-dependent weights over retained history and claim no order-invariance or posterior-calibration guarantee. Two faulty sources can masquerade as a common change, and unobserved sources cannot provide corroboration.
+At $\beta=\gamma=0$, Eq.~\eqref{eq:feedback} recovers BED recent. A single positive source residual reduces only its evidence weight; equal residuals shorten memory without source penalties. The selected setting has $\beta=6$ and $\gamma=0$: common-error subtraction protects coordinated surprises from source penalties, while the extra shortening option is inactive. Ablations set $\beta=0$, remove common-error centering ($c_t=0$), or shuffle residual-source links. The specific combination in Eq.~\eqref{eq:feedbackweight} is the domain proposal, not a new theory of generalized Bayes. With four retained readings per source and $\nu=1$, $0\le r_{s,t}\le4/5$. Thus the selected source attenuation factor lies in $[1/5.8,1]$: it weakens evidence without assigning it zero weight. Generated candidate omission remains possible. We recompute data-dependent weights over retained history and claim no order-invariance or posterior-calibration guarantee. Two faulty sources can masquerade as a common change, and unobserved sources cannot provide corroboration.
 
 \subsection{Prior-Method Adaptations and Replay}
 The BED-LLM adaptations use jointly generated positive-weight candidates, history-compatibility filtering, uniform mass over retained candidates, and full EIG. They enumerate the small sensor menu instead of generating questions. One uses ordinary EIG ranking and one the common resource denominator. No attributed ledger is supplied. The probability interface, raw history, source descriptions, and feasibility mask are shared. A conservative unresolved-state mixture is explicitly recorded when filtering empties the candidate pool. The noisy-domain filter threshold is selected during development.

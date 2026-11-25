@@ -24,5 +24,22 @@ def main():
         lines.append(f'{label} & {row.difference:+.3f} [{row.low:+.3f}, {row.high:+.3f}] & ${p}$'+r' \\')
     lines += [r'\bottomrule',r'\end{tabular}']
     (paper/'table_effects.tex').write_text('\n'.join(lines)+'\n')
+    guards=pd.read_csv(data/'specificity_guards.csv')
+    lines=[r'\begin{tabular}{llrrl}',r'\toprule',r'Contrast & Regime & Mean & Upper bound & Pass \\',r'\midrule']
+    short={'feedback':'FB','proposed':'Reserve','attributed':'Attrib.','aggregate':'Agg.','bed_cost':'BED cost','bed_recent':'BED recent'}
+    for _,row in guards.iterrows():
+        label=short[row.method_a]+' -- '+short[row.method_b]
+        passed='yes' if str(row.guard_passes).lower()=='true' else 'no'
+        regime='stable' if row.regimes=='stable' else 'change'
+        lines.append(f'{label} & {regime} & {row.difference:+.3f} & {row.high:+.3f} & {passed}'+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}']
+    (paper/'table_guards.tex').write_text('\n'.join(lines)+'\n')
+    effects=pd.read_csv(data/'ablation_effects.csv')
+    lines=[r'\begin{tabular}{lrrr}',r'\toprule',r'Contrast & Worlds & Difference & 95\% CI \\',r'\midrule']
+    for _,row in effects.iterrows():
+        label=LABELS[row.method_a]+' -- '+LABELS[row.method_b]
+        lines.append(f'{label} & {int(row.n)} & {row.difference:+.3f} & [{row.low:+.3f}, {row.high:+.3f}]'+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}']
+    (paper/'table_ablations.tex').write_text('\n'.join(lines)+'\n')
 
 if __name__=='__main__': main()

@@ -1,0 +1,48 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\newif\ifanonymous
+\anonymoustrue
+\begin{document}
+\title{Supplement: Forecast-Error Attribution for Budgeted Generative Collection}
+\titlerunning{Supplement: Generative Collection}
+\input{authors.tex}
+\maketitle
+\section{Complete Primary Comparison}
+All thirteen primary arms are reported below. Each cell averages 42 independent worlds over the first 24 post-event epochs; stable episodes use their pseudo-boundary. The corruption comparisons pair worlds, not timesteps. The companion CSV tables contain confidence intervals and all secondary outcomes.
+\begin{table}[h]
+\centering\caption{Mean post-event world-state Brier (lower is better).}
+\input{table_primary.tex}
+\end{table}
+\begin{table}[h]
+\centering\caption{Five confirmatory corruption contrasts, 84 paired worlds each. Intervals are two-sided 99\%; sign-flip $p$ values are Holm-adjusted.}
+\input{table_effects.tex}
+\end{table}
+\section{Specificity and Mechanisms}
+Each guard passes only if its upper 99.5\% bound is below $+0.02$ Brier. The ten one-sided guards are corrected as a separate family. A favorable corruption estimate does not establish acceptable behavior under a genuine change. The mechanism contrasts use exploratory 95\% world-paired intervals; repeated timesteps are not independent replicates.
+\begin{table}[h]
+\centering\caption{Stable and genuine-change specificity guards. FB denotes feedback-tempered BED.}
+\input{table_guards.tex}
+\end{table}
+\begin{table}[h]
+\centering\caption{Complete memory, controller, and feedback-update ablations.}
+\small\input{table_ablations.tex}
+\end{table}
+\section{Reliability and the Prespecified Worst Case}
+Sensor calibration bins below summarize committed report forecasts, not world-state forecasts. The readings are policy-selected and dependent within world; these bin averages are descriptive and have no independent-reading significance test. Full forecast records and world-level errors accompany the figure data.
+\begin{figure}[h]
+\centering\includegraphics[width=.82\textwidth]{supp01_calibration.pdf}
+\caption{Descriptive sensor-forecast reliability. Forecasts were committed before readings arrived.}
+\end{figure}
+The worst-case illustration is selected by the largest feedback-minus-BED-recent post-event Brier difference among primary drift worlds with faulty fast source A, exactly as frozen before evaluation. It complements the median-effect example in the main paper and is not evidence of an average effect.
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{supp02_worst_case.pdf}
+\caption{The prespecified worst-effect case. The action raster includes issued requests; waits have no marker. Hidden truth is displayed only for evaluation.}
+\end{figure}
+\section{Additional Artifact Tables}
+The artifact includes spending landmarks with nonreach indicators and elapsed times; all stress contrasts and their intervals; unresolved probabilities and nonrecoveries; five-cycle trajectories with worlds kept intact; same-history provenance probes; invalid-response counts; and sampled gross GPU energy. Spending landmarks do not assert equal elapsed time. Repeated-cycle trends also reflect memory carryover and resource depletion. These secondary analyses are exploratory.
+
+The source/common-error update uses the selected $\beta=6,\gamma=0$: the four-epoch temporal half-life stays fixed. Removing the common component sets its median to zero before source attenuation. Removing source attenuation recovers the temporal reference at these selected settings. The high-quantile reserve controller remains a separate comparator. Its local score monotonicity with respect to the gate does not imply a global performance guarantee, because the gate also affects beliefs and resource use.
+\end{document}

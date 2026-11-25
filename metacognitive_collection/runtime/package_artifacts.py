@@ -1,0 +1,95 @@
+"""Validate completed evidence and build review/source archives locally."""
+import hashlib
+import argparse
+import gzip
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import zipfile
+from pathlib import Path
+
+def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--with-records',action='store_true');args=parser.parse_args()
+    root=Path(__file__).resolve().parents[1]
+    protocol=json.loads((root/'preregistration.json').read_text())
+    claims=json.loads((root/'results/claims.json').read_text())
+    replay=json.loads((root/'results/replay_audit.json').read_text())
+    completion=json.loads((root/'results/pipeline_completion.json').read_text())
+    assert claims['n_episodes']==protocol['expected']['episodes']
+    assert claims['n_steps']==protocol['expected']['decision_epochs']
+    assert claims['generated_calls']==protocol['expected']['rollout_generations']
+    assert replay['episodes']==claims['n_episodes'] and replay['decisions']==claims['n_steps']
+    assert replay['status']=='passed' and completion['status']=='complete'
+    with gzip.open(root/'results/same_history_probes.jsonl.gz','rt') as stream:
+        probes=[json.loads(line) for line in stream]
+    expected_probes={(seed+100000*regime,offset,method)
+                     for seed in range(30000,30012) for regime in range(4)
+                     for offset in (4,12,20) for method in ('attributed','aggregate','shuffled')}
+    assert len(probes)==protocol['expected']['same_history_probe_generations']
+    assert {(p['seed'],p['offset'],p['method']) for p in probes}==expected_probes
+    source=hashlib.sha256()
+    for path in sorted((root/'src').glob('*.py')): source.update(path.name.encode());source.update(path.read_bytes())
+    assert source.hexdigest()==protocol['source_sha256']
+    figures=['fig01_method','fig02_performance','fig03_tradeoffs','fig04_mechanism','fig05_robustness']
+    for name in figures:
+        manifest=json.loads((root/'figures'/f'{name}.manifest.json').read_text())
+        for extension in ('pdf','svg','png'): assert (root/'figures'/f'{name}.{extension}').stat().st_size>1000
+        for name,d in manifest['inputs'].items(): assert digest(root/'figures/data'/name)==d
+    review=root/'paper/main.pdf'
+    text=subprocess.check_output(['pdftotext',str(review),'-'],text=True)
+    authors=json.loads((root/'paper/authors.json').read_text())
+    for author in authors['authors']:
+        assert author['name'] not in text and author['email'] not in text
+    for marker in ('TODO','TBD','INSERT RESULTS'): assert marker not in text
+    output=root/'artifacts';output.mkdir(exist_ok=True)
+    shutil.copy2(review,output/'ICAISC2027_anonymous_review.pdf')
+    supplement=root/'paper/supplement.pdf'
+    supplement_text=subprocess.check_output(['pdftotext',str(supplement),'-'],text=True)
+    for author in authors['authors']: assert author['name'] not in supplement_text and author['email'] not in supplement_text
+    shutil.copy2(supplement,output/'ICAISC2027_anonymous_supplement.pdf')
+    # Flat, publisher-friendly source bundle, with the user-supplied author details.
+    stage=root/'.runtime/submission_source';stage.mkdir(parents=True,exist_ok=True)
+    (stage/'figures').mkdir(exist_ok=True)
+    for pattern in ('*.tex','*.bib','*.bbl'):
+        for p in (root/'paper').glob(pattern):
+            if p.suffix=='.tex':
+                (stage/p.name).write_text(p.read_text().replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}'))
+            else: shutil.copy2(p,stage/p.name)
+    main_tex=(stage/'main.tex').read_text().replace('\\anonymoustrue','\\anonymousfalse').replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}')
+    (stage/'main.tex').write_text(main_tex)
+    for name in ('llncs.cls','splncs04.bst'): shutil.copy2(root/'paper/template'/name,stage/name)
+    for path in (root/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
+    (stage/'README.txt').write_text('ICAISC 2027 submission sources. Compile main.tex with latexmk -pdf.\nThe default sources contain author details. Replace the anonymousfalse switch with anonymoustrue in main.tex for review.\nThe separately supplied review PDF is anonymous.\n')
+    subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=stage,check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    named_text=subprocess.check_output(['pdftotext',str(stage/'main.pdf'),'-'],text=True)
+    for author in authors['authors']: assert author['name'] in named_text
+    shutil.copy2(stage/'main.pdf',output/'ICAISC2027_author_version.pdf')
+    with zipfile.ZipFile(output/'ICAISC2027_submission_sources.zip','w',zipfile.ZIP_DEFLATED) as archive:
+        for p in sorted(stage.rglob('*')):
+            if p.is_file() and p.suffix in ('.tex','.bib','.bbl','.cls','.bst','.pdf','.txt'):
+                if p.suffix=='.pdf' and p.parent==stage: continue
+                archive.write(p,p.relative_to(stage))
+    # Full compact reproducibility bundle. Bulk runs and weights stay separate.
+    excluded={'.runtime','.cache','.venv','runs','artifacts','__pycache__','.pytest_cache','models','third_party'}
+    with zipfile.ZipFile(output/'ICAISC2027_reproducibility.zip','w',zipfile.ZIP_DEFLATED) as archive:
+        for directory,subdirs,files in os.walk(root):
+            subdirs[:]=sorted(d for d in subdirs if d not in excluded)
+            for name in sorted(files):
+                p=Path(directory)/name;relative=p.relative_to(root)
+                if p.suffix not in ('.pyc','.aux','.log','.out','.fls','.fdb_latexmk','.blg'):
+                    archive.write(p,Path(root.name)/relative)
+    if args.with_records:
+        audits=json.loads((root/'results/audit_manifest.json').read_text())
+        for run in audits:
+            for relative,d in run['file_sha256'].items(): assert digest(root/relative)==d
+        with tarfile.open(output/'ICAISC2027_run_records.tar.gz','w:gz',compresslevel=3) as archive:
+            archive.add(root/'runs',arcname=Path(root.name)/'runs')
+    checks={p.name:digest(p) for p in output.iterdir() if p.is_file() and p.name!='checksums.json'}
+    (output/'checksums.json').write_text(json.dumps(checks,indent=2)+'\n')
+    print(json.dumps({'status':'validated and packaged','artifacts':checks},indent=2))
+
+if __name__=='__main__': main()

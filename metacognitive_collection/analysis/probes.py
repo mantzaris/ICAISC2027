@@ -12,6 +12,7 @@ from src.acquisition import choose, decision_belief
 
 def main():
     root=Path(__file__).resolve().parents[1]
+    (root/'results').mkdir(parents=True,exist_ok=True)
     model=GenerativeModel(root,max_sequences=48);model.build_likelihood_table('numeric')
     pending=[]
     for path in sorted((root/'runs/eval_primary').glob('*_attributed/agent.jsonl.gz')):

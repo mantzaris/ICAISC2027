@@ -17,9 +17,29 @@ def extract_run(root,run_id,condition=None):
     folder=root/'runs'/run_id
     manifest=json.loads((folder/'manifest.json').read_text())
     completion=json.loads((folder/'complete.json').read_text())
+    if manifest['arguments']['phase']!='development':
+        protocol=json.loads((root/'preregistration.json').read_text())
+        task=next(t for t in protocol['schedule'] if t['run_id']==run_id)
+        from src.config import Scenario, REGIMES
+        if manifest['source_sha256']!=protocol['source_sha256']:
+            raise ValueError(f'{run_id}: source differs from frozen protocol')
+        if manifest['config']!=Scenario(**task['config']).to_dict():
+            raise ValueError(f'{run_id}: configuration differs from frozen protocol')
+        for field in ('seeds','methods','bed_threshold'):
+            if manifest['arguments'][field]!=task[field]: raise ValueError(f'{run_id}: {field} differs from freeze')
+        if manifest['arguments']['regimes']!=task.get('regimes',','.join(REGIMES)) or manifest['arguments']['batch_episodes']!=protocol['batch_size']:
+            raise ValueError(f'{run_id}: coverage or batching differs from freeze')
+        snapshot_hash=hashlib.sha256()
+        for source in sorted((folder/'source_snapshot').glob('*.py')):
+            snapshot_hash.update(source.name.encode());snapshot_hash.update(source.read_bytes())
+        if snapshot_hash.hexdigest()!=protocol['source_sha256']: raise ValueError(f'{run_id}: source snapshot mismatch')
+        for relative,digest in protocol['model_file_sha256'].items():
+            if hashlib.sha256((root/relative).read_bytes()).hexdigest()!=digest: raise ValueError('Frozen model resource changed')
     condition=condition or run_id
     summaries,steps,forecasts=[],[],[]
     hashes={}
+    for p in [folder/'manifest.json',folder/'complete.json',*sorted((folder/'source_snapshot').glob('*.py'))]:
+        hashes[str(p.relative_to(root))]=hashlib.sha256(p.read_bytes()).hexdigest()
     for path in sorted(folder.glob('*/summary.json')):
         summary=json.loads(path.read_text())
         agent=read_lines(path.parent/'agent.jsonl.gz')
