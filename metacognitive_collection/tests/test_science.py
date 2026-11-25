@@ -185,3 +185,42 @@ def test_quiet_reserve_and_error_reopening():
     assert rho1>rho0
     assert float(surprised[1].sum().item())>float(quiet[1].sum().item())
     assert torch.allclose(surprised.sum(),torch.tensor(1.,device='cuda'))
+
+
+def test_fixed_alarm_does_not_follow_received_error():
+    from src.acquisition import decision_belief
+    e=Episode(World(116,'stable',Scenario(fixed_gate=.25)),'fixed_alarm')
+    base=torch.zeros((2,7),device='cuda');base[0,0]=1
+    before,rho=decision_belief(e,base)
+    e.observations=[Observation('A:0',0,0,0,1,1,.01,'f')]
+    e.epoch=1
+    after,rho_after=decision_belief(e,base)
+    assert torch.equal(before,after)
+    assert rho==rho_after
+
+
+def test_recovery_counts_relapse_and_censoring():
+    from src.metrics import sustained_recovery
+    good=torch.zeros(36,device='cuda')
+    assert sustained_recovery(good,0)==(0,35)
+    bad=good.clone();bad[-5:]=1
+    assert sustained_recovery(bad,0)==(None,35)
+    transient=good.clone();transient[:5]=1
+    assert sustained_recovery(transient,0)==(11,35)
+    late=good.clone();late[20]=1
+    assert sustained_recovery(late,0)[0]>20
+
+
+def test_tempered_filter_reduces_stale_evidence_weight():
+    from src.baseline_recent import tempered_belief
+    from src.model import AGE_BINS
+    e=Episode(World(117,'world_change',Scenario()),'bed_recent')
+    e.epoch=20
+    e.observations=[Observation('A:0',0,0,0,1,0,.5,'old'),Observation('A:190',0,190,19,20,1,.5,'new')]
+    p=torch.empty((len(AGE_BINS),4,2,7),device='cuda');p[:,:,0,:]=.1;p[:,:,1,:]=.9
+    class Model: pass
+    model=Model();model.table=torch.stack((1-p,p),dim=-1)
+    b=torch.full((2,7),1/14,device='cuda')
+    short,_=tempered_belief(b,e,model,half_life=4)
+    long,_=tempered_belief(b,e,model,half_life=100)
+    assert float(short[1].sum().item())>float(long[1].sum().item())

@@ -9,7 +9,7 @@ import time
 from dataclasses import replace
 from pathlib import Path
 import torch
-from src.config import REGIMES, Scenario
+from src.config import ALL_METHODS, REGIMES, Scenario
 from src.model import GenerativeModel
 from src.runner import parse_seeds, run_batch, source_hash
 from src.telemetry import Telemetry
@@ -18,6 +18,7 @@ from src.telemetry import Telemetry
 def execute(model, task, phase='development', batch_size=32):
     root=model.root
     config=Scenario(**task.get('config',{}))
+    if set(task['methods'].split(','))-set(ALL_METHODS): raise ValueError('Unknown method')
     arguments={'run_id':task['run_id'],'phase':phase,'seeds':task['seeds'],
                'regimes':task.get('regimes',','.join(REGIMES)),'methods':task['methods'],
                'likelihood_mode':'numeric','batch_episodes':batch_size,'compiled':True,
@@ -75,7 +76,7 @@ def select_development(root,tasks):
             row=json.loads(path.read_text())
             groups.setdefault((row['method'],row['regime']),[]).append(row['post_brier'])
         scores[task['run_id']]={f'{m}:{r}':float(torch.tensor(v,device='cuda').mean().item()) for (m,r),v in groups.items()}
-    baseline=scores['dev_core_v4']
+    baseline=scores['dev_core_v5']
     proposals=[]
     for task in tasks:
         if not task['run_id'].startswith('dev_gate_'): continue
@@ -86,11 +87,19 @@ def select_development(root,tasks):
     proposals.sort(key=lambda x:(x['guard_violation']>0,x['guard_violation'],x['corruption_brier'],x['task']['run_id']))
     filters=[task for task in tasks if task['run_id'].startswith('dev_filter_')]
     filters.sort(key=lambda t:(sum(scores[t['run_id']].values())/len(scores[t['run_id']]),t['bed_threshold']))
+    recent=[task for task in tasks if task['run_id'].startswith('dev_recent_')]
+    recent.sort(key=lambda t:(sum(scores[t['run_id']].values())/len(scores[t['run_id']]),t['config']['bed_half_life']))
+    gates=[]
+    for path in (root/'runs'/proposals[0]['task']['run_id']).glob('*/agent.jsonl.gz'):
+        with gzip.open(path,'rt') as stream:
+            gates.extend(json.loads(line)['trace']['gate'] for line in stream)
+    fixed_gate=float(torch.tensor(gates,device='cuda').mean().item())
     result={'selected_proposal':proposals[0],'selected_filter':filters[0], 'all_proposals':proposals,
+            'selected_recent':recent[0],'fixed_gate':fixed_gate,
             'scores':scores,'selection_time_unix':time.time(),
             'scope':'Development only; no evaluation seeds have been run.'}
     (root/'development/selection.json').write_text(json.dumps(result,indent=2)+'\n')
-    frozen=proposals[0]['task']['config']
+    frozen=dict(proposals[0]['task']['config'],bed_half_life=recent[0]['config']['bed_half_life'],fixed_gate=fixed_gate)
     (root/'configs/frozen_base.json').write_text(json.dumps(Scenario(**frozen).to_dict(),indent=2)+'\n')
     print(json.dumps({'event':'development_selection','proposal':proposals[0],'bed_threshold':filters[0]['bed_threshold']}),flush=True)
 
@@ -107,15 +116,17 @@ def main():
     model=GenerativeModel(root,max_sequences=args.batch_size)
     model.build_likelihood_table('numeric')
     if args.development:
-        tasks=[{'run_id':'dev_core_v4','seeds':'12000:12012','methods':'aggregate,attributed,bed_soft,gate_only'}]
+        tasks=[{'run_id':'dev_core_v5','seeds':'12000:12012','methods':'aggregate,attributed,bed_soft,gate_only'}]
         execute(model,tasks[0],batch_size=args.batch_size)
         kappa=calibrate_gate(root,tasks[0]['run_id'])
         for half in (4,8):
             for weight in (.5,1,2):
-                tasks.append({'run_id':f'dev_gate_h{half}_w{weight:g}','seeds':'12000:12012','methods':'proposed',
+                tasks.append({'run_id':f'dev_gate_v5_h{half}_w{weight:g}','seeds':'12000:12012','methods':'proposed',
                               'config':{'half_life':half,'diagnostic_weight':weight,'gate_threshold':kappa}})
         for threshold in (.02,.1,.3,.7):
-            tasks.append({'run_id':f'dev_filter_{threshold:g}','seeds':'12000:12012','methods':'bed_cost','bed_threshold':threshold})
+            tasks.append({'run_id':f'dev_filter_v5_{threshold:g}','seeds':'12000:12012','methods':'bed_cost','bed_threshold':threshold})
+        for half in (4,8):
+            tasks.append({'run_id':f'dev_recent_v5_h{half}','seeds':'12000:12012','methods':'bed_recent','config':{'bed_half_life':half}})
         (root/'development/schedule.json').write_text(json.dumps(tasks,indent=2)+'\n')
         for task in tasks[1:]: execute(model,task,batch_size=args.batch_size)
         select_development(root,tasks)

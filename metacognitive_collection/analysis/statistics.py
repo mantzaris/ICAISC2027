@@ -1,5 +1,6 @@
 """CUDA-only inference over independent paired worlds."""
 import torch
+from src.metrics import sustained_recovery
 
 DEVICE = 'cuda'
 
@@ -26,9 +27,13 @@ def paired_effect(a,b,seed=7382,alpha=.05):
     sign=torch.randint(2,(20000,len(a)),device=DEVICE,generator=g)*2-1
     perm=((a-b)[None]*sign).mean(1)
     p=(1+(perm.abs()>=mean.abs()).sum())/(len(perm)+1)
+    _,_,joint_boot=mean_interval(torch.stack((a,b),dim=1),seed=seed,alpha=alpha)
+    relative=(joint_boot[:,1]-joint_boot[:,0])/joint_boot[:,1].clamp_min(1e-12)
+    relative_ci=torch.quantile(relative,tensor([alpha/2,1-alpha/2]))
     return {'n':len(a),'difference':mean.item(),'low':interval[0].item(),'high':interval[1].item(),
             'mean_a':a.mean().item(),'mean_b':b.mean().item(),'p_two_sided':p.item(),
-            'relative_reduction':((b.mean()-a.mean())/b.mean().clamp_min(1e-12)).item()}
+            'relative_reduction':((b.mean()-a.mean())/b.mean().clamp_min(1e-12)).item(),
+            'relative_low':relative_ci[0].item(),'relative_high':relative_ci[1].item()}
 
 def holm(p_values):
     p=tensor(p_values)
@@ -38,20 +43,3 @@ def holm(p_values):
     result[order]=adjusted
     return result.tolist()
 
-def sustained_recovery(loss,onset,threshold=.1):
-    """Retrospective final recovery after post-event loss excursions.
-
-    A low-error window has five-epoch mean Brier <= threshold. Require three
-    final consecutive low-error windows, with no later relapse. Never-excursed
-    episodes receive zero; otherwise timing includes the confirmation period.
-    All inputs are evaluator-only. Nonrecoveries remain right censored.
-    """
-    loss=loss if isinstance(loss,torch.Tensor) else tensor(loss)
-    post=loss[onset:]
-    if len(post)<7: return None, max(0,len(post)-1)
-    smooth=post.unfold(0,5,1).mean(-1)
-    bad=torch.nonzero(smooth>threshold).flatten()
-    if not len(bad): return 0,len(post)-1
-    last_bad=int(bad[-1].item())
-    if len(smooth)-1-last_bad<3: return None,len(post)-1
-    return last_bad+7,len(post)-1

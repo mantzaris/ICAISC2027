@@ -15,7 +15,9 @@ import torch
 
 from .acquisition import choose, decision_belief
 from .baseline import filtered_belief
-from .config import METHODS, REGIMES, Scenario
+from .baseline_recent import tempered_belief
+from .config import ALL_METHODS, METHODS, REGIMES, Scenario
+from .metrics import sustained_recovery
 from .memory import memory_record, parse_belief, prompt_messages
 from .model import GenerativeModel
 from .simulator import Episode, World
@@ -43,20 +45,14 @@ def summarize(episode, predictions, errors, invalid, runtime):
     t = torch.arange(len(loss), device="cuda")
     onset = episode.world.onset
     post = (t >= onset) & (t < onset + 24)
-    # Fixed provisional development threshold; must be frozen for evaluation.
-    smooth = loss.unfold(0, 5, 1).mean(-1)
-    qualified = smooth <= 0.1
-    consecutive = qualified.unfold(0, 3, 1).all(-1)
-    endpoints = torch.arange(6, len(loss), device="cuda")
-    recovered = torch.nonzero(consecutive & (endpoints >= onset)).flatten()
-    recovery = int((endpoints[recovered[0]] - onset).item()) if len(recovered) else None
+    recovery,censor = sustained_recovery(loss,onset)
     draws = [r["action"] for r in episode.records]
     diagnostic_times = [i for i, action in enumerate(draws) if action == 3]
     result = {"method": episode.method, "regime": episode.world.regime, "world_seed": episode.world.seed,
               "horizon": len(loss), "event_epoch": onset, "fault_source": episode.world.fault_source,
               "mean_brier": float(loss.mean().item()), "post_brier": float(loss[post].mean().item()) if bool(post.any().item()) else None,
               "pre_brier": float(loss[t < onset].mean().item()), "recovery_time": recovery,
-              "recovered": recovery is not None, "recovery_censor": len(loss) - 1 - onset,
+              "recovered": recovery is not None, "recovery_censor": censor,
               "resources_spent": (episode.initial_resources - episode.resources).tolist(),
               "diagnostic_count": len(diagnostic_times),
               "first_diagnostic_epoch": diagnostic_times[0] if diagnostic_times else None,
@@ -120,7 +116,9 @@ def run_batch(model, specs, config, run_dir, max_epochs, decode_offset, bed_thre
                     parse_error = str(exc)
                     invalid[j] += 1
                 filter_record = None
-                if e.method in ("bed", "bed_cost", "bed_soft") and parse_error is None:
+                if e.method == "bed_recent" and parse_error is None:
+                    belief, filter_record = tempered_belief(belief,e,model,half_life=e.config.bed_half_life)
+                elif e.method in ("bed", "bed_cost", "bed_soft") and parse_error is None:
                     belief, filter_record = filtered_belief(belief, e, model, threshold=bed_threshold,
                                                             soft=e.method == "bed_soft")
                 base_belief = belief
@@ -130,6 +128,7 @@ def run_batch(model, specs, config, run_dir, max_epochs, decode_offset, bed_thre
                 action, trace = choose(e, belief, model.likelihoods(e))
                 if parse_error is not None:
                     action = -1
+                    trace["selection_rule"] = "invalid_output_wait"
                 state_probability = belief[1].sum()
                 truth = e.world.evaluator(epoch)
                 loss = (state_probability - truth["true_state"]).square()
@@ -182,6 +181,7 @@ def main():
     parser.add_argument("--compiled", action="store_true")
     parser.add_argument("--reference-smoke", action="store_true")
     args = parser.parse_args()
+    if set(args.methods.split(','))-set(ALL_METHODS): raise ValueError('Unknown method')
     root = Path(__file__).resolve().parents[1]
     config = Scenario(**json.loads(Path(args.config).read_text())) if args.config else Scenario()
     if args.phase != "development" and not (root / "preregistration.md").exists():

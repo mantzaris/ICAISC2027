@@ -46,11 +46,16 @@ def monitor(episode):
     return residuals, gate
 
 
-ADAPTIVE_METHODS = ("proposed", "no_diagnostic", "no_age", "no_centering", "no_reopen", "no_reserve")
+ADAPTIVE_METHODS = ("proposed", "no_diagnostic", "no_age", "no_centering", "no_reopen", "no_reserve", "fixed_alarm")
+
+
+def control_gate(episode, measured):
+    return torch.as_tensor(episode.config.fixed_gate,device=measured.device) if episode.method == "fixed_alarm" else measured
 
 
 def decision_belief(episode, base):
     _, gate = monitor(episode)
+    gate = control_gate(episode, gate)
     rho = torch.as_tensor(episode.config.support_floor, device=base.device)
     if episode.method in ADAPTIVE_METHODS and episode.method != "no_reopen":
         alarm = ((gate-episode.config.diagnostic_floor)/(1-episode.config.diagnostic_floor)).clamp(0,1)
@@ -65,6 +70,7 @@ def cost_denominator(episode):
                          torch.zeros_like(episode.world.costs))
     if episode.method in ADAPTIVE_METHODS and episode.method != "no_reserve":
         _, gate = monitor(episode)
+        gate = control_gate(episode, gate)
         ratios[:,2] /= gate.clamp_min(1e-6)
     delay = torch.tensor([episode.world.delays[s] + episode.config.jitter / 2 for s in range(4)],
                          device=episode.world.device)
@@ -74,10 +80,11 @@ def cost_denominator(episode):
 def choose(episode, belief, likelihood):
     info = information(belief, likelihood)
     residuals, gate = monitor(episode)
+    used_gate = control_gate(episode, gate)
     denom = cost_denominator(episode)
     method = episode.method
     if method in ADAPTIVE_METHODS or method == "gate_only":
-        weight = 0.0 if method == "no_diagnostic" else episode.config.diagnostic_weight * gate
+        weight = 0.0 if method == "no_diagnostic" else episode.config.diagnostic_weight * used_gate
         score = (info["world"] + weight * info["diagnostic"]) / denom
     elif method == "bed":
         score = info["joint"]
@@ -88,21 +95,25 @@ def choose(episode, belief, likelihood):
     ranked = torch.argsort(score, descending=True, stable=True)
     candidates = ranked[feasible[ranked]]
     action = int(candidates[0].item()) if len(candidates) and float(score[candidates[0]].item()) > 1e-10 else -1
+    selection_rule = "score" if action >= 0 else "wait_no_positive_feasible_gain"
     if method == "fixed":
         # Predeclared cycle, with expensive independent checks every 16 epochs.
         preferred = 3 if episode.epoch % 16 == 8 else (2 if episode.epoch % 10 == 0 else (1 if episode.epoch % 4 == 0 else 0))
         action = preferred if bool(feasible[preferred].item()) else (0 if bool(feasible[0].item()) else -1)
+        selection_rule = "fixed_schedule"
     draw = episode.world.exploration_draw[episode.epoch]
     if episode.config.exploration > 0 and float(draw[0].item()) < episode.config.exploration:
         options = torch.nonzero(feasible).flatten()
         if len(options):
             action = int(options[min(int((draw[1] * len(options)).item()), len(options) - 1)].item())
+            selection_rule = "uniform_exploration"
     objectives = torch.cat((-info["world"][:, None], -info["diagnostic"][:, None], episode.world.costs,
                             torch.tensor(episode.world.delays, device=belief.device)[:, None]), dim=1)
     dominates = (objectives[:, None, :] <= objectives[None, :, :]).all(-1) & (objectives[:, None, :] < objectives[None, :, :]).any(-1)
     nondominated = feasible & ~(dominates & feasible[:, None]).any(dim=0)
     return action, {"world_gain": info["world"].tolist(), "diagnostic_gain": info["diagnostic"].tolist(),
                     "joint_gain": info["joint"].tolist(), "forecast_one": info["predictive"][:, 1].tolist(),
-                    "gate": float(gate.item()), "source_excess_error": residuals.tolist(),
+                    "gate": float(gate.item()), "control_gate": float(used_gate.item()),
+                    "selection_rule": selection_rule, "source_excess_error": residuals.tolist(),
                     "cost_denominator": denom.tolist(), "score": score.tolist(),
                     "feasible": feasible.tolist(), "nondominated": nondominated.tolist()}

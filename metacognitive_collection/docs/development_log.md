@@ -30,6 +30,10 @@ The factored-interface pilot (`dev_pilot_v3`) produced more discriminating forec
 
 The final benchmark balances the hidden initial state by seed parity while consuming the old initialization draw to preserve subsequent disturbance streams. Source identity is balanced by seed modulo three. The planned main count is therefore 42 worlds per regime (a multiple of six). Provenance permutations use a separate SHA-256-derived shift rather than the fault-source modulo. Episode scheduling is shuffled with a fixed orchestration seed. These choices are fixed before the full development suite and held-out evaluation.
 
+The v4 development suite was stopped after an audit identified a format artifact: many invalid updates cited four real received observations, exceeding the declared maximum of three. The grammar now enforces the three-item limit directly (without restoring the slow bounded-string rule). This prevents citation-count failures rather than selectively repairing outcomes. All v4 artifacts are retained and excluded from final performance estimates. The v5 suite reruns the same development seeds and integrates the previously specified recency-tempered comparator and fixed-alarm control. No held-out seed was opened.
+
+Recovery reporting was prospectively clarified as retrospective final sustained recovery within a common 36-epoch post-event follow-up: five-epoch mean Brier <=0.1 for three consecutive windows, with no later relapse. Episodes without a post-event excursion receive zero; persistent failures are censored. The primary endpoint remains mean Brier over the first 24 post-event epochs.
+
 ## Prior-method scope
 
 The pinned BED-LLM source is revision `476d6df917d7b91ad8869667192b06a2e0f22b80` (MIT). The sensor benchmark changes its action space, hypothesis vocabulary, timing, and noisy-answer filtering. Results will be labeled a domain adaptation. A soft-likelihood update is an additional stronger sensitivity comparator, not attributed to the BED-LLM authors. The main matched fixed-joint arm independently isolates the proposed acquisition equation.

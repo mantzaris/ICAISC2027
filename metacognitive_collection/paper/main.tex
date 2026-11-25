@@ -1,0 +1,113 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\clip}{\operatorname{clip}}
+\begin{document}
+\title{Forecast-Error Attribution for Budgeted Generative Collection under Sensor Drift}
+\titlerunning{Forecast-Error Attribution for Generative Collection}
+\author{Anonymous submission}
+\authorrunning{Anonymous submission}
+\institute{Anonymous institution}
+\maketitle
+\begin{abstract}
+\input{abstract_text.tex}
+\keywords{Generative agents \and Metacognition \and Active sensing \and Experimental design \and Distribution shift}
+\end{abstract}
+
+\section{Introduction}
+A failed prediction does not identify its cause. A fast source may be drifting, or it may be the first reliable observer of a genuine change while slower sources still describe the past. A collection agent must decide which explanation to investigate while preserving bandwidth, energy, and access to expensive independent checks. This distinction matters for multi-domain collection orchestration, where current requirements emphasize adaptation without offline retraining and reproducible accounts of chosen and rejected options~\cite{amcom}.
+
+We study a bounded version of this problem using synthetic environmental reports. A frozen generative model produces a state forecast, competing explanations, and a revised account of the received evidence. Its own sensor forecasts are committed before readings arrive. An executable controller then uses these errors to value additional observations. The research question is whether source attribution and error-dependent collection improve recovery from faulty reports without suppressing genuine changes.
+
+There are two reasons that adding a verbal reflection is insufficient. First, a generated explanation can be plausible while its probability assignment is poor. Second, even an internally consistent acquisition score can stop checking a model once its beliefs become concentrated. An independent measurement also has little future value if its budget was exhausted earlier. We therefore separate generated beliefs, measured feedback, hard constraints, and the deterministic selection rule.
+
+The contributions are a paired asynchronous benchmark that separates environmental change from source failure; a resource-constrained acquisition rule that combines attributed forecast errors, reopening of alternative explanations, and reservation of active checks; and a controlled comparison with adaptations of BED-LLM~\cite{bedllm}, memory controls, and component ablations. The experiments test the utility of this combination. They do not establish the first generative experimental designer or an operational intelligence capability.
+
+\section{Related Work}
+Information-based diagnostic test selection predates language models. Liu et al.~\cite{diagnosis} formulate probe and test selection using mutual information and discuss the role of action cost. BED-LLM~\cite{bedllm} supplies hypotheses and response probabilities from an LLM, filters candidates against observed history, and maximizes full expected information gain (EIG). We retain that acquisition principle and explicitly subtract conditional outcome entropy; a noisy source does not become valuable merely because its outcomes are unpredictable.
+
+Reflexion~\cite{reflexion} motivates feedback retained in context without changing model weights. Our prose control presents the same scored forecasts as the structured ledger. It is a memory-format comparison, not a reproduction of the full Reflexion system. Work on intrinsic self-correction~\cite{selfcorrect} motivates using subsequent external readings as feedback rather than accepting the model's own certainty as evidence.
+
+Bayesian Model Discovery~\cite{bmd} already combines generated model families, numerical evaluation, residual feedback, and joint information gain. Our distinction is narrower: source attribution under asynchronous faults and genuine changes, with fixed sensing budgets and an auditable action calculation. LLM elicitation for active feature acquisition~\cite{elicitation} likewise separates the information supplied by a language model from numerical acquisition decisions. Finally, work on adaptive experimentation~\cite{hiddenerror} shows that informative parameter learning can leave model errors untested and reports mixed empirical gains from corrective policies. These precedents motivate explicit probing controls, a stronger likelihood-based comparator, and tests that violate the diagnostic-independence assumption.
+
+\section{Method}
+\subsection{Generated Beliefs and Committed Feedback}
+Let $D_t$ contain only reports received by epoch $t$, their source and acquisition/arrival times, and previously committed forecasts. The latent state is $Z\in\{0,1\}$. The explanation $H$ ranges over nominal operation, genuine change, four single-source faults, and an unresolved case. A frozen Qwen3-8B model~\cite{qwen} generates $p_t(Z=1)$, explanation weights conditional on each state, a short revision, and evidence identifiers. Normalizing the two conditional rows yields $b_t(z,h)=p_t(z)b_t(h\mid z)$. A zero conditional row uses a uniform distribution; an invalid state probability, weight vector, or evidence identifier triggers the declared fallback.
+
+The factored interface was selected during development after direct joint-weight generation produced weak state discrimination. A separate, fixed counterfactual elicitation supplies $L_t(y\mid z,h,a)$ for binary report $y$ and request $a$, indexed by source and sample age. It uses public nominal source descriptions and hypothetical causes, never the hidden intervention schedule. Numerical elicitation replaced an unsuccessful token-logit interface during development; both failed interfaces are retained in the artifact record. Neither model-generated probability interface is assumed calibrated merely because it is normalized.
+
+Every request commits $q_i=P(Y_i=1)$ before its reading is revealed, pays all applicable costs, and queues metadata. Missing reports are not treated as zero. A source/acquisition pair cannot be requested twice. Generated beliefs refresh every four collection epochs; arrivals, feedback, and acquisition scores update each epoch. All methods share this cadence, with a period-one sensitivity. Model weights remain fixed throughout.
+
+The common raw history is the union of the latest 16 received records and the last four nonmissing records per source. Thus error summaries do not reveal measurements unavailable to the raw-history control. The attributed ledger reports per-source signed error, Brier error, count, and acquisition timing. The aggregate control pools the same records, the prose control changes their serialization, and the shuffled control permutes their source labels. Raw measurements remain correctly labeled in all these arms.
+
+\subsection{A Received-Error Monitor}
+For source $s$, let $R_s(t)$ contain its four most recently received nonmissing reports, and let $\tau_i$ denote acquisition time in decision epochs. Define
+\begin{align}
+w_{i,t}&=2^{-(t-\tau_i)/h_{1/2}},\qquad
+r_{s,t}=\left[\frac{\sum_{i\in R_s(t)}w_{i,t}\{(y_i-q_i)^2-q_i(1-q_i)\}}
+{\nu+\sum_{i\in R_s(t)}w_{i,t}}\right]_+,\label{eq:monitor}\\
+g_t&=\eta+(1-\eta)\clip\!\left(\frac{\max_s r_{s,t}-\kappa}{1-\kappa},0,1\right).\label{eq:gate}
+\end{align}
+Here $\nu=1$ shrinks sparse evidence and $\eta=0.1$ is a diagnostic-weight floor. The nominal development arm sets $\kappa$; the half-life is selected before evaluation. Subtracting $q_i(1-q_i)$ centers each residual in conditional expectation when its forecast is correct. Clipping, maximization, and adaptive selection do not preserve a calibrated null distribution. The monitor is therefore a control signal, not a source-health test. In particular, it is identically zero for $q_i=0.5$, and a real environmental change can activate it. Decay means that old evidence is weaker, not that a source has recovered.
+
+\subsection{Reopening Alternatives and Reserving Diagnostic Capacity}
+All arms mix their constructed belief with a fixed uniform support floor $\epsilon=0.02$. This prevents exact point masses from making every acquisition gain zero. The proposed method increases this mixture after unexpected errors:
+\begin{align}
+v_t&=(g_t-\eta)/(1-\eta), &
+\rho_t&=\epsilon+(1-\epsilon)\rho_{\max}v_t, &
+\widetilde b_t&=(1-\rho_t)b_t+\rho_t u,\label{eq:reopen}
+\end{align}
+where $u(z,h)=1/14$ and $\rho_{\max}=0.4$. The mixture is formed from the base belief each epoch, without compounding. It is a deliberate robustness adjustment, not a calibrated posterior. Both reported forecasts and acquisition scores use the same normalized joint distribution,
+\begin{equation}
+p_t(z,h,y\mid a,D_t)=\widetilde b_t(z,h)L_t(y\mid z,h,a).
+\end{equation}
+Finite sums on the GPU give the established EIG identity
+\begin{equation}
+I_t(Z,H;Y_a)=\mathcal H_t(Y_a)-\E_{Z,H}\mathcal H_t(Y_a\mid Z,H)
+=I_t(Z;Y_a)+I_t(H;Y_a\mid Z).\label{eq:eig}
+\end{equation}
+The proposed domain-specific acquisition rule is
+\begin{equation}
+S_t(a)=\frac{I_t(Z;Y_a)+\lambda g_t I_t(H;Y_a\mid Z)}
+{1+e_a/R_t^E+b_a/R_t^B+m_a/(R_t^A g_t)+\delta_a/(T-t)},
+\qquad a_t=\arg\max_{a\in\mathcal F_t}S_t(a).\label{eq:reserve}
+\end{equation}
+The costs $e_a,b_a,m_a$ consume separate energy, bandwidth, and active-measurement allowances $R_t^E,R_t^B,R_t^A$. Expected arrival delay is $\delta_a$, and $T$ is the horizon. The feasible set $\mathcal F_t$ enforces every cap, sample availability, and arrival before the horizon. A positive cost with zero remaining resource is infeasible; a zero-cost/zero-resource ratio is defined as zero. The agent waits if no feasible action has positive gain. Ties favor lower energy, then the declared action order, which also respects delay here.
+
+At the quiet gate floor, the active-resource ratio is multiplied by ten. Unexpected errors relax this reserve while reopening alternatives and increasing the weight on diagnosis. Holding the belief and other costs fixed, write $S(g)=(W+\lambda g D)/(c+M/g)$, where $W,D,M\geq0$ and $c>0$. Then
+\begin{equation}
+\frac{\partial S}{\partial g}=
+\frac{WM+\lambda Dc g^2+2\lambda DMg}{(cg+M)^2}\geq0.
+\end{equation}
+This local property explains the reserve mechanism; it does not prove a ranking improvement when beliefs also change. Uniform mixtures, EIG, and diagnostic probing are established ingredients. The proposed contribution is their received-error-dependent combination and its measured behavior.
+
+The original \emph{gate-only} rule uses the numerator of Eq.~\eqref{eq:reserve}, a fixed support mixture, and $m_a/R_t^A$ in the denominator. The fixed-joint attributed control instead uses Eq.~\eqref{eq:eig} with that ordinary denominator. Component ablations remove reopening, reservation, conditional diagnostic information, age decay, or noise centering. All retain the same hard budgets. A positive gate floor alone cannot guarantee coverage or correct a missing hypothesis family.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{fig01_method.pdf}
+\caption{The collection loop and its information boundary. Generated beliefs, observed errors, and computed action scores are distinct. Forecasts precede arrivals; hidden state and interventions remain evaluator-only. The recorded example shows selected, feasible alternative, and infeasible options with numeric reasons.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Prior-Method Adaptations and Replay}
+The BED-LLM adaptations use jointly generated positive-weight candidates, history-compatibility filtering, uniform mass over retained candidates, and full EIG. They enumerate the small sensor menu instead of generating questions. One uses ordinary EIG ranking and one the common resource denominator. No attributed ledger is supplied. The probability interface, raw history, source descriptions, and feasibility mask are shared. A conservative unresolved-state mixture is explicitly recorded when filtering empties the candidate pool. The noisy-domain filter threshold is selected during development.
+
+These are domain adaptations, not reproductions of the authors' original benchmark scores. The pinned upstream MIT implementation is commit \texttt{476d6df}. Its information calculations agree with our CUDA implementation on four constructed cases to $10^{-6}$ nats. A limited native animal-question smoke check exercises local likelihood elicitation and filtering; it is not the full upstream benchmark. Stronger soft-likelihood comparisons and the complete adaptation checklist are included in the artifacts.
+
+Every action record preserves generated text, prompt checksum, base and decision beliefs, the support mixture, forecasts, residuals, gate, component gains, costs, feasibility, and nondominated alternatives. Replay recomputes the numeric selection from these records. This supports a reproducible account of the implemented choice, not a claim that every generated sentence explains the model's internal reasoning.
+
+\section{Benchmark and Evaluation Protocol}
+\input{protocol_text.tex}
+\section{Results}
+\input{results_text.tex}
+\section{Discussion and Limitations}
+\input{discussion_text.tex}
+\section{Conclusion}
+\input{conclusion_text.tex}
+\bibliographystyle{template/splncs04}
+\bibliography{references}
+\end{document}

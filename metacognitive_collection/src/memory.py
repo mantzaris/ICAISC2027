@@ -39,7 +39,7 @@ SCHEMA = {
         "state_one_percent": {"type": "integer"},
         "weights": {"type": "array", "items": {"type": "integer"}, "minItems": 14, "maxItems": 14},
         "revision": {"type": "string"},
-        "evidence": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
     },
     "required": ["state_one_percent", "weights", "revision", "evidence"], "additionalProperties": False,
 }
@@ -58,7 +58,7 @@ def memory_record(episode):
                           "brier": round(float((y - q).square().mean().item()), 3),
                           "last_acquisition_epoch": rows[-1].acquisition_tick / episode.config.tick_scale})
     method = episode.method
-    if method in ("raw", "fixed", "bed", "bed_cost", "bed_soft"):
+    if method in ("raw", "fixed", "bed", "bed_cost", "bed_soft", "bed_recent"):
         return {"explicit_error_summary": "not supplied"}
     if method == "aggregate":
         rows = [o for s in range(4) for o in [x for x in episode.observations if x.source == s and x.value is not None][-episode.config.per_source_memory:]]
@@ -104,7 +104,9 @@ def parse_belief(text, episode):
     w = conditional * torch.tensor([1-p/100, p/100], device=episode.world.device)[:, None]
     known_ids = {o.observation_id for o in episode.observations}
     evidence = raw.get("evidence", [])
-    if len(evidence) > 3 or any(e not in known_ids for e in evidence):
+    if len(evidence) > 3:
+        raise ValueError("Too many evidence citations")
+    if any(e not in known_ids for e in evidence):
         raise ValueError("Generated evidence ID does not refer to received data")
     revision = str(raw["revision"])
     if len(revision) > 180:
