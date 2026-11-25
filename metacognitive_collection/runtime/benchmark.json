@@ -1,0 +1,170 @@
+{
+  "model_load_seconds": 86.44394253194332,
+  "likelihood_seconds": 38.751514167990535,
+  "warm_seconds": 65.19467495696153,
+  "warm_outputs": [
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No source faults or world changes can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 90,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received. State 0 and state 1 are equally likely.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 79,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received to revise previous state. State 0 and 1 are equally likely.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 82,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No source faults or world changes can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 90,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received. Initial belief is equal likelihood of normal and anomalous state. No competing explanations can be inferred from lack of data.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 91,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received. State 0 and state 1 are equally likely.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 79,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received. State 0 and state 1 are equally likely. No competing explanations can be inferred from the absence of data.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 91,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No sources have reported any readings, so no competing explanations can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 95,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 65.1921445990447,
+      "batch_size": 8
+    }
+  ],
+  "batch": [
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No sources have reported any readings, so no competing explanations can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 95,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received. Initial state distribution remains equal between nominal and anomalous.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 79,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received to revise prior state. State 0 and 1 remain equally likely.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 82,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No sources have reported any readings, so no fault or world change can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 97,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received. State 0 and state 1 are equally likely. No competing explanations can be inferred from the absence of data.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 91,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No sources have reported any readings, so no fault or world change can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 97,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received to revise prior state. State 0 and state 1 are equally likely.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 83,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    },
+    {
+      "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so both nominal and anomalous states are equally likely. No sources have reported any readings, so no fault or world change can be inferred.\", \"evidence\": []}",
+      "finish_reason": "stop",
+      "prompt_tokens": 532,
+      "output_tokens": 96,
+      "prompt_sha256": "086863f7df0a1f721fcf4b93d8c7f67f38508b9747946f9545fb5177f006a089",
+      "batch_seconds": 74.42501974699553,
+      "batch_size": 8,
+      "valid": true,
+      "probability_state_one": 0.5
+    }
+  ],
+  "elapsed_total": 226.59691963193472
+}

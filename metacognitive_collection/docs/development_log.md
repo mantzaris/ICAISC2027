@@ -1,0 +1,29 @@
+# Development decisions
+
+These entries precede held-out evaluation. Failed development artifacts are retained.
+
+## Runtime and information boundary
+
+The local Qwen3-8B revision is pinned in `runtime/model_manifest.json`; model weights remain frozen. The RTX PRO 4500 runs model inference, potential-outcome generation, acquisition calculations, and statistical reductions. CPU work handles strings, files, orchestration, reference checks, and plotting.
+
+Ten initial CUDA checks passed. They cover full information gain (including conditional entropy), the chain rule, paired worlds, forecast commitment, observation timing, resource caps, monitor limiting cases, evidence citations, and equal raw-history availability. Additional development fixes make action feasibility depend on the declared worst-case delay rather than the unrealized jitter draw. Summaries use the same received observations exposed in raw history, including when missing samples occur.
+
+The first eager-inference benchmark produced four valid outputs in eight trials. Invalid completions repeated whitespace until their token limit. This is an implementation failure, not a research result. Compact constrained JSON and compiled GPU execution are being benchmarked. All subsequent prompts and decoding settings will be frozen before evaluation.
+
+Profiling isolated a second problem to the bounded JSON grammar. Ordinary generation took 2.23 seconds for 1,536 output tokens, while the original schema took over a minute. A simpler structural schema, followed by the same strict value/length/citation validation, reduced a 16-response sampled batch to 1.63 seconds for 1,025 tokens. The prompt now explicitly names the JSON keys and requests a revision under 120 characters; the validator still enforces 14 integer weights in [0,100], positive total mass, a 180-character maximum, and at most three real observation IDs.
+
+Before observing any complete pilot outcomes, the primary architecture was set to two timescales: a new generated belief every four decision epochs, with observation arrivals, committed forecasts, resource checks, and acquisition scores updated every epoch. This models expensive generative reasoning over faster collection streams and makes the study tractable on one GPU. Every arm shares this cadence; BED compatibility filtering can update between generation calls. The period-one sensitivity will test dependence on this choice. This is a prospective refinement of the original every-epoch generation plan, not an outcome-selected optimization.
+
+## Probability interface
+
+The first binary-token likelihood table did not reproduce stated nominal sensor probabilities. For example, a source described as 88% accurate received P(reading=1 | state=1)=0.00091. Both token logits were present; this was a semantic/calibration failure, not missing log probabilities. The original table is retained. Explicit numeric probability elicitation will be assessed against the public nominal sensor description on development data. If adopted, it will be a declared change to the planned primary interface, shared by every method, with token-logit results retained as a calibration diagnostic. No hidden evaluation outcomes will be used to construct the table.
+
+The first numeric prompt also failed a nominal check: it returned accuracy for both state labels. A revised prompt spells out both nominal conditional probabilities and asks specifically for report=1. A semantic smoke test and native animal-question check accompany this revision. Original probability tables are retained under their distinct prompt hashes.
+
+## Prior-method scope
+
+The pinned BED-LLM source is revision `476d6df917d7b91ad8869667192b06a2e0f22b80` (MIT). The sensor benchmark changes its action space, hypothesis vocabulary, timing, and noisy-answer filtering. Results will be labeled a domain adaptation. A soft-likelihood update is an additional stronger sensitivity comparator, not attributed to the BED-LLM authors. The main matched fixed-joint arm independently isolates the proposed acquisition equation.
+
+## Diagnostic-dependence implementation
+
+Before any stress runs, the shared disturbance was corrected to reuse the affected routine source's latent corruption draw for D, with the declared mixing probability. D retains its own nominal observation noise. Correlation is indexed by acquisition tick; asynchronous samples need not share the same disturbance. This stress tests a violation of the agent's stated independence model.
