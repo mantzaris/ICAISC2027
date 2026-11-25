@@ -127,6 +127,7 @@ def extract_run(root,run_id,condition=None):
     telemetry=[]
     if (folder/'telemetry.jsonl').exists():
         telemetry=[json.loads(s) for s in (folder/'telemetry.jsonl').read_text().splitlines()]
+        hashes[str((folder/'telemetry.jsonl').relative_to(root))]=hashlib.sha256((folder/'telemetry.jsonl').read_bytes()).hexdigest()
     energy=None
     if len(telemetry)>1:
         energy=torch.trapezoid(tensor([s['watts'] for s in telemetry]),tensor([s['unix'] for s in telemetry])).item()
@@ -152,6 +153,8 @@ def main():
         pd.DataFrame(rows).to_parquet(output/f'{name}.parquet',index=False)
     (output/'audit_manifest.json').write_text(json.dumps(audits,indent=2)+'\n')
     checks={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in output.glob('*.parquet')}
+    probe=output/'same_history_probes.jsonl.gz'
+    if probe.exists(): checks[probe.name]=hashlib.sha256(probe.read_bytes()).hexdigest()
     (output/'checksums.json').write_text(json.dumps(checks,indent=2)+'\n')
 
 if __name__=='__main__': main()

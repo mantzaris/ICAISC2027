@@ -1,8 +1,11 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\clip}{\operatorname{clip}}
 \newif\ifanonymous
 \anonymoustrue
 \begin{document}
@@ -10,6 +13,51 @@
 \titlerunning{Supplement: Generative Collection}
 \input{authors.tex}
 \maketitle
+\section{Reserve Controller Specification}
+The monitor residuals $r_{s,t}$ are defined in the main paper. The alternative controller uses
+\begin{equation}
+g_t=\eta+(1-\eta)\clip\!\left(\frac{\max_s r_{s,t}-\kappa}{1-\kappa},0,1\right),
+\end{equation}
+with $\eta=0.1$ and the development threshold $\kappa=0.46351117$. The selected diagnostic weight is $\lambda=1$.
+All arms mix their constructed belief with a fixed uniform support floor $\epsilon=0.02$. This prevents exact point masses from making every acquisition gain zero. The reserve controller increases this mixture after unexpected errors:
+\begin{align}
+v_t&=(g_t-\eta)/(1-\eta),\qquad
+\rho_t=\epsilon+(1-\epsilon)\rho_{\max}v_t,\\
+\widetilde b_t&=(1-\rho_t)b_t+\rho_t u,\label{eq:reopen}
+\end{align}
+where $u(z,h)=1/14$ and $\rho_{\max}=0.4$. The mixture is formed from the base belief each epoch, without compounding. It is a deliberate robustness adjustment, not a calibrated posterior. Both reported forecasts and acquisition scores use the same normalized joint distribution,
+\begin{equation}
+p_t(z,h,y\mid a,D_t)=\widetilde b_t(z,h)L_t(y\mid z,h,a).
+\end{equation}
+Finite sums on the GPU give the established EIG identity
+\begin{equation}
+I_t(Z,H;Y_a)=\mathcal H_t(Y_a)-\E_{Z,H}\mathcal H_t(Y_a\mid Z,H)
+=I_t(Z;Y_a)+I_t(H;Y_a\mid Z).\label{eq:eig}
+\end{equation}
+The reserve acquisition rule is
+\begin{align}
+S_t(a)&=\frac{I_t(Z;Y_a)+\lambda g_t I_t(H;Y_a\mid Z)}
+{1+e_a/R_t^E+b_a/R_t^B+m_a/(R_t^A g_t)+\delta_a/(T-t)},\label{eq:reserve}\\
+a_t&=\arg\max_{a\in\mathcal F_t}S_t(a).
+\end{align}
+The costs $e_a,b_a,m_a$ consume separate energy, bandwidth, and active-measurement allowances $R_t^E,R_t^B,R_t^A$. Expected arrival delay is $\delta_a$, and $T$ is the horizon. The feasible set $\mathcal F_t$ enforces every cap, sample availability, and arrival before the horizon. A positive cost with zero remaining resource is infeasible; a zero-cost/zero-resource ratio is defined as zero. The agent waits if no feasible action has positive gain. Ties favor lower energy, then the declared action order, which also respects delay here.
+
+At the quiet gate floor, the active-resource ratio is multiplied by ten. Unexpected errors relax this reserve while reopening alternatives and increasing the weight on diagnosis. Holding the belief and other costs fixed, write $S(g)=(W+\lambda g D)/(c+M/g)$, where $W,D,M\geq0$ and $c>0$. Then
+\begin{equation}
+\frac{\partial S}{\partial g}=
+\frac{WM+\lambda Dc g^2+2\lambda DMg}{(cg+M)^2}\geq0.
+\end{equation}
+This local property explains the reserve mechanism; it does not prove a ranking improvement when beliefs also change. Uniform mixtures, EIG, and diagnostic probing are established ingredients. We evaluate their received-error-dependent combination.
+
+The original \emph{gate-only} rule uses the numerator of Eq.~\eqref{eq:reserve}, a fixed support mixture, and $m_a/R_t^A$ in the denominator. The fixed-joint attributed control instead uses Eq.~\eqref{eq:eig} with that ordinary denominator. Component ablations remove reopening, reservation, conditional diagnostic information, age decay, or noise centering. A constant-alarm control fixes the gate at its development mean to test whether error-dependent timing matters. All retain the same hard budgets. A positive gate floor alone cannot guarantee coverage or correct a missing hypothesis family.
+
+\section{Unselected Development Option}
+The development grid also tested common-error shortening of the temporal half-life:
+\begin{equation}
+\omega_{i,t}=\frac{2^{-(t-\tau_i)(1+\gamma c_t)/h_B}}{1+\beta d_{s_i,t}}.
+\end{equation}
+The five settings were $(\beta,\gamma)=(0,4),(2,0),(2,4),(6,0),(6,4)$, alongside BED recent. Selection minimized corrupted-world error subject to stable and genuine-change mean guards against the concurrent reference. The selected $(6,0)$ retains a fixed half-life; therefore the main equation presents that active configuration directly. The full development grid is retained, and no held-out outcome chooses between these settings. The no-common ablation sets $c_t=0$ before computing both source attenuation and any shortening, rather than merely setting the already-zero $\gamma$ to zero.
+
 \section{Complete Primary Comparison}
 All thirteen primary arms are reported below. Each cell averages 42 independent worlds over the first 24 post-event epochs; stable episodes use their pseudo-boundary. The corruption comparisons pair worlds, not timesteps. The companion CSV tables contain confidence intervals and all secondary outcomes.
 \begin{table}[h]

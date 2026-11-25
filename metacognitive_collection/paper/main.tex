@@ -1,5 +1,6 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}}
@@ -38,7 +39,7 @@ Power-likelihood updates~\cite{generalbayes} and adaptive forgetting~\cite{forge
 
 \section{Method}
 \subsection{Generated Beliefs and Committed Feedback}
-Let $D_t$ contain only reports received by epoch $t$, their source and acquisition/arrival times, and previously committed forecasts. The latent state is $Z\in\{0,1\}$. The explanation $H$ ranges over nominal operation, genuine change, four single-source faults, and an unresolved case. A frozen Qwen3-8B model~\cite{qwen} generates $p_t(Z=1)$, explanation weights conditional on each state, a short revision, and evidence identifiers. Normalizing the two conditional rows yields $b_t(z,h)=p_t(z)b_t(h\mid z)$. Direct-prediction arms use this joint belief; BED arms use its positive support to construct the history-based beliefs below. A zero conditional row uses a uniform distribution; an invalid state probability, weight vector, or evidence identifier triggers the declared fallback.
+Let $D_t$ contain the retained reports received by epoch $t$, their source and acquisition/arrival times, and previously committed forecasts. The latent state is $Z\in\{0,1\}$. The explanation $H$ ranges over nominal operation, genuine change, four single-source faults, and an unresolved case. A frozen Qwen3-8B model~\cite{qwen} generates $p_t(Z=1)$, explanation weights conditional on each state, a short revision, and evidence identifiers. Normalizing the two conditional rows yields $b_t(z,h)=p_t(z)b_t(h\mid z)$. Direct-prediction arms use this joint belief; BED arms use its positive support to construct the history-based beliefs below. A zero conditional row uses a uniform distribution; an invalid state probability, weight vector, or evidence identifier triggers the declared fallback.
 
 The factored interface was selected during development after direct joint-weight generation produced weak state discrimination. A separate, fixed counterfactual elicitation supplies $L_t(y\mid z,h,a)$ for binary report $y$ and request $a$, indexed by source and sample age. It uses public nominal source descriptions and hypothetical causes, never the hidden intervention schedule. Numerical elicitation replaced an unsuccessful token-logit interface during development; both failed interfaces are retained in the artifact record. Neither model-generated probability interface is assumed calibrated merely because it is normalized.
 
@@ -47,66 +48,46 @@ Every request commits $q_i=P(Y_i=1)$ before its reading is revealed, pays all ap
 The common raw history is the union of the latest 16 received records and the last four nonmissing records per source. Thus error summaries do not reveal measurements unavailable to the raw-history control. The attributed ledger reports per-source signed error, Brier error, count, and acquisition timing. The aggregate control pools the same records, the prose control changes their serialization, and the shuffled control permutes their source labels. Raw measurements remain correctly labeled in all these arms.
 
 \subsection{A Received-Error Monitor}
-For source $s$, let $R_s(t)$ contain its four most recently received nonmissing reports, and let $\tau_i$ denote acquisition time in decision epochs. Define
-\begin{align}
-w_{i,t}&=2^{-(t-\tau_i)/h_{1/2}},\qquad
-r_{s,t}=\left[\frac{\sum_{i\in R_s(t)}w_{i,t}\{(y_i-q_i)^2-q_i(1-q_i)\}}
-{\nu+\sum_{i\in R_s(t)}w_{i,t}}\right]_+,\label{eq:monitor}\\
-g_t&=\eta+(1-\eta)\clip\!\left(\frac{\max_s r_{s,t}-\kappa}{1-\kappa},0,1\right).\label{eq:gate}
-\end{align}
-Here $\nu=1$ shrinks sparse evidence and $\eta=0.1$ is a diagnostic-weight floor. The nominal development arm sets $\kappa$; the half-life is selected before evaluation. Subtracting $q_i(1-q_i)$ centers each residual in conditional expectation when its forecast is correct. Clipping, maximization, and adaptive selection do not preserve a calibrated null distribution. The monitor is therefore a control signal, not a source-health test. In particular, it is identically zero for $q_i=0.5$, and a real environmental change can activate it. Decay means that old evidence is weaker, not that a source has recovered.
-
-\subsection{Alternative: Reopening Beliefs and Reserving Checks}
-All arms mix their constructed belief with a fixed uniform support floor $\epsilon=0.02$. This prevents exact point masses from making every acquisition gain zero. The reserve controller increases this mixture after unexpected errors:
-\begin{align}
-v_t&=(g_t-\eta)/(1-\eta), &
-\rho_t&=\epsilon+(1-\epsilon)\rho_{\max}v_t, &
-\widetilde b_t&=(1-\rho_t)b_t+\rho_t u,\label{eq:reopen}
-\end{align}
-where $u(z,h)=1/14$ and $\rho_{\max}=0.4$. The mixture is formed from the base belief each epoch, without compounding. It is a deliberate robustness adjustment, not a calibrated posterior. Both reported forecasts and acquisition scores use the same normalized joint distribution,
+For source $s$, let $R_s(t)$ contain its four most recently received nonmissing reports, and let $\tau_i$ denote acquisition time in decision epochs. With $w_{i,t}=2^{-(t-\tau_i)/h_{1/2}}$, define
 \begin{equation}
-p_t(z,h,y\mid a,D_t)=\widetilde b_t(z,h)L_t(y\mid z,h,a).
+r_{s,t}=\left[\frac{\sum_{i\in R_s(t)}w_{i,t}\{(y_i-q_i)^2-q_i(1-q_i)\}}
+{\nu+\sum_{i\in R_s(t)}w_{i,t}}\right]_+ .\label{eq:monitor}
 \end{equation}
-Finite sums on the GPU give the established EIG identity
+Here $\nu=1$ shrinks sparse evidence; the selected half-life is eight epochs. Subtracting $q_i(1-q_i)$ centers each residual in conditional expectation when its forecast is correct. Clipping, maximization, and adaptive selection do not preserve a calibrated null distribution. The monitor is therefore a control signal, not a source-health test. In particular, it is identically zero for $q_i=0.5$, and a real environmental change can activate it. Decay means that old evidence is weaker, not that a source has recovered.
+
+\subsection{Feedback-Tempered Generative Evidence}
+Development exposed a limitation of the reserve controller: its gate remained near its floor, and the temporal BED comparator was stronger on corrupted worlds. We therefore also test feedback in the evidence update, retaining both controllers in evaluation. Let $\mathcal C_t$ denote the positive-support generated candidates used by BED recent, and write $L_{i,t}(z,h)=L_t(y_i\mid z,h,s_i,t-\tau_i)$. From the same received-error residuals, define
+\begin{align}
+c_t&=\operatorname{median}(r_{A,t},r_{B,t},r_{C,t}),\qquad
+d_{s,t}=[r_{s,t}-c_t]_+,\\
+\omega_{i,t}&=\frac{2^{-(t-\tau_i)/h_B}}{1+\beta d_{s_i,t}},\label{eq:feedbackweight}\\
+b_t^{\mathrm{FB}}(z,h)&\propto\mathbf 1\{(z,h)\in\mathcal C_t\}
+\exp\!\left\{\sum_{i\in D_t}\omega_{i,t}\log L_{i,t}(z,h)\right\}.\label{eq:feedback}
+\end{align}
+Isolated discrepancies attenuate a source's likelihood power; subtracting common error protects coordinated surprises from that penalty. This is a continuous use of forecast feedback, without the high-quantile gate. The method retains BED recent's raw prompt, candidate construction, likelihood table, four-epoch half-life, support floor, and cost-normalized joint EIG. Hence their difference isolates the numerical feedback update, rather than an additional prose reflection or inference call.
+
+At $\beta=0$, Eq.~\eqref{eq:feedback} recovers BED recent. A single positive source residual reduces only its evidence weight; equal residuals preserve ordinary temporal weights. Development selects $\beta=6$ with a fixed half-life; an optional common-error shortening was also evaluated and is documented in the supplement. Ablations remove source attenuation ($\beta=0$), common-error centering ($c_t=0$), or correct residual-source links. The specific combination in Eq.~\eqref{eq:feedbackweight} is the domain proposal, not a new theory of generalized Bayes. With four retained readings per source and $\nu=1$, $0\le r_{s,t}\le4/5$. Thus the selected source attenuation factor lies in $[1/5.8,1]$: it weakens evidence without assigning it zero weight. Generated candidate omission remains possible. We recompute data-dependent weights over retained history and claim no order-invariance or posterior-calibration guarantee. Two faulty sources can masquerade as a common change, and unobserved sources cannot provide corroboration.
+
+\subsection{Constrained Information Acquisition and Controls}
+The default support mixture is $\widetilde b_t=0.98b_t+0.02u$, where $u(z,h)=1/14$, before forecasting or scoring requests. This prevents exact point masses from making every information gain zero. The mixture is applied to the unregularized base belief each epoch, without compounding. Under $p_t(z,h,y\mid a,D_t)=\widetilde b_t(z,h)L_t(y\mid z,h,a)$, CUDA sums compute
 \begin{equation}
 I_t(Z,H;Y_a)=\mathcal H_t(Y_a)-\E_{Z,H}\mathcal H_t(Y_a\mid Z,H)
 =I_t(Z;Y_a)+I_t(H;Y_a\mid Z).\label{eq:eig}
 \end{equation}
-The reserve acquisition rule is
+The feedback and temporal BED methods rank feasible requests by
 \begin{equation}
-S_t(a)=\frac{I_t(Z;Y_a)+\lambda g_t I_t(H;Y_a\mid Z)}
-{1+e_a/R_t^E+b_a/R_t^B+m_a/(R_t^A g_t)+\delta_a/(T-t)},
-\qquad a_t=\arg\max_{a\in\mathcal F_t}S_t(a).\label{eq:reserve}
+S_t(a)=\frac{I_t(Z,H;Y_a)}{1+e_a/R_t^E+b_a/R_t^B+m_a/R_t^A+\delta_a/(T-t)}.
+\label{eq:ordinary}
 \end{equation}
-The costs $e_a,b_a,m_a$ consume separate energy, bandwidth, and active-measurement allowances $R_t^E,R_t^B,R_t^A$. Expected arrival delay is $\delta_a$, and $T$ is the horizon. The feasible set $\mathcal F_t$ enforces every cap, sample availability, and arrival before the horizon. A positive cost with zero remaining resource is infeasible; a zero-cost/zero-resource ratio is defined as zero. The agent waits if no feasible action has positive gain. Ties favor lower energy, then the declared action order, which also respects delay here.
+Energy, bandwidth, and active-measurement costs $(e_a,b_a,m_a)$ consume separate remaining allowances $(R_t^E,R_t^B,R_t^A)$. Expected delay is $\delta_a$ and the horizon is $T$. Feasibility enforces every cap, sample availability, no duplicate acquisitions, and arrival before the horizon. A positive cost with zero remaining resource is infeasible; a zero-cost/zero-resource ratio is zero. The agent waits if no feasible action has positive gain. Ties favor lower energy, then the declared source order.
 
-At the quiet gate floor, the active-resource ratio is multiplied by ten. Unexpected errors relax this reserve while reopening alternatives and increasing the weight on diagnosis. Holding the belief and other costs fixed, write $S(g)=(W+\lambda g D)/(c+M/g)$, where $W,D,M\geq0$ and $c>0$. Then
-\begin{equation}
-\frac{\partial S}{\partial g}=
-\frac{WM+\lambda Dc g^2+2\lambda DMg}{(cg+M)^2}\geq0.
-\end{equation}
-This local property explains the reserve mechanism; it does not prove a ranking improvement when beliefs also change. Uniform mixtures, EIG, and diagnostic probing are established ingredients. We evaluate their received-error-dependent combination.
-
-The original \emph{gate-only} rule uses the numerator of Eq.~\eqref{eq:reserve}, a fixed support mixture, and $m_a/R_t^A$ in the denominator. The fixed-joint attributed control instead uses Eq.~\eqref{eq:eig} with that ordinary denominator. Component ablations remove reopening, reservation, conditional diagnostic information, age decay, or noise centering. A constant-alarm control fixes the gate at its development mean to test whether error-dependent timing matters. All retain the same hard budgets. A positive gate floor alone cannot guarantee coverage or correct a missing hypothesis family.
+The alternative \emph{reserve controller} uses a clipped maximum-error gate $g_t\in[0.1,1]$. Larger errors increase its uniform support mixture, weight conditional diagnostic information more heavily, and relax an active-measurement reserve. The gate-only control changes just the diagnostic numerator; the attributed-joint control uses the ordinary joint score. The supplement gives the full reserve equations and their limited local monotonicity property. Ablations remove each component or fix the gate at its development mean. All share hard budgets; neither a positive gate floor nor a uniform belief mixture guarantees useful exploration.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\textwidth]{fig01_method.pdf}
 \caption{The collection loop and information boundary. The LLM supplies candidate beliefs and likelihoods; received errors modify evidence weights before joint-information selection. Forecasts precede arrivals, and hidden truth remains evaluator-only. Panels B and D use the prospectively selected median-effect trace; masks override hypothetical scores for infeasible options.}
 \label{fig:method}
 \end{figure}
-
-\subsection{Feedback-Tempered Generative Evidence}
-Development exposed a limitation of the reserve controller: its gate remained near its floor, and the temporal BED comparator was stronger on corrupted worlds. We therefore also test feedback in the evidence update, retaining both controllers in evaluation. Let $\mathcal C_t$ denote the positive-support generated candidates used by BED recent. From the same received-error residuals, define
-\begin{align}
-c_t&=\operatorname{median}(r_{A,t},r_{B,t},r_{C,t}), &
-d_{s,t}&=[r_{s,t}-c_t]_+,\\
-\omega_{i,t}&=\frac{2^{-(t-\tau_i)(1+\gamma c_t)/h_B}}{1+\beta d_{s_i,t}},\label{eq:feedbackweight}\\
-b_t^{\mathrm{FB}}(z,h)&\propto\mathbf 1\{(z,h)\in\mathcal C_t\}
-\exp\!\left\{\sum_{i\in D_t}\omega_{i,t}\log L_t(y_i\mid z,h,s_i,t-\tau_i)\right\}.\label{eq:feedback}
-\end{align}
-Common discrepancies shorten the memory half-life to $h_B/(1+\gamma c_t)$, while isolated discrepancies attenuate a source's likelihood power. This is a continuous use of forecast feedback, without the high-quantile gate. The method retains BED recent's raw prompt, candidate construction, likelihood table, support floor, and cost-normalized joint EIG. Hence their difference isolates the numerical feedback update, rather than an additional prose reflection or inference call.
-
-At $\beta=\gamma=0$, Eq.~\eqref{eq:feedback} recovers BED recent. A single positive source residual reduces only its evidence weight; equal residuals shorten memory without source penalties. The selected setting has $\beta=6$ and $\gamma=0$: common-error subtraction protects coordinated surprises from source penalties, while the extra shortening option is inactive. Ablations set $\beta=0$, remove common-error centering ($c_t=0$), or shuffle residual-source links. The specific combination in Eq.~\eqref{eq:feedbackweight} is the domain proposal, not a new theory of generalized Bayes. With four retained readings per source and $\nu=1$, $0\le r_{s,t}\le4/5$. Thus the selected source attenuation factor lies in $[1/5.8,1]$: it weakens evidence without assigning it zero weight. Generated candidate omission remains possible. We recompute data-dependent weights over retained history and claim no order-invariance or posterior-calibration guarantee. Two faulty sources can masquerade as a common change, and unobserved sources cannot provide corroboration.
 
 \subsection{Prior-Method Adaptations and Replay}
 The BED-LLM adaptations use jointly generated positive-weight candidates, history-compatibility filtering, uniform mass over retained candidates, and full EIG. They enumerate the small sensor menu instead of generating questions. One uses ordinary EIG ranking and one the common resource denominator. No attributed ledger is supplied. The probability interface, raw history, source descriptions, and feasibility mask are shared. A conservative unresolved-state mixture is explicitly recorded when filtering empties the candidate pool. The noisy-domain filter threshold is selected during development.

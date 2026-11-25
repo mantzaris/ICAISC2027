@@ -6,6 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 import pandas as pd
 import numpy as np
@@ -86,7 +87,7 @@ def method_figure():
     box(ax,.36,.43,.28,.18,'Isolated\nerror',color='#F8E9DC')
     box(ax,.69,.43,.28,.18,'Belief →\njoint EIG',color='#F8E9DC')
     for x in (.17,.5,.83): ax.annotate('',xy=(x,.62),xytext=(.5,.71),arrowprops={'arrowstyle':'->','lw':.8})
-    ax.text(.5,.24,r'$\omega_i=2^{-\mathrm{age}_i(1+\gamma c)/h_B}/(1+\beta d_{s_i})$',ha='center',fontsize=12)
+    ax.text(.5,.24,r'$\omega_i=2^{-\mathrm{age}_i/h_B}/(1+\beta d_{s_i})$',ha='center',fontsize=12)
     ax.text(.5,.07,'Hard energy, bandwidth and active caps',ha='center',fontsize=12)
     ax=axes[1,1];ax.axis('off');ax.set_title(f'D  Recorded decision: epoch {row["epoch"]}',loc='left')
     values=[]
@@ -141,7 +142,8 @@ def tradeoffs():
     tab=ax.table(cellText=values,colLabels=['Method','Corrupt','Stable','Change'],cellLoc='center',bbox=[0,.28,1,.58],colWidths=[.39,.20,.20,.21]);tab.auto_set_font_size(False);tab.set_fontsize(11)
     ax.text(0,.14,'Cell: checks / first post-event delay',fontsize=12)
     ax.text(0,.03,'No post-event check: delay = 35.',fontsize=11)
-    handles,labels=axes[0,1].get_legend_handles_labels();fig.legend(handles,labels,loc='outside lower center',ncol=3,frameon=False)
+    handles=[Line2D([0],[0],color=COLORS[m],ls=STYLES.get(m,'-'),marker='o',ms=3,label=LABELS[m]) for m in METHODS]
+    fig.legend(handles=handles,loc='outside lower center',ncol=3,frameon=False)
     save(fig,'fig03_tradeoffs',['recovery.csv','stress_corruption_summary.csv','inference_tradeoffs.csv','diagnostic_usage.csv'])
 
 def mechanism():
