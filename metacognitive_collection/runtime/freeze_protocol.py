@@ -31,7 +31,7 @@ def main():
         episodes+=n;decisions+=n*task['config']['horizon'];calls+=n*((task['config']['horizon']-1)//task['config']['belief_period']+1)
     record={'frozen_unix':time.time(),'status':'Prospective local freeze, not a public registry',
             'implementation_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
-            'source_sha256':source.hexdigest(),'batch_size':48,'schedule':schedule,
+            'source_sha256':source.hexdigest(),'batch_size':64,'schedule':schedule,
             'model_file_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in [root/'runtime/model_manifest.json',*sorted((root/'runtime/likelihoods').glob('*.json'))]},
             'expected':{'episodes':episodes,'decision_epochs':decisions,'rollout_generations':calls,'same_history_probe_generations':432},

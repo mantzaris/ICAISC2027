@@ -156,7 +156,7 @@ def mechanism():
     ax=fig.add_subplot(gs[0,1]);res=np.array([r['trace']['source_excess_error'] for r in rows]).T
     image=ax.imshow(res,aspect='auto',origin='lower',extent=[0,len(rows),-.5,3.5],vmin=0,vmax=1,cmap='YlOrRd')
     ax.set(title=f'B  Received-error trace (world {trace["seed"]})',yticks=range(4),yticklabels=list('ABCD'),ylabel='Source');ax.axvline(onset,color='white',ls=':');ax.axvline(decisive,color='black',ls='--',lw=.8)
-    twin=ax.twinx();twin.plot([((r['baseline_filter'] or {}).get('feedback') or {}).get('common_error',0) for r in rows],color='#0072B2',lw=1.3,label='common');twin.plot([((r['baseline_filter'] or {}).get('feedback') or {}).get('effective_half_life',4)/4 for r in rows],color='#332288',ls='--',lw=1,label='h / 4');twin.set_ylim(0,1);twin.set_ylabel('Common error / relative half-life');twin.legend(loc='upper right',ncol=2,frameon=False,fontsize=7)
+    twin=ax.twinx();twin.plot([((r['baseline_filter'] or {}).get('feedback') or {}).get('common_error',0) for r in rows],color='#0072B2',lw=1.3,label='common');twin.plot([1/(1+6*((r['baseline_filter'] or {}).get('feedback') or {}).get('isolated_error',[0,0,0,0])[0]) for r in rows],color='#332288',ls='--',lw=1,label='A power');twin.set_ylim(0,1);twin.set_ylabel('Common error / source A power');twin.legend(loc='upper right',ncol=2,frameon=False,fontsize=7)
     ax=fig.add_subplot(gs[1,1]);t=range(len(rows))
     for method in ('feedback','bed_recent'):
         rr=trace['arms'][method]['evaluation'];ax.plot(t,[r['probability_one'] for r in rr],color=COLORS[method],label=LABELS[method])

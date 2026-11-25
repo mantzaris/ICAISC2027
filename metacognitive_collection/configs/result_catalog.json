@@ -1,0 +1,54 @@
+[
+  {
+    "run_id": "eval_primary",
+    "condition": "primary"
+  },
+  {
+    "run_id": "eval_ablation",
+    "condition": "ablation"
+  },
+  {
+    "run_id": "eval_nominal",
+    "condition": "nominal"
+  },
+  {
+    "run_id": "eval_budget_half",
+    "condition": "budget_half"
+  },
+  {
+    "run_id": "eval_budget_three_quarters",
+    "condition": "budget_three_quarters"
+  },
+  {
+    "run_id": "eval_missing",
+    "condition": "missing"
+  },
+  {
+    "run_id": "eval_dependence",
+    "condition": "dependence"
+  },
+  {
+    "run_id": "eval_unseen",
+    "condition": "unseen"
+  },
+  {
+    "run_id": "eval_unseen_explore",
+    "condition": "unseen_explore"
+  },
+  {
+    "run_id": "eval_combined",
+    "condition": "combined"
+  },
+  {
+    "run_id": "eval_repeated",
+    "condition": "repeated"
+  },
+  {
+    "run_id": "eval_no_floor",
+    "condition": "no_floor"
+  },
+  {
+    "run_id": "eval_cadence_one",
+    "condition": "cadence_one"
+  }
+]

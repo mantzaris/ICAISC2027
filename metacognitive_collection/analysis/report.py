@@ -153,6 +153,7 @@ def main():
     claims={'confirmatory':effects,'specificity_guards':guards,
             'memory_15_percent_supported':effects[0]['relative_low']>=.15,
             'all_specificity_guards_pass':all(g['guard_passes'] for g in guards),
+            'feedback_specificity_guards_pass':all(g['guard_passes'] for g in guards if g['method_a']=='feedback'),
             'n_episodes':len(episodes),'n_steps':len(steps),'generated_calls':int(tensor([r['generated'] for r in steps]).sum().item()),
             'invalid_calls':int(tensor([r['invalid'] for r in steps]).sum().item())}
     (root/'results/claims.json').write_text(json.dumps(claims,indent=2)+'\n')
