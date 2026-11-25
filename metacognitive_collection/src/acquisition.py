@@ -46,11 +46,26 @@ def monitor(episode):
     return residuals, gate
 
 
+ADAPTIVE_METHODS = ("proposed", "no_diagnostic", "no_age", "no_centering", "no_reopen", "no_reserve")
+
+
+def decision_belief(episode, base):
+    _, gate = monitor(episode)
+    rho = torch.as_tensor(episode.config.support_floor, device=base.device)
+    if episode.method in ADAPTIVE_METHODS and episode.method != "no_reopen":
+        alarm = ((gate-episode.config.diagnostic_floor)/(1-episode.config.diagnostic_floor)).clamp(0,1)
+        rho = rho + (1-rho)*episode.config.reopening_max*alarm
+    return (1-rho)*base + rho/14, float(rho.item())
+
+
 def cost_denominator(episode):
     remaining = episode.resources
     ratios = torch.where(remaining[None, :] > 0,
                          episode.world.costs / remaining.clamp_min(1e-12)[None, :],
                          torch.zeros_like(episode.world.costs))
+    if episode.method in ADAPTIVE_METHODS and episode.method != "no_reserve":
+        _, gate = monitor(episode)
+        ratios[:,2] /= gate.clamp_min(1e-6)
     delay = torch.tensor([episode.world.delays[s] + episode.config.jitter / 2 for s in range(4)],
                          device=episode.world.device)
     return 1 + ratios.sum(dim=1) + delay / max(1, episode.config.horizon - episode.epoch)
@@ -61,7 +76,7 @@ def choose(episode, belief, likelihood):
     residuals, gate = monitor(episode)
     denom = cost_denominator(episode)
     method = episode.method
-    if method in ("proposed", "no_diagnostic", "no_age", "no_centering"):
+    if method in ADAPTIVE_METHODS or method == "gate_only":
         weight = 0.0 if method == "no_diagnostic" else episode.config.diagnostic_weight * gate
         score = (info["world"] + weight * info["diagnostic"]) / denom
     elif method == "bed":

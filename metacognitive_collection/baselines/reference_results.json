@@ -1,0 +1,73 @@
+{
+  "upstream_revision": "476d6df917d7b91ad8869667192b06a2e0f22b80",
+  "utils_sha256": "941079e107f138b9313764b01929e1fea85a6c8e7f7fdf4045d3fa11b5c2fc95",
+  "information_checks": [
+    {
+      "case": "uninformative_noise",
+      "cuda_nats": 0.0,
+      "upstream_nats": 0.0
+    },
+    {
+      "case": "deterministic_split",
+      "cuda_nats": 0.6931471824645996,
+      "upstream_nats": 0.6931471805599453
+    },
+    {
+      "case": "noisy_split",
+      "cuda_nats": 0.36806416511535645,
+      "upstream_nats": 0.36806420716849714
+    },
+    {
+      "case": "heterogeneous",
+      "cuda_nats": 0.23394396901130676,
+      "upstream_nats": 0.23394397691349625
+    }
+  ],
+  "native_smoke": {
+    "scope": "Question selection and compatibility filtering with a fixed native animal pool; not the full upstream benchmark CLI.",
+    "animals": [
+      "elephant",
+      "giraffe",
+      "shark",
+      "eagle"
+    ],
+    "questions": [
+      "Does the animal primarily live underwater?",
+      "Does the animal have a trunk?",
+      "Is the animal a mammal?"
+    ],
+    "raw_generations": [
+      "{\"probability\": 0.0}",
+      "{\"probability\": 0.0}",
+      "{\"probability\": 1.0}",
+      "{\"probability\": 0.0}",
+      "{\"probability\": 1.0}",
+      "{\"probability\": 0.0}",
+      "{\"probability\": 0.0}",
+      "{\"probability\": 0.0}",
+      "{\"probability\": 1.0}",
+      "{\"probability\": 1.0}",
+      "{\"probability\": 0}",
+      "{\"probability\": 0}"
+    ],
+    "turns": [
+      {
+        "question": "Is the animal a mammal?",
+        "answer": 1,
+        "gain_nats": 0.6931322813034058,
+        "remaining": [
+          "elephant",
+          "giraffe"
+        ]
+      },
+      {
+        "question": "Does the animal have a trunk?",
+        "answer": 1,
+        "gain_nats": 0.6931322813034058,
+        "remaining": [
+          "elephant"
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import json
+import hashlib
 
 import torch
 
@@ -17,25 +18,30 @@ One decision epoch is 10 ticks. A, B, C requests usually arrive one epoch later.
 Only the listed observations have been received. Forecasts are your own previous predictions, not measurements.
 Before any observations, state 0 and state 1 are equally likely. There is no guaranteed initial normal state.
 The previous revision may be wrong. Revise it from evidence. There is no known event time or guaranteed faulty source.
-Return 14 nonnegative integer belief weights (sum should be 100) in this EXACT order:
+First infer state_one_percent: your probability (an integer from 0 to 100) that the CURRENT state is 1.
+Use the readings and their time order. Competing causes do not by themselves imply a 50/50 state forecast.
+Separately return 14 nonnegative integer explanation weights in this EXACT order:
 [Z0_nominal,Z0_world_change,Z0_fault_A,Z0_fault_B,Z0_fault_C,Z0_fault_D,Z0_unresolved,
  Z1_nominal,Z1_world_change,Z1_fault_A,Z1_fault_B,Z1_fault_C,Z1_fault_D,Z1_unresolved].
+The first seven weights are conditional on state 0; the last seven are conditional on state 1.
+Each seven-weight group is normalized separately. Their totals do not determine the state probability.
 Nominal: stable state and nominal source behavior. World_change: real environmental change; sources remain healthy.
 Fault_s: that source became biased toward the opposite state while the environment remained stable.
 Unresolved: the observations need an explanation outside these simple alternatives.
 Uncertainty is appropriate when readings cannot distinguish causes. Keep meaningful alternative explanations.
 Also GENERATE a brief revised explanation under 120 characters and cite up to three received observation IDs.
-Use exactly the keys weights (the 14-element array), revision (a short string), and evidence (an array of IDs).
+Use exactly the keys state_one_percent, weights (the 14-element array), revision (a short string), and evidence (an array of IDs).
 Return only that JSON. Do not invent observations or claim access to true labels."""
 
 SCHEMA = {
     "type": "object",
     "properties": {
-        "weights": {"type": "array", "items": {"type": "integer"}},
+        "state_one_percent": {"type": "integer"},
+        "weights": {"type": "array", "items": {"type": "integer"}, "minItems": 14, "maxItems": 14},
         "revision": {"type": "string"},
         "evidence": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["weights", "revision", "evidence"], "additionalProperties": False,
+    "required": ["state_one_percent", "weights", "revision", "evidence"], "additionalProperties": False,
 }
 
 
@@ -63,7 +69,7 @@ def memory_record(episode):
         return {"n": len(rows), "pooled_error": round(float((y-q).mean().item()), 3),
                 "pooled_brier": round(float((y-q).square().mean().item()), 3)}
     if method == "shuffled":
-        shift = 1 + episode.world.seed % 3
+        shift = 1 + int(hashlib.sha256(f"provenance:{episode.world.seed}".encode()).hexdigest()[:8],16) % 3
         stats = [dict(row, source=SOURCES[(SOURCES.index(row["source"]) + shift) % 4]) for row in stats]
     if method == "prose":
         return {"error_memory": " ".join(f"Source {r['source']} has {r['n']} scored forecasts: mean signed error {r['mean_error']}, mean Brier error {r['brier']}; latest acquisition at epoch {r['last_acquisition_epoch']}." for r in stats)}
@@ -91,7 +97,11 @@ def parse_belief(text, episode):
     w = torch.tensor(weights, dtype=torch.float32, device=episode.world.device).reshape(2, 7)
     if not bool(torch.isfinite(w).all().item()) or float(w.sum().item()) <= 0:
         raise ValueError("Non-finite or empty probability mass")
-    w = w / w.sum()
+    p = raw["state_one_percent"]
+    if type(p) is not int or not 0 <= p <= 100:
+        raise ValueError("Invalid state probability")
+    conditional = torch.where(w.sum(1, keepdim=True) > 0, w / w.sum(1, keepdim=True).clamp_min(1e-12), torch.full_like(w, 1/7))
+    w = conditional * torch.tensor([1-p/100, p/100], device=episode.world.device)[:, None]
     known_ids = {o.observation_id for o in episode.observations}
     evidence = raw.get("evidence", [])
     if len(evidence) > 3 or any(e not in known_ids for e in evidence):

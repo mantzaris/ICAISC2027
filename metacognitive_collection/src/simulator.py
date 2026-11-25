@@ -46,7 +46,10 @@ class World:
         g = torch.Generator(device=self.device).manual_seed(seed)
         ticks = config.horizon * config.tick_scale + 1
         # Draw every potential disturbance in a fixed order, independent of policy.
-        self.initial_state = int(torch.randint(2, (), generator=g, device=self.device).item())
+        # Consume the original initialization draw to preserve disturbance streams,
+        # then balance the hidden state by seed parity in the frozen benchmark.
+        torch.randint(2, (), generator=g, device=self.device)
+        self.initial_state = seed % 2
         self.onset = int(torch.randint(20, 29, (), generator=g, device=self.device).item())
         self.fault_source = seed % 3
         noise = torch.rand((ticks, 4), generator=g, device=self.device)

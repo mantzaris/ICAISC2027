@@ -5,18 +5,21 @@ import hashlib
 import json
 import os
 import platform
+import shutil
+import random
 import time
 from dataclasses import replace
 from pathlib import Path
 
 import torch
 
-from .acquisition import choose
+from .acquisition import choose, decision_belief
 from .baseline import filtered_belief
 from .config import METHODS, REGIMES, Scenario
 from .memory import memory_record, parse_belief, prompt_messages
 from .model import GenerativeModel
 from .simulator import Episode, World
+from .telemetry import Telemetry
 
 
 def source_hash(root):
@@ -120,6 +123,10 @@ def run_batch(model, specs, config, run_dir, max_epochs, decode_offset, bed_thre
                 if e.method in ("bed", "bed_cost", "bed_soft") and parse_error is None:
                     belief, filter_record = filtered_belief(belief, e, model, threshold=bed_threshold,
                                                             soft=e.method == "bed_soft")
+                base_belief = belief
+                # A shared fixed support floor prevents exact LLM point masses
+                # from making every future acquisition score identically zero.
+                belief, reopening = decision_belief(e, base_belief)
                 action, trace = choose(e, belief, model.likelihoods(e))
                 if parse_error is not None:
                     action = -1
@@ -129,12 +136,13 @@ def run_batch(model, specs, config, run_dir, max_epochs, decode_offset, bed_thre
                 forecast_id = f"{e.world.seed}:{e.method}:{epoch}"
                 record = {"epoch": epoch, "forecast_id": forecast_id, "view": view, "memory": memory,
                           "generation": output, "parse_error": parse_error,
-                          "belief": belief.tolist(), "revision": revision, "evidence": evidence,
+                          "belief": belief.tolist(), "base_belief": base_belief.tolist(),
+                          "reopening": reopening, "revision": revision, "evidence": evidence,
                           "baseline_filter": filter_record, "trace": trace, "action": action}
                 e.records.append({"action": action})
                 if action >= 0:
                     e.request(action, trace["forecast_one"][action], forecast_id)
-                e.previous_belief, e.previous_note = belief, revision
+                e.previous_belief, e.previous_note = base_belief, revision
                 predictions[j].append(state_probability)
                 errors[j].append(loss)
                 elapsed[j] += output["batch_seconds"] / output["batch_size"]
@@ -187,6 +195,11 @@ def main():
         old = json.loads(old_path.read_text())
         if old["source_sha256"] != manifest["source_sha256"] or old["arguments"] != manifest["arguments"]:
             raise RuntimeError("Cannot mix changed code or arguments in an existing run")
+    snapshot = run_dir / "source_snapshot"
+    snapshot.mkdir(exist_ok=True)
+    for source_file in (root / "src").glob("*.py"):
+        shutil.copy2(source_file, snapshot / source_file.name)
+    telemetry = Telemetry(run_dir / "telemetry.jsonl").start()
     model = GenerativeModel(root, max_sequences=args.batch_episodes, eager=not args.compiled)
     model.build_likelihood_table(args.likelihood_mode)
     if args.reference_smoke:
@@ -200,9 +213,11 @@ def main():
             actual_seed = seed + REGIMES.index(regime) * 100000
             for method in args.methods.split(","):
                 specs.append((actual_seed, regime, method))
+    random.Random(6841).shuffle(specs)
     for start in range(0, len(specs), args.batch_episodes):
         run_batch(model, specs[start:start+args.batch_episodes], config, run_dir, args.max_epochs,
                   args.decode_offset, args.bed_threshold)
+    telemetry.close()
     print(json.dumps({"event": "run_complete", "run_id": args.run_id, "episodes": len(specs)}), flush=True)
 
 

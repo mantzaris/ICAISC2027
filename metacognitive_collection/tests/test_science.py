@@ -113,7 +113,7 @@ def test_exhausted_budget_waits():
 
 def test_generated_evidence_must_exist():
     e = Episode(World(107, "stable", Scenario()), "raw")
-    valid = {"weights": [1] * 14, "revision": "No observations; uncertain.", "evidence": []}
+    valid = {"state_one_percent": 50, "weights": [1] * 14, "revision": "No observations; uncertain.", "evidence": []}
     belief, _, _ = parse_belief(json.dumps(valid), e)
     assert float(belief[1].sum().item()) == pytest.approx(0.5)
     valid["evidence"] = ["invented-reading"]
@@ -128,3 +128,60 @@ def test_every_summary_observation_is_in_raw_window():
     exposed = {o["id"] for o in e.policy_view()["observations"]}
     for s in range(4):
         assert {o.observation_id for o in [x for x in e.observations if x.source == s][-2:]} <= exposed
+
+
+def test_dependence_reuses_the_fault_disturbance():
+    a=World(111, "drift", Scenario(diagnostic_dependence=0))
+    b=World(111, "drift", Scenario(diagnostic_dependence=1))
+    nominal=World(111, "stable", Scenario())
+    routine_flip=a.values[:,a.fault_source] ^ nominal.values[:,a.fault_source]
+    diagnostic_flip=a.values[:,3] ^ b.values[:,3]
+    assert torch.equal(routine_flip,diagnostic_flip)
+
+
+def test_missing_samples_do_not_hide_summary_evidence():
+    e=Episode(World(112,"stable",Scenario(history_limit=1,per_source_memory=2)),"attributed")
+    e.observations=[Observation(f"A:{i}",0,i,i,i+1,1 if i<2 else None,.5,str(i)) for i in range(5)]
+    assert {"A:0","A:1"} <= {o["id"] for o in e.policy_view()["observations"]}
+
+
+def test_unrealized_jitter_cannot_change_action_scores():
+    from src.acquisition import cost_denominator
+    e=Episode(World(113,"stable",Scenario(jitter=3)),"proposed")
+    before=e.feasible().clone(),cost_denominator(e).clone()
+    e.world.jitter_draw.fill_(.99)
+    assert torch.equal(e.feasible(),before[0])
+    assert torch.equal(cost_denominator(e),before[1])
+
+
+def test_factored_generation_preserves_state_probability():
+    e=Episode(World(114,"stable",Scenario()),"raw")
+    raw={'state_one_percent':80,'weights':[100]*7+[1]*7,'revision':'Uncertain cause.','evidence':[]}
+    b,_,_=parse_belief(json.dumps(raw),e)
+    assert float(b[1].sum().item())==pytest.approx(.8)
+    assert float(b.sum().item())==pytest.approx(1)
+
+
+def test_shared_support_floor_avoids_exact_acquisition_blindness():
+    b=torch.zeros((2,7),device='cuda');b[0,0]=1
+    p=torch.zeros((4,2,7),device='cuda');p[:,1,:]=1
+    likelihood=torch.stack((1-p,p),dim=-1)
+    assert float(information(b,likelihood)['joint'].max().item())==pytest.approx(0)
+    mixed=.98*b+.02/14
+    assert float(information(mixed,likelihood)['joint'].min().item())>0
+
+
+def test_quiet_reserve_and_error_reopening():
+    from src.acquisition import cost_denominator,decision_belief
+    e=Episode(World(115,'stable',Scenario()),'proposed')
+    control=Episode(World(115,'stable',Scenario()),'attributed')
+    base=torch.zeros((2,7),device='cuda');base[0,0]=1
+    quiet,rho0=decision_belief(e,base)
+    assert rho0==pytest.approx(.02)
+    assert float(cost_denominator(e)[3].item())>float(cost_denominator(control)[3].item())
+    e.observations=[Observation(f'A:{i}',0,i,0,1,1,.01,'f') for i in range(4)]
+    e.epoch=1
+    surprised,rho1=decision_belief(e,base)
+    assert rho1>rho0
+    assert float(surprised[1].sum().item())>float(quiet[1].sum().item())
+    assert torch.allclose(surprised.sum(),torch.tensor(1.,device='cuda'))

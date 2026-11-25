@@ -1,0 +1,14 @@
+[
+  {
+    "name": "free_greedy",
+    "seconds": 2.229097079951316,
+    "tokens": 1536,
+    "text": "{\n  \"Z0_nominal\": 50,\n  \"Z0_world_change\": 0,\n  \"Z0_fault_A\": 0,\n  \"Z0_fault_B\": 0,\n  \"Z0_fault_C\": 0,\n  \"Z0_fault_D\": 0,\n  \"Z0_unresolved\": 0,\n  \"Z1_nominal\": 50,\n  \"Z1_world_change\": 0,\n  \"Z"
+  },
+  {
+    "name": "json_greedy",
+    "seconds": 161.686973797041,
+    "tokens": 1482,
+    "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0, 0], \"revision\": \"No observations received, so state 0 and state 1 are equally likely. No competing explanations can be inferred from the data.\", \"evidence\": []}"
+  }
+]

@@ -1,0 +1,3725 @@
+{
+  "mode": "numeric",
+  "sha256": "59609edbee5b9be961c9635b9b7ece59d4dba87b92f3e66af8121551d1909c36",
+  "model": {
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+    "compute_capability": [
+      12,
+      0
+    ]
+  },
+  "elapsed_seconds": 5.199023791006766,
+  "probabilities": [
+    0.12,
+    0.12,
+    0.88,
+    0.12,
+    0.05,
+    0.06,
+    0.12,
+    0.88,
+    0.88,
+    0.12,
+    0.88,
+    0.95,
+    0.94,
+    0.88,
+    0.15,
+    0.15,
+    0.15,
+    0.88,
+    0.15,
+    0.06,
+    0.15,
+    0.85,
+    0.85,
+    0.85,
+    0.12,
+    0.85,
+    0.06,
+    0.85,
+    0.05,
+    0.05,
+    0.95,
+    0.05,
+    0.95,
+    0.05,
+    0.05,
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.05,
+    0.94,
+    0.95,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.94,
+    0.94,
+    0.06,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.06,
+    0.94,
+    0.12,
+    0.12,
+    0.88,
+    0.12,
+    0.12,
+    0.06,
+    0.12,
+    0.88,
+    0.12,
+    0.12,
+    0.88,
+    0.95,
+    0.94,
+    0.12,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.06,
+    0.15,
+    0.85,
+    0.85,
+    0.85,
+    0.15,
+    0.05,
+    0.06,
+    0.85,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.95,
+    0.05,
+    0.05,
+    0.95,
+    0.95,
+    0.05,
+    0.95,
+    0.05,
+    0.06,
+    0.95,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.94,
+    0.94,
+    0.06,
+    0.94,
+    0.94,
+    0.06,
+    0.94,
+    0.06,
+    0.06,
+    0.94,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.06,
+    0.12,
+    0.88,
+    0.12,
+    0.12,
+    0.88,
+    0.95,
+    0.94,
+    0.12,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.06,
+    0.15,
+    0.85,
+    0.85,
+    0.85,
+    0.15,
+    0.05,
+    0.06,
+    0.85,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.95,
+    0.05,
+    0.05,
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.05,
+    0.94,
+    0.95,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.94,
+    0.94,
+    0.06,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.06,
+    0.06,
+    0.94,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.06,
+    0.12,
+    0.88,
+    0.12,
+    0.12,
+    0.88,
+    0.95,
+    0.94,
+    0.12,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.85,
+    0.85,
+    0.15,
+    0.15,
+    0.05,
+    0.06,
+    0.85,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.95,
+    0.05,
+    0.05,
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.05,
+    0.94,
+    0.95,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.94,
+    0.06,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.06,
+    0.06,
+    0.94,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.06,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.88,
+    0.95,
+    0.94,
+    0.12,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.85,
+    0.85,
+    0.85,
+    0.15,
+    0.85,
+    0.15,
+    0.85,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.95,
+    0.05,
+    0.05,
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.05,
+    0.94,
+    0.95,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.94,
+    0.06,
+    0.94,
+    0.06,
+    0.94,
+    0.94,
+    0.06,
+    0.06,
+    0.94,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.06,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.88,
+    0.95,
+    0.94,
+    0.12,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.85,
+    0.85,
+    0.85,
+    0.15,
+    0.05,
+    0.06,
+    0.85,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.95,
+    0.05,
+    0.05,
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.05,
+    0.94,
+    0.95,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.94,
+    0.06,
+    0.94,
+    0.06,
+    0.94,
+    0.94,
+    0.94,
+    0.06,
+    0.94
+  ],
+  "raw": [
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "A",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "B",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "C",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        0,
+        "D",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "A",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "B",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "C",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        1,
+        "D",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "A",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "B",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "C",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        3,
+        "D",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "A",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "B",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "C",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        6,
+        "D",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "A",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        10,
+        "B",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "C",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        10,
+        "D",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.88}",
+      "probability_one": 0.88
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "A",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.12}",
+      "probability_one": 0.12
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.15}",
+      "probability_one": 0.15
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "B",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.85}",
+      "probability_one": 0.85
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.05}",
+      "probability_one": 0.05
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "C",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.95}",
+      "probability_one": 0.95
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        0,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "nominal"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "world_change"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "fault_A"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "fault_B"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "fault_C"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "fault_D"
+      ],
+      "output": "{\"probability\": 0.06}",
+      "probability_one": 0.06
+    },
+    {
+      "condition": [
+        20,
+        "D",
+        1,
+        "unresolved"
+      ],
+      "output": "{\"probability\": 0.94}",
+      "probability_one": 0.94
+    }
+  ],
+  "age_bins": [
+    0,
+    1,
+    3,
+    6,
+    10,
+    20
+  ]
+}

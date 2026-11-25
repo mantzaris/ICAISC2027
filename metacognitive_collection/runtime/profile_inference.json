@@ -1,0 +1,20 @@
+[
+  {
+    "name": "free_greedy",
+    "seconds": 1.7926327290479094,
+    "tokens": 1216,
+    "text": "{\n  \"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0],\n  \"revision\": \"No observations received, initial equal likelihood of state 0 and 1.\",\n  \"evidence\": []\n}"
+  },
+  {
+    "name": "json_greedy",
+    "seconds": 2.188831788022071,
+    "tokens": 1040,
+    "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0], \"revision\": \"No observations received, initial equal likelihood\", \"evidence\": []}"
+  },
+  {
+    "name": "json_sample",
+    "seconds": 1.6259006920736283,
+    "tokens": 1025,
+    "text": "{\"weights\": [50, 50, 0, 0, 0, 0, 0, 50, 50, 0, 0, 0, 0], \"revision\": \"No prior diagnosis.\", \"evidence\": []}"
+  }
+]

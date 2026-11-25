@@ -41,13 +41,15 @@ class GenerativeModel:
             temperature=0.7, top_p=0.8, top_k=20, max_tokens=self.max_tokens,
             seed=(e.world.seed * 1009 + e.epoch * 9176 + decode_offset) % (2**31 - 1),
             guided_decoding=self.GuidedDecodingParams(json=SCHEMA)) for e in episodes]
+        start_unix = time.time()
         start = time.monotonic()
         outputs = self.engine.generate(prompts, parameters, use_tqdm=False)
         elapsed = time.monotonic() - start
         return [{"text": o.outputs[0].text, "finish_reason": o.outputs[0].finish_reason,
                  "prompt_tokens": len(o.prompt_token_ids), "output_tokens": len(o.outputs[0].token_ids),
                  "prompt_sha256": hashlib.sha256(p.encode()).hexdigest(),
-                 "batch_seconds": elapsed, "batch_size": len(episodes)} for p, o in zip(prompts, outputs)]
+                 "batch_seconds": elapsed, "batch_start_unix": start_unix,
+                 "batch_size": len(episodes)} for p, o in zip(prompts, outputs)]
 
     def likelihood_messages(self, source, state, cause, age, numeric=False):
         descriptions = {

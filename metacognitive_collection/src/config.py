@@ -10,6 +10,8 @@ REGIMES = ("stable", "world_change", "drift", "false_reports")
 class Scenario:
     horizon: int = 64
     belief_period: int = 4
+    support_floor: float = 0.02
+    reopening_max: float = 0.4
     tick_scale: int = 10
     energy: float = 96.0
     bandwidth: float = 96.0
