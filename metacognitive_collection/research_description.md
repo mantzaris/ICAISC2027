@@ -2,6 +2,8 @@
 
 Research plan for ICAISC 2027. Prepared November 25, 2026.
 
+The [execution plan](execution_plan.md) specifies implementation milestones, the prior-method comparison, a proposed acquisition-rule extension, and five required manuscript figures. Its detailed experiment configuration refines the provisional choices below before preregistration.
+
 **Recommended research question:** Can a frozen generative AI agent use a source-linked record of its own forecast errors to distinguish sensor drift from a real environmental change, and choose diagnostic observations that reduce decision error under a fixed collection budget?
 
 The proposed paper studies a specific form of metacognition: recognizing that a failed prediction has several possible causes, then collecting evidence that separates them. The agent generates forecasts, maintains competing explanations, and revises its collection plan through context and structured memory. Its model weights remain fixed. The experiment measures whether this improves decisions, rather than whether the agent can write a convincing explanation.
