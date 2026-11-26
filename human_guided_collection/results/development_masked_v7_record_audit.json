@@ -108,6 +108,35 @@
       "input_tokens_p95": 1314.0
     }
   },
+  "delayed_group_update_counts_by_method": {
+    "list": {
+      "retained_group_packet_updates": 1000,
+      "update_discarded_by_same_epoch_expiry": 10
+    },
+    "full": {
+      "retained_group_packet_updates": 992,
+      "update_discarded_by_same_epoch_expiry": 11
+    },
+    "autonomous": {},
+    "premission": {
+      "retained_group_packet_updates": 815
+    },
+    "rules": {
+      "retained_group_packet_updates": 271
+    },
+    "automatic": {
+      "retained_group_packet_updates": 1012,
+      "update_discarded_by_same_epoch_expiry": 12
+    },
+    "eig": {
+      "retained_group_packet_updates": 1006,
+      "update_discarded_by_same_epoch_expiry": 9
+    },
+    "display": {},
+    "agentic": {}
+  },
+  "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
   "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
-  "calibration_prevalence_forecast_brier": 0.25
+  "calibration_prevalence_forecast_brier": 0.25,
+  "scope": "Development-only validation of the record auditor; not a held-out protocol check."
 }

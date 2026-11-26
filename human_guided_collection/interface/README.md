@@ -17,6 +17,10 @@ Open http://127.0.0.1:8777. Advance to step 3 to receive a contextual report. Se
 
 The network includes observed co-occurrence, two-step associations, report citations, proposed source effects, and collection links. GEXF export preserves the node types, typed edges, report citation, document hash, support, expiry, collection scores and feasibility for Gephi inspection. Link types have different meanings; spatial proximity is not a probability or causal claim.
 
+Expired reports remain visible for inspection, but cannot support a new active
+human annotation. The bounded prototype exposes the two most recent available
+reports, matching the experimental review context.
+
 The data selector also offers all 64 native development scenarios from 2023. Choose a catchment/date and start a new scenario to inspect original NWS report excerpts alongside USGS and weather-derived observations. Native annotations concern future downstream high or low flow; each source may be collected once. The numerical controller uses calibration-period trajectories, and the interface never reveals the future target outcome. These scenarios require the prepared public-data cache.
 
 The interface uses development scenarios only. Human demo actions are excluded from agent-substitution experiments. The agent receives serialized graph relationships; the experiment does not validate visual comprehension or human usability. No cloud hosting or publishing is required.

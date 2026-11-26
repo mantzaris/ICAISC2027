@@ -44,7 +44,11 @@ An annotation is a scoped model preference. Its confidence controls a generalize
 
 The ontology is deliberately finite. Synthetic predicates describe nominal behavior, individual or shared faults, and genuine change, without introducing a new onset value. Native high-flow and low-flow predicates directly support the terminal target classes; they do not encode an unrestricted hydrological causal model. Additional report concepts require an explicit extension of the compatibility predicates and numerical hypothesis model. Free-text annotation alone cannot add a new latent mechanism.
 
+The two-report review context also restricts citation IDs used for retraction. An older, distinct-provider claim can become inaccessible to direct retraction once its report leaves that context, although its factor remains subject to expiry. This bounded-memory contract is part of the tested surrogate, and should not be interpreted as unrestricted expert control over a knowledge base.
+
 The reliability update compares a returned packet's probability under the full and group-removal forecasts committed at request time. It updates only provenance groups that remain active when the packet returns. A repeated citation of the same predicate preserves its current support; a changed predicate starts with the new proposal's confidence. The same data also enter the observation likelihood. The rule is therefore explicitly a bounded generalized update, not exact Bayesian inference under a fully specified joint generative model.
+
+Packet forecasts are keyed by provenance group rather than an immutable claim version. If the predicate changes while a packet is in flight, the old predicate's precommitted comparison can therefore adjust that group's replacement claim on arrival. The record audit counts this exposure separately. This is a limitation of the implemented group-level credit assignment; replay consistency does not establish that it is the best reliability rule.
 
 Removal of a report group holds the observation history, other current support weights, and past actions fixed. It does not reconstruct the policy trajectory that would have occurred without the report, nor undo that group's historical influence on adaptation. The within-state action diagnostic and the on-policy zero-term experiment answer different questions and are reported separately.
 

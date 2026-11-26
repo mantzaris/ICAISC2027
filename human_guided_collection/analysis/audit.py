@@ -32,6 +32,7 @@ def audit_run(tag, args, protocol):
     counts = Counter()
     finishes = Counter()
     outcomes = Counter()
+    delayed_updates = {}
     token_records = {}
     calibration = []
     numeric = []
@@ -57,6 +58,7 @@ def audit_run(tag, args, protocol):
         requests = {}
         reviews = iter(data["generations"])
         previous_budget = options["budget"]
+        previous_knowledge = {}
         for epoch, record in enumerate(data["records"]):
             assert epoch == record["epoch"]
             assert record["budget_before"] == previous_budget
@@ -68,6 +70,21 @@ def audit_run(tag, args, protocol):
                 assert requests[packet["id"]] == (packet["source"], packet["acquired"], packet["arrival"])
                 value = world["values"][packet["acquired"]][packet["source"]]
                 assert packet["value"] == (None if value < 0 else value)
+                if (packet["arrival"] == epoch and packet["value"] is not None
+                        and options["adaptive_reliability"]):
+                    method_counts = delayed_updates.setdefault(summary["method"], Counter())
+                    committed = data["records"][packet["requested"]]["knowledge"]
+                    for group in packet["group_forecasts"]:
+                        assert group in committed
+                        current = previous_knowledge.get(group)
+                        if current is None:
+                            method_counts["group_removed_before_return"] += 1
+                        elif options["expiry"] and current["expires"] <= epoch:
+                            method_counts["update_discarded_by_same_epoch_expiry"] += 1
+                        else:
+                            method_counts["retained_group_packet_updates"] += 1
+                            if current["predicate"] != committed[group]["predicate"]:
+                                method_counts["different_predicate_from_request"] += 1
             history = [{k: p[k] for k in ("id", "source", "acquired", "arrival", "value")}
                        for p in record["observations"]]
             assert digest(history) == record["history_sha256"]
@@ -115,6 +132,7 @@ def audit_run(tag, args, protocol):
                 requests[packet_id] = (action, tick, arrival)
                 counts["collections"] += 1
             counts["decisions"] += 1
+            previous_knowledge = record["knowledge"]
         assert next(reviews, None) is None
         assert summary["probability"] == data["records"][-1]["numeric"]["target_probability"]
         calibration.append((summary["probability"], summary["truth"], summary["brier"], world["initial_probability"]))
@@ -138,6 +156,8 @@ def audit_run(tag, args, protocol):
     return {**counts, "pass": True, "max_budget_error": budget_error,
             "max_brier_error": score_error, "generation_finish_reasons": dict(finishes),
             "intervention_outcomes": dict(outcomes), "generation_resources_by_method": token_summary,
+            "delayed_group_update_counts_by_method": delayed_updates,
+            "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
             "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
             "calibration_prevalence_forecast_brier": float((scores[:, 3] - scores[:, 1]).square().mean())}
 

@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-26T20:46:58.767454+00:00",
+  "checked_utc": "2026-11-26T22:02:59.568728+00:00",
   "pass": true,
   "checks": [
     "desktop renders four choices",
@@ -10,6 +10,7 @@
     "GEXF preserves typed nodes, citation, hash and relationships",
     "desktop/mobile no horizontal overflow",
     "fabricated citation rejected",
+    "expired report cannot reactivate knowledge",
     "episode completion handled",
     "no JavaScript exceptions",
     "64 native development scenarios available",

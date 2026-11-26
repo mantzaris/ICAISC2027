@@ -85,6 +85,11 @@ class Workbench:
 
     def annotate(self,proposal):
         if self.episode.epoch>=12:raise ValueError("Episode finished; start a new scenario")
+        report=next((r for r in self.episode.world.available_reports(self.episode.epoch)
+                     if r["id"]==proposal.get("report_id")),None)
+        if (report and proposal.get("predicate")!="abstain" and self.episode.options.expiry
+                and report["expires"]<=self.episode.epoch):
+            raise ValueError("This report has expired; it cannot support a new active annotation")
         record={"text":json.dumps(proposal),"finish_reason":"stop","messages":[],
                 "output_tokens":0,"prompt_tokens":0,"seed":None,"origin":"human_interface"}
         preview=copy.deepcopy(self.episode)

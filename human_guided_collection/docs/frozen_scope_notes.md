@@ -15,3 +15,5 @@ Agent generation and report-reading time do not advance the simulated decision c
 The synthetic prior favors nominal operation with probability .6, whereas evaluation balances four mechanism regimes. Exact conditional sensor likelihoods do not make this a matched-prior experiment. The common prior is fixed across arms and is not fitted to held-out outcomes.
 
 Changing the acquisition coefficient can change both numerical choices and later agent inputs, including visible option scores. The on-policy zero-term comparison therefore includes changes in subsequent annotations. A separate same-history diagnostic removes the term while holding a saved state's annotations and feasible actions fixed.
+
+Delayed packet forecasts are keyed by provenance group, not by an immutable claim version. When a predicate changes while a packet is pending, its old full/removal forecast comparison can adjust the replacement claim's support on return. The independent audit counts these exposures; the frozen implementation is not altered. This bounds interpretation of the group-level reliability heuristic, and does not constitute a claim-version-specific Bayesian update.

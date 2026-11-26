@@ -81,6 +81,15 @@ assert bad.status_code==400
 for epoch in range(4,12):
     response=requests.post(BASE+"/api/step",json={"choice":-1},timeout=20)
     assert response.status_code==200,response.text
+    if response.json()["epoch"]==10:
+        report=next(r for r in response.json()["reports"] if r["id"]=="r1")
+        expired=requests.post(BASE+"/api/annotate",json={"report_id":"r1","predicate":"shared_AB",
+            "quote":report["text"][:160],"confidence":.8,"select":-1,"reason":"expiry validation check"},timeout=10)
+        assert expired.status_code==400 and "expired" in expired.json()["error"]
+        evaluate("api('/api/state')")
+        wait_for("!busy && state.epoch===10")
+        assert "Expired" in evaluate("document.getElementById('report-meta').textContent")
+        assert not evaluate("state.staged")
 assert response.json()["finished"]
 assert requests.post(BASE+"/api/step",json={},timeout=10).status_code==400
 # Exercise original native reports through the same human controls, using only
@@ -108,7 +117,8 @@ result={"checked_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"pass":True,
     "checks":["desktop renders four choices","report arrives causally","citation preview updates graph",
               "operator annotation commits through CUDA controller","node/list navigation",
               "GEXF preserves typed nodes, citation, hash and relationships","desktop/mobile no horizontal overflow",
-              "fabricated citation rejected","episode completion handled","no JavaScript exceptions",
+              "fabricated citation rejected","expired report cannot reactivate knowledge",
+              "episode completion handled","no JavaScript exceptions",
               "64 native development scenarios available","native report annotation commits",
               "native once-per-source constraint","native mobile layout"],
     "preview":preview,"native":native}

@@ -95,6 +95,8 @@ def main():
             "reviews", "logical_input_tokens", "logical_output_tokens", "uncached_request_input_tokens",
             "uncached_request_output_tokens", "cached_reviews", "context_limit_reviews")])
         table(lines, ["Full intervention outcome", "Count"], sorted(mechanism["intervention_outcomes"]["full"].items()))
+        delayed = audit["runs"][tag]["delayed_group_update_counts_by_method"].get("full", {})
+        lines += [f"Of {delayed.get('retained_group_packet_updates', 0)} retained provenance-group packet updates, {delayed.get('different_predicate_from_request', 0)} applied an earlier predicate's forecast comparison to a different current predicate. This is a structural exposure count, not an estimated performance effect.", ""]
     annotation = read("results/evaluation_main_synthetic_annotation_audit.json")
     lines += ["Token counts distinguish logical requests and exact-output reuse; internal vLLM prefix reuse is not a per-arm timing measurement. Simulated collection costs and deadlines exclude inference/reading time.", "",
               "## Report interpretation diagnostic", "",
