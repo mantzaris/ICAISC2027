@@ -19,6 +19,7 @@ def main():
         ["analysis/manuscript_tables.py"],
         ["analysis/figures.py"],
         ["runtime/replay_queue.py"],
+        ["analysis/report.py"],
     ]
     completed = []
     for index, task in enumerate(tasks):
