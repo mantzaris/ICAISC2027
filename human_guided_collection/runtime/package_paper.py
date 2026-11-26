@@ -23,16 +23,19 @@ def pdf_info(path):
 def main():
     paper = ROOT / "paper"
     subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
-    info = pdf_info(paper / "main.pdf")
-    assert info.get("Author") == "Anonymous authors"
-    text = subprocess.check_output(["pdftotext", str(paper / "main.pdf"), "-"], text=True)
-    for identifying in ("Haley Stinebrickner", "James H. Korris", "Creative Technologies Inc.",
-                        "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu", "james.korris@cretecinc.com"):
-        if identifying in text:
-            raise ValueError("Anonymous PDF contains author-identifying text: " + identifying)
+    for filename in ("main.pdf", "supplement.pdf"):
+        info = pdf_info(paper / filename)
+        if info.get("Author") != "Anonymous authors":
+            raise ValueError("Anonymous author metadata is missing from " + filename)
+        text = subprocess.check_output(["pdftotext", str(paper / filename), "-"], text=True)
+        for identifying in ("Haley Stinebrickner", "James H. Korris", "Creative Technologies Inc.",
+                            "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu", "james.korris@cretecinc.com"):
+            if identifying in text:
+                raise ValueError(filename + " contains author-identifying text: " + identifying)
     named = subprocess.check_output(["pdftotext", str(paper / "named.pdf"), "-"], text=True)
     for required in ("Alexander V. Mantzaris", "Haley Stinebrickner", "James H. Korris",
-                     "Creative Technologies Inc.", "james.korris@cretecinc.com"):
+                     "Creative Technologies Inc.", "james.korris@cretecinc.com",
+                     "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu"):
         if required not in named:
             raise ValueError("Named PDF is missing author information: " + required)
     output = ROOT / "artifacts/submission"
