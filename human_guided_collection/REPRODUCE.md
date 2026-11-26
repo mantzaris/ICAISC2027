@@ -16,6 +16,14 @@ Exact replay requires the retained data and run artifacts. Fresh public download
 
 For exact reconstruction, extract `exact_reproduction.tar.gz` into a separate directory. It contains the original public-data bytes, processed calibration bundle, all saved generations/episodes, the source snapshot and a detailed per-file hash inventory. Model weights and the Python environment are excluded. Numerical replay uses recorded generations and does not need fresh language-model inference.
 
+Before extraction, verify the archive and every member against the retained
+inventories without a GPU:
+
+```bash
+python3 runtime/verify_archive.py artifacts/exact_reproduction.tar.gz \
+  --manifest runtime/artifact_inventory.json
+```
+
 The original acquisition path was `runtime/fetch_data.py`, followed by `python -m study.real`. The frozen data manifest records each query. Re-downloading is useful for inspecting the acquisition method, but a changed upstream file is a new data version, not an exact replacement for the archived benchmark.
 
 ## Environment and pinned models
@@ -47,6 +55,11 @@ The complete held-out run list is executed with:
 source runtime/env.sh
 .venv/bin/python runtime/evaluation_queue.py
 ```
+
+On the execution machine, `python3 runtime/status.py` reads completion markers,
+current batch checkpoints, remaining authorized time and the latest device sample.
+Add `--watch` for a read-only status line every 55 seconds. It does not inspect
+performance outcomes, modify the protocol, or launch computation.
 
 The runner rejects changed scientific code, resources or unregistered evaluation arguments. Each completed batch is saved atomically. A restarted run skips intact completed episodes and refuses to mix changed configurations. Logical generation requests and newly generated tokens are distinct: identical complete prompts, schemas, parameters and seeds reuse the exact same output.
 

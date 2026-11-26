@@ -43,7 +43,8 @@ def main():
                   and "__pycache__" not in p.parts and p.suffix not in (
                       ".pyc", ".png", ".aux", ".log", ".out", ".bbl", ".blg", ".toc")
                   and p.name not in ("artifact_inventory.json",)]
-    paths += [p for p in ROOT.iterdir() if p.is_file() and p.suffix in (".json", ".md", ".bib", ".txt")]
+    paths += [p for p in ROOT.iterdir() if p.is_file()
+              and (p.suffix in (".json", ".md", ".bib", ".txt") or p.name == ".gitignore")]
     paths = sorted(set(paths))
     inventory = []
     for path in paths:

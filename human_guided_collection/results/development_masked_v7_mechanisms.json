@@ -1,0 +1,792 @@
+{
+  "tag": "development_masked_v7",
+  "same_history_diagnostic": {
+    "full_decisions": 1152,
+    "decisions_with_knowledge": 1152,
+    "score_changed_from_information_gain": 1152,
+    "same_state_choice_changed_by_term": 17,
+    "negative_feasible_verification_values": 2515,
+    "maximum_absolute_verification": 0.04429565623743327
+  },
+  "full_vs_zero_actual_paths_differ": 18,
+  "full_vs_zero_paired_paths": 96,
+  "intervention_outcomes": {
+    "agentic": {
+      "display_only": 352,
+      "no_change": 17,
+      "abstained": 15
+    },
+    "automatic": {
+      "knowledge_updated": 350,
+      "abstained": 34
+    },
+    "display": {
+      "display_only": 351,
+      "no_change": 32,
+      "abstained": 1
+    },
+    "eig": {
+      "knowledge_updated": 336,
+      "abstained": 24,
+      "quote is not exact report evidence": 24
+    },
+    "full": {
+      "knowledge_updated": 336,
+      "abstained": 26,
+      "quote is not exact report evidence": 22
+    },
+    "list": {
+      "knowledge_updated": 336,
+      "quote is not exact report evidence": 25,
+      "abstained": 23
+    },
+    "premission": {
+      "knowledge_updated": 96
+    },
+    "rules": {
+      "abstained": 192,
+      "knowledge_updated": 192
+    }
+  },
+  "accepted_predicates": {
+    "automatic": {
+      "nominal": 218,
+      "shared_AB": 60,
+      "fault_A": 25,
+      "world_change": 35,
+      "fault_B": 12
+    },
+    "eig": {
+      "nominal": 214,
+      "fault_B": 12,
+      "shared_AB": 60,
+      "world_change": 32,
+      "fault_A": 18
+    },
+    "full": {
+      "nominal": 218,
+      "fault_B": 11,
+      "fault_A": 14,
+      "world_change": 33,
+      "shared_AB": 60
+    },
+    "list": {
+      "nominal": 216,
+      "shared_AB": 60,
+      "fault_A": 15,
+      "fault_B": 11,
+      "world_change": 34
+    },
+    "premission": {
+      "nominal": 96
+    },
+    "rules": {
+      "nominal": 48,
+      "shared_AB": 60,
+      "fault_B": 12,
+      "world_change": 36,
+      "fault_A": 36
+    }
+  },
+  "curves": {
+    "list/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.1710279158163265,
+        0.13222139039439304,
+        0.09936446064589963,
+        0.13619442612333835,
+        0.148566766725529,
+        0.12001294652767877,
+        0.13221629376131797,
+        0.14578960409894445,
+        0.10231829880800684,
+        0.10608053813162781,
+        0.10608053813162781
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.21875,
+      "ever_wrong_confident_fraction": 0.09375
+    },
+    "list/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.1718062780612245,
+        0.13291120860108746,
+        0.11275875584258567,
+        0.15004827094063733,
+        0.1497152812570315,
+        0.1404120221454906,
+        0.14840212291293928,
+        0.14893328399866507,
+        0.15671931724487556,
+        0.1489395296298668,
+        0.1489395296298668
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.59375,
+      "ever_wrong_confident_fraction": 0.1875
+    },
+    "full/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.16710302040816327,
+        0.13176151158993007,
+        0.10097230799850003,
+        0.13809769640956043,
+        0.1550651541426214,
+        0.10589484877515928,
+        0.12669904774596508,
+        0.13050211756670171,
+        0.09825263591735679,
+        0.10102165049743744,
+        0.10102165049743744
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.53125,
+      "ever_wrong_confident_fraction": 0.09375
+    },
+    "autonomous/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.136461937716263,
+        0.11621065088757397,
+        0.14349556054747004,
+        0.1554350397186952,
+        0.1403795759096319,
+        0.1377368914512417,
+        0.12174832419094755,
+        0.13476872105875912,
+        0.13476872105875912,
+        0.13476872105875912
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "premission/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.17042760204081636,
+        0.1329112086010875,
+        0.11320670879120877,
+        0.15011732114006518,
+        0.14691986821029607,
+        0.15078524988352998,
+        0.15565828103678547,
+        0.15788892215246236,
+        0.15516577945634025,
+        0.1589767116646591,
+        0.1589767116646591
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.6875,
+      "ever_wrong_confident_fraction": 0.1875
+    },
+    "rules/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.136461937716263,
+        0.11621065088757396,
+        0.14349556054747004,
+        0.1554350397186952,
+        0.1403795759096319,
+        0.1377368914512417,
+        0.12174832419094755,
+        0.1347687210587591,
+        0.1347687210587591,
+        0.1347687210587591
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "list/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.1718062780612245,
+        0.13291120860108752,
+        0.11458538481161695,
+        0.15045601828643126,
+        0.14521587487441528,
+        0.13468740430493004,
+        0.15161509264173165,
+        0.16730482341253428,
+        0.1333937776485775,
+        0.13720470985689634,
+        0.13720470985689634
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.6875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "automatic/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.17060199999999998,
+        0.1339657223183391,
+        0.11976153464326333,
+        0.15557923111588523,
+        0.17482702645809972,
+        0.17756966273132224,
+        0.1651817426428536,
+        0.1690378369599705,
+        0.18053793746026991,
+        0.16289557434738433,
+        0.16289557434738433
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.125,
+      "ever_wrong_confident_fraction": 0.1875
+    },
+    "eig/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.16710302040816327,
+        0.13176151158993007,
+        0.09767058759580027,
+        0.13809713093513826,
+        0.15583070474745603,
+        0.1054725381233356,
+        0.1274230083650243,
+        0.13001783553849586,
+        0.10232314842882488,
+        0.10405789256714026,
+        0.10405789256714026
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.625,
+      "ever_wrong_confident_fraction": 0.09375
+    },
+    "rules/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.13646193771626297,
+        0.12129868320356312,
+        0.15253121721686166,
+        0.19766134791474368,
+        0.1584894145398078,
+        0.14509801525418053,
+        0.13399638086570684,
+        0.1427912743799048,
+        0.13179469733445306,
+        0.13179469733445306
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.8125,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "eig/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.17042760204081633,
+        0.1329112086010875,
+        0.11317897302480222,
+        0.15008526567733507,
+        0.14807995975253516,
+        0.1604201307674675,
+        0.15675331154532296,
+        0.15173446512392424,
+        0.17957372144908917,
+        0.1678729473622828,
+        0.1678729473622828
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.28125,
+      "ever_wrong_confident_fraction": 0.1875
+    },
+    "premission/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.16710302040816327,
+        0.13176151158993007,
+        0.11089142265426882,
+        0.14742119739392645,
+        0.1633226722513524,
+        0.1127857177770314,
+        0.13689663672890023,
+        0.13380763334194065,
+        0.09747547641013751,
+        0.10123669963766233,
+        0.10123669963766233
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.25,
+      "ever_wrong_confident_fraction": 0.125
+    },
+    "full/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.16926005867346938,
+        0.12985153988065812,
+        0.11120357720987802,
+        0.14719382197386174,
+        0.1459179131117715,
+        0.13359473402657407,
+        0.14824509442415787,
+        0.17322131469063418,
+        0.13159135575762582,
+        0.13564653017161982,
+        0.13564653017161982
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.96875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "full/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.17042760204081633,
+        0.13291120860108746,
+        0.11304871816748306,
+        0.15004827094063733,
+        0.14631247675607711,
+        0.16052650026409335,
+        0.1565441748949806,
+        0.15141874553401816,
+        0.17929583778077837,
+        0.16845335557706048,
+        0.16845335557706048
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.625,
+      "ever_wrong_confident_fraction": 0.1875
+    },
+    "display/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.13646193771626297,
+        0.11621065088757397,
+        0.14349556054747004,
+        0.1554350397186952,
+        0.1403795759096319,
+        0.13773689145124168,
+        0.12174832419094755,
+        0.1347687210587591,
+        0.1347687210587591,
+        0.1347687210587591
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "agentic/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.13646193771626297,
+        0.11621065088757394,
+        0.14420718030406388,
+        0.1556454844187052,
+        0.1404686883377829,
+        0.12990058738244456,
+        0.13533890467285783,
+        0.14753282480968272,
+        0.14753282480968272,
+        0.14753282480968272
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.375,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "automatic/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.17610662500000002,
+        0.13716262975778548,
+        0.1204785480769231,
+        0.15439621982338675,
+        0.1392449091120743,
+        0.10720593365659574,
+        0.14591886248122507,
+        0.14854438521784122,
+        0.10993095273252416,
+        0.10925296485405632,
+        0.10925296485405632
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.34375,
+      "ever_wrong_confident_fraction": 0.125
+    },
+    "eig/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.16926005867346938,
+        0.12985153988065815,
+        0.11120357720987803,
+        0.14719382197386174,
+        0.1459179131117715,
+        0.13359473402657407,
+        0.1482450944241579,
+        0.16608879537898025,
+        0.1420244236198024,
+        0.14607959803379642,
+        0.14607959803379642
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.96875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "premission/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.1692600586734694,
+        0.12985153988065815,
+        0.11120357720987803,
+        0.14719382197386177,
+        0.14591791311177146,
+        0.13359473402657407,
+        0.14824509442415787,
+        0.1732213146906342,
+        0.13159135575762584,
+        0.13564653017161982,
+        0.13564653017161982
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.96875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "autonomous/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.17259999999999998,
+        0.136461937716263,
+        0.11621065088757394,
+        0.14349556054747004,
+        0.1554350397186952,
+        0.1403795759096319,
+        0.1377368914512417,
+        0.12174832419094754,
+        0.13476872105875912,
+        0.13476872105875912,
+        0.13476872105875912
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "display/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.17259999999999998,
+        0.13646193771626297,
+        0.11621065088757396,
+        0.14349556054747006,
+        0.15543503971869524,
+        0.1403795759096319,
+        0.13773689145124174,
+        0.12174832419094755,
+        0.13476872105875912,
+        0.13476872105875912,
+        0.13476872105875912
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "agentic/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.136461937716263,
+        0.11621065088757396,
+        0.14420718030406388,
+        0.15564548441870518,
+        0.14046868833778287,
+        0.1299005873824446,
+        0.13533890467285783,
+        0.1475328248096827,
+        0.1475328248096827,
+        0.1475328248096827
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.375,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "rules/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.17259999999999998,
+        0.13646193771626297,
+        0.096335189582678,
+        0.11827376971729006,
+        0.1336785273286388,
+        0.1310407364703703,
+        0.12432988488811449,
+        0.10080005508789647,
+        0.09258976191076701,
+        0.11851376228970487,
+        0.11851376228970487
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.21875,
+      "ever_wrong_confident_fraction": 0.125
+    },
+    "agentic/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.136461937716263,
+        0.11621065088757399,
+        0.14373555361173668,
+        0.155616767250294,
+        0.14043997116937165,
+        0.12985452049693852,
+        0.13525032689197286,
+        0.14744424702879774,
+        0.14744424702879774,
+        0.14744424702879774
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.375,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "automatic/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.17240424999999998,
+        0.13236726859861592,
+        0.10319833851581534,
+        0.13323576534896237,
+        0.11690738810277587,
+        0.09537383186697879,
+        0.11223144508722657,
+        0.1166764566578693,
+        0.09454770749138788,
+        0.09357466536000592,
+        0.09357466536000592
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 6.71875,
+      "ever_wrong_confident_fraction": 0.09375
+    },
+    "autonomous/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.1726,
+        0.136461937716263,
+        0.11621065088757396,
+        0.14349556054747004,
+        0.1554350397186952,
+        0.1403795759096319,
+        0.1377368914512417,
+        0.12174832419094755,
+        0.13476872105875912,
+        0.13476872105875912,
+        0.13476872105875912
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "display/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.17259999999999998,
+        0.136461937716263,
+        0.11621065088757397,
+        0.14349556054747004,
+        0.1554350397186952,
+        0.14037957590963193,
+        0.13773689145124174,
+        0.12174832419094755,
+        0.13476872105875912,
+        0.13476872105875912,
+        0.13476872105875912
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.625,
+      "ever_wrong_confident_fraction": 0.15625
+    }
+  },
+  "deterministically_selected_examples": [
+    {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 0,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that the process is not directly observed by the message about possible maintenance, suggesting that the system is operating under nominal conditions without exceptional mechanism."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.2662330104691645,
+          0.37291594896807345,
+          0.5061462763004796,
+          0.6385705548902483
+        ],
+        "verification": [
+          -0.0018865595335444138,
+          -0.003006228354124225,
+          -0.0048985340039116206,
+          -0.007647945145807835
+        ],
+        "score": [
+          0.26528973070239226,
+          0.37141283479101134,
+          0.5036970092985238,
+          0.6347465823173444
+        ],
+        "forecast_one": [
+          0.5000000000000001,
+          0.5000000000000001,
+          0.5,
+          0.5000000000000001
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "utility": [
+          0.1768598204682615,
+          0.14856513391640452,
+          0.12592425232463095,
+          0.09067808318819205
+        ],
+        "target_probability": 0.5000000000000001,
+        "branch_target_probability": [
+          0.5000000000000001,
+          0.5
+        ],
+        "group_disagreement": [
+          0.0
+        ]
+      },
+      "action": 0
+    },
+    {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 3,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_B",
+          "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a reversed calibration on source B starting at epoch 8, indicating a potential B polarity error."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.17108818524310132,
+          0.24239589031893272,
+          0.33416183089643325,
+          0.4290142770862701
+        ],
+        "verification": [
+          -0.0017234592833027533,
+          -0.0025497603389486594,
+          -0.0037207066538671382,
+          -0.005079801343788246
+        ],
+        "score": [
+          0.17022645560144994,
+          0.2411210101494584,
+          0.3323014775694997,
+          0.42647437641437597
+        ],
+        "forecast_one": [
+          0.6799999999999999,
+          0.71,
+          0.7399999999999999,
+          0.764
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "utility": [
+          0.11348430373429996,
+          0.09644840405978336,
+          0.08307536939237492,
+          0.06092491091633943
+        ],
+        "target_probability": 0.794074074074074,
+        "branch_target_probability": [
+          0.794074074074074,
+          0.794,
+          0.7466666666666667
+        ],
+        "group_disagreement": [
+          6.050442258320743e-09,
+          0.0022943596287211543
+        ]
+      },
+      "action": 0
+    },
+    {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 6,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_B",
+          "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates a potential B polarity error starting at epoch 8, which aligns with the fault_B predicate."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.06126904348865708,
+          0.08532597096537614,
+          0.13110351950951205,
+          0.17436000693921136
+        ],
+        "verification": [
+          -0.0003516652847066953,
+          -0.0010374828252870262,
+          -0.0008172507763179775,
+          -0.0010022395275931532
+        ],
+        "score": [
+          0.06109321084630374,
+          0.08480722955273262,
+          0.13069489412135304,
+          0.17385888717541478
+        ],
+        "forecast_one": [
+          0.7568050214759927,
+          0.7957636774207013,
+          0.8494296827474999,
+          0.8843726510222497
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "utility": [
+          0.040728807230869156,
+          0.03392289182109305,
+          0.03267372353033826,
+          0.024836983882202113
+        ],
+        "target_probability": 0.9323977362805147,
+        "branch_target_probability": [
+          0.9323977362805147,
+          0.9322871410390288,
+          0.8627484667198082
+        ],
+        "group_disagreement": [
+          3.496758882448603e-08,
+          0.009688459696689355
+        ]
+      },
+      "action": 0
+    }
+  ]
+}
