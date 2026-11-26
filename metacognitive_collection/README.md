@@ -68,7 +68,9 @@ Model inference, simulation, belief updates, collection scoring, numerical repla
 | [preregistration.json](preregistration.json), [followup/protocol.json](followup/protocol.json) | Separate protocols frozen before their respective evaluations. These are timestamped local records, not public registrations. |
 | [followup/first_study/](followup/first_study/) | Historical manuscript and delivery record for the original study. |
 
-`runs/` and `followup/runs/` contain the detailed local experiment records. Model weights, environments, caches, raw runs, and large archives are intentionally excluded from Git. The compact committed results support inspection, but a Git clone alone does not contain every raw generation needed for full replay. Preserve the local run-record archives described in the [reproduction instructions](followup/REPRODUCIBILITY.md).
+`runs/` and `followup/runs/` contain the detailed local experiment records. Git retains source code, frozen protocols and inputs, compact reference results, manuscript sources, and the five figure PDFs needed to compile the current paper. Model weights, environments, caches, raw runs, Parquet outputs, large derived traces, rendered PNG/SVG files, compiled manuscripts, and delivery archives are local outputs excluded from Git. The small original UCI ZIP remains tracked because the frozen protocol validates its exact hash.
+
+A fresh clone can compile `paper/main.pdf` with `make -C paper`; the PDF is generated locally. It can inspect the compact results and rerun the experiments with the pinned GPU environment. Replaying the original generations additionally requires the separately preserved run-record archives. See [repository contents and history cleanup](docs/repository_contents.md) and the [reproduction instructions](followup/REPRODUCIBILITY.md).
 
 ## What was accomplished
 

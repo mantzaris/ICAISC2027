@@ -2,6 +2,8 @@
 
 Run from the `metacognitive_collection` directory. The original study and the follow-up are separate experiments with separate protocols. The follow-up's scientific implementation, analysis, model resources, and data are locked by [protocol.json](protocol.json), frozen before evaluation in commit `85ce47a`. Do not regenerate that file to make a modified implementation appear compliant.
 
+The repository includes frozen inputs, source code, compact reference results, and the five figure PDFs needed to build the current paper. Generated Parquet files, selected-case traces, detailed record audits, plot PNG/SVG exports, compiled papers, and delivery archives remain local and are ignored. A fresh clone can build `paper/main.pdf` immediately with LaTeX; regenerating all analyses requires either fresh GPU runs or the original saved run records. See [repository contents](../docs/repository_contents.md) for the full setup and commands. Original commit IDs in frozen records resolve through the [history cleanup map](../docs/history_rewrite_map.json); scientific file hashes remain unchanged.
+
 ## Environment and data
 
 The execution host uses Python 3.12.3, CUDA, torch 2.8.0+cu128, vLLM 0.11.0, and the frozen BF16 Qwen3-8B revision in `runtime/model_manifest.json`. The complete installed package versions are recorded in `runtime/requirements.lock.txt`; `runtime/reproduction_requirements.txt` contains the installation pins. A compatible NVIDIA GPU is required for model inference, simulation, updates, replay, and statistics. CPU work handles orchestration, tokenization, serialization, plotting, and TeX. The recorded host is an RTX PRO 4500 Blackwell with 32 GB VRAM.

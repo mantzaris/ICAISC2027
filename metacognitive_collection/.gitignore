@@ -16,6 +16,38 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.blg
+paper/*.bbl
 paper/DescriptionTexts.txt
-artifacts/*.tar.gz
-artifacts/*.zip
+
+# Delivery files and build outputs are local; rebuild them from tracked sources.
+artifacts/
+*.pdf
+*.png
+*.svg
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+*.parquet
+*.jsonl.gz
+
+# These five PDFs are inputs to the current manuscript's LaTeX build.
+!followup/figures/followup01_method.pdf
+!followup/figures/followup02_synthetic.pdf
+!followup/figures/followup03_real.pdf
+!followup/figures/followup04_robustness.pdf
+!followup/figures/followup05_traces.pdf
+
+# This small original data archive is a hash-checked frozen research input.
+!followup/data/uci864.zip
+
+# Large derived records can be regenerated from a fresh run or saved run archives.
+results/audit_manifest.json
+followup/results/*/audit.json
+figures/data/representative_trace.json
+figures/data/worst_effect_trace.json
+figures/data/spending_landmarks_individual.csv
+followup/figures/data/synthetic_median.json
+followup/figures/data/real_median.json
+followup/figures/data/real_worst.json
