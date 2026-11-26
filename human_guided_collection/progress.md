@@ -86,3 +86,9 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - At 22:03 UTC, 6,912 of 8,640 main synthetic rollouts were saved. All frozen scientific and primary-analysis hashes remain unchanged.
 - Added a structural audit for delayed group-level reliability updates applied after a predicate replacement. The complete development audit passes and finds zero such replacements; held-out counts remain pending. The mechanism and its versioning limitation are documented without changing the frozen method.
 - The human workbench now rejects attempts to reactivate expired reports. Browser validation passes with the additional expiry case, original native-report interactions and GEXF provenance checks. This presentation validation uses development scenarios only.
+
+## Checkpoint 7 — main synthetic cohort complete
+
+- All **8,640 main synthetic rollouts** completed at **2026-11-26 22:25:43 UTC**. The queue confirmed completion and started the 2,349-rollout native cohort at 22:25:45 UTC.
+- Primary interpretation waits for both complete main cohorts. The frozen registry, coefficient, comparator selection, practical margins and primary analysis remain unchanged.
+- Source synchronization now excludes generated results and execution markers; the separate evidence download command copies only compact outputs. Bulk data, model weights, caches and episode records stay outside Git.
