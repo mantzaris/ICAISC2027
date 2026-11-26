@@ -1,5 +1,7 @@
 # ICAISC 2027 submission files
 
+Manuscript title: **Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: A Generative Multi-Sensor Study**. The subtitle identifies the scope of the evidence; multi-domain intelligence is the intended application, not an established operational deployment.
+
 The completed package contains the files below. Packaging checks experiment counts, the frozen scientific-source hash, replay, figure inputs, and PDF anonymity, and compiles the named sources. Temporary layout checks under `.runtime/` are not submission artifacts.
 
 | File under `../artifacts/` | Intended use |

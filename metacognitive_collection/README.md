@@ -1,6 +1,6 @@
-# Generative metacognitive collection study
+# Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: A Generative Multi-Sensor Study
 
-An ICAISC 2027 research project on whether a frozen generative agent can use its own committed forecast errors to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change.
+An ICAISC 2027 research project on whether a frozen generative agent can use forecast errors and temporal fault/change explanations to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change. Autonomy refers to automated source selection, metacognition to monitoring and revising state/source-reliability beliefs, and orchestration to allocation across heterogeneous sources under shared budgets. Multi-domain intelligence is the intended application; the evidence comes from synthetic and real multi-sensor proxies, with no operational multi-domain validation.
 
 **Follow-up evaluation complete:** [two new approaches](followup/research_plan.md) add paced evidence retention and temporal change/fault explanations, tested on both fresh synthetic worlds and [real occupancy measurements](followup/data/README.md). The separate frozen evaluation contains 4,236 episodes, 286,464 decisions, and 71,616 generations. [Follow-up findings](followup/results/claim_audit.md) distinguish the strong corruption improvements, limited real-data evidence, and unmet genuine-change guards. Every follow-up decision and rollout prompt passed [recorded-generation replay](followup/results/replay.json). The [delivery report](runtime/delivery_validation.json) records archive and PDF checks. Original code and results remain preserved.
 
