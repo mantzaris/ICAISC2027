@@ -11,18 +11,40 @@ from http.server import BaseHTTPRequestHandler,HTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 from study.common import ROOT,tensor,write_json,now
-from study.engine import Episode
+from study.engine import Episode,Options
 from study.synthetic import make_worlds,catalog,nominal_table
 
 DIST=Path(__file__).resolve().parent/"dist"
 
 class Workbench:
-    def __init__(self):self.reset()
-    def reset(self,regime="shared_fault",condition="useful"):
-        worlds=make_worlds("development",per_regime=2,conditions=(condition,))
-        world=next(w for w in worlds if w.regime==regime)
-        table=nominal_table(catalog())
-        self.episode=Episode(world,"full",table)
+    def __init__(self):
+        self.native_worlds=None
+        self.reset()
+
+    def scenarios(self):
+        if self.native_worlds is None:
+            from study.real import worlds
+            self.native_worlds=worlds("development")
+        return [{"id":w.key,"label":w.regime.title()+" · "+w.start_time[:10]}
+                for w in self.native_worlds]
+
+    def reset(self,regime="shared_fault",condition="useful",domain="synthetic",native_id=None):
+        protocol=ROOT/"protocol.json"
+        coefficient=json.loads(protocol.read_text())["coefficient"] if protocol.exists() else .5
+        if domain=="real":
+            self.scenarios()
+            eligible=[w for w in self.native_worlds if native_id is None or w.key==native_id]
+            if not eligible:raise ValueError("Unknown native development scenario")
+            world=eligible[0];table=world.likelihood
+            options=Options(coefficient=coefficient,budget=(5.,4.,1.),periods=(1,1,4,1))
+        elif domain=="synthetic":
+            worlds=make_worlds("development",per_regime=2,conditions=(condition,))
+            eligible=[w for w in worlds if w.regime==regime]
+            if not eligible:raise ValueError("Unknown synthetic development scenario")
+            world=eligible[0];table=nominal_table(catalog())
+            options=Options(coefficient=coefficient)
+        else:raise ValueError("Unknown scenario domain")
+        self.episode=Episode(world,"full",table,options)
         self.episode.receive();self.staged=None;self.preview_result=None
         self.events=[]
 
@@ -42,6 +64,8 @@ class Workbench:
                 if any(c>b+1e-9 for c,b in zip(option["cost"],base.budget.tolist())):why.append("resource budget exceeded")
                 if option["arrival"]>=base.options.horizon:why.append("arrives after the decision deadline")
                 if (i,option["acquired"]) in base.requested:why.append("this packet was already requested")
+                elif base.world.domain=="real" and any(source==i for source,_ in base.requested):
+                    why.append("this source was already acquired in this episode")
             elif not option["pareto"]:why.append("dominated by another feasible option")
             elif i!=info["action"]:why.append("lower score under the declared resource preference")
             else:why.append("highest preference score on the feasible frontier")
@@ -51,7 +75,11 @@ class Workbench:
                     finished=base.epoch>=base.options.horizon,
                     pending=[{k:p[k] for k in ("source","acquired","arrival")} for p in base.pending],
                     ledger=[{k:r[k] for k in ("epoch","action","human_override","budget_after","intervention")} for r in base.records],
-                    mode="Live CUDA development scenario",events=self.events[-5:])
+                    mode="Live CUDA · "+("native 2023" if base.world.domain=="real" else "synthetic development"),
+                    scenario_description=(base.world.regime.title()+" · "+base.world.start_time[:10]+
+                        " · Predict downstream high flow at 17:45 UTC" if base.world.domain=="real" else
+                        "Synthetic development · Predict the final binary process state"),
+                    score_weight=base.options.coefficient,events=self.events[-5:])
         return view
 
     def annotate(self,proposal):
@@ -86,6 +114,8 @@ class Handler(BaseHTTPRequestHandler):
         path=urlparse(self.path).path
         if path=="/api/state":
             self.json_response(self.server.workbench.state());return
+        if path=="/api/scenarios":
+            self.json_response(self.server.workbench.scenarios());return
         file=(DIST/("index.html" if path=="/" else path.lstrip("/"))).resolve()
         if DIST.resolve() not in file.parents or not file.is_file():self.send_error(404);return
         data=file.read_bytes();self.send_response(200)
@@ -104,7 +134,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=="/api/annotate":workbench.annotate(payload)
             elif self.path=="/api/step":workbench.step(payload.get("choice"))
             elif self.path=="/api/discard":workbench.staged=None;workbench.preview_result=None
-            elif self.path=="/api/reset":workbench.reset(payload.get("regime","shared_fault"),payload.get("condition","useful"))
+            elif self.path=="/api/reset":workbench.reset(payload.get("regime","shared_fault"),payload.get("condition","useful"),
+                                                         payload.get("domain","synthetic"),payload.get("native_id"))
             else:self.send_error(404);return
             self.json_response(workbench.state())
         except (ValueError,KeyError,TypeError) as exc:self.json_response({"error":str(exc)},400)

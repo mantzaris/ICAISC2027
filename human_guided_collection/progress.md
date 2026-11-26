@@ -64,3 +64,12 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Restarted final development as v7. Twenty-one checks pass, including output-cache identity, action-schema masking, and cluster inference. The workbench also passes its browser checks with the primary analytical backbone.
 - Prepared a prospective registry of 27 evaluation runs: primary cohorts, component ablations, raw-forecast control, correct-mechanism diagnostic, stress cases, independent model and nested decoding repeats. It will be frozen only after v7 development selection is complete.
 - Native coverage remains 261 held-out episodes (87 Cedar, 97 Iowa, 77 Skunk). Their performance has not been inspected.
+
+## Checkpoint 5 — prospective freeze
+
+- Final development and all eight coefficient/domain runs completed. The independent Phi model probe also completed; its citation failures remain in the records rather than being repaired or excluded.
+- Full v7 replay matched all 10,368 actions and knowledge states, plus 2,784 actor views. Maximum numerical error and resource violations were both zero. An independent record audit also passed chronology, citation, budget and scoring checks.
+- The workbench now supports all 64 native 2023 development cases. Browser checks pass for original-report annotation, domain-specific hypotheses, once-per-source collection, and mobile layout, as well as the synthetic interaction checks.
+- Froze `protocol.json` at **2026-11-26 20:30:23 UTC**, before any held-out run. Development selected **lambda = 1.0**, **Automatic** for the synthetic primary comparator, and **Agentic** for the native primary comparator. The practical margins remain 0.02 for H1 and 0.01 for H2.
+- All 27 evaluation configurations, primary analysis/source/resource hashes, cohorts and success rules are immutable. The registered weight-one sensitivity now coincides with the selected coefficient and is a redundant consistency control, not an additional independent experiment.
+- Next: commit the freeze on main, execute the complete registry, replay every evaluation record, and report the measured claims regardless of outcome.

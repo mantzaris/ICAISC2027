@@ -1,0 +1,13 @@
+{
+  "tag": "development_masked_v7",
+  "checked_utc": "2026-11-26T20:24:54.722866+00:00",
+  "episodes": 864,
+  "decisions": 10368,
+  "actions_matched": 10368,
+  "messages_matched": 2784,
+  "knowledge_matched": 10368,
+  "max_numeric_error": 0.0,
+  "constraint_violations": 0,
+  "failures": [],
+  "pass": true
+}

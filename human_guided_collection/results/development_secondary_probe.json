@@ -1,0 +1,262 @@
+{
+  "tag": "development_secondary_probe",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.05750112848444304,
+        "n": 12,
+        "invalid": 1,
+        "reviews": 48,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.01810189993690237,
+        "n": 12,
+        "invalid": 11,
+        "reviews": 48,
+        "accepted_annotations": 37
+      },
+      "eig": {
+        "mean_brier": 0.01810189993690237,
+        "n": 12,
+        "invalid": 19,
+        "reviews": 48,
+        "accepted_annotations": 29
+      },
+      "full": {
+        "mean_brier": 0.01810189993690237,
+        "n": 12,
+        "invalid": 19,
+        "reviews": 48,
+        "accepted_annotations": 29
+      }
+    },
+    "useful": {
+      "agentic": {
+        "mean_brier": 0.057086536908991334,
+        "n": 4,
+        "invalid": 1,
+        "reviews": 16,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 2,
+        "reviews": 16,
+        "accepted_annotations": 14
+      },
+      "eig": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 6,
+        "reviews": 16,
+        "accepted_annotations": 10
+      },
+      "full": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 6,
+        "reviews": 16,
+        "accepted_annotations": 10
+      }
+    },
+    "irrelevant": {
+      "agentic": {
+        "mean_brier": 0.05857312411627294,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 7,
+        "reviews": 16,
+        "accepted_annotations": 9
+      },
+      "eig": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 7,
+        "reviews": 16,
+        "accepted_annotations": 9
+      },
+      "full": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 7,
+        "reviews": 16,
+        "accepted_annotations": 9
+      }
+    },
+    "misleading": {
+      "agentic": {
+        "mean_brier": 0.05684372442806485,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 2,
+        "reviews": 16,
+        "accepted_annotations": 14
+      },
+      "eig": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 6,
+        "reviews": 16,
+        "accepted_annotations": 10
+      },
+      "full": {
+        "mean_brier": 0.01810189993690237,
+        "n": 4,
+        "invalid": 6,
+        "reviews": 16,
+        "accepted_annotations": 10
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "knowledge_updated": 95,
+    "quote is not exact report evidence": 24,
+    "citation exceeds the registered length limit": 26,
+    "display_only": 40,
+    "no_change": 7
+  },
+  "examples": [
+    {
+      "method": "eig",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to source A, indicating a possible A polarity error (fault_A) with moderate confidence."
+        }
+      }
+    },
+    {
+      "method": "eig",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to source A, indicating a possible A polarity error (fault_A) with moderate confidence."
+        }
+      }
+    },
+    {
+      "method": "eig",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to source A, indicating a possible A polarity error (fault_A) with moderate confidence."
+        }
+      }
+    },
+    {
+      "method": "eig",
+      "epoch": 9,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to source A, indicating a possible A polarity error (fault_A) with moderate confidence."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to A, which could indicate a fault in the A polarity. The confidence level is moderate, supporting the hypothesis without confirmation."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to A, which could indicate a fault in the A polarity. The confidence level is moderate, supporting the hypothesis without confirmation."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": false,
+        "reason": "citation exceeds the registered length limit",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process. The report suggests a potential issue with the monitoring protocol related to A, which could indicate a fault in the A polarity. The confidence level is moderate, supporting the hypothesis without confirmation.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report r0 provides a moderate confidence level (0.5) hypothesis that there could be a fault in the A polarity due to potential issues with the monitoring protocol. This supports the introduction of a fault_A annotation."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to A, which could indicate a fault in the A polarity. The confidence level is moderate, supporting the hypothesis without confirmation."
+        }
+      }
+    }
+  ]
+}

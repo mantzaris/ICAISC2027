@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-26T20:05:53.898937+00:00",
+  "checked_utc": "2026-11-26T20:30:22.737803+00:00",
   "pass": true,
   "checks": [
     "desktop renders four choices",
@@ -11,7 +11,11 @@
     "desktop/mobile no horizontal overflow",
     "fabricated citation rejected",
     "episode completion handled",
-    "no JavaScript exceptions"
+    "no JavaScript exceptions",
+    "64 native development scenarios available",
+    "native report annotation commits",
+    "native once-per-source constraint",
+    "native mobile layout"
   ],
   "preview": {
     "epoch": 3,
@@ -120,6 +124,27 @@
         "accepted_epoch": 3,
         "expires": 10,
         "reason": "Operator annotation from cited report passage."
+      }
+    ]
+  },
+  "native": {
+    "description": "Cedar \u00b7 2023-02-28 \u00b7 Predict downstream high flow at 17:45 UTC",
+    "sources": [
+      "upstream 05464000 discharge above calibration 75th percentile",
+      "upstream 05464000 three-hour rise above calibration 60th percentile",
+      "ASOS CID latest hourly precipitation exceeds 0.01 inch",
+      "downstream 05464500 current discharge above calibration 95th percentile"
+    ],
+    "reports": [
+      {
+        "id": "r0",
+        "group": "NWS_DVN",
+        "arrival": 0
+      },
+      {
+        "id": "r1",
+        "group": "NWS_DVN",
+        "arrival": 0
       }
     ]
   }

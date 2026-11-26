@@ -1,0 +1,234 @@
+{
+  "tag": "development_grid_v7_synthetic_0p0",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.147503298882721,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.1238254113161696,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 351
+      },
+      "full": {
+        "mean_brier": 0.13933681265440648,
+        "n": 96,
+        "invalid": 24,
+        "reviews": 384,
+        "accepted_annotations": 336
+      }
+    },
+    "useful": {
+      "agentic": {
+        "mean_brier": 0.14744424702879774,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.08830208888619674,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 128
+      },
+      "full": {
+        "mean_brier": 0.10405789256714026,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      }
+    },
+    "irrelevant": {
+      "agentic": {
+        "mean_brier": 0.1475328248096827,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.1196884997094207,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "full": {
+        "mean_brier": 0.1460795980337964,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 96
+      }
+    },
+    "misleading": {
+      "agentic": {
+        "mean_brier": 0.1475328248096827,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.16348564535289137,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "full": {
+        "mean_brier": 0.1678729473622828,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "knowledge_updated": 687,
+    "abstained": 72,
+    "display_only": 352,
+    "no_change": 17,
+    "quote is not exact report evidence": 24
+  },
+  "examples": [
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that the process is not directly observed by the message about possible maintenance, suggesting that the system is operating under nominal conditions without exceptional mechanism."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_B",
+          "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a reversed calibration on source B starting at epoch 8, indicating a potential B polarity error."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_B",
+          "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates a potential B polarity error starting at epoch 8, which aligns with the fault_B predicate."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "fault_B",
+          "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates a potential B polarity error starting at epoch 8, which aligns with the fault_B predicate."
+        }
+      }
+    },
+    {
+      "method": "automatic",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation, implying the system is operating under nominal conditions without exceptional mechanism."
+        }
+      }
+    },
+    {
+      "method": "automatic",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "shared_AB",
+          "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates that a relay fault can invert both A and B indicators together, suggesting a shared A/B polarity error."
+        }
+      }
+    },
+    {
+      "method": "automatic",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "shared_AB",
+          "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates that a relay fault can invert both A and B indicators together, suggesting a shared A/B polarity error. This aligns with the observed agreement between A and B indicators after epoch 4."
+        }
+      }
+    },
+    {
+      "method": "automatic",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "shared_AB",
+          "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates that a relay fault can invert both A and B indicators together, suggesting a shared A/B polarity error. This aligns with the observed agreement between A and B indicators after epoch 4."
+        }
+      }
+    }
+  ]
+}

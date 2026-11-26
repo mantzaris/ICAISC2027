@@ -79,14 +79,35 @@ for epoch in range(4,12):
     assert response.status_code==200,response.text
 assert response.json()["finished"]
 assert requests.post(BASE+"/api/step",json={},timeout=10).status_code==400
+# Exercise original native reports through the same human controls, using only
+# the chronological development year. No held-out outcome enters this demo.
+evaluate("document.getElementById('domain').value='real';selectDomain()")
+wait_for("document.getElementById('native-case').options.length===64")
+evaluate("document.getElementById('reset').click()")
+wait_for("!busy && state.domain==='real' && state.epoch===0")
+assert evaluate("state.episode_start_utc.startsWith('2023-')")
+assert evaluate("Array.from(document.getElementById('predicate').options).map(x=>x.value)")==["high_flow","low_flow","abstain"]
+assert evaluate("state.reports.length>0")
+evaluate("document.getElementById('quote').value=state.reports.find(r=>r.id===document.getElementById('report').value).text.slice(0,160);document.getElementById('predicate').value='high_flow';document.getElementById('annotation-form').requestSubmit()")
+wait_for("!busy && state.staged!==null")
+assert evaluate("state.staged.accepted")
+evaluate("document.getElementById('recommended').click()")
+wait_for("!busy && state.epoch===1")
+assert evaluate("state.ledger[0].intervention.accepted")
+assert evaluate("!state.options.find(o=>o.id===state.ledger[0].action).feasible")
+assert evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+native={"description":evaluate("state.scenario_description"),"sources":evaluate("state.source_descriptions"),
+        "reports":evaluate("state.reports.map(r=>({id:r.id,group:r.group,arrival:r.arrival}))")}
 errors=[e for e in events if e.get("method")=="Runtime.exceptionThrown"]
 assert not errors,errors
 result={"checked_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"pass":True,
     "checks":["desktop renders four choices","report arrives causally","citation preview updates graph",
               "operator annotation commits through CUDA controller","node/list navigation",
               "GEXF parses with typed nodes","desktop/mobile no horizontal overflow",
-              "fabricated citation rejected","episode completion handled","no JavaScript exceptions"],
-    "preview":preview}
+              "fabricated citation rejected","episode completion handled","no JavaScript exceptions",
+              "64 native development scenarios available","native report annotation commits",
+              "native once-per-source constraint","native mobile layout"],
+    "preview":preview,"native":native}
 (ROOT/"results/interface_validation.json").write_text(json.dumps(result,indent=2)+"\n")
 print(json.dumps({k:v for k,v in result.items() if k!="preview"},indent=2))
 connection.close()

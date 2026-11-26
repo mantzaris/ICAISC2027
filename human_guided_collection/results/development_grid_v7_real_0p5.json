@@ -1,0 +1,188 @@
+{
+  "tag": "development_grid_v7_real_0p5",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.014889085414737189,
+        "n": 64,
+        "invalid": 58,
+        "reviews": 256,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.017186325616486618,
+        "n": 64,
+        "invalid": 53,
+        "reviews": 256,
+        "accepted_annotations": 203
+      },
+      "full": {
+        "mean_brier": 0.014739679431942255,
+        "n": 64,
+        "invalid": 31,
+        "reviews": 256,
+        "accepted_annotations": 225
+      }
+    },
+    "native": {
+      "agentic": {
+        "mean_brier": 0.014889085414737189,
+        "n": 64,
+        "invalid": 58,
+        "reviews": 256,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.017186325616486618,
+        "n": 64,
+        "invalid": 53,
+        "reviews": 256,
+        "accepted_annotations": 203
+      },
+      "full": {
+        "mean_brier": 0.014739679431942255,
+        "n": 64,
+        "invalid": 31,
+        "reviews": 256,
+        "accepted_annotations": 225
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "quote is not exact report evidence": 105,
+    "knowledge_updated": 427,
+    "display_only": 198,
+    "citation exceeds the registered length limit": 37,
+    "retracted": 1
+  },
+  "examples": [
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "confidence is high that a backdoor front will bring several days of much cooler weather to the area",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates confidence in a backdoor front bringing cooler weather, which may influence downstream discharge. However, it does not directly confirm whether downstream discharge three hours after the decision deadline will exceed the calibration-period high-flow threshold."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report mentions a lingering ridge complex and dry boundary layer conditions, which may indicate reduced precipitation and potential for higher discharge downstream."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates a lingering ridge complex and dry boundary layer conditions, which may suggest reduced precipitation and potential for higher discharge downstream three hours after the decision deadline."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a lingering ridge complex and dry boundary layer conditions, which may indicate reduced precipitation and potential for higher discharge downstream three hours after the decision deadline."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates dry and comfortably warm conditions, suggesting no significant increase in downstream discharge three hours after the decision deadline, which may imply the flow remains below the high-flow threshold."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates dry conditions and warm temperatures, which may suggest reduced precipitation and potentially lower river flows. However, the absence of direct mention of downstream flow conditions makes the connection to high-flow thresholds uncertain."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report mentions dry and comfortably warm conditions, which may indicate low precipitation and potentially lower river flows. However, it does not directly address downstream discharge three hours after the decision deadline exceeding the calibration-period high-flow threshold."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates dry conditions and warm temperatures, suggesting a potential for high-flow conditions downstream three hours after the decision deadline."
+        }
+      }
+    }
+  ]
+}

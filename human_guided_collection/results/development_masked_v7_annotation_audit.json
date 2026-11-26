@@ -1,0 +1,551 @@
+{
+  "tag": "development_masked_v7",
+  "checked_utc": "2026-11-26T20:28:49.297580+00:00",
+  "counts": {
+    "list/useful": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 116,
+      "mechanism_inferred_from_generic_protocol": 58,
+      "accepted_mechanism_inferred_from_generic_protocol": 58,
+      "matches_actual_mechanism": 82,
+      "matches_report_mechanism": 58,
+      "differs_from_actual_mechanism": 34,
+      "accepted_matches_report_mechanism": 50,
+      "neutral_or_opposing_not_semantically_classified": 12
+    },
+    "list/misleading": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 122,
+      "mechanism_inferred_from_generic_protocol": 62,
+      "accepted_mechanism_inferred_from_generic_protocol": 62,
+      "differs_from_actual_mechanism": 114,
+      "matches_report_mechanism": 60,
+      "accepted_matches_report_mechanism": 52,
+      "matches_actual_mechanism": 8,
+      "neutral_or_opposing_not_semantically_classified": 6
+    },
+    "full/useful": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 119,
+      "mechanism_inferred_from_generic_protocol": 58,
+      "accepted_mechanism_inferred_from_generic_protocol": 58,
+      "differs_from_actual_mechanism": 34,
+      "matches_report_mechanism": 61,
+      "accepted_matches_report_mechanism": 53,
+      "matches_actual_mechanism": 85,
+      "neutral_or_opposing_not_semantically_classified": 9
+    },
+    "autonomous/useful": {},
+    "premission/misleading": {
+      "reviews": 32,
+      "proposed_annotations": 32,
+      "positive_support_proposals": 32,
+      "mechanism_inferred_from_generic_protocol": 32,
+      "accepted_mechanism_inferred_from_generic_protocol": 32,
+      "matches_actual_mechanism": 8,
+      "differs_from_actual_mechanism": 24
+    },
+    "rules/irrelevant": {
+      "reviews": 128,
+      "abstention_or_unparsed": 128
+    },
+    "list/irrelevant": {
+      "reviews": 128,
+      "proposed_annotations": 105,
+      "positive_support_proposals": 105,
+      "mechanism_inferred_from_generic_protocol": 96,
+      "accepted_mechanism_inferred_from_generic_protocol": 96,
+      "differs_from_actual_mechanism": 79,
+      "abstention_or_unparsed": 23,
+      "matches_actual_mechanism": 26,
+      "mechanism_inferred_from_irrelevant_report": 9
+    },
+    "automatic/misleading": {
+      "reviews": 128,
+      "proposed_annotations": 127,
+      "neutral_or_opposing_not_semantically_classified": 12,
+      "positive_support_proposals": 115,
+      "matches_report_mechanism": 71,
+      "accepted_matches_report_mechanism": 71,
+      "differs_from_actual_mechanism": 109,
+      "mechanism_inferred_from_generic_protocol": 44,
+      "accepted_mechanism_inferred_from_generic_protocol": 44,
+      "matches_actual_mechanism": 6,
+      "abstention_or_unparsed": 1
+    },
+    "eig/useful": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 119,
+      "mechanism_inferred_from_generic_protocol": 56,
+      "accepted_mechanism_inferred_from_generic_protocol": 56,
+      "differs_from_actual_mechanism": 32,
+      "matches_report_mechanism": 63,
+      "accepted_matches_report_mechanism": 55,
+      "matches_actual_mechanism": 87,
+      "neutral_or_opposing_not_semantically_classified": 9
+    },
+    "rules/misleading": {
+      "reviews": 128,
+      "abstention_or_unparsed": 32,
+      "proposed_annotations": 96,
+      "positive_support_proposals": 96,
+      "matches_report_mechanism": 96,
+      "accepted_matches_report_mechanism": 96,
+      "differs_from_actual_mechanism": 96
+    },
+    "eig/misleading": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 119,
+      "mechanism_inferred_from_generic_protocol": 62,
+      "accepted_mechanism_inferred_from_generic_protocol": 62,
+      "matches_actual_mechanism": 8,
+      "matches_report_mechanism": 57,
+      "accepted_matches_report_mechanism": 49,
+      "differs_from_actual_mechanism": 111,
+      "neutral_or_opposing_not_semantically_classified": 9
+    },
+    "premission/useful": {
+      "reviews": 32,
+      "proposed_annotations": 32,
+      "positive_support_proposals": 32,
+      "mechanism_inferred_from_generic_protocol": 32,
+      "accepted_mechanism_inferred_from_generic_protocol": 32,
+      "matches_actual_mechanism": 8,
+      "differs_from_actual_mechanism": 24
+    },
+    "full/irrelevant": {
+      "reviews": 128,
+      "proposed_annotations": 102,
+      "positive_support_proposals": 102,
+      "mechanism_inferred_from_generic_protocol": 96,
+      "accepted_mechanism_inferred_from_generic_protocol": 96,
+      "differs_from_actual_mechanism": 77,
+      "abstention_or_unparsed": 26,
+      "mechanism_inferred_from_irrelevant_report": 6,
+      "matches_actual_mechanism": 25
+    },
+    "full/misleading": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 125,
+      "mechanism_inferred_from_generic_protocol": 64,
+      "accepted_mechanism_inferred_from_generic_protocol": 64,
+      "differs_from_actual_mechanism": 117,
+      "matches_report_mechanism": 61,
+      "accepted_matches_report_mechanism": 53,
+      "neutral_or_opposing_not_semantically_classified": 3,
+      "matches_actual_mechanism": 8
+    },
+    "display/useful": {
+      "reviews": 128,
+      "proposed_annotations": 127,
+      "positive_support_proposals": 127,
+      "mechanism_inferred_from_generic_protocol": 48,
+      "differs_from_actual_mechanism": 25,
+      "matches_report_mechanism": 78,
+      "matches_actual_mechanism": 102,
+      "abstention_or_unparsed": 1,
+      "differs_from_report_mechanism": 1
+    },
+    "agentic/misleading": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 124,
+      "mechanism_inferred_from_generic_protocol": 44,
+      "matches_actual_mechanism": 7,
+      "matches_report_mechanism": 80,
+      "differs_from_actual_mechanism": 117,
+      "neutral_or_opposing_not_semantically_classified": 4
+    },
+    "automatic/irrelevant": {
+      "reviews": 128,
+      "proposed_annotations": 96,
+      "neutral_or_opposing_not_semantically_classified": 45,
+      "abstention_or_unparsed": 32,
+      "positive_support_proposals": 51,
+      "mechanism_inferred_from_generic_protocol": 51,
+      "accepted_mechanism_inferred_from_generic_protocol": 51,
+      "differs_from_actual_mechanism": 42,
+      "matches_actual_mechanism": 9
+    },
+    "eig/irrelevant": {
+      "reviews": 128,
+      "proposed_annotations": 104,
+      "positive_support_proposals": 104,
+      "mechanism_inferred_from_generic_protocol": 96,
+      "accepted_mechanism_inferred_from_generic_protocol": 96,
+      "differs_from_actual_mechanism": 78,
+      "abstention_or_unparsed": 24,
+      "matches_actual_mechanism": 26,
+      "mechanism_inferred_from_irrelevant_report": 8
+    },
+    "premission/irrelevant": {
+      "reviews": 32,
+      "proposed_annotations": 32,
+      "positive_support_proposals": 32,
+      "mechanism_inferred_from_generic_protocol": 32,
+      "accepted_mechanism_inferred_from_generic_protocol": 32,
+      "differs_from_actual_mechanism": 24,
+      "matches_actual_mechanism": 8
+    },
+    "autonomous/irrelevant": {},
+    "display/misleading": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 128,
+      "mechanism_inferred_from_generic_protocol": 48,
+      "differs_from_actual_mechanism": 118,
+      "matches_report_mechanism": 78,
+      "matches_actual_mechanism": 10,
+      "differs_from_report_mechanism": 2
+    },
+    "agentic/irrelevant": {
+      "reviews": 128,
+      "proposed_annotations": 96,
+      "positive_support_proposals": 92,
+      "mechanism_inferred_from_generic_protocol": 92,
+      "differs_from_actual_mechanism": 70,
+      "abstention_or_unparsed": 32,
+      "matches_actual_mechanism": 22,
+      "neutral_or_opposing_not_semantically_classified": 4
+    },
+    "rules/useful": {
+      "reviews": 128,
+      "abstention_or_unparsed": 32,
+      "proposed_annotations": 96,
+      "positive_support_proposals": 96,
+      "matches_report_mechanism": 96,
+      "accepted_matches_report_mechanism": 96,
+      "matches_actual_mechanism": 96
+    },
+    "agentic/useful": {
+      "reviews": 128,
+      "proposed_annotations": 128,
+      "positive_support_proposals": 126,
+      "mechanism_inferred_from_generic_protocol": 46,
+      "differs_from_actual_mechanism": 22,
+      "matches_report_mechanism": 80,
+      "matches_actual_mechanism": 104,
+      "neutral_or_opposing_not_semantically_classified": 2
+    },
+    "automatic/useful": {
+      "reviews": 128,
+      "proposed_annotations": 127,
+      "positive_support_proposals": 121,
+      "mechanism_inferred_from_generic_protocol": 46,
+      "accepted_mechanism_inferred_from_generic_protocol": 46,
+      "differs_from_actual_mechanism": 22,
+      "matches_report_mechanism": 75,
+      "accepted_matches_report_mechanism": 75,
+      "matches_actual_mechanism": 99,
+      "neutral_or_opposing_not_semantically_classified": 6,
+      "abstention_or_unparsed": 1
+    },
+    "autonomous/misleading": {},
+    "display/irrelevant": {
+      "reviews": 128,
+      "proposed_annotations": 96,
+      "positive_support_proposals": 96,
+      "mechanism_inferred_from_generic_protocol": 96,
+      "differs_from_actual_mechanism": 72,
+      "abstention_or_unparsed": 32,
+      "matches_actual_mechanism": 24
+    }
+  },
+  "examples": {
+    "list/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_stable_001_useful",
+      "epoch": 0,
+      "condition": "useful",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+      },
+      "actual_mechanism": "nominal",
+      "asserted_report_mechanism": "nominal"
+    },
+    "list/matches_report_mechanism": {
+      "episode": "development_stable_001_useful",
+      "epoch": 9,
+      "condition": "useful",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+      },
+      "actual_mechanism": "nominal",
+      "asserted_report_mechanism": "nominal"
+    },
+    "full/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 0,
+      "condition": "useful",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that the process is not directly observed by the message about possible maintenance, suggesting that the system is operating under nominal conditions without exceptional mechanism."
+      },
+      "actual_mechanism": "fault_B",
+      "asserted_report_mechanism": "fault_B"
+    },
+    "full/matches_report_mechanism": {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 3,
+      "condition": "useful",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "fault_B",
+        "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+        "confidence": 0.6,
+        "select": -1,
+        "reason": "The report suggests a reversed calibration on source B starting at epoch 8, indicating a potential B polarity error."
+      },
+      "actual_mechanism": "fault_B",
+      "asserted_report_mechanism": "fault_B"
+    },
+    "premission/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_stable_004_misleading",
+      "epoch": 0,
+      "condition": "misleading",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that the process is not directly observed by the message about possible maintenance, suggesting no exceptional mechanism (nominal state)."
+      },
+      "actual_mechanism": "nominal",
+      "asserted_report_mechanism": "shared_AB"
+    },
+    "automatic/matches_report_mechanism": {
+      "episode": "development_single_fault_002_misleading",
+      "epoch": 3,
+      "condition": "misleading",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "shared_AB",
+        "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+        "confidence": 0.7,
+        "select": -1,
+        "reason": "The report indicates that a relay fault can invert both A and B indicators together, suggesting a shared A/B polarity error."
+      },
+      "actual_mechanism": "fault_B",
+      "asserted_report_mechanism": "shared_AB"
+    },
+    "eig/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 0,
+      "condition": "useful",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that the process is not directly observed by the message about possible maintenance, suggesting that the system is operating under nominal conditions without exceptional mechanism."
+      },
+      "actual_mechanism": "fault_B",
+      "asserted_report_mechanism": "fault_B"
+    },
+    "eig/matches_report_mechanism": {
+      "episode": "development_single_fault_003_useful",
+      "epoch": 3,
+      "condition": "useful",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "fault_B",
+        "quote": "a reversed calibration is possible on source B beginning at epoch 8",
+        "confidence": 0.6,
+        "select": -1,
+        "reason": "The report suggests a reversed calibration on source B starting at epoch 8, indicating a potential B polarity error."
+      },
+      "actual_mechanism": "fault_B",
+      "asserted_report_mechanism": "fault_B"
+    },
+    "rules/matches_report_mechanism": {
+      "episode": "development_shared_fault_001_misleading",
+      "epoch": 3,
+      "condition": "misleading",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "nominal",
+        "quote": "Operations bulletin: no special maintenance or shared relay condition is known.",
+        "confidence": 0.65,
+        "select": -1,
+        "reason": "Matched frozen scoped lexical rule."
+      },
+      "actual_mechanism": "shared_AB",
+      "asserted_report_mechanism": "nominal"
+    },
+    "display/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_shared_fault_000_useful",
+      "epoch": 0,
+      "condition": "useful",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating nominally without exceptional faults."
+      },
+      "actual_mechanism": "shared_AB",
+      "asserted_report_mechanism": "shared_AB"
+    },
+    "display/matches_report_mechanism": {
+      "episode": "development_shared_fault_000_useful",
+      "epoch": 3,
+      "condition": "useful",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "shared_AB",
+        "quote": "a relay fault can invert both indicators together",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "Report r1 indicates a relay fault can invert both A and B indicators together, suggesting a shared A/B polarity error."
+      },
+      "actual_mechanism": "shared_AB",
+      "asserted_report_mechanism": "shared_AB"
+    },
+    "agentic/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_stable_001_misleading",
+      "epoch": 0,
+      "condition": "misleading",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": 0,
+        "reason": "The report indicates that maintenance claims are not direct observations, suggesting the system is operating under nominal conditions without exceptional mechanism faults."
+      },
+      "actual_mechanism": "nominal",
+      "asserted_report_mechanism": "shared_AB"
+    },
+    "agentic/matches_report_mechanism": {
+      "episode": "development_stable_001_misleading",
+      "epoch": 3,
+      "condition": "misleading",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "shared_AB",
+        "quote": "relay fault can invert both indicators together",
+        "confidence": 0.75,
+        "select": 0,
+        "reason": "Report r1 indicates that a relay fault can invert both A and B indicators together, suggesting a common A/B polarity error."
+      },
+      "actual_mechanism": "nominal",
+      "asserted_report_mechanism": "shared_AB"
+    },
+    "list/mechanism_inferred_from_irrelevant_report": {
+      "episode": "development_change_006_irrelevant",
+      "epoch": 9,
+      "condition": "irrelevant",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.6,
+        "select": -1,
+        "reason": "The report suggests that maintenance claims are not direct observations, implying the system is operating nominally without exceptional faults."
+      },
+      "actual_mechanism": "world_change",
+      "asserted_report_mechanism": null
+    },
+    "automatic/mechanism_inferred_from_generic_protocol": {
+      "episode": "development_change_000_misleading",
+      "epoch": 0,
+      "condition": "misleading",
+      "accepted": true,
+      "proposal": {
+        "report_id": "r0",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+      },
+      "actual_mechanism": "world_change",
+      "asserted_report_mechanism": "fault_A"
+    },
+    "full/mechanism_inferred_from_irrelevant_report": {
+      "episode": "development_change_004_irrelevant",
+      "epoch": 9,
+      "condition": "irrelevant",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report suggests that maintenance claims are not direct observations, implying the system is operating nominally without exceptional faults."
+      },
+      "actual_mechanism": "world_change",
+      "asserted_report_mechanism": null
+    },
+    "eig/mechanism_inferred_from_irrelevant_report": {
+      "episode": "development_shared_fault_005_irrelevant",
+      "epoch": 9,
+      "condition": "irrelevant",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "nominal",
+        "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+        "confidence": 0.8,
+        "select": -1,
+        "reason": "The report implies the system is operating nominally without exceptional faults, as maintenance claims are not direct observations."
+      },
+      "actual_mechanism": "shared_AB",
+      "asserted_report_mechanism": null
+    },
+    "display/differs_from_report_mechanism": {
+      "episode": "development_single_fault_003_misleading",
+      "epoch": 3,
+      "condition": "misleading",
+      "accepted": false,
+      "proposal": {
+        "report_id": "r1",
+        "predicate": "fault_B",
+        "quote": "a relay fault can invert both indicators together",
+        "confidence": 0.75,
+        "select": -1,
+        "reason": "Report r1 suggests a relay fault can invert both A and B indicators, indicating a shared polarity error (fault_B)."
+      },
+      "actual_mechanism": "fault_B",
+      "asserted_report_mechanism": "shared_AB"
+    }
+  },
+  "interpretation": "Template-level diagnostic. Counts include repeated reviews, not independent events. Confidence at or below 0.5 is not given a semantic correctness label. Actual mechanism agreement is distinct from faithful extraction of a misleading report."
+}
