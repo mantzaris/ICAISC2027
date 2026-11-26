@@ -39,6 +39,14 @@ python3 runtime/verify_archive.py artifacts/exact_reproduction.tar.gz \
   --manifest runtime/artifact_inventory.json
 ```
 
+When creating a new evidence archive, finish the evaluation and replay queues,
+copy the final paper PDFs to the study directory, and stop this study's telemetry
+and workbench processes first. The inventory and tar stream must read an
+unchanging snapshot, including runtime logs. Run `runtime/archive_study.py` only
+then, and verify its output with the command above before transferring it. Keep
+the original archive intact; a later reproduction should use a separate output
+directory.
+
 The original acquisition path was `runtime/fetch_data.py`, followed by `python -m study.real`. The frozen data manifest records each query. Re-downloading is useful for inspecting the acquisition method, but a changed upstream file is a new data version, not an exact replacement for the archived benchmark.
 
 ## Environment and pinned models
