@@ -1,5 +1,6 @@
 """Frozen local generation with canonical prompts and recorded outputs."""
 import json
+import copy
 import signal
 import time
 from pathlib import Path
@@ -38,14 +39,16 @@ class Generator:
         self.calls=0;self.tokens=0
         self.fresh_calls=0;self.fresh_tokens=0
 
-    def generate(self, messages, seeds, schema=SCHEMA, max_tokens=256):
+    def generate(self, messages, seeds, schema=SCHEMA, max_tokens=256, schemas=None):
         check_deadline()
         prompts=[self.tokenizer.apply_chat_template(m,tokenize=False,
                  add_generation_prompt=True,enable_thinking=False) for m in messages]
         cache=ROOT/".cache/generations"/self.manifest["revision"]
         cache.mkdir(parents=True,exist_ok=True)
-        keys=[digest({"model":self.manifest,"prompt":p,"schema":schema,"max_tokens":max_tokens,
-                      "seed":int(s),"temperature":.2,"top_p":.9}) for p,s in zip(prompts,seeds)]
+        schema_list=schemas if schemas is not None else [schema]*len(prompts)
+        if len(schema_list)!=len(prompts):raise ValueError("One action schema is required per prompt")
+        keys=[digest({"model":self.manifest,"prompt":p,"schema":shape,"max_tokens":max_tokens,
+                      "seed":int(s),"temperature":.2,"top_p":.9}) for p,s,shape in zip(prompts,seeds,schema_list)]
         records=[None]*len(prompts);unique={};missing=[]
         for i,key in enumerate(keys):
             path=cache/(key+".json")
@@ -64,7 +67,7 @@ class Generator:
             self.calls+=len(records);self.tokens+=sum(r["output_tokens"] for r in records)
             return records
         params=[self.SamplingParams(temperature=.2,top_p=.9,max_tokens=max_tokens,seed=int(seeds[i]),
-                guided_decoding=self.GuidedDecodingParams(json=schema)) for i in missing]
+                guided_decoding=self.GuidedDecodingParams(json=schema_list[i])) for i in missing]
         started=time.time()
         status={"phase":"generating","call_index":self.calls,"batch_size":len(missing),
                 "started_unix":started,"max_tokens":max_tokens,
@@ -89,6 +92,7 @@ class Generator:
                 "prompt_sha256":digest(prompts[i].encode()),"messages":messages[i],
                 "prompt_tokens":len(output.prompt_token_ids),"output_tokens":len(item.token_ids),
                 "seed":int(seeds[i]),"batch_seconds":elapsed,"batch_size":len(missing),
+                "schema_sha256":digest(schema_list[i]),
                 "served_from_cache":False}
             generated[keys[i]]=record
             write_json(cache/(keys[i]+".json"),record)
@@ -137,6 +141,16 @@ class Generator:
                          "generations_sha256":digest(records),
                          "generation_count":len(records)})
         return table
+
+def actor_schema(view,role):
+    schema=copy.deepcopy(SCHEMA)
+    schema["properties"]["select"]={"type":"integer","enum":
+        [-1]+([o["id"] for o in view["options"] if o["feasible"]] if role=="agentic" else [])}
+    schema["properties"]["report_id"]["enum"]=["none"]+[r["id"] for r in view["reports"]]
+    schema["properties"]["predicate"]["enum"]=(
+        ["abstain","nominal","fault_A","fault_B","shared_AB","world_change"]
+        if view["domain"]=="synthetic" else ["abstain","high_flow","low_flow"])
+    return schema
 
 def actor_messages(view, role):
     domain=view["domain"]

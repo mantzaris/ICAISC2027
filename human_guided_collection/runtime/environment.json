@@ -1,0 +1,15 @@
+{
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "vllm": "0.11.0",
+    "transformers": "4.55.2",
+    "huggingface_hub": "0.36.0",
+    "xgrammar": "0.1.25",
+    "numpy": "2.2.6",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "driver": "595.112.07, NVIDIA RTX 6000 Ada Generation, 49140 MiB"
+}

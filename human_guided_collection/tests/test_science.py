@@ -135,3 +135,8 @@ def test_missingness_cannot_mediate_two_step_links():
     graph=graph_from_history(history,3)
     # A and B have no jointly valid row. Missing C/D cannot create a path.
     assert graph["edges"]==[]
+
+def test_single_fault_identity_and_onset_are_crossed():
+    worlds=[w for w in make_worlds(per_regime=4,conditions=("useful",)) if w.regime=="single_fault"]
+    cells={(w.oracle_predicate,4 if "epoch 4" in w.reports[1]["text"] else 8) for w in worlds}
+    assert cells=={("fault_A",4),("fault_A",8),("fault_B",4),("fault_B",8)}

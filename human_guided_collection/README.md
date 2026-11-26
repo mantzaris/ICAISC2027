@@ -2,11 +2,15 @@
 
 This project develops an ICAISC 2027 paper on how an analyst can contribute report-derived domain knowledge to collection orchestration. A linked network diagram and ranked list let the analyst inspect evidence, annotate nodes and relationships, challenge assumptions, and change which observation the system requests next.
 
-**Status:** Research plan, November 26, 2026. The method, equations, experiments, and numerical success thresholds are proposals; this directory contains no experimental results.
+**Status:** Study implementation and development, November 26, 2026. Development diagnostics are available; held-out evaluation has not started. Follow the [checkpoints](progress.md), [prospective refinements](docs/prospective_refinements.md), and [analysis specification](docs/analysis_plan.md).
 
-**Working paper title:** Human Guided Collection through Report Grounded Adaptive Evidence Graphs
+**Working paper title:** Human-Guided Collection Orchestration with Report-Grounded Graph Annotations
 
 Start with the [research plan](research_plan.md). The [bibliography](references.bib) contains the foundational paper, related interaction research, official topic and conference sources, and dataset references.
+
+The [local workbench](interface/README.md) supports report citations, typed annotations, score previews, feasible collection choices, linked graph/list inspection and GEXF export. The [manuscript source](paper/main.tex) defaults to anonymous submission; the named author list is maintained separately.
+
+Primary numerical sensor calculations execute on CUDA. Report interpretation and sequential analyst substitution use frozen generative models. An early generated probability table failed a hypothetical consistency check and remains a separately labeled control. Model weights, original data and full rollouts stay on the authorized RunPod and are excluded from Git. All source commits remain on `main`; pushing is manual.
 
 The proposed contribution combines:
 

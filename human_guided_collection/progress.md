@@ -55,3 +55,12 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Wrote the prospective cluster-bootstrap analysis and coefficient/comparator selection rule before held-out scoring. The zero coefficient remains eligible.
 - Added the user-specified named authors: Alexander V. Mantzaris and Haley Stinebrickner at the shared UCF department, and James H. Korris at Creative Technologies Inc. The first-submission PDF remains anonymous by default.
 - Corrected synthetic development is complete; native-data development is running. Next: execute the coefficient grid and independent-model feasibility check, then freeze the protocol.
+
+## Checkpoint 4
+
+- Completed native development on 64 episodes per arm. This is development evidence, not held-out performance.
+- An independent check of the raw generated sensor table found mean absolute error 0.33113 against the declared hypothetical model. Primary synthetic inference now uses exact CUDA sensor arithmetic; generative report reasoning remains central. Raw generated probabilities and their provenance are retained as a control.
+- Crossed fault identity with onset and constrained generated action/report/predicate choices to the actual visible state. This strengthens the direct-agent comparator and avoids confounding identity with timing.
+- Restarted final development as v7. Twenty-one checks pass, including output-cache identity, action-schema masking, and cluster inference. The workbench also passes its browser checks with the primary analytical backbone.
+- Prepared a prospective registry of 27 evaluation runs: primary cohorts, component ablations, raw-forecast control, correct-mechanism diagnostic, stress cases, independent model and nested decoding repeats. It will be frozen only after v7 development selection is complete.
+- Native coverage remains 261 held-out episodes (87 Cedar, 97 Iowa, 77 Skunk). Their performance has not been inspected.

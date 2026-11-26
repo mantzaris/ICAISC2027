@@ -69,9 +69,16 @@ def fetch(job):
 
 if __name__=="__main__":
     records=[]
+    frozen=(ROOT/"protocol.json").exists()
+    manifest_path=ROOT/"runtime/data_manifest.json"
+    expected={r["path"]:r["sha256"] for r in json.loads(manifest_path.read_text())} if frozen else {}
+    output_path=ROOT/".runtime/retrieval_manifest.json" if frozen else manifest_path
+    output_path.parent.mkdir(parents=True,exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         for record in pool.map(fetch,jobs()):
             records.append(record)
             print(json.dumps({k:v for k,v in record.items() if k!="url"}),flush=True)
-            (ROOT/"runtime/data_manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+            output_path.write_text(json.dumps(records,indent=2)+"\n")
     print("FINISHED",len(records),sum(r["status"]=="ok" for r in records),flush=True)
+    if frozen and any(r.get("sha256")!=expected.get(r["path"]) for r in records):
+        raise SystemExit("Downloaded bytes differ from the frozen inventory; use the retained original data archive for exact reproduction. The frozen manifest was preserved.")

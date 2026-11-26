@@ -96,7 +96,9 @@ def make_worlds(split="development", per_regime=8, conditions=("useful","irrelev
             generator=torch.Generator(device=device()).manual_seed(seed)
             z=int(torch.randint(2,(),generator=generator,device=device()))
             onset=4 if index%2==0 else 8
-            fault="A" if index%2==0 else "B"
+            # Cross source identity with onset rather than confounding A with
+            # early faults and B with late faults.
+            fault="A" if (index//2)%2==0 else "B"
             cause={"stable":0,"change":4,"single_fault":1 if fault=="A" else 2,"shared_fault":3}[regime]
             match=(hypotheses[:,0]==z)&(hypotheses[:,1]==cause)
             if cause: match &= hypotheses[:,2]==onset

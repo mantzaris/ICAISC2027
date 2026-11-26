@@ -31,3 +31,11 @@ def test_generation_cache_keys_and_duplicate_requests(tmp_path,monkeypatch):
     assert not third[0]["served_from_cache"] and generator.engine.calls==2
     huge=generator.generate([[{"role":"user","content":"x"*8200}]],[3])
     assert huge[0]["finish_reason"]=="context_limit" and generator.engine.calls==2
+
+def test_actor_grammar_limits_choices_to_available_domain_state():
+    view={"domain":"real","reports":[{"id":"r1"}],"options":[{"id":0,"feasible":False},{"id":2,"feasible":True}]}
+    schema=model.actor_schema(view,"agentic")
+    assert schema["properties"]["select"]["enum"]==[-1,2]
+    assert schema["properties"]["report_id"]["enum"]==["none","r1"]
+    assert schema["properties"]["predicate"]["enum"]==["abstain","high_flow","low_flow"]
+    assert model.actor_schema(view,"full")["properties"]["select"]["enum"]==[-1]

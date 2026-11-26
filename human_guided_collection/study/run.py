@@ -9,7 +9,7 @@ import copy
 import torch
 from .common import ROOT, now, digest, check_deadline, write_json
 from .engine import Episode, Options, METHODS
-from .model import Generator, actor_messages
+from .model import Generator, actor_messages, actor_schema
 from .synthetic import make_worlds, catalog, nominal_table
 
 def source_hashes():
@@ -120,7 +120,7 @@ def run(args):
             episodes.append(Episode(world,method,table,options))
         started=time.monotonic()
         for epoch in range(12):
-            requests=[];indices=[];seeds=[];selected={}
+            requests=[];indices=[];seeds=[];selected={};schemas=[]
             for i,episode in enumerate(episodes):
                 episode.receive()
                 if needs_review(episode):
@@ -131,8 +131,9 @@ def run(args):
                                      oracle(view,episode.world.oracle_predicate))
                         continue
                     requests.append(actor_messages(view,role_for(episode.method)))
+                    schemas.append(actor_schema(view,role_for(episode.method)))
                     indices.append(i);seeds.append(generation_seed(episode.world.key,epoch,args.decode_offset))
-            outputs=model.generate(requests,seeds) if requests else []
+            outputs=model.generate(requests,seeds,schemas=schemas) if requests else []
             selected.update(zip(indices,outputs))
             for i,episode in enumerate(episodes):
                 episode.step(selected.get(i))

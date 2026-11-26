@@ -16,7 +16,13 @@ record = {
     "compute_capability": torch.cuda.get_device_capability(),
     "dtype": "bfloat16",
 }
-(ROOT / "runtime/model_manifest.json").write_text(json.dumps(record, indent=2) + "\n")
+manifest=ROOT/"runtime/model_manifest.json"
+(ROOT/".runtime").mkdir(exist_ok=True)
+(ROOT/".runtime/current_hardware.json").write_text(json.dumps(record,indent=2)+"\n")
+if manifest.exists():
+    record=json.loads(manifest.read_text())
+else:
+    manifest.write_text(json.dumps(record, indent=2) + "\n")
 print(json.dumps(record), flush=True)
 snapshot = snapshot_download(
     record["model_id"], revision=record["revision"],

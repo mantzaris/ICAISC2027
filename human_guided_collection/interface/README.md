@@ -1,6 +1,6 @@
 # Human collection workbench
 
-Run on a CUDA machine with the study environment and generated likelihood table:
+Run on a CUDA machine with the study environment. The workbench uses the primary analytical synthetic likelihoods and does not require model weights:
 
 ```bash
 source runtime/env.sh

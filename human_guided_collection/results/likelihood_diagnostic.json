@@ -1,0 +1,14 @@
+{
+  "n_probabilities": 864,
+  "mean_absolute_error": 0.33113425925925927,
+  "maximum_absolute_error": 0.8799999999999999,
+  "errors_over_point_one": 384,
+  "per_source_mae": [
+    0.26666666666666655,
+    0.31120370370370354,
+    0.3555555555555557,
+    0.39111111111111085
+  ],
+  "device": "cuda:0",
+  "note": "Comparison uses declared hypothetical sensor conditions, not held-out observations."
+}

@@ -7,7 +7,7 @@ import torch
 from study.common import ROOT,tensor,digest,write_json,now
 from study.synthetic import World,nominal_table,catalog
 from study.engine import Episode,Options
-from study.model import actor_messages
+from study.model import actor_messages,actor_schema
 from study.run import needs_review,role_for
 
 def replay(tag,limit=0):
@@ -46,6 +46,8 @@ def replay(tag,limit=0):
                     from study.rules import messages as rule_messages
                     messages=rule_messages(view)
                 else:messages=actor_messages(view,role_for(episode.method))
+                if "schema_sha256" in generation and digest(actor_schema(view,role_for(episode.method)))!=generation["schema_sha256"]:
+                    failures.append([path.name,episode.epoch,"action_schema"])
                 if digest(messages)==digest(generation["messages"]):
                     counts["messages_matched"]+=1
                 else: failures.append([path.name,episode.epoch,"messages"])

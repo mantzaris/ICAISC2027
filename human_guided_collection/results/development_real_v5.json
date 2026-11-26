@@ -1,0 +1,272 @@
+{
+  "tag": "development_real_v5",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.014889085414737189,
+        "n": 64,
+        "invalid": 245,
+        "reviews": 256,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.015964702015253185,
+        "n": 64,
+        "invalid": 37,
+        "reviews": 256,
+        "accepted_annotations": 219
+      },
+      "autonomous": {
+        "mean_brier": 0.014881142060027608,
+        "n": 64,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.014881142060027608,
+        "n": 64,
+        "invalid": 44,
+        "reviews": 256,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.014408909955527693,
+        "n": 64,
+        "invalid": 28,
+        "reviews": 256,
+        "accepted_annotations": 228
+      },
+      "full": {
+        "mean_brier": 0.014308068877244565,
+        "n": 64,
+        "invalid": 28,
+        "reviews": 256,
+        "accepted_annotations": 228
+      },
+      "list": {
+        "mean_brier": 0.014594923157318227,
+        "n": 64,
+        "invalid": 27,
+        "reviews": 256,
+        "accepted_annotations": 229
+      },
+      "premission": {
+        "mean_brier": 0.014296629825663714,
+        "n": 64,
+        "invalid": 10,
+        "reviews": 64,
+        "accepted_annotations": 54
+      },
+      "rules": {
+        "mean_brier": 0.01349314615544082,
+        "n": 64,
+        "invalid": 0,
+        "reviews": 256,
+        "accepted_annotations": 24
+      }
+    },
+    "native": {
+      "agentic": {
+        "mean_brier": 0.014889085414737189,
+        "n": 64,
+        "invalid": 245,
+        "reviews": 256,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.015964702015253185,
+        "n": 64,
+        "invalid": 37,
+        "reviews": 256,
+        "accepted_annotations": 219
+      },
+      "autonomous": {
+        "mean_brier": 0.014881142060027608,
+        "n": 64,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.014881142060027608,
+        "n": 64,
+        "invalid": 44,
+        "reviews": 256,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.014408909955527693,
+        "n": 64,
+        "invalid": 28,
+        "reviews": 256,
+        "accepted_annotations": 228
+      },
+      "full": {
+        "mean_brier": 0.014308068877244565,
+        "n": 64,
+        "invalid": 28,
+        "reviews": 256,
+        "accepted_annotations": 228
+      },
+      "list": {
+        "mean_brier": 0.014594923157318227,
+        "n": 64,
+        "invalid": 27,
+        "reviews": 256,
+        "accepted_annotations": 229
+      },
+      "premission": {
+        "mean_brier": 0.014296629825663714,
+        "n": 64,
+        "invalid": 10,
+        "reviews": 64,
+        "accepted_annotations": 54
+      },
+      "rules": {
+        "mean_brier": 0.01349314615544082,
+        "n": 64,
+        "invalid": 0,
+        "reviews": 256,
+        "accepted_annotations": 24
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "knowledge_updated": 982,
+    "quote is not exact report evidence": 136,
+    "display_only": 415,
+    "abstained": 232,
+    "citation exceeds the registered length limit": 91
+  },
+  "examples": [
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report mentions a lingering ridge complex and dry boundary layer conditions, which may indicate reduced precipitation and potential for higher discharge due to increased evaporation and reduced inflow."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a lingering ridge complex and dry boundary layer conditions, which may indicate reduced precipitation and potential for higher discharge due to increased evaporation and reduced inflow."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates a lingering ridge complex and dry boundary layer conditions, which may suggest reduced precipitation and potential for higher discharge due to increased evaporation and reduced inflow."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "Light winds under a lingering ridge complex acrs much of the upper Midwest",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a lingering ridge complex and dry boundary layer conditions, which may indicate reduced precipitation and potential for higher discharge due to increased evaporation and reduced inflow."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "highs should be back mostly into the upper 80s to lower 90s",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates that temperatures are expected to be in the upper 80s to lower 90s, which suggests a potential for increased discharge due to warmer conditions. This supports the hypothesis that downstream discharge three hours after the decision deadline may exceed the calibration-period high-flow threshold."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates dry and comfortably warm conditions, suggesting no significant increase in downstream discharge three hours after the decision deadline."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report mentions dry and comfortably warm conditions, suggesting low precipitation and potentially lower river flows, which may not exceed the high-flow threshold."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "dry and comfortably warm",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates dry and comfortably warm conditions, suggesting no significant increase in discharge that would exceed the calibration-period high-flow threshold."
+        }
+      }
+    }
+  ]
+}

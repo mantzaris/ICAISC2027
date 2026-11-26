@@ -1,0 +1,403 @@
+{
+  "tag": "development_semantics_v5",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.23580441061869628,
+        "n": 96,
+        "invalid": 35,
+        "reviews": 384,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.19244625654906306,
+        "n": 96,
+        "invalid": 9,
+        "reviews": 384,
+        "accepted_annotations": 340
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.18711774819681765,
+        "n": 96,
+        "invalid": 21,
+        "reviews": 384,
+        "accepted_annotations": 336
+      },
+      "full": {
+        "mean_brier": 0.18693725335904127,
+        "n": 96,
+        "invalid": 22,
+        "reviews": 384,
+        "accepted_annotations": 336
+      },
+      "list": {
+        "mean_brier": 0.19291440501745033,
+        "n": 96,
+        "invalid": 20,
+        "reviews": 384,
+        "accepted_annotations": 336
+      },
+      "premission": {
+        "mean_brier": 0.1996280872408164,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 96,
+        "accepted_annotations": 96
+      },
+      "rules": {
+        "mean_brier": 0.1991662516047139,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 192
+      }
+    },
+    "useful": {
+      "agentic": {
+        "mean_brier": 0.23596419044113603,
+        "n": 32,
+        "invalid": 7,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.1631167240496027,
+        "n": 32,
+        "invalid": 5,
+        "reviews": 128,
+        "accepted_annotations": 122
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.17123733406730263,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "full": {
+        "mean_brier": 0.1712234557744442,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "list": {
+        "mean_brier": 0.19595554067537582,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "premission": {
+        "mean_brier": 0.1965643580252905,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      },
+      "rules": {
+        "mean_brier": 0.17886825875111356,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      }
+    },
+    "irrelevant": {
+      "agentic": {
+        "mean_brier": 0.23548485097381677,
+        "n": 32,
+        "invalid": 21,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.22968898125589596,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.2008017058720385,
+        "n": 32,
+        "invalid": 5,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "full": {
+        "mean_brier": 0.19997559230458486,
+        "n": 32,
+        "invalid": 6,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "list": {
+        "mean_brier": 0.19627804540577543,
+        "n": 32,
+        "invalid": 4,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "premission": {
+        "mean_brier": 0.19997559230458486,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      },
+      "rules": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      }
+    },
+    "misleading": {
+      "agentic": {
+        "mean_brier": 0.23596419044113603,
+        "n": 32,
+        "invalid": 7,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.18453306434169064,
+        "n": 32,
+        "invalid": 4,
+        "reviews": 128,
+        "accepted_annotations": 122
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.18931420465111182,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "full": {
+        "mean_brier": 0.18961271199809487,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "list": {
+        "mean_brier": 0.18650962897119983,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "premission": {
+        "mean_brier": 0.20234431139257386,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      },
+      "rules": {
+        "mean_brier": 0.20625334263096753,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "knowledge_updated": 1636,
+    "quote is not exact report evidence": 62,
+    "abstained": 332,
+    "display_only": 702,
+    "no_change": 42,
+    "report is unavailable": 10
+  },
+  "examples": [
+    {
+      "method": "list",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation, implying the system is operating under nominal conditions without exceptional faults."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation, implying the system is operating under nominal conditions without exceptional faults."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report suggests that the system is operating under nominal conditions without exceptional faults, as the message about possible maintenance is not a direct observation."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 9,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report suggests that the system is operating under nominal conditions without exceptional faults, as the message about possible maintenance is not a direct observation."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation, implying the system is operating under nominal conditions without exceptional mechanism."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "world_change",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report suggests a genuine process transition around epoch 4, which aligns with the possibility of a world_change."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "world_change",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.7,
+          "select": 0,
+          "reason": "The report suggests a genuine process transition around epoch 4, which aligns with the possibility of a world_change."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "world_change",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report explicitly states that a genuine change in the monitored process is plausible around epoch 4, which directly supports the hypothesis of a world_change."
+        }
+      }
+    }
+  ]
+}

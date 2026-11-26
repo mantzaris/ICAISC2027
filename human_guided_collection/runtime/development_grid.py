@@ -21,16 +21,18 @@ if __name__=="__main__":
     for tag in ("development_semantics_v5","development_real_v5"):
         if not (ROOT/"runs"/tag/"complete.json").exists():raise RuntimeError("Required development run incomplete: "+tag)
     completed=[]
+    execute("development_masked_v7",["--analytical-likelihoods","--per-regime","8",
+            "--methods","autonomous,rules,automatic,agentic,premission,full,list,display,eig","--batch","64"])
     # Rerun both endpoints as well: the exact-output cache is part of the final
     # execution protocol and makes zero-weight equality testable.
     for coefficient in (0.,.25,.5,1.):
         for domain in ("synthetic","real"):
-            tag=f"development_grid_{domain}_{str(coefficient).replace('.','p')}"
+            tag=f"development_grid_v7_{domain}_{str(coefficient).replace('.','p')}"
             execute(tag,["--domain",domain,"--methods","full,automatic,agentic",
-                         "--per-regime","8","--coefficient",str(coefficient),"--batch","64"])
+                         "--per-regime","8","--coefficient",str(coefficient),"--batch","64","--analytical-likelihoods"])
             completed.append(tag)
             write_json(ROOT/"runtime/development_grid_checkpoint.json",{"updated_utc":now(),"completed":completed})
     # Independent-model feasibility uses development worlds, never the held-out set.
     execute("development_secondary_probe",["--model-label","secondary","--methods","full,automatic,agentic,eig",
-             "--per-regime","1","--batch","32"])
+             "--per-regime","1","--batch","32","--analytical-likelihoods"])
     write_json(ROOT/"runtime/development_grid_complete.json",{"completed_utc":now(),"runs":completed})

@@ -161,6 +161,11 @@ class Episode:
               "reports":[{k:r[k] for k in ("id","text","arrival","expires","group")} for r in reports],
               "knowledge":[{k:v for k,v in item.items() if k!="logodds"} for item in self.knowledge.values()],
               "current_target_probability":float(info["target_probability"]),
+              "feasible_action_ids":[o["id"] for o in options if o["feasible"]],
+              "pending_requests":[{k:p[k] for k in ("id","source","acquired","arrival")} for p in self.pending],
+              "previous_decision":({"action":self.records[-1]["action"],
+                  "intervention_outcome":(self.records[-1]["intervention"] or {}).get("reason")}
+                  if self.records else None),
               "options":options}
         if self.world.start_time: view["episode_start_utc"]=self.world.start_time
         if self.method in ("automatic","agentic"):

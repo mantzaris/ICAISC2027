@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from study.common import ROOT,tensor,write_json,now
 from study.engine import Episode
-from study.synthetic import make_worlds
+from study.synthetic import make_worlds,catalog,nominal_table
 
 DIST=Path(__file__).resolve().parent/"dist"
 
@@ -21,7 +21,7 @@ class Workbench:
     def reset(self,regime="shared_fault",condition="useful"):
         worlds=make_worlds("development",per_regime=2,conditions=(condition,))
         world=next(w for w in worlds if w.regime==regime)
-        table=tensor(json.loads((ROOT/"runtime/generated_likelihoods.json").read_text())["probabilities"])
+        table=nominal_table(catalog())
         self.episode=Episode(world,"full",table)
         self.episode.receive();self.staged=None;self.preview_result=None
         self.events=[]

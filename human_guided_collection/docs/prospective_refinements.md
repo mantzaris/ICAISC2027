@@ -63,3 +63,19 @@ Browser integration testing exposed a valid empty graph when every reading in th
 Before the frozen study, implement output caching keyed by the model revision, complete rendered prompt, schema, generation parameters and seed. Identical visible histories now reuse exactly the same proposal, including duplicates within a batch. Keep logical token allowances separate from tokens actually generated. This matters especially when development selects zero verification weight: identical arms must not acquire an apparent effect from resampling an identical actor input. A changed seed or prompt gets a distinct cache key.
 
 Inputs exceeding the registered 8192-token context including the output allowance produce an explicitly recorded context-limit failure and no knowledge intervention. The controller falls back to its numerical option. Do not silently truncate a privileged arm or drop failed episodes. Length-truncated outputs and invalid citations are likewise counted and retained.
+
+## Hypothetical forecast consistency gate
+
+An outcome-independent audit compared the generated 864 conditional probabilities with the declared sensor model. The mean absolute error was 0.33113, maximum 0.88, and 384 probabilities differed by more than 0.1. Many non-nominal hypotheses were assigned low-reading probabilities irrespective of the declared final state and onset. This is not acceptable as the primary numerical backbone: any apparent knowledge benefit could merely compensate for faulty probability elicitation.
+
+Use the analytical conditional sensor model on CUDA for the primary synthetic study, while retaining the frozen generative agent for report interpretation and sequential intervention. Keep the raw generated probability table, its prompts, and its measured error; evaluate it as an explicitly labeled sensitivity/control. Native likelihoods were already numerical. The revised main design still uses generative AI for the component requiring report semantics, while known sensor arithmetic is exact.
+
+Restart full synthetic development as `development_analytical_v6`, and run the complete coefficient grid with the analytical backbone before selection. Earlier synthetic development cannot select final settings. The native development cohort and its numerical model are unchanged. The human workbench uses this same primary synthetic backbone. No held-out performance has been inspected during this correction.
+
+Also cross single-fault identity with onset in four repeating cells (A/4, A/8, B/4, B/8). The initial generator tied A to early and B to late faults, which would confound source identity with timing. The final development and evaluation generators use the crossed design; no held-out results motivated this correction.
+
+## Feasible action grammar
+
+Native development revealed frequent attempts by the direct agent to select already acquired or otherwise unavailable sources. Strengthen the comparator by restricting its structured choice enumeration to wait plus the currently feasible source IDs. Every arm's report-ID and predicate enumeration is likewise restricted to its actually available reports and domain ontology. Confidence and citation validity remain independently checked; invalid prose is not silently repaired. Record the schema hash with each generated output.
+
+Expose pending requests, explicit feasible IDs, and the previous decision/intervention outcome equally to every actor. These are the system's own visible state, not simulator truth. The direct agent can now act through the same hard option constraints exposed to a human. Restart the partial analytical v6 development run as v7, and use v7 grid results for selection. Earlier raw-numerical and unconstrained-action runs remain development diagnostics only.
