@@ -21,6 +21,14 @@ records and final paper PDFs are copied explicitly when preparing the archive.
 
 Exact replay requires the retained data and run artifacts. Fresh public downloads may contain revisions or different archive bytes. After protocol freeze, the download script preserves the original manifest and reports a checksum discrepancy instead of silently changing the benchmark. The final artifact inventory records hashes for the retained bulk archive.
 
+The original raw-file manifest contains the first 170 acquisition files. A
+[supplemental inventory](runtime/source_inventory_supplement.json) preserves the
+60 later flood-report downloads, reconciled from their pre-freeze download log
+after the protocol freeze. The complete processed native bundle was already
+frozen, including those reports. `python3 runtime/reconcile_sources.py` verifies
+all 230 acquisition files against the retained checksums without altering the
+frozen manifest. Four unscored feasibility files remain separate.
+
 For exact reconstruction, extract `exact_reproduction.tar.gz` into a separate directory. It contains the original public-data bytes, processed calibration bundle, all saved generations/episodes, the source snapshot and a detailed per-file hash inventory. Model weights and the Python environment are excluded. Numerical replay uses recorded generations and does not need fresh language-model inference.
 
 Before extraction, verify the archive and every member against the retained

@@ -32,7 +32,8 @@ def main():
     secondary = read("results/secondary_analysis.json")
     audit = read("results/record_audit.json")
     replay = read("results/replay_all.json")
-    if not (secondary["complete"] and audit["pass"] and replay["pass"]):
+    sources = read("results/source_inventory_audit.json")
+    if not (secondary["complete"] and audit["pass"] and replay["pass"] and sources["pass"]):
         raise ValueError("Final report requires every registered run and passing audit/replay")
     if not all(item["protocol_sha256"] == primary["protocol_sha256"] for item in (secondary, audit, replay)):
         raise ValueError("Evidence refers to different protocols")
@@ -113,7 +114,8 @@ def main():
     table(lines, ["Arm", "Report condition", "Generic protocol", "Irrelevant passage", "Faithful to bulletin", "Differs from bulletin"], rows)
     lines += [
               "## Integrity and scope", "",
-              f"All {len(protocol['registered_runs'])} registered runs completed. Independent record audit: {audit['episodes']:,} rollouts, {audit['decisions']:,} decisions, {audit['collections']:,} collection requests. Numerical replay: {replay['actions_matched']:,} matched actions, {replay['knowledge_matched']:,} matched knowledge states, and {replay['messages_matched']:,} matched actor inputs; maximum numerical error {replay['max_numeric_error']}; resource violations {replay['constraint_violations']}.", "",
+              f"All {len(protocol['registered_runs'])} registered runs completed. Independent record audit: {audit['episodes']:,} rollouts, {audit['decisions']:,} decisions, {audit['collections']:,} collection requests; {audit['world_origins_matched']:,} saved worlds match their registered source inputs. Numerical replay: {replay['actions_matched']:,} matched actions, {replay['knowledge_matched']:,} matched knowledge states, and {replay['messages_matched']:,} matched actor inputs; maximum numerical error {replay['max_numeric_error']}; resource violations {replay['constraint_violations']}.", "",
+              f"All {sources['acquisition_files_matched']} original acquisition files match their download checksums. The initial frozen raw-file manifest contains {sources['frozen_manifest_files_matched']} entries; {sources['additional_pre_freeze_files_matched']} flood-report archives were reconciled afterward from the pre-freeze download log. The complete processed benchmark was already frozen, and its inputs were not changed by that reconciliation.", "",
               "The public environmental replay has simulated collection constraints and a limited gauge/report metadata contract. The synthetic model uses a nominal-favoring prior despite balanced regime evaluation. Citation validity establishes provenance, not semantic truth. The proposed contraction score can penalize newly revealed disagreement and does not guarantee better inference.", "",
               "The protocol was frozen before held-out scoring in the repository, not registered with an external service. The analysis files, full replay/audit, and archived original-byte evidence are the basis for the manuscript. No claim of completed human evaluation, operational intelligence validation, public release, or conference acceptance is made.", "",
               "Protocol SHA-256: `" + primary["protocol_sha256"] + "`.", ""]

@@ -1,0 +1,65 @@
+{
+  "world_origins_matched": 192,
+  "visible_views": 768,
+  "collections": 384,
+  "decisions": 2304,
+  "episodes": 192,
+  "pass": true,
+  "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+  "max_budget_error": 0.0,
+  "max_brier_error": 0.0,
+  "generation_finish_reasons": {
+    "stop": 768
+  },
+  "intervention_outcomes": {
+    "quote is not exact report evidence": 105,
+    "knowledge_updated": 428,
+    "display_only": 198,
+    "citation exceeds the registered length limit": 37
+  },
+  "generation_resources_by_method": {
+    "full": {
+      "logical_input_tokens": 799412,
+      "logical_output_tokens": 24815,
+      "uncached_request_input_tokens": 552170,
+      "uncached_request_output_tokens": 16116,
+      "cached_reviews": 88,
+      "context_limit_reviews": 0,
+      "reviews": 256,
+      "input_tokens_p95": 3583.75
+    },
+    "agentic": {
+      "logical_input_tokens": 604316,
+      "logical_output_tokens": 26246,
+      "uncached_request_input_tokens": 0,
+      "uncached_request_output_tokens": 0,
+      "cached_reviews": 256,
+      "context_limit_reviews": 0,
+      "reviews": 256,
+      "input_tokens_p95": 2677.0
+    },
+    "automatic": {
+      "logical_input_tokens": 641191,
+      "logical_output_tokens": 26552,
+      "uncached_request_input_tokens": 392039,
+      "uncached_request_output_tokens": 15195,
+      "cached_reviews": 107,
+      "context_limit_reviews": 0,
+      "reviews": 256,
+      "input_tokens_p95": 2927.25
+    }
+  },
+  "delayed_group_update_counts_by_method": {
+    "full": {
+      "retained_group_packet_updates": 108
+    },
+    "agentic": {},
+    "automatic": {
+      "retained_group_packet_updates": 96
+    }
+  },
+  "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+  "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+  "calibration_prevalence_forecast_brier": 0.01662641345332845,
+  "scope": "Development-only validation of the record auditor; not a held-out protocol check."
+}

@@ -72,6 +72,15 @@ if __name__=="__main__":
     frozen=(ROOT/"protocol.json").exists()
     manifest_path=ROOT/"runtime/data_manifest.json"
     expected={r["path"]:r["sha256"] for r in json.loads(manifest_path.read_text())} if frozen else {}
+    supplement=ROOT/"runtime/source_inventory_supplement.json"
+    if frozen and supplement.exists():
+        supplemental=json.loads(supplement.read_text())
+        if supplemental["frozen_manifest_sha256"]!=hashlib.sha256(manifest_path.read_bytes()).hexdigest():
+            raise ValueError("Supplemental source inventory names a different frozen manifest")
+        for record in supplemental["records"]:
+            if record["path"] in expected and expected[record["path"]]!=record["sha256"]:
+                raise ValueError("Supplemental source inventory conflicts with the frozen manifest")
+            expected[record["path"]]=record["sha256"]
     output_path=ROOT/".runtime/retrieval_manifest.json" if frozen else manifest_path
     output_path.parent.mkdir(parents=True,exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:

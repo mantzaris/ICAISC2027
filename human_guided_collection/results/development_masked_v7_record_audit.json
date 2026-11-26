@@ -1,9 +1,11 @@
 {
+  "world_origins_matched": 864,
   "visible_views": 2784,
   "collections": 6876,
   "decisions": 10368,
   "episodes": 864,
   "pass": true,
+  "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
   "max_budget_error": 0.0,
   "max_brier_error": 0.0,
   "generation_finish_reasons": {

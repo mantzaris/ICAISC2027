@@ -22,8 +22,9 @@ def main():
     protocol = json.loads((ROOT / "protocol.json").read_text())
     replay = json.loads((ROOT / "results/replay_all.json").read_text())
     audit = json.loads((ROOT / "results/record_audit.json").read_text())
-    if not replay["pass"] or not audit["pass"]:
-        raise ValueError("Full replay and independent record audit must pass before archiving")
+    sources = json.loads((ROOT / "results/source_inventory_audit.json").read_text())
+    if not replay["pass"] or not audit["pass"] or not sources["pass"]:
+        raise ValueError("Source inventory, full replay and independent record audit must pass before archiving")
     if set(replay["runs"]) != set(protocol["registered_runs"]):
         raise ValueError("Replay coverage differs from the registry")
     folder = ROOT / "artifacts"

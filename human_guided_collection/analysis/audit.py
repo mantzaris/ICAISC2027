@@ -1,9 +1,12 @@
 """Independent record-level causal, budget, citation and completeness audit."""
 from collections import Counter
+import copy
+from dataclasses import asdict, replace
 import gzip
 import json
 import torch
 from study.common import ROOT, digest, tensor, write_json, now
+from study.engine import Options
 
 
 VISIBLE_FIELDS = {
@@ -15,6 +18,52 @@ VISIBLE_FIELDS = {
 }
 
 
+def source_worlds(args):
+    """Reconstruct the registered cohort from frozen generators/data, not records."""
+    if args["domain"] == "synthetic":
+        from study.synthetic import make_worlds
+        worlds = make_worlds(args["split"], args["per_regime"], stress=args["stress"])
+    else:
+        from study.real import worlds as real_worlds
+        worlds = real_worlds(args["split"])
+        if args["limit_worlds"]:
+            worlds = worlds[:args["limit_worlds"]]
+        if args["stress"] == "report_delay":
+            for world in worlds:
+                world.reports = copy.deepcopy(world.reports)
+                for report in world.reports:
+                    report["arrival"] += 4
+    result = {}
+    for world in worlds:
+        raw = {key: getattr(world, key) for key in (
+            "key", "split", "group", "domain", "regime", "condition", "truth",
+            "reports", "source_names", "start_time", "initial_probability", "oracle_predicate")}
+        raw["values"] = world.values.tolist()
+        expected = {"normal": digest(raw)}
+        if "oracle" in args["methods"].split(","):
+            raw = copy.deepcopy(raw)
+            text = "Evaluator-only correct mechanism: " + world.oracle_predicate
+            raw["reports"].append({"id": "r3", "arrival": 3, "expires": 10, "text": text,
+                                   "group": "oracle", "sha256": digest(text.encode()), "issue_time": 3})
+            expected["oracle"] = digest(raw)
+        result[world.key] = expected
+    return result
+
+
+def registered_options(args):
+    options = Options(coefficient=args["coefficient"], cap=args["cap"],
+                      adaptive_reliability=not args["constant_reliability"],
+                      expiry=not args["no_expiry"], provenance_grouping=not args["no_grouping"],
+                      fixed_window=args["fixed_window"])
+    if args["domain"] == "real":
+        options = replace(options, budget=(5., 4., 1.), periods=(1, 1, 4, 1))
+    if args["stress"] == "tight_budget":
+        options = replace(options, budget=tuple(v * .5 for v in options.budget))
+    if args["stress"] == "source_denial":
+        options = replace(options, allowed_sources=(True, True, True, False))
+    return digest(asdict(options))
+
+
 def audit_run(tag, args, protocol):
     folder = ROOT / "runs" / tag
     configuration = json.loads((folder / "configuration.json").read_text())
@@ -23,6 +72,10 @@ def audit_run(tag, args, protocol):
     assert configuration["source_hashes"] == protocol["source_hashes"]
     assert marker["source_hashes"] == protocol["source_hashes"]
     assert configuration["started_utc"] >= protocol["frozen_utc"]
+    origins = source_worlds(args)
+    option_digest = registered_options(args)
+    assert configuration["world_ids"] == list(origins)
+    assert configuration["methods"] == args["methods"].split(",")
     summaries = json.loads((folder / "summary.json").read_text())
     expected = {(key, method) for key in configuration["world_ids"] for method in configuration["methods"]}
     assert len(expected) == len(summaries) == marker["episodes"]
@@ -40,6 +93,11 @@ def audit_run(tag, args, protocol):
         with gzip.open(path, "rt") as stream:
             data = json.load(stream)
         summary, world, options = data["summary"], data["world"], data["options"]
+        assert summary["id"] == world["key"]
+        assert summary["truth"] == world["truth"] and summary["group"] == world["group"]
+        assert digest(world) == origins[world["key"]]["oracle" if summary["method"] == "oracle" else "normal"]
+        assert digest(options) == option_digest
+        counts["world_origins_matched"] += 1
         key = (summary["id"], summary["method"])
         method_tokens = token_records.setdefault(summary["method"], [])
         for generation in data["generations"]:
@@ -153,7 +211,8 @@ def audit_run(tag, args, protocol):
         token_summary[method]["reviews"] = len(records)
         token_summary[method]["input_tokens_p95"] = (
             float(torch.quantile(tensor(records)[:, 0], .95)) if records else 0.)
-    return {**counts, "pass": True, "max_budget_error": budget_error,
+    return {**counts, "pass": True, "auditor_sha256": digest((ROOT / "analysis/audit.py").read_bytes()),
+            "max_budget_error": budget_error,
             "max_brier_error": score_error, "generation_finish_reasons": dict(finishes),
             "intervention_outcomes": dict(outcomes), "generation_resources_by_method": token_summary,
             "delayed_group_update_counts_by_method": delayed_updates,
@@ -164,13 +223,17 @@ def audit_run(tag, args, protocol):
 
 def main():
     protocol = json.loads((ROOT / "protocol.json").read_text())
+    from study.run import source_hashes, resource_hashes
+    assert source_hashes() == protocol["source_hashes"]
+    assert resource_hashes() == protocol["resource_hashes"]
     runs = {}
     for tag, args in protocol["registered_runs"].items():
         runs[tag] = audit_run(tag, args, protocol)
         print(tag, runs[tag]["episodes"], "PASS", flush=True)
-    result = {"checked_utc": now(), "protocol_sha256": digest(protocol), "pass": True,
+    result = {"checked_utc": now(), "protocol_sha256": digest(protocol),
+              "auditor_sha256": digest((ROOT / "analysis/audit.py").read_bytes()), "pass": True,
               "runs": runs, "scope": "All saved evaluation episodes; record audit complements numerical replay. Exact citation is not semantic entailment."}
-    for key in ("episodes", "decisions", "collections", "visible_views"):
+    for key in ("episodes", "decisions", "collections", "visible_views", "world_origins_matched"):
         result[key] = sum(r[key] for r in runs.values())
     write_json(ROOT / "results/record_audit.json", result)
 

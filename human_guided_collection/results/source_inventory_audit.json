@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-11-26T22:42:09.827020+00:00",
+  "pass": true,
+  "auditor_sha256": "2b8b1d96e4ac1feab2043634f5f7fe2de8d6709a8d2e58b97bfba37feed75f9b",
+  "frozen_manifest_files_matched": 170,
+  "additional_pre_freeze_files_matched": 60,
+  "acquisition_files_matched": 230,
+  "acquisition_bytes": 201722399,
+  "additional_inventory_sha256": "274e0fd7caa7ff51269596d61b259120bc2c998639829ba8ba057bdc71a0bb93",
+  "download_log_sha256": "f9ab59c21ffc4be8897d19103027dbf107d1ea2ea7f197c6b5e003ddad4a047d",
+  "unscored_feasibility_files": [
+    "feasibility/afd.txt",
+    "feasibility/asos.txt",
+    "feasibility/noaa.txt",
+    "feasibility/usgs.txt"
+  ],
+  "frozen_manifest_unchanged": true
+}

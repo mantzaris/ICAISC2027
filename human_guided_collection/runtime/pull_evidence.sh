@@ -10,7 +10,7 @@ rsync -azu --include='*.json' --include='*.md' --exclude='*' \
 rsync -azu --include='*.pdf' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/figures/" "$STUDY_ROOT/figures/"
 rsync -azu --include='*_checkpoint.json' --include='*_complete.json' \
-  --include='artifact_inventory.json' --exclude='*' \
+  --include='artifact_inventory.json' --include='source_inventory_supplement.json' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/runtime/" "$STUDY_ROOT/runtime/"
 rsync -azu --include='claim_table.tex' --include='loss_table.tex' \
   --include='component_table.tex' --exclude='*' \

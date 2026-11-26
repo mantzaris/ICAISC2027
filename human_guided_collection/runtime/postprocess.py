@@ -9,6 +9,7 @@ def main():
     if not (ROOT / "runtime/evaluation_queue_complete.json").exists():
         raise RuntimeError("The complete evaluation queue must finish before final analysis")
     tasks = [
+        ["runtime/reconcile_sources.py"],
         ["analysis/evaluate.py"],
         ["analysis/secondary.py"],
         ["analysis/audit.py"],

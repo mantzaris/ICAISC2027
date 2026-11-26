@@ -5,7 +5,7 @@ rsync -az --exclude-from="$STUDY_ROOT/.gitignore" \
   --exclude='.git' \
   --exclude='results/' --exclude='figures/' \
   --exclude='runtime/*_checkpoint.json' --exclude='runtime/*_complete.json' \
-  --exclude='runtime/artifact_inventory.json' \
+  --exclude='runtime/artifact_inventory.json' --exclude='runtime/source_inventory_supplement.json' \
   --exclude='paper/claim_table.tex' --exclude='paper/loss_table.tex' \
   --exclude='paper/component_table.tex' \
   -e 'ssh -p 40636 -o BatchMode=yes -o UserKnownHostsFile=/tmp/icaisc2027_runpod_known_hosts' \
