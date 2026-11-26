@@ -1,0 +1,803 @@
+{
+  "tag": "evaluation_main_real",
+  "same_history_diagnostic": {
+    "full_decisions": 3132,
+    "decisions_with_knowledge": 2547,
+    "score_changed_from_information_gain": 2523,
+    "same_state_choice_changed_by_term": 0,
+    "negative_feasible_verification_values": 0,
+    "maximum_absolute_verification": 0.06739808557385613
+  },
+  "full_vs_zero_actual_paths_differ": 0,
+  "full_vs_zero_paired_paths": 261,
+  "full_vs_method_actual_paths": {
+    "agentic": {
+      "paired_episodes": 261,
+      "different_paths": 77
+    },
+    "automatic": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "autonomous": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "display": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "eig": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "list": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "premission": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "rules": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    }
+  },
+  "collection_timing_by_method": {
+    "rules": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "eig": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "premission": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "agentic": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "automatic": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "full": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "list": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "autonomous": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "display": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    }
+  },
+  "path_timing_scope": "Descriptive diagnostics added after primary results were inspected. Path agreement and timing are not a randomized mediation analysis or a new confirmatory claim.",
+  "intervention_outcomes": {
+    "agentic": {
+      "display_only": 836,
+      "quote is not exact report evidence": 164,
+      "citation exceeds the registered length limit": 28,
+      "no_change": 16
+    },
+    "automatic": {
+      "knowledge_updated": 876,
+      "quote is not exact report evidence": 130,
+      "no_change": 16,
+      "citation exceeds the registered length limit": 21,
+      "retracted": 1
+    },
+    "display": {
+      "quote is not exact report evidence": 206,
+      "display_only": 800,
+      "no_change": 4,
+      "citation exceeds the registered length limit": 33,
+      "generation truncated": 1
+    },
+    "eig": {
+      "knowledge_updated": 846,
+      "quote is not exact report evidence": 169,
+      "citation exceeds the registered length limit": 25,
+      "generation truncated": 1,
+      "no_change": 3
+    },
+    "full": {
+      "knowledge_updated": 846,
+      "quote is not exact report evidence": 169,
+      "citation exceeds the registered length limit": 25,
+      "generation truncated": 1,
+      "no_change": 3
+    },
+    "list": {
+      "knowledge_updated": 835,
+      "quote is not exact report evidence": 179,
+      "citation exceeds the registered length limit": 23,
+      "no_change": 6,
+      "generation truncated": 1
+    },
+    "premission": {
+      "knowledge_updated": 204,
+      "quote is not exact report evidence": 49,
+      "citation exceeds the registered length limit": 5,
+      "no_change": 3
+    },
+    "rules": {
+      "abstained": 980,
+      "knowledge_updated": 64
+    }
+  },
+  "accepted_predicates": {
+    "automatic": {
+      "high_flow": 876
+    },
+    "eig": {
+      "high_flow": 846
+    },
+    "full": {
+      "high_flow": 846
+    },
+    "list": {
+      "high_flow": 835
+    },
+    "premission": {
+      "high_flow": 204
+    },
+    "rules": {
+      "low_flow": 16,
+      "high_flow": 48
+    }
+  },
+  "curves": {
+    "rules/native": {
+      "brier_by_epoch": [
+        0.16461593765766744,
+        0.14467826937190306,
+        0.13195940971424677,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415,
+        0.06617667775968415
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.743295019157088,
+      "ever_wrong_confident_fraction": 0.16475095785440613
+    },
+    "eig/native": {
+      "brier_by_epoch": [
+        0.12812571897834055,
+        0.09353826745500116,
+        0.07494800667482626,
+        0.019230842221615745,
+        0.019230842221615745,
+        0.019230842221615745,
+        0.0182620423687634,
+        0.0182620423687634,
+        0.0182620423687634,
+        0.018525372200110572,
+        0.018525372200110572,
+        0.018525372200110572
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.862068965517241,
+      "ever_wrong_confident_fraction": 0.038314176245210725
+    },
+    "premission/native": {
+      "brier_by_epoch": [
+        0.12812571897834055,
+        0.09353826745500114,
+        0.07494800667482626,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083,
+        0.019225041030257083
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.781609195402299,
+      "ever_wrong_confident_fraction": 0.038314176245210725
+    },
+    "agentic/native": {
+      "brier_by_epoch": [
+        0.16690651412895607,
+        0.14770523880696612,
+        0.14770523880696612,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923,
+        0.07286131852484923
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.67816091954023,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    },
+    "automatic/native": {
+      "brier_by_epoch": [
+        0.13131152794105463,
+        0.10374937232054338,
+        0.08352057438933426,
+        0.022189463081713778,
+        0.022189463081713778,
+        0.022189463081713778,
+        0.022195615842462185,
+        0.022195615842462185,
+        0.022195615842462185,
+        0.022198508916755785,
+        0.022198508916755785,
+        0.022198508916755785
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 3.3065134099616857,
+      "ever_wrong_confident_fraction": 0.034482758620689655
+    },
+    "full/native": {
+      "brier_by_epoch": [
+        0.12812571897834055,
+        0.09353826745500114,
+        0.07494800667482628,
+        0.019230842221615745,
+        0.019230842221615745,
+        0.019230842221615745,
+        0.0182620423687634,
+        0.0182620423687634,
+        0.0182620423687634,
+        0.018525372200110572,
+        0.018525372200110572,
+        0.018525372200110572
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.862068965517241,
+      "ever_wrong_confident_fraction": 0.038314176245210725
+    },
+    "list/native": {
+      "brier_by_epoch": [
+        0.12755321522318905,
+        0.09593652822498801,
+        0.0780117044676992,
+        0.018540037643349057,
+        0.018540037643349057,
+        0.018540037643349057,
+        0.017887984890388592,
+        0.017887984890388592,
+        0.017887984890388592,
+        0.01788819262916107,
+        0.01788819262916107,
+        0.01788819262916107
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.747126436781609,
+      "ever_wrong_confident_fraction": 0.034482758620689655
+    },
+    "autonomous/native": {
+      "brier_by_epoch": [
+        0.16690651412895607,
+        0.14849818955768718,
+        0.13685174825902102,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.67816091954023,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    },
+    "display/native": {
+      "brier_by_epoch": [
+        0.1669065141289561,
+        0.1484981895576872,
+        0.13685174825902102,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.67816091954023,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    }
+  },
+  "deterministically_selected_examples": [
+    {
+      "episode": "Iowa_2024-02-21",
+      "epoch": 0,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "20-30 CHC POPs generally along and south oh I80 from mid evening into the overnight",
+          "confidence": 0.65,
+          "select": -1,
+          "reason": "The report mentions a potential for 20-30% chance of precipitation along and south of I80 from mid-evening into the overnight, which could lead to increased downstream discharge three hours after the decision deadline. This supports a plausible hypothesis of high_flow."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.11706294739833079,
+          0.0003500436062298107,
+          0.000833208372629235,
+          0.2008459352942354
+        ],
+        "verification": [
+          0.0022219825227733294,
+          6.882088276316152e-06,
+          1.5383724521706232e-05,
+          0.004842064031359879
+        ],
+        "score": [
+          0.11928492992110412,
+          0.00035692569450612683,
+          0.0008485920971509412,
+          0.20568799932559526
+        ],
+        "forecast_one": [
+          0.4206002147006819,
+          0.2385277216468804,
+          0.178157362970447,
+          0.2642207628188936
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "utility": [
+          0.07952328661406942,
+          0.00014277027780245074,
+          0.0002121480242877353,
+          0.029383999903656467
+        ],
+        "target_probability": 0.17075018944177828,
+        "branch_target_probability": [
+          0.17075018944177828,
+          0.056338028169014086
+        ],
+        "group_disagreement": [
+          0.02443866859549526
+        ]
+      },
+      "action": 0
+    },
+    {
+      "episode": "Iowa_2024-02-21",
+      "epoch": 3,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "20-30 CHC POPs generally along and south oh I80 from mid evening into the overnight",
+          "confidence": 0.65,
+          "select": -1,
+          "reason": "The report mentions a potential for 20-30% chance of precipitation along and south of I80 from mid-evening into the overnight, which could lead to increased downstream discharge three hours after the decision deadline. This supports a plausible hypothesis of high_flow."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.013346679797323277,
+          0.00015342887023100937,
+          4.5116341823497885e-05,
+          0.01204249912207031
+        ],
+        "verification": [
+          1.6111414922837678e-05,
+          1.4459245615876295e-07,
+          3.82478516516042e-08,
+          1.6510482146195926e-05
+        ],
+        "score": [
+          0.013362791212246115,
+          0.00015357346268716815,
+          4.515458967514949e-05,
+          0.012059009604216506
+        ],
+        "forecast_one": [
+          0.1990862132955697,
+          0.23141802824449975,
+          0.18068149710599637,
+          0.15595839248105237
+        ],
+        "feasible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "frontier": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "utility": [
+          0.008908527474830744,
+          6.142938507486725e-05,
+          1.1288647418787373e-05,
+          0.0017227156577452152
+        ],
+        "target_probability": 0.009297036724443368,
+        "branch_target_probability": [
+          0.009297036724443368,
+          0.003054312574407821
+        ],
+        "group_disagreement": [
+          0.0011992998023626356
+        ]
+      },
+      "action": -1
+    },
+    {
+      "episode": "Iowa_2024-02-21",
+      "epoch": 6,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "high_flow",
+          "quote": "20-30 CHC POPs generally along and south oh I80 from mid evening into the overnight",
+          "confidence": 0.65,
+          "select": -1,
+          "reason": "The report mentions a potential for 20-30% chance of precipitation along and south of I80 from mid-evening into the overnight, which could lead to increased downstream discharge three hours after the decision deadline. This supports a plausible hypothesis of high_flow."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.013392933019635705,
+          0.00011026344876147176,
+          4.5936522499290255e-05,
+          0.012045709122622927
+        ],
+        "verification": [
+          1.620372861522056e-05,
+          1.0323832155300706e-07,
+          3.8928513181892925e-08,
+          1.6517840645185313e-05
+        ],
+        "score": [
+          0.013409136748250927,
+          0.00011036668708302477,
+          4.5975451012472147e-05,
+          0.012062226963268113
+        ],
+        "forecast_one": [
+          0.1982609198607565,
+          0.22514369767686027,
+          0.18097277714181279,
+          0.15590699012179066
+        ],
+        "feasible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "frontier": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "utility": [
+          0.008939424498833951,
+          4.414667483320991e-05,
+          1.1493862753118037e-05,
+          0.0017231752804668734
+        ],
+        "target_probability": 0.009297036724443368,
+        "branch_target_probability": [
+          0.009297036724443368,
+          0.003054312574407821
+        ],
+        "group_disagreement": [
+          0.0011992998023626356
+        ]
+      },
+      "action": -1
+    }
+  ]
+}

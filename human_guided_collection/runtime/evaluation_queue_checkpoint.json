@@ -1,9 +1,11 @@
 {
-  "updated_utc": "2026-11-26T23:11:44.646186+00:00",
+  "updated_utc": "2026-11-26T23:21:05.871862+00:00",
   "completed": [
     "evaluation_main_synthetic",
-    "evaluation_main_real"
+    "evaluation_main_real",
+    "evaluation_fixed_window_synthetic",
+    "evaluation_fixed_window_real"
   ],
   "total_runs": 27,
-  "last_run_seconds": 2758.7315755210584
+  "last_run_seconds": 242.47688538499642
 }

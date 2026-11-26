@@ -1,0 +1,146 @@
+{
+  "world_origins_matched": 2349,
+  "visible_views": 7569,
+  "collections": 4698,
+  "decisions": 28188,
+  "episodes": 2349,
+  "pass": true,
+  "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+  "max_budget_error": 0.0,
+  "max_brier_error": 0.0,
+  "generation_finish_reasons": {
+    "stop": 7565,
+    "length": 4
+  },
+  "intervention_outcomes": {
+    "abstained": 980,
+    "knowledge_updated": 3671,
+    "display_only": 1636,
+    "quote is not exact report evidence": 1066,
+    "citation exceeds the registered length limit": 160,
+    "no_change": 51,
+    "generation truncated": 4,
+    "retracted": 1
+  },
+  "generation_resources_by_method": {
+    "rules": {
+      "logical_input_tokens": 0,
+      "logical_output_tokens": 0,
+      "uncached_request_input_tokens": 0,
+      "uncached_request_output_tokens": 0,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 0.0
+    },
+    "eig": {
+      "logical_input_tokens": 3320947,
+      "logical_output_tokens": 105231,
+      "uncached_request_input_tokens": 2100248,
+      "uncached_request_output_tokens": 62658,
+      "cached_reviews": 420,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 3830.3999999999996
+    },
+    "premission": {
+      "logical_input_tokens": 743348,
+      "logical_output_tokens": 26484,
+      "uncached_request_input_tokens": 743348,
+      "uncached_request_output_tokens": 26484,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 261,
+      "input_tokens_p95": 3211.0
+    },
+    "agentic": {
+      "logical_input_tokens": 2539787,
+      "logical_output_tokens": 107759,
+      "uncached_request_input_tokens": 2539787,
+      "uncached_request_output_tokens": 107759,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 2949.7
+    },
+    "automatic": {
+      "logical_input_tokens": 2703157,
+      "logical_output_tokens": 111028,
+      "uncached_request_input_tokens": 2703157,
+      "uncached_request_output_tokens": 111028,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 3169.0
+    },
+    "full": {
+      "logical_input_tokens": 3321413,
+      "logical_output_tokens": 105215,
+      "uncached_request_input_tokens": 2578065,
+      "uncached_request_output_tokens": 78731,
+      "cached_reviews": 261,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 3830.5499999999997
+    },
+    "list": {
+      "logical_input_tokens": 3317223,
+      "logical_output_tokens": 104995,
+      "uncached_request_input_tokens": 3317223,
+      "uncached_request_output_tokens": 104995,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 3829.5499999999997
+    },
+    "autonomous": {
+      "logical_input_tokens": 0,
+      "logical_output_tokens": 0,
+      "uncached_request_input_tokens": 0,
+      "uncached_request_output_tokens": 0,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 0,
+      "input_tokens_p95": 0.0
+    },
+    "display": {
+      "logical_input_tokens": 3102949,
+      "logical_output_tokens": 105493,
+      "uncached_request_input_tokens": 1901914,
+      "uncached_request_output_tokens": 63415,
+      "cached_reviews": 414,
+      "context_limit_reviews": 0,
+      "reviews": 1044,
+      "input_tokens_p95": 3515.85
+    }
+  },
+  "delayed_group_update_counts_by_method": {
+    "rules": {
+      "retained_group_packet_updates": 32
+    },
+    "eig": {
+      "retained_group_packet_updates": 405
+    },
+    "premission": {
+      "retained_group_packet_updates": 405
+    },
+    "agentic": {},
+    "automatic": {
+      "retained_group_packet_updates": 418
+    },
+    "full": {
+      "retained_group_packet_updates": 405
+    },
+    "list": {
+      "retained_group_packet_updates": 394
+    },
+    "autonomous": {},
+    "display": {}
+  },
+  "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+  "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+  "calibration_prevalence_forecast_brier": 0.1669065141289561,
+  "checked_utc": "2026-11-26T23:26:16.940498+00:00",
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
+  "scope": "Complete main native record audit only; full numerical replay and other registered cohorts remain pending."
+}

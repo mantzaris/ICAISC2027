@@ -17,5 +17,12 @@ Table~\ref{tab:losses} prevents the successful native comparison from standing i
 
 The native Full and zero-term arms have the same Brier estimate and a paired difference of zero. Pre-mission scores 0.0192 and List 0.0179. Neither the Full--Pre-mission nor Full--List paired interval excludes zero in either domain's all-condition comparison. Additional reviews and graph serialization thus do not demonstrate an advantage here. In synthetic evaluation, the lowest useful-report mean belongs to the lexical rule arm, 0.1280; the all-condition Full mean, 0.1657, also exceeds Autonomous's 0.1449 and Agentic's 0.1354. Richer generative intervention is not automatically better knowledge engineering.
 
+\subsection{Collection choices and report interpretation}
+Removing the verification term while holding each saved Full history fixed changes 539 of 11,520 synthetic decisions. The actual Full and zero-term policies differ in 367 of 960 synthetic episode paths, including subsequent changes in annotations. Native scores change at 2523 of 3132 decisions, but the term changes no collection choice.
+
+A post-hoc path/timing audit finds that every native arm requests its two sources at epochs 0 and 1, before the first follow-up review. Full matches every numerical controller's complete collection path in all 261 cases; Agentic differs in 77. Consequently, predictive differences among numerical native arms concern belief revision on the same acquisitions. The native result does not demonstrate improved scheduling or useful late re-orchestration.
+
+The synthetic template audit finds 2472 accepted positive-support Full proposals derived from the generic protocol, compared with 1338 for Automatic. These counts include repeated reviews. That passage asserts no particular mechanism, yet the agent can infer nominal operation from its instruction to assess maintenance claims cautiously. Exact citation validation accepts the passage without validating this inference. This concrete failure distinguishes trace reproducibility from semantic knowledge quality.
+
 % Registered-control, mechanism and integrity findings are added after the
 % complete frozen registry and numerical replay finish. No interim PDF is packaged.

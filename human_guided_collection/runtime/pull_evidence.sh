@@ -12,6 +12,5 @@ rsync -azu --include='*.pdf' --exclude='*' \
 rsync -azu --include='*_checkpoint.json' --include='*_complete.json' \
   --include='artifact_inventory.json' --include='source_inventory_supplement.json' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/runtime/" "$STUDY_ROOT/runtime/"
-rsync -azu --include='claim_table.tex' --include='loss_table.tex' \
-  --include='component_table.tex' --exclude='*' \
+rsync -azu --include='*_table.tex' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/paper/" "$STUDY_ROOT/paper/"

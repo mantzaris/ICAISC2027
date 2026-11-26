@@ -1,0 +1,44 @@
+\subsection{Coverage and primary comparisons}
+The frozen preparation summary supplies Table~\ref{tab:coverage}; its inspection flags describe the acquisition checkpoint and are not updated after evaluation. The later dated analysis records contain the measured held-out outcomes. Native evaluation has 48 positive targets among 261 episodes, with 52 shared calendar-fortnight clusters. The 28-day sensitivity has 27 blocks. Synthetic evaluation has 320 independent latent worlds, each reused across three report conditions and nine methods. Repeated conditions and decoding runs do not increase the number of independent worlds.
+
+\input{coverage_table}
+
+\input{development_table}
+Table~\ref{tab:development} records selection before held-out scoring. Native development loss is identical across the coefficient grid. The synthetic development mean determines the selected coefficient; zero remains eligible. The reported comparator ranking is also fixed at this stage and is not revised when evaluation reverses it.
+
+Figure~\ref{fig:primary-intervals} presents all frozen claim intervals and their practical margins. The useful-synthetic and new-equation margins are ruled out; the native component is supported. Protection for genuine changes remains inconclusive, so neither the H1 nor protection conjunction is established. Figure~\ref{fig:all-losses} displays the nine arms without selecting a favorable comparator from held-out performance.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{primary_effects.pdf}
+\caption{Paired Brier differences and 95\% cluster-bootstrap intervals. Blue points are means; orange ticks are the frozen practical targets, and dotted lines mark zero. Lower values favor Full. The first two improvement targets are $-.02$, the equation target is $-.01$, and protection targets are $+.02$.}
+\label{fig:primary-intervals}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{method_losses.pdf}
+\caption{All main-arm mean Brier losses with 95\% cluster-bootstrap intervals. Native and synthetic panels use different horizontal scales. These marginal intervals are descriptive; paired contrasts, rather than overlap of these intervals, determine the registered decisions.}
+\label{fig:all-losses}
+\end{figure}
+
+The all-condition Full--List difference is $+.0010$ with interval $[-.0049,.0073]$ for synthetic cases and $+.0006$ with interval $[-.0007,.0025]$ for native cases. Full--Pre-mission is $-.0006$ with interval $[-.0043,.0031]$ and $-.0007$ with interval $[-.0030,.0008]$, respectively. These comparisons do not establish an advantage from graph serialization or repeated intervention. Native Full--Automatic is $-.0037$ with interval $[-.0095,-.0002]$, but its secondary Holm-adjusted one-sided randomization $p$-value is .246. The unadjusted interval and multiplicity-adjusted test answer different questions.
+
+\subsection{Interpretation of the registered controls}
+The five component removals each use 160 synthetic worlds under all three report conditions and all 261 native episodes. Other controls use the subsets fixed in the registry. Cross-run comparisons pair the same method on matching episode identifiers; stress comparisons stay within the altered task. The synthetic tight-budget, source-denial and unmodeled-onset controls each use 64 worlds per report condition. The Phi and decoding repeats use 32 synthetic worlds per report condition and all native episodes. A decoding repeat is nested within those worlds, not a new independent population.
+
+The raw generated likelihood control retains an early probability-elicitation failure. Against 864 analytically specified hypothetical probabilities, its mean absolute error is 0.33113, maximum error .88, and 384 entries differ by more than .1. These hypothetical inputs never contain an evaluated world's hidden state. The diagnostic justifies the primary analytical conditional model for this study; it does not estimate language models' general ability to construct scientific likelihoods.
+
+The correct-mechanism diagnostic receives an evaluator-only annotation at epoch 3 without the target outcome. It is separate from the agent-visible evidence and is not a mathematical upper bound on achievable performance. The weight-one control is redundant with the selected $\lambda=1$ setting and is interpreted as a nested consistency check.
+
+\subsection{Trace mechanisms and semantic interpretation}
+Same-history reranking removes the verification term while preserving each saved Full state's current annotations and feasible set. It changes 539 of 11,520 synthetic decisions and zero of 3132 native decisions. This is distinct from the on-policy comparison: Full and zero-term synthetic paths differ in 367 of 960 episodes, since their later annotations can also diverge. Native paths match in all 261 episodes. The maximum absolute verification contribution is .08258 bits for synthetic cases and .06740 bits for native cases. There are 23,158 negative feasible synthetic verification entries and none in native replay. Counts of changed scores also include candidates that resource constraints make infeasible; a changed score need not create an available decision opportunity.
+
+After inspecting the primary results, we added comparisons of complete action paths and first/last request epochs. All native methods issue requests at epochs 0 and 1 only. Full matches the paths of Automatic, Autonomous, Display, List, Pre-mission, Lexical and Zero term in every native episode; Agentic differs in 77. Thus common-path numerical comparisons measure belief changes on the same acquired observations. They do not show useful follow-up collection. This post-hoc diagnostic is not a new confirmatory claim or a randomized mediation analysis. Synthetic Full requests continue through epochs 6--9, so its follow-up interventions face additional collection opportunities.
+
+The template audit labels positive-support proposals separately from neutral or opposing confidence. Full has 740, 960 and 772 accepted mechanism claims from the generic protocol in the useful, irrelevant and misleading conditions, respectively. Automatic has 391, 525 and 422. These are repeated proposal counts, not independent events. No such mechanism is asserted by the protocol text. Among contextual bulletins, Full accepts 422 positive-support interpretations faithful to useful reports and 401 faithful to misleading reports. The latter are faithful extractions of false contextual information, not correct world knowledge. No positive-support proposal from an irrelevant passage passes citation validation in Full.
+
+For a fixed filename-ordered example, the agent cites ``A message about possible maintenance is a claim to assess, not a direct observation of the process'' from the generic protocol and proposes \texttt{nominal} with confidence .8. The citation is exact; the asserted nominal mechanism does not follow from it. Example selection uses neither loss nor benefit. These diagnostics demonstrate why provenance and semantic validity require separate treatment. Native free-form reports have no automated semantic-truth labels in this study.
+
+Full's synthetic review outcomes are 3356 knowledge updates, 266 abstentions, 214 inexact-citation rejections and four no-change retractions. Native Full has 846 updates, 169 inexact citations, 25 overlength citations, one truncated generation and three no-change retractions. These counts retain failures rather than conditioning the loss analysis on successful annotation. The audit counts 9415 retained synthetic group/packet support updates and 107 additional updates discarded by same-epoch expiry. Native Full has 405 retained group/packet updates. Neither main Full cohort exposes a delayed forecast update applied to a different replacement predicate; the implementation still permits that structural case.
+
+% Measured component/model/stress tables, trace diagnostics, resource accounting,
+% and complete replay evidence are added after the registered queue finishes.

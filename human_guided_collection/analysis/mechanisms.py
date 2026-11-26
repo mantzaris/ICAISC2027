@@ -21,10 +21,13 @@ def analyze(tag):
     folder=ROOT/"runs"/tag
     if not (folder/"complete.json").exists():raise ValueError("Only complete runs are analyzed")
     reasons=Counter();modes=Counter();rows=[];curves={};paths={};examples=[]
+    collection_epochs={}
     for path in sorted(folder.glob("*.json.gz")):
         with gzip.open(path,"rt") as stream:data=json.load(stream)
         summary=data["summary"];method=summary["method"]
         paths[(summary["id"],method)]=[r["action"] for r in data["records"]]
+        requested=[r["epoch"] for r in data["records"] if r["action"]>=0]
+        collection_epochs.setdefault(method,[]).append((requested[0],requested[-1]) if requested else (12,12))
         key=(method,summary["condition"])
         curves.setdefault(key,[]).append(([r["numeric"]["target_probability"] for r in data["records"]],summary["truth"]))
         for record in data["records"]:
@@ -70,8 +73,22 @@ def analyze(tag):
     paired_paths=[]
     for (world,method),actions in paths.items():
         if method=="full" and (world,"eig") in paths:paired_paths.append(actions!=paths[(world,"eig")])
+    path_comparisons={}
+    for reference in sorted({method for _,method in paths if method!="full"}):
+        comparisons=[actions!=paths[(world,reference)] for (world,method),actions in paths.items()
+                     if method=="full" and (world,reference) in paths]
+        path_comparisons[reference]={"paired_episodes":len(comparisons),"different_paths":sum(comparisons)}
+    timing={}
+    for method,values in collection_epochs.items():
+        epochs=tensor(values,dtype=torch.long)
+        timing[method]={"episodes":len(values),
+            "first_request_epoch_counts_including_none_at_12":torch.bincount(epochs[:,0],minlength=13).tolist(),
+            "last_request_epoch_counts_including_none_at_12":torch.bincount(epochs[:,1],minlength=13).tolist(),
+            "episodes_with_requests_only_before_epoch_3":int((epochs[:,1]<3).sum())}
     output={"tag":tag,"same_history_diagnostic":diagnostic,
             "full_vs_zero_actual_paths_differ":sum(paired_paths),"full_vs_zero_paired_paths":len(paired_paths),
+            "full_vs_method_actual_paths":path_comparisons,"collection_timing_by_method":timing,
+            "path_timing_scope":"Descriptive diagnostics added after primary results were inspected. Path agreement and timing are not a randomized mediation analysis or a new confirmatory claim.",
             "intervention_outcomes":{m:{reason:n for (method,reason),n in reasons.items() if method==m}
                                      for m in sorted({m for m,r in reasons})},
             "accepted_predicates":{m:{predicate:n for (method,predicate),n in modes.items() if method==m}

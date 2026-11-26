@@ -66,7 +66,7 @@ def main():
           [[outcome, row["n"], number(row["mean_brier"]), number(row["mean_probability"])]
            for outcome, row in native["outcome_strata_descriptive"].items()])
     lines += ["## Registered controls", "",
-              "These results are descriptive; intervals are unadjusted. Nested repeats do not add independent worlds. Stress runs are compared internally. The weight-one control duplicates the selected coefficient and is a consistency check.", ""]
+              "These results are descriptive; intervals are unadjusted. This overview uses all assigned report conditions. Nested repeats do not add independent worlds. Stress runs are compared internally. The delayed-native-report run uses Automatic as its available report-aware reference. The weight-one control duplicates the selected coefficient and is a consistency check.", ""]
     rows = []
     for tag, run in secondary["runs"].items():
         if run["role"] == "primary":
@@ -76,12 +76,14 @@ def main():
         contrast = run.get("control_minus_main_same_method", {}).get(method, {}).get("all")
         within = run["within_run_full_minus_reference"]
         reference = protocol["comparators"][run["domain"]]
+        if reference not in within and "automatic" in within:
+            reference = "automatic"
         policy = within.get(reference, {}).get("all")
         rows.append([tag[len("evaluation_"):], run["role"],
                      LABELS.get(method, method.title()) + ": " + number(arm["mean"]),
                      estimate(contrast) if contrast else "—",
-                     estimate(policy) if policy else "—"])
-    table(lines, ["Run", "Role", "Evaluated arm and Brier", "Control − same main arm", "Full − selected comparator"], rows)
+                     LABELS[reference] + ": " + estimate(policy) if policy else "—"])
+    table(lines, ["Run", "Role", "Evaluated arm and Brier", "Control − same main arm", "Full − within-run reference"], rows)
     lines += ["## Mechanisms and generation", "",
               "Same-history reranking holds current annotations and feasible actions fixed. The on-policy zero-term comparison can also change later generated annotations.", ""]
     for domain in ("synthetic", "real"):
@@ -92,6 +94,11 @@ def main():
         lines += ["### " + ("Synthetic" if domain == "synthetic" else "Native"), "",
                   f"The term changed {diagnostic['same_state_choice_changed_by_term']} of {diagnostic['full_decisions']} Full collection choices on the same saved history. Full and zero-term action paths differed in {mechanism['full_vs_zero_actual_paths_differ']} of {mechanism['full_vs_zero_paired_paths']} paired episodes.", "",
                   f"Negative feasible verification entries: {diagnostic['negative_feasible_verification_values']}. The maximum absolute verification contribution was {diagnostic['maximum_absolute_verification']:.6f} bits.", ""]
+        table(lines, ["Full path compared with", "Paired episodes", "Different complete paths"],
+              [[LABELS.get(method, method), row["paired_episodes"], row["different_paths"]]
+               for method, row in mechanism["full_vs_method_actual_paths"].items()])
+        timing = mechanism["collection_timing_by_method"]["full"]
+        lines += [f"Full issued all of its requests before epoch 3 in {timing['episodes_with_requests_only_before_epoch_3']} of {timing['episodes']} episodes. Complete-path and request-timing comparisons were added after primary-result inspection and are descriptive, not a randomized mediation analysis.", ""]
         table(lines, ["Full generation measure", "Count"], [[key.replace("_", " "), resources[key]] for key in (
             "reviews", "logical_input_tokens", "logical_output_tokens", "uncached_request_input_tokens",
             "uncached_request_output_tokens", "cached_reviews", "context_limit_reviews")])
