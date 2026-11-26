@@ -1,0 +1,161 @@
+{
+  "purpose": "Remove generated bulk files from unpublished history while preserving research provenance.",
+  "unchanged_remote_base": "61d942b0a179742e56530d45ea2790957d019fb4",
+  "original_research_head": "bd62b7b2df89900dee950570f5c73d40ac645c41",
+  "cleanup_commit_before_rewrite": "5d767254380ee1e7d7b05c043493cb7c5be70cae",
+  "cleanup_commit_after_rewrite": "78e49045b3eee27dd9e055aa568132f55b62a17f",
+  "excluded_path_count": 64,
+  "excluded_paths_sha256": "e2c48769fbeeafdf7d668f9e51a5b332f42b127d917df065214031ebecf95821",
+  "retained_file_bytes_and_commit_metadata_preserved": true,
+  "working_tree_unchanged": true,
+  "backup_local_only": ".runtime/repository_cleanup/before-cleanup.bundle",
+  "commits": [
+    {
+      "original": "0db49be9040e4def85a9f20ddd37a3a6ca1bc596",
+      "cleaned": "0db49be9040e4def85a9f20ddd37a3a6ca1bc596",
+      "subject": "Add research plan for generative metacognitive collection",
+      "author_timestamp": "1795627287 -0500",
+      "committer_timestamp": "1795627287 -0500"
+    },
+    {
+      "original": "8ede549e3a80eb4912433aecf6c436d418ad3b13",
+      "cleaned": "8ede549e3a80eb4912433aecf6c436d418ad3b13",
+      "subject": "Add execution plan with method comparison and figure specifications",
+      "author_timestamp": "1795628798 -0500",
+      "committer_timestamp": "1795628798 -0500"
+    },
+    {
+      "original": "22c62707995cd326c9031f1902f813e28fa32341",
+      "cleaned": "22c62707995cd326c9031f1902f813e28fa32341",
+      "subject": "Implement GPU generative collection study and development checks",
+      "author_timestamp": "1795632103 -0500",
+      "committer_timestamp": "1795632103 -0500"
+    },
+    {
+      "original": "160057b853fc4ab317849ffbd7075d1910eee6e8",
+      "cleaned": "160057b853fc4ab317849ffbd7075d1910eee6e8",
+      "subject": "Refine generative beliefs and add error-driven diagnostic reserve",
+      "author_timestamp": "1795633462 -0500",
+      "committer_timestamp": "1795633462 -0500"
+    },
+    {
+      "original": "16ec369838677095587900bc16c5b6c60cefd302",
+      "cleaned": "16ec369838677095587900bc16c5b6c60cefd302",
+      "subject": "Add stronger temporal baseline and finalize development protocol checks",
+      "author_timestamp": "1795634856 -0500",
+      "committer_timestamp": "1795634856 -0500"
+    },
+    {
+      "original": "e2a2a35b63544f894106156bb7361f8a274c2d73",
+      "cleaned": "e2a2a35b63544f894106156bb7361f8a274c2d73",
+      "subject": "Implement feedback-tempered collection and complete development record",
+      "author_timestamp": "1795638703 -0500",
+      "committer_timestamp": "1795638703 -0500"
+    },
+    {
+      "original": "190c55b7820ec070b8b5d06f2658f5610e565a7b",
+      "cleaned": "190c55b7820ec070b8b5d06f2658f5610e565a7b",
+      "subject": "Freeze held-out evaluation protocol and GPU execution schedule",
+      "author_timestamp": "1795638835 -0500",
+      "committer_timestamp": "1795638835 -0500"
+    },
+    {
+      "original": "2d2f42ab36c519634832f372cdc5259bd7fba002",
+      "cleaned": "2d2f42ab36c519634832f372cdc5259bd7fba002",
+      "subject": "Prepare author sources, artifact packaging, and analysis integrity checks",
+      "author_timestamp": "1795641630 -0500",
+      "committer_timestamp": "1795641630 -0500"
+    },
+    {
+      "original": "939fc3994ecc521c57060501dfadf7e3990a90b1",
+      "cleaned": "939fc3994ecc521c57060501dfadf7e3990a90b1",
+      "subject": "Refine manuscript layout and document result interpretation and packaging",
+      "author_timestamp": "1795644084 -0500",
+      "committer_timestamp": "1795644084 -0500"
+    },
+    {
+      "original": "eeafda514cb06b76d5f721fba1f265ba5231d230",
+      "cleaned": "10297af0196005f47401fe70b8d87f61b07e5cfb",
+      "subject": "Complete GPU collection study, audited results, and ICAISC paper package",
+      "author_timestamp": "1795653424 -0500",
+      "committer_timestamp": "1795653424 -0500"
+    },
+    {
+      "original": "85ce47aab53045ecff53d0a725edd3a57d01b7d5",
+      "cleaned": "acbaf9ab76ac074b749d4627862762ae16e36a77",
+      "subject": "Freeze synthetic and real-data follow-up with two generative collection approaches",
+      "author_timestamp": "1795657801 -0500",
+      "committer_timestamp": "1795657801 -0500"
+    },
+    {
+      "original": "4eedec53f21271b33e837beed476ede2699a9d67",
+      "cleaned": "e6092f99faf3d18afb000f0cd2312278da6404b3",
+      "subject": "Prepare follow-up manuscript figures and descriptive transition audit",
+      "author_timestamp": "1795659637 -0500",
+      "committer_timestamp": "1795659637 -0500"
+    },
+    {
+      "original": "a05496fc99f2a9cabe159839f0892ec88106343f",
+      "cleaned": "00a6e185357bacec4cbec0761703411763d95477",
+      "subject": "Document follow-up reproducibility and preserve first-study comparisons",
+      "author_timestamp": "1795660336 -0500",
+      "committer_timestamp": "1795660336 -0500"
+    },
+    {
+      "original": "603102bb5412d648c11d3b499caee44d41d8bf9b",
+      "cleaned": "7b8892959ba91e5de796435d60ff1fe96383688b",
+      "subject": "Clarify follow-up evidence boundaries and audit submission archives",
+      "author_timestamp": "1795661422 -0500",
+      "committer_timestamp": "1795661422 -0500"
+    },
+    {
+      "original": "fcc3b5cb01759f0110b25efc2f48708bf5374900",
+      "cleaned": "720179b849d36b9db94577b7ab7b3ea9fa402f97",
+      "subject": "Complete generative collection follow-up with synthetic and real data",
+      "author_timestamp": "1795670684 -0500",
+      "committer_timestamp": "1795670684 -0500"
+    },
+    {
+      "original": "e37d35e75b20839d9bffe47ecb5193aae5f871f9",
+      "cleaned": "2bf6607008a02648a16ecc2f983d23b569bf741a",
+      "subject": "Align paper title with autonomous metacognitive collection proposal",
+      "author_timestamp": "1795693524 -0500",
+      "committer_timestamp": "1795693524 -0500"
+    },
+    {
+      "original": "503474b91ee6beede85317c6b8957a1db2087c2d",
+      "cleaned": "08c28e83e698af5a911646c8e527be73684df1c9",
+      "subject": "Consolidate manuscripts and foreground generative temporal explanations",
+      "author_timestamp": "1795694555 -0500",
+      "committer_timestamp": "1795694555 -0500"
+    },
+    {
+      "original": "6eb9b5f7ad2854fc48df30e07c8a4664ab07ef01",
+      "cleaned": "ed3c788b89b943462dc5da032956f0f873fa4d51",
+      "subject": "Make conference submission self-contained in main manuscript",
+      "author_timestamp": "1795695869 -0500",
+      "committer_timestamp": "1795695869 -0500"
+    },
+    {
+      "original": "7d5c7ad4af79fe7191de2d5ddd6ad128ec847ff6",
+      "cleaned": "bd95f6e47297d999807bc118be5b276ffef45c03",
+      "subject": "Fit both manuscript versions within twelve pages",
+      "author_timestamp": "1795708136 -0500",
+      "committer_timestamp": "1795708136 -0500"
+    },
+    {
+      "original": "bd62b7b2df89900dee950570f5c73d40ac645c41",
+      "cleaned": "194d66b6760da90b7b88096cb2211e7445caa96a",
+      "subject": "Document research software, findings, and author review readiness",
+      "author_timestamp": "1795709246 -0500",
+      "committer_timestamp": "1795709246 -0500"
+    },
+    {
+      "original": "5d767254380ee1e7d7b05c043493cb7c5be70cae",
+      "cleaned": "78e49045b3eee27dd9e055aa568132f55b62a17f",
+      "subject": "Keep reproducibility inputs and exclude generated bulk outputs",
+      "author_timestamp": "1795710298 -0500",
+      "committer_timestamp": "1795710333 -0500"
+    }
+  ]
+}
