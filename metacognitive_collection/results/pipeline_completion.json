@@ -1,0 +1,70 @@
+{
+  "started_unix": 1795638863.7088294,
+  "stages": [
+    {
+      "stage": "rollouts",
+      "started_unix": 1795638863.7088366,
+      "status": "complete",
+      "completed_unix": 1795649386.736862,
+      "exit_code": 0
+    },
+    {
+      "stage": "same_history_probes",
+      "started_unix": 1795649386.740268,
+      "status": "complete",
+      "completed_unix": 1795649489.3345525,
+      "exit_code": 0
+    },
+    {
+      "stage": "extract",
+      "started_unix": 1795649489.3407478,
+      "status": "complete",
+      "completed_unix": 1795649569.4149613,
+      "exit_code": 0
+    },
+    {
+      "stage": "replay",
+      "started_unix": 1795649569.4230847,
+      "status": "complete",
+      "completed_unix": 1795651053.8930466,
+      "exit_code": 0
+    },
+    {
+      "stage": "statistics",
+      "started_unix": 1795651053.896756,
+      "status": "complete",
+      "completed_unix": 1795651062.2183423,
+      "exit_code": 0
+    },
+    {
+      "stage": "secondary_tables",
+      "started_unix": 1795651062.2221446,
+      "status": "complete",
+      "completed_unix": 1795651068.9758818,
+      "exit_code": 0
+    },
+    {
+      "stage": "traces",
+      "started_unix": 1795651068.982731,
+      "status": "complete",
+      "completed_unix": 1795651072.2768357,
+      "exit_code": 0
+    },
+    {
+      "stage": "figures",
+      "started_unix": 1795651072.2804718,
+      "status": "complete",
+      "completed_unix": 1795651083.5691488,
+      "exit_code": 0
+    },
+    {
+      "stage": "paper_tables",
+      "started_unix": 1795651083.5725694,
+      "status": "complete",
+      "completed_unix": 1795651084.4219418,
+      "exit_code": 0
+    }
+  ],
+  "completed_unix": 1795651084.4247918,
+  "status": "complete"
+}

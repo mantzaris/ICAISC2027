@@ -17,11 +17,12 @@ def main():
     lines += [r'\bottomrule',r'\end{tabular}']
     (paper/'table_primary.tex').write_text('\n'.join(lines)+'\n')
     effects=pd.read_csv(data/'confirmatory_effects.csv')
-    lines=[r'\begin{tabular}{lp{27mm}r}',r'\toprule',r'Contrast (first minus second) & Difference [99\% CI] & Holm $p$ \\',r'\midrule']
+    effect_labels={'attributed':'Attributed','aggregate':'Aggregate','proposed':'Reserve','feedback':'Feedback BED','bed_cost':'BED cost','bed_recent':'BED recent'}
+    lines=[r'\begin{tabular}{@{}lrrr@{}}',r'\toprule',r'Contrast & Difference & 99\% CI & Holm $p$ \\',r'\midrule']
     for _,row in effects.iterrows():
-        label=LABELS[row.method_a]+' -- '+LABELS[row.method_b]
+        label=effect_labels[row.method_a]+' -- '+effect_labels[row.method_b]
         p='<0.001' if row.holm_p<.001 else f'{row.holm_p:.3f}'
-        lines.append(f'{label} & {row.difference:+.3f} [{row.low:+.3f}, {row.high:+.3f}] & ${p}$'+r' \\')
+        lines.append(f'{label} & ${row.difference:+.4f}$ & $[{row.low:+.4f}, {row.high:+.4f}]$ & ${p}$'+r' \\')
     lines += [r'\bottomrule',r'\end{tabular}']
     (paper/'table_effects.tex').write_text('\n'.join(lines)+'\n')
     guards=pd.read_csv(data/'specificity_guards.csv')

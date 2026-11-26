@@ -1,0 +1,18 @@
+{
+  "scope": "Descriptive execution accounting; no new outcome test or selection.",
+  "episodes": 4032,
+  "decision_epochs": 277248,
+  "rollout_generations": 75072,
+  "invalid_rollout_generations": 1425,
+  "invalid_rollout_fraction": 0.018981777493606137,
+  "rollout_prompt_tokens": 85057252,
+  "rollout_output_tokens": 7845865,
+  "same_history_generations": 432,
+  "invalid_same_history_generations": 4,
+  "rollout_sampled_gross_gpu_joules": 1923215.0490741138,
+  "rollout_sampled_gross_gpu_kwh": 0.5342264025205872,
+  "rollout_telemetry_span_seconds": 10472.401587963104,
+  "rollout_sampled_mean_board_watts": 183.64603695914812,
+  "energy_excludes": "Model startup, separate probes, postprocessing, development, CPU and other hardware.",
+  "analysis_code_sha256": "52654ca48ae1787fa2f4b4fc14a4751b7df0319f1dbd48eb53e79285a1aa0879"
+}

@@ -15,3 +15,17 @@ Subsequent corrections, if required, must be listed here; scientific source and 
 - Approximately 21:49 UTC, before figure generation: the main method equation and diagram substitute the already-selected `gamma=0` directly. The general development option remains in the supplement. This is an algebraically identical presentation of the frozen method, with no implementation or inference change.
 
 - Approximately 21:53 UTC, before figure generation: include the aggregate-memory point in the compute-cost panel's legend. The six plotted methods and their data are unchanged.
+
+- Approximately 22:42 UTC, before figure generation: label the trace curve as the source-A attenuation factor, distinct from its age-dependent full likelihood power; align heatmap cell centers to the integer epochs of the overlaid curves. No values or selected traces change.
+
+- Approximately 23:05 UTC, before figure generation: leave gaps when a trace has no recorded feedback-weight update, instead of filling those fields with zero error/unit attenuation. Use the recorded beta in the attenuation display and label feasible but unissued options as waits when a fallback overrides selection. This corrects presentation of missing updates without changing records, trace selection, or metrics.
+
+- Approximately 23:37 UTC, after extraction and before the outcome tables are inspected: add a descriptive execution summary of existing token counts, invalid outputs, sampled GPU energy, and primary-arm gate activity. Reductions use CUDA. This accounting adds no outcome hypothesis, comparison, tuning, or selection and runs after the frozen analysis pipeline.
+
+- November 26, 2026, approximately 00:00--00:24 UTC, after completing the analysis: visual inspection found overlapping labels and automatic-layout collapse in several figures. Replaced those layouts with explicit panel positions, abbreviated labels, and exterior legends. Added an explicit residual color scale spanning its theoretical range 0--0.8. The method timing panel now displays the latest received record for each available source, then fills to six with the most recent remaining records, all from the same frozen world and epoch. World selection, decisions, curves, intervals, and numerical results are unchanged. The final plotting-code checksum is recorded in every figure manifest.
+
+- Approximately 00:23 UTC: add descriptive per-source request/wait means to the execution summary, completing the planned source-selection-frequency reporting. These CUDA reductions use the already-extracted episode counts and add no hypothesis test, tuning, or selective rerun.
+
+- Approximately 00:31 UTC: move the supplementary worst-case legend into empty plot space so that it does not cover the early probability trajectories. Data, selection, and analysis are unchanged.
+
+- Approximately 00:33 UTC: separate the confirmatory table's estimate and interval into columns, abbreviate method labels, and display four decimal places. The previous narrow cell wrapped interval bounds awkwardly. This changes typesetting only, reading the same frozen statistics.

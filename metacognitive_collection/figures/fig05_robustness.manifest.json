@@ -1,0 +1,25 @@
+{
+  "figure": "fig05_robustness",
+  "inputs": {
+    "stress_effects.csv": "b4ea53c4246e0dca44f0b9e99787e3eecf07e69150da3017252c88ab714b1ee3",
+    "repeated_exposures.csv": "7908d4d9ea28bdfa8a59d7f1fd0452d498c8c95b2d85cbc05f4b451150cfb2fd",
+    "stress_summary.csv": "ac60caa4d99150e503c126aeb0773cf69ae2bbd7012a2f1eacf72f121343d241",
+    "stress_corruption_summary.csv": "3a28a6fe227ee6933044f29a3a2cf94b4fc1cc31de71b8b72d7880a0792f6397"
+  },
+  "plot_code_sha256": "3ee74abee9793c04b437adeed56408fbcdf572c139cd1fcb4a01613364777c6e",
+  "source_run_ids": [
+    "eval_nominal",
+    "eval_budget_half",
+    "eval_budget_three_quarters",
+    "eval_missing",
+    "eval_dependence",
+    "eval_unseen",
+    "eval_unseen_explore",
+    "eval_combined",
+    "eval_repeated",
+    "eval_no_floor",
+    "eval_cadence_one"
+  ],
+  "implementation_commit": "e2a2a35b63544f894106156bb7361f8a274c2d73",
+  "uncertainty": "World bootstrap; 95% pointwise/descriptive unless explicitly marked otherwise; confirmatory table uses 99%."
+}

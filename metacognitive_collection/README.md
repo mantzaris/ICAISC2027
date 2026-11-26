@@ -2,7 +2,9 @@
 
 An ICAISC 2027 research project on whether a frozen generative agent can use its own committed forecast errors to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change.
 
-**Current status:** see [progress.md](progress.md). The manuscript is not a completed submission until the full evaluation, claim audit, figures, and PDF are present. Positive results are not assumed.
+**Completed research:** 4,032 GPU-run evaluation episodes, 277,248 decisions, 432 separate same-history probes, five main figures, two supplementary figures, and complete recorded-generation replay. The [claim audit](results/claim_audit.md) distinguishes supported findings from unresolved hypotheses. The feedback update has 15.2% lower mean corruption error than temporal BED, but its adjusted interval includes zero and its specificity guards fail. The study does not establish robust superiority over that comparator.
+
+Read the [anonymous paper](paper/main.pdf), [supplement](paper/supplement.pdf), or [actual decision example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.
 
 ## Study map
 
@@ -17,7 +19,8 @@ An ICAISC 2027 research project on whether a frozen generative agent can use its
 | `src/`, `tests/` | CUDA simulator, frozen-model interface, memory, acquisition, feedback, and scientific checks. |
 | `configs/`, `development/`, `runtime/` | Frozen schedule, all tuning results, dependency/model locks, and GPU runtime measurements. |
 | `results/`, `figures/data/` | Compact audit tables, paired intervals, mechanisms, and plotting data after completed runs. |
-| `figures/`, `paper/` | Five scientific figures and the anonymous Springer-format manuscript. |
+| `figures/`, `paper/` | Five main and two supplementary scientific figures; a 13-page anonymous Springer-format paper and six-page supplement. |
+| `artifacts/` | Validated review PDFs, named proof/source archive, compact reproducibility archive, full run-record archive, and SHA-256 checksums. |
 | `runs/` | Full compressed agent/evaluator records and source snapshots; intentionally outside Git. |
 
 The primary study compares thirteen methods on 42 worlds per regime. Separate component ablations and eleven stress conditions bring the declared total to 4,032 episodes and 277,248 decision epochs. The four regimes are stable, genuine state change, source drift, and false reports. All sensing budgets are hard constraints. This is a synthetic binary proxy, with no operational collection data or deployment claim.
@@ -34,10 +37,14 @@ python3.12 -m venv .venv
 .venv/bin/python -m runtime.prepare_reproduction
 .venv/bin/python -m pytest -q tests
 .venv/bin/python -u -m runtime.finish_suite
+.venv/bin/python -m analysis.execution_summary
 make -C paper
+python3 -m runtime.package_artifacts --with-records
 ```
 
 The original host used Ubuntu 24.04 and Python 3.12.3. `runtime/provision.sh` and `runtime/download_model.py` preserve the original development setup procedure; do not rerun them for a frozen reproduction, because they resolve the then-current model and record a new environment. `runtime/prepare_reproduction.py` instead downloads the exact committed model revision and leaves its metadata unchanged. `runtime/requirements.lock.txt` records the complete observed environment, including unrelated packages inherited from the Pod image; the smaller reproduction requirements list direct study dependencies. A compatible CUDA driver and a local LaTeX installation are also required.
+
+The preparation script records the actual reproduction host in `runtime/reproduction_host.json`, which is included in later artifact archives. The frozen model manifest remains the original reference metadata. Keep a fresh reproduction separate from the preserved original runs, especially when changing hardware.
 
 Do not regenerate the protocol to reproduce a published run: use its committed JSON and configurations. The suite refuses changed scientific source, schedule, or batch size. Existing completed episodes are skipped; incomplete attempts are preserved and rerun under their declared seeds. Never mix results from different source snapshots.
 
@@ -54,6 +61,7 @@ source runtime/env.sh
 .venv/bin/python -m analysis.select_traces
 .venv/bin/python -m analysis.plot_figures
 .venv/bin/python -m analysis.paper_tables
+.venv/bin/python -m analysis.execution_summary
 make -C paper
 ```
 
@@ -65,4 +73,4 @@ The LLM supplies candidate explanations, state forecasts, revisions linked to re
 
 The main endpoint, five confirmatory comparisons, ten specificity guards, secondary outcomes, and trace-selection rule are fixed in the local protocol. The repeated-cycle experiment retains memory and depletes resources; it is not an isolated learning-rate test. Stress conditions have only twelve corrupted worlds each. Generalized Bayes, adaptive forgetting, diagnostic information, and likelihood tempering are established ideas; novelty claims must refer to the tested combination and application evidence.
 
-No branches or remote pushes are created. Bulk weights, credentials, runtime caches, and raw runs are not committed. The pinned upstream BED-LLM files retain their MIT license. Manuscript authorship, affiliations, final disclosure, and conference submission remain the researcher's responsibility; the work product is an anonymous review package.
+All work remains on `main`, with no remote push. Bulk weights, credentials, runtime caches, raw runs, and large archives are excluded from Git; the full run-record archive is preserved locally. The pinned upstream BED-LLM files retain their MIT license. Named sources use Alexander V. Mantzaris as corresponding author and James H. Korris as coauthor, with the supplied affiliations and emails. Final author approval and conference submission remain with the researchers.

@@ -1,0 +1,18 @@
+{
+  "figure": "fig03_tradeoffs",
+  "inputs": {
+    "recovery.csv": "ea92e15e7e2c9183a5bc15db4cce4dd1ce107d2176e542a045b934a5d85f11e7",
+    "stress_corruption_summary.csv": "3a28a6fe227ee6933044f29a3a2cf94b4fc1cc31de71b8b72d7880a0792f6397",
+    "inference_tradeoffs.csv": "894edc2b6210eb72fa09f991c84edfa9c9954c44b8b4d9671eccfc50be5ec53b",
+    "diagnostic_usage.csv": "b739b6e1e108cd576ec8558d81b14424946e141e0bc7fb58a78358bcf3508c22"
+  },
+  "plot_code_sha256": "3ee74abee9793c04b437adeed56408fbcdf572c139cd1fcb4a01613364777c6e",
+  "source_run_ids": [
+    "eval_primary",
+    "eval_nominal",
+    "eval_budget_half",
+    "eval_budget_three_quarters"
+  ],
+  "implementation_commit": "e2a2a35b63544f894106156bb7361f8a274c2d73",
+  "uncertainty": "World bootstrap; 95% pointwise/descriptive unless explicitly marked otherwise; confirmatory table uses 99%."
+}

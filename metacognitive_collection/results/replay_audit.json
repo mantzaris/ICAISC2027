@@ -1,0 +1,10 @@
+{
+  "episodes": 4032,
+  "decisions": 277248,
+  "prompt_checks": 75072,
+  "invalid_outputs": 1425,
+  "max_numeric_difference": 0,
+  "scope": "All frozen evaluation episodes; recorded-generation replay, not LLM resampling.",
+  "elapsed_seconds": 1479.0501163005829,
+  "status": "passed"
+}

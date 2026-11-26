@@ -1,0 +1,12 @@
+{
+  "figure": "supp02_worst_case",
+  "inputs": {
+    "worst_effect_trace.json": "465f29c7080e1a781a498f49ea2bf417dd413fd93164411d73a159e1d50bd9d1"
+  },
+  "plot_code_sha256": "3ee74abee9793c04b437adeed56408fbcdf572c139cd1fcb4a01613364777c6e",
+  "source_run_ids": [
+    "eval_primary"
+  ],
+  "implementation_commit": "e2a2a35b63544f894106156bb7361f8a274c2d73",
+  "uncertainty": "World bootstrap; 95% pointwise/descriptive unless explicitly marked otherwise; confirmatory table uses 99%."
+}

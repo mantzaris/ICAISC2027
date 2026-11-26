@@ -24,6 +24,8 @@ def main():
     assert claims['generated_calls']==protocol['expected']['rollout_generations']
     assert replay['episodes']==claims['n_episodes'] and replay['decisions']==claims['n_steps']
     assert replay['status']=='passed' and completion['status']=='complete'
+    for name,d in json.loads((root/'results/checksums.json').read_text()).items():
+        assert digest(root/'results'/name)==d
     with gzip.open(root/'results/same_history_probes.jsonl.gz','rt') as stream:
         probes=[json.loads(line) for line in stream]
     expected_probes={(seed+100000*regime,offset,method)
@@ -37,6 +39,8 @@ def main():
     figures=['fig01_method','fig02_performance','fig03_tradeoffs','fig04_mechanism','fig05_robustness']
     for name in figures:
         manifest=json.loads((root/'figures'/f'{name}.manifest.json').read_text())
+        assert manifest['plot_code_sha256']==digest(root/'analysis/plot_figures.py')
+        assert manifest['implementation_commit']==protocol['implementation_commit']
         for extension in ('pdf','svg','png'): assert (root/'figures'/f'{name}.{extension}').stat().st_size>1000
         for name,d in manifest['inputs'].items(): assert digest(root/'figures/data'/name)==d
     review=root/'paper/main.pdf'
@@ -70,7 +74,7 @@ def main():
     shutil.copy2(stage/'main.pdf',output/'ICAISC2027_author_version.pdf')
     with zipfile.ZipFile(output/'ICAISC2027_submission_sources.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(stage.rglob('*')):
-            if p.is_file() and p.suffix in ('.tex','.bib','.bbl','.cls','.bst','.pdf','.txt'):
+            if p.is_file() and p.name!='DescriptionTexts.txt' and p.suffix in ('.tex','.bib','.bbl','.cls','.bst','.pdf','.txt'):
                 if p.suffix=='.pdf' and p.parent==stage: continue
                 archive.write(p,p.relative_to(stage))
     # Full compact reproducibility bundle. Bulk runs and weights stay separate.
@@ -80,7 +84,7 @@ def main():
             subdirs[:]=sorted(d for d in subdirs if d not in excluded)
             for name in sorted(files):
                 p=Path(directory)/name;relative=p.relative_to(root)
-                if p.suffix not in ('.pyc','.aux','.log','.out','.fls','.fdb_latexmk','.blg'):
+                if p.name!='DescriptionTexts.txt' and p.suffix not in ('.pyc','.aux','.log','.out','.fls','.fdb_latexmk','.blg'):
                     archive.write(p,Path(root.name)/relative)
     if args.with_records:
         audits=json.loads((root/'results/audit_manifest.json').read_text())

@@ -1,0 +1,50 @@
+\subsection{Confirmatory Comparisons and Specificity}
+Feedback BED has mean corruption Brier 0.0788, versus 0.0929 for BED recent and 0.1133 for BED cost. The 15.2\% point reduction against BED recent is promising, but its adjusted difference interval includes zero (Table~\ref{tab:effects}). Neither comparison establishes confirmatory superiority. Against BED recent, the stable and genuine-change losses are $+0.0046$ and $+0.0181$, with upper bounds 0.0303 and 0.0435. Both exceed the 0.02 guard. This is failure to establish noninferiority, rather than proof of harm of that magnitude.
+
+Attributed memory improves on aggregate memory by only 5.2\% at the point estimate; its relative 99\% interval is $[-14.8\%,21.8\%]$, so the 15\% target is unsupported. The reserve controller increases corruption error by 0.0503 against attributed joint. Feedback BED clearly improves on reserve by 0.1652 and passes both specificity guards against it. That result does not establish an advantage over the stronger temporal comparator.
+
+\begin{table}[t]
+\centering\caption{Confirmatory corruption effects: 84 paired worlds, first minus second. Negative differences favor the first method.}
+\label{tab:effects}
+\small\input{table_effects.tex}
+\end{table}
+
+Figure~\ref{fig:performance} separates faults from genuine changes. The complete thirteen-arm table is in the supplement. In particular, BED soft without likelihood-age discounting achieves the lowest corruption mean, 0.0220, but its genuine-change error is 0.645, compared with 0.192 for BED recent and 0.210 for feedback BED. Fixed probing obtains 0.200 on corruption. The strong static-history result illustrates why corruption error alone cannot establish adaptation.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{fig02_performance.pdf}
+\caption{Event-aligned world-state error under corruption, genuine change, and stable operation. Curves average 42 worlds per method and regime; bands are pointwise 95\% world-bootstrap intervals. The shaded first 24 post-event epochs define the primary endpoint. Stable worlds use a pseudo-boundary. Complete results for all thirteen methods accompany the paper.}
+\label{fig:performance}
+\end{figure}
+
+\subsection{Recovery, Collection, and Mechanisms}
+Feedback BED and BED recent both spend all 96 energy units in every primary corrupted world, using 3.27 and 3.26 independent checks per episode. Their first post-event check delays, capped at 35 when absent, average 29.19 and 29.83. Thus many checks precede the fault. Reserve spends 83.94 units and requests no independent check in any primary regime. Its mean gate is 0.100057 and exceeds the floor by more than $10^{-4}$ in only 0.72\% of primary epochs: the intended reserve becomes persistent withholding.
+
+Lower early error does not imply sustained recovery (Fig.~\ref{fig:tradeoffs}). At follow-up end, 85.7\% of feedback BED worlds and 86.9\% of BED recent worlds have not achieved final sustained recovery; BED cost's fraction is 56.0\%. The first-24-epoch advantage therefore cannot be described as reliable long-horizon recovery. Spending landmarks retain nonreaching episodes in the companion tables. Allocated generation time is essentially matched: 1.928 seconds per corrupted episode for both feedback and recent BED, under shared batching.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{fig03_tradeoffs.pdf}
+\caption{Recovery and resource tradeoffs. A: final sustained recovery across 84 corrupted worlds per method, retaining nonrecoveries. B: sensing-budget scales on twelve corrupted worlds each, with active cap four. C: allocated generation-batch wall time and error; this is not standalone deployment latency. D: whole-episode diagnostic counts and first post-event request delays, with absent checks assigned delay 35. Intervals are descriptive 95\%.}
+\label{fig:tradeoffs}
+\end{figure}
+
+The component results do not isolate a reliable feedback mechanism (Fig.~\ref{fig:mechanism}). Removing source attenuation, common-error centering, or correct residual links gives exploratory intervals that all include zero. Same-history probes also show little evidence that correct ledger attribution improves prediction: attributed minus aggregate Brier is $+0.0029$ with 95\% interval $[-0.0103,0.0159]$. Aggregate and shuffled formats change the attributed action in 5.6\% and 3.5\% of histories, respectively.
+
+The selected illustration is world 230034. At epoch 39, C has the highest hypothetical score, 0.337, but its latest sample C:300 has already been requested. A is selected at 0.274; feasible B and D score 0.210 and 0.175. The trace explains the executed rule, even while the method continues sampling the affected source. The supplement includes the prospectively selected worst-effect case.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{fig04_mechanism.pdf}
+\caption{Mechanism comparisons and an auditable decision. A: paired differences with descriptive 95\% intervals; blue uses 84 primary worlds and orange uses 24 ablation worlds. FB denotes feedback BED and Attr. denotes attributed joint. B--D: the selected median-effect fast-source-A drift case. Colors show source errors; curves show common error and A's attenuation factor. The action raster runs A--D from top to bottom. Feasibility overrides hypothetical scores.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{Stress Tests and Execution Audit}
+The stress results limit transfer claims (Fig.~\ref{fig:robustness}). With two sources failing outside the single-fault vocabulary, feedback BED's error rises to 0.268, versus 0.286 for BED recent and 0.142 for BED cost. Shared 5\% exploration gives feedback error 0.264, without a clear rescue. Its unresolved mass remains only 0.084 without exploration despite the omitted fault family. Across five exposures, its mean error rises from 0.053 to 0.226; BED recent rises from 0.073 to 0.230. These trajectories include memory carryover and budget depletion, so they do not isolate an adaptation rate. The small stress samples and exploratory intervals do not establish broad robustness.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{fig05_robustness.pdf}
+\caption{Exploratory robustness tests. A: differences from BED recent on twelve corrupted worlds per setting; asterisks mark descriptive 95\% intervals excluding zero. B: five exposures with memory carryover and resource depletion. C: fault-cause mass at least 0.5 in healthy worlds; solid denotes stable operation and dashed denotes genuine change. D: two-source faults with and without shared 5\% exploration. All intervals are descriptive 95\%; these small stress tests do not establish broad robustness.}
+\label{fig:robustness}
+\end{figure}
+
+All 4,032 episodes and 277,248 decisions pass recorded-generation replay, including all 75,072 prompt checks; the largest recomputed trace difference is zero. Invalid responses number 1,425 (1.90\%) in rollouts and four in 432 separate probes. The primary feedback and recent BED arms have failure rates 4.09\% and 3.24\%; all remain included. Sampled gross GPU energy for rollout tasks is 0.534\,kWh, excluding startup, probes, development, postprocessing, and other hardware. No model weights are updated.

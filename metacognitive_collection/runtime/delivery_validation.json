@@ -1,0 +1,32 @@
+{
+  "validated_utc": "2026-11-26T00:35:30.677046+00:00",
+  "scope": "Final local delivery checks; scientific evaluation remains frozen.",
+  "anonymous_main_pages": 13,
+  "anonymous_supplement_pages": 6,
+  "named_main_pages": 13,
+  "main_figures": 5,
+  "supplementary_figures": 2,
+  "all_seven_figure_manifests_match_current_plot_code_and_data": true,
+  "anonymous_pdfs_contain_no_author_names_or_emails": true,
+  "named_pdf_contains_both_supplied_names_and_emails": true,
+  "all_pdf_fonts_embedded_and_scalable": true,
+  "latex_overfull_boxes_or_undefined_references": false,
+  "main_and_supplement_pages_visually_inspected": true,
+  "fresh_submission_zip_build": "passed with latexmk; both names and emails verified",
+  "submission_zip_entries": 25,
+  "archive_crc_and_sha256_checks": "passed",
+  "run_archive_files": 17261,
+  "run_archive_exact_local_coverage": true,
+  "recorded_replay": {
+    "episodes": 4032,
+    "decisions": 277248,
+    "prompt_checks": 75072,
+    "max_numeric_difference": 0
+  },
+  "no_new_scientific_experiments_after_frozen_analysis": true,
+  "not_performed": [
+    "conference submission",
+    "remote Git push",
+    "fresh model-generation reproducibility on a second host"
+  ]
+}

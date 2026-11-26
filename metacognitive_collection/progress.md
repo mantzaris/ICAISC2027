@@ -1,16 +1,17 @@
-# Research execution status
+# Completed research status
 
-Status: full held-out evaluation running on the Runpod GPU, started November 25, 2026, 20:34 UTC. Protocol freeze commit: `190c55b`; scientific implementation: `e2a2a35`.
+The frozen research evaluation and all analysis stages completed on November 25, 2026 (UTC); figures, manuscript, and submission packaging were finalized on November 26 UTC. Protocol freeze commit: `190c55b`; scientific implementation: `e2a2a35`. The scientific source checksum remains identical to the freeze.
 
-- Connected to the authorized Runpod RTX PRO 4500 Blackwell; frozen Qwen3-8B inference, simulation, acquisition, and statistics use CUDA.
-- Completed the 768-episode corrected development suite; retained all earlier failures and source snapshots.
-- Identified a nearly inactive reserve alarm and a stronger temporal BED comparator. The final declared 288-episode sweep selected source attenuation beta=6 and additional shortening gamma=0 before any evaluation world was opened.
-- Passed 26 scientific checks. Fixed and smoke-tested GPU power logging; development energy from earlier missing telemetry is unavailable.
-- Prepared the expanded prospective protocol: 4,032 episodes, 277,248 decision epochs, five confirmatory contrasts, eleven stress settings, and 432 same-history probes.
-- Implemented complete-run extraction, paired CUDA statistics, every-decision replay, trace selection, and five multi-panel figure scripts. These have not yet produced held-out results.
-- Author details have been supplied for the named source package; the review PDF will remain anonymous.
-- All 2,184 primary-comparison episodes completed by 21:55 UTC. The separate component-ablation run is underway; the eleven stress conditions follow. No held-out summary analysis has yet run.
-- Manuscript methods, literature, and protocol are drafted. Results, conclusions, final figures, and submission PDF await completed experiments and verification.
-- Anonymous/named title-page and mathematical layout checks pass with embedded scalable fonts. Reproduction setup preserves the frozen model revision; the packaging script checks exact study/probe coverage and builds the named source proof.
+- Used the authorized Runpod RTX PRO 4500 Blackwell with frozen Qwen3-8B BF16. Inference, simulation, acquisition, metrics, and bootstrap reductions used CUDA, without CPU weight offload or model retraining.
+- Retained development failures, the corrected 768-episode development suite, and the 288-episode feedback sweep. All parameter selection preceded held-out evaluation.
+- Passed 26 scientific checks before evaluation. Completed 2,184 primary episodes, 528 ablation episodes, and 1,320 episodes across eleven stress conditions: 4,032 episodes and 277,248 decisions in total.
+- Completed 75,072 rollout generations and 432 additional same-history probes. Invalid responses remain in the analysis under the frozen fallback rule.
+- Replayed every decision and checked every rollout prompt against the saved generations. Maximum recomputed numeric difference was zero. This verifies recorded execution, not identical fresh language-model sampling.
+- Completed the prespecified paired analyses, specificity guards, component comparisons, stress tests, resource accounting, and trace selection. The [claim audit](results/claim_audit.md) reports mixed and negative findings without changing the hypotheses after evaluation.
+- Produced five main figures and two supplementary figures, each with PDF/SVG/PNG versions, plotting data, source-run identifiers, and checksum manifests.
+- Wrote the 13-page anonymous main paper and six-page supplement, with new domain-specific equations, prior-method comparisons, actual results, failures, and limitations. The named sources contain the supplied author details.
+- Preserved full compressed run records locally, including development history. Packaging validates source/data hashes, complete coverage, figure inputs, PDF anonymity, and named-source compilation.
 
-Everything is in this directory. Work stays on `main`; nothing is pushed.
+The main conclusion is bounded: feedback tempering improves substantially over the failed reserve controller, but its incremental benefit over temporal BED is uncertain and sustained recovery is poor. The reusable output is the controlled benchmark, explicit evidence update, and reproducible decision audit, rather than an established operational collection system.
+
+Everything is in this directory. Changes are committed only on `main`; no push or conference submission is performed.

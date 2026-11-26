@@ -1,0 +1,12 @@
+{
+  "figure": "fig02_performance",
+  "inputs": {
+    "primary_trajectories.csv": "85ef2c1a76fb2ce5a7387bd381eb9b7d4b869ebd64cfc31384a60092cfb8f008"
+  },
+  "plot_code_sha256": "3ee74abee9793c04b437adeed56408fbcdf572c139cd1fcb4a01613364777c6e",
+  "source_run_ids": [
+    "eval_primary"
+  ],
+  "implementation_commit": "e2a2a35b63544f894106156bb7361f8a274c2d73",
+  "uncertainty": "World bootstrap; 95% pointwise/descriptive unless explicitly marked otherwise; confirmatory table uses 99%."
+}

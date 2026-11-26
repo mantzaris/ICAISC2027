@@ -1,6 +1,6 @@
 # ICAISC 2027 submission files
 
-The packaging command produces the files below only after the experiment counts, source hash, replay audit, figure inputs, and PDF anonymity checks pass. Until then, missing files are intentional; temporary layout checks under `.runtime/` are not submission artifacts.
+The completed package contains the files below. Packaging checks experiment counts, the frozen scientific-source hash, replay, figure inputs, and PDF anonymity, and compiles the named sources. Temporary layout checks under `.runtime/` are not submission artifacts.
 
 | File under `../artifacts/` | Intended use |
 | --- | --- |
@@ -15,6 +15,8 @@ The packaging command produces the files below only after the experiment counts,
 The [official conference instructions](https://icaisc.eu/) specify an anonymized PDF accompanied by nonanonymized source files, and currently list December 22, 2026 as the paper deadline. The named source archive follows that instruction. The reproducibility archive contains author metadata and is not an anonymous review attachment. No files are uploaded to the conference by this workflow.
 
 The named sources use Alexander V. Mantzaris as corresponding author, followed by James H. Korris. Affiliations and emails come from the supplied author details in `authors.json`. The main working source defaults to anonymous mode. The source archive defaults to named mode and includes instructions for switching it.
+
+The anonymous main paper has 13 pages, including references, and five main figures. The supplement has six pages and two further figures. The conference asks for papers preferably around twelve pages; the public instructions do not state a strict twelve-page cap. The results retain the unsuccessful hypotheses and do not claim established superiority over the temporal BED comparator.
 
 From the study directory, after the completed analysis:
 
