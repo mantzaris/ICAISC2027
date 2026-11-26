@@ -1,0 +1,38 @@
+\subsection{Shared Generative Interface and Temporal BED}
+Frozen Qwen3-8B~\cite{qwen} generates the current state probability and fourteen conditional state/cause weights every four decision epochs. Causes are nominal operation, genuine change, faults in sources A--D, and an unresolved explanation. The same model separately elicits a fixed table of 336 counterfactual binary-report probabilities across four sources, two states, seven causes, and six age bins. No model weights are updated. Raw history is the union of the latest sixteen received records and four nonmissing records per source; pending requests, acquisition times, and past committed forecasts remain distinct from measurements.
+
+Our BED-LLM adaptations~\cite{bedllm} enumerate available sensors in place of generated questions. Temporal BED uses positive-support generated candidates and age-tempered history likelihoods with a four-epoch half-life. Feedback BED additionally attenuates evidence from sources with excess error relative to the median error of sources A--C. The original study selected this update during development. Both are rerun concurrently on fresh follow-up worlds. Soft BED without age discounting and fixed probing provide additional synthetic references. These are domain adaptations, not reproductions of published BED-LLM benchmark scores; the original artifact checks the mutual-information calculation against upstream code.
+
+All policies use full expected information gain, subtracting conditional outcome entropy. For a hypothesis $h$ with decision distribution $\widetilde b_t$, the shared cost-aware score is
+\begin{equation}
+S_t(a)=\frac{\mathcal H_t(Y_a)-\E_{h\sim\widetilde b_t}\mathcal H_t(Y_a\mid h)}
+{1+e_a/R_t^E+b_a/R_t^B+m_a/R_t^A+\delta_a/(T-t)}.\label{eq:sharedscore}
+\end{equation}
+Energy, bandwidth, and active costs are $(e_a,b_a,m_a)$; $\delta_a$ is arrival delay. Feasibility enforces separate hard caps, availability, no duplicate source/acquisition pairs, and arrival before the horizon. An empty feasible set or no positive gain causes waiting. A $0.02$ support mixture prevents exact point masses from eliminating every gain; it is applied once to the base belief, without compounding. Invalid or truncated generations retain the last valid base belief and cause a logged wait. They remain in every endpoint.
+
+\subsection{Approach 1: Paced Collection with Evidence Retention}
+Forecast feedback cannot repair a decision after all sensing resources are spent. Let $B_j$ and $R_{j,t}$ be initial and remaining energy/bandwidth, $C_{j,t}=B_j-R_{j,t}$, $K_0,K_t$ the initial and remaining verification allowances, and $c_{D,j}$ the cost of source D. We modify the feasible set by
+\begin{align}
+C_{j,t}+c_{a,j}&\le B_j\min\{(t+1)/T,1\}+c_{D,j},\label{eq:pace}\\
+R_{j,t}-c_{a,j}&\ge K_t c_{D,j}\qquad(a\ne D),\label{eq:reserve2}\\
+k_t^{\rm released}&=\min\{K_0,\lfloor K_0(t+1)/T+1/2\rfloor\}.\label{eq:release}
+\end{align}
+Thus one verification request supplies burst credit, and routine requests preserve resources for the remaining checks. If fewer checks have been issued than released, the controller issues D when feasible and otherwise waits for sufficient credit. With four checks and 64 epochs, releases occur at epochs 7, 23, 39, and 55, independently of the hidden event. Otherwise it maximizes Eq.~\eqref{eq:sharedscore} within the paced feasible set. The rule is a heuristic resource schedule; it inherits no online-allocation regret guarantee~\cite{pacing}.
+
+Paced collection retains Feedback BED's numerical update when new nonmissing evidence arrives. When none arrives, its base belief obeys $b_t=b_{t-1}$ even if another generated response is available. This avoids aging the same evidence repeatedly toward ignorance during a collection pause. It also delays adaptation to an unobserved real change, a trade-off measured explicitly. Controls separately remove pacing and retention. Source D is only a costly verification opportunity; real sound measurements need not be independent or correct.
+
+\subsection{Approach 2: Generative Temporal Explanations}
+The second approach uses the same pacing and retention rules, but replaces likelihood aging with explicit temporal alternatives. The LLM's state/cause weights $G_t$ seed a finite scaffold of nominal, genuine-change, one-source-fault, two-source-fault, and unresolved explanations. Each structured hypothesis $h$ specifies current state, cause, affected-source mask, hypothetical change epoch, and fault strength. Possible epochs span the preceding 32 epochs; strengths are $0.5$ and $1$. A state change flips the pre-change state for all ordinary sources, accounting for their public response lag. A fault modifies only its specified sources after the hypothetical time. Two-source explanations share the generated unresolved category. At most 1,390 hypotheses are evaluated; no true event time or faulty-source label enters the agent.
+
+For category $g(h)$ and its number of expansions $N_{g(h)}$, define the new domain-specific update
+\begin{equation}
+\pi_t(h)\propto
+\frac{\big[(1-\epsilon_G)G_t(g(h))+\epsilon_G/14\big]^{\eta}}{N_{g(h)}}
+\prod_{i\in D_t^{(32)}}\overline L_\theta(y_i\mid h,s_i,\tau_i),
+\quad\epsilon_G=0.2,\quad\eta=0.25.\label{eq:segment}
+\end{equation}
+Here $D_t^{(32)}$ contains retained nonmissing reports no older than 32 epochs. Generated nominal and same-source-fault likelihoods form each time-indexed response model; their probabilities are clipped to $[0.02,0.98]$. Partial faults interpolate those two probabilities. Category-size normalization prevents a family gaining prior mass merely by having more hypothetical change times. New evidence triggers rebuilding; otherwise the full hypothesis distribution is retained. State probabilities sum over hypotheses, and acquisition evaluates mutual information over the full family using Eq.~\eqref{eq:sharedscore} with a category-balanced support mixture.
+
+Equation~\eqref{eq:segment} combines generated proposals with temporal likelihoods, building on generative experimental design and changepoint inference~\cite{bedllm,bocpd,activechange}. It is not the exact run-length recursion of Bayesian online changepoint detection. Because generated proposals and likelihood products use overlapping evidence, this is a heuristic generalized update, not a calibrated Bayesian posterior. Tempering and clipping do not establish the robustness guarantees of~\cite{robustchange}. Controls remove generated proposal weights ($\eta=0$), two-source support, temporal segmentation, or pacing. The uniform-proposal control still uses LLM-elicited response probabilities.
+
+Records preserve prompts, generated text, retained evidence, forecasts committed before arrivals, hypothesis weights, scores, feasible and nondominated alternatives, executed actions, and constraint overrides. Replay checks the implemented decisions from recorded generations; generated revision prose is not treated as a faithful account of hidden reasoning.

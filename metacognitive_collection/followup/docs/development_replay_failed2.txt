@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/ICAISC2027/metacognitive_collection/followup/replay.py", line 106, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/workspace/ICAISC2027/metacognitive_collection/followup/replay.py", line 82, in main
+    totals['max_numeric_difference']=max(totals['max_numeric_difference'],close(value,old['trace'][key],f'{path.parent.name}:{e.epoch}:{key}'))
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ICAISC2027/metacognitive_collection/followup/replay.py", line 25, in close
+    if delta>tolerance: raise AssertionError(f'{label}: {delta}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: drift_280000_segmented:34:world_gain: 2.384185791015625e-06

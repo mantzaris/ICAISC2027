@@ -1,4 +1,5 @@
 # Preserve generated CSV bytes: their CRLF endings are part of audit hashes.
-figures/data/*.csv -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol
 # Matplotlib emits legal trailing spaces inside SVG paths; retain its output.
 figures/*.svg -text -whitespace
+followup/figures/*.svg -text -whitespace

@@ -1,0 +1,14 @@
+# Follow-up development record
+
+The original study was completed before this follow-up was proposed. Both new approaches and the real-data extension were designed in response to its failures; follow-up evidence will use fresh evaluation worlds and held-out recording dates.
+
+- November 26, 2026, before development evaluation: seven CUDA checks initially passed, including old-baseline replay, budget protection, evidence retention, proposal ablation, temporal-change discrimination, real split separation, and information-boundary inspection. A repeat exposed a 5.6e-9 FP32 scatter-reduction difference in the uniform-proposal check. The check now permits 1e-7 absolute roundoff; original-baseline replay uses the existing 2e-6 audit tolerance. No method changed to fit this check.
+- The 32-episode synthetic smoke run completed with the initial implementation. Before the larger development run, corrected the descriptive natural-transition counter to sample the synthetic state at decision epochs rather than native ticks. This affects only that metadata field, not any prediction, collection decision, or loss. Its older smoke snapshot remains retained.
+- Real-data source thresholds were fixed before inspecting conditional calibration counts. The first recorded date contains both occupancy states; later windows are selected from timestamps alone. The raw file contains seven dates despite the repository narrative saying four collection days. The actual chronology, license, hashes, and split are documented.
+
+- All 556 development episodes completed with the initial policy parameters unchanged. Development favors the segment mixture on corruption and native occupancy, while early genuine-change error remains a concern; the pacing-only approach is mixed. These are development observations, not held-out claims, and do not relax the planned success criteria.
+- Development replay found a 2.38e-6 nats difference in a segmented information score (world 280000, epoch 34), consistent with the already observed FP32 atomic reduction roundoff. Before evaluation, set a fixed 1e-5 absolute tolerance for numerical replay; action identity and prompt hashes still require exact matches. After verifying each recomputed forecast array, replay feeds the exact originally committed decimals into subsequent history, avoiding a changed prompt string from harmless roundoff. No policy, model, parameter, prediction, or recorded decision was changed. Failed replay logs are retained.
+
+- Full development replay then passed all 556 episodes, 35,584 decisions, and 8,896 prompt checks. Every action matched exactly; maximum trace difference was 6.9588422775268555e-6. The 202 invalid generations remain included. All seven CUDA scientific checks passed. The initial method settings are retained without an outcome-driven parameter search.
+
+No follow-up held-out outcome has been opened at this stage. The final local freeze follows these checks.

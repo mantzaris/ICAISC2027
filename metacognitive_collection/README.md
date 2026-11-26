@@ -2,6 +2,8 @@
 
 An ICAISC 2027 research project on whether a frozen generative agent can use its own committed forecast errors to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change.
 
+**Follow-up in progress:** [two new approaches](followup/research_plan.md) add paced evidence retention and temporal change/fault explanations, with both fresh synthetic worlds and [real occupancy measurements](followup/data/README.md). Development is complete; the separate held-out evaluation follows its own protocol freeze. Original code and results remain preserved.
+
 **Completed research:** 4,032 GPU-run evaluation episodes, 277,248 decisions, 432 separate same-history probes, five main figures, two supplementary figures, and complete recorded-generation replay. The [claim audit](results/claim_audit.md) distinguishes supported findings from unresolved hypotheses. The feedback update has 15.2% lower mean corruption error than temporal BED, but its adjusted interval includes zero and its specificity guards fail. The study does not establish robust superiority over that comparator.
 
 Read the [anonymous paper](paper/main.pdf), [supplement](paper/supplement.pdf), or [actual decision example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.

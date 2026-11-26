@@ -1,0 +1,106 @@
+{
+  "calibration_date": "2017/12/22",
+  "calibration_rows": 1462,
+  "encoding": {
+    "A": {
+      "columns": [
+        "S6_PIR",
+        "S7_PIR"
+      ],
+      "reduction": "maximum",
+      "threshold": 0.5,
+      "unit": "binary motion"
+    },
+    "B": {
+      "columns": [
+        "S5_CO2"
+      ],
+      "reduction": "maximum",
+      "threshold": 500.0,
+      "unit": "ppm"
+    },
+    "C": {
+      "columns": [
+        "S1_Light",
+        "S2_Light",
+        "S3_Light",
+        "S4_Light"
+      ],
+      "reduction": "maximum",
+      "threshold": 100.0,
+      "unit": "lux"
+    },
+    "D": {
+      "columns": [
+        "S1_Sound",
+        "S2_Sound",
+        "S3_Sound",
+        "S4_Sound"
+      ],
+      "reduction": "maximum",
+      "threshold": 0.1,
+      "unit": "volts"
+    }
+  },
+  "conditional_counts": [
+    {
+      "source": "A",
+      "state": 0,
+      "n": 637,
+      "ones": 4,
+      "smoothed_rate": 0.007824726402759552
+    },
+    {
+      "source": "A",
+      "state": 1,
+      "n": 825,
+      "ones": 567,
+      "smoothed_rate": 0.686819851398468
+    },
+    {
+      "source": "B",
+      "state": 0,
+      "n": 637,
+      "ones": 408,
+      "smoothed_rate": 0.6400625705718994
+    },
+    {
+      "source": "B",
+      "state": 1,
+      "n": 825,
+      "ones": 724,
+      "smoothed_rate": 0.8766626119613647
+    },
+    {
+      "source": "C",
+      "state": 0,
+      "n": 637,
+      "ones": 3,
+      "smoothed_rate": 0.006259780842810869
+    },
+    {
+      "source": "C",
+      "state": 1,
+      "n": 825,
+      "ones": 824,
+      "smoothed_rate": 0.9975816011428833
+    },
+    {
+      "source": "D",
+      "state": 0,
+      "n": 637,
+      "ones": 22,
+      "smoothed_rate": 0.03599373996257782
+    },
+    {
+      "source": "D",
+      "state": 1,
+      "n": 825,
+      "ones": 727,
+      "smoothed_rate": 0.8802902102470398
+    }
+  ],
+  "rule": "Fixed physical thresholds declared before viewing conditional counts; no fitted classifier.",
+  "target": "Room_Occupancy_Count > 0",
+  "statistical_device": "CUDA"
+}

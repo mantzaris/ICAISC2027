@@ -43,6 +43,27 @@ def main():
         assert manifest['implementation_commit']==protocol['implementation_commit']
         for extension in ('pdf','svg','png'): assert (root/'figures'/f'{name}.{extension}').stat().st_size>1000
         for name,d in manifest['inputs'].items(): assert digest(root/'figures/data'/name)==d
+    followup=root/'followup'
+    if (followup/'protocol.json').exists():
+        fp=json.loads((followup/'protocol.json').read_text())
+        fc=json.loads((followup/'results/evaluation/claims.json').read_text())
+        fr=json.loads((followup/'results/replay.json').read_text())
+        done=json.loads((followup/'results/pipeline_completion.json').read_text())
+        assert done['status']=='complete' and fr['status']=='passed'
+        for key in ('episodes','decisions','generations'): assert fc[key]==fp['expected'][key]
+        for key in ('episodes','decisions'): assert fr[key]==fc[key]
+        assert fr['prompt_checks']==fc['generations']
+        assert fr['invalid_outputs']==fc['invalid_generations']
+        for relative,d in {**fp['code_hashes'],**fp['analysis_hashes'],**fp['resource_sha256']}.items():
+            assert digest(root/relative)==d,relative
+        for name,d in json.loads((followup/'results/evaluation/checksums.json').read_text()).items():
+            assert digest(followup/'results/evaluation'/name)==d
+        for name in ('followup01_method','followup02_synthetic','followup03_real','followup04_robustness','followup05_traces','followup_supp01_real_worst'):
+            manifest=json.loads((followup/'figures'/f'{name}.manifest.json').read_text())
+            assert manifest['plot_code_sha256']==digest(followup/'plot_figures.py')
+            assert manifest['protocol_sha256']==digest(followup/'protocol.json')
+            for extension in ('pdf','svg','png'): assert (followup/'figures'/f'{name}.{extension}').stat().st_size>1000
+            for name,d in manifest['inputs'].items(): assert digest(followup/'figures/data'/name)==d
     review=root/'paper/main.pdf'
     text=subprocess.check_output(['pdftotext',str(review),'-'],text=True)
     authors=json.loads((root/'paper/authors.json').read_text())
@@ -61,12 +82,14 @@ def main():
     for pattern in ('*.tex','*.bib','*.bbl'):
         for p in (root/'paper').glob(pattern):
             if p.suffix=='.tex':
-                (stage/p.name).write_text(p.read_text().replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}'))
+                (stage/p.name).write_text(p.read_text().replace('../followup/figures/','figures/').replace('../figures/','figures/').replace('{template/splncs04}','{splncs04}'))
             else: shutil.copy2(p,stage/p.name)
     main_tex=(stage/'main.tex').read_text().replace('\\anonymoustrue','\\anonymousfalse').replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}')
     (stage/'main.tex').write_text(main_tex)
     for name in ('llncs.cls','splncs04.bst'): shutil.copy2(root/'paper/template'/name,stage/name)
     for path in (root/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
+    if (followup/'figures').exists():
+        for path in (followup/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
     (stage/'README.txt').write_text('ICAISC 2027 submission sources. Compile main.tex with latexmk -pdf.\nThe default sources contain author details. Replace the anonymousfalse switch with anonymoustrue in main.tex for review.\nThe separately supplied review PDF is anonymous.\n')
     subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=stage,check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     named_text=subprocess.check_output(['pdftotext',str(stage/'main.pdf'),'-'],text=True)
@@ -92,6 +115,12 @@ def main():
             for relative,d in run['file_sha256'].items(): assert digest(root/relative)==d
         with tarfile.open(output/'ICAISC2027_run_records.tar.gz','w:gz',compresslevel=3) as archive:
             archive.add(root/'runs',arcname=Path(root.name)/'runs')
+        if (followup/'protocol.json').exists():
+            audits=json.loads((followup/'results/evaluation/audit.json').read_text())
+            for run in audits:
+                for relative,d in run['sha256'].items(): assert digest(root/relative)==d,relative
+            with tarfile.open(output/'ICAISC2027_followup_run_records.tar.gz','w:gz',compresslevel=3) as archive:
+                archive.add(followup/'runs',arcname=Path(root.name)/'followup/runs')
     checks={p.name:digest(p) for p in output.iterdir() if p.is_file() and p.name!='checksums.json'}
     (output/'checksums.json').write_text(json.dumps(checks,indent=2)+'\n')
     print(json.dumps({'status':'validated and packaged','artifacts':checks},indent=2))

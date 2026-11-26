@@ -1,4 +1,6 @@
-# Completed research status
+# Research status
+
+The [follow-up](followup/README.md) adds two approaches and a chronological real-data evaluation after the first study. Its 556 development episodes have completed; development replay and a separate prospective freeze precede the new held-out runs. The completed first-study record below remains unchanged in substance.
 
 The frozen research evaluation and all analysis stages completed on November 25, 2026 (UTC); figures, manuscript, and submission packaging were finalized on November 26 UTC. Protocol freeze commit: `190c55b`; scientific implementation: `e2a2a35`. The scientific source checksum remains identical to the freeze.
 

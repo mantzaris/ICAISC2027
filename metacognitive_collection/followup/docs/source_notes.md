@@ -1,0 +1,12 @@
+# Primary-source context for the follow-up
+
+Checked November 26, 2026. These sources establish prior methods and dataset provenance, not empirical support for the new controller.
+
+- Adams and MacKay (2007), *Bayesian Online Changepoint Detection*, [arXiv:0710.3742](https://arxiv.org/abs/0710.3742). Run-length inference motivates explicit time alternatives. Our bounded segment enumeration does not implement the paper's exact recursion.
+- Gundersen, Cai, Zhou, Engelhardt, and Adams (2021), *Active multi-fidelity Bayesian online changepoint detection*, UAI, PMLR 161:1916–1926, [publisher record](https://proceedings.mlr.press/v161/gundersen21a.html). Information-driven selection of measurement fidelity already links collection cost with uncertainty about change. We claim neither that general idea nor a reproduction of its published experiments.
+- Balseiro, Lu, and Mirrokni (2020), *Dual Mirror Descent for Online Allocation Problems*, ICML, PMLR 119:613–628, [publisher record](https://proceedings.mlr.press/v119/balseiro20a.html). Prior online allocation work supplies regret guarantees under its assumptions. Our explicit spending ceiling and check-release rule are simpler heuristics and inherit no such guarantee.
+- Altamirano, Briol, and Knoblauch (2023), *Robust and Scalable Bayesian Online Changepoint Detection*, ICML, PMLR 202:642–663, [publisher record](https://proceedings.mlr.press/v202/altamirano23a.html). Their generalized-Bayes method provides theoretical robustness. A tempered generated proposal and clipped probabilities do not establish equivalent robustness.
+- Singh and Chaudhari (2018), *Room Occupancy Estimation*, [UCI DOI](https://doi.org/10.24432/C5P605), CC BY 4.0. We retain the downloaded archive and CSV with hashes. The CSV's actual seven-date chronology controls the split, despite the repository description mentioning four days.
+- [ICAISC 2027 instructions](https://icaisc.eu/): anonymous review PDF with named sources; full papers preferably around twelve pages; submission deadline December 22, 2026. No submission or author signature is performed by this research workflow.
+
+The direct methodological comparator remains the domain adaptation of BED-LLM already verified in the first study. The follow-up reruns temporal BED, feedback BED, soft BED without age decay, and fixed probing on fresh synthetic worlds; the four core methods also run on the same held-out real windows. The real study is a single-room monitoring proxy, with benchmark-assigned costs, delays, and availability.
