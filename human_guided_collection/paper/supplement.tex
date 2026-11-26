@@ -2,6 +2,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplement: Report-Grounded Collection Orchestration},
+  pdfsubject={Extended methods, registered controls and reproducibility evidence}}
 \graphicspath{{../figures/}}
 \newcommand{\JS}{\operatorname{JS}}
 \newcommand{\clip}{\operatorname{clip}}
@@ -61,6 +63,10 @@ Provenance validity is also distinct from semantic validity. A verbatim passage 
 \section{Chronology, Missingness and Native Calibration}
 Native hypotheses are complete calibration-day trajectories for each catchment, with their later binary downstream labels. All thresholds and trajectory hypotheses use 2021--2022. The year 2023 supplies development selection; 2024--2025 supply evaluation. Coverage eligibility uses measurement availability, not the target value or report usefulness. Calibration discretization thresholds are stored in \texttt{runtime/real\_data\_summary.json}.
 
+The upstream/downstream USGS station pairs are 05464000/05464500 for Cedar, 05454500/05465500 for Iowa, and 05471500/05474000 for Skunk. Their ASOS stations are CID, IOW and BRL, respectively. The benchmark uses AFDDVN and FLSDVN products; the complete download inventory also contains auxiliary sources. Candidate dates advance daily from 3 January 2021 for calibration, every fourteen days from 3 January 2023 for development, and every seven days from 3 January 2024 continuously through evaluation. Eligibility requires a finite target measurement, at least one available reading from each source during the decision window, and a report available during that window. No outcome-value or report-usefulness filter is applied.
+
+All arms receive deterministic excerpts of at most 6000 characters per report. Multi-river flood products use matching river-specific WHERE sections. At most four report packets enter an episode, and the two most recent available packets may be inspected at a review. The generic synthetic protocol packet asserts no particular mechanism and expires at epoch 12; contextual synthetic bulletins expire at epoch 10. Native report annotations expire at epoch 12.
+
 At each decision clock, the most recent measurement at or before that clock is used only if it meets the registered maximum age. Report availability uses issuance plus a receipt lag; deterministic excerpts and provider grouping are shared by all arms. Original archive bytes remain available for provenance checks. A report arriving later cannot remove a report from the initial evidence set. Distinct products at an identical issuance minute were checked before freeze; the retained archive contains no conflicting same-minute product texts for the two benchmark products.
 
 The .85/.15 matching likelihood is a fixed smoothing approximation, not a learned sensor-accuracy estimate. Calibration missing values have likelihood .5. Missing returned measurements contribute no evidence, but the binary acquisition calculation does not forecast the missing-return outcome. Native sources are acquired at most once. These choices limit repeated-value inflation, but they do not establish a fully calibrated hydrological model.
@@ -73,6 +79,8 @@ The frozen registry fixes source/resource hashes, generative model revisions, al
 The complete processed native bundle, including flood-report excerpts, was hashed at freeze. The separately frozen raw-file manifest contains the initial 170 acquisitions. Sixty additional flood-report archives were subsequently reconciled against their pre-freeze download log, preserving all byte counts, checksums and original acquisition times in a supplemental inventory. All 230 files match those records. This documentation repair changes neither the processed benchmark nor the frozen manifest.
 
 Synthetic randomness is generated on CUDA from disjoint split seeds. The same latent world's report variants share its observations and outcome. Generative requests are keyed by model manifest, complete rendered prompt, structured schema, decoding parameters and episode/epoch seed. Identical requests reuse their exact saved output. A fresh inference call on different hardware is not asserted to be bitwise reproducible.
+
+Generation uses temperature .2, top-$p$ .9, and an 8192-token context including the 256-token output allowance. Qwen3's explicit thinking mode is disabled. Structured output contains a report identifier, ontology predicate, exact quote, confidence, optional source selection and short reason. The validator limits quotes to 180 characters and confidence to [.05,.95]. The grammar restricts identifiers and actions; quote-length checks occur after generation. Truncation, parsing and context-limit failures remain in the evaluated cohort. Model revisions and inference settings are recorded in the frozen manifests.
 
 The synthetic prior is fixed at .6 nominal and .1 each for A fault, B fault, shared A/B fault, and genuine change. Conditional target values and modeled onsets are equiprobable. The evaluated population instead balances stable, genuine-change, single-fault and shared-fault regimes. The analytically correct conditional sensor likelihoods therefore do not imply a matched prior. All numerical arms share this nominal-favoring prior; it is not estimated from the held-out outcomes.
 

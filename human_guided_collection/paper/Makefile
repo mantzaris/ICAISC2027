@@ -25,4 +25,4 @@ supplement.pdf: $(TEX_SOURCES)
 	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
 
 clean:
-	rm -f main.aux main.log main.out main.bbl main.blg main.toc named.aux named.log named.out named.bbl named.blg named.toc supplement.aux supplement.log supplement.out
+	rm -f main.aux main.log main.out main.bbl main.blg main.toc named.aux named.log named.out named.bbl named.blg named.toc supplement.aux supplement.log supplement.out DescriptionTexts.txt
