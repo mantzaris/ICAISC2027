@@ -1,0 +1,47 @@
+\section{Complete Follow-up Comparisons}
+The follow-up has its own frozen protocol, fresh synthetic seeds, chronological real-data split, and multiplicity families. The tables below report all prespecified primary comparisons, including unsuccessful approaches. Early synthetic error averages the first 24 post-event epochs; late error averages post-event epochs 24--35. Native real error averages epochs 16--63 within window, then windows within recording date, then the five dates equally. A positive difference means that the first method has higher error.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Follow-up mean state Brier. Synthetic cells average 96 worlds per regime; native real cells use five equally weighted recording dates. These columns concern different data-generating conditions.}
+\input{followup_table_primary.tex}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Eight synthetic corruption contrasts, each with 192 paired worlds and a two-sided 99.375\% bootstrap interval.}
+\input{followup_table_effects.tex}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Specificity guards. Each upper one-sided 99.375\% bound must be below $+0.02$. Both guards must pass against each reference.}
+\input{followup_table_guards.tex}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Native-recording contrasts. Two-sided 98.75\% bootstrap intervals resample five paired recording-date means. Secondary sign-flip $p$ values are Holm-adjusted; their coarse resolution and the small number of dates limit inference.}
+\input{followup_table_native.tex}
+\end{table}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{Exploratory component contrasts, full method minus ablated method. Intervals are 95\%, with 24 paired corrupted worlds. These controls do not test whether the task requires an LLM overall.}
+\input{followup_table_components.tex}
+\end{table}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{Exploratory stress comparisons against temporal BED, with 95\% intervals. Synthetic contrasts pair twelve corrupted worlds; injected real-data faults pair five dates. The repeated-exposure row concerns the first exposure; the main robustness figure reports all five cycles. Full comparisons against feedback BED remain in the artifact.}
+\input{followup_table_stress.tex}
+\end{table}
+
+\section{Adverse Native-Recording Example}
+The example below is chosen by the largest temporal-explanations-minus-temporal-BED error among native test windows containing an occupancy transition. This selection rule was frozen before evaluation. It complements the median-effect example; neither is an estimate of an average effect. Raw encoded sensor measurements shown here were not corrupted. A native generated fault explanation does not establish that the physical sensor failed.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{../followup/figures/followup_supp01_real_worst.pdf}
+\caption{Prespecified adverse native real-transition case. Ground-truth occupancy and uncollected sensor readings are displayed for evaluation only. Predictions and requests use the policy's received reports and public timing. Blank action-raster positions denote waits.}
+\label{fig:realworst}
+\end{figure}
