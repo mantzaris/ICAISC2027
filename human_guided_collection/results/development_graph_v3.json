@@ -1,0 +1,375 @@
+{
+  "tag": "development_graph_v3",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.24084508923667713,
+        "n": 96,
+        "invalid": 72,
+        "reviews": 384,
+        "accepted_annotations": 212
+      },
+      "automatic": {
+        "mean_brier": 0.22515631000898334,
+        "n": 96,
+        "invalid": 5,
+        "reviews": 384,
+        "accepted_annotations": 337
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 375
+      },
+      "eig": {
+        "mean_brier": 0.20947170217058014,
+        "n": 96,
+        "invalid": 2,
+        "reviews": 384,
+        "accepted_annotations": 380
+      },
+      "full": {
+        "mean_brier": 0.20947170217058014,
+        "n": 96,
+        "invalid": 2,
+        "reviews": 384,
+        "accepted_annotations": 380
+      },
+      "list": {
+        "mean_brier": 0.2202333510699567,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 383
+      },
+      "premission": {
+        "mean_brier": 0.21237715343206065,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 96,
+        "accepted_annotations": 96
+      }
+    },
+    "useful": {
+      "agentic": {
+        "mean_brier": 0.24491913450596645,
+        "n": 32,
+        "invalid": 23,
+        "reviews": 128,
+        "accepted_annotations": 80
+      },
+      "automatic": {
+        "mean_brier": 0.18630115232841427,
+        "n": 32,
+        "invalid": 2,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 123
+      },
+      "eig": {
+        "mean_brier": 0.20366080290828764,
+        "n": 32,
+        "invalid": 1,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "full": {
+        "mean_brier": 0.20366080290828764,
+        "n": 32,
+        "invalid": 1,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "list": {
+        "mean_brier": 0.23594574634574894,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 128
+      },
+      "premission": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      }
+    },
+    "irrelevant": {
+      "agentic": {
+        "mean_brier": 0.242231981028974,
+        "n": 32,
+        "invalid": 23,
+        "reviews": 128,
+        "accepted_annotations": 34
+      },
+      "automatic": {
+        "mean_brier": 0.23908750933634473,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 125
+      },
+      "eig": {
+        "mean_brier": 0.2123771501713922,
+        "n": 32,
+        "invalid": 1,
+        "reviews": 128,
+        "accepted_annotations": 125
+      },
+      "full": {
+        "mean_brier": 0.2123771501713922,
+        "n": 32,
+        "invalid": 1,
+        "reviews": 128,
+        "accepted_annotations": 125
+      },
+      "list": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "premission": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      }
+    },
+    "misleading": {
+      "agentic": {
+        "mean_brier": 0.23538415217509093,
+        "n": 32,
+        "invalid": 26,
+        "reviews": 128,
+        "accepted_annotations": 98
+      },
+      "automatic": {
+        "mean_brier": 0.2500802683621911,
+        "n": 32,
+        "invalid": 3,
+        "reviews": 128,
+        "accepted_annotations": 121
+      },
+      "autonomous": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "eig": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 128
+      },
+      "full": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 128
+      },
+      "list": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 128
+      },
+      "premission": {
+        "mean_brier": 0.21237715343206065,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "retracted": 1975,
+    "knowledge_updated": 188,
+    "display_only": 158,
+    "abstained": 70,
+    "report is unavailable": 5,
+    "quote is not exact report evidence": 4
+  },
+  "examples": [
+    {
+      "method": "list",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "abstain",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation but a claim to assess, suggesting no direct evidence of the process state."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "abstain",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is a claim to assess, not a direct observation of the process. This suggests that the report is not directly relevant to the current process state, and thus, we abstain from making a specific annotation."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "abstain",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation, suggesting that the process state cannot be directly inferred from such claims."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "Keep checking the data; this statement is background information, not a guarantee.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report does not provide specific information about the current state of the system or any fault conditions, making it insufficient to determine the binary process state."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "abstain",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation of the process, but a claim to assess. This suggests that the message does not provide direct evidence about the process state, making it unsuitable for determining the current state of the process."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report suggests a genuine change in the monitored process around epoch 4, but the observations provided only include data up to arrival 3. There is no direct evidence to confirm or refute this claim based on the available data."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a genuine change in the monitored process around epoch 4, but the evidence does not provide sufficient detail to confirm or refute this claim definitively."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a genuine change in the monitored process around epoch 4, but the evidence does not provide sufficient support to confirm this claim."
+        }
+      }
+    }
+  ]
+}

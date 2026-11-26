@@ -5,7 +5,7 @@ from study.common import tensor
 from study.numerics import acquisition, beliefs, entropy, js, pareto
 from study.engine import Episode
 from study.synthetic import catalog, make_worlds, nominal_table
-from study.graph import graph_from_history, variation
+from study.graph import graph_from_history, variation, augment_graph
 
 def test_gain_is_binary_channel_information():
     prior=tensor([[.5,.5]])
@@ -70,3 +70,55 @@ def test_graph_keeps_edge_types_separate():
     assert graph["window"] in (4,)
     assert {"observed","two_step"}=={e["type"] for e in graph["edges"]}
     assert all(e["source"]!=e["target"] for e in graph["edges"])
+
+def test_report_annotation_action_graph_has_explicit_provenance_links():
+    graph=augment_graph({"nodes":[],"edges":[],"window":0},
+        [{"id":"r1","group":"provider","expires":10}],
+        {"provider":{"predicate":"shared_AB","quote":"shared relay","confidence":.8,"report_id":"r1"}},
+        [{"id":0,"source":"A","score":.1,"feasible":True}],
+        ["A","B","C","D"])
+    links={(e["source"],e["target"],e["type"]) for e in graph["edges"]}
+    assert ("report:r1","claim:provider","cites") in links
+    assert ("claim:provider","source:0","proposed_effect") in links
+    assert ("claim:provider","source:1","proposed_effect") in links
+    assert ("action:0","source:0","collects") in links
+
+def test_human_override_cannot_spend_unavailable_resources():
+    from study.engine import Options
+    e=Episode(make_worlds(per_regime=1)[0],"full",nominal_table(catalog()),Options(budget=(0,0,0)))
+    with pytest.raises(ValueError,match="violates"):
+        e.step(override=3)
+    assert e.epoch==0 and not e.records and not e.pending
+    assert e.step(override=-1)["action"]==-1
+
+def test_duplicate_provenance_does_not_reset_reliability():
+    e=Episode(make_worlds(per_regime=1)[0],"full",nominal_table(catalog()))
+    e.epoch=3
+    def record(rid):
+        report=next(r for r in e.world.reports if r["id"]==rid)
+        return {"finish_reason":"stop","text":json.dumps({"report_id":rid,"predicate":"nominal",
+            "quote":report["text"][:120],"confidence":.9,"select":-1,"reason":"test"})}
+    assert e.apply_generation(record("r1"))["accepted"]
+    e.knowledge["operations"]["logodds"]=-.4
+    e.epoch=9
+    assert e.apply_generation(record("r2"))["accepted"]
+    assert len(e.knowledge)==1
+    assert e.knowledge["operations"]["logodds"]==-.4
+    e.epoch=10;e.receive()
+    assert not e.knowledge
+
+def test_oracle_never_changes_other_methods_world():
+    world=make_worlds(per_regime=1)[0]
+    oracle=Episode(world,"oracle",nominal_table(catalog()))
+    normal=Episode(world,"full",nominal_table(catalog()))
+    assert any(r["id"]=="r3" for r in oracle.world.reports)
+    assert all(r["id"]!="r3" for r in world.reports)
+    normal.epoch=3
+    view,_=normal.public_view(normal.state())
+    assert "oracle_predicate" not in json.dumps(view)
+
+def test_native_excerpt_selects_the_named_river_section():
+    from study.real import scoped_report
+    body={"text":"header","full_text":"* WHERE...Mississippi River at X. * WHAT...flooding $$ * WHERE...Cedar River at Y. * WHAT...rising $$"}
+    excerpt=scoped_report(body,"Cedar")
+    assert "Cedar River" in excerpt["text"] and "Mississippi" not in excerpt["text"]

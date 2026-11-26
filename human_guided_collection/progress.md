@@ -35,3 +35,14 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Built chronological real-data calibration and coverage manifests without inspecting held-out performance.
 - Started a small synthetic development smoke run. Its purpose is to expose implementation and prompt failures before a frozen evaluation.
 - Prospective scope refinements are recorded in docs/prospective_refinements.md.
+
+## Checkpoint 2
+
+- Completed the 60-episode decoder smoke run, then a 768-episode graph development run. Both are development evidence only.
+- Full replay of the graph run matched 9,216 actions, 9,216 knowledge states, and 2,400 actor prompts. Maximum numerical error: zero; resource violations: zero.
+- Development traces exposed systematic over-abstention: the agent treated an uncertain causal hypothesis as requiring prior sensor confirmation. Revised the shared domain briefing for every report-aware arm. Do not select final settings from the earlier prompt version.
+- Added a deterministic lexical comparator, an evaluator-only correct-mechanism oracle, analytical-likelihood ablation, and bounded budget/source-availability/onset/report-delay stress configurations.
+- Downloaded 230 public source files and the pinned independent Phi-3.5-mini model. Empty flood-product archives represent months without matching products; 1,099 flood statements were found overall.
+- Implemented the local human workbench with typed network/list navigation, citation-based annotation preview, feasibility-checked collection choice, a decision ledger, and GEXF export. Its records remain separate from scientific runs.
+- All bulk data, weights, environments and full rollouts remain on the Pod. Local project size remains under one megabyte at this checkpoint.
+- Next: complete corrected development and native-data runs, validate the workbench, choose settings prospectively, and freeze the evaluation protocol.

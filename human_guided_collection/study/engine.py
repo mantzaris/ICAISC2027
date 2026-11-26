@@ -3,7 +3,7 @@ import json
 from dataclasses import dataclass
 import torch
 from .common import tensor, digest
-from .graph import graph_from_history
+from .graph import graph_from_history,augment_graph
 from .numerics import acquisition, beliefs, pareto
 from .synthetic import catalog, SOURCES
 
@@ -19,12 +19,21 @@ class Options:
     delays: tuple = (1,1,1,2)
     budget: tuple = (15.,10.,2.)
     horizon: int = 12
+    allowed_sources: tuple = (True,True,True,True)
 
-METHODS=["autonomous","automatic","agentic","premission","full","list","display","eig"]
+METHODS=["autonomous","rules","automatic","agentic","premission","full","list","display","eig","oracle"]
 PREDICATES={"nominal":0,"fault_A":1,"fault_B":2,"shared_AB":3,"world_change":4}
 
 class Episode:
     def __init__(self, world, method, likelihood, options=Options()):
+        if method=="oracle":
+            if world.domain!="synthetic":raise ValueError("The evaluator oracle is synthetic-only")
+            import copy
+            world=copy.copy(world);world.reports=copy.deepcopy(world.reports)
+            if not any(r["id"]=="r3" for r in world.reports):
+                text="Evaluator-only correct mechanism: "+world.oracle_predicate
+                world.reports.append({"id":"r3","arrival":3,"expires":10,"text":text,
+                                      "group":"oracle","sha256":digest(text.encode()),"issue_time":3})
         self.world=world
         self.method=method;self.options=options;self.epoch=0
         self.observations=[];self.pending=[];self.requested=set();self.knowledge={}
@@ -119,6 +128,7 @@ class Episode:
             available &= tensor([not any(source==s for source,_ in self.requested)
                                  for s in range(4)],dtype=torch.bool)
         feasible=(self.cost<=self.budget[None,:]+1e-9).all(1)&available
+        feasible &= tensor(self.options.allowed_sources,dtype=torch.bool)
         feasible &= self.epoch+self.delays<self.options.horizon
         frontier=pareto(info["score"],self.cost,self.delays,feasible)
         denominator=self.cost@tensor([1.,.5,2.])
@@ -143,6 +153,7 @@ class Episode:
                 "verification":float(info["verification"][s]),"score":float(info["score"][s]),
                 "preference_score":float(info["utility"][s])})
         reports=self.world.available_reports(self.epoch)[-2:]
+        graph=augment_graph(graph,reports,self.knowledge,options,self.world.source_names)
         view={"episode":digest(self.world.key)[:12],"domain":self.world.domain,
               "epoch":self.epoch,"deadline":self.options.horizon-1,
               "source_descriptions":self.world.source_names,
@@ -159,6 +170,8 @@ class Episode:
             view["node_table"]=[{k:v for k,v in n.items() if k not in ("x","y")} for n in graph["nodes"]]
             view["relation_table"]=graph["edges"]
             view["window"]=graph["window"]
+            view["window_scores"]=graph["window_scores"]
+            view["layout_device"]=graph["layout_device"]
         else:
             view["graph"]={**graph,"nodes":[{k:v for k,v in n.items() if k not in ("x","y")} for n in graph["nodes"]]}
         return view,graph
@@ -178,11 +191,12 @@ class Episode:
             report=reports[proposal["report_id"]]
             group=report["group"] if self.options.provenance_grouping else report["id"]
             if proposal["predicate"]=="abstain":
-                self.knowledge.pop(group,None)
-                outcome.update(accepted=True,reason="retracted");return outcome
+                existed=self.knowledge.pop(group,None) is not None
+                outcome.update(accepted=existed,reason="retracted" if existed else "no_change");return outcome
             allowed=set(PREDICATES) if self.world.domain=="synthetic" else {"high_flow","low_flow"}
             if proposal["predicate"] not in allowed: raise ValueError("predicate outside domain schema")
             quote=proposal["quote"]
+            if len(quote)>180: raise ValueError("citation exceeds the registered length limit")
             if not quote or quote not in report["text"]: raise ValueError("quote is not exact report evidence")
             if not .05<=float(proposal["confidence"])<=.95: raise ValueError("invalid confidence")
             if self.method in ("agentic","display"):
@@ -202,12 +216,18 @@ class Episode:
             self.invalid+=1;outcome["reason"]=str(exc)
         return outcome
 
-    def step(self, generation=None):
+    def step(self, generation=None, override=None):
         before=self.state();intervention=None
         if generation is not None:
             intervention=self.apply_generation(generation)
         after=self.state()
         action=after["action"]
+        if override is not None:
+            if not isinstance(override,int) or override < -1 or override > 3:
+                raise ValueError("Collection choice must be wait (-1) or source 0–3")
+            if override>=0 and not bool(after["feasible"][override]):
+                raise ValueError("Requested collection violates availability, budget, or deadline")
+            action=override
         if self.method=="agentic" and intervention and intervention["proposal"]:
             requested=int(intervention["proposal"]["select"])
             if requested==-1: action=-1
@@ -233,7 +253,7 @@ class Episode:
         record={"epoch":self.epoch,"observations":[dict(o) for o in self.observations],
             "knowledge":{g:dict(k) for g,k in self.knowledge.items()},
             "budget_before":budget_before,"budget_after":self.budget.tolist(),
-            "intervention":intervention,"action":action,"numeric":numerical,
+            "intervention":intervention,"action":action,"human_override":override,"numeric":numerical,
             "before_score":before["score"].tolist(),"history_sha256":digest(
                 [{k:o[k] for k in ("id","source","acquired","arrival","value")} for o in self.observations])}
         self.records.append(record)

@@ -45,6 +45,7 @@ class World:
     start_time: str = ""
     source_names: tuple = ("A fast indicator","B medium indicator","C slow indicator","D independent check")
     likelihood: object = None
+    oracle_predicate: str = ""
 
     def available_reports(self, epoch):
         return [r for r in self.reports if r["arrival"]<=epoch]
@@ -85,7 +86,7 @@ def report_packets(regime, fault, onset, condition, variant, split):
         r["issue_time"]=r["arrival"]
     return packets
 
-def make_worlds(split="development", per_regime=8, conditions=("useful","irrelevant","misleading")):
+def make_worlds(split="development", per_regime=8, conditions=("useful","irrelevant","misleading"), stress="none"):
     hypotheses=catalog();table=nominal_table(hypotheses)
     seed_base={"calibration":10000,"development":20000,"evaluation":30000,"stress":40000}[split]
     worlds=[]
@@ -100,10 +101,16 @@ def make_worlds(split="development", per_regime=8, conditions=("useful","irrelev
             match=(hypotheses[:,0]==z)&(hypotheses[:,1]==cause)
             if cause: match &= hypotheses[:,2]==onset
             h=int(match.nonzero()[0])
-            values=(torch.rand((12,4),generator=generator,device=device())<table[:,h,:]).long()
+            actual=table[:,h,:]
+            if stress=="unmodeled_onset" and cause:
+                onset=6
+                actual=nominal_table(tensor([[z,cause,onset]],dtype=torch.long))[:,0,:]
+            values=(torch.rand((12,4),generator=generator,device=device())<actual).long()
             for condition in conditions:
                 key=f"{split}_{regime}_{index:03d}_{condition}"
                 reports=report_packets(regime,fault,onset,condition,index,split)
-                worlds.append(World(key,split,f"{split}_{regime}_{index:03d}",regime,condition,
-                                    values.clone(),z,reports))
+                world=World(key,split,f"{split}_{regime}_{index:03d}",regime,condition,
+                            values.clone(),z,reports)
+                world.oracle_predicate={0:"nominal",1:"fault_A",2:"fault_B",3:"shared_AB",4:"world_change"}[cause]
+                worlds.append(world)
     return worlds

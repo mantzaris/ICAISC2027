@@ -1,0 +1,20 @@
+# Human collection workbench
+
+Run on a CUDA machine with the study environment and generated likelihood table:
+
+```bash
+source runtime/env.sh
+.venv/bin/python interface/server.py --port 8777
+```
+
+For the authorized RunPod, forward the loopback service locally:
+
+```bash
+ssh -N -L 8777:127.0.0.1:8777 -p 40636 root@195.26.233.54
+```
+
+Open http://127.0.0.1:8777. Advance to step 3 to receive a contextual report. Select a report node or its linked list entry, select an exact passage, and preview a scoped annotation. The option table shows score changes before committing. Collect a feasible source or wait; the same CUDA controller validates the choice and writes its trace under `.runtime/interface_session.json`.
+
+The network includes observed co-occurrence, two-step associations, report citations, proposed source effects, and collection links. Export GEXF for Gephi. Link types have different meanings; spatial proximity is not a probability or causal claim.
+
+The interface uses development scenarios only. Human demo actions are excluded from agent-substitution experiments. The agent receives serialized graph relationships; the experiment does not validate visual comprehension or human usability. No cloud hosting or publishing is required.

@@ -6,6 +6,6 @@
   "push_authorized": false,
   "remote_root": "/workspace/ICAISC2027/human_guided_collection",
   "gpu": "NVIDIA RTX 6000 Ada Generation",
-  "status": "feasibility",
+  "status": "development",
   "source_baseline_commit": "a5d5329"
 }

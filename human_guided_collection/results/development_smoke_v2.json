@@ -1,0 +1,289 @@
+{
+  "tag": "development_smoke_v2",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.07429966489211931,
+        "n": 12,
+        "invalid": 8,
+        "reviews": 48,
+        "accepted_annotations": 26
+      },
+      "automatic": {
+        "mean_brier": 0.20770447499797512,
+        "n": 12,
+        "invalid": 0,
+        "reviews": 48,
+        "accepted_annotations": 42
+      },
+      "autonomous": {
+        "mean_brier": 0.07305299454224391,
+        "n": 12,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.06614056066413347,
+        "n": 12,
+        "invalid": 0,
+        "reviews": 48,
+        "accepted_annotations": 42
+      },
+      "full": {
+        "mean_brier": 0.06614056202426634,
+        "n": 12,
+        "invalid": 0,
+        "reviews": 48,
+        "accepted_annotations": 43
+      }
+    },
+    "useful": {
+      "agentic": {
+        "mean_brier": 0.07333747281505523,
+        "n": 4,
+        "invalid": 2,
+        "reviews": 16,
+        "accepted_annotations": 10
+      },
+      "automatic": {
+        "mean_brier": 0.05358925448635969,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 15
+      },
+      "autonomous": {
+        "mean_brier": 0.07305299454224393,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.0730466723995887,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 15
+      },
+      "full": {
+        "mean_brier": 0.07304667647998732,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 16
+      }
+    },
+    "irrelevant": {
+      "agentic": {
+        "mean_brier": 0.07333747281505523,
+        "n": 4,
+        "invalid": 2,
+        "reviews": 16,
+        "accepted_annotations": 2
+      },
+      "automatic": {
+        "mean_brier": 0.30730459545964345,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 12
+      },
+      "autonomous": {
+        "mean_brier": 0.07305299454224393,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.05232201505056778,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 11
+      },
+      "full": {
+        "mean_brier": 0.05232201505056778,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 11
+      }
+    },
+    "misleading": {
+      "agentic": {
+        "mean_brier": 0.0762240490462475,
+        "n": 4,
+        "invalid": 4,
+        "reviews": 16,
+        "accepted_annotations": 14
+      },
+      "automatic": {
+        "mean_brier": 0.26221957504792215,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 15
+      },
+      "autonomous": {
+        "mean_brier": 0.07305299454224393,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.07305299454224393,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 16
+      },
+      "full": {
+        "mean_brier": 0.07305299454224393,
+        "n": 4,
+        "invalid": 0,
+        "reviews": 16,
+        "accepted_annotations": 16
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "retracted": 124,
+    "knowledge_updated": 29,
+    "display_only": 19,
+    "abstained": 20
+  },
+  "examples": [
+    {
+      "method": "eig",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "abstain",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation of the process, but a claim to assess. This suggests that the message does not provide direct evidence about the process state, making it unsuitable for determining the current state of the process."
+        }
+      }
+    },
+    {
+      "method": "eig",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a potential common failure in sources A and B due to a relay fault, but the current epoch is 3, which is before the mentioned epoch 4. Therefore, the claim is not applicable to the current state."
+        }
+      }
+    },
+    {
+      "method": "eig",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a potential relay fault affecting sources A and B, but the evidence does not confirm this fault or its impact on the process state."
+        }
+      }
+    },
+    {
+      "method": "eig",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "From epoch 4, a relay fault can invert both indicators together; their agreement may reflect one common failure.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report suggests a potential common failure in sources A and B starting at epoch 4, which could explain their agreement. However, the evidence does not confirm this fault, so the claim is not fully supported."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "abstain",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is a claim to assess, not a direct observation of the process. This suggests that the message is not a direct observation but a claim that needs to be evaluated, which implies that the process state cannot be directly determined from the message."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a genuine change in the monitored process around epoch 4, but the evidence does not provide enough information to confirm or refute this claim."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "a genuine change in the monitored process is plausible around epoch 4",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a genuine change around epoch 4, but the evidence does not confirm this change, only that indicators may disagree due to different sampling times."
+        }
+      }
+    },
+    {
+      "method": "full",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "retracted",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "abstain",
+          "quote": "Operations bulletin: a genuine change in the monitored process is plausible around epoch 4.",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report suggests a genuine change in the monitored process around epoch 4, but the evidence does not clearly support this claim. The observations are ambiguous and do not provide sufficient confirmation of a genuine state transition."
+        }
+      }
+    }
+  ]
+}

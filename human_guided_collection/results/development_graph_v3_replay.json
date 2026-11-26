@@ -1,0 +1,13 @@
+{
+  "tag": "development_graph_v3",
+  "checked_utc": "2026-11-26T19:05:00.936880+00:00",
+  "episodes": 768,
+  "decisions": 9216,
+  "actions_matched": 9216,
+  "messages_matched": 2400,
+  "knowledge_matched": 9216,
+  "max_numeric_error": 0.0,
+  "constraint_violations": 0,
+  "failures": [],
+  "pass": true
+}

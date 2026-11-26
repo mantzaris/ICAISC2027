@@ -1,0 +1,13 @@
+{
+  "tag": "development_smoke_v2",
+  "checked_utc": "2026-11-26T18:42:14.949468+00:00",
+  "episodes": 60,
+  "decisions": 720,
+  "actions_matched": 720,
+  "messages_matched": 192,
+  "knowledge_matched": 720,
+  "max_numeric_error": 0.0,
+  "constraint_violations": 0,
+  "failures": [],
+  "pass": true
+}

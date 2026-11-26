@@ -29,7 +29,7 @@ def jobs():
                       "tz":"Etc/UTC","format":"onlycomma","latlon":"no","elev":"no",
                       "missing":"M","trace":"T","direct":"no","report_type":3}
             yield f"asos/{station}_{year}.csv", "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?" + urlencode(params,doseq=True), "asos"
-        for pil in ("AFDDMX", "AFDDVN"):
+        for pil in ("AFDDMX", "AFDDVN", "FLSDVN"):
             for month in range(1,13):
                 end = dt.date(year+int(month==12), month%12+1, 1)
                 params = {"pil":pil,"fmt":"zip","sdate":f"{year}-{month:02d}-01",
@@ -57,7 +57,8 @@ def fetch(job):
                 temp=path.with_suffix(path.suffix+".partial")
                 temp.write_bytes(data); temp.replace(path)
             record.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
-                          retrieved_utc=dt.datetime.now(dt.timezone.utc).isoformat(),status="ok")
+                          retrieved_utc=dt.datetime.fromtimestamp(path.stat().st_mtime,dt.timezone.utc).isoformat(),
+                          verified_utc=dt.datetime.now(dt.timezone.utc).isoformat(),status="ok")
             return record
         except Exception as exc:
             record["error"]=str(exc)

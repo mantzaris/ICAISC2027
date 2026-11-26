@@ -1,0 +1,6 @@
+{
+  "model_id": "microsoft/Phi-3.5-mini-instruct",
+  "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+  "dtype": "bfloat16",
+  "role": "secondary analyst substitution; primary numerical forecast table held fixed"
+}

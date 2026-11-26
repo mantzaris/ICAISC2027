@@ -109,3 +109,56 @@ def graph_from_history(observations, epoch, fixed=False):
             "x":xy[0],"y":xy[1]} for k,xy in zip(idlist,positions)]
     return {"nodes":nodes,"edges":edges,"window":window,
             "window_scores":matrix.tolist(),"layout_device":"cuda"}
+
+def augment_graph(event_graph,reports,knowledge,options,source_names):
+    """Typed knowledge and action links; positions computed on CUDA."""
+    graph={**event_graph,"nodes":[{**n,"kind":"observation","label":n["id"]} for n in event_graph["nodes"]],
+           "edges":[dict(e) for e in event_graph["edges"]]}
+    for s,name in enumerate(source_names):
+        graph["nodes"].append({"id":f"source:{s}","kind":"source","label":name,"source":s})
+        for node in event_graph["nodes"]:
+            if node["source"]==s:
+                graph["edges"].append({"source":f"source:{s}","target":node["id"],"type":"measures","weight":1.})
+    for report in reports:
+        graph["nodes"].append({"id":"report:"+report["id"],"kind":"report","label":report["id"],
+                              "report_id":report["id"],"group":report["group"],"expires":report["expires"]})
+    report_ids={r["id"] for r in reports}
+    for index,(group,item) in enumerate(sorted(knowledge.items())):
+        node_id="claim:"+group
+        graph["nodes"].append({"id":node_id,"kind":"annotation","label":item["predicate"],
+                              "quote":item["quote"],"confidence":item["confidence"],"group":group})
+        if item["report_id"] in report_ids:
+            graph["edges"].append({"source":"report:"+item["report_id"],"target":node_id,
+                                  "type":"cites","weight":1.})
+        targets={"fault_A":[0],"fault_B":[1],"shared_AB":[0,1],
+                 "world_change":[0,1,2,3],"nominal":[0,1,2,3],
+                 "high_flow":[3],"low_flow":[3]}[item["predicate"]]
+        for source in targets:
+            graph["edges"].append({"source":node_id,"target":f"source:{source}",
+                                  "type":"proposed_effect","weight":item["confidence"]})
+    for option in options:
+        oid=f"action:{option['id']}"
+        graph["nodes"].append({"id":oid,"kind":"action","label":"Collect "+option["source"],
+            "action":option["id"],"score":option["score"],"feasible":option["feasible"]})
+        graph["edges"].append({"source":oid,"target":f"source:{option['id']}",
+                              "type":"collects","weight":1.})
+    nodes=graph["nodes"];index={n["id"]:i for i,n in enumerate(nodes)}
+    n=len(nodes);adj=torch.zeros((n,n),device="cuda",dtype=torch.float64)
+    for edge in graph["edges"]:
+        i,j=index[edge["source"]],index[edge["target"]]
+        # Layout weight is not an inferential probability.
+        adj[i,j]=adj[j,i]=min(2.,max(.1,abs(edge["weight"])))
+    centers={"observation":-1.5,"source":-.5,"report":1.5,"annotation":.7,"action":-2.4}
+    # Stable node IDs determine initial vertical position; layout arithmetic is CUDA.
+    from .common import digest
+    anchors=tensor([[centers[node["kind"]],(int(digest(node["id"])[:4],16)/65535-.5)*3]
+                    for node in nodes])
+    pos=anchors.clone()
+    for _ in range(50):
+        delta=pos[:,None,:]-pos[None,:,:]
+        distance=delta.square().sum(-1).clamp_min(.04)
+        force=(.012*delta/distance[:,:,None]-.006*adj[:,:,None]*delta).sum(1)
+        pos+=(force+.04*(anchors-pos))
+        pos=pos.clamp(-3.,3.)
+    for node,xy in zip(nodes,pos.tolist()):node.update(x=xy[0],y=xy[1])
+    return graph
