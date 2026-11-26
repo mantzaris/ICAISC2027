@@ -81,14 +81,20 @@ def graph_from_history(observations, epoch, fixed=False):
     adjacency=x.T@x
     variable=torch.arange(12,device="cuda")//3
     adjacency.masked_fill_(variable[:,None]==variable[None,:],0.)
-    # Missing-value nodes are excluded; missingness still affects clustering.
-    visible=(torch.arange(12,device="cuda")%3!=2)&(x.sum(0)>0)
+    # Missingness can affect clustering but cannot mediate an observed or
+    # two-step relationship. Mask before multiplying the adjacency matrix.
+    observed_label=torch.arange(12,device="cuda")%3!=2
+    adjacency.masked_fill_(~observed_label[:,None]|~observed_label[None,:],0.)
+    visible=observed_label&(x.sum(0)>0)
     ids=visible.nonzero().flatten()
     direct=adjacency[ids][:,ids]
     two=adjacency@adjacency
     two.fill_diagonal_(0)
     two=two[ids][:,ids]
     n=len(ids)
+    if not n:
+        return {"nodes":[],"edges":[],"window":window,
+                "window_scores":matrix.tolist(),"layout_device":"cuda"}
     angle=torch.arange(n,device="cuda",dtype=torch.float64)*6.283185307179586/max(n,1)
     pos=torch.stack((angle.cos(),angle.sin()),dim=-1)
     norm=direct/direct.max().clamp_min(1.)

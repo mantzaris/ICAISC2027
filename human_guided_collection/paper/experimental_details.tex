@@ -1,0 +1,50 @@
+\subsection{Tasks and chronological separation}
+Synthetic episodes contain four binary sources with normal accuracies
+\((.80,.85,.90,.94)\), sampling periods \((1,2,4,1)\), delays \((1,1,1,2)\), and twelve decision opportunities. The eighteen-hypothesis catalog covers a stable process, an A fault, a B fault, a shared A/B fault, and a genuine transition, with non-nominal onset at epoch 4 or 8. A process transition changes the state, whereas a fault reverses an affected source's polarity. Fresh CUDA random seeds generate observations independently of report phrasing.
+
+Each latent world is paired with useful, irrelevant and misleading contextual reports. A contextual bulletin arrives at epoch 3, a same-provider copy at epoch 7, and both expire at epoch 10. Their expiry can remove still-useful contextual support; the no-expiry control measures that tradeoff. Development and evaluation use disjoint seeds and differently worded report templates. A report describes a mechanism, never the target outcome. The main resource envelope is \((15,10,2)\); source costs are \((1,1,0),(2,1,0),(3,2,0),(4,2,1)\).
+
+Native replay combines USGS discharge with archived ASOS weather observations and original NWS area forecast discussions and flood statements~\cite{usgswaterdata,iemasos,iemretrieve}. The three catchments are Cedar, Iowa and Skunk, with upstream/downstream station pairs
+05464000/05464500, 05454500/05465500 and 05471500/05474000. Weather stations are CID, IOW and BRL. The complete download inventory includes auxiliary sources, while the benchmark uses the named catchments and AFDDVN/FLSDVN products.
+
+Calibration uses 2021--2022, development uses 2023, and evaluation uses 2024--2025. Native episodes begin at 12:00 UTC, make twelve quarter-hour decisions through 14:45, and predict whether downstream discharge at 17:45 exceeds its calibration 95th percentile. Inputs are upstream discharge above its 75th percentile, its three-hour rise above its 60th percentile, latest hourly precipitation above 0.01 inch, and current downstream discharge above the target threshold. These are environmental proxies and include derived features; they are not four independent intelligence modalities.
+
+Alignment uses the latest measurement at or before the decision clock, with maximum ages of thirty minutes for discharge and ninety minutes for weather. Missing readings remain missing and contribute no evidence. Reports have a five-minute receipt lag. All arms receive the same deterministic excerpts: up to 6000 characters per report, with river-specific WHERE sections selected for multi-river flood products. Future issuance cannot evict an initially available report. Two available reports may be inspected at a review.
+
+Native latent hypotheses are daily calibration trajectories. Their joint source patterns retain empirical dependence; matching binary values have likelihood .85, opposite values .15, and missing calibration values .5. This binary approximation does not forecast the probability of a missing return. Each real source can be acquired once, with envelope \((5,4,1)\), preventing collection of all four. Costs and communication delays are simulated; measurements and report content are native.
+
+\subsection{Agents, controls and prospective claims}
+The primary generative model is a pinned Qwen3-8B revision~\cite{yang2025qwen}, running BF16 with vLLM~\cite{kwon2023vllm}. It supplies hypothetical synthetic observation likelihoods and report interpretations. A common domain briefing permits a relevant report to support an uncertain hypothesis before sensor confirmation. The synthetic likelihood elicitation receives declared hypothetical conditions, never an episode's hidden state. Native likelihoods are numerical and calibration-based. A pinned Phi-3.5-mini-instruct revision~\cite{microsoft2024phi} tests sensitivity to the substituted analyst model while keeping the primary numerical forecast table fixed.
+
+Review occurs at epochs \(0,3,6,9\), with one proposed knowledge change and at most 256 generated tokens per review. Temperature is .2, top-\(p\) is .9, and context is bounded at 8192 tokens including the output allowance. Structured generations include a short public justification, not a privileged simulator explanation. Invalid citations, truncated outputs and context-limit failures retain the episode and trigger the numerical fallback. Exact outputs are reused when model revision, complete prompt, schema, seed and generation settings match. Logical allowances and newly generated tokens are reported separately.
+
+\begin{table}[t]
+\caption{Main arms. All report-aware arms share report availability, review opportunities, ontology and generative backbone unless explicitly restricted.}
+\label{tab:methods}
+\centering\small
+\begin{tabular}{lp{9.4cm}}
+\toprule
+Arm & Intervention and collection behavior\\
+\midrule
+Autonomous & No report interpretation; numerical information-gain collection.\\
+Lexical & Frozen passage rules propose moderate-confidence annotations.\\
+Automatic & Generative automatic report insertion with the same new score and numerical controller as Full.\\
+Agentic & Direct generative collection selection from the same observations and reports; proposed annotations are display-only.\\
+Pre-mission & Graph-based annotation at epoch 0 only; subsequent collection is autonomous.\\
+Full & Repeated graph-based knowledge revision and numerical collection.\\
+List & Same node/relationship information in tables instead of graph serialization.\\
+Display & Full agent reviews, with annotations prevented from changing inference.\\
+Zero term & Full method with \(\lambda=0\).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Development selects \(\lambda\in\{0,.25,.5,1\}\), minimizing the equally weighted synthetic/native development loss, with smaller-weight ties. A zero selected weight is retained. Automatic or Agentic is selected separately per domain as the strongest primary comparator using the corresponding development population, with Automatic winning ties. All evaluation configurations, source hashes, model revisions and data hashes are frozen before scoring.
+
+H1 requires an absolute Brier reduction of .02 versus this report-aware comparator on useful synthetic cases and, separately, native real cases. H2 requires .01 improvement over the zero-term arm on all assigned misleading synthetic reports. Protection requires noninferiority within .02 on irrelevant reports, misleading reports and genuine changes. Accepted harmful annotations cannot replace the assigned H2 population because acceptance is a post-treatment event.
+
+Paired differences are resampled in 10,000 CUDA cluster-bootstrap draws, preserving episode weighting. Synthetic report variants share a latent-world cluster. Real episodes share calendar-fortnight blocks across catchments; a 28-day sensitivity analysis checks longer dependence. An upper one-sided 97.5\% bound below the target supports it; a lower bound above the target rules out that practical margin; otherwise it is inconclusive. H1 and protection require all of their components. Secondary sign-randomization comparisons use Holm correction.
+
+Additional controls remove adaptive windows, provenance grouping, expiry/influence limits, or reliability adaptation; substitute analytical likelihoods; and supply a synthetic evaluator-only correct-mechanism annotation. Stress cases halve budgets, deny the independent source, move the true onset outside the model catalog, or delay native reports by one hour. The last is explicitly semi-synthetic. Agent-seed repeats are nested within worlds and do not increase the independent sample size.
+
+All posterior, acquisition, clustering, graph-layout and statistical operations execute on an NVIDIA RTX 6000 Ada GPU. CPU work handles parsing, tokenization, control flow, serialization and rendering. No CPU scientific fallback or offline model retraining is used.

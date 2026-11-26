@@ -122,3 +122,16 @@ def test_native_excerpt_selects_the_named_river_section():
     body={"text":"header","full_text":"* WHERE...Mississippi River at X. * WHAT...flooding $$ * WHERE...Cedar River at Y. * WHAT...rising $$"}
     excerpt=scoped_report(body,"Cedar")
     assert "Cedar River" in excerpt["text"] and "Mississippi" not in excerpt["text"]
+
+def test_all_stale_observations_leave_a_valid_empty_graph():
+    graph=graph_from_history([{"id":"A:0","source":0,"acquired":0,"arrival":1,"value":1}],16)
+    assert graph["nodes"]==[] and graph["edges"]==[]
+    augmented=augment_graph(graph,[],{},[],["A","B","C","D"])
+    assert len(augmented["nodes"])==4
+
+def test_missingness_cannot_mediate_two_step_links():
+    history=[{"id":"A:0","source":0,"acquired":0,"arrival":0,"value":1},
+             {"id":"B:3","source":1,"acquired":3,"arrival":3,"value":1}]
+    graph=graph_from_history(history,3)
+    # A and B have no jointly valid row. Missing C/D cannot create a path.
+    assert graph["edges"]==[]

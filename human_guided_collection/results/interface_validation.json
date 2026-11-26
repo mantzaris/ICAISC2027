@@ -1,0 +1,126 @@
+{
+  "checked_utc": "2026-11-26T19:16:11.525060+00:00",
+  "pass": true,
+  "checks": [
+    "desktop renders four choices",
+    "report arrives causally",
+    "citation preview updates graph",
+    "operator annotation commits through CUDA controller",
+    "node/list navigation",
+    "GEXF parses with typed nodes",
+    "desktop/mobile no horizontal overflow",
+    "fabricated citation rejected",
+    "episode completion handled",
+    "no JavaScript exceptions"
+  ],
+  "preview": {
+    "epoch": 3,
+    "options": [
+      {
+        "source": "A",
+        "id": 0,
+        "description": "A fast indicator",
+        "acquired": 3,
+        "arrival": 4,
+        "cost": [
+          1,
+          1,
+          0
+        ],
+        "feasible": true,
+        "pareto": true,
+        "gain": 2.282256220120793e-05,
+        "verification": -6.79741514034514e-06,
+        "score": 1.942385463103536e-05,
+        "preference_score": 1.2949236420690241e-05,
+        "before_score": 8.778909994666684e-05,
+        "why": [
+          "lower score under the declared resource preference"
+        ]
+      },
+      {
+        "source": "B",
+        "id": 1,
+        "description": "B medium indicator",
+        "acquired": 2,
+        "arrival": 4,
+        "cost": [
+          2,
+          1,
+          0
+        ],
+        "feasible": false,
+        "pareto": false,
+        "gain": 7.790661070206095e-05,
+        "verification": -2.254206635632427e-05,
+        "score": 6.663557752389882e-05,
+        "preference_score": 2.665423100955953e-05,
+        "before_score": 0.00029661530216318344,
+        "why": [
+          "this packet was already requested"
+        ]
+      },
+      {
+        "source": "C",
+        "id": 2,
+        "description": "C slow indicator",
+        "acquired": 0,
+        "arrival": 4,
+        "cost": [
+          3,
+          2,
+          0
+        ],
+        "feasible": true,
+        "pareto": true,
+        "gain": 7.092565691146913e-05,
+        "verification": -2.0219796638619693e-05,
+        "score": 6.081575859215928e-05,
+        "preference_score": 1.520393964803982e-05,
+        "before_score": 0.0002686301359855481,
+        "why": [
+          "lower score under the declared resource preference"
+        ]
+      },
+      {
+        "source": "D",
+        "id": 3,
+        "description": "D independent check",
+        "acquired": 3,
+        "arrival": 5,
+        "cost": [
+          4,
+          2,
+          1
+        ],
+        "feasible": true,
+        "pareto": true,
+        "gain": 0.00013392377030307934,
+        "verification": -3.6127547343256935e-05,
+        "score": 0.00011585999663145087,
+        "preference_score": 1.6551428090207266e-05,
+        "before_score": 0.0004974805328508136,
+        "why": [
+          "highest preference score on the feasible frontier"
+        ]
+      }
+    ],
+    "knowledge": [
+      {
+        "predicate": "shared_AB",
+        "quote": "Provider bulletin: sources A and B use the same upstream relay.",
+        "report_id": "r1",
+        "group": "operations",
+        "document_sha256": "5d960158ec7ef853318597b903a14afe2130b4225b9c97f0632d0448ff21def6",
+        "passage_offsets": [
+          0,
+          63
+        ],
+        "confidence": 0.7,
+        "accepted_epoch": 3,
+        "expires": 10,
+        "reason": "Operator annotation from cited report passage."
+      }
+    ]
+  }
+}

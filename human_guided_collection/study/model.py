@@ -36,15 +36,37 @@ class Generator:
             structured_outputs_config={"backend":"xgrammar","disable_any_whitespace":True})
         self.tokenizer=self.engine.get_tokenizer()
         self.calls=0;self.tokens=0
+        self.fresh_calls=0;self.fresh_tokens=0
 
     def generate(self, messages, seeds, schema=SCHEMA, max_tokens=256):
         check_deadline()
         prompts=[self.tokenizer.apply_chat_template(m,tokenize=False,
                  add_generation_prompt=True,enable_thinking=False) for m in messages]
-        params=[self.SamplingParams(temperature=.2,top_p=.9,max_tokens=max_tokens,seed=int(s),
-                guided_decoding=self.GuidedDecodingParams(json=schema)) for s in seeds]
+        cache=ROOT/".cache/generations"/self.manifest["revision"]
+        cache.mkdir(parents=True,exist_ok=True)
+        keys=[digest({"model":self.manifest,"prompt":p,"schema":schema,"max_tokens":max_tokens,
+                      "seed":int(s),"temperature":.2,"top_p":.9}) for p,s in zip(prompts,seeds)]
+        records=[None]*len(prompts);unique={};missing=[]
+        for i,key in enumerate(keys):
+            path=cache/(key+".json")
+            token_count=len(self.tokenizer.encode(prompts[i],add_special_tokens=False))
+            if token_count+max_tokens>8192:
+                records[i]={"text":"","finish_reason":"context_limit","messages":messages[i],
+                            "prompt_sha256":digest(prompts[i].encode()),"prompt_tokens":token_count,
+                            "output_tokens":0,"seed":int(seeds[i]),"batch_seconds":0.,"batch_size":0,
+                            "served_from_cache":False}
+            elif path.exists():
+                item=json.loads(path.read_text());item.update(served_from_cache=True,batch_seconds=0.)
+                records[i]=item
+            elif key not in unique:
+                unique[key]=i;missing.append(i)
+        if not missing:
+            self.calls+=len(records);self.tokens+=sum(r["output_tokens"] for r in records)
+            return records
+        params=[self.SamplingParams(temperature=.2,top_p=.9,max_tokens=max_tokens,seed=int(seeds[i]),
+                guided_decoding=self.GuidedDecodingParams(json=schema)) for i in missing]
         started=time.time()
-        status={"phase":"generating","call_index":self.calls,"batch_size":len(prompts),
+        status={"phase":"generating","call_index":self.calls,"batch_size":len(missing),
                 "started_unix":started,"max_tokens":max_tokens,
                 "prompt_hashes":[digest(p.encode()) for p in prompts]}
         write_json(ROOT/".runtime/generation_progress.json",status)
@@ -54,20 +76,29 @@ class Generator:
         previous=signal.signal(signal.SIGALRM,timeout_handler)
         signal.alarm(600)
         try:
-            outputs=self.engine.generate(prompts,params,use_tqdm=False)
+            outputs=self.engine.generate([prompts[i] for i in missing],params,use_tqdm=False)
         finally:
             signal.alarm(0);signal.signal(signal.SIGALRM,previous)
         elapsed=time.time()-started
         write_json(ROOT/".runtime/generation_progress.json",{**status,"phase":"completed","seconds":elapsed})
-        print(json.dumps({"phase":"generated","batch_size":len(prompts),"seconds":elapsed}),flush=True)
-        records=[]
-        for prompt,messages_,output,seed in zip(prompts,messages,outputs,seeds):
+        print(json.dumps({"phase":"generated","batch_size":len(missing),"seconds":elapsed}),flush=True)
+        generated={}
+        for i,output in zip(missing,outputs):
             item=output.outputs[0]
-            records.append({"text":item.text,"finish_reason":item.finish_reason,
-                "prompt_sha256":digest(prompt.encode()),"messages":messages_,
+            record={"text":item.text,"finish_reason":item.finish_reason,
+                "prompt_sha256":digest(prompts[i].encode()),"messages":messages[i],
                 "prompt_tokens":len(output.prompt_token_ids),"output_tokens":len(item.token_ids),
-                "seed":int(seed),"batch_seconds":elapsed,"batch_size":len(prompts)})
-            self.tokens+=len(item.token_ids);self.calls+=1
+                "seed":int(seeds[i]),"batch_seconds":elapsed,"batch_size":len(missing),
+                "served_from_cache":False}
+            generated[keys[i]]=record
+            write_json(cache/(keys[i]+".json"),record)
+            self.fresh_tokens+=len(item.token_ids);self.fresh_calls+=1
+        for i,record in enumerate(records):
+            if record is None:
+                record=dict(generated[keys[i]])
+                if unique[keys[i]]!=i:record.update(served_from_cache=True,batch_seconds=0.)
+                records[i]=record
+        self.calls+=len(records);self.tokens+=sum(r["output_tokens"] for r in records)
         return records
 
     def likelihood_table(self, hypotheses):

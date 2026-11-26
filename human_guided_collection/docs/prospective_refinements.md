@@ -53,3 +53,13 @@ Implement a local human workbench using the same numerical controller. Human pre
 The stress inventory is reduced to transparent, reproducible perturbations: half resource budgets, denial of the independent source, an onset at epoch 6 outside the model's 4/8 catalog, and a one-hour delay of native reports. These augment the core genuine-change and misleading-report conditions. Real report delay is explicitly a semi-synthetic perturbation, separate from native real replay.
 
 H2 uses all assigned misleading-report episodes (intention to treat); selecting only episodes where the agent accepted a harmful annotation would introduce post-treatment selection. Report the accepted-annotation subgroup descriptively if useful. The practical margins in the original plan remain unchanged.
+
+## Stale and missing graph states
+
+Browser integration testing exposed a valid empty graph when every reading in the chosen window was stale. Return an empty event graph while retaining source/report/action nodes. A code audit also found that missing-value nodes were hidden after the matrix square, allowing missingness to mediate two-step links. Mask missing nodes before the matrix square. Missingness remains a clustering token, but it cannot supply an evidential connection. Stop the partial v4 development run and restart corrected development as v5; retain the partial run as debugging history only. These corrections precede all held-out scoring.
+
+## Generation reuse and input limits
+
+Before the frozen study, implement output caching keyed by the model revision, complete rendered prompt, schema, generation parameters and seed. Identical visible histories now reuse exactly the same proposal, including duplicates within a batch. Keep logical token allowances separate from tokens actually generated. This matters especially when development selects zero verification weight: identical arms must not acquire an apparent effect from resampling an identical actor input. A changed seed or prompt gets a distinct cache key.
+
+Inputs exceeding the registered 8192-token context including the output allowance produce an explicitly recorded context-limit failure and no knowledge intervention. The controller falls back to its numerical option. Do not silently truncate a privileged arm or drop failed episodes. Length-truncated outputs and invalid citations are likewise counted and retained.

@@ -181,6 +181,7 @@ class Episode:
         outcome={"accepted":False,"reason":"","proposal":None}
         try:
             if record["finish_reason"]=="length": raise ValueError("generation truncated")
+            if record["finish_reason"]!="stop":raise ValueError("actor unavailable: "+record["finish_reason"])
             proposal=json.loads(record["text"])
             outcome["proposal"]=proposal
             if proposal["report_id"]=="none":
@@ -268,4 +269,6 @@ class Episode:
                 "spent":(tensor(self.options.budget)-self.budget).tolist(),"invalid":self.invalid,
                 "annotations":sum(bool(r["intervention"] and r["intervention"]["accepted"]) for r in self.records),
                 "actions":sum(r["action"]>=0 for r in self.records),"reviews":len(self.generations),
-                "output_tokens":sum(r["output_tokens"] for r in self.generations)}
+                "output_tokens":sum(r["output_tokens"] for r in self.generations),
+                "fresh_output_tokens":sum(r["output_tokens"] for r in self.generations if not r.get("served_from_cache",False)),
+                "cached_reviews":sum(bool(r.get("served_from_cache",False)) for r in self.generations)}

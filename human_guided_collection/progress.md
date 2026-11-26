@@ -46,3 +46,12 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Implemented the local human workbench with typed network/list navigation, citation-based annotation preview, feasibility-checked collection choice, a decision ledger, and GEXF export. Its records remain separate from scientific runs.
 - All bulk data, weights, environments and full rollouts remain on the Pod. Local project size remains under one megabyte at this checkpoint.
 - Next: complete corrected development and native-data runs, validate the workbench, choose settings prospectively, and freeze the evaluation protocol.
+
+## Checkpoint 3
+
+- Browser checks pass for desktop/mobile rendering, causal report arrival, annotation preview and commitment through the CUDA controller, linked navigation, GEXF validity, citation rejection, and episode completion.
+- Fixed empty/stale graph handling and prevented missingness from mediating two-step associations. The stopped v4 run is debugging history only; v5 restarts corrected development.
+- Added exact generation-output reuse, keyed by complete inputs and seed, plus explicit context-limit failures. Nineteen scientific/infrastructure/statistical checks pass on the Pod in an isolated source snapshot, without changing the active development process.
+- Wrote the prospective cluster-bootstrap analysis and coefficient/comparator selection rule before held-out scoring. The zero coefficient remains eligible.
+- Added the user-specified named authors: Alexander V. Mantzaris and Haley Stinebrickner at the shared UCF department, and James H. Korris at Creative Technologies Inc. The first-submission PDF remains anonymous by default.
+- Corrected synthetic development is complete; native-data development is running. Next: execute the coefficient grid and independent-model feasibility check, then freeze the protocol.

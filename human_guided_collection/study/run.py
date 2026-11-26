@@ -143,6 +143,8 @@ def run(args):
         checkpoint={"updated_utc":now(),"completed":len(summaries),
                     "total":len(worlds)*len(methods),"last_batch_seconds":elapsed,
                     "generation_calls":model.calls if model else 0,"generated_tokens":model.tokens if model else 0,
+                    "fresh_generation_calls":model.fresh_calls if model else 0,
+                    "fresh_generated_tokens":model.fresh_tokens if model else 0,
                     "cuda_peak_allocated":torch.cuda.max_memory_allocated()}
         write_json(directory/"checkpoint.json",checkpoint)
         print(json.dumps(checkpoint),flush=True)
