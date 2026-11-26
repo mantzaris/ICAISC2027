@@ -1,0 +1,14 @@
+{
+  "AFDDVN": {
+    "archive_members": 11699,
+    "unique_issue_minutes": 11691,
+    "minutes_with_distinct_products": 0,
+    "maximum_distinct_products_at_one_minute": 1
+  },
+  "FLSDVN": {
+    "archive_members": 1101,
+    "unique_issue_minutes": 1099,
+    "minutes_with_distinct_products": 0,
+    "maximum_distinct_products_at_one_minute": 1
+  }
+}

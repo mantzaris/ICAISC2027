@@ -1,0 +1,140 @@
+"""Independent record-level causal, budget, citation and completeness audit."""
+from collections import Counter
+import gzip
+import json
+import torch
+from study.common import ROOT, digest, tensor, write_json, now
+
+
+VISIBLE_FIELDS = {
+    "episode", "domain", "epoch", "deadline", "source_descriptions", "remaining",
+    "observations", "reports", "knowledge", "current_target_probability",
+    "feasible_action_ids", "pending_requests", "previous_decision", "options",
+    "episode_start_utc", "relationship_note", "node_table", "relation_table",
+    "window", "window_scores", "layout_device", "graph",
+}
+
+
+def audit_run(tag, args, protocol):
+    folder = ROOT / "runs" / tag
+    configuration = json.loads((folder / "configuration.json").read_text())
+    marker = json.loads((folder / "complete.json").read_text())
+    assert configuration["args"] == args
+    assert configuration["source_hashes"] == protocol["source_hashes"]
+    assert marker["source_hashes"] == protocol["source_hashes"]
+    assert configuration["started_utc"] >= protocol["frozen_utc"]
+    summaries = json.loads((folder / "summary.json").read_text())
+    expected = {(key, method) for key in configuration["world_ids"] for method in configuration["methods"]}
+    assert len(expected) == len(summaries) == marker["episodes"]
+    indexed = {(r["id"], r["method"]): r for r in summaries}
+    assert set(indexed) == expected
+    observed = set()
+    counts = Counter()
+    finishes = Counter()
+    outcomes = Counter()
+    calibration = []
+    numeric = []
+    for path in sorted(folder.glob("*.json.gz")):
+        with gzip.open(path, "rt") as stream:
+            data = json.load(stream)
+        summary, world, options = data["summary"], data["world"], data["options"]
+        key = (summary["id"], summary["method"])
+        assert key not in observed
+        observed.add(key)
+        assert digest(summary) == digest(indexed[key])
+        assert world["split"] == args["split"]
+        assert len(data["records"]) == options["horizon"] == 12
+        report_index = {r["id"]: r for r in world["reports"]}
+        requests = {}
+        reviews = iter(data["generations"])
+        previous_budget = options["budget"]
+        for epoch, record in enumerate(data["records"]):
+            assert epoch == record["epoch"]
+            assert record["budget_before"] == previous_budget
+            previous_budget = record["budget_after"]
+            assert record["human_override"] is None
+            for packet in record["observations"]:
+                assert packet["id"] in requests
+                assert packet["acquired"] <= packet["requested"] < packet["arrival"] <= epoch
+                assert requests[packet["id"]] == (packet["source"], packet["acquired"], packet["arrival"])
+                value = world["values"][packet["acquired"]][packet["source"]]
+                assert packet["value"] == (None if value < 0 else value)
+            history = [{k: p[k] for k in ("id", "source", "acquired", "arrival", "value")}
+                       for p in record["observations"]]
+            assert digest(history) == record["history_sha256"]
+            for group, claim in record["knowledge"].items():
+                report = report_index[claim["report_id"]]
+                assert report["arrival"] <= claim["accepted_epoch"] <= epoch
+                assert claim["document_sha256"] == report["sha256"]
+                begin, end = claim["passage_offsets"]
+                assert report["text"][begin:end] == claim["quote"]
+                assert 0 < end - begin <= 180
+                assert group == (report["group"] if options["provenance_grouping"] else report["id"])
+                if options["expiry"]:
+                    assert claim["expires"] > epoch
+            if record["intervention"] is not None:
+                generation = next(reviews)
+                finishes[generation["finish_reason"]] += 1
+                outcomes[record["intervention"]["reason"]] += 1
+                # Rule/oracle messages also serialize the same visible view.
+                view = json.loads(generation["messages"][-1]["content"])
+                assert set(view) <= VISIBLE_FIELDS
+                assert view["epoch"] == epoch
+                assert view["episode"] == digest(world["key"])[:12]
+                assert view["observations"] == history
+                assert view["remaining"] == record["budget_before"]
+                available = [r for r in world["reports"] if r["arrival"] <= epoch][-2:]
+                assert [r["id"] for r in view["reports"]] == [r["id"] for r in available]
+                for report in view["reports"]:
+                    assert report["text"] == report_index[report["id"]]["text"]
+                if summary["method"] != "oracle":
+                    assert all(r["group"] != "oracle" for r in view["reports"])
+                counts["visible_views"] += 1
+            action = record["action"]
+            cost = [0, 0, 0] if action < 0 else [[1, 1, 0], [2, 1, 0], [3, 2, 0], [4, 2, 1]][action]
+            numeric.append((record["budget_before"], record["budget_after"], cost))
+            if action >= 0:
+                assert record["numeric"]["feasible"][action]
+                tick = epoch // options["periods"][action] * options["periods"][action]
+                packet_id = "ABCD"[action] + ":" + str(tick)
+                assert packet_id not in requests
+                assert options["allowed_sources"][action]
+                arrival = epoch + options["delays"][action]
+                assert arrival < options["horizon"]
+                if world["domain"] == "real":
+                    assert all(p[0] != action for p in requests.values())
+                requests[packet_id] = (action, tick, arrival)
+                counts["collections"] += 1
+            counts["decisions"] += 1
+        assert next(reviews, None) is None
+        assert summary["probability"] == data["records"][-1]["numeric"]["target_probability"]
+        calibration.append((summary["probability"], summary["truth"], summary["brier"], world["initial_probability"]))
+        counts["episodes"] += 1
+    assert observed == expected
+    budgets = tensor(numeric)
+    budget_error = float((budgets[:, 0] - budgets[:, 2] - budgets[:, 1]).abs().max())
+    assert budget_error < 1e-10 and bool((budgets[:, 1] >= -1e-10).all())
+    scores = tensor(calibration)
+    score_error = float(((scores[:, 0] - scores[:, 1]).square() - scores[:, 2]).abs().max())
+    assert score_error < 1e-12 and bool(((scores[:, 0] >= 0) & (scores[:, 0] <= 1)).all())
+    return {**counts, "pass": True, "max_budget_error": budget_error,
+            "max_brier_error": score_error, "generation_finish_reasons": dict(finishes),
+            "intervention_outcomes": dict(outcomes),
+            "calibration_prevalence_forecast_brier": float((scores[:, 3] - scores[:, 1]).square().mean())}
+
+
+def main():
+    protocol = json.loads((ROOT / "protocol.json").read_text())
+    runs = {}
+    for tag, args in protocol["registered_runs"].items():
+        runs[tag] = audit_run(tag, args, protocol)
+        print(tag, runs[tag]["episodes"], "PASS", flush=True)
+    result = {"checked_utc": now(), "protocol_sha256": digest(protocol), "pass": True,
+              "runs": runs, "scope": "All saved evaluation episodes; record audit complements numerical replay. Exact citation is not semantic entailment."}
+    for key in ("episodes", "decisions", "collections", "visible_views"):
+        result[key] = sum(r[key] for r in runs.values())
+    write_json(ROOT / "results/record_audit.json", result)
+
+
+if __name__ == "__main__":
+    main()

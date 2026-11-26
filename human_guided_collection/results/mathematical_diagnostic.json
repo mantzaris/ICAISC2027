@@ -1,0 +1,58 @@
+{
+  "description": "Same marginal target belief, opposed polarity hypotheses; a disputed sensor can expose disagreement.",
+  "hypotheses": [
+    "0/nominal",
+    "0/fault",
+    "1/nominal",
+    "1/fault"
+  ],
+  "actions": [
+    "polarity-sensitive",
+    "independent-target",
+    "uninformative"
+  ],
+  "prior": [
+    0.45,
+    0.05,
+    0.45,
+    0.05
+  ],
+  "full_and_removed": [
+    [
+      0.07075677512089297,
+      0.42924322487910704,
+      0.07075677512089297,
+      0.42924322487910704
+    ],
+    [
+      0.44999999999999996,
+      0.05000000000000002,
+      0.44999999999999996,
+      0.05000000000000002
+    ]
+  ],
+  "information_gain": [
+    0.25242451703009827,
+    0.531004406410719,
+    0.0
+  ],
+  "group_contraction": [
+    [
+      -0.28537797193706665,
+      2.7755575615628914e-17,
+      0.0
+    ]
+  ],
+  "weighted_verification": [
+    -0.1198514258754157,
+    1.165662959529208e-17,
+    0.0
+  ],
+  "score": [
+    0.19249880409239042,
+    0.531004406410719,
+    0.0
+  ],
+  "device": "cuda:0",
+  "pass": true
+}

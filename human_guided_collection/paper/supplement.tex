@@ -1,0 +1,62 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\newcommand{\JS}{\operatorname{JS}}
+\newcommand{\clip}{\operatorname{clip}}
+\newif\ifanonymous
+\ifdefined\NamedAuthors\anonymousfalse\else\anonymoustrue\fi
+\begin{document}
+\title{Supplement: Report-Grounded Collection Orchestration}
+\titlerunning{Supplement: Report-Grounded Orchestration}
+\input{authors}
+\maketitle
+
+\section{Scope of the Computational Experiment}
+The deployed workbench accepts a human's report-grounded annotation and collection override. The experiment uses generative reasoning agents as substitutes for annotation decisions. Graph inputs are structured node/edge records, not screenshots. Consequently, neither the graph--list comparison nor any downstream predictive improvement measures human perception, workload, trust, or domain expertise. A future participant study would require a distinct protocol, recruitment, consent and appropriate institutional review; none is claimed here.
+
+The synthetic task supplies controlled source faults and misleading reports. The native environmental task tests chronological ingestion of actual measurements and reports. It has simulated collection costs and communication delays, and is not an intelligence benchmark. A delayed-native-report control additionally alters receipt times. These distinctions are preserved in the run registry and results.
+
+\section{Acquisition Properties and a Counterexample}
+For a binary target, Jensen--Shannon divergence with base-2 logarithms lies in $[0,1]$. Let $C_g(a)$ denote current divergence minus expected post-observation divergence, where the expectation uses the arithmetic mixture of the two observation forecasts. Since both divergences lie in $[0,1]$ and the mixture is a probability distribution, $-1\leq C_g(a)\leq1$.
+
+Reliability and validity give nonnegative weights $\omega_g$. Therefore the normalized verification term obeys
+\[
+ \left|\frac{\sum_g\omega_g C_g(a)}{\max(1,\sum_g\omega_g)}\right|
+ \leq\frac{\sum_g\omega_g}{\max(1,\sum_g\omega_g)}\leq1.
+\]
+It follows that the proposed score differs from target information gain by at most $\lambda$ bits. This is a bounded-influence property, not a bound on prediction error or regret. With no active annotations, zero weights, or $\lambda=0$, the score reduces exactly to information gain.
+
+Contraction need not be positive. Consider four hypotheses with target labels $(0,0,1,1)$ and baseline probabilities $(.45,.05,.45,.05)$. Add one annotation factor $(-2,2,-2,2)$ to the log weights. Both models still have target marginal $(.5,.5)$ and hence zero current target divergence. A candidate with positive-reading probabilities $(.1,.9,.9,.1)$ couples target and annotation mechanism. Updating the two models after either reading can separate their target marginals, so expected post-observation divergence is positive and $C_g(a)$ is negative. The CUDA diagnostic in \texttt{analysis/mathematical\_check.py} calculates the numerical example without sampling. This construction rules out a general nonnegativity claim.
+
+The arithmetic average of the two updated target distributions is not, in general, the posterior of an equally weighted model mixture: observation likelihoods change model weights. Thus the implemented expression is not identified with conditional mutual information of a model-selector variable. It is a proposed acquisition heuristic with explicit deletion semantics.
+
+\section{Annotation Semantics and Reliability}
+An annotation is a scoped model preference. Its confidence controls a generalized exponential factor, not a calibrated probability that the reported mechanism is true. With compatibility values $+1$ and $-1$, an unclipped support log-odds $\ell$ multiplies the odds between compatible and incompatible hypotheses by $\exp(2\ell)$. This distinction matters when interpreting a nominal confidence such as .8. The influence cap is $\kappa=2$, and the confidence bounds independently restrict $\ell$ to the logit range of .05--.95. The ``no cap'' control removes the additional $\kappa=2$ clipping, while those confidence bounds remain.
+
+The reliability update compares a returned packet's probability under the full and group-removal forecasts committed at request time. It updates only provenance groups that remain active when the packet returns. A repeated citation of the same predicate preserves its current support; a changed predicate starts with the new proposal's confidence. The same data also enter the observation likelihood. The rule is therefore explicitly a bounded generalized update, not exact Bayesian inference under a fully specified joint generative model.
+
+Removal of a report group holds the observation history, other current support weights, and past actions fixed. It does not reconstruct the policy trajectory that would have occurred without the report, nor undo that group's historical influence on adaptation. The within-state action diagnostic and the on-policy zero-term experiment answer different questions and are reported separately.
+
+Provenance validity is also distinct from semantic validity. A verbatim passage can be paired with an unsupported interpretation. In particular, the generic synthetic monitoring protocol describes how to assess claims but asserts no particular source mechanism. The outcome-blind template audit separately counts mechanism claims derived from this generic passage, faithful interpretations of useful or misleading bulletins, and agreement with the simulator's actual mechanism. No automated semantic truth label is assigned to unrestricted native report prose.
+
+\section{Chronology, Missingness and Native Calibration}
+Native hypotheses are complete calibration-day trajectories for each catchment, with their later binary downstream labels. All thresholds and trajectory hypotheses use 2021--2022. The year 2023 supplies development selection; 2024--2025 supply evaluation. Coverage eligibility uses measurement availability, not the target value or report usefulness. Calibration discretization thresholds are stored in \texttt{runtime/real\_data\_summary.json}.
+
+At each decision clock, the most recent measurement at or before that clock is used only if it meets the registered maximum age. Report availability uses issuance plus a receipt lag; deterministic excerpts and provider grouping are shared by all arms. Original archive bytes remain available for provenance checks. A report arriving later cannot remove a report from the initial evidence set. Distinct products at an identical issuance minute were checked before freeze; the retained archive contains no conflicting same-minute product texts for the two benchmark products.
+
+The .85/.15 matching likelihood is a fixed smoothing approximation, not a learned sensor-accuracy estimate. Calibration missing values have likelihood .5. Missing returned measurements contribute no evidence, but the binary acquisition calculation does not forecast the missing-return outcome. Native sources are acquired at most once. These choices limit repeated-value inflation, but they do not establish a fully calibrated hydrological model.
+
+\section{Replay, Randomness and Computation}
+The frozen registry fixes source/resource hashes, generative model revisions, all configurations, cohorts, coefficient selection and primary analysis. The initial registration is a repository artifact created before held-out scoring, not an external preregistration. Original-byte public-data hashes protect the retained benchmark; future downloads may have different archive metadata or revised measurements.
+
+Synthetic randomness is generated on CUDA from disjoint split seeds. The same latent world's report variants share its observations and outcome. Generative requests are keyed by model manifest, complete rendered prompt, structured schema, decoding parameters and episode/epoch seed. Identical requests reuse their exact saved output. A fresh inference call on different hardware is not asserted to be bitwise reproducible.
+
+Replay reconstructs the causal history, visible actor messages, structured action schema, knowledge state, numerical arrays and discrete decisions using recorded generations. An independent record audit checks complete cohort membership, budgets, packet chronology, citations, outcome scoring and hidden-field exclusion. These checks detect implementation inconsistencies; they cannot demonstrate that a public historical report was absent from model pretraining.
+
+Scientific tensors, simulation, graph calculations, posterior updates and resampling run on CUDA. CPU work is limited to parsing, tokenization, orchestration, serialization and rendering. Device telemetry measures the shared study workflow, including initialization, generation, numerical control and idle gaps. Cache reuse and shared execution prevent interpreting those measurements as isolated per-arm latency or energy estimates.
+
+\section{Additional Evidence}
+\input{supplement_results}
+\end{document}

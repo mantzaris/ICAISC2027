@@ -1,0 +1,65 @@
+# Reproducing the study
+
+The scientific implementation requires CUDA. The recorded environment is Python 3.12, PyTorch 2.8.0 with CUDA 12.8, vLLM 0.11.0, and an NVIDIA RTX 6000 Ada (48 GB class). Exact package versions are in [requirements.txt](requirements.txt) and [environment.json](runtime/environment.json). CPU parsing, tokenization, file I/O and figure rendering are permitted; scientific tensors and statistical resampling use the GPU.
+
+## Files and storage
+
+Source, protocol, compact results and small publication figures belong in Git. Weights, environments, data, output caches and full episode records are excluded. The authorized execution location is:
+
+```
+/workspace/ICAISC2027/human_guided_collection
+```
+
+`data/raw/` retains original public source bytes; `data/processed/real_v3.pt` retains the exact chronological benchmark; `runs/` holds compressed episode records with visible inputs, generated outputs and all numerical decisions. The raw generated-likelihood prompts are under `.runtime/likelihood_generations.json`. Model weights can be downloaded again from the recorded immutable revisions.
+
+Exact replay requires the retained data and run artifacts. Fresh public downloads may contain revisions or different archive bytes. After protocol freeze, the download script preserves the original manifest and reports a checksum discrepancy instead of silently changing the benchmark. The final artifact inventory records hashes for the retained bulk archive.
+
+## Environment and pinned models
+
+From this project directory on a CUDA machine with Python 3.12:
+
+```bash
+python3.12 -m venv --system-site-packages .venv
+source runtime/env.sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python runtime/download_model.py
+.venv/bin/python runtime/download_secondary.py
+.venv/bin/python -m pytest -q tests
+```
+
+The primary model is Qwen3-8B revision `b968826d9c46dd6066d109eabc6255188de91218`; the independent analyst model is Phi-3.5-mini-instruct revision `2fe192450127e6a83f7441aef6e3ca586c338b77`. Both run BF16 without CPU offload or model-weight updates. The primary synthetic likelihoods are analytical. The retained raw generated table is a distinct control because its elicitation failed a consistency audit.
+
+The runtime session file contains the user-authorized execution deadline. A later reproduction needs its own explicit execution window; the original run's deadline must remain preserved in the archived protocol. Do not silently disable the deadline check to extend the current authorized study.
+
+## Frozen execution and analysis
+
+Once development selection is complete, `runtime/freeze_protocol.py` creates `protocol.json` exactly once. It records the complete evaluation configurations, scientific source hashes, model/data resource hashes, primary analysis hashes, comparators, coefficient, cohorts and success margins. It refuses to create a new freeze after an evaluation configuration exists. This is a prospective repository freeze, not registration with an external service.
+
+The complete held-out run list is executed with:
+
+```bash
+source runtime/env.sh
+.venv/bin/python runtime/evaluation_queue.py
+```
+
+The runner rejects changed scientific code, resources or unregistered evaluation arguments. Each completed batch is saved atomically. A restarted run skips intact completed episodes and refuses to mix changed configurations. Logical generation requests and newly generated tokens are distinct: identical complete prompts, schemas, parameters and seeds reuse the exact same output.
+
+Primary analysis and deterministic replay use:
+
+```bash
+.venv/bin/python analysis/evaluate.py
+.venv/bin/python analysis/replay.py evaluation_main_synthetic
+.venv/bin/python analysis/replay.py evaluation_main_real
+.venv/bin/python analysis/mechanisms.py evaluation_main_synthetic
+.venv/bin/python analysis/mechanisms.py evaluation_main_real
+```
+
+Replay reconstructs visible actor messages and action schemas, consumes recorded generations, and checks every knowledge state, resource transition and discrete collection choice. Fresh model sampling is not claimed to be bitwise reproducible. The primary analysis pairs worlds and resamples complete clusters on CUDA; see [the prospective specification](docs/analysis_plan.md).
+
+Development versions are retained as debugging history. Early raw-forecast and unconstrained-action results must not be relabeled as final evaluation. The rationale and ordering of changes are in [prospective refinements](docs/prospective_refinements.md) and [checkpoints](progress.md).
+
+## Workbench and manuscript
+
+The [workbench instructions](interface/README.md) describe the local service and SSH tunnel. It uses development scenarios and writes human demonstration records outside scientific run directories. A browser check script is provided for an already-started Chromium debugging endpoint; it is not required for numerical reproduction.
+
+From `paper/`, `make` builds the anonymous PDF and `make named` builds the author version. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. Compiled PDFs are excluded from Git. Submission and repository pushing remain with the author.

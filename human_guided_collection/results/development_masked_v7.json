@@ -1,0 +1,402 @@
+{
+  "tag": "development_masked_v7",
+  "means": {
+    "all": {
+      "agentic": {
+        "mean_brier": 0.147503298882721,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.12190773485381552,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 350
+      },
+      "autonomous": {
+        "mean_brier": 0.1347687210587591,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.1347687210587591,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.13933681265440648,
+        "n": 96,
+        "invalid": 24,
+        "reviews": 384,
+        "accepted_annotations": 336
+      },
+      "full": {
+        "mean_brier": 0.13504051208203927,
+        "n": 96,
+        "invalid": 22,
+        "reviews": 384,
+        "accepted_annotations": 336
+      },
+      "list": {
+        "mean_brier": 0.13074159253946366,
+        "n": 96,
+        "invalid": 25,
+        "reviews": 384,
+        "accepted_annotations": 336
+      },
+      "premission": {
+        "mean_brier": 0.13195331382464706,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 96,
+        "accepted_annotations": 96
+      },
+      "rules": {
+        "mean_brier": 0.128359060227639,
+        "n": 96,
+        "invalid": 0,
+        "reviews": 384,
+        "accepted_annotations": 192
+      }
+    },
+    "useful": {
+      "agentic": {
+        "mean_brier": 0.14744424702879774,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.09357466536000593,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "autonomous": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.10405789256714026,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "full": {
+        "mean_brier": 0.10102165049743746,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "list": {
+        "mean_brier": 0.10608053813162782,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "premission": {
+        "mean_brier": 0.10123669963766233,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      },
+      "rules": {
+        "mean_brier": 0.11851376228970487,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      }
+    },
+    "irrelevant": {
+      "agentic": {
+        "mean_brier": 0.1475328248096827,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.10925296485405633,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "autonomous": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.1460795980337964,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "full": {
+        "mean_brier": 0.13564653017161982,
+        "n": 32,
+        "invalid": 6,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "list": {
+        "mean_brier": 0.13720470985689634,
+        "n": 32,
+        "invalid": 9,
+        "reviews": 128,
+        "accepted_annotations": 96
+      },
+      "premission": {
+        "mean_brier": 0.13564653017161982,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      },
+      "rules": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      }
+    },
+    "misleading": {
+      "agentic": {
+        "mean_brier": 0.1475328248096827,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "automatic": {
+        "mean_brier": 0.16289557434738433,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 127
+      },
+      "autonomous": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 0,
+        "accepted_annotations": 0
+      },
+      "display": {
+        "mean_brier": 0.1347687210587591,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 0
+      },
+      "eig": {
+        "mean_brier": 0.1678729473622828,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "full": {
+        "mean_brier": 0.1684533555770605,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "list": {
+        "mean_brier": 0.14893952962986678,
+        "n": 32,
+        "invalid": 8,
+        "reviews": 128,
+        "accepted_annotations": 120
+      },
+      "premission": {
+        "mean_brier": 0.15897671166465913,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 32,
+        "accepted_annotations": 32
+      },
+      "rules": {
+        "mean_brier": 0.13179469733445306,
+        "n": 32,
+        "invalid": 0,
+        "reviews": 128,
+        "accepted_annotations": 96
+      }
+    }
+  },
+  "intervention_outcomes": {
+    "knowledge_updated": 1646,
+    "quote is not exact report evidence": 71,
+    "abstained": 315,
+    "display_only": 703,
+    "no_change": 49
+  },
+  "examples": [
+    {
+      "method": "list",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 9,
+      "event": {
+        "accepted": false,
+        "reason": "quote is not exact report evidence",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.8,
+          "select": -1,
+          "reason": "The report indicates that maintenance claims are not direct observations, implying the system is operating under nominal conditions without exceptional faults."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 0,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "nominal",
+          "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.6,
+          "select": -1,
+          "reason": "The report indicates that a message about possible maintenance is not a direct observation, implying the system is operating under nominal conditions without exceptional mechanism."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 3,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "shared_AB",
+          "quote": "a relay fault can invert both indicators together",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "Report r1 indicates a relay fault can invert both A and B indicators, suggesting a common A/B polarity error."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 6,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "shared_AB",
+          "quote": "a relay fault can invert both indicators together",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates a relay fault can invert both A and B indicators, suggesting a common A/B polarity error."
+        }
+      }
+    },
+    {
+      "method": "list",
+      "epoch": 9,
+      "event": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r1",
+          "predicate": "shared_AB",
+          "quote": "a relay fault can invert both indicators together",
+          "confidence": 0.7,
+          "select": -1,
+          "reason": "The report indicates a relay fault can invert both A and B indicators, suggesting a common A/B polarity error."
+        }
+      }
+    }
+  ]
+}
