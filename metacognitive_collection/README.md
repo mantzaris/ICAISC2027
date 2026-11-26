@@ -6,7 +6,7 @@ An ICAISC 2027 research project on whether a frozen generative agent can use for
 
 **Preserved first study:** 4,032 GPU-run evaluation episodes, 277,248 decisions, 432 separate same-history probes, five main figures, two supplementary figures, and complete recorded-generation replay. The [claim audit](results/claim_audit.md) distinguishes supported findings from unresolved hypotheses. The feedback update has 15.2% lower mean corruption error than temporal BED, but its adjusted interval includes zero and its specificity guards fail. The study does not establish robust superiority over that comparator.
 
-The updated [anonymous paper](paper/main.pdf) and [supplement](paper/supplement.pdf) introduce generative temporal explanations and compare both studies; [the original package](followup/first_study/) is preserved separately. Edit [main.tex](paper/main.tex) and [supplement.tex](paper/supplement.tex) directly: each contains its complete manuscript content and author block, and [references.bib](paper/references.bib) is the single bibliography. Generated tables are updated inline. Inspect the [follow-up decision example](followup/results/decision_example.md) and [first-study example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.
+The [anonymous paper](paper/main.pdf) is a complete main-only submission introducing generative temporal explanations. Edit [main.tex](paper/main.tex) directly: it contains the essential equations, all five main figures and their captions, complete primary comparison/guard tables, limitations, and author block. [references.bib](paper/references.bib) is the single bibliography. There is no supplemental manuscript or reference to one in the paper or submission source ZIP. [The original study package](followup/first_study/) remains a historical research record. Inspect the [follow-up decision example](followup/results/decision_example.md) and [submission guide](paper/submission_guide.md). The source package contains author details; the review PDF is anonymous. Nothing has been submitted or pushed.
 
 ## Study map
 
@@ -21,8 +21,8 @@ The updated [anonymous paper](paper/main.pdf) and [supplement](paper/supplement.
 | `src/`, `tests/` | CUDA simulator, frozen-model interface, memory, acquisition, feedback, and scientific checks. |
 | `configs/`, `development/`, `runtime/` | Frozen schedule, all tuning results, dependency/model locks, and GPU runtime measurements. |
 | `results/`, `figures/data/` | Compact audit tables, paired intervals, mechanisms, and plotting data after completed runs. |
-| `followup/figures/`, `paper/` | Five new main figures, the sole native-transition example, and the updated Springer-format manuscript. Original figures remain in `figures/`. |
-| `artifacts/` | Review PDFs, named proof/source archive, compact reproducibility archive, separate full record archives for both studies, and SHA-256 checksums. |
+| `followup/figures/`, `paper/` | Five main figures, including the sole native-transition example, and the complete Springer-format main manuscript. Earlier figures remain research records. |
+| `artifacts/` | Anonymous main PDF, named proof/main-only source archive, compact reproducibility archive, separate full record archives for both studies, and SHA-256 checksums. |
 | `runs/`, `followup/runs/` | Full compressed agent/evaluator records and source snapshots; intentionally outside Git. |
 | [followup/REPRODUCIBILITY.md](followup/REPRODUCIBILITY.md) | Frozen follow-up data, model, execution, analysis, replay, and packaging instructions. |
 

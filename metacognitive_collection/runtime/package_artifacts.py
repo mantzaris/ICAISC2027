@@ -73,10 +73,8 @@ def main():
     for marker in ('TODO','TBD','INSERT RESULTS'): assert marker not in text
     output=root/'artifacts';output.mkdir(exist_ok=True)
     shutil.copy2(review,output/'ICAISC2027_anonymous_review.pdf')
-    supplement=root/'paper/supplement.pdf'
-    supplement_text=subprocess.check_output(['pdftotext',str(supplement),'-'],text=True)
-    for author in authors['authors']: assert author['name'] not in supplement_text and author['email'] not in supplement_text
-    shutil.copy2(supplement,output/'ICAISC2027_anonymous_supplement.pdf')
+    obsolete=output/'ICAISC2027_anonymous_supplement.pdf'
+    if obsolete.exists(): obsolete.unlink()
     # Flat, publisher-friendly source bundle, with the user-supplied author details.
     stage=root/'.runtime/submission_source'
     # Rebuild this generated staging directory so retired fragments cannot leak
@@ -84,26 +82,31 @@ def main():
     if stage.exists(): shutil.rmtree(stage)
     stage.mkdir(parents=True)
     (stage/'figures').mkdir(exist_ok=True)
-    for name in ('main.tex','supplement.tex','references.bib'):
+    for name in ('main.tex','references.bib'):
         p=root/'paper'/name
         if p.suffix=='.tex':
             source=p.read_text()
             assert not re.search(r'\\(?:input|include)\b',source),name
+            assert 'supplement' not in source.lower(),name
             (stage/name).write_text(source.replace('../followup/figures/','figures/').replace('../figures/','figures/').replace('{template/splncs04}','{splncs04}'))
         else: shutil.copy2(p,stage/name)
     main_tex=(stage/'main.tex').read_text().replace('\\anonymoustrue','\\anonymousfalse').replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}')
     (stage/'main.tex').write_text(main_tex)
     for name in ('llncs.cls','splncs04.bst'): shutil.copy2(root/'paper/template'/name,stage/name)
-    for path in (root/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
-    if (followup/'figures').exists():
-        for path in (followup/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
+    # Include only figures actually used by the main manuscript.
+    figure_names=re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',main_tex)
+    for name in sorted(set(figure_names)):
+        assert Path(name).name==name and Path(name).suffix=='.pdf',name
+        paths=[folder/name for folder in (followup/'figures',root/'figures') if (folder/name).is_file()]
+        assert len(paths)==1,(name,paths)
+        shutil.copy2(paths[0],stage/'figures'/name)
     (stage/'README.txt').write_text(
-        'ICAISC 2027 submission sources. Compile main.tex and supplement.tex with latexmk -pdf.\n'
-        'Each TeX file contains its complete text, equations, tables, captions, and author block; neither inputs other TeX files.\n'
+        'ICAISC 2027 main-paper submission sources. Compile main.tex with latexmk -pdf.\n'
+        'main.tex contains the complete text, equations, comparison tables, captions, and author block, with no external TeX includes.\n'
         'Edit the single references.bib for references. Figure PDFs and the publisher class/style remain separate assets.\n'
-        'main.tex defaults to named mode; supplement.tex defaults to anonymous mode. Both contain the supplied author details.\n'
-        'Set anonymoustrue for review or anonymousfalse for named output in the corresponding TeX file.\n'
-        'The separately supplied review PDFs are anonymous.\n')
+        'Only the figures used in main.tex are included. There is no supplementary manuscript or additional review attachment.\n'
+        'The source defaults to named mode with the supplied author details. Set anonymoustrue for review or anonymousfalse for named output.\n'
+        'The separately supplied review PDF is anonymous.\n')
     subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=stage,check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     named_text=subprocess.check_output(['pdftotext',str(stage/'main.pdf'),'-'],text=True)
     for author in authors['authors']: assert author['name'] in named_text
