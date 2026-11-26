@@ -1,0 +1,89 @@
+[
+  {
+    "catchment": {
+      "name": "Cedar",
+      "down": "05464500",
+      "up": "05464000",
+      "station": "CID",
+      "pil": "AFDDVN"
+    },
+    "downstream_names": [
+      "Cedar River at Cedar Rapids, IA"
+    ],
+    "upstream_names": [
+      "Cedar River at Waterloo, IA"
+    ],
+    "thresholds": [
+      3610.0,
+      0.0,
+      0.01,
+      10600.0
+    ],
+    "calibration_cases": 618,
+    "calibration_positive": 34,
+    "episodes_by_split": {
+      "calibration": 618,
+      "development": 22,
+      "evaluation": 87
+    },
+    "test_outcomes_inspected": false
+  },
+  {
+    "catchment": {
+      "name": "Iowa",
+      "down": "05465500",
+      "up": "05454500",
+      "station": "IOW",
+      "pil": "AFDDVN"
+    },
+    "downstream_names": [
+      "Iowa River at Wapello, IA"
+    ],
+    "upstream_names": [
+      "Iowa River at Iowa City, IA"
+    ],
+    "thresholds": [
+      1780.0,
+      0.0,
+      0.01,
+      17700.0
+    ],
+    "calibration_cases": 568,
+    "calibration_positive": 32,
+    "episodes_by_split": {
+      "calibration": 568,
+      "development": 23,
+      "evaluation": 97
+    },
+    "test_outcomes_inspected": false
+  },
+  {
+    "catchment": {
+      "name": "Skunk",
+      "down": "05474000",
+      "up": "05471500",
+      "station": "BRL",
+      "pil": "AFDDVN"
+    },
+    "downstream_names": [
+      "Skunk River at Augusta, IA"
+    ],
+    "upstream_names": [
+      "South Skunk River near Oskaloosa, IA"
+    ],
+    "thresholds": [
+      826.0,
+      0.0,
+      0.01,
+      8300.0
+    ],
+    "calibration_cases": 633,
+    "calibration_positive": 28,
+    "episodes_by_split": {
+      "calibration": 633,
+      "development": 19,
+      "evaluation": 77
+    },
+    "test_outcomes_inspected": false
+  }
+]

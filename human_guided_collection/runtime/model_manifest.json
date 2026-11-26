@@ -1,0 +1,13 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "dtype": "bfloat16"
+}

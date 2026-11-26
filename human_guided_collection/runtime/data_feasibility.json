@@ -1,0 +1,34 @@
+[
+  {
+    "name": "usgs",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05464500&startDT=2023-06-01&endDT=2023-06-03&parameterCd=00060",
+    "status": 200,
+    "bytes": 25301,
+    "sha256": "143c424cf8af358827f8384997e9283e2ed72435c8138c58e2a7213792f02d75",
+    "preview": "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalSc"
+  },
+  {
+    "name": "noaa",
+    "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2023/72546014933.csv",
+    "status": 200,
+    "bytes": 36822,
+    "sha256": "48661c476a2bde160781f149d112592fa9ef719376f181049b351a585491d9a2",
+    "preview": "<!DOCTYPE html>\n\n<!--\nCopyright 2014-2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.\n\nLicensed under the Apache License, Versi"
+  },
+  {
+    "name": "afd",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDMX&fmt=text&sdate=2023-06-01&edate=2023-06-03&limit=9999",
+    "status": 200,
+    "bytes": 44891,
+    "sha256": "f5ee62693b98e6e6cc69d3e00ed66a181d2fb23590c418593a40b7bdcb936992",
+    "preview": "\u0001\n532 \nFXUS63 KDMX 022334\nAFDDMX\n\nArea Forecast Discussion\nNational Weather Service Des Moines IA\n634 PM CDT Fri Jun 2 2023\n\n...Updated for "
+  },
+  {
+    "name": "asos",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=DSM&data=tmpf&data=dwpf&data=mslp&data=p01i&year1=2023&month1=6&day1=1&year2=2023&month2=6&day2=3&tz=Etc%2FUTC&format=onlycomma&latlon=no&elev=no&missing=M&trace=T&direct=no&report_type=3",
+    "status": 200,
+    "bytes": 2184,
+    "sha256": "27a79846c4d4fdd4f52e4fc58582e060784d67dbeb603bc4fc22e3d4f7cb03da",
+    "preview": "station,valid,tmpf,dwpf,mslp,p01i\nDSM,2023-06-01 00:54,80.00,61.00,1011.60,0.00\nDSM,2023-06-01 01:54,78.00,61.00,1011.40,0.00\nDSM,2023-06-01"
+  }
+]

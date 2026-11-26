@@ -25,3 +25,13 @@ The execution clock began at **2026-11-26 18:13:07 UTC**. The absolute 28-hour d
 | 26–28 hours | Final archive manifests, compact commits, delivery |
 
 These are upper scheduling targets, not a requirement to wait. Reduce exploratory runs before weakening the core comparisons.
+
+## Checkpoint 1
+
+- Downloaded the pinned Qwen3-8B revision on the Pod and completed a CUDA structured-generation probe.
+- Retrieved all 170 planned public source files, with original-byte hashes. Verified the six USGS station identities from source metadata.
+- Implemented CUDA information/verification scoring, typed knowledge factors, resource feasibility, Pareto filtering, and adaptive event graphs.
+- Eight initial scientific checks pass on the Pod, including analytic information gain, counterfactual disagreement, missing-annotation reduction, visibility, budgets, partition distance, and graph edge semantics.
+- Built chronological real-data calibration and coverage manifests without inspecting held-out performance.
+- Started a small synthetic development smoke run. Its purpose is to expose implementation and prompt failures before a frozen evaluation.
+- Prospective scope refinements are recorded in docs/prospective_refinements.md.
