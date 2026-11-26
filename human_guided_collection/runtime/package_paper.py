@@ -1,0 +1,73 @@
+"""Create local review-ready PDFs and named source archive; never submits."""
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def pdf_info(path):
+    info = subprocess.check_output(["pdfinfo", str(path)], text=True)
+    return {line.split(":", 1)[0]: line.split(":", 1)[1].strip()
+            for line in info.splitlines() if ":" in line}
+
+
+def main():
+    paper = ROOT / "paper"
+    subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
+    info = pdf_info(paper / "main.pdf")
+    assert info.get("Author") == "Anonymous authors"
+    text = subprocess.check_output(["pdftotext", str(paper / "main.pdf"), "-"], text=True)
+    for identifying in ("Haley Stinebrickner", "James H. Korris", "Creative Technologies Inc.",
+                        "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu", "james.korris@cretecinc.com"):
+        if identifying in text:
+            raise ValueError("Anonymous PDF contains author-identifying text: " + identifying)
+    named = subprocess.check_output(["pdftotext", str(paper / "named.pdf"), "-"], text=True)
+    for required in ("Alexander V. Mantzaris", "Haley Stinebrickner", "James H. Korris",
+                     "Creative Technologies Inc.", "james.korris@cretecinc.com"):
+        if required not in named:
+            raise ValueError("Named PDF is missing author information: " + required)
+    output = ROOT / "artifacts/submission"
+    output.mkdir(parents=True, exist_ok=True)
+    for source, target in (("main.pdf", "ICAISC2027_anonymous.pdf"),
+                           ("named.pdf", "ICAISC2027_named.pdf"),
+                           ("supplement.pdf", "supplement_anonymous.pdf")):
+        shutil.copy2(paper / source, output / target)
+    archive_path = output / "ICAISC2027_named_source.zip"
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        sources = sorted(paper.glob("*.tex")) + [paper / "Makefile"]
+        sources += sorted((paper / "template").glob("*"))
+        sources += sorted((ROOT / "figures").glob("*.pdf")) + [ROOT / "references.bib"]
+        for path in sources:
+            if not path.is_file(): continue
+            name = "source/" + str(path.relative_to(ROOT))
+            if path == paper / "main.tex":
+                archive.writestr(name, "% Named source for the conference source-file upload.\n\\def\\NamedAuthors{1}\n" + path.read_text())
+            else:
+                archive.write(path, name)
+        archive.writestr("README.txt", "ICAISC 2027 named source package\n\nThe separate ICAISC2027_anonymous.pdf is the review PDF.\nThis source package builds the named version by default, as requested by the conference.\nRun `make` in source/paper with a LaTeX installation.\nThe supplement is supporting material; include it only if the submission system permits.\nNo submission or publication has been performed.\n")
+    files = {}
+    for path in sorted(output.iterdir()):
+        if path.is_file():
+            item = {"bytes": path.stat().st_size, "sha256": digest(path)}
+            if path.suffix == ".pdf":
+                metadata = pdf_info(path)
+                item.update(pages=int(metadata["Pages"]), author_metadata=metadata.get("Author", ""))
+            files[path.name] = item
+    manifest = {"packaged_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "local_directory": str(output), "files": files,
+                "submission_performed": False, "push_performed": False}
+    (ROOT / "runtime/paper_package.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps(manifest, indent=2))
+
+
+if __name__ == "__main__": main()

@@ -14,6 +14,10 @@ Source, protocol, compact results and small publication figures belong in Git. W
 
 Exact replay requires the retained data and run artifacts. Fresh public downloads may contain revisions or different archive bytes. After protocol freeze, the download script preserves the original manifest and reports a checksum discrepancy instead of silently changing the benchmark. The final artifact inventory records hashes for the retained bulk archive.
 
+For exact reconstruction, extract `exact_reproduction.tar.gz` into a separate directory. It contains the original public-data bytes, processed calibration bundle, all saved generations/episodes, the source snapshot and a detailed per-file hash inventory. Model weights and the Python environment are excluded. Numerical replay uses recorded generations and does not need fresh language-model inference.
+
+The original acquisition path was `runtime/fetch_data.py`, followed by `python -m study.real`. The frozen data manifest records each query. Re-downloading is useful for inspecting the acquisition method, but a changed upstream file is a new data version, not an exact replacement for the archived benchmark.
+
 ## Environment and pinned models
 
 From this project directory on a CUDA machine with Python 3.12:
@@ -30,6 +34,8 @@ source runtime/env.sh
 The primary model is Qwen3-8B revision `b968826d9c46dd6066d109eabc6255188de91218`; the independent analyst model is Phi-3.5-mini-instruct revision `2fe192450127e6a83f7441aef6e3ca586c338b77`. Both run BF16 without CPU offload or model-weight updates. The primary synthetic likelihoods are analytical. The retained raw generated table is a distinct control because its elicitation failed a consistency audit.
 
 The runtime session file contains the user-authorized execution deadline. A later reproduction needs its own explicit execution window; the original run's deadline must remain preserved in the archived protocol. Do not silently disable the deadline check to extend the current authorized study.
+
+Deterministic replay and analysis can run after the original deadline because they consume saved artifacts. Fresh generative execution checks the active authorized session window. The original queue additionally retains its original deadline; a later authorized regeneration can invoke each recorded `study.run` configuration under its separately documented session instead of treating the archived queue's deadline as a new authorization.
 
 ## Frozen execution and analysis
 
@@ -62,4 +68,4 @@ Development versions are retained as debugging history. Early raw-forecast and u
 
 The [workbench instructions](interface/README.md) describe the local service and SSH tunnel. It uses development scenarios and writes human demonstration records outside scientific run directories. A browser check script is provided for an already-started Chromium debugging endpoint; it is not required for numerical reproduction.
 
-From `paper/`, `make` builds the anonymous PDF and `make named` builds the author version. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. Compiled PDFs are excluded from Git. Submission and repository pushing remain with the author.
+From `paper/`, `make` builds the anonymous PDF, `make named` builds the author version, and `make supplement` builds extended supporting material. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. `runtime/package_paper.py` checks anonymous/named metadata and produces a named-source ZIP with compact hashes and page counts. Compiled PDFs and ZIPs are excluded from Git. Submission and repository pushing remain with the author; see [delivery notes](docs/submission_notes.md).

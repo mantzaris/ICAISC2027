@@ -69,6 +69,10 @@ xml=evaluate("window.exportBlob.text()")
 import xml.etree.ElementTree as ET
 tree=ET.fromstring(xml)
 assert len(tree.findall(".//{http://www.gexf.net/1.2draft}node"))>8
+attributes=tree.findall(".//{http://www.gexf.net/1.2draft}attvalue")
+assert any(a.get("for")=="quote" and a.get("value") for a in attributes)
+assert any(a.get("for")=="document_sha256" and len(a.get("value", ""))==64 for a in attributes)
+assert any(a.get("for")=="relationship" and a.get("value")=="cites" for a in attributes)
 call("Emulation.setDeviceMetricsOverride",{"width":390,"height":844,"deviceScaleFactor":1,"mobile":True})
 assert evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 bad=requests.post(BASE+"/api/annotate",json={"report_id":"r1","predicate":"shared_AB","quote":"fabricated citation",
@@ -103,7 +107,7 @@ assert not errors,errors
 result={"checked_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"pass":True,
     "checks":["desktop renders four choices","report arrives causally","citation preview updates graph",
               "operator annotation commits through CUDA controller","node/list navigation",
-              "GEXF parses with typed nodes","desktop/mobile no horizontal overflow",
+              "GEXF preserves typed nodes, citation, hash and relationships","desktop/mobile no horizontal overflow",
               "fabricated citation rejected","episode completion handled","no JavaScript exceptions",
               "64 native development scenarios available","native report annotation commits",
               "native once-per-source constraint","native mobile layout"],

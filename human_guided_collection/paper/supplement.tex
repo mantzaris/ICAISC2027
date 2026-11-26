@@ -46,6 +46,8 @@ The reliability update compares a returned packet's probability under the full a
 
 Removal of a report group holds the observation history, other current support weights, and past actions fixed. It does not reconstruct the policy trajectory that would have occurred without the report, nor undo that group's historical influence on adaptation. The within-state action diagnostic and the on-policy zero-term experiment answer different questions and are reported separately.
 
+Changing the acquisition coefficient also changes the scores visible in later agent inputs. Consequently, the on-policy zero-term comparison includes any resulting changes in generated annotations as well as numerical action selection. It does not identify a direct ranking effect alone. The same-history diagnostic instead recalculates the action with the verification term removed while holding that record's current knowledge and feasible set fixed.
+
 Provenance validity is also distinct from semantic validity. A verbatim passage can be paired with an unsupported interpretation. In particular, the generic synthetic monitoring protocol describes how to assess claims but asserts no particular source mechanism. The outcome-blind template audit separately counts mechanism claims derived from this generic passage, faithful interpretations of useful or misleading bulletins, and agreement with the simulator's actual mechanism. No automated semantic truth label is assigned to unrestricted native report prose.
 
 \section{Chronology, Missingness and Native Calibration}
@@ -55,10 +57,14 @@ At each decision clock, the most recent measurement at or before that clock is u
 
 The .85/.15 matching likelihood is a fixed smoothing approximation, not a learned sensor-accuracy estimate. Calibration missing values have likelihood .5. Missing returned measurements contribute no evidence, but the binary acquisition calculation does not forecast the missing-return outcome. Native sources are acquired at most once. These choices limit repeated-value inflation, but they do not establish a fully calibrated hydrological model.
 
+The surrogate receives gauge identifiers and feature descriptions, together with river-scoped flood excerpts, but no separate gauge-to-river map or physical calibration-threshold values. This can limit interpretation of regional forecast prose and applies to all report-aware arms. The human workbench's catchment/date label is navigation metadata in a development demonstration, not an evaluated human input condition. The native experiment therefore tests this particular metadata contract, not unrestricted expert hydrological reasoning.
+
 \section{Replay, Randomness and Computation}
 The frozen registry fixes source/resource hashes, generative model revisions, all configurations, cohorts, coefficient selection and primary analysis. The initial registration is a repository artifact created before held-out scoring, not an external preregistration. Original-byte public-data hashes protect the retained benchmark; future downloads may have different archive metadata or revised measurements.
 
 Synthetic randomness is generated on CUDA from disjoint split seeds. The same latent world's report variants share its observations and outcome. Generative requests are keyed by model manifest, complete rendered prompt, structured schema, decoding parameters and episode/epoch seed. Identical requests reuse their exact saved output. A fresh inference call on different hardware is not asserted to be bitwise reproducible.
+
+The synthetic prior is fixed at .6 nominal and .1 each for A fault, B fault, shared A/B fault, and genuine change. Conditional target values and modeled onsets are equiprobable. The evaluated population instead balances stable, genuine-change, single-fault and shared-fault regimes. The analytically correct conditional sensor likelihoods therefore do not imply a matched prior. All numerical arms share this nominal-favoring prior; it is not estimated from the held-out outcomes.
 
 Replay reconstructs the causal history, visible actor messages, structured action schema, knowledge state, numerical arrays and discrete decisions using recorded generations. An independent record audit checks complete cohort membership, budgets, packet chronology, citations, outcome scoring and hidden-field exclusion. These checks detect implementation inconsistencies; they cannot demonstrate that a public historical report was absent from model pretraining.
 

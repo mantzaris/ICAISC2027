@@ -46,7 +46,7 @@ def main():
         earliest = start if earliest is None else min(earliest, start)
         runs[tag] = summarize(samples, start, end)
     output = {"analyzed_utc": now(),
-              "scope": "Physical GPU samples during the evaluation workflow, including model loading, numerical control and gaps. Not wall-plug energy or an isolated per-arm measurement. Intervals exceeding 30 seconds are excluded from energy integration and reported as gaps.",
+              "scope": "Physical GPU samples during the evaluation workflow, including model loading, numerical control, gaps and occasional concurrent workbench/replay checks. Not wall-plug energy or an isolated per-arm measurement. Intervals exceeding 30 seconds are excluded from energy integration and reported as gaps.",
               "evaluation_workflow": summarize(samples, earliest, timestamp(completion["completed_utc"])),
               "runs": runs}
     write_json(ROOT / "results/gpu_telemetry.json", output)

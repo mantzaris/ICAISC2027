@@ -15,7 +15,7 @@ ssh -N -L 8777:127.0.0.1:8777 -p 40636 root@195.26.233.54
 
 Open http://127.0.0.1:8777. Advance to step 3 to receive a contextual report. Select a report node or its linked list entry, select an exact passage, and preview a scoped annotation. The option table shows score changes before committing. Collect a feasible source or wait; the same CUDA controller validates the choice and writes its trace under `.runtime/interface_session.json`.
 
-The network includes observed co-occurrence, two-step associations, report citations, proposed source effects, and collection links. Export GEXF for Gephi. Link types have different meanings; spatial proximity is not a probability or causal claim.
+The network includes observed co-occurrence, two-step associations, report citations, proposed source effects, and collection links. GEXF export preserves the node types, typed edges, report citation, document hash, support, expiry, collection scores and feasibility for Gephi inspection. Link types have different meanings; spatial proximity is not a probability or causal claim.
 
 The data selector also offers all 64 native development scenarios from 2023. Choose a catchment/date and start a new scenario to inspect original NWS report excerpts alongside USGS and weather-derived observations. Native annotations concern future downstream high or low flow; each source may be collected once. The numerical controller uses calibration-period trajectories, and the interface never reveals the future target outcome. These scenarios require the prepared public-data cache.
 
