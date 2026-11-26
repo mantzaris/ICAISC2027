@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+STUDY_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REMOTE_STUDY='root@195.26.233.54:/workspace/ICAISC2027/human_guided_collection'
+TRANSFER_SSH='ssh -p 40636 -o BatchMode=yes -o UserKnownHostsFile=/tmp/icaisc2027_runpod_known_hosts'
+# Copy compact evidence only. Bulk data, models and episode files remain remote.
+# --update preserves a newer locally produced browser-validation record.
+rsync -azu --include='*.json' --include='*.md' --exclude='*' \
+  -e "$TRANSFER_SSH" "$REMOTE_STUDY/results/" "$STUDY_ROOT/results/"
+rsync -azu --include='*.pdf' --exclude='*' \
+  -e "$TRANSFER_SSH" "$REMOTE_STUDY/figures/" "$STUDY_ROOT/figures/"
+rsync -azu --include='*_checkpoint.json' --include='*_complete.json' \
+  --include='artifact_inventory.json' --exclude='*' \
+  -e "$TRANSFER_SSH" "$REMOTE_STUDY/runtime/" "$STUDY_ROOT/runtime/"
+rsync -azu --include='claim_table.tex' --include='loss_table.tex' \
+  --include='component_table.tex' --exclude='*' \
+  -e "$TRANSFER_SSH" "$REMOTE_STUDY/paper/" "$STUDY_ROOT/paper/"

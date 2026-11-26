@@ -12,6 +12,13 @@ Source, protocol, compact results and small publication figures belong in Git. W
 
 `data/raw/` retains original public source bytes; `data/processed/real_v3.pt` retains the exact chronological benchmark; `runs/` holds compressed episode records with visible inputs, generated outputs and all numerical decisions. The raw generated-likelihood prompts are under `.runtime/likelihood_generations.json`. Model weights can be downloaded again from the recorded immutable revisions.
 
+For the authorized Pod, `bash runtime/sync_source.sh` uploads source while
+excluding generated results, figures and execution checkpoints.
+`bash runtime/pull_evidence.sh` downloads compact result files, publication
+figures, generated tables and completion markers. Neither command transfers
+model weights or full rollout files. Locally produced browser-validation
+records and final paper PDFs are copied explicitly when preparing the archive.
+
 Exact replay requires the retained data and run artifacts. Fresh public downloads may contain revisions or different archive bytes. After protocol freeze, the download script preserves the original manifest and reports a checksum discrepancy instead of silently changing the benchmark. The final artifact inventory records hashes for the retained bulk archive.
 
 For exact reconstruction, extract `exact_reproduction.tar.gz` into a separate directory. It contains the original public-data bytes, processed calibration bundle, all saved generations/episodes, the source snapshot and a detailed per-file hash inventory. Model weights and the Python environment are excluded. Numerical replay uses recorded generations and does not need fresh language-model inference.
@@ -44,6 +51,13 @@ The primary model is Qwen3-8B revision `b968826d9c46dd6066d109eabc6255188de91218
 The runtime session file contains the user-authorized execution deadline. A later reproduction needs its own explicit execution window; the original run's deadline must remain preserved in the archived protocol. Do not silently disable the deadline check to extend the current authorized study.
 
 Deterministic replay and analysis can run after the original deadline because they consume saved artifacts. Fresh generative execution checks the active authorized session window. The original queue additionally retains its original deadline; a later authorized regeneration can invoke each recorded `study.run` configuration under its separately documented session instead of treating the archived queue's deadline as a new authorization.
+
+Fresh generation also needs a separate working copy with empty `runs/` and
+generation-output cache directories; otherwise completed episodes and identical
+requests are deliberately reused. Preserve the original archive, record the new
+hardware and execution window, and distinguish those new outputs from the
+original study. The model-download scripts create new local snapshot-path files
+without changing the pinned model manifests.
 
 ## Frozen execution and analysis
 

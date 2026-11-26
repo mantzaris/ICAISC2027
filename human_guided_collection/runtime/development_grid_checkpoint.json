@@ -1,0 +1,13 @@
+{
+  "updated_utc": "2026-11-26T20:28:12.630401+00:00",
+  "completed": [
+    "development_grid_v7_synthetic_0p0",
+    "development_grid_v7_real_0p0",
+    "development_grid_v7_synthetic_0p25",
+    "development_grid_v7_real_0p25",
+    "development_grid_v7_synthetic_0p5",
+    "development_grid_v7_real_0p5",
+    "development_grid_v7_synthetic_1p0",
+    "development_grid_v7_real_1p0"
+  ]
+}
