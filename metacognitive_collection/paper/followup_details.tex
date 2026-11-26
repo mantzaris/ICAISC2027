@@ -1,0 +1,25 @@
+\section{Temporal Program Specification}
+Let $q_s^N(z)$ and $q_s^F(z)$ denote the frozen LLM's age-zero probabilities of report one under nominal operation and a fault in source $s$, respectively. The numerical scaffold composes these elicited quantities; it does not ask the LLM to generate executable programs. A hypothesis contains current state $z$, kind, affected-source mask $M$, hypothetical epoch $\tau$, and strength $\kappa\in\{0.5,1\}$. Single-source masks cover A--D; two-source masks cover all six pairs. The two-source family shares the generated unresolved category, while an additional unresolved hypothesis has report probability $0.5$.
+
+For report acquisition epoch $a_i$ and public response lag $\ell_{s_i}$, a genuine-change hypothesis uses
+\begin{equation}
+z_i(h)=\begin{cases}1-z,&\max\{0,a_i-\ell_{s_i}\}<\tau,\\ z,&\text{otherwise},\end{cases}
+\qquad q_i(h)=q^N_{s_i}(z_i(h)).
+\end{equation}
+The synthetic B source has $\ell_B=1$; the real-record adapter uses zero additional lag because lag is already present in the measured series. A fault hypothesis instead assumes a constant occupancy/environmental state and uses
+\begin{equation}
+q_i(h)=q^N_{s_i}(z)+\kappa\,\mathbf 1\{s_i\in M,\ a_i\ge\tau\}
+\big[q^F_{s_i}(z)-q^N_{s_i}(z)\big].
+\end{equation}
+After clipping $q_i$ to $[0.02,0.98]$, the likelihood is $q_i^{y_i}(1-q_i)^{1-y_i}$. These rules retain acquisition time rather than substituting arrival time. At epoch $t$, possible $\tau$ values are integers from $\max(0,t-32)$ through $t$. There are at most $2(1+33+10\cdot33\cdot2+1)=1,390$ hypotheses. Only the shared public history window and its reports no older than 32 epochs enter the update. Missing reports contribute no likelihood term.
+
+Generated category mass is mixed with $0.2/14$, raised to power $0.25$, and divided among that category's expansions before multiplication by likelihoods. The acquisition support mixture distributes its $0.02$ mass equally across fourteen categories, then equally within each category. This matches the fourteen-category mixture used for reported state probabilities. Numerical summation is FP32 on CUDA; atomic reductions need not be bit-identical across executions.
+
+The model family permits a single state transition or a single fault onset within a hypothesis. It does not jointly represent an arbitrary sequence of repairs, simultaneous state change and sensor corruption, or adaptive deception. Strengths approximate gradual drift through a small mixture rather than fitting a drift process. Conditional multiplication approximates sensor independence. The new method changes several linked ingredients relative to temporal BED: support, temporal likelihoods, proposal weighting, clipping, and collection/retention rules. Component controls constrain mechanism claims, but do not establish that every ingredient is necessary.
+
+\section{Follow-up Controls and Real-Data Boundary}
+The pacing-only controls separately remove holding or pacing. Segment controls set proposal power to zero, remove two-source masks, remove temporal segmentation, or remove pacing. The uniform-proposal arm still uses LLM-elicited likelihoods and the same generation schedule, including invalid-response handling. It tests generated proposal weights, not whether this binary task requires an LLM at all. Removing segmentation fixes fault onset at zero and makes the state-change likelihood static; the same received-history limit and other numerical settings remain.
+
+The raw UCI file is redistributed unchanged with attribution and its CC BY 4.0 license. Fixed binary encodings and deliberate injected-fault transformations are documented separately. Calibration uses only the first recorded date; development and test dates are disjoint. Neither held-out occupancy labels, global CSV row numbers, window IDs, event epochs, nor faulty-source identities enter the policy prompt. The evaluator retains these fields for auditing. Native real measurements have no annotated sensor-fault ground truth, so a generated fault explanation is not scored as a verified physical diagnosis.
+
+The real primary uncertainty unit is recording date. All methods see the same 89 held-out windows, but these are not 89 independent rooms. Date bootstrap intervals with only five dates are limited estimates; the secondary sign-flip test has coarse resolution. Contiguous-block and window sensitivities are descriptive. An additional, separately labeled diagnostic groups native windows by whether occupancy changes during epochs 16--63. It reports date-averaged errors without a subgroup significance claim and cannot change the frozen success criteria.

@@ -1,0 +1,10 @@
+{
+  "figure": "followup01_method",
+  "plot_code_sha256": "cd7004a20ccbe93037e4a74aff5218bcc5cc8610547ce67c6a04bf60d0799e46",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "calibration.json": "467116f60f1c301ec21442ae8b764e3aa46c0095aa427f98b75e3d64e86b7264",
+    "split_manifest.json": "aba4a5b38e866ce5035d1a200fbcc41173ee1d2aa4e4a8cccd69f98a5ca3f502"
+  },
+  "uncertainty": "Prespecified corrected intervals for primary contrasts; otherwise descriptive 95% intervals. Real means give equal weight to five dates."
+}

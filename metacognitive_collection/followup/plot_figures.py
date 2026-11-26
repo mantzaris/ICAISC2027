@@ -24,7 +24,7 @@ COLOR={'bed_recent':'#555555','feedback':'#882255','paced':'#0072B2','segmented'
        'bed_soft':'#CC79A7','fixed':'#AA7733'}
 STYLE={'bed_recent':'--','feedback':':','paced':'-.','segmented':'-','bed_soft':'-','fixed':'-'}
 REGIMES=('stable','world_change','drift','false_reports')
-REGIME_LABEL=('Stable','Real change','Drift','Reversal')
+REGIME_LABEL=('Stable','State\nchange','Drift','Reversal')
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':12,'axes.titlesize':12.5,'axes.labelsize':12,
     'xtick.labelsize':11,'ytick.labelsize':11,'legend.fontsize':10.5,'pdf.fonttype':42,'ps.fonttype':42,
     'svg.fonttype':'none','axes.spines.top':False,'axes.spines.right':False,'savefig.dpi':300})
@@ -66,32 +66,32 @@ def box(ax,x,y,w,h,text,color='#E8EFF5',size=12):
 def method_figure():
     fig,axes=plt.subplots(2,2,figsize=(7.4,5.1))
     fig.subplots_adjust(left=.07,right=.98,top=.94,bottom=.10,wspace=.38,hspace=.52)
-    ax=axes[0,0];ax.axis('off');ax.set_title('A  Generative collection loop',loc='left')
-    box(ax,0,.64,.43,.24,'Received reports\n+ past forecasts')
-    box(ax,.57,.64,.43,.24,'Frozen Qwen3\nstate / causes')
-    box(ax,0,.20,.43,.24,'Request + commit\nnext forecast',color='#E3F0E8')
-    box(ax,.57,.20,.43,.24,'CUDA update\n+ constrained EIG',color='#E3F0E8')
+    ax=axes[0,0];ax.axis('off');ax.set(xlim=(-.03,1.03),ylim=(-.05,1));ax.set_title('A  Generative collection loop',loc='left')
+    box(ax,0,.64,.43,.24,'Reports +\npast forecasts',size=11.5)
+    box(ax,.57,.64,.43,.24,'Frozen Qwen3\nstate / causes',size=11.5)
+    box(ax,0,.20,.43,.24,'Request +\nforecast',color='#E3F0E8',size=11.5)
+    box(ax,.57,.20,.43,.24,'CUDA update\njoint EIG',color='#E3F0E8',size=11.5)
     for xy,xytext in [((.56,.76),(.44,.76)),((.79,.45),(.79,.62)),((.44,.32),(.56,.32)),((.22,.62),(.22,.45))]:
         ax.annotate('',xy=xy,xytext=xytext,arrowprops={'arrowstyle':'->','color':'#445566'})
-    ax.text(.5,-.01,'Truth / event labels: evaluator only',ha='center',fontsize=11,color='#A63B2B')
+    ax.text(.5,.13,'Truth and event labels:\nevaluator only',ha='center',va='top',fontsize=11,color='#A63B2B')
     ax=axes[0,1];ax.set_title('B  Paced resources and checks',loc='left')
     t=np.arange(64);limit=np.minimum(96*(t+1)/64+6,96)
     ax.plot(t,limit,color=COLOR['paced'],lw=2,label='Energy spending ceiling')
     ax.scatter([7,23,39,55],[18,42,66,90],marker='D',s=38,color=COLOR['segmented'],zorder=3,label='Check released')
     ax.set(xlabel='Decision epoch',ylabel='Cumulative energy',xlim=(0,64),ylim=(0,103),xticks=[0,16,32,48,64])
     ax.legend(loc='upper left',fontsize=10,frameon=False)
-    ax.text(.02,.05,'Reserve resources for remaining checks',transform=ax.transAxes,fontsize=10.5)
-    ax=axes[1,0];ax.axis('off');ax.set_title('C  Temporal explanation family',loc='left')
-    for y,text,color in [( .77,'Nominal: one state throughout','#EBEBEB'),(.53,'World change: all sources, before / after','#DDEDE5'),
-                         (.29,'Fault: one or two sources, before / after','#F4E3D5'),(.05,'Unresolved: uninformative report model','#E4E4F1')]:
-        box(ax,0,y,.99,.18,text,color,size=10.5)
-    ax.text(.5,-.13,'Generated proposal × time-indexed likelihoods',ha='center',fontsize=10.5)
-    ax=axes[1,1];ax.axis('off');ax.set_title('D  Real data: chronological split',loc='left')
-    box(ax,0,.68,.99,.22,'22 Dec: calibration (1,462 records)','#F4E3D5',11)
-    box(ax,0,.35,.99,.22,'23 Dec: development (43 windows)','#E8EFF5',11)
-    box(ax,0,.02,.99,.22,'5 later dates: test (89 windows)','#DDEDE5',11)
+    ax.text(.48,.06,'Reserve funding for\nremaining checks',transform=ax.transAxes,fontsize=10.5)
+    ax=axes[1,0];ax.axis('off');ax.set(xlim=(-.03,1.03));ax.set_title('C  Temporal explanation family',loc='left')
+    for y,text,color in [( .78,'Nominal: one state throughout','#EBEBEB'),(.54,'World change\nall sources, before / after','#DDEDE5'),
+                         (.30,'Source fault\none or two channels','#F4E3D5'),(.06,'Unresolved\nuninformative reports','#E4E4F1')]:
+        box(ax,0,y,.99,.20,text,color,size=11)
+    ax.text(.5,-.03,'Generated proposals ×\ntime-indexed likelihoods',ha='center',va='top',fontsize=11)
+    ax=axes[1,1];ax.axis('off');ax.set(xlim=(-.03,1.03));ax.set_title('D  Real data: chronological split',loc='left')
+    box(ax,0,.68,.99,.22,'22 Dec: calibration\n1,462 records','#F4E3D5',11.5)
+    box(ax,0,.35,.99,.22,'23 Dec: development\n43 windows','#E8EFF5',11.5)
+    box(ax,0,.02,.99,.22,'5 later dates: test\n89 windows','#DDEDE5',11.5)
     for y in (.61,.28): ax.annotate('',xy=(.5,y-.03),xytext=(.5,y+.05),arrowprops={'arrowstyle':'->','lw':.8})
-    ax.text(.5,-.14,'Motion · CO₂ · light · sound; 64 records/window',ha='center',fontsize=10.5)
+    ax.text(.5,-.03,'Motion · CO₂ · light · sound\n64 records/window',ha='center',va='top',fontsize=11)
     save(fig,'followup01_method',['calibration.json','split_manifest.json'])
 
 
