@@ -151,11 +151,14 @@ def controls(secondary):
     save(fig, "component_controls")
 
 
-def main(workflow_only=False):
+def main(workflow_only=False, primary_only=False):
     setup(); workflow()
     if workflow_only:
         return
     primary = json.loads((ROOT / "results/primary_analysis.json").read_text())
+    if primary_only:
+        forest(primary); losses(primary)
+        return
     secondary = json.loads((ROOT / "results/secondary_analysis.json").read_text())
     if not secondary["complete"]:
         raise ValueError("Publication figures require all registered controls")
@@ -164,5 +167,8 @@ def main(workflow_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--workflow-only", action="store_true")
-    main(parser.parse_args().workflow_only)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--workflow-only", action="store_true")
+    scope.add_argument("--primary-only", action="store_true")
+    args = parser.parse_args()
+    main(args.workflow_only, args.primary_only)
