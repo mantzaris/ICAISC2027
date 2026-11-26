@@ -15,6 +15,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# ICAISC prefers around 12 pages; adopt 12 including references as our ceiling.
+# The published instructions do not identify a hard conference maximum.
+MAX_MANUSCRIPT_PAGES = 12
 
 
 def digest(path):
@@ -38,6 +41,7 @@ def pdf_check(path, authors, anonymous):
         assert token not in text, (path.name, token)
     info = command(['pdfinfo', str(path)])
     pages = int(re.search(r'^Pages:\s+(\d+)', info, re.MULTILINE).group(1))
+    assert 1 <= pages <= MAX_MANUSCRIPT_PAGES, (path.name, pages, '12-page manuscript ceiling')
     font_lines = command(['pdffonts', str(path)]).splitlines()[2:]
     assert font_lines, path.name
     for row in font_lines:
@@ -47,7 +51,7 @@ def pdf_check(path, authors, anonymous):
         assert 'Type 3' not in row, (path.name, row)
     return {'pages': pages, 'sha256': digest(path),
             'author_mode': 'anonymous' if anonymous else 'named',
-            'fonts_embedded_and_scalable': True}, text
+            'fonts_embedded_and_scalable': True, 'within_page_ceiling': True}, text
 
 
 def check_records(archive_path, folder):
@@ -178,6 +182,14 @@ def main():
                                'main_anonymity_switch_matches_review_pdf': True,
                                'folder': str(stage.relative_to(ROOT))},
         'source_layout': source_layout,
+        'page_policy': {
+            'project_ceiling_including_references': MAX_MANUSCRIPT_PAGES,
+            'applies_to': ['anonymous review', 'named proof', 'both fresh source builds'],
+            'conference_guidance': 'Initial full papers preferably around 12 pages',
+            'hard_conference_maximum_confirmed': False,
+            'source': 'https://icaisc.eu/',
+            'checked_on': '2026-11-26',
+        },
         'submission_contains_only_main_manuscript_and_used_assets': True,
         'record_archives': records, 'packaged_sha256': checks,
         'five_followup_main_figures_and_prespecified_native_case_in_compiled_sources': True,

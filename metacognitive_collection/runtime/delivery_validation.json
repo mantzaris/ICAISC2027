@@ -1,19 +1,21 @@
 {
-  "validated_utc": "2026-11-26T12:21:52.835960+00:00",
+  "validated_utc": "2026-11-26T15:48:09.297360+00:00",
   "scope": "Delivery validation of both completed studies, outside their frozen scientific analyses.",
   "status": "passed",
   "pdfs": {
     "ICAISC2027_anonymous_review.pdf": {
-      "pages": 15,
-      "sha256": "13821cbe90eb8c9b4c24814725f84ce055ae8fb4f2ede750359488e26616c02d",
+      "pages": 12,
+      "sha256": "87948b5e4e6b9f16ff915a9ca01f96deb2e9499543a764e4bf0a93be2c9176db",
       "author_mode": "anonymous",
-      "fonts_embedded_and_scalable": true
+      "fonts_embedded_and_scalable": true,
+      "within_page_ceiling": true
     },
     "ICAISC2027_author_version.pdf": {
-      "pages": 15,
-      "sha256": "f25eea69dac116cd1e09e9b57aa241cf48c2b5021fb7fb2dd0d52573827237b8",
+      "pages": 12,
+      "sha256": "9e003cf986d0922721ba1a0c9c39d177c194afcf05814f264ff22a8b3007702b",
       "author_mode": "named",
-      "fonts_embedded_and_scalable": true
+      "fonts_embedded_and_scalable": true,
+      "within_page_ceiling": true
     }
   },
   "zip_entries": {
@@ -24,7 +26,7 @@
     "status": "passed",
     "text_identical_to_named_proof": true,
     "main_anonymity_switch_matches_review_pdf": true,
-    "folder": ".runtime/delivery_source_check_cslw3751"
+    "folder": ".runtime/delivery_source_check_ft7ncjxm"
   },
   "source_layout": {
     "tex_files": [
@@ -43,6 +45,18 @@
       "followup_table_native"
     ]
   },
+  "page_policy": {
+    "project_ceiling_including_references": 12,
+    "applies_to": [
+      "anonymous review",
+      "named proof",
+      "both fresh source builds"
+    ],
+    "conference_guidance": "Initial full papers preferably around 12 pages",
+    "hard_conference_maximum_confirmed": false,
+    "source": "https://icaisc.eu/",
+    "checked_on": "2026-11-26"
+  },
   "submission_contains_only_main_manuscript_and_used_assets": true,
   "record_archives": {
     "ICAISC2027_run_records.tar.gz": {
@@ -56,10 +70,10 @@
   },
   "packaged_sha256": {
     "ICAISC2027_followup_run_records.tar.gz": "415590caef2026487768f69893be212839709f5daa09a8f2c1285a94f448d2d4",
-    "ICAISC2027_author_version.pdf": "f25eea69dac116cd1e09e9b57aa241cf48c2b5021fb7fb2dd0d52573827237b8",
-    "ICAISC2027_reproducibility.zip": "443fb2bd0969b0d35bf99d478fc6200196bd721306269cd947f73736ce7b66ce",
-    "ICAISC2027_submission_sources.zip": "1c1cf45a95d8feb4bf8324f674ba187eb8c2574e16ddac80f139cbe2fbcea7eb",
-    "ICAISC2027_anonymous_review.pdf": "13821cbe90eb8c9b4c24814725f84ce055ae8fb4f2ede750359488e26616c02d",
+    "ICAISC2027_author_version.pdf": "9e003cf986d0922721ba1a0c9c39d177c194afcf05814f264ff22a8b3007702b",
+    "ICAISC2027_reproducibility.zip": "63e7ff29a662fd164f387d53d76d4ce446ddfcd74c079136bef7c0aa293455af",
+    "ICAISC2027_submission_sources.zip": "3f82713ce8af22e0869443e225e8b4c2475d544ab6af4cf865723a2c2b17f428",
+    "ICAISC2027_anonymous_review.pdf": "87948b5e4e6b9f16ff915a9ca01f96deb2e9499543a764e4bf0a93be2c9176db",
     "ICAISC2027_run_records.tar.gz": "367b534da05ee9f5a07ba67c46e4e55ec6c93b68d461f263cf9a6280b33a4558"
   },
   "five_followup_main_figures_and_prespecified_native_case_in_compiled_sources": true,

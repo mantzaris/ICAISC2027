@@ -10,8 +10,14 @@ import subprocess
 import tarfile
 import zipfile
 from pathlib import Path
+from runtime.audit_delivery import MAX_MANUSCRIPT_PAGES
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def check_page_count(path):
+    info=subprocess.check_output(['pdfinfo',str(path)],text=True)
+    pages=int(re.search(r'^Pages:\s+(\d+)',info,re.MULTILINE).group(1))
+    assert 1<=pages<=MAX_MANUSCRIPT_PAGES,(str(path),pages,'12-page manuscript ceiling')
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--with-records',action='store_true');args=parser.parse_args()
@@ -66,6 +72,7 @@ def main():
             for extension in ('pdf','svg','png'): assert (followup/'figures'/f'{name}.{extension}').stat().st_size>1000
             for name,d in manifest['inputs'].items(): assert digest(followup/'figures/data'/name)==d
     review=root/'paper/main.pdf'
+    check_page_count(review)
     text=subprocess.check_output(['pdftotext',str(review),'-'],text=True)
     authors=json.loads((root/'paper/authors.json').read_text())
     for author in authors['authors']:
@@ -105,9 +112,11 @@ def main():
         'main.tex contains the complete text, equations, comparison tables, captions, and author block, with no external TeX includes.\n'
         'Edit the single references.bib for references. Figure PDFs and the publisher class/style remain separate assets.\n'
         'Only the figures used in main.tex are included. There is no supplementary manuscript or additional review attachment.\n'
+        'Both versions fit within the project ceiling of 12 pages including references, following ICAISC\'s preferred length.\n'
         'The source defaults to named mode with the supplied author details. Set anonymoustrue for review or anonymousfalse for named output.\n'
         'The separately supplied review PDF is anonymous.\n')
     subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=stage,check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    check_page_count(stage/'main.pdf')
     named_text=subprocess.check_output(['pdftotext',str(stage/'main.pdf'),'-'],text=True)
     for author in authors['authors']: assert author['name'] in named_text
     shutil.copy2(stage/'main.pdf',output/'ICAISC2027_author_version.pdf')

@@ -1,31 +1,36 @@
 {
-  "validated_utc": "2026-11-26T12:20:41.339083+00:00",
-  "previous_validation_utc": "2026-11-26T12:01:02.755331+00:00",
+  "validated_utc": "2026-11-26T15:47:22.204125+00:00",
+  "previous_validation_utc": "2026-11-26T12:20:41.339083+00:00",
   "status": "passed",
-  "scope": "Visual review of the complete main-only manuscript after integrating essential equations, definitions, and primary comparison tables; no new scientific analysis.",
-  "main_pages": 15,
+  "scope": "Visual review after fitting both author modes within 12 pages including references; editorial/layout revision only, with no new scientific analysis.",
+  "main_pages": 12,
   "main_figures": 5,
   "main_tables": 2,
   "essential_equations": 10,
   "checks": [
-    "Reviewed all 15 rendered main-paper pages, with close inspection of the feedback equations and primary tables.",
-    "All five method/result figures are unchanged and included in the main document.",
-    "All eight primary synthetic contrasts, eight specificity guards, and four primary native contrasts appear in two tables.",
-    "The forecast-error monitor, feedback update, information score, resource constraints, temporal likelihoods, mixture update, and support mixture appear explicitly.",
-    "The recovery endpoint and limits of five-date real-data inference are defined in the main text.",
-    "No supplement reference or external TeX include occurs in the main source or rendered text.",
-    "No overfull boxes or undefined references occur in the main build."
+    "Reviewed all 12 rendered pages in both anonymous and named modes, including revised final pages.",
+    "All five figures retain their original assets and full text-width sizing; plot labels and legends remain legible.",
+    "All ten labeled display equations and three primary comparison table blocks are byte-identical to the previous 15-page source.",
+    "Both result tables retain all eight synthetic contrasts, eight specificity guards, and four native contrasts.",
+    "Standard Springer class/style, body fonts, margins, and equation sizes are unchanged; prose, captions, reference venue names, author line breaks, and float placement were edited.",
+    "The recovery definition, native five-date inference limits, unsuccessful guards, and component limitations remain in the main paper.",
+    "Both author modes are 12 pages including references, with no overfull boxes or undefined references.",
+    "No supplement reference or external TeX include occurs in the main source or rendered text."
   ],
   "sha256": {
-    "paper/main.pdf": "13821cbe90eb8c9b4c24814725f84ce055ae8fb4f2ede750359488e26616c02d",
+    "paper/main.pdf": "87948b5e4e6b9f16ff915a9ca01f96deb2e9499543a764e4bf0a93be2c9176db",
     "followup/figures/followup01_method.pdf": "91b4d1bf828789d39a89a329ca4e9fab7bb83022579c0ff4f8222599fb699708",
     "followup/figures/followup02_synthetic.pdf": "d406ff10c5e03f6e95204b272f29d34c926634989247d8d3c05cc5bfe2c32142",
     "followup/figures/followup03_real.pdf": "66ce5932bd79729b1bedbb6e2e24f509776190dcbf44882c4ebaef62996b277e",
     "followup/figures/followup04_robustness.pdf": "cefa497ee98ddb4167b56e4190ee57dcb790d7014125c42e26fccf2b361c4b98",
-    "followup/figures/followup05_traces.pdf": "73dcd022f33b806eb4de5884579930f95d26ff49c0d8499865fc03384d6e16eb"
+    "followup/figures/followup05_traces.pdf": "73dcd022f33b806eb4de5884579930f95d26ff49c0d8499865fc03384d6e16eb",
+    "paper/main.tex": "88097e195c9bba849f67fcd597d16b7b50c36680efbb69ca70d9f690d07a3712",
+    "paper/references.bib": "342b0088a0a6ed02c2739e84c4a809bef26989d8690346af34cd17fbd0afcde9"
   },
   "not_claimed": [
     "independent native transition replication",
     "fresh LLM generation equivalence across hosts"
-  ]
+  ],
+  "named_pages": 12,
+  "page_ceiling_including_references": 12
 }

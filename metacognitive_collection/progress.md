@@ -2,6 +2,8 @@
 
 Both the original study and the two-approach follow-up are complete. The submission is now one main paper with five figures, ten labeled equations, and two tables containing every primary corruption contrast, specificity guard, and native-data contrast. Essential definitions and baseline updates have been integrated into the main text. There is no supplemental manuscript in the submission package or reference to one in the main source/PDF. Original study artifacts remain historical records under `followup/first_study/`.
 
+The November 26 page-length revision reduces both anonymous and named versions to **12 pages including references**, using standard Springer fonts and margins. Redundant prose was condensed, conference names in references abbreviated, and float placement improved; every primary table block, displayed equation, and figure asset is unchanged. The current conference instructions prefer around twelve pages without stating a hard maximum. Packaging and fresh-source delivery checks enforce a conservative twelve-page ceiling for both author modes.
+
 The manuscript title is **Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: Generative Temporal Explanations**. The introduction defines autonomy, metacognition, and orchestration operationally and distinguishes multi-sensor evidence from operational multi-domain validation. All submission content resides in `paper/main.tex`, with one separate `references.bib`; the three primary-comparison blocks update inline. These editorial and source-layout revisions change no scientific methods, data, results, or frozen success criteria.
 
 ## Completed follow-up

@@ -9,7 +9,7 @@
 \newcommand{\clip}{\operatorname{clip}}
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\textfraction}{0.06}
-\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\floatpagefraction}{0.9}
 \newif\ifanonymous
 \anonymoustrue
 \begin{document}
@@ -24,45 +24,37 @@
   \author{Alexander V. Mantzaris\inst{1}\thanks{Corresponding author.} \and James H. Korris\inst{2}}
   \authorrunning{A. V. Mantzaris and J. H. Korris}
   \institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences\\
-    University of Central Florida\\
-    4000 University Blvd, Orlando, FL 32816, USA\\
+    University of Central Florida, 4000 University Blvd, Orlando, FL 32816, USA\\
     \email{alexander.mantzaris@ucf.edu}
     \and
-    Creative Technologies Inc.\\
-    \email{james.korris@cretecinc.com}}
+    Creative Technologies Inc., \email{james.korris@cretecinc.com}}
 \fi
 % END INLINED: authors
 \maketitle
 \begin{abstract}
 % BEGIN INLINED: followup_abstract
-An adaptive collection agent must distinguish faulty sources from genuine change while retaining resources for later checks. We introduce generative temporal explanations: a tempered mixture of explicit fault/change hypotheses integrated with paced collection and evidence retention. We compare this controller with pacing alone and existing generative experimental-design adaptations. Qwen3-8B supplies proposals and counterfactual probabilities; GPU computation evaluates evidence and selects budget-feasible requests without retraining. A separately frozen evaluation contains 4,236 episodes using asynchronous synthetic sensors and real motion, CO$_2$, light, and sound recordings. Temporal explanations reduce early corruption Brier error from 0.1016 to 0.0113 versus temporal BED, with a paired 99.375\% difference interval of $[-0.1145,-0.0671]$; late error also improves. On untouched occupancy recordings, five-date mean error falls from 0.1636 to 0.0290, but only one test window contains an occupancy transition. However, five-date sign-flip tests do not reject, genuine-change noninferiority remains unresolved, and pacing alone does not establish improvement. Ablations favor uniform proposal weights for early corruption error, limiting attribution to generated proposals. The results support a useful bounded collection system, while rejecting a claim of uniformly reliable metacognitive adaptation.
+Generative temporal explanations combine fault/change hypotheses with paced sensing and evidence retention for autonomous collection. Frozen Qwen3-8B supplies proposals and counterfactual probabilities; GPU computation selects requests without retraining. Across 4,236 synthetic and real-measurement episodes, early corruption Brier error falls from 0.1016 to 0.0113 versus temporal Bayesian experimental design (99.375\% paired difference interval $[-0.1145,-0.0671]$); late error also improves. Native five-date error falls from 0.1636 to 0.0290, but only one window contains an occupancy transition and secondary sign-flip tests do not reject. Genuine-change noninferiority remains unresolved. Pacing alone does not establish improvement, and uniform proposal weights outperform generated weights on early corruption error. Results support a bounded collection mechanism with explicit reliability limits.
 % END INLINED: followup_abstract
 \keywords{Generative agents \and Metacognition \and Active sensing \and Experimental design \and Distribution shift}
 \end{abstract}
 \section{Introduction}
 % BEGIN INLINED: followup_introduction
-A collection agent can recognize a bad forecast yet fail to improve its next decision. It may have spent its budget, forgotten evidence while waiting, or mistaken genuine change for a sensor fault. These cases matter when sources update at different speeds and verification is expensive. Autonomous metacognitive collection calls for adaptation without retraining and reproducible accounts of chosen and rejected options~\cite{amcom}.
+A collection agent may detect forecast error yet exhaust its budget, forget evidence, or mistake change for a fault. Autonomous metacognitive collection requires adaptation and reproducible decision traces~\cite{amcom}. Here, autonomy selects sources, metacognition revises state/reliability beliefs, and orchestration allocates heterogeneous sensing under shared constraints. Multi-domain intelligence motivates our proxy; operational validation is not claimed.
 
-Here, autonomy means automated source selection; metacognition means monitoring and revising beliefs about the state and source reliability; orchestration means allocating collection across heterogeneous sources under shared resource constraints. Multi-domain intelligence motivates the task. The experiments evaluate a multi-sensor proxy, with no operational multi-domain validation.
-
-We ask whether a frozen generative agent can improve sustained collection by retaining evidence between arrivals and comparing source faults with genuine state changes under equal budgets. An earlier synthetic evaluation motivates this question: source-attributed prompt feedback failed its target, and numerical feedback reduced corruption error from 0.0929 to 0.0788 against temporal BED, but its paired 99\% difference interval $[-0.0325,0.0036]$ crossed zero and both specificity guards failed. The present evaluation uses fresh worlds and real measurements.
-
-We introduce generative temporal explanations for collection orchestration, combining an explicit temporal fault/change mixture with paced collection and evidence retention. Frozen Qwen3-8B supplies proposals and counterfactual probabilities; CUDA evaluates hypotheses and selects requests. The contribution is a domain-specific temporal update and an auditable comparison spanning fresh asynchronous simulations and actual motion, CO$_2$, light, and sound recordings. Corrected paired contrasts, genuine-change guards, component removals, and adverse examples constrain the resulting reliability claims.
+Earlier prompt/numerical feedback failed its improvement and specificity targets. We test a new temporal update combining generated fault/change hypotheses, paced collection, and evidence retention. Fresh worlds and real recordings assess equal-cap improvement, genuine-change guards, and component contributions.
 % END INLINED: followup_introduction
 \section{Related Work}
 % BEGIN INLINED: followup_related
-Information-based probe selection predates LLMs~\cite{diagnosis}. BED-LLM~\cite{bedllm} obtains hypotheses and response probabilities from an LLM and selects questions by expected information gain. Bayesian Model Discovery~\cite{bmd} already combines generated models, residual feedback, and informative experiments; LLM-based feature acquisition~\cite{elicitation} separates elicitation from numerical decisions. Our comparison uses documented BED-LLM adaptations, not reproduced published benchmark scores.
+Information-based probing predates LLMs~\cite{diagnosis}. BED-LLM~\cite{bedllm} elicits hypotheses/probabilities and maximizes information gain. Bayesian Model Discovery~\cite{bmd} combines generated models, residual feedback, and experiments; feature acquisition~\cite{elicitation} separates elicitation from decisions. We compare BED-LLM adaptations, not reproduced published scores.
 
-Reflexion~\cite{reflexion} motivates contextual feedback without weight updates; intrinsic self-correction concerns~\cite{selfcorrect} motivate external readings. Power likelihoods, robust observation weighting, and attribution of surprise to change versus outliers are established~\cite{generalbayes,wolf,ambiguous}. Error-dependent attenuation alone did not resolve our first study's late-recovery and specificity concerns.
-
-Bayesian online changepoint detection~\cite{bocpd} represents uncertainty over change times. Active multi-fidelity detection~\cite{activechange} trades sensing cost against change information; robust generalized-Bayes methods provide guarantees under their assumptions~\cite{robustchange}. Budget pacing has an online-allocation literature~\cite{pacing}. Our bounded temporal expansion and release schedule inherit none of these guarantees. The narrower novelty is their tested generative combination with asynchronous provenance, protected resources, replayable decisions, and native real-measurement evaluation.
+Reflexion~\cite{reflexion} motivates contextual feedback; self-correction concerns~\cite{selfcorrect} motivate external readings. Power likelihoods and surprise attribution are established~\cite{generalbayes,wolf,ambiguous}. Changepoint detection represents uncertain change times~\cite{bocpd}; active multi-fidelity detection prices sensing~\cite{activechange}, robust generalized Bayes offers conditional guarantees~\cite{robustchange}, and pacing addresses allocation~\cite{pacing}. Our novelty combines these ideas with generated temporal alternatives and asynchronous provenance; the bounded expansion inherits no guarantees.
 % END INLINED: followup_related
 \section{Method}
 % BEGIN INLINED: followup_methods
 \subsection{Shared Generative Interface and Temporal BED}
-Frozen Qwen3-8B~\cite{qwen} generates a state probability and conditional cause weights every four epochs. Causes are nominal operation, genuine change, faults in A--D, and unresolved. Its state percentage and fourteen conditional weights define joint mass $G_t$; each cause row is normalized, a zero row becomes uniform, and two zero rows are invalid. Outputs also contain a revision of at most 180 characters and at most three received-evidence identifiers. Invalid fields or truncation trigger the logged fallback. History combines the latest sixteen received records and four nonmissing records per source. Forecasts are committed before arrival; pending requests are not measurements. No weights are updated.
+Frozen Qwen3-8B~\cite{qwen} generates a state probability and cause weights every four epochs. Causes are nominal, genuine change, faults in A--D, and unresolved. State percentage and fourteen conditional weights define $G_t$: normalize each cause row, replace a zero row by uniform mass, and reject two zero rows. Outputs include a revision ($\le180$ characters) and up to three received-evidence identifiers. History combines the latest sixteen received records and four nonmissing records per source. Forecasts precede arrival; pending requests are excluded. Invalid/truncated output retains the last valid base belief and triggers a logged wait, retained in all endpoints.
 
-The model separately elicits 336 counterfactual report probabilities for four sources, two states, seven causes, and age bins $0,1,3,6,10,20$; nearest-bin lookup defines $L_{i,t}(z,c)$ for an observed report. Our BED-LLM adaptations enumerate sensors instead of generated questions. Four constructed checks match the pinned upstream information calculation within $10^{-6}$ nats; an animal-question smoke check exercises elicitation and filtering. These checks do not reproduce published benchmark scores.
+Separately, 336 elicited report probabilities span four sources, two states, seven causes, and ages $0,1,3,6,10,20$; nearest-bin lookup defines $L_{i,t}(z,c)$. Our BED-LLM adaptations enumerate sensors. Four checks match the upstream information calculation within $10^{-6}$ nats; an animal-question smoke check exercises elicitation/filtering, without replicating published benchmarks.
 
 For the latest four nonmissing reports $R_s(t)$ from source $s$, define
 \begin{equation}
@@ -79,97 +71,95 @@ b_t(z,c)&\propto\mathbf 1\{G_t(z,c)>0\}
 \end{aligned}
 \label{eq:feedback}
 \end{equation}
-Temporal BED sets the attenuation coefficient six to zero; Soft BED sets $\omega_{i,t}=1$, retaining age-binned likelihoods. All use uniform initial mass on positive generated support. Fixed probing follows a predetermined source schedule. The four-epoch half-life and coefficient six were selected before the earlier evaluation and remain fixed here. The monitor's noise centering has zero expectation for correct forecasts before clipping, but vanishes at $\widehat q_i=0.5$ and can respond to genuine change; it is not a calibrated fault test.
+Temporal BED removes attenuation (six becomes zero); Soft BED sets $\omega_{i,t}=1$ with age-binned likelihoods. These methods initialize uniformly on positive generated support; fixed probing uses a preset schedule. Constants predate the earlier evaluation. Noise centering has zero expectation for correct forecasts before clipping, but vanishes at $\widehat q_i=0.5$ and responds to change; it is no calibrated fault test.
 
-Information-based policies use full expected information gain, subtracting conditional outcome entropy. For a hypothesis $h$ with decision distribution $\widetilde b_t$, the shared cost-aware score is
+For hypothesis distribution $\widetilde b_t$, the cost-aware information score is
 \begin{equation}
 S_t(a)=\frac{\mathcal H_t(Y_a)-\E_{h\sim\widetilde b_t}\mathcal H_t(Y_a\mid h)}
 {1+e_a/R_t^E+b_a/R_t^B+m_a/R_t^A+\delta_a/(T-t)}.\label{eq:sharedscore}
 \end{equation}
-Costs $(e_a,b_a,m_a)$ consume remaining energy, bandwidth, and active allowances; $\delta_a$ is delay. Hard feasibility enforces caps, availability, no duplicate acquisitions, and timely arrival. Zero-cost/zero-resource ratios are zero. Ordinary acquisition waits without positive feasible gain. A noncompounding $0.02$ support mixture prevents point-mass collapse. Invalid generations retain the last valid base belief and trigger a logged wait; every endpoint retains them.
+Costs $(e_a,b_a,m_a)$ consume energy, bandwidth, and active allowances; $\delta_a$ is delay. Feasibility enforces caps, availability, unique acquisitions, and timely arrival; $0/0$ cost ratios are zero. Acquisition waits without positive feasible gain. A noncompounding $0.02$ support mixture prevents point-mass collapse.
 
 \subsection{Approach 1: Paced Collection with Evidence Retention}
-Forecast feedback cannot repair a decision after all sensing resources are spent. Let $B_j$ and $R_{j,t}$ be initial and remaining energy/bandwidth, $C_{j,t}=B_j-R_{j,t}$, $K_0,K_t$ the initial and remaining verification allowances, and $c_{D,j}$ the cost of source D. We modify the feasible set by
+Let $B_j,R_{j,t}$ denote initial/remaining energy or bandwidth, $C_{j,t}=B_j-R_{j,t}$ expenditure, $K_0,K_t$ initial/remaining checks, and $c_{D,j}$ verification-source D's cost. Feasibility additionally requires
 \begin{align}
 C_{j,t}+c_{a,j}&\le B_j\min\{(t+1)/T,1\}+c_{D,j},\label{eq:pace}\\
 R_{j,t}-c_{a,j}&\ge K_t c_{D,j}\qquad(a\ne D),\label{eq:reserve2}\\
 k_t^{\rm released}&=\min\{K_0,\lfloor K_0(t+1)/T+1/2\rfloor\}.\label{eq:release}
 \end{align}
-The verification cost supplies burst credit; routine requests preserve funding for remaining checks. If initially $B_j\ge K_0c_{D,j}$, induction gives $R_{j,t}\ge K_tc_{D,j}$: routine requests enforce it, while D requests reduce both sides equally. This guarantees funding, not availability or recovery. When a released check is due, D takes precedence if feasible; otherwise the policy waits for credit. Four checks over 64 epochs release at 7, 23, 39, and 55, independently of the hidden event. Other decisions maximize Eq.~\eqref{eq:sharedscore} within the paced set. No regret guarantee is claimed.
+Verification cost supplies burst credit. Given $B_j\ge K_0c_{D,j}$, routine requests preserve $R_{j,t}\ge K_tc_{D,j}$; D requests reduce both sides equally. This guarantees funding only. Released D checks take precedence when feasible; otherwise the policy waits for credit. Four checks over 64 epochs release at 7, 23, 39, and 55, independently of hidden events. Other actions maximize Eq.~\eqref{eq:sharedscore}.
 
-Paced uses Feedback BED when new nonmissing evidence arrives; otherwise its base belief obeys $b_t=b_{t-1}$, even if another generation is available. Holding avoids decay toward ignorance during pauses but can delay adaptation to unobserved change. Controls remove pacing and holding separately. D is a verification opportunity, not an independent oracle.
+Paced applies Feedback BED on new nonmissing evidence; otherwise $b_t=b_{t-1}$ despite new generations. Holding avoids decay but can delay change adaptation. Controls remove holding/pacing separately. D is not an independent oracle.
 
 \subsection{Approach 2: Generative Temporal Explanations}
-The second approach uses the same pacing and retention rules, but replaces likelihood aging with explicit temporal alternatives. Joint mass $G_t$ seeds nominal, genuine-change, one-source-fault, two-source-fault, and unresolved hypotheses. Each $h$ specifies current state $z_h$, cause, affected-source mask $M_h$, hypothetical onset $\tau_h$, and strength $\kappa_h\in\{0.5,1\}$. Onsets span integer epochs $\max(0,t-32),\ldots,t$. Four single-source and six two-source masks give at most $2(1+33+10\cdot33\cdot2+1)=1,390$ hypotheses. Two-source explanations share the generated unresolved category. No true event time or fault label enters the agent.
+The second approach keeps pacing/retention but replaces likelihood aging with temporal alternatives. $G_t$ seeds nominal, genuine-change, one/two-source-fault, and unresolved hypotheses. Each $h$ specifies state $z_h$, cause, affected mask $M_h$, onset $\tau_h\in\{\max(0,t-32),\ldots,t\}$, and strength $\kappa_h\in\{0.5,1\}$. Four single-source and six two-source masks yield at most $2(1+33+10\cdot33\cdot2+1)=1,390$ hypotheses. Two-source explanations share generated unresolved mass. True event times/fault labels are hidden.
 
-Let $q_s^N(z)$ and $q_s^F(z)$ be the LLM's age-zero probabilities of report one under nominal operation and a same-source fault. For a genuine-change hypothesis,
+Let $q_s^N(z),q_s^F(z)$ be generated age-zero report-one probabilities under nominal operation and a same-source fault. For genuine change,
 \begin{equation}
 z_i(h)=\begin{cases}1-z_h,&\max\{0,a_i-\ell_{s_i}\}<\tau_h,\\ z_h,&\text{otherwise},\end{cases}
 \qquad q_i(h)=q_{s_i}^N(z_i(h)).
 \label{eq:change_likelihood}
 \end{equation}
-The public response lag is $\ell_B=1$ for synthetic B and zero otherwise; real recordings already contain physical lag. A fault hypothesis keeps state fixed and uses
+Public response lag $\ell_B=1$ for synthetic B and zero otherwise; recordings already contain physical lag. A fault keeps state fixed:
 \begin{equation}
 q_i(h)=q_{s_i}^N(z_h)+\kappa_h\mathbf 1\{s_i\in M_h,\ a_i\ge\tau_h\}
 \big[q_{s_i}^F(z_h)-q_{s_i}^N(z_h)\big].
 \label{eq:fault_likelihood}
 \end{equation}
-Nominal hypotheses use $q_{s_i}^N(z_h)$; unresolved hypotheses use $0.5$. Set $\bar q_i(h)=\clip(q_i(h),0.02,0.98)$ and $\overline L_i(h)=\bar q_i(h)^{y_i}[1-\bar q_i(h)]^{1-y_i}$. Missing reports contribute no likelihood. Acquisition time is retained even when arrival is delayed.
+Nominal hypotheses use $q_{s_i}^N(z_h)$; unresolved ones use $0.5$. Clip these probabilities to $\bar q_i(h)\in[0.02,0.98]$ and use Bernoulli likelihood $\overline L_i(h)=\bar q_i(h)^{y_i}[1-\bar q_i(h)]^{1-y_i}$. Missing reports add no likelihood; delayed reports retain acquisition time.
 
-For category $g(h)$ and its number of expansions $N_{g(h)}$, define the new domain-specific update with $\epsilon_G=0.2$ and $\eta=0.25$:
+For category $g(h)$ with $N_{g(h)}$ expansions, our update ($\epsilon_G=0.2$, $\eta=0.25$) is
 \begin{equation}
 \pi_t(h)\propto
 \frac{\big[(1-\epsilon_G)G_t(g(h))+\epsilon_G/14\big]^{\eta}}{N_{g(h)}}
 \prod_{i\in D_t^{(32)}}\overline L_i(h).
 \label{eq:segment}
 \end{equation}
-Here $D_t^{(32)}$ contains shared-history nonmissing reports with $t-a_i\le32$. Category-size normalization prevents a family gaining prior mass merely by having more onset times. New evidence triggers rebuilding; otherwise $\pi_t$ is retained. With $\epsilon_s=0.02$, reporting and acquisition use
+Here $D_t^{(32)}$ contains shared-history nonmissing reports with $t-a_i\le32$. Dividing by $N_{g(h)}$ prevents prior mass growing with category size. Rebuild on new evidence; otherwise retain $\pi_t$. Reporting/acquisition use $\epsilon_s=0.02$:
 \begin{equation}
 \widetilde\pi_t(h)=(1-\epsilon_s)\pi_t(h)+\frac{\epsilon_s}{14N_{g(h)}},
 \qquad p_t(z)=\sum_{h:z_h=z}\widetilde\pi_t(h).
 \label{eq:segment_support}
 \end{equation}
-This category-balanced mixture is formed from the base distribution each epoch, without compounding. Full-hypothesis mutual information enters Eq.~\eqref{eq:sharedscore}; candidate response probabilities use the same temporal rules at the candidate acquisition time. Summation is FP32 on CUDA.
+The mixture does not compound. Equation~\eqref{eq:sharedscore} uses full-hypothesis information, candidate-time temporal rules, and FP32 CUDA summation. Evidence reuse makes Eq.~\eqref{eq:segment} heuristic, without posterior-calibration guarantees. Ablations remove proposal weights ($\eta=0$), two-source support, segmentation, or pacing. Without segmentation, fault onset is zero and change likelihoods are static; uniform proposals retain generated likelihoods/calls.
 
-Equation~\eqref{eq:segment} combines generative design with temporal inference~\cite{bedllm,bocpd,activechange}, rather than implementing exact run-length recursion. Proposals and likelihoods reuse evidence: this is a heuristic update, not a calibrated posterior or a robustness guarantee~\cite{robustchange}. Controls remove proposal weights ($\eta=0$), two-source support, segmentation, or pacing. Removing segmentation fixes fault onset at zero and makes state-change likelihoods static. Uniform proposals retain generated likelihoods and the generation schedule.
-
-Records preserve received histories, prompt hashes, generated text, committed forecasts, hypothesis summaries, scores, feasible/nondominated alternatives, actions, and overrides. Replay reconstructs prompts and decisions from saved generations; revision prose is not evidence of hidden reasoning.
+Logs preserve histories, prompt hashes, generations, forecasts, hypotheses, scores, feasible/nondominated alternatives, actions, and overrides for recorded-generation replay.
 % END INLINED: followup_methods
 \begin{figure}[tbp]
 \centering\includegraphics[width=\textwidth]{followup01_method.pdf}
-\caption{Method and data boundaries. A: frozen generation, numerical evidence update, and constrained collection. B: pacing protects later verification opportunities. C: temporal alternatives distinguish genuine change from one- or two-source faults. D: chronological real-data calibration, development, and held-out evaluation. Generated explanations are hypotheses, not physical fault labels.}
+\caption{Method and data boundaries. A: frozen generation and constrained collection. B: protected verification. C: change versus one/two-source faults. D: chronological calibration, development, and evaluation. Generated explanations are hypotheses, not physical fault labels.}
 \label{fig:method}
 \end{figure}
 \section{Benchmark and Evaluation Protocol}
 % BEGIN INLINED: followup_protocol
 \subsection{Synthetic and Real Measurement Sources}
-Synthetic potential reports are generated independently of the policy. A--D update every $1,10,100,1$ native ticks; a decision epoch spans ten ticks. Nominal error probabilities are $0.12,0.15,0.05,0.06$; source B responds one epoch late. Arrivals take $1,1,1,2$ epochs. Costs (energy, bandwidth, active) are $(1,1,0)$, $(2,2,0)$, $(4,4,0)$, and $(6,4,1)$, with caps $(96,96,4)$ over 64 epochs; units are abstract. Worlds contain stable state, a genuine flip, single-source drift, or abrupt reversals. Events occur at a hidden epoch from 20--28. Stable worlds use the same evaluator-only pseudo-boundary. Drift ramps additional reversal probability to $0.85$ over twelve epochs; abrupt reversal probability is $0.90$.
+Synthetic potential reports are policy-independent. A--D update every $1,10,100,1$ ticks (ten ticks/epoch), with nominal error $0.12,0.15,0.05,0.06$ and arrival delays $1,1,1,2$ epochs; B responds one epoch late. Abstract energy/bandwidth/active costs are $(1,1,0),(2,2,0),(4,4,0),(6,4,1)$, with caps $(96,96,4)$ over 64 epochs. Regimes are stable state, genuine flip, single-source drift, or abrupt reversals. Hidden events occur at epochs 20--28; stable worlds use an evaluator-only pseudo-boundary. Drift ramps additional reversal probability to $0.85$ over twelve epochs; abrupt reversal probability is $0.90$.
 
-Real measurements come from UCI Room Occupancy Estimation~\cite{occupancy}, containing 10,129 records and manually recorded occupancy. We define the target as at least one person present. Fixed physical thresholds encode four real sources: any PIR motion, CO$_2>500$ ppm, maximum light $>100$ lux, and maximum sound $>0.1$ V. No classifier is fitted. The first date (22 December 2017, 1,462 records) supplies conditional calibration counts to the frozen LLM; 23 December supplies 43 development windows. The remaining five dates supply 89 nonoverlapping 64-record test windows. Timestamp gaps exceeding 90 seconds split segments; incomplete windows are discarded without consulting labels. The split follows seven actual CSV dates, despite the repository description mentioning four days.
+UCI Room Occupancy Estimation~\cite{occupancy} supplies 10,129 real records with manual occupancy labels. The target is at least one person present. Four sources encode any PIR motion, CO$_2>500$ ppm, maximum light $>100$ lux, and maximum sound $>0.1$ V; no classifier is fitted. Calibration counts from 22 December 2017 (1,462 records) enter the LLM; 23 December supplies 43 development windows, and five later dates supply 89 nonoverlapping 64-record test windows. Gaps $>90$ seconds split segments; incomplete windows are discarded without labels. Splits use seven CSV dates despite the repository's four-day description.
 
-Real epochs are recorded samples, approximately 30 seconds apart. Each window resets beliefs/resources: this is episodic replay. Availability $(1,2,4,1)$, delays, and costs are assigned. The four sources share one room and may be correlated; D is not an independent oracle. All core methods share calibration and generated likelihoods. Native recordings remain untouched; separate drift/reversal injections are semi-synthetic. Post-calibration occupancy labels are evaluator-only.
+Real epochs are approximately 30-second samples; each window resets beliefs/resources. Availability $(1,2,4,1)$, delays, and costs are assigned. Correlated sources share one room. Methods share calibration/likelihoods; later occupancy labels are evaluator-only. Native recordings are untouched; injected drift/reversals are separately semi-synthetic.
 
 \subsection{Separate Follow-up and Prespecified Claims}
-After the completed first study, 556 separate development episodes preceded a timestamped local protocol and code/resource freeze; this is not a public registry. No held-out outcome selects parameters, sample extensions, endpoints, or illustrations. All inference, temporal updates, simulations, and statistical reductions run on the RTX PRO 4500 GPU. CPU work handles orchestration, tokenization, files, and rendering. The backbone is the same frozen BF16 Qwen3-8B revision, with temperature $0.7$, top-$p$ $0.8$, top-$k$ 20, and a 192-token output cap.
+After 556 development episodes, a dated local protocol froze code, resources, parameters, endpoints, sample sizes, and illustration rules before evaluation. Inference, updates, simulations, and statistics use the RTX PRO 4500 GPU; CPU work handles orchestration, tokenization, files, and rendering. Frozen BF16 Qwen3-8B uses temperature $0.7$, top-$p=0.8$, top-$k=20$, and 192 output tokens.
 
-The follow-up comprises 4,236 evaluation episodes: 96 fresh worlds per regime and six methods (2,304), component controls on twelve worlds per regime (384), five stresses on six worlds per regime (480), and four methods on 89 real windows under three conditions (1,068). Methods share resource caps and potential reports, not necessarily realized spending or collected observations. Stresses halve energy/bandwidth caps while retaining four checks, remove 20\% of readings, correlate verification with a faulty source, introduce two faulty sources, or repeat five fault/repair cycles over 224 epochs with proportionally scaled budgets. Stress and component results are exploratory. First-study and follow-up evaluation seeds are disjoint.
+The 4,236 evaluation episodes comprise 96 fresh worlds/regime and six methods (2,304), component controls on twelve worlds/regime (384), five stresses on six worlds/regime (480), and four methods on 89 real windows under three conditions (1,068). Caps/potential reports are shared; realized spending/observations may differ. Exploratory stresses halve energy/bandwidth while retaining four checks, remove 20\% of readings, correlate verification with a faulty source, introduce two faults, or repeat five fault/repair cycles over 224 epochs with scaled budgets. Evaluation seeds are disjoint from the first study.
 
-Synthetic endpoints average world-state Brier error $(p_t(1)-z_t)^2$ in the first 24 post-event epochs and in post-event epochs 24--35. Two new methods, two references, and two endpoints define eight corruption contrasts, each pairing 192 independent worlds across drift and reversals. Two-sided 99.375\% bootstrap intervals address this family. Separate stable/genuine-change guards require each upper 99.375\% bound to be below $+0.02$ Brier. Synthetic success requires both endpoints to improve against both references, at least 10\% early-error point reduction against each, and all four guards for that method to pass.
+Synthetic endpoints average Brier error $(p_t(1)-z_t)^2$ over post-event epochs 0--23 and 24--35. Two methods, two references, and two endpoints yield eight contrasts, each pairing 192 drift/reversal worlds with two-sided 99.375\% bootstrap intervals. Stable/change guards require upper one-sided 99.375\% bounds below $+0.02$. Success requires both endpoints to improve against both references, $\ge10\%$ early-error point reduction against each, and all four guards to pass.
 
-Secondary sustained recovery uses the first 36 post-event epochs. Every five-epoch mean must eventually stay at or below $0.1$ for at least three consecutive windows with no later relapse. If all windows pass, recovery is zero; otherwise it is the last failing window's starting offset plus seven, provided three later windows remain. Other cases are censored at epoch 35. This definition applies to the first exposure; the cycle analysis separately reports all five exposures. Native records have no annotated fault-recovery endpoint.
+Secondary recovery requires five-epoch means $\le0.1$ for three consecutive windows without later relapse within epochs 0--35. Recovery is zero if all windows pass; otherwise it is the last failing start offset plus seven, provided three later windows remain; failures are censored at 35. This scores the first exposure; cycles report all five. Native data have no annotated fault-recovery endpoint.
 
-On native real data, Brier error over epochs 16--63 is averaged within each recording date, then equally across the five dates. Four paired date-level contrasts use two-sided 98.75\% intervals. Native-real success requires improvement against both references; joint success requires synthetic and native-real success. Resampling uses 10,000 paired draws, with fixed seed. Secondary Holm-adjusted sign-flip tests assume symmetric paired differences and use 20,000 Monte Carlo flips. With five dates, even the minimum exact two-sided $p$ value is $2/2^5=0.0625$ before multiplicity correction. Bootstrap success cannot establish sign-flip significance or cross-site generalization. Descriptive window/block sensitivities and exploratory contrasts use 95\% intervals. Prespecified rules select median-effect synthetic and real-transition examples and the least favorable real transition.
+Native Brier over epochs 16--63 is averaged within date, then equally across five dates. Four paired contrasts use two-sided 98.75\% intervals; success requires improvement against both references. Joint success requires synthetic and native success. Bootstraps use 10,000 paired draws with fixed seed. Secondary Holm sign-flip tests assume symmetric differences (20,000 Monte Carlo flips); five dates imply minimum exact two-sided $p=2/2^5=0.0625$ before correction. Bootstrap success thus does not establish sign-flip significance. Exploratory/window/block contrasts use 95\% intervals. Frozen illustration rules select median-effect synthetic/real-transition cases and the least favorable real transition.
 % END INLINED: followup_protocol
 \section{Results}
 % BEGIN INLINED: followup_results
 \subsection{Corruption Improves; Overall Success Remains Unmet}
-Figure~\ref{fig:synthetic} compares all six primary methods; Table~\ref{tab:synthetic} reports every primary synthetic contrast and guard. Across 192 paired corrupted worlds, temporal explanations (\emph{Segmented}) reduce early Brier from 0.1016 for temporal BED to 0.0113, an 88.9\% point reduction; the corrected difference interval is $[-0.1145,-0.0671]$. Late error falls from 0.1986 to 0.0219, with interval $[-0.2053,-0.1489]$. Improvements against feedback BED are also clear: early difference $-0.0800$ and late difference $-0.1699$, with both corrected intervals below zero. All four secondary Holm-adjusted sign-flip $p$ values are $0.0004$.
+Figure~\ref{fig:synthetic} compares six methods; Table~\ref{tab:synthetic} gives every primary contrast/guard. Temporal explanations (\emph{Segmented}) reduce early Brier from 0.1016 to 0.0113 versus temporal BED (88.9\%) and late error from 0.1986 to 0.0219. Both endpoints also improve against feedback BED; all four corrected intervals exclude zero and secondary Holm $p=0.0004$.
 
-Paced collection gives early error 0.0904 and late error 0.1644. Its four corrected bootstrap intervals cross zero, so it does not meet the improvement criterion. The secondary late comparison against temporal BED has Holm $p=0.0296$, illustrating why the frozen bootstrap decision rule must not be replaced after observing results. Both new methods pass stable-state guards, but neither passes either genuine-change guard. Segmented's change error is 0.1964 versus 0.1977 and 0.2006 for the references; the point estimates do not show harm. Nevertheless, upper difference bounds of 0.0290 and 0.0255 exceed the prespecified 0.02 margin. Noninferiority is unresolved, so neither method achieves the full synthetic or joint success definition.
+Paced yields early/late error 0.0904/0.1644; all four corrected intervals cross zero. Secondary late-versus-temporal Holm $p=0.0296$ does not replace the bootstrap rule. Both approaches pass stable guards but fail genuine-change guards. Segmented's point estimates favor improvement, yet upper differences exceed 0.02. Noninferiority remains unresolved: neither achieves synthetic or joint success.
 
 \begin{table}[tbp]
 \centering\small
-\caption{Complete primary synthetic comparisons. A: early/late corruption differences, each pairing 192 worlds with two-sided 99.375\% intervals. B: stable/change differences and upper one-sided 99.375\% bounds, each using 96 worlds. Every guard must be below $+0.02$. Differences are first method minus reference; negative favors the first method.}
+\caption{All primary synthetic comparisons: first minus reference (negative favors first). A: 192 paired corruption worlds, two-sided 99.375\% intervals. B: 96 stable/change worlds, upper one-sided 99.375\% bounds; every guard must be below $+0.02$.}
 \label{tab:synthetic}
 \textbf{A. Corruption improvement contrasts}\par\smallskip
 % BEGIN GENERATED: followup_table_effects
@@ -202,18 +192,18 @@ Segmented--Feedback & -0.0044 & -0.0007 & -0.0042 & 0.0255 & No \\
 
 \begin{figure}[tbp]
 \centering\includegraphics[width=\textwidth]{followup02_synthetic.pdf}
-\caption{Synthetic evaluation. A: early error by regime. B: all eight corrected 99.375\% paired corruption contrasts; negative favors the new method. P/S denote Paced/Segmented, T/F temporal/feedback BED. C: corruption error trajectories. D: remaining energy and horizon-based check releases. Other intervals are descriptive 95\%; trajectory bands are pointwise.}
+\caption{Synthetic results. A: early error by regime. B: eight corrected 99.375\% contrasts (negative favors new); P/S = Paced/Segmented, T/F = temporal/feedback BED. C: corruption trajectories. D: energy and check releases. Other intervals are descriptive 95\%; bands are pointwise.}
 \label{fig:synthetic}
 \end{figure}
 
-Secondary final nonrecovery rates fall from 85.4\%/87.5\% for temporal BED under drift/reversals to 8.3\%/5.2\% for Segmented; Paced gives 43.8\%/49.0\%. Both new methods issue all four checks, compared with roughly 3.2--3.3 for temporal BED, while all exhaust the same energy cap in these primary corrupted worlds. Pacing changes when resources are spent; it does not alone establish accurate recovery. Soft BED also lowers corruption error, but its genuine-change error of 0.671 illustrates the cost of indiscriminate evidence retention.
+Secondary nonrecovery under drift/reversals falls from temporal BED's 85.4\%/87.5\% to Segmented's 8.3\%/5.2\%; Paced gives 43.8\%/49.0\%. Both issue four checks versus roughly 3.2--3.3, while all exhaust equal energy caps. Soft BED lowers corruption error but has genuine-change error 0.671, exposing indiscriminate retention's cost.
 
 \subsection{Transfer to Native Real Measurements}
-Figure~\ref{fig:real} separates native recordings from injected faults; Table~\ref{tab:native} gives all native primary contrasts. On untouched recordings, equally weighted date means are 0.1636 for temporal BED, 0.1471 for feedback BED, 0.1827 for Paced, and 0.0290 for Segmented. Segmented's differences are $-0.1345$ with 98.75\% interval $[-0.1935,-0.0261]$ and $-0.1181$ with interval $[-0.1822,-0.0476]$. It passes the frozen native bootstrap rule, whereas Paced does not. However, the secondary Holm sign-flip $p$ values are 0.384 and 0.249. Five recording dates offer limited replication; these results do not establish cross-site generalization or verified physical fault diagnosis.
+Native date means are 0.1636 (temporal BED), 0.1471 (feedback BED), 0.1827 (Paced), and 0.0290 (Segmented). Segmented passes the frozen bootstrap rule; Paced does not (Table~\ref{tab:native}). Secondary Holm $p=0.384,0.249$ do not reject. Figure~\ref{fig:real} separates native recordings from injected faults; five dates cannot establish cross-site generalization or physical fault diagnosis.
 
 \begin{table}[tbp]
 \centering\small
-\caption{All four primary native-recording contrasts. Two-sided 98.75\% bootstrap intervals resample five paired date means. Secondary sign-flip $p$ values are Holm-adjusted. Negative differences favor the first method.}
+\caption{All native contrasts: first minus reference, with two-sided 98.75\% bootstrap intervals over five paired date means and secondary Holm sign-flip $p$.}
 \label{tab:native}
 % BEGIN GENERATED: followup_table_native
 \begin{tabular}{llr}
@@ -231,57 +221,53 @@ Segmented--Feedback & -0.118 [-0.182, -0.048] & 0.249 \\
 
 \begin{figure}[tbp]
 \centering\includegraphics[width=\textwidth]{followup03_real.pdf}
-\caption{Real-recording evaluation. A: native recording dates in December 2017 and January 2018. B: all four corrected 98.75\% date-paired contrasts; P/S denote Paced/Segmented, T/F temporal/feedback BED. C: native data and separately injected drift/reversals, with descriptive 95\% date intervals. D: native error by epoch, averaging within date before across dates; shading marks warmup. Native success uses five date means, not independent sensor readings.}
+\caption{Real recordings. A: dates in December 2017/January 2018. B: four corrected 98.75\% contrasts (abbreviations as Fig.~\ref{fig:synthetic}). C: native and injected faults, descriptive 95\% date intervals. D: error averaged within then across dates; shading is warmup. Inference uses five date means.}
 \label{fig:real}
 \end{figure}
 
 % BEGIN INLINED: followup_real_diagnostic_text
-An additional descriptive audit finds only one occupancy-transition window among the 89 test windows. Its scored error is 0.138 for Segmented versus 0.410 for temporal BED; confidently wrong forecasts ($p_t(1)\ge0.9$ when empty or $p_t(1)\le0.1$ when occupied) still occupy 10.4\% versus 33.3\% of scored epochs. This single case cannot establish real-change reliability. The remaining 88 windows have no within-window occupancy transition. Moreover, Segmented's mean on 10 January is worse than temporal BED (0.143 versus 0.123). Native gains therefore concern predominantly stable windows and are not uniform across dates.
+Only one of 89 native windows contains an occupancy transition. Its error is 0.138 versus 0.410 for temporal BED; confidently wrong forecasts ($p_t(1)\ge0.9$ when empty or $\le0.1$ when occupied) occupy 10.4\% versus 33.3\% of scored epochs. On 10 January, Segmented's date mean is worse (0.143 versus 0.123). Gains predominantly concern stable windows, are not uniform across dates, and cannot establish real-change reliability.
 % END INLINED: followup_real_diagnostic_text
 
 \subsection{Mechanisms, Stress Tests, and Decision Traces}
-The component experiments constrain causal attribution (Fig.~\ref{fig:robustness}). Removing generated proposal weights improves early corruption error by 0.0059 (full-minus-uniform 95\% interval $[0.0010,0.0137]$). Removing temporal segmentation also improves early corruption error by 0.0121, although its genuine-change mean rises from 0.211 to 0.476 on the twelve component worlds. Thus temporal alternatives help represent change, but the full mechanism is not uniformly beneficial. Removing pacing or two-source support gives uncertain corruption differences; neither component's individual necessity is established. The uniform-proposal control retains generated likelihoods and calls, so this is not an LLM-versus-nongenerative comparison.
+Removing proposal weights improves early corruption error by 0.0059 (full-minus-uniform 95\% interval $[0.0010,0.0137]$; Fig.~\ref{fig:robustness}). Removing segmentation improves early error by 0.0121 but raises genuine-change error from 0.211 to 0.476 on twelve worlds. Pacing/two-source removals give uncertain corruption differences. The full mechanism is not uniformly beneficial; uniform proposals retain generated likelihoods/calls, leaving LLM necessity untested.
 
-Segmented has favorable exploratory corruption intervals against temporal BED with half budgets, missing readings, dependent verification, and two faulty sources (Fig.~\ref{fig:robustness}B). It also improves the separately injected real-fault conditions; Paced is worse under injected real drift (difference 0.0548, 95\% interval $[0.0128,0.0807]$). These small stress experiments support bounded robustness, not a guarantee.
+Segmented improves on temporal BED in exploratory corruption intervals with half budgets, missing readings, dependent verification, and two faults. It also improves injected real faults; Paced worsens under injected drift (difference 0.0548, 95\% interval $[0.0128,0.0807]$). Small stress samples support bounded robustness only.
 
 % BEGIN INLINED: followup_cycles_text
-Across five fault/repair exposures, Segmented's mean corruption error stays between 0.009 and 0.020; temporal BED rises to 0.233 and feedback BED to 0.226 at the fifth exposure. Paced finishes at 0.100. These are twelve-world descriptive trajectories with shared memory and depleting resources, not an isolated learning-rate experiment.
+Across five fault/repair exposures, Segmented's error stays at 0.009--0.020; temporal/feedback BED reach 0.233/0.226 and Paced 0.100. These twelve-world trajectories share memory and depleting resources; they do not isolate learning rates.
 % END INLINED: followup_cycles_text
 
 \begin{figure}[tbp]
 \centering\includegraphics[width=\textwidth]{followup04_robustness.pdf}
-\caption{Exploratory robustness and mechanisms. A: full-minus-ablated error; positive favors removal (circles: early; squares: late). B: twelve-world corruption stresses relative to temporal BED. C: five repeated exposures with worlds kept intact. Intervals in A--C are descriptive 95\%. D: invalid generations retained in evaluation; pooled method rates have different scheduled condition mixes and are not a causal comparison.}
+\caption{Exploratory mechanisms/robustness. A: full minus ablated (positive favors removal; circles/squares: early/late). B: twelve-world stresses versus temporal BED. C: five exposures with worlds intact. A--C: descriptive 95\% intervals. D: invalid generations retained; differing condition mixes prevent causal comparison of pooled rates.}
 \label{fig:robustness}
 \end{figure}
 
 % BEGIN INLINED: followup_trace_text
-Figure~\ref{fig:traces} illustrates the frozen selection rules. In synthetic world 290043 at epoch 25, Segmented chooses released check D although B has a larger information score (0.174 versus 0.145). The logged release rule explains this override. Only one native window contains a transition, so both frozen selection rules choose window 1700105 on 10 January 2018. Its Segmented-minus-temporal error difference is favorable ($-0.2722$); this is one example, not independent adverse evidence.
+In Fig.~\ref{fig:traces}, synthetic world 290043 at epoch 25 selects released D despite B's higher score (0.174 versus 0.145): the logged release rule explains why. Both frozen native selection rules choose the sole transition, window 1700105 (10 January 2018), with favorable difference $-0.2722$; it is not independent adverse evidence.
 % END INLINED: followup_trace_text
 
 \begin{figure}[tbp]
 \centering\includegraphics[width=\textwidth]{followup05_traces.pdf}
-\caption{Prespecified examples: synthetic drift in fast source A (left) and the only native occupancy-transition window (right). Top: state forecasts and truth. Middle: issued requests (circles, squares, triangles, diamonds denote A--D; blanks are waits). Bottom: remaining synthetic energy or native encoded reports (black is one). Uncollected reports and truth are evaluator-only. Both prespecified native selections coincide in the single right-hand example.}
+\caption{Frozen examples: synthetic A drift (left), sole native transition (right). Top: forecasts/truth. Middle: requests (circles/squares/triangles/diamonds: A--D; blanks: waits). Bottom: energy or native reports (black: one). Truth/uncollected reports are evaluator-only. Both native selection rules choose this same example.}
 \label{fig:traces}
 \end{figure}
 % END INLINED: followup_results
-\section{Discussion and Limitations}
+\section{Discussion and Conclusions}
 % BEGIN INLINED: followup_limitations
-The useful application result is later access to checks combined with explicit alternatives for interpreting disagreement. Funding protection alone is insufficient. The uniform-proposal result cautions against treating generated confidence as an automatically useful prior. Recorded alternatives and constraints could support operator review, but operator benefit is unmeasured.
+Protected checks require useful interpretations; generated confidence is not automatically a useful prior. Operator benefit is unmeasured. Binary states, fixed causes, approximate conditional independence, limited fault strengths, and a known horizon restrict the method. Arbitrary repairs, simultaneous change/corruption, and adaptive deception are unrepresented. Linked mechanisms limit attribution; clipping/tempering guarantees neither calibration nor robustness.
 
-The temporal mixture assumes binary states, a declared cause vocabulary, approximate conditional independence, and limited fault strengths. It cannot represent arbitrary repairs, simultaneous state change and corruption, or adaptive deception. Pacing assumes a known horizon. Neither clipping nor proposal tempering establishes calibration or general robustness. Linked changes to support, likelihood timing, and collection limit attribution to individual components.
+Native evidence comes from one room with assigned sensing constraints, information-losing encodings, and highly informative calibrated light. Five dates and absent fault labels cannot validate operational intelligence or physical explanations. One backbone/decoding policy leaves model variability and LLM necessity untested. Batch timing is not deployment latency; abstract costs measure no physical emissions, and bandwidth is not independently bottlenecked. Replay checks execution, not prose faithfulness to hidden reasoning.
 
-Native measurements remain a single-room proxy. Binary encodings discard signal detail, calibration makes light highly informative, and sensing constraints are assigned. Five dates cannot establish cross-building or operational intelligence generalization. Native recordings lack sensor-fault labels; low occupancy error does not validate physical fault explanations.
-
-One frozen 8B backbone and decoding policy are tested. Intervals describe worlds or dates, not model variability. Uniform proposals retain generated likelihoods and calls, so LLM necessity is unestablished. Batch time is not deployment latency; abstract costs are not physical emissions. The cost matrix does not independently test a bandwidth bottleneck. Replay verifies execution, not faithfulness of generated prose to hidden reasoning.
-
-Both protocols, unsuccessful development checks, complete comparisons, and separated agent/evaluator records are preserved. AI assistance supported implementation and manuscript drafting; empirical claims derive from recorded experiments and require the authors' scientific review before submission.
+Protocols, unsuccessful development checks, complete comparisons, and separated agent/evaluator records are preserved. AI assisted implementation and drafting; authors must review empirical claims before submission.
 % END INLINED: followup_limitations
 % BEGIN INLINED: followup_validation_text
-All 286,464 follow-up decisions and 71,616 rollout prompts passed recorded-generation replay. Actions and prompt hashes match exactly; the largest numerical difference is $8.84\times10^{-6}$, below the frozen $10^{-5}$ tolerance. All 1,543 invalid generations remain in the analysis. Replay verifies saved execution, not identical fresh language-model sampling.
+Replay matches all 286,464 actions and 71,616 prompt hashes exactly; maximum numerical difference $8.84\times10^{-6}$ is below tolerance $10^{-5}$. All 1,543 invalid generations remain analyzed. Fresh LLM sampling equivalence is not claimed.
 % END INLINED: followup_validation_text
-\section{Conclusion}
+
 % BEGIN INLINED: followup_conclusion
-Explicit temporal explanations substantially improve corruption and native-recording error in this bounded generative collection task. Pacing alone does not establish the same improvement, and generated proposal weighting is not consistently helpful. Genuine-change noninferiority and broader real-world reliability remain unresolved. The contribution is therefore a reproducible improvement with identified failure boundaries, rather than a general solution to metacognitive collection. Further work should test richer temporal families, additional real sites, and cheaper non-generative probability models under prospectively fixed criteria.
+Generative temporal explanations improve corruption and native-recording error; pacing alone and proposal weighting show weaker support. Genuine-change noninferiority and broader reliability remain unresolved. Next tests should compare richer temporal families, additional real sites, and cheaper non-generative probability models under prospectively fixed criteria.
 % END INLINED: followup_conclusion
 \bibliographystyle{template/splncs04}
 \bibliography{references}
