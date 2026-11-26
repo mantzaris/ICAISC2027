@@ -16,6 +16,7 @@ def main():
         ["analysis/mechanisms.py", "evaluation_main_real"],
         ["analysis/annotation_audit.py", "evaluation_main_synthetic"],
         ["analysis/telemetry.py"],
+        ["analysis/manuscript_tables.py"],
         ["analysis/figures.py"],
         ["runtime/replay_queue.py"],
     ]

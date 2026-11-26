@@ -48,6 +48,12 @@ The event graph uses candidate windows \(W=\{4,8,12\}\) for twelve-step episodes
 
 Observed association, two-step association, citation, proposed source effect and collection links have distinct types. Source, report, annotation and action nodes supplement event labels. The linked list exposes the same relationships. A proposal identifies an available report, an exact passage of at most 180 characters, a permitted predicate and confidence. The validator checks these fields and records document hashes and passage offsets. Exact citation proves where text came from, not whether the annotation follows from it.
 
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{workbench_network.pdf}
+\caption{A fixed development demonstration after operator requests A, B and C. The cited annotation links a report to two sources and previews numerical collection scores. Node positions come from the CUDA workbench. This illustrates an interaction, not an experimental improvement or human usability result.}
+\label{fig:workbench}
+\end{figure}
+
 \subsection{Bounded knowledge and online revision}
 Let \(p_t^0(h)\) be the observation-based distribution. Each active provenance group contributes one current claim, with compatibility \(\phi_g(h)\in\{-1,1\}\). The implemented bounded update is
 \begin{equation}

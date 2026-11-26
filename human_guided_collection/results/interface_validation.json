@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-26T20:30:22.737803+00:00",
+  "checked_utc": "2026-11-26T20:36:55.693326+00:00",
   "pass": true,
   "checks": [
     "desktop renders four choices",
@@ -35,8 +35,8 @@
         "pareto": true,
         "gain": 0.0032459108240565637,
         "verification": -6.411669258762314e-05,
-        "score": 0.0032138524777627522,
-        "preference_score": 0.0021425683185085013,
+        "score": 0.0031817941314689407,
+        "preference_score": 0.0021211960876459605,
         "before_score": 0.0021812725003332867,
         "why": [
           "highest preference score on the feasible frontier"
@@ -57,8 +57,8 @@
         "pareto": true,
         "gain": 0.005159087875038715,
         "verification": -9.479248330158755e-05,
-        "score": 0.005111691633387921,
-        "preference_score": 0.002044676653355168,
+        "score": 0.005064295391737127,
+        "preference_score": 0.002025718156694851,
         "before_score": 0.0035161830675991546,
         "why": [
           "lower score under the declared resource preference"
@@ -79,8 +79,8 @@
         "pareto": true,
         "gain": 0.008407433685973076,
         "verification": -0.0001375229225617361,
-        "score": 0.008338672224692208,
-        "preference_score": 0.002084668056173052,
+        "score": 0.00826991076341134,
+        "preference_score": 0.002067477690852835,
         "before_score": 0.005856613703349556,
         "why": [
           "lower score under the declared resource preference"
@@ -101,8 +101,8 @@
         "pareto": true,
         "gain": 0.013252648054593197,
         "verification": -0.00018484564129864735,
-        "score": 0.013160225233943872,
-        "preference_score": 0.001880032176277696,
+        "score": 0.01306780241329455,
+        "preference_score": 0.0018668289161849357,
         "before_score": 0.009496598147756441,
         "why": [
           "lower score under the declared resource preference"

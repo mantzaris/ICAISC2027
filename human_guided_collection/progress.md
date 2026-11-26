@@ -73,3 +73,11 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Froze `protocol.json` at **2026-11-26 20:30:23 UTC**, before any held-out run. Development selected **lambda = 1.0**, **Automatic** for the synthetic primary comparator, and **Agentic** for the native primary comparator. The practical margins remain 0.02 for H1 and 0.01 for H2.
 - All 27 evaluation configurations, primary analysis/source/resource hashes, cohorts and success rules are immutable. The registered weight-one sensitivity now coincides with the selected coefficient and is a redundant consistency control, not an additional independent experiment.
 - Next: commit the freeze on main, execute the complete registry, replay every evaluation record, and report the measured claims regardless of outcome.
+
+## Checkpoint 6 — held-out execution
+
+- The prospective freeze is committed on main as `c31bdb1`. Held-out execution began at **2026-11-26 20:31:47 UTC**, after that commit. The registry contains **26,427 episode-method rollouts**, including 8,640 main synthetic and 2,349 main native rollouts.
+- The first 64 saved held-out episodes passed a preflight replay: 768 actions/knowledge states and 200 actor inputs matched exactly, with zero numerical error or resource violations. This is a partial implementation check, not full evaluation completion.
+- Primary scientific code, tests, analysis and resource hashes remain frozen. Subsequent work concerns manuscript rendering, interface presentation, archive preparation, and additional descriptive/audit tooling.
+- The entire evaluation registry runs before final descriptive controls and independent record audits. Full replay will use four independent run processes after language-model generation ends; each run preserves its original arithmetic and recorded generations.
+- The manuscript's network figure is a fixed, explicitly labeled development demonstration with operator requests A, B and C. It was not selected from held-out outcomes.

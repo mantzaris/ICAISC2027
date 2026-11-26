@@ -40,7 +40,7 @@ def wait_for(expression):
 call("Runtime.enable");call("Log.enable")
 call("Emulation.setDeviceMetricsOverride",{"width":1500,"height":1200,"deviceScaleFactor":1,"mobile":False})
 wait_for("typeof state !== 'undefined' && state !== null")
-evaluate("document.getElementById('reset').click()")
+evaluate("document.getElementById('domain').value='synthetic';selectDomain();document.getElementById('reset').click()")
 wait_for("!busy && state.epoch===0")
 assert evaluate("document.querySelectorAll('#options tr').length")==4
 for epoch in range(3):

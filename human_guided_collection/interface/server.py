@@ -76,6 +76,7 @@ class Workbench:
                     pending=[{k:p[k] for k in ("source","acquired","arrival")} for p in base.pending],
                     ledger=[{k:r[k] for k in ("epoch","action","human_override","budget_after","intervention")} for r in base.records],
                     mode="Live CUDA · "+("native 2023" if base.world.domain=="real" else "synthetic development"),
+                    scenario_id=base.world.key,
                     scenario_description=(base.world.regime.title()+" · "+base.world.start_time[:10]+
                         " · Predict downstream high flow at 17:45 UTC" if base.world.domain=="real" else
                         "Synthetic development · Predict the final binary process state"),

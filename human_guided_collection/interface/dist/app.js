@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg";
 const colors={source:"#31839b",observation:"#97b5c5",report:"#c08a37",annotation:"#7760a5",action:"#468266"};
-let state=null,selected=null,busy=false;
+let state=null,selected=null,busy=false,domainInitialized=false;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const svg=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n};
 const fmt=x=>Number(x).toFixed(4);
@@ -43,6 +43,10 @@ function render(){const s=state;renderDomain(s);$("mode").textContent=s.mode;$("
 $("two-step").onchange=renderGraph;$("report").onchange=showReport;$("confidence").oninput=()=>$("confidence-value").value=Number($("confidence").value).toFixed(2);$("use-selection").onclick=()=>{const text=window.getSelection().toString();if(text&&$("report-text").textContent.includes(text))$("quote").value=text.slice(0,180);};$("annotation-form").onsubmit=e=>{e.preventDefault();api("/api/annotate",{report_id:$("report").value,predicate:$("predicate").value,quote:$("quote").value,confidence:Number($("confidence").value),select:-1,reason:"Operator annotation from cited report passage."});};$("discard").onclick=()=>api("/api/discard",{});$("wait").onclick=()=>api("/api/step",{choice:-1});$("recommended").onclick=()=>api("/api/step",{});$("reset").onclick=()=>{selected=null;$("quote").value="";api("/api/reset",{regime:$("regime").value,condition:$("condition").value,domain:$("domain").value,native_id:$("native-case").value||null});};
 $("export").onclick=()=>{if(!state)return;const escape=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&apos;"}[c]));const nodes=state.graph.nodes.map(n=>`<node id="${escape(n.id)}" label="${escape(label(n))}"><attvalues><attvalue for="kind" value="${n.kind}"/></attvalues><viz:position x="${n.x}" y="${n.y}" z="0"/></node>`).join("");const edges=state.graph.edges.map((e,i)=>`<edge id="${i}" source="${escape(e.source)}" target="${escape(e.target)}" label="${e.type}" type="${edgeKind(e)}" weight="${e.weight}"/>`).join("");const xml=`<?xml version="1.0" encoding="UTF-8"?><gexf xmlns="http://www.gexf.net/1.2draft" xmlns:viz="http://www.gexf.net/1.2draft/viz" version="1.2"><meta><description>Typed evidence relationships; associations are not causal links.</description></meta><graph defaultedgetype="directed"><attributes class="node"><attribute id="kind" title="kind" type="string"/></attributes><nodes>${nodes}</nodes><edges>${edges}</edges></graph></gexf>`;const url=URL.createObjectURL(new Blob([xml],{type:"application/xml"})),a=el("a");a.href=url;a.download="collection-step-"+state.epoch+".gexf";a.click();URL.revokeObjectURL(url);};
 function renderDomain(s){
+  if(!domainInitialized){
+    domainInitialized=true;$("domain").value=s.domain;
+    selectDomain().then(()=>{if(s.domain==="real")$("native-case").value=s.scenario_id;});
+  }
   $("scenario-description").textContent=s.scenario_description+" · Verification weight "+s.score_weight;
   const entries=s.domain==="real"?[
     ["high_flow","Future downstream high flow"],["low_flow","Future downstream low flow"],
