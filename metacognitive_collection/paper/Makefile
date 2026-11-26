@@ -6,4 +6,4 @@ all:
 	latexmk -pdf -interaction=nonstopmode -halt-on-error supplement.tex
 
 clean:
-	latexmk -c main.tex
+	latexmk -c main.tex supplement.tex

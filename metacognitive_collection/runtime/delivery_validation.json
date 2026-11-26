@@ -1,35 +1,48 @@
 {
-  "validated_utc": "2026-11-26T11:45:02.835976+00:00",
+  "validated_utc": "2026-11-26T12:02:00.261792+00:00",
   "scope": "Delivery validation of both completed studies, outside their frozen scientific analyses.",
   "status": "passed",
   "pdfs": {
     "ICAISC2027_anonymous_review.pdf": {
       "pages": 13,
-      "sha256": "3be80d712f3345efc67e87c6208aae89c69ee905cbbb8096bfa1c8d414b2736e",
+      "sha256": "f4c6e353504c92531b7c62d56f98bd0b1518b7b7bd2295619fae5bb3385800ce",
       "author_mode": "anonymous",
       "fonts_embedded_and_scalable": true
     },
     "ICAISC2027_anonymous_supplement.pdf": {
       "pages": 13,
-      "sha256": "a3a4be60f445d6f3cd75d383336b5c93dfd7e94b5560dc245d101d4626968cc8",
+      "sha256": "88c32b44fd1a7619be74aff2b9e304c770827a5c62f8ca23b3a4a267c1903bde",
       "author_mode": "anonymous",
       "fonts_embedded_and_scalable": true
     },
     "ICAISC2027_author_version.pdf": {
       "pages": 13,
-      "sha256": "4ac91edd2e9200a1b2b0a3f553f774015a1ecf8c3cbefcc1f6b0c89fb1a267cf",
+      "sha256": "ad645e7def60ca168e7fc6a7984b8b7f0b253d9bf8582030cccc18710c5f52d8",
       "author_mode": "named",
       "fonts_embedded_and_scalable": true
     }
   },
   "zip_entries": {
-    "ICAISC2027_submission_sources.zip": 55,
-    "ICAISC2027_reproducibility.zip": 322
+    "ICAISC2027_submission_sources.zip": 20,
+    "ICAISC2027_reproducibility.zip": 288
   },
   "fresh_source_build": {
     "status": "passed",
     "text_identical_to_named_proof": true,
-    "folder": ".runtime/delivery_source_check_hzj6l_s9"
+    "supplement_text_identical_to_review_pdf": true,
+    "main_anonymity_switch_matches_review_pdf": true,
+    "folder": ".runtime/delivery_source_check_kj2mxhso"
+  },
+  "source_layout": {
+    "tex_files": [
+      "main.tex",
+      "supplement.tex"
+    ],
+    "bib_files": [
+      "references.bib"
+    ],
+    "external_tex_includes": false,
+    "inline_author_blocks": true
   },
   "record_archives": {
     "ICAISC2027_run_records.tar.gz": {
@@ -43,11 +56,11 @@
   },
   "packaged_sha256": {
     "ICAISC2027_followup_run_records.tar.gz": "415590caef2026487768f69893be212839709f5daa09a8f2c1285a94f448d2d4",
-    "ICAISC2027_author_version.pdf": "4ac91edd2e9200a1b2b0a3f553f774015a1ecf8c3cbefcc1f6b0c89fb1a267cf",
-    "ICAISC2027_reproducibility.zip": "879a266da9063cb5597e1385d2018345ed7c73d7ae10425318de24b1c1aaa4a2",
-    "ICAISC2027_anonymous_supplement.pdf": "a3a4be60f445d6f3cd75d383336b5c93dfd7e94b5560dc245d101d4626968cc8",
-    "ICAISC2027_submission_sources.zip": "29deac2391c3575e2d62b0d648ccd997da9f1802a69822039948f0f93d9065b5",
-    "ICAISC2027_anonymous_review.pdf": "3be80d712f3345efc67e87c6208aae89c69ee905cbbb8096bfa1c8d414b2736e",
+    "ICAISC2027_author_version.pdf": "ad645e7def60ca168e7fc6a7984b8b7f0b253d9bf8582030cccc18710c5f52d8",
+    "ICAISC2027_reproducibility.zip": "a0a2a94a94fcb03876552c6c261fb3e2a6748a37b9d26e53a460faf55164d7a3",
+    "ICAISC2027_anonymous_supplement.pdf": "88c32b44fd1a7619be74aff2b9e304c770827a5c62f8ca23b3a4a267c1903bde",
+    "ICAISC2027_submission_sources.zip": "2cc86e9d537500155063e87a40bd96d2d561044116495233c2ddceccb375a482",
+    "ICAISC2027_anonymous_review.pdf": "f4c6e353504c92531b7c62d56f98bd0b1518b7b7bd2295619fae5bb3385800ce",
     "ICAISC2027_run_records.tar.gz": "367b534da05ee9f5a07ba67c46e4e55ec6c93b68d461f263cf9a6280b33a4558"
   },
   "five_followup_main_figures_and_prespecified_native_case_in_compiled_sources": true,

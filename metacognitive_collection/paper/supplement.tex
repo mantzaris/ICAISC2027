@@ -15,15 +15,373 @@
 \newif\ifanonymous
 \anonymoustrue
 \begin{document}
-\title{Supplement: Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: A Generative Multi-Sensor Study}
+\title{Supplement: Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: Generative Temporal Explanations}
 \titlerunning{Supplement: Metacognitive Collection Orchestration}
-\input{authors.tex}
+% BEGIN INLINED: authors
+\ifanonymous
+  \author{Anonymous submission}
+  \authorrunning{Anonymous submission}
+  \institute{Anonymous institution}
+\else
+  \author{Alexander V. Mantzaris\inst{1}\thanks{Corresponding author.} \and James H. Korris\inst{2}}
+  \authorrunning{A. V. Mantzaris and J. H. Korris}
+  \institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences\\
+    University of Central Florida\\
+    4000 University Blvd, Orlando, FL 32816, USA\\
+    \email{alexander.mantzaris@ucf.edu}
+    \and
+    Creative Technologies Inc.\\
+    \email{james.korris@cretecinc.com}}
+\fi
+% END INLINED: authors
 \maketitle
-\input{followup_details.tex}
-\input{followup_supplement_comparisons.tex}
+% BEGIN INLINED: followup_details
+\section{Temporal Program Specification}
+Let $q_s^N(z)$ and $q_s^F(z)$ denote the frozen LLM's age-zero probabilities of report one under nominal operation and a fault in source $s$, respectively. The numerical scaffold composes these elicited quantities; it does not ask the LLM to generate executable programs. A hypothesis contains current state $z$, kind, affected-source mask $M$, hypothetical epoch $\tau$, and strength $\kappa\in\{0.5,1\}$. Single-source masks cover A--D; two-source masks cover all six pairs. The two-source family shares the generated unresolved category, while an additional unresolved hypothesis has report probability $0.5$.
+
+For report acquisition epoch $a_i$ and public response lag $\ell_{s_i}$, a genuine-change hypothesis uses
+\begin{equation}
+z_i(h)=\begin{cases}1-z,&\max\{0,a_i-\ell_{s_i}\}<\tau,\\ z,&\text{otherwise},\end{cases}
+\qquad q_i(h)=q^N_{s_i}(z_i(h)).
+\end{equation}
+The synthetic B source has $\ell_B=1$; the real-record adapter uses zero additional lag because lag is already present in the measured series. A fault hypothesis instead assumes a constant occupancy/environmental state and uses
+\begin{equation}
+q_i(h)=q^N_{s_i}(z)+\kappa\,\mathbf 1\{s_i\in M,\ a_i\ge\tau\}
+\big[q^F_{s_i}(z)-q^N_{s_i}(z)\big].
+\end{equation}
+After clipping $q_i$ to $[0.02,0.98]$, the likelihood is $q_i^{y_i}(1-q_i)^{1-y_i}$. These rules retain acquisition time rather than substituting arrival time. At epoch $t$, possible $\tau$ values are integers from $\max(0,t-32)$ through $t$. There are at most $2(1+33+10\cdot33\cdot2+1)=1,390$ hypotheses. Only the shared public history window and its reports no older than 32 epochs enter the update. Missing reports contribute no likelihood term.
+
+Generated category mass is mixed with $0.2/14$, raised to power $0.25$, and divided among that category's expansions before multiplication by likelihoods. The acquisition support mixture distributes its $0.02$ mass equally across fourteen categories, then equally within each category. This matches the fourteen-category mixture used for reported state probabilities. Numerical summation is FP32 on CUDA; atomic reductions need not be bit-identical across executions.
+
+Each update logs the fourteen-category marginal, hypothesis count, retained-report count, eight highest-mass explanations, and a hash of the full hypothesis distribution. The full temporal vector is reconstructible from saved generations and received history, rather than copied into every decision record. Replay requires exact actions and prompt hashes; numerical beliefs, predictions, and score traces use the pre-evaluation absolute tolerance $10^{-5}$. After verifying recomputed report forecasts, it reuses their original committed decimal values in subsequent histories. This prevents numerical rounding from changing future prompt bytes without bypassing the forecast check.
+
+The model family permits a single state transition or a single fault onset within a hypothesis. It does not jointly represent an arbitrary sequence of repairs, simultaneous state change and sensor corruption, or adaptive deception. Strengths approximate gradual drift through a small mixture rather than fitting a drift process. Conditional multiplication approximates sensor independence. The new method changes several linked ingredients relative to temporal BED: support, temporal likelihoods, proposal weighting, clipping, and collection/retention rules. Component controls constrain mechanism claims, but do not establish that every ingredient is necessary.
+
+The declared cost matrix has energy cost at least as large as bandwidth cost for every source, with equal initial energy and bandwidth caps. Consequently the hard bandwidth cap cannot bind before the hard energy cap, although the initial pacing credits differ. The experiments therefore do not test independently varying bandwidth bottlenecks. Active-check counts and arrival delays remain separate constraints; none of these abstract prices measures physical emissions or sensor power.
+
+\section{Follow-up Controls and Real-Data Boundary}
+The secondary recovery metric uses the first 36 post-event epochs. It computes every five-epoch mean Brier and requires the last three such windows to remain at or below $0.1$, with no later relapse within that follow-up. If every window is below threshold, recovery is recorded as zero by convention. Otherwise it is the last above-threshold window's starting offset plus seven, provided at least three subsequent windows remain; other cases are censored at epoch 35. Generic repeated-episode recovery concerns this first follow-up only; the separate cycle figure reports all five exposures. Native real recordings have no annotated sensor-fault recovery endpoint.
+
+The inherited BED comparisons use exhaustive positive generated support in the fourteen-category ontology rather than sampling duplicate candidate texts. Soft BED gives this support uniform initial mass and multiplies retained observed likelihoods. Temporal BED raises each likelihood to an acquisition-age weight with four-epoch half-life. Feedback BED additionally divides that weight by the source-specific excess-error factor given below. Age-binned counterfactual probabilities remain in the first two updates even when explicit likelihood-power decay is absent. Thus ``no age decay'' means no extra power discount, not a time-invariant response model. All use full mutual information, rather than predictive entropy alone, and the common cost denominator. Fixed probing is a scheduled-action reference, not an information optimizer.
+
+The original hard-filter BED adaptation retains only candidates whose probability for every retained report exceeds its development-selected threshold; an empty filter uses an unresolved-state mixture. It remains in the preserved first-study comparison. The follow-up reruns the stronger soft, temporal, and feedback variants, not the full upstream question-generation benchmark. Four constructed numerical checks match the pinned upstream information calculation within $10^{-6}$ nats, and an animal-question smoke check exercises elicitation and filtering. These checks verify limited shared components; they do not reproduce the original paper's published scores.
+
+The pacing-only controls separately remove holding or pacing. Segment controls set proposal power to zero, remove two-source masks, remove temporal segmentation, or remove pacing. The uniform-proposal arm still uses LLM-elicited likelihoods and the same generation schedule, including invalid-response handling. It tests generated proposal weights, not whether this binary task requires an LLM at all. Removing segmentation fixes fault onset at zero and makes the state-change likelihood static; the same received-history limit and other numerical settings remain.
+
+The raw UCI file is redistributed unchanged with attribution and its CC BY 4.0 license. Fixed binary encodings and deliberate injected-fault transformations are documented separately. Calibration uses only the first recorded date; development and test dates are disjoint. Neither held-out occupancy labels, global CSV row numbers, window IDs, event epochs, nor faulty-source identities enter the policy prompt. The evaluator retains these fields for auditing. Native real measurements have no annotated sensor-fault ground truth, so a generated fault explanation is not scored as a verified physical diagnosis.
+
+Recording date is the primary real-data uncertainty unit: all methods see the same 89 windows, which are not independent rooms. Bootstrap intervals from five dates are limited estimates. The smallest exact two-sided sign-flip $p$ value is $2/2^5=0.0625$ before multiplicity correction; our secondary test uses 20,000 Monte Carlo flips. Passing the frozen bootstrap rule establishes neither secondary-test significance nor cross-site generalization. Contiguous-block and window sensitivities are descriptive. A separately labeled diagnostic groups windows by occupancy changes during epochs 16--63 and reports date-averaged errors.
+
+
+The real-transition diagnostic marks forecasts confidently wrong when $p\ge0.9$ for unoccupied epochs or $p\le0.1$ for occupied epochs, scoring epochs 16--63. One window contains a transition; 88 do not. In method order temporal BED, feedback BED, Paced, Segmented, transition-window Brier errors are 0.4101, 0.4301, 0.3380, 0.1379; confidently wrong fractions are 0.3333, 0.3542, 0.3333, 0.1042. Equal-date means across the remaining windows are 0.1595, 0.1434, 0.1802, 0.0291. These descriptive groups change no success criterion and have no subgroup confidence interval or significance claim.
+% END INLINED: followup_details
+% BEGIN INLINED: followup_supplement_comparisons
+\clearpage
+\section{Complete Follow-up Comparisons}
+The follow-up has its own frozen protocol, fresh synthetic seeds, chronological real-data split, and multiplicity families. The tables below report all prespecified primary comparisons, including unsuccessful approaches. Early synthetic error averages the first 24 post-event epochs; late error averages post-event epochs 24--35. Native real error averages epochs 16--63 within window, then windows within recording date, then the five dates equally. A positive difference means that the first method has higher error.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Follow-up mean state Brier. Synthetic cells average 96 worlds per regime; native real cells use five equally weighted recording dates. These columns concern different data-generating conditions.}
+% BEGIN GENERATED: followup_table_primary
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Stable & Change & Drift & Reversal & Native \\
+\midrule
+Temporal BED & 0.009 & 0.198 & 0.071 & 0.132 & 0.164 \\
+Feedback BED & 0.008 & 0.201 & 0.062 & 0.121 & 0.147 \\
+Paced + hold & 0.013 & 0.200 & 0.063 & 0.117 & 0.183 \\
+Temporal explanations & 0.003 & 0.196 & 0.008 & 0.015 & 0.029 \\
+BED without age decay & 0.001 & 0.671 & 0.012 & 0.046 & -- \\
+Fixed probing & 0.141 & 0.229 & 0.184 & 0.229 & -- \\
+\bottomrule
+\end{tabular}
+% END GENERATED: followup_table_primary
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Eight synthetic corruption contrasts, each with 192 paired worlds and a two-sided 99.375\% bootstrap interval.}
+% BEGIN GENERATED: followup_table_effects
+\begin{tabular}{lll}
+\toprule
+First--second & Early difference [CI] & Late difference [CI] \\
+\midrule
+Paced--Temporal & -0.011 [-0.027, 0.004] & -0.034 [-0.067, 0.001] \\
+Paced--Feedback & -0.001 [-0.016, 0.015] & -0.027 [-0.061, 0.011] \\
+Segmented--Temporal & -0.090 [-0.115, -0.067] & -0.177 [-0.205, -0.149] \\
+Segmented--Feedback & -0.080 [-0.104, -0.058] & -0.170 [-0.200, -0.141] \\
+\bottomrule
+\end{tabular}
+% END GENERATED: followup_table_effects
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Specificity guards. Each upper one-sided 99.375\% bound must be below $+0.02$. Both guards must pass against each reference.}
+% BEGIN GENERATED: followup_table_guards
+\begin{tabular}{lrrrrc}
+\toprule
+Pair & $\Delta_{\rm stable}$ & Upper & $\Delta_{\rm change}$ & Upper & Both pass \\
+\midrule
+Paced--Temporal & 0.0039 & 0.0100 & 0.0026 & 0.0240 & No \\
+Paced--Feedback & 0.0051 & 0.0106 & -0.0003 & 0.0205 & No \\
+Segmented--Temporal & -0.0056 & -0.0008 & -0.0013 & 0.0290 & No \\
+Segmented--Feedback & -0.0044 & -0.0007 & -0.0042 & 0.0255 & No \\
+\bottomrule
+\end{tabular}
+% END GENERATED: followup_table_guards
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Native-recording contrasts. Two-sided 98.75\% bootstrap intervals resample five paired recording-date means. Secondary sign-flip $p$ values are Holm-adjusted; their coarse resolution and the small number of dates limit inference.}
+% BEGIN GENERATED: followup_table_native
+\begin{tabular}{llr}
+\toprule
+First--second & Date-level difference [CI] & Holm $p$ \\
+\midrule
+Paced--Temporal & 0.019 [-0.030, 0.063] & 0.748 \\
+Paced--Feedback & 0.036 [-0.029, 0.096] & 0.748 \\
+Segmented--Temporal & -0.135 [-0.193, -0.026] & 0.384 \\
+Segmented--Feedback & -0.118 [-0.182, -0.048] & 0.249 \\
+\bottomrule
+\end{tabular}
+% END GENERATED: followup_table_native
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Exploratory component contrasts, full method minus ablated method. Intervals are 95\%, with 24 paired corrupted worlds. These controls do not test whether the task requires an LLM overall.}
+% BEGIN GENERATED: followup_table_components
+\begin{tabular}{lll}
+\toprule
+Full--ablated comparison & Early difference [CI] & Late difference [CI] \\
+\midrule
+Paced: remove holding & -0.010 [-0.042, 0.024] & 0.011 [-0.030, 0.048] \\
+Paced: remove pacing & -0.003 [-0.033, 0.033] & 0.014 [-0.057, 0.087] \\
+Segmented: uniform proposal & 0.006 [0.001, 0.014] & -0.001 [-0.003, 0.001] \\
+Segmented: single faults & -0.002 [-0.015, 0.008] & -0.010 [-0.031, 0.001] \\
+Segmented: no segmentation & 0.012 [0.004, 0.023] & -0.001 [-0.003, 0.0001] \\
+Segmented: no pacing & 0.005 [-0.004, 0.016] & -0.018 [-0.054, 0.001] \\
+\bottomrule
+\end{tabular}
+% END GENERATED: followup_table_components
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Exploratory stress comparisons against temporal BED, with 95\% intervals. Synthetic contrasts pair twelve corrupted worlds; injected real-data faults pair five dates. The repeated-exposure row concerns the first exposure; the main robustness figure reports all five cycles. Full comparisons against feedback BED remain in the artifact.}
+% BEGIN GENERATED: followup_table_stress
+\begin{tabular}{lll}
+\toprule
+Condition & Paced--temporal [CI] & Segmented--temporal [CI] \\
+\midrule
+Half budget & -0.034 [-0.113, 0.052] & -0.090 [-0.155, -0.004] \\
+20\% missing & -0.024 [-0.054, 0.006] & -0.102 [-0.175, -0.038] \\
+Dependent verification & -0.006 [-0.048, 0.029] & -0.080 [-0.145, -0.020] \\
+Two faulty sources & -0.011 [-0.060, 0.043] & -0.113 [-0.207, -0.016] \\
+Repeated exposures: first & -0.009 [-0.061, 0.036] & -0.100 [-0.175, -0.033] \\
+Real recordings + drift & 0.055 [0.013, 0.081] & -0.206 [-0.246, -0.160] \\
+Real recordings + reversal & 0.045 [-0.001, 0.094] & -0.260 [-0.294, -0.223] \\
+\bottomrule
+\end{tabular}
+% END GENERATED: followup_table_stress
+\end{table}
+
+\clearpage
+\section{Prespecified Native-Transition Example}
+Only one held-out native window contains an occupancy transition. Consequently both frozen rules---nearest median effect and largest Segmented-minus-temporal-BED error among transition windows---select window 1700105 on 10 January 2018. Its error difference is favorable ($-0.2722$); it is not an adverse outcome. The enlarged view below repeats the main-paper window for readability, not independent evidence. Raw encoded sensor measurements were not corrupted. Generated fault explanations do not establish physical sensor failure.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{../followup/figures/followup_supp01_real_worst.pdf}
+\caption{The sole native transition, selected by both frozen illustration rules. Ground-truth occupancy and uncollected sensor readings are displayed for evaluation only. Predictions and requests use the policy's received reports and public timing. Black sensor cells encode one and white cells zero; circles, squares, triangles, and diamonds denote requests to A, B, C, and D. Blank action-raster positions denote waits.}
+\label{fig:realworst}
+\end{figure}
+% END INLINED: followup_supplement_comparisons
 \clearpage
 \section{Preserved First Study}
-\input{first_study_bridge.tex}
-\input{first_study_monitor.tex}
-\input{first_study_supplement_body.tex}
+% BEGIN INLINED: first_study_bridge
+\subsection{Failures Motivating the Follow-up}
+The preceding locally frozen study comprised 4,032 synthetic evaluation episodes and thirteen primary methods. Feedback BED reduced mean corruption Brier from 0.0929 for temporal BED to 0.0788, a 15.2\% point reduction, but the paired 99\% difference interval was $[-0.0325,0.0036]$ and both specificity guards against that reference failed. Source-attributed prompt memory did not meet its improvement target. The error-triggered reserve controller requested no independent checks in the primary study. Feedback and temporal BED exhausted their energy caps, and 72/84 and 73/84 corrupted worlds, respectively, failed final sustained recovery. Soft BED without likelihood-age discounting had lower corruption error (0.0220) but much higher genuine-change error (0.645). These results motivate the new resource and temporal mechanisms; they do not constitute evidence for their success. The original implementation, full comparisons, failed hypotheses, and 277,248 replayed decisions remain preserved separately from the follow-up.
+% END INLINED: first_study_bridge
+% BEGIN INLINED: first_study_monitor
+\section{First-study Error Monitor and Feedback Update}
+The first study's feedback and reserve methods use forecasts committed before arrivals. For the four most recent nonmissing readings from source $s$, define the noise-centered monitor
+\begin{equation}
+r_{s,t}=\left[\frac{\sum_{i\in R_s(t)}2^{-(t-a_i)/8}\{(y_i-q_i)^2-q_i(1-q_i)\}}
+{1+\sum_{i\in R_s(t)}2^{-(t-a_i)/8}}\right]_+.
+\end{equation}
+Here $q_i$ is the committed report-one probability, $y_i$ the later outcome, and $a_i$ acquisition time in decision epochs. A missing report is not a negative outcome. Noise centering has zero conditional expectation for a correct forecast before clipping; adaptive selection, clipping, and sparse observations prevent interpreting this as a calibrated source-health test. It is identically zero at $q_i=0.5$, and a true state change may activate it.
+
+Let $c_t$ be the median of A--C's monitor values and $d_{s,t}=[r_{s,t}-c_t]_+$. Feedback BED weights retained log likelihoods by
+\begin{equation}
+\omega_{i,t}=\frac{2^{-(t-a_i)/4}}{1+6d_{s_i,t}},\qquad
+b_t(z,h)\propto\mathbf 1\{G_t(z,h)>0\}
+\exp\!\left\{\sum_i\omega_{i,t}\log L_{i,t}(z,h)\right\}.
+\end{equation}
+Setting the source attenuation coefficient to zero recovers temporal BED. The four-epoch evidence half-life and coefficient six were selected using first-study development, before its evaluation, and remain unchanged in the follow-up. A uniform support floor is applied once after this update. The paced approach holds this base belief between new nonmissing arrivals; the ordinary first-study update continues to recompute age weights. The received observations, committed forecasts, and common-error subtraction are distinct from the model's generated revision prose.
+% END INLINED: first_study_monitor
+% BEGIN INLINED: first_study_supplement_body
+\section{Reserve Controller Specification}
+The first-study monitor residuals $r_{s,t}$ are defined in the preceding section. The alternative controller uses
+\begin{equation}
+g_t=\eta+(1-\eta)\clip\!\left(\frac{\max_s r_{s,t}-\kappa}{1-\kappa},0,1\right),
+\end{equation}
+with $\eta=0.1$ and the development threshold $\kappa=0.46351117$. The selected diagnostic weight is $\lambda=1$.
+All arms mix their constructed belief with a fixed uniform support floor $\epsilon=0.02$. This prevents exact point masses from making every acquisition gain zero. The reserve controller increases this mixture after unexpected errors:
+\begin{align}
+v_t&=(g_t-\eta)/(1-\eta),\qquad
+\rho_t=\epsilon+(1-\epsilon)\rho_{\max}v_t,\\
+\widetilde b_t&=(1-\rho_t)b_t+\rho_t u,\label{eq:reopen}
+\end{align}
+where $u(z,h)=1/14$ and $\rho_{\max}=0.4$. The mixture is formed from the base belief each epoch, without compounding. It is a deliberate robustness adjustment, not a calibrated posterior. Both reported forecasts and acquisition scores use the same normalized joint distribution,
+\begin{equation}
+p_t(z,h,y\mid a,D_t)=\widetilde b_t(z,h)L_t(y\mid z,h,a).
+\end{equation}
+Finite sums on the GPU give the established EIG identity
+\begin{equation}
+I_t(Z,H;Y_a)=\mathcal H_t(Y_a)-\E_{Z,H}\mathcal H_t(Y_a\mid Z,H)
+=I_t(Z;Y_a)+I_t(H;Y_a\mid Z).\label{eq:eig}
+\end{equation}
+The reserve acquisition rule is
+\begin{align}
+S_t(a)&=\frac{I_t(Z;Y_a)+\lambda g_t I_t(H;Y_a\mid Z)}
+{1+e_a/R_t^E+b_a/R_t^B+m_a/(R_t^A g_t)+\delta_a/(T-t)},\label{eq:reserve}\\
+a_t&=\arg\max_{a\in\mathcal F_t}S_t(a).
+\end{align}
+The costs $e_a,b_a,m_a$ consume separate energy, bandwidth, and active-measurement allowances $R_t^E,R_t^B,R_t^A$. Expected arrival delay is $\delta_a$, and $T$ is the horizon. The feasible set $\mathcal F_t$ enforces every cap, sample availability, and arrival before the horizon. A positive cost with zero remaining resource is infeasible; a zero-cost/zero-resource ratio is defined as zero. The agent waits if no feasible action has positive gain. Ties favor lower energy, then the declared action order, which also respects delay here.
+
+At the quiet gate floor, the active-resource ratio is multiplied by ten. Unexpected errors relax this reserve while reopening alternatives and increasing the weight on diagnosis. Holding the belief and other costs fixed, write $S(g)=(W+\lambda g D)/(c+M/g)$, where $W,D,M\geq0$ and $c>0$. Then
+\begin{equation}
+\frac{\partial S}{\partial g}=
+\frac{WM+\lambda Dc g^2+2\lambda DMg}{(cg+M)^2}\geq0.
+\end{equation}
+This local property explains the reserve mechanism; it does not prove a ranking improvement when beliefs also change. Uniform mixtures, EIG, and diagnostic probing are established ingredients. We evaluate their received-error-dependent combination.
+
+The original \emph{gate-only} rule uses the numerator of Eq.~\eqref{eq:reserve}, a fixed support mixture, and $m_a/R_t^A$ in the denominator. The fixed-joint attributed control instead uses Eq.~\eqref{eq:eig} with that ordinary denominator. Component ablations remove reopening, reservation, conditional diagnostic information, age decay, or noise centering. A constant-alarm control fixes the gate at its development mean to test whether error-dependent timing matters. All retain the same hard budgets. A positive gate floor alone cannot guarantee coverage or correct a missing hypothesis family.
+
+\section{Unselected Development Option}
+The development grid also tested common-error shortening of the temporal half-life:
+\begin{equation}
+\omega_{i,t}=\frac{2^{-(t-\tau_i)(1+\gamma c_t)/h_B}}{1+\beta d_{s_i,t}}.
+\end{equation}
+The five settings were $(\beta,\gamma)=(0,4),(2,0),(2,4),(6,0),(6,4)$, alongside BED recent. Selection minimized corrupted-world error subject to stable and genuine-change mean guards against the concurrent reference. The selected $(6,0)$ retains a fixed half-life; therefore the first-study feedback equation presents that active configuration directly. The full development grid is retained, and no held-out outcome chooses between these settings. The no-common ablation sets $c_t=0$ before computing both source attenuation and any shortening, rather than merely setting the already-zero $\gamma$ to zero.
+
+\section{Complete Primary Comparison}
+\subsection{Probability Interfaces and Implementation Details}
+The model emits a state-one percentage, fourteen nonnegative conditional-cause weights, a revision of at most 180 characters, and at most three identifiers from received evidence. Each conditional row is normalized; an all-zero row uses uniform weights, while two zero rows are invalid. Invalid probabilities, weights, evidence identifiers, truncation, or overlong revisions trigger the logged fallback. The full raw response remains available. Forecast identifiers containing the world seed are removed before prompt serialization. Neither event time, fault identity, nor hidden truth enters a prompt.
+
+The factored interface replaced direct joint-weight generation with weak state discrimination during development. Explicit numerical counterfactual elicitation replaced an unsuccessful token-logit interface. The fixed table contains 336 probabilities across age bins $0,1,3,6,10,20$, four sources, two states, and seven causes; nearest-age-bin lookup is approximate. Its hypothetical change-time description is not the true intervention schedule. Earlier failed interfaces and all development source snapshots are retained.
+
+For the selected update, four readings per source, weights at most one, and pseudocount one imply $0\le r_{s,t}\le4/5$. Since $0\le d_{s,t}\le r_{s,t}$, $\beta=6$ gives $1/(1+6d_{s,t})\in[1/5.8,1]$. This bounds the attenuation factor only: age weights can become very small, and generated candidates can be absent. An optional common-error shortening was selected out of the final configuration. The rule has no claimed calibrated-posterior or global robustness guarantee.
+
+The six reserve-development settings combine half-lives $4,8$ and diagnostic weights $0.5,1,2$. Four compatibility thresholds $0.02,0.1,0.3,0.7$ and two temporal half-lives $4,8$ were evaluated. The selected monitor half-life is eight, diagnostic weight one, compatibility threshold 0.1, and temporal half-life four. The constant gate is 0.1000139713. A one-second NVML sampler measures gross board power during rollout tasks; CUDA trapezoidal integration excludes model startup, separate probes, postprocessing, development, and other hardware.
+
+\subsection{All Primary Arms}
+All thirteen primary arms are reported below. Each cell averages 42 independent worlds over the first 24 post-event epochs; stable episodes use their pseudo-boundary. The corruption comparisons pair worlds, not timesteps. The companion CSV tables contain confidence intervals and all secondary outcomes.
+\begin{table}[h]
+\centering\caption{Mean post-event world-state Brier (lower is better).}
+% BEGIN GENERATED: table_primary
+\begin{tabular}{lrrrr}
+\toprule
+Method & Stable & Change & Drift & False reports \\
+\midrule
+Raw joint & 0.167 & 0.247 & 0.179 & 0.234 \\
+Aggregate joint & 0.130 & 0.267 & 0.194 & 0.214 \\
+Attributed joint & 0.140 & 0.299 & 0.181 & 0.206 \\
+Prose joint & 0.122 & 0.240 & 0.184 & 0.195 \\
+Shuffled joint & 0.133 & 0.276 & 0.151 & 0.191 \\
+Fixed probing & 0.128 & 0.230 & 0.170 & 0.231 \\
+BED EIG & 0.089 & 0.398 & 0.138 & 0.131 \\
+BED cost & 0.076 & 0.412 & 0.120 & 0.106 \\
+BED soft & 0.000 & 0.645 & 0.006 & 0.037 \\
+BED recent & 0.010 & 0.192 & 0.077 & 0.109 \\
+Gate only & 0.128 & 0.250 & 0.139 & 0.199 \\
+Reserve controller & 0.223 & 0.271 & 0.239 & 0.249 \\
+Feedback BED & 0.015 & 0.210 & 0.056 & 0.101 \\
+\bottomrule
+\end{tabular}
+% END GENERATED: table_primary
+\end{table}
+\begin{table}[h]
+\centering\caption{Five confirmatory corruption contrasts, 84 paired worlds each. Intervals are two-sided 99\%; sign-flip $p$ values are Holm-adjusted.}
+% BEGIN GENERATED: table_effects
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Contrast & Difference & 99\% CI & Holm $p$ \\
+\midrule
+Attributed -- Aggregate & $-0.0107$ & $[-0.0471, +0.0272]$ & $0.479$ \\
+Reserve -- Attributed & $+0.0503$ & $[+0.0026, +0.1002]$ & $0.041$ \\
+Feedback BED -- BED cost & $-0.0345$ & $[-0.0782, +0.0114]$ & $0.137$ \\
+Feedback BED -- BED recent & $-0.0141$ & $[-0.0325, +0.0036]$ & $0.137$ \\
+Feedback BED -- Reserve & $-0.1652$ & $[-0.2217, -0.1103]$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+% END GENERATED: table_effects
+\end{table}
+\section{Specificity and Mechanisms}
+Each guard passes only if its upper 99.5\% bound is below $+0.02$ Brier. The ten one-sided guards are corrected as a separate family. A favorable corruption estimate does not establish acceptable behavior under a genuine change. The mechanism contrasts use exploratory 95\% world-paired intervals; repeated timesteps are not independent replicates.
+\begin{table}[h]
+\centering\caption{Stable and genuine-change specificity guards. FB denotes feedback-tempered BED.}
+% BEGIN GENERATED: table_guards
+\begin{tabular}{llrrl}
+\toprule
+Contrast & Regime & Mean & Upper bound & Pass \\
+\midrule
+Attrib. -- Agg. & stable & +0.009 & +0.062 & no \\
+Attrib. -- Agg. & change & +0.032 & +0.105 & no \\
+Reserve -- Attrib. & stable & +0.084 & +0.157 & no \\
+Reserve -- Attrib. & change & -0.028 & +0.052 & no \\
+FB -- BED cost & stable & -0.061 & -0.013 & yes \\
+FB -- BED cost & change & -0.202 & -0.158 & yes \\
+FB -- BED recent & stable & +0.005 & +0.030 & no \\
+FB -- BED recent & change & +0.018 & +0.044 & no \\
+FB -- Reserve & stable & -0.208 & -0.130 & yes \\
+FB -- Reserve & change & -0.061 & +0.014 & yes \\
+\bottomrule
+\end{tabular}
+% END GENERATED: table_guards
+\end{table}
+\begin{table}[h]
+\centering\caption{Complete memory, controller, and feedback-update ablations.}
+\small% BEGIN GENERATED: table_ablations
+\begin{tabular}{lrrr}
+\toprule
+Contrast & Worlds & Difference & 95\% CI \\
+\midrule
+Attributed joint -- Aggregate joint & 84 & -0.011 & [-0.038, +0.018] \\
+Attributed joint -- Prose joint & 84 & +0.004 & [-0.026, +0.035] \\
+Attributed joint -- Shuffled joint & 84 & +0.023 & [-0.007, +0.053] \\
+Gate only -- Attributed joint & 84 & -0.025 & [-0.057, +0.007] \\
+Reserve controller -- Gate only & 84 & +0.075 & [+0.031, +0.118] \\
+Reserve controller -- No reopening & 24 & +0.011 & [-0.048, +0.066] \\
+Reserve controller -- No reserve & 24 & +0.083 & [-0.001, +0.168] \\
+Reserve controller -- Constant alarm & 24 & +0.057 & [+0.015, +0.106] \\
+Reserve controller -- No diagnostic gain & 24 & -0.012 & [-0.075, +0.050] \\
+Reserve controller -- No age decay & 24 & +0.020 & [-0.044, +0.088] \\
+Reserve controller -- No noise centering & 24 & -0.019 & [-0.099, +0.062] \\
+Feedback BED -- No source attenuation & 24 & -0.023 & [-0.059, +0.011] \\
+Feedback BED -- No common centering & 24 & +0.009 & [-0.008, +0.035] \\
+Feedback BED -- Shuffled residuals & 24 & -0.025 & [-0.057, +0.010] \\
+\bottomrule
+\end{tabular}
+% END GENERATED: table_ablations
+\end{table}
+\section{Reliability and the Prespecified Worst Case}
+Sensor calibration bins below summarize committed report forecasts, not world-state forecasts. The readings are policy-selected and dependent within world; these bin averages are descriptive and have no independent-reading significance test. Full forecast records and world-level errors accompany the figure data.
+\begin{figure}[h]
+\centering\includegraphics[width=.82\textwidth]{supp01_calibration.pdf}
+\caption{Descriptive sensor-forecast reliability. Forecasts were committed before readings arrived.}
+\end{figure}
+The worst-case illustration is selected by the largest feedback-minus-BED-recent post-event Brier difference among primary drift worlds with faulty fast source A, exactly as frozen before evaluation. It complements the first study's preserved median-effect example and is not evidence of an average effect.
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{supp02_worst_case.pdf}
+\caption{The prespecified worst-effect case. The action raster includes issued requests; waits have no marker. Hidden truth is displayed only for evaluation.}
+\end{figure}
+\section{Additional Artifact Tables}
+The artifact includes spending landmarks with nonreach indicators and elapsed times; all stress contrasts and their intervals; unresolved probabilities and nonrecoveries; five-cycle trajectories with worlds kept intact; same-history provenance probes; invalid-response counts; and sampled gross GPU energy. Spending landmarks do not assert equal elapsed time. Repeated-cycle trends also reflect memory carryover and resource depletion. These secondary analyses are exploratory.
+
+The source/common-error update uses the selected $\beta=6,\gamma=0$: the four-epoch temporal half-life stays fixed. Removing the common component sets its median to zero before source attenuation. Removing source attenuation recovers the temporal reference at these selected settings. The high-quantile reserve controller remains a separate comparator. Its local score monotonicity with respect to the gate does not imply a global performance guarantee, because the gate also affects beliefs and resource use.
+% END INLINED: first_study_supplement_body
 \end{document}

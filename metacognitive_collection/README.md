@@ -1,4 +1,4 @@
-# Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: A Generative Multi-Sensor Study
+# Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: Generative Temporal Explanations
 
 An ICAISC 2027 research project on whether a frozen generative agent can use forecast errors and temporal fault/change explanations to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change. Autonomy refers to automated source selection, metacognition to monitoring and revising state/source-reliability beliefs, and orchestration to allocation across heterogeneous sources under shared budgets. Multi-domain intelligence is the intended application; the evidence comes from synthetic and real multi-sensor proxies, with no operational multi-domain validation.
 
@@ -6,7 +6,7 @@ An ICAISC 2027 research project on whether a frozen generative agent can use for
 
 **Preserved first study:** 4,032 GPU-run evaluation episodes, 277,248 decisions, 432 separate same-history probes, five main figures, two supplementary figures, and complete recorded-generation replay. The [claim audit](results/claim_audit.md) distinguishes supported findings from unresolved hypotheses. The feedback update has 15.2% lower mean corruption error than temporal BED, but its adjusted interval includes zero and its specificity guards fail. The study does not establish robust superiority over that comparator.
 
-The updated [anonymous paper](paper/main.pdf) and [supplement](paper/supplement.pdf) compare both studies; [the original package](followup/first_study/) is preserved separately. Inspect the [follow-up decision example](followup/results/decision_example.md) and [first-study example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.
+The updated [anonymous paper](paper/main.pdf) and [supplement](paper/supplement.pdf) introduce generative temporal explanations and compare both studies; [the original package](followup/first_study/) is preserved separately. Edit [main.tex](paper/main.tex) and [supplement.tex](paper/supplement.tex) directly: each contains its complete manuscript content and author block, and [references.bib](paper/references.bib) is the single bibliography. Generated tables are updated inline. Inspect the [follow-up decision example](followup/results/decision_example.md) and [first-study example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.
 
 ## Study map
 

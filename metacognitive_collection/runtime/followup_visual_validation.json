@@ -1,7 +1,7 @@
 {
-  "validated_utc": "2026-11-26T11:44:23.460435+00:00",
+  "validated_utc": "2026-11-26T12:01:02.755331+00:00",
   "status": "passed",
-  "scope": "Visual review of the title/scope revision across all anonymous manuscript and supplement pages; prior scientific-figure validation retained with unchanged figure hashes; no new statistical analysis.",
+  "scope": "Visual review of all consolidated manuscript and supplement pages with the method-focused title; scientific figures unchanged; no new statistical analysis.",
   "main_pages": 13,
   "supplement_pages": 13,
   "main_figures": 5,
@@ -13,11 +13,12 @@
     "The only native transition is explicitly identified; both selection rules coincide and the repeated supplementary view is disclosed.",
     "Supplement comparison headings precede their tables; guards retain precision around the 0.02 margin.",
     "TeX builds have no overfull boxes or undefined references.",
-    "Rechecked all 13 main and 13 supplementary pages after updating the title and operational scope; shortened redundant supplementary prose to prevent an almost-empty overflow page without changing numbers or criteria."
+    "Rechecked all 13 main and 13 supplementary pages after updating the title and operational scope; shortened redundant supplementary prose to prevent an almost-empty overflow page without changing numbers or criteria.",
+    "Reviewed all 13 main and 13 supplementary pages after source consolidation and the Generative Temporal Explanations title/introductory revision; all tables, figures, and captions remain present."
   ],
   "sha256": {
-    "paper/main.pdf": "3be80d712f3345efc67e87c6208aae89c69ee905cbbb8096bfa1c8d414b2736e",
-    "paper/supplement.pdf": "a3a4be60f445d6f3cd75d383336b5c93dfd7e94b5560dc245d101d4626968cc8",
+    "paper/main.pdf": "f4c6e353504c92531b7c62d56f98bd0b1518b7b7bd2295619fae5bb3385800ce",
+    "paper/supplement.pdf": "88c32b44fd1a7619be74aff2b9e304c770827a5c62f8ca23b3a4a267c1903bde",
     "followup/figures/followup01_method.pdf": "91b4d1bf828789d39a89a329ca4e9fab7bb83022579c0ff4f8222599fb699708",
     "followup/figures/followup02_synthetic.pdf": "d406ff10c5e03f6e95204b272f29d34c926634989247d8d3c05cc5bfe2c32142",
     "followup/figures/followup03_real.pdf": "66ce5932bd79729b1bedbb6e2e24f509776190dcbf44882c4ebaef62996b277e",
@@ -29,5 +30,5 @@
     "independent native transition replication",
     "fresh LLM generation equivalence across hosts"
   ],
-  "previous_validation_utc": "2026-11-26T05:21:38.427271+00:00"
+  "previous_validation_utc": "2026-11-26T11:44:23.460435+00:00"
 }

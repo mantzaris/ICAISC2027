@@ -31,7 +31,7 @@ Replay reconstructs the complete potential-outcome world or real-record window, 
 python3 -m followup.paper_tables
 ```
 
-The first three commands reproduce the frozen primary analyses and figure data. `real_transition_diagnostic` is a separately labeled descriptive audit, outside the confirmatory families; it cannot change primary claims. TeX table formatting introduces no new statistical calculations. The result audit maps each compressed record to a SHA-256 digest, and figure manifests map every rendered figure to its archived inputs and plotting code.
+The first three commands reproduce the frozen primary analyses and figure data. `real_transition_diagnostic` is a separately labeled descriptive audit, outside the confirmatory families; it cannot change primary claims. TeX table formatting introduces no new statistical calculations and updates the six marked follow-up table blocks directly inside `paper/supplement.tex`. The original `analysis.paper_tables` command updates the four preserved-study table blocks in the same file. No separate table TeX files are generated. The result audit maps each compressed record to a SHA-256 digest, and figure manifests map every rendered figure to its archived inputs and plotting code.
 
 ## Fresh generation
 

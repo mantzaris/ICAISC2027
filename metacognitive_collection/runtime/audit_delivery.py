@@ -70,12 +70,29 @@ def check_records(archive_path, folder):
     return {'files': len(observed), 'exact_file_coverage_and_content': True}
 
 
+def check_source_layout(folder):
+    tex_files = sorted(p.name for p in folder.glob('*.tex'))
+    bib_files = sorted(p.name for p in folder.glob('*.bib'))
+    assert tex_files == ['main.tex', 'supplement.tex'], tex_files
+    assert bib_files == ['references.bib'], bib_files
+    for name in tex_files:
+        source = (folder / name).read_text()
+        assert not re.search(r'\\(?:input|include)\b', source), name
+        assert '\\ifanonymous' in source and '\\institute{' in source, name
+        for bibliography in re.findall(r'\\bibliography\{([^}]+)\}', source):
+            assert bibliography == 'references', (name, bibliography)
+    assert '\\bibliography{references}' in (folder / 'main.tex').read_text()
+    return {'tex_files': tex_files, 'bib_files': bib_files,
+            'external_tex_includes': False, 'inline_author_blocks': True}
+
+
 def main():
     artifacts = ROOT / 'artifacts'
     checks = json.loads((artifacts / 'checksums.json').read_text())
     for name, expected in checks.items():
         assert digest(artifacts / name) == expected, name
     authors = json.loads((ROOT / 'paper/authors.json').read_text())['authors']
+    source_layout = check_source_layout(ROOT / 'paper')
     pdfs, texts = {}, {}
     for name, anonymous in (
         ('ICAISC2027_anonymous_review.pdf', True),
@@ -103,19 +120,35 @@ def main():
             zip_counts[name] = len(entries)
             if name == 'ICAISC2027_submission_sources.zip':
                 archive.extractall(stage)
-    # A clean build from the extracted archive uses its bundled class/style.
+    assert check_source_layout(stage) == source_layout
+    # Clean builds from the extracted archive use only its bundled sources/assets.
     env = os.environ.copy()
     env['TEXINPUTS'] = '.:'
     process = subprocess.run(
-        ['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'],
+        ['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'main.tex', 'supplement.tex'],
         cwd=stage, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     (stage / 'delivery_build.log').write_text(process.stdout)
     assert process.returncode == 0, str(stage / 'delivery_build.log')
     rebuilt, rebuilt_text = pdf_check(stage / 'main.pdf', authors, False)
     assert rebuilt_text == texts['ICAISC2027_author_version.pdf'], 'Fresh source build differs in text'
     assert rebuilt['pages'] == pdfs['ICAISC2027_author_version.pdf']['pages']
-    fresh_log = (stage / 'main.log').read_text(errors='replace')
-    assert not re.search(r'Overfull|undefined references|Citation .* undefined|Reference .* undefined', fresh_log)
+    rebuilt_supplement, rebuilt_supplement_text = pdf_check(stage / 'supplement.pdf', authors, True)
+    assert rebuilt_supplement_text == texts['ICAISC2027_anonymous_supplement.pdf']
+    assert rebuilt_supplement['pages'] == pdfs['ICAISC2027_anonymous_supplement.pdf']['pages']
+    # Verify that the same complete named main source also produces the review PDF.
+    review_source = (stage / 'main.tex').read_text().replace('\\anonymousfalse', '\\anonymoustrue')
+    (stage / 'review.tex').write_text(review_source)
+    process = subprocess.run(
+        ['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'review.tex'],
+        cwd=stage, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    (stage / 'review_build.log').write_text(process.stdout)
+    assert process.returncode == 0, str(stage / 'review_build.log')
+    rebuilt_review, rebuilt_review_text = pdf_check(stage / 'review.pdf', authors, True)
+    assert rebuilt_review_text == texts['ICAISC2027_anonymous_review.pdf']
+    assert rebuilt_review['pages'] == pdfs['ICAISC2027_anonymous_review.pdf']['pages']
+    for name in ('main', 'supplement', 'review'):
+        fresh_log = (stage / (name + '.log')).read_text(errors='replace')
+        assert not re.search(r'Overfull|undefined references|Citation .* undefined|Reference .* undefined', fresh_log), name
 
     records = {}
     for filename, folder in (
@@ -128,7 +161,10 @@ def main():
         'scope': 'Delivery validation of both completed studies, outside their frozen scientific analyses.',
         'status': 'passed', 'pdfs': pdfs, 'zip_entries': zip_counts,
         'fresh_source_build': {'status': 'passed', 'text_identical_to_named_proof': True,
+                               'supplement_text_identical_to_review_pdf': True,
+                               'main_anonymity_switch_matches_review_pdf': True,
                                'folder': str(stage.relative_to(ROOT))},
+        'source_layout': source_layout,
         'record_archives': records, 'packaged_sha256': checks,
         'five_followup_main_figures_and_prespecified_native_case_in_compiled_sources': True,
         'latex_overfull_boxes_or_undefined_references': False,

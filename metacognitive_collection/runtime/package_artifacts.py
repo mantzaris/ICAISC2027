@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -77,20 +78,32 @@ def main():
     for author in authors['authors']: assert author['name'] not in supplement_text and author['email'] not in supplement_text
     shutil.copy2(supplement,output/'ICAISC2027_anonymous_supplement.pdf')
     # Flat, publisher-friendly source bundle, with the user-supplied author details.
-    stage=root/'.runtime/submission_source';stage.mkdir(parents=True,exist_ok=True)
+    stage=root/'.runtime/submission_source'
+    # Rebuild this generated staging directory so retired fragments cannot leak
+    # into a later submission archive.
+    if stage.exists(): shutil.rmtree(stage)
+    stage.mkdir(parents=True)
     (stage/'figures').mkdir(exist_ok=True)
-    for pattern in ('*.tex','*.bib','*.bbl'):
-        for p in (root/'paper').glob(pattern):
-            if p.suffix=='.tex':
-                (stage/p.name).write_text(p.read_text().replace('../followup/figures/','figures/').replace('../figures/','figures/').replace('{template/splncs04}','{splncs04}'))
-            else: shutil.copy2(p,stage/p.name)
+    for name in ('main.tex','supplement.tex','references.bib'):
+        p=root/'paper'/name
+        if p.suffix=='.tex':
+            source=p.read_text()
+            assert not re.search(r'\\(?:input|include)\b',source),name
+            (stage/name).write_text(source.replace('../followup/figures/','figures/').replace('../figures/','figures/').replace('{template/splncs04}','{splncs04}'))
+        else: shutil.copy2(p,stage/name)
     main_tex=(stage/'main.tex').read_text().replace('\\anonymoustrue','\\anonymousfalse').replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}')
     (stage/'main.tex').write_text(main_tex)
     for name in ('llncs.cls','splncs04.bst'): shutil.copy2(root/'paper/template'/name,stage/name)
     for path in (root/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
     if (followup/'figures').exists():
         for path in (followup/'figures').glob('*.pdf'): shutil.copy2(path,stage/'figures'/path.name)
-    (stage/'README.txt').write_text('ICAISC 2027 submission sources. Compile main.tex with latexmk -pdf.\nThe default sources contain author details. Replace the anonymousfalse switch with anonymoustrue in main.tex for review.\nThe separately supplied review PDF is anonymous.\n')
+    (stage/'README.txt').write_text(
+        'ICAISC 2027 submission sources. Compile main.tex and supplement.tex with latexmk -pdf.\n'
+        'Each TeX file contains its complete text, equations, tables, captions, and author block; neither inputs other TeX files.\n'
+        'Edit the single references.bib for references. Figure PDFs and the publisher class/style remain separate assets.\n'
+        'main.tex defaults to named mode; supplement.tex defaults to anonymous mode. Both contain the supplied author details.\n'
+        'Set anonymoustrue for review or anonymousfalse for named output in the corresponding TeX file.\n'
+        'The separately supplied review PDFs are anonymous.\n')
     subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=stage,check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     named_text=subprocess.check_output(['pdftotext',str(stage/'main.pdf'),'-'],text=True)
     for author in authors['authors']: assert author['name'] in named_text

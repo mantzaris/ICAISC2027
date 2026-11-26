@@ -1,6 +1,7 @@
 """Format frozen CUDA analysis outputs as TeX tables; no new statistics."""
 import csv
 from pathlib import Path
+from runtime.manuscript_blocks import update_generated_block
 
 ROOT=Path(__file__).resolve().parents[1]
 RESULTS=ROOT/'followup/results/evaluation'
@@ -35,7 +36,7 @@ def table(name,columns,header,body):
     lines=[r'\begin{tabular}{'+columns+'}',r'\toprule',' & '.join(header)+r' \\',r'\midrule']
     lines+=[' & '.join(row)+r' \\' for row in body]
     lines += [r'\bottomrule',r'\end{tabular}']
-    (PAPER/(name+'.tex')).write_text('\n'.join(lines)+'\n')
+    update_generated_block(PAPER/'supplement.tex',name,'\n'.join(lines)+'\n')
 
 
 def main():
@@ -77,7 +78,7 @@ def main():
     table('followup_table_stress','lll',['Condition','Paced--temporal [CI]','Segmented--temporal [CI]'],
           [[label,*[interval(match(stress,condition=condition,method_a=a,method_b='bed_recent')) for a in ('paced','segmented')]]
            for condition,label in names.items()])
-    print('Formatted six follow-up tables directly from CUDA result tables.')
+    print('Updated six inline supplementary tables directly from CUDA result tables.')
 
 
 if __name__=='__main__': main()

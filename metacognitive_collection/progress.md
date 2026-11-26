@@ -2,7 +2,7 @@
 
 Both the original study and the two-approach follow-up are complete. The updated anonymous paper has 13 pages and five main figures; the 13-page supplement contains full comparisons, the sole native transition in an enlarged view, and preserved first-study details. Original submission artifacts remain under `followup/first_study/`.
 
-The manuscript title is **Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: A Generative Multi-Sensor Study**. This aligns the intended application with the proposal while identifying the experimental scope. The introduction defines autonomy, metacognition, and orchestration operationally and distinguishes multi-sensor evidence from operational multi-domain validation. This editorial revision changes no methods, data, results, or frozen success criteria.
+The manuscript title is **Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence: Generative Temporal Explanations**. The title, abstract, and introduction name the proposed collection method. The introduction defines autonomy, metacognition, and orchestration operationally and distinguishes multi-sensor evidence from operational multi-domain validation. All manuscript content now resides in `paper/main.tex` and `paper/supplement.tex`, with one separate `references.bib`; table generators update the supplementary tables inline. These editorial and source-layout revisions change no scientific methods, data, results, or frozen success criteria.
 
 ## Completed follow-up
 
