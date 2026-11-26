@@ -1,0 +1,14 @@
+{
+  "tag": "evaluation_main_synthetic",
+  "checked_utc": "2026-11-26T20:37:19.533560+00:00",
+  "episodes": 64,
+  "decisions": 768,
+  "actions_matched": 768,
+  "messages_matched": 200,
+  "knowledge_matched": 768,
+  "max_numeric_error": 0.0,
+  "constraint_violations": 0,
+  "failures": [],
+  "pass": true,
+  "scope": "Partial implementation preflight during the first held-out run; full replay is scheduled separately."
+}

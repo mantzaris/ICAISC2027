@@ -2,7 +2,7 @@
 
 This project develops an ICAISC 2027 paper on how an analyst can contribute report-derived domain knowledge to collection orchestration. A linked network diagram and ranked list let the analyst inspect evidence, annotate nodes and relationships, challenge assumptions, and change which observation the system requests next.
 
-**Status:** Protocol frozen at 20:30 UTC on November 26, 2026; held-out evaluation is prepared. Development selected verification weight 1.0, Automatic as the synthetic comparator, and Agentic as the native comparator. The immutable [registry](protocol.json) contains all 27 evaluation runs. Follow the [checkpoints](progress.md), [prospective refinements](docs/prospective_refinements.md), and [analysis specification](docs/analysis_plan.md).
+**Status:** Held-out GPU evaluation is running from the protocol frozen at 20:30 UTC on November 26, 2026. Development selected verification weight 1.0, Automatic as the synthetic comparator, and Agentic as the native comparator. The immutable [registry](protocol.json) contains all 27 evaluation runs and 26,427 episode-method rollouts. Follow the [checkpoints](progress.md), [prospective refinements](docs/prospective_refinements.md), and [analysis specification](docs/analysis_plan.md).
 
 **Working paper title:** Human-Guided Collection Orchestration with Report-Grounded Graph Annotations
 

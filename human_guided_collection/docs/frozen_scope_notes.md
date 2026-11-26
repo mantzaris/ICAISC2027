@@ -9,3 +9,9 @@ The fixed mechanism oracle knows the synthetic mechanism but uses the same bound
 The weight-one sensitivity coincides with the coefficient selected by development. Its nested paired agreement is a consistency check, not independent replication or a new successful parameter search.
 
 Physical GPU samples during evaluation include shared device activity, such as occasional workbench demonstrations and numerical replay checks. They are workflow measurements, not isolated per-arm energy or latency benchmarks. Collection energy, bandwidth and emission units are simulated resource costs and must not be equated with measured GPU energy.
+
+Agent generation and report-reading time do not advance the simulated decision clock. The experiment can compare collection-delay effects in simulated epochs, but not end-to-end decision latency with inference or human reading included. Logical token accounting, uncached generation requests and physical GPU telemetry are reported separately.
+
+The synthetic prior favors nominal operation with probability .6, whereas evaluation balances four mechanism regimes. Exact conditional sensor likelihoods do not make this a matched-prior experiment. The common prior is fixed across arms and is not fitted to held-out outcomes.
+
+Changing the acquisition coefficient can change both numerical choices and later agent inputs, including visible option scores. The on-policy zero-term comparison therefore includes changes in subsequent annotations. A separate same-history diagnostic removes the term while holding a saved state's annotations and feasible actions fixed.

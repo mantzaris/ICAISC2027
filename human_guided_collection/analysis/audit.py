@@ -32,6 +32,7 @@ def audit_run(tag, args, protocol):
     counts = Counter()
     finishes = Counter()
     outcomes = Counter()
+    token_records = {}
     calibration = []
     numeric = []
     for path in sorted(folder.glob("*.json.gz")):
@@ -39,6 +40,14 @@ def audit_run(tag, args, protocol):
             data = json.load(stream)
         summary, world, options = data["summary"], data["world"], data["options"]
         key = (summary["id"], summary["method"])
+        method_tokens = token_records.setdefault(summary["method"], [])
+        for generation in data["generations"]:
+            cached = bool(generation.get("served_from_cache", False))
+            submitted = not cached and generation["finish_reason"] in ("stop", "length")
+            method_tokens.append([generation["prompt_tokens"], generation["output_tokens"],
+                generation["prompt_tokens"] if submitted else 0,
+                generation["output_tokens"] if submitted else 0,
+                int(cached), int(generation["finish_reason"] == "context_limit")])
         assert key not in observed
         observed.add(key)
         assert digest(summary) == digest(indexed[key])
@@ -117,9 +126,19 @@ def audit_run(tag, args, protocol):
     scores = tensor(calibration)
     score_error = float(((scores[:, 0] - scores[:, 1]).square() - scores[:, 2]).abs().max())
     assert score_error < 1e-12 and bool(((scores[:, 0] >= 0) & (scores[:, 0] <= 1)).all())
+    token_summary = {}
+    fields = ("logical_input_tokens", "logical_output_tokens", "uncached_request_input_tokens",
+              "uncached_request_output_tokens", "cached_reviews", "context_limit_reviews")
+    for method, records in token_records.items():
+        totals = tensor(records).sum(0).tolist() if records else [0] * len(fields)
+        token_summary[method] = {key: int(value) for key, value in zip(fields, totals)}
+        token_summary[method]["reviews"] = len(records)
+        token_summary[method]["input_tokens_p95"] = (
+            float(torch.quantile(tensor(records)[:, 0], .95)) if records else 0.)
     return {**counts, "pass": True, "max_budget_error": budget_error,
             "max_brier_error": score_error, "generation_finish_reasons": dict(finishes),
-            "intervention_outcomes": dict(outcomes),
+            "intervention_outcomes": dict(outcomes), "generation_resources_by_method": token_summary,
+            "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
             "calibration_prevalence_forecast_brier": float((scores[:, 3] - scores[:, 1]).square().mean())}
 
 

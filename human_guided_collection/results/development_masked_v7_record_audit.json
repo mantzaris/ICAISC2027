@@ -1,0 +1,113 @@
+{
+  "visible_views": 2784,
+  "collections": 6876,
+  "decisions": 10368,
+  "episodes": 864,
+  "pass": true,
+  "max_budget_error": 0.0,
+  "max_brier_error": 0.0,
+  "generation_finish_reasons": {
+    "stop": 2784
+  },
+  "intervention_outcomes": {
+    "knowledge_updated": 1646,
+    "quote is not exact report evidence": 71,
+    "abstained": 315,
+    "display_only": 703,
+    "no_change": 49
+  },
+  "generation_resources_by_method": {
+    "list": {
+      "logical_input_tokens": 793735,
+      "logical_output_tokens": 31467,
+      "uncached_request_input_tokens": 793735,
+      "uncached_request_output_tokens": 31467,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 2564.85
+    },
+    "full": {
+      "logical_input_tokens": 793463,
+      "logical_output_tokens": 31673,
+      "uncached_request_input_tokens": 654892,
+      "uncached_request_output_tokens": 23721,
+      "cached_reviews": 96,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 2565.1
+    },
+    "autonomous": {
+      "logical_input_tokens": 0,
+      "logical_output_tokens": 0,
+      "uncached_request_input_tokens": 0,
+      "uncached_request_output_tokens": 0,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 0,
+      "input_tokens_p95": 0.0
+    },
+    "premission": {
+      "logical_input_tokens": 138571,
+      "logical_output_tokens": 7952,
+      "uncached_request_input_tokens": 138571,
+      "uncached_request_output_tokens": 7952,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 96,
+      "input_tokens_p95": 1445.0
+    },
+    "rules": {
+      "logical_input_tokens": 0,
+      "logical_output_tokens": 0,
+      "uncached_request_input_tokens": 0,
+      "uncached_request_output_tokens": 0,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 0.0
+    },
+    "automatic": {
+      "logical_input_tokens": 534420,
+      "logical_output_tokens": 32562,
+      "uncached_request_input_tokens": 534420,
+      "uncached_request_output_tokens": 32562,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 1704.85
+    },
+    "eig": {
+      "logical_input_tokens": 794038,
+      "logical_output_tokens": 31547,
+      "uncached_request_input_tokens": 655467,
+      "uncached_request_output_tokens": 23595,
+      "cached_reviews": 96,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 2593.4999999999995
+    },
+    "display": {
+      "logical_input_tokens": 664837,
+      "logical_output_tokens": 31122,
+      "uncached_request_input_tokens": 526266,
+      "uncached_request_output_tokens": 23170,
+      "cached_reviews": 96,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 2034.0
+    },
+    "agentic": {
+      "logical_input_tokens": 460253,
+      "logical_output_tokens": 31061,
+      "uncached_request_input_tokens": 460253,
+      "uncached_request_output_tokens": 31061,
+      "cached_reviews": 0,
+      "context_limit_reviews": 0,
+      "reviews": 384,
+      "input_tokens_p95": 1314.0
+    }
+  },
+  "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+  "calibration_prevalence_forecast_brier": 0.25
+}
