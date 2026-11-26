@@ -107,6 +107,9 @@ def main():
             subdirs[:]=sorted(d for d in subdirs if d not in excluded)
             for name in sorted(files):
                 p=Path(directory)/name;relative=p.relative_to(root)
+                # This report hashes the finished archives and is regenerated
+                # after packaging; including it would create a recursive/stale record.
+                if relative.as_posix()=='runtime/delivery_validation.json': continue
                 if p.name!='DescriptionTexts.txt' and p.suffix not in ('.pyc','.aux','.log','.out','.fls','.fdb_latexmk','.blg'):
                     archive.write(p,Path(root.name)/relative)
     if args.with_records:
