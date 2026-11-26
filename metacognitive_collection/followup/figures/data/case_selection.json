@@ -1,0 +1,14 @@
+{
+  "synthetic_median": {
+    "seed": 290043,
+    "effect": -0.08722263295203447
+  },
+  "real_median": {
+    "seed": 1700105,
+    "effect": -0.2721880376338959
+  },
+  "real_worst": {
+    "seed": 1700105,
+    "effect": -0.2721880376338959
+  }
+}

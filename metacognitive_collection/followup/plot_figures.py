@@ -108,7 +108,7 @@ def synthetic_figure():
         ax.errorbar(x,sub['mean'],yerr=[sub['mean']-sub.low,sub.high-sub['mean']],fmt='o',markersize=3.6,color=COLOR[m],capsize=1.5,lw=1,label=SHORT[m])
     ax.set(xticks=np.arange(4),xticklabels=REGIME_LABEL,ylabel='Post-event Brier (24 epochs)',ylim=(0,None))
     ax.tick_params(axis='x',labelsize=9.7)
-    ax.text(.02,.95,'96 worlds per regime',transform=ax.transAxes,va='top',fontsize=10)
+    ax.text(.97,.96,'n = 96/regime',transform=ax.transAxes,va='top',ha='right',fontsize=10)
     ax.legend(handles=[Line2D([],[],color=COLOR[m],marker='o',ls='',label=SHORT[m]) for m in ('bed_soft','fixed')],
               frameon=False,loc='upper left',bbox_to_anchor=(0,.83),fontsize=10)
     ax=axes[0,1];ax.set_title('B  Corruption contrasts',loc='left')
@@ -128,7 +128,7 @@ def synthetic_figure():
     for m in CORE: band(ax,budget[(budget.method==m)&(budget.metric=='energy_remaining')],'epoch',m)
     for t in (7,23,39,55): ax.axvline(t,color=COLOR['segmented'],alpha=.25,ls=':',lw=1)
     ax.set(xlabel='Decision epoch',ylabel='Remaining energy',ylim=(-2,99),xlim=(0,63))
-    ax.text(.97,.93,'Dotted: scheduled checks',transform=ax.transAxes,ha='right',fontsize=10)
+    ax.text(.97,.93,'Dotted: check releases',transform=ax.transAxes,ha='right',fontsize=10)
     save(fig,'followup02_synthetic',['summary.csv','synthetic_effects.csv','synthetic_time.csv','synthetic_budget.csv'])
 
 
@@ -149,7 +149,7 @@ def real_figure():
     labels=[]
     for y,r in enumerate(effects.to_dict('records')):
         ax.errorbar(r['difference'],y,xerr=[[r['difference']-r['low']],[r['high']-r['difference']]],fmt='o',color=COLOR[r['method_a']],capsize=3,ms=5)
-        labels.append(('Paced' if r['method_a']=='paced' else 'Segmented')+' − '+('T' if r['method_b']=='bed_recent' else 'F'))
+        labels.append(('P' if r['method_a']=='paced' else 'S')+' − '+('T' if r['method_b']=='bed_recent' else 'F'))
     ax.axvline(0,color='#888888',lw=.8);ax.set(yticks=range(len(labels)),yticklabels=labels,xlabel='Brier difference (98.75% CI)');ax.invert_yaxis()
     ax.tick_params(axis='y',labelsize=10.5);ax.grid(axis='x',alpha=.15)
     ax=axes[1,0];ax.set_title('C  Native versus injected faults',loc='left')
@@ -159,12 +159,10 @@ def real_figure():
         ax.errorbar(np.arange(3)+(j-1.5)*.13,sub['mean'],yerr=[sub['mean']-sub.low,sub.high-sub['mean']],
                     fmt='o',ms=4,color=COLOR[m],capsize=2)
     ax.set(xticks=np.arange(3),xticklabels=['Native','+ drift','+ reversal'],ylabel='Equal-date mean Brier',ylim=(0,None))
-    ax.text(.03,.96,'95% descriptive date intervals',transform=ax.transAxes,va='top',fontsize=10)
     ax=axes[1,1];ax.set_title('D  Native error through time',loc='left')
     for m in CORE: band(ax,time[time.method==m],'epoch',m)
     ax.axvspan(0,15,color='#AAAAAA',alpha=.15);ax.axvline(16,color='#888888',lw=.8)
     ax.set(xlabel='Epoch within real window',ylabel='Equal-date mean Brier',xlim=(0,63),ylim=(0,None))
-    ax.text(.97,.95,'Endpoint: epochs 16–63',transform=ax.transAxes,va='top',ha='right',fontsize=10)
     save(fig,'followup03_real',['real_dates.csv','native_real_effects.csv','real_means.csv','real_time.csv'])
 
 
@@ -173,7 +171,7 @@ def robustness_figure():
     fig,axes=plt.subplots(2,2,figsize=(7.4,6.4))
     fig.subplots_adjust(left=.22,right=.98,top=.89,bottom=.09,wspace=.72,hspace=.65)
     legend(fig)
-    ax=axes[0,0];ax.set_title('A  What each addition contributes',loc='left')
+    ax=axes[0,0];ax.set_title('A  Component removals',loc='left')
     labels={'paced_no_hold':'P: no holding','paced_no_pacing':'P: no pacing','segmented_uniform':'S: uniform proposal',
             'segmented_single':'S: single faults','segmented_static':'S: no segmentation','segmented_unpaced':'S: no pacing'}
     methods=list(labels)
@@ -183,7 +181,6 @@ def robustness_figure():
             ax.errorbar(r.difference,j+off,xerr=[[r.difference-r.low],[r.high-r.difference]],fmt=marker,ms=4,color=COLOR[r.method_a],capsize=1.5)
     ax.axvline(0,color='#888888',lw=.8);ax.set(yticks=range(6),yticklabels=[labels[m] for m in methods],xlabel='Full − ablated Brier');ax.invert_yaxis()
     ax.tick_params(axis='y',labelsize=10)
-    ax.text(.02,1.02,'● early   ■ late; 95% CI',transform=ax.transAxes,fontsize=10)
     ax=axes[0,1];ax.set_title('B  Stress tests',loc='left')
     conditions=['budget_half','missing','dependence','two_faults','repeated']
     names=['Half budget','20% missing','Dependent D','Two faults','Repeated: first']
@@ -193,16 +190,14 @@ def robustness_figure():
             ax.errorbar(r.difference,j+off,xerr=[[r.difference-r.low],[r.high-r.difference]],fmt='o',ms=4,color=COLOR[m],capsize=2)
     ax.axvline(0,color='#888888',lw=.8);ax.set(yticks=range(5),yticklabels=names,xlabel='New − temporal BED');ax.invert_yaxis()
     ax.tick_params(axis='y',labelsize=10)
-    ax.text(.02,1.02,'12 corrupt worlds; 95% CI',transform=ax.transAxes,fontsize=10)
     ax=axes[1,0];ax.set_title('C  Repeated fault exposures',loc='left')
     for m in CORE: band(ax,repeat[repeat.method==m],'cycle',m)
     ax.set(xlabel='Exposure (24 affected epochs)',ylabel='World-state Brier',xticks=range(1,6),ylim=(0,None))
-    ax=axes[1,1];ax.set_title('D  Invalid model responses',loc='left')
+    ax=axes[1,1];ax.set_title('D  Invalid responses',loc='left')
     sub=valid.set_index('method').loc[list(CORE)]
     ax.barh(np.arange(4),100*sub.invalid_fraction,color=[COLOR[m] for m in CORE],height=.6)
     ax.set(yticks=np.arange(4),yticklabels=['Temporal','Feedback','Paced','Segmented'],xlabel='Invalid generations (%)')
     ax.invert_yaxis();ax.tick_params(axis='y',labelsize=10.5)
-    ax.text(.02,1.02,'All scheduled conditions retained',transform=ax.transAxes,fontsize=10)
     save(fig,'followup04_robustness',['component_effects.csv','stress_effects.csv','repeated_cycles.csv','validity.csv'])
 
 
@@ -241,20 +236,20 @@ def trace_column(axes,record,title):
 def trace_figure():
     synthetic=json.loads((DATA/'synthetic_median.json').read_text())
     real=json.loads((DATA/'real_median.json').read_text())
-    fig,axes=plt.subplots(3,2,figsize=(7.4,6.2),gridspec_kw={'height_ratios':[1.2,1,1]})
-    fig.subplots_adjust(left=.12,right=.98,top=.88,bottom=.10,wspace=.47,hspace=.38)
+    fig,axes=plt.subplots(3,2,figsize=(7.4,6.8),gridspec_kw={'height_ratios':[1.2,1,1]})
+    fig.subplots_adjust(left=.12,right=.98,top=.88,bottom=.20,wspace=.47,hspace=.40)
     legend(fig)
     trace_column(axes[:,0],synthetic,'A  Median synthetic drift effect')
-    trace_column(axes[:,1],real,'B  Median real-transition effect')
+    trace_column(axes[:,1],real,'B  Only native transition')
     for ax in axes[:2].flat: ax.tick_params(labelbottom=False)
     handles=[Line2D([],[],marker=marker,color='#555555',ls='',label=source,ms=5) for source,marker in zip('ABCD',('o','s','^','D'))]
-    fig.legend(handles=handles,loc='lower center',ncol=4,frameon=False,bbox_to_anchor=(.51,-.005),title='Request source (blank positions are waits)',title_fontsize=10.5)
+    fig.legend(handles=handles,loc='lower center',ncol=4,frameon=False,bbox_to_anchor=(.51,.005),title='Request source (blank positions are waits)',title_fontsize=10.5)
     save(fig,'followup05_traces',['synthetic_median.json','real_median.json'])
     worst=json.loads((DATA/'real_worst.json').read_text())
     fig,axes=plt.subplots(3,1,figsize=(7.4,5.7),gridspec_kw={'height_ratios':[1.2,1,1]})
     fig.subplots_adjust(left=.13,right=.98,top=.87,bottom=.10,hspace=.38)
     legend(fig)
-    trace_column(axes,worst,'Largest adverse real-transition effect: segmented − temporal BED')
+    trace_column(axes,worst,'Only native transition: both prespecified selections')
     for ax in axes[:2]: ax.tick_params(labelbottom=False)
     save(fig,'followup_supp01_real_worst',['real_worst.json'])
 

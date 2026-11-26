@@ -2,11 +2,11 @@
 
 An ICAISC 2027 research project on whether a frozen generative agent can use its own committed forecast errors to adapt evidence weighting and source selection under asynchronous faults and genuine environmental change.
 
-**Follow-up in progress:** [two new approaches](followup/research_plan.md) add paced evidence retention and temporal change/fault explanations, with both fresh synthetic worlds and [real occupancy measurements](followup/data/README.md). Development is complete; the separate held-out evaluation follows its own protocol freeze. Original code and results remain preserved.
+**Follow-up evaluation complete:** [two new approaches](followup/research_plan.md) add paced evidence retention and temporal change/fault explanations, tested on both fresh synthetic worlds and [real occupancy measurements](followup/data/README.md). The separate frozen evaluation contains 4,236 episodes, 286,464 decisions, and 71,616 generations. [Follow-up findings](followup/results/claim_audit.md) distinguish the strong corruption improvements, limited real-data evidence, and unmet genuine-change guards. Every follow-up decision and rollout prompt passed [recorded-generation replay](followup/results/replay.json). The [delivery report](runtime/delivery_validation.json) records archive and PDF checks. Original code and results remain preserved.
 
-**Completed research:** 4,032 GPU-run evaluation episodes, 277,248 decisions, 432 separate same-history probes, five main figures, two supplementary figures, and complete recorded-generation replay. The [claim audit](results/claim_audit.md) distinguishes supported findings from unresolved hypotheses. The feedback update has 15.2% lower mean corruption error than temporal BED, but its adjusted interval includes zero and its specificity guards fail. The study does not establish robust superiority over that comparator.
+**Preserved first study:** 4,032 GPU-run evaluation episodes, 277,248 decisions, 432 separate same-history probes, five main figures, two supplementary figures, and complete recorded-generation replay. The [claim audit](results/claim_audit.md) distinguishes supported findings from unresolved hypotheses. The feedback update has 15.2% lower mean corruption error than temporal BED, but its adjusted interval includes zero and its specificity guards fail. The study does not establish robust superiority over that comparator.
 
-Read the [anonymous paper](paper/main.pdf), [supplement](paper/supplement.pdf), or [actual decision example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.
+The updated [anonymous paper](paper/main.pdf) and [supplement](paper/supplement.pdf) compare both studies; [the original package](followup/first_study/) is preserved separately. Inspect the [follow-up decision example](followup/results/decision_example.md) and [first-study example](results/decision_example.md). The [submission guide](paper/submission_guide.md) describes the named sources and packaged artifacts. Author details are included in the source package; the review PDFs remain anonymous. Nothing has been submitted or pushed.
 
 ## Study map
 
@@ -21,13 +21,16 @@ Read the [anonymous paper](paper/main.pdf), [supplement](paper/supplement.pdf), 
 | `src/`, `tests/` | CUDA simulator, frozen-model interface, memory, acquisition, feedback, and scientific checks. |
 | `configs/`, `development/`, `runtime/` | Frozen schedule, all tuning results, dependency/model locks, and GPU runtime measurements. |
 | `results/`, `figures/data/` | Compact audit tables, paired intervals, mechanisms, and plotting data after completed runs. |
-| `figures/`, `paper/` | Five main and two supplementary scientific figures; a 13-page anonymous Springer-format paper and six-page supplement. |
-| `artifacts/` | Validated review PDFs, named proof/source archive, compact reproducibility archive, full run-record archive, and SHA-256 checksums. |
-| `runs/` | Full compressed agent/evaluator records and source snapshots; intentionally outside Git. |
+| `followup/figures/`, `paper/` | Five new main figures, the sole native-transition example, and the updated Springer-format manuscript. Original figures remain in `figures/`. |
+| `artifacts/` | Review PDFs, named proof/source archive, compact reproducibility archive, separate full record archives for both studies, and SHA-256 checksums. |
+| `runs/`, `followup/runs/` | Full compressed agent/evaluator records and source snapshots; intentionally outside Git. |
+| [followup/REPRODUCIBILITY.md](followup/REPRODUCIBILITY.md) | Frozen follow-up data, model, execution, analysis, replay, and packaging instructions. |
 
-The primary study compares thirteen methods on 42 worlds per regime. Separate component ablations and eleven stress conditions bring the declared total to 4,032 episodes and 277,248 decision epochs. The four regimes are stable, genuine state change, source drift, and false reports. All sensing budgets are hard constraints. This is a synthetic binary proxy, with no operational collection data or deployment claim.
+The original primary study compares thirteen methods on 42 worlds per regime. Separate component ablations and eleven stress conditions bring the declared total to 4,032 episodes and 277,248 decision epochs. The four regimes are stable, genuine state change, source drift, and false reports. All sensing budgets are hard constraints. That first study is a synthetic binary proxy. The follow-up adds actual room-sensor recordings with a chronological calibration/development/test split; it remains a monitoring proxy, with no operational intelligence deployment claim.
 
 ## Reproduce
+
+Use [the follow-up instructions](followup/REPRODUCIBILITY.md) for the new two-approach evaluation. The commands below reproduce the preserved first study. Complete both analyses before packaging the updated paper.
 
 Use a clean study copy on a CUDA-capable host with sufficient memory for the pinned Qwen3-8B BF16 configuration. The original hardware is one RTX PRO 4500 Blackwell with approximately 32 GB VRAM. All caches and the environment remain under this directory.
 
@@ -40,8 +43,12 @@ python3.12 -m venv .venv
 .venv/bin/python -m pytest -q tests
 .venv/bin/python -u -m runtime.finish_suite
 .venv/bin/python -m analysis.execution_summary
+.venv/bin/python -m followup.finish
+.venv/bin/python -m followup.real_transition_diagnostic
+python3 -m followup.paper_tables
 make -C paper
 python3 -m runtime.package_artifacts --with-records
+python3 -m runtime.audit_delivery
 ```
 
 The original host used Ubuntu 24.04 and Python 3.12.3. `runtime/provision.sh` and `runtime/download_model.py` preserve the original development setup procedure; do not rerun them for a frozen reproduction, because they resolve the then-current model and record a new environment. `runtime/prepare_reproduction.py` instead downloads the exact committed model revision and leaves its metadata unchanged. `runtime/requirements.lock.txt` records the complete observed environment, including unrelated packages inherited from the Pod image; the smaller reproduction requirements list direct study dependencies. A compatible CUDA driver and a local LaTeX installation are also required.
@@ -70,6 +77,8 @@ make -C paper
 Extraction requires exact complete world/method coverage. It records SHA-256 checksums for every input record. Numerical replay uses the saved generated responses, reconstructs the world and all received data, verifies prompts and actions, and checks resource feasibility. It does not claim bit-identical language resampling across inference engines or batching arrangements. Plotting alone can run on a CPU from the committed figure tables; numerical inference, simulation, scoring, metrics, and bootstrap reductions require CUDA.
 
 ## Interpretation and provenance
+
+The follow-up temporal-explanation system reduces early/late synthetic corruption error by approximately 88.9%/89.0% against temporal BED and native real-recording error by 82.3% in equal-date means. However, neither new approach meets the complete joint success criterion: genuine-change noninferiority is unresolved. Native bootstrap contrasts favor temporal explanations, but secondary five-date sign-flip tests do not reject. Component experiments do not establish a benefit from generated proposal weights. Only one of the 89 native windows contains an occupancy transition, and the method is worse on one of five date means. These distinctions are explicit in the [follow-up claim audit](followup/results/claim_audit.md).
 
 The LLM supplies candidate explanations, state forecasts, revisions linked to received evidence, and counterfactual response probabilities. Numeric controllers make the executed action and its alternatives reproducible. Neither an eloquent revision nor an internally consistent score is evidence of a correct world model. The feedback-tempered method uses the same raw prompt and candidate procedure as BED recent; its distinction is the update's use of committed errors.
 

@@ -1,0 +1,12 @@
+{
+  "figure": "followup03_real",
+  "plot_code_sha256": "2104e54bbcabfa0036515d8197725e67137fde4247a3c99e836d58661bec476f",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "real_dates.csv": "143d57ad1d7eaa88ff0aa64bfdbe187716b062d81ee8b3e008f2a6c6b5a4adb8",
+    "native_real_effects.csv": "1532561c2eabd1fd30d230075b4f4c31576211bf97f049f260f89c683ed20259",
+    "real_means.csv": "4a4c963eeebbe9f8e1a37f0efa8ef8a6d3e9e6c1feaabb2c6509c43b06bb9a36",
+    "real_time.csv": "da10e0c0462162e474d93045a745f3f50196abf4b098faee6f64b81e4d0b96c1"
+  },
+  "uncertainty": "Prespecified corrected intervals for primary contrasts; otherwise descriptive 95% intervals. Real means give equal weight to five dates."
+}

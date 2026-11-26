@@ -8,4 +8,6 @@ The target is manually recorded occupancy count greater than zero. Fixed encodin
 
 Native evaluation uses actual encoded measurements unchanged. Additional drift and reversal experiments modify encoded reports and are explicitly **semi-synthetic**. The sensing prices, request delays, active-check cap, and relative channel availability are experimental constraints; they were not measured from the physical deployment. D is sound, with no independence or perfect-accuracy assumption. Evaluation uses later manually recorded labels, which are never exposed to the agent.
 
+The shared logger assigns native windows an evaluator-only boundary at epoch 16 for compatibility with generic summary fields. It is not an annotated physical fault onset. The native primary endpoint is `after_warmup_brier` over epochs 16–63; generic post-event or recovery fields must not be interpreted as recovery from a naturally observed sensor failure. Every window restarts the belief and resource budget.
+
 Real results use recording dates as the primary resampling units, with an equal-date mean. Five dates from one room provide limited generalization evidence. Window-level and contiguous-block summaries are descriptive sensitivity analyses, not thousands of independent measurements.

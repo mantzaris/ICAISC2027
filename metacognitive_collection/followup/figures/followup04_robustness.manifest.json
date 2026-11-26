@@ -1,0 +1,12 @@
+{
+  "figure": "followup04_robustness",
+  "plot_code_sha256": "2104e54bbcabfa0036515d8197725e67137fde4247a3c99e836d58661bec476f",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "component_effects.csv": "0af68f0922e105d359959e126913da3bdca051cd9f010fdd62f9baa851875a63",
+    "stress_effects.csv": "a695cb8a5fdbd4f4291572567ab55a63f599909b7aeee5a15aa4cfe73441bba1",
+    "repeated_cycles.csv": "0e370248ed04276be156af1404b540ce0d161a6ec18097751ae343e7951ee3f9",
+    "validity.csv": "ac9f93fec15b5b692826a223d058fd656ad755e305e6b36e307737acd627b116"
+  },
+  "uncertainty": "Prespecified corrected intervals for primary contrasts; otherwise descriptive 95% intervals. Real means give equal weight to five dates."
+}

@@ -1,0 +1,13 @@
+{
+  "episodes": 4236,
+  "decisions": 286464,
+  "prompt_checks": 71616,
+  "invalid_outputs": 1543,
+  "max_numeric_difference": 8.83638858795166e-06,
+  "absolute_numeric_tolerance": 1e-05,
+  "actions_and_prompt_hashes": "exact",
+  "history_replay": "Verified forecast arrays, then reused exact logged committed decimals for future prompt bytes.",
+  "scope": "Recorded-generation replay of the separate follow-up, including real and semi-synthetic inputs.",
+  "status": "passed",
+  "elapsed_seconds": 2190.857950925827
+}

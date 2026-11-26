@@ -1,0 +1,9 @@
+{
+  "figure": "followup_supp01_real_worst",
+  "plot_code_sha256": "2104e54bbcabfa0036515d8197725e67137fde4247a3c99e836d58661bec476f",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "real_worst.json": "24fc0087508850efa78c54b39326411696f145d29052eb039bb576286a8ecec0"
+  },
+  "uncertainty": "Prespecified corrected intervals for primary contrasts; otherwise descriptive 95% intervals. Real means give equal weight to five dates."
+}

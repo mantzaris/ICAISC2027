@@ -1,0 +1,10 @@
+{
+  "figure": "followup05_traces",
+  "plot_code_sha256": "2104e54bbcabfa0036515d8197725e67137fde4247a3c99e836d58661bec476f",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "synthetic_median.json": "3414877d843c904f1e0c0661901d27e48ea7859eadf8fe68df9d108c7c0425e0",
+    "real_median.json": "2e432c42034b9dff551c67842a98100c51844542e1ccd70c4687ff0cfc4a2a08"
+  },
+  "uncertainty": "Prespecified corrected intervals for primary contrasts; otherwise descriptive 95% intervals. Real means give equal weight to five dates."
+}

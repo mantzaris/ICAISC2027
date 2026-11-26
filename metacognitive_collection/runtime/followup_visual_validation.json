@@ -1,0 +1,31 @@
+{
+  "validated_utc": "2026-11-26T05:21:38.427271+00:00",
+  "status": "passed",
+  "scope": "Visual review of rendered scientific figures and all anonymous manuscript/supplement pages; no new statistical analysis.",
+  "main_pages": 13,
+  "supplement_pages": 13,
+  "main_figures": 5,
+  "followup_supplement_figures": 1,
+  "checks": [
+    "Reviewed all six follow-up figure PNGs, including axes, uncertainty, legends, trace masks, and captions.",
+    "Reviewed all 13 anonymous main-paper pages and all 13 final supplementary pages.",
+    "Corrected plot-label and legend overlaps; no plotted data, interval, or selection rule changed.",
+    "The only native transition is explicitly identified; both selection rules coincide and the repeated supplementary view is disclosed.",
+    "Supplement comparison headings precede their tables; guards retain precision around the 0.02 margin.",
+    "TeX builds have no overfull boxes or undefined references."
+  ],
+  "sha256": {
+    "paper/main.pdf": "567ab2b493e025f5cfa803e33e14dc32a99eaec4bd5828f8c21838570d7d7c53",
+    "paper/supplement.pdf": "a9cde2d4228d35e86a39443c33c5b0a833ab6cc1c0dbb5ab33c817fa09cc574e",
+    "followup/figures/followup01_method.pdf": "91b4d1bf828789d39a89a329ca4e9fab7bb83022579c0ff4f8222599fb699708",
+    "followup/figures/followup02_synthetic.pdf": "d406ff10c5e03f6e95204b272f29d34c926634989247d8d3c05cc5bfe2c32142",
+    "followup/figures/followup03_real.pdf": "66ce5932bd79729b1bedbb6e2e24f509776190dcbf44882c4ebaef62996b277e",
+    "followup/figures/followup04_robustness.pdf": "cefa497ee98ddb4167b56e4190ee57dcb790d7014125c42e26fccf2b361c4b98",
+    "followup/figures/followup05_traces.pdf": "73dcd022f33b806eb4de5884579930f95d26ff49c0d8499865fc03384d6e16eb",
+    "followup/figures/followup_supp01_real_worst.pdf": "0cb475541425ac5363599696ecdebd03e7d8c62419a31d54660273f1b884981f"
+  },
+  "not_claimed": [
+    "independent native transition replication",
+    "fresh LLM generation equivalence across hosts"
+  ]
+}

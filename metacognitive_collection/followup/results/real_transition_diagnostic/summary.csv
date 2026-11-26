@@ -1,0 +1,9 @@
+group,method,recording_dates,windows,equal_date_brier,equal_date_confident_error_fraction
+transition_after_warmup,bed_recent,1,1,0.4100819230079651,0.3333333333333333
+transition_after_warmup,feedback,1,1,0.43010422587394714,0.35416666666666663
+transition_after_warmup,paced,1,1,0.33798545598983765,0.3333333333333333
+transition_after_warmup,segmented,1,1,0.1378938853740692,0.10416666666666666
+no_transition_after_warmup,bed_recent,5,88,0.15946689872720388,0.15476190476190477
+no_transition_after_warmup,feedback,5,88,0.1433981464682522,0.13965201465201466
+no_transition_after_warmup,paced,5,88,0.18022287107194465,0.1807348901098901
+no_transition_after_warmup,segmented,5,88,0.029102050004395686,0.022023809523809522

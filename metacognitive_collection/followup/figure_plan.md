@@ -10,3 +10,5 @@ Five main figures and one supplemental failure case are generated from archived 
 6. **Supplemental adverse real case:** the native real-transition window with the largest segmented-minus-temporal-BED error. Keep this case even if the average effect is favorable.
 
 Original-study figures and all failed hypotheses remain in the preserved first-study package and supplementary record. This is a separate follow-up, not a relabeling of the original experiments.
+
+Completion note (after evaluation): five main figures were rendered. Only one held-out native window contains an occupancy transition, so the frozen median and least-favorable transition rules select the same favorable window. The supplementary figure explicitly identifies this duplicate selection and provides an enlarged view; it is not presented as an independent adverse outcome. The real-date figure includes the unfavorable 10 January date mean.

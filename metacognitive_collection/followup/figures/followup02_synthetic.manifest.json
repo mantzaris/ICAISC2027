@@ -1,0 +1,12 @@
+{
+  "figure": "followup02_synthetic",
+  "plot_code_sha256": "2104e54bbcabfa0036515d8197725e67137fde4247a3c99e836d58661bec476f",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "summary.csv": "46a2746253135d0ec31c18565504648cf8a8c601a9f1c4c6de49fdcd065cebba",
+    "synthetic_effects.csv": "c0304e9e940c69bf7bd1796cc5cb14f90e93e82386078c9865c34c8cda4b7390",
+    "synthetic_time.csv": "778d2e71ecb2fa75d735988d9364d9dfada19b6f77fc853e2b1ebd9f7d65899e",
+    "synthetic_budget.csv": "cb34952a91b1574efa322d9cf4569bdade5a4d8bf01c33da1e57e82cd7e0a540"
+  },
+  "uncertainty": "Prespecified corrected intervals for primary contrasts; otherwise descriptive 95% intervals. Real means give equal weight to five dates."
+}

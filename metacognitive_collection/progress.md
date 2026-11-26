@@ -1,6 +1,22 @@
 # Research status
 
-The [follow-up](followup/README.md) adds two approaches and a chronological real-data evaluation after the first study. Its 556 development episodes have completed; development replay and a separate prospective freeze precede the new held-out runs. The completed first-study record below remains unchanged in substance.
+Both the original study and the two-approach follow-up are complete. The updated anonymous paper has 13 pages and five main figures; the 13-page supplement contains full comparisons, the sole native transition in an enlarged view, and preserved first-study details. Original submission artifacts remain under `followup/first_study/`.
+
+## Completed follow-up
+
+- Used the existing RTX PRO 4500 and frozen Qwen3-8B BF16, with CUDA inference, temporal updates, simulation, statistical reductions, and replay. There was no model retraining.
+- Passed seven CUDA scientific checks and replayed all 556 development episodes before freezing the separate protocol in commit `85ce47a` at 2026-11-26 01:48:59 UTC. The original scientific implementation and all frozen resources remain unchanged.
+- Completed 4,236 evaluation episodes: 2,304 primary synthetic, 384 component-control, 480 stress, and 1,068 real/semi-synthetic episodes. The real source is the public UCI occupancy dataset, split chronologically into calibration, development, and five held-out dates (89 windows).
+- Completed 286,464 decisions and 71,616 rollout generations. All 1,543 invalid generations remain in the endpoints.
+- Replayed every decision and rollout prompt: exact actions and prompt hashes, largest numerical difference 8.8364e-6 within the frozen 1e-5 tolerance. The complete pipeline finished at 2026-11-26 05:13:59 UTC.
+- Temporal explanations reduce early/late synthetic corruption error by approximately 88.9%/89.0% against concurrent temporal BED, and native equal-date error by 82.3%. Pacing alone does not establish primary improvement. Neither approach meets full joint success because genuine-change noninferiority is unresolved.
+- Native bootstrap contrasts favor temporal explanations, while secondary five-date sign-flip tests do not reject. Only one native window contains an occupancy transition; both frozen transition-illustration rules therefore select it. One recording-date mean is unfavorable. The additional transition diagnostic is descriptive and does not change the success criteria.
+- Component removals do not establish a benefit from generated proposal weights. Small stress tests are favorable for the full temporal-explanation system; all negative and uncertain comparisons remain in the manuscript and [claim audit](followup/results/claim_audit.md).
+- Produced five main and one additional follow-up figure in PDF/SVG/PNG, with exact input/code manifests. The supplement also retains two original figures. Main and supplementary TeX compile without overfull boxes or undefined references.
+
+The [short summary](followup/results/summary.md), [reproduction instructions](followup/REPRODUCIBILITY.md), and [submission guide](paper/submission_guide.md) describe the final evidence and artifacts. Delivery verification is recorded in [runtime/delivery_validation.json](runtime/delivery_validation.json). All changes stay on `main`; pushing and conference submission remain with the user.
+
+## Preserved first-study completion record
 
 The frozen research evaluation and all analysis stages completed on November 25, 2026 (UTC); figures, manuscript, and submission packaging were finalized on November 26 UTC. Protocol freeze commit: `190c55b`; scientific implementation: `e2a2a35`. The scientific source checksum remains identical to the freeze.
 

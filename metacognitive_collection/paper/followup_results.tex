@@ -1,0 +1,44 @@
+\subsection{Corruption Improves; Overall Success Remains Unmet}
+Figure~\ref{fig:synthetic} compares all six primary methods. Across 192 paired corrupted worlds, temporal explanations (\emph{Segmented}) reduce early Brier from 0.1016 for temporal BED to 0.0113, an 88.9\% point reduction; the corrected difference interval is $[-0.1145,-0.0671]$. Late error falls from 0.1986 to 0.0219, with interval $[-0.2053,-0.1489]$. Improvements against feedback BED are also clear: early difference $-0.0800$ and late difference $-0.1699$, with both corrected intervals below zero. All four secondary Holm-adjusted sign-flip $p$ values are $0.0004$.
+
+Paced collection gives early error 0.0904 and late error 0.1644. Its four corrected bootstrap intervals cross zero, so it does not meet the improvement criterion. The secondary late comparison against temporal BED has Holm $p=0.0296$, illustrating why the frozen bootstrap decision rule must not be replaced after observing results. Both new methods pass stable-state guards, but neither passes either genuine-change guard. Segmented's change error is 0.1964 versus 0.1977 and 0.2006 for the references; the point estimates do not show harm. Nevertheless, upper difference bounds of 0.0290 and 0.0255 exceed the prespecified 0.02 margin. Noninferiority is unresolved, so neither method achieves the full synthetic or joint success definition.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{followup02_synthetic.pdf}
+\caption{Synthetic evaluation. A: early error by regime. B: all eight corrected 99.375\% paired corruption contrasts; negative favors the new method. P/S denote Paced/Segmented, T/F temporal/feedback BED. C: corruption error trajectories. D: remaining energy and horizon-based check releases. Other intervals are descriptive 95\%; trajectory bands are pointwise.}
+\label{fig:synthetic}
+\end{figure}
+
+Secondary final nonrecovery rates fall from 85.4\%/87.5\% for temporal BED under drift/reversals to 8.3\%/5.2\% for Segmented; Paced gives 43.8\%/49.0\%. Both new methods issue all four checks, compared with roughly 3.2--3.3 for temporal BED, while all exhaust the same energy cap in these primary corrupted worlds. Pacing changes when resources are spent; it does not alone establish accurate recovery. Soft BED also lowers corruption error, but its genuine-change error of 0.671 illustrates the cost of indiscriminate evidence retention.
+
+\subsection{Transfer to Native Real Measurements}
+Figure~\ref{fig:real} separates native recordings from injected faults. On untouched recordings, equally weighted date means are 0.1636 for temporal BED, 0.1471 for feedback BED, 0.1827 for Paced, and 0.0290 for Segmented. Segmented's differences are $-0.1345$ with 98.75\% interval $[-0.1935,-0.0261]$ and $-0.1181$ with interval $[-0.1822,-0.0476]$. It passes the frozen native bootstrap rule, whereas Paced does not. However, the secondary Holm sign-flip $p$ values are 0.384 and 0.249. Five recording dates offer limited replication; these results do not establish cross-site generalization or verified physical fault diagnosis.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{followup03_real.pdf}
+\caption{Real-recording evaluation. A: native recording dates in December 2017 and January 2018. B: all four corrected 98.75\% date-paired contrasts; P/S denote Paced/Segmented, T/F temporal/feedback BED. C: native data and separately injected drift/reversals, with descriptive 95\% date intervals. D: native error by epoch, averaging within date before across dates; shading marks warmup. Native success uses five date means, not independent sensor readings.}
+\label{fig:real}
+\end{figure}
+
+\input{followup_real_diagnostic_text.tex}
+
+\subsection{Mechanisms, Stress Tests, and Decision Traces}
+The component experiments constrain causal attribution (Fig.~\ref{fig:robustness}). Removing generated proposal weights improves early corruption error by 0.0059 (full-minus-uniform 95\% interval $[0.0010,0.0137]$). Removing temporal segmentation also improves early corruption error by 0.0121, although its genuine-change mean rises from 0.211 to 0.476 on the twelve component worlds. Thus temporal alternatives help represent change, but the full mechanism is not uniformly beneficial. Removing pacing or two-source support gives uncertain corruption differences; neither component's individual necessity is established. The uniform-proposal control retains generated likelihoods and calls, so this is not an LLM-versus-nongenerative comparison.
+
+Segmented has favorable exploratory corruption intervals against temporal BED with half budgets, missing readings, dependent verification, and two faulty sources. It also improves the separately injected real-fault conditions; Paced is worse under injected real drift (difference 0.0548, 95\% interval $[0.0128,0.0807]$). These small stress experiments support bounded robustness, not a guarantee. The complete supplementary tables retain every comparison and interval.
+
+\input{followup_cycles_text.tex}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{followup04_robustness.pdf}
+\caption{Exploratory robustness and mechanisms. A: full-minus-ablated error; positive favors removal (circles: early; squares: late). B: twelve-world corruption stresses relative to temporal BED. C: five repeated exposures with worlds kept intact. Intervals in A--C are descriptive 95\%. D: invalid generations retained in evaluation; pooled method rates have different scheduled condition mixes and are not a causal comparison.}
+\label{fig:robustness}
+\end{figure}
+
+\input{followup_trace_text.tex}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\textwidth]{followup05_traces.pdf}
+\caption{Prespecified median-effect examples: synthetic drift in fast source A (left) and the only native occupancy-transition window (right). Top: state forecasts and truth. Middle: issued requests (circles, squares, triangles, diamonds denote A--D; blanks are waits). Bottom: remaining synthetic energy or native encoded reports (black is one). Uncollected reports and truth are evaluator-only. Both prespecified native selections coincide; the supplement provides an enlarged view.}
+\label{fig:traces}
+\end{figure}

@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-26T01:50:22.593552+00:00",
+  "status": "complete",
+  "completed_steps": [
+    "evaluation",
+    "analysis",
+    "replay",
+    "figure_data",
+    "figures"
+  ],
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "active_step": null,
+  "completed_utc": "2026-11-26T05:13:59.134090+00:00",
+  "episodes": 4236,
+  "decisions": 286464,
+  "generations": 71616
+}

@@ -130,7 +130,7 @@ def main():
         'fresh_source_build': {'status': 'passed', 'text_identical_to_named_proof': True,
                                'folder': str(stage.relative_to(ROOT))},
         'record_archives': records, 'packaged_sha256': checks,
-        'five_followup_main_figures_and_adverse_case_in_compiled_sources': True,
+        'five_followup_main_figures_and_prespecified_native_case_in_compiled_sources': True,
         'latex_overfull_boxes_or_undefined_references': False,
         'not_performed': ['conference submission', 'remote Git push',
                           'fresh model-generation reproducibility on a second host'],

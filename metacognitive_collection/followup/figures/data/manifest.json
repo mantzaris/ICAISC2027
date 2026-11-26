@@ -1,0 +1,31 @@
+{
+  "statistical_device": "CUDA",
+  "script_sha256": "a34f066faee0c12a1f2db17e5f6fde7a4d1df98b8965ca0243202a40aec6a8bb",
+  "protocol_sha256": "21d379e16bdbe0c177fb6566c1414bbbb8d25603a8922fd10fb31d9f74b456ef",
+  "inputs": {
+    "followup/results/evaluation/episodes.parquet": "565ffec76caf316e4243f943b3b4699b99125e9051b7f8a7a7b78a8ec8d36ec8",
+    "followup/results/evaluation/steps.parquet": "68fec13db4d8bd81bb9606e04ee80224613dfc88ec4653adb4d38b4caa614a4a"
+  },
+  "outputs": {
+    "summary.csv": "46a2746253135d0ec31c18565504648cf8a8c601a9f1c4c6de49fdcd065cebba",
+    "synthetic_effects.csv": "c0304e9e940c69bf7bd1796cc5cb14f90e93e82386078c9865c34c8cda4b7390",
+    "specificity_guards.csv": "97e1bc0ec880b0ab9176c5be7a68b228072524694c0e4ecd66ae94c1064c58f4",
+    "native_real_effects.csv": "1532561c2eabd1fd30d230075b4f4c31576211bf97f049f260f89c683ed20259",
+    "component_effects.csv": "0af68f0922e105d359959e126913da3bdca051cd9f010fdd62f9baa851875a63",
+    "stress_effects.csv": "a695cb8a5fdbd4f4291572567ab55a63f599909b7aeee5a15aa4cfe73441bba1",
+    "real_sensitivity.csv": "b6aae1346ecf5548b0e0f38a13b003fdd187635c797518c87c7cc8e633148adb",
+    "synthetic_time.csv": "778d2e71ecb2fa75d735988d9364d9dfada19b6f77fc853e2b1ebd9f7d65899e",
+    "synthetic_budget.csv": "cb34952a91b1574efa322d9cf4569bdade5a4d8bf01c33da1e57e82cd7e0a540",
+    "real_time.csv": "da10e0c0462162e474d93045a745f3f50196abf4b098faee6f64b81e4d0b96c1",
+    "real_dates.csv": "143d57ad1d7eaa88ff0aa64bfdbe187716b062d81ee8b3e008f2a6c6b5a4adb8",
+    "real_means.csv": "4a4c963eeebbe9f8e1a37f0efa8ef8a6d3e9e6c1feaabb2c6509c43b06bb9a36",
+    "repeated_cycles.csv": "0e370248ed04276be156af1404b540ce0d161a6ec18097751ae343e7951ee3f9",
+    "validity.csv": "ac9f93fec15b5b692826a223d058fd656ad755e305e6b36e307737acd627b116",
+    "synthetic_median.json": "3414877d843c904f1e0c0661901d27e48ea7859eadf8fe68df9d108c7c0425e0",
+    "real_median.json": "2e432c42034b9dff551c67842a98100c51844542e1ccd70c4687ff0cfc4a2a08",
+    "real_worst.json": "24fc0087508850efa78c54b39326411696f145d29052eb039bb576286a8ecec0",
+    "case_selection.json": "4e8f1ddc0dd47766cc99873af0828e3833e4373b1580cae44cf107e676e7fa58",
+    "calibration.json": "467116f60f1c301ec21442ae8b764e3aa46c0095aa427f98b75e3d64e86b7264",
+    "split_manifest.json": "aba4a5b38e866ce5035d1a200fbcc41173ee1d2aa4e4a8cccd69f98a5ca3f502"
+  }
+}

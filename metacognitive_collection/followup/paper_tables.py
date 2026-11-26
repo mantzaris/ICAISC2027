@@ -22,7 +22,11 @@ def match(records,**criteria):
     return found[0]
 
 
-def f(value): return f'{float(value):.3f}'
+def f(value):
+    value=float(value)
+    # Preserve the sign of a small interval endpoint when three decimals
+    # would misleadingly display zero. This changes presentation only.
+    return f'{value:.4f}' if 0 < abs(value) < .0005 else f'{value:.3f}'
 def interval(row): return f"{f(row['difference'])} [{f(row['low'])}, {f(row['high'])}]"
 def pair_label(a,b): return SHORT[a]+'--'+SHORT[b]
 
@@ -55,8 +59,8 @@ def main():
     for a,b in PAIRS:
         stable=match(guards,method_a=a,method_b=b,regimes='stable')
         change=match(guards,method_a=a,method_b=b,regimes='world_change')
-        body.append([pair_label(a,b),f(stable['difference']),f(stable['high']),
-                     f(change['difference']),f(change['high']),
+        body.append([pair_label(a,b),f"{float(stable['difference']):.4f}",f"{float(stable['high']):.4f}",
+                     f"{float(change['difference']):.4f}",f"{float(change['high']):.4f}",
                      'Yes' if stable['passes']=='True' and change['passes']=='True' else 'No'])
     table('followup_table_guards','lrrrrc',['Pair',r'$\Delta_{\rm stable}$','Upper',r'$\Delta_{\rm change}$','Upper','Both pass'],body)
     table('followup_table_native','llr',['First--second','Date-level difference [CI]','Holm $p$'],
