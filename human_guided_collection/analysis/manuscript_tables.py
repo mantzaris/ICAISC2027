@@ -86,8 +86,35 @@ def main(primary_only=False):
                     + " & " + NAMES[protocol["comparators"][domain]] + r"\\")
     rows += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write("development_table.tex", rows)
+    mechanism_paths = {domain: ROOT / "results" / ("evaluation_main_" + domain + "_mechanisms.json")
+                       for domain in ("synthetic", "real")}
+    if all(path.exists() for path in mechanism_paths.values()):
+        mechanisms = {domain: json.loads(path.read_text()) for domain, path in mechanism_paths.items()}
+        rows = [r"\begin{table}[t]", r"\centering\small\setlength{\tabcolsep}{3pt}",
+                r"\caption{Descriptive confidence summaries from the complete main traces. Each cell is mean epoch of sustained correct 90\% confidence / percentage ever confidently wrong. An episode that never attains sustained correct confidence is assigned epoch 12. Sustained correctness is evaluated retrospectively through the final epoch, not available as an online stopping rule. Synthetic columns each contain 320 worlds; native replay contains 261 episodes.}",
+                r"\label{tab:confidence}", r"\begin{tabular}{lrrrr}", r"\toprule",
+                r"Arm & Useful & Irrelevant & Misleading & Native\\", r"\midrule"]
+        for method, label in NAMES.items():
+            cells = []
+            for domain, condition in (("synthetic", "useful"), ("synthetic", "irrelevant"),
+                                      ("synthetic", "misleading"), ("real", "native")):
+                curves = mechanisms[domain]["curves"]
+                key = method + "/" + condition
+                if key not in curves and domain == "real":
+                    candidates = [key for key in curves if key.startswith(method + "/")]
+                    if len(candidates) != 1:
+                        raise ValueError("Ambiguous native confidence summary for " + method)
+                    key = candidates[0]
+                row = curves[key]
+                cells.append(f"{row['mean_epoch_of_sustained_correct_confidence_censored_12']:.2f} / "
+                             + f"{100 * row['ever_wrong_confident_fraction']:.1f}\\%")
+            rows.append(label + " & " + " & ".join(cells) + r"\\")
+        rows += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+        write("confidence_table.tex", rows)
+    elif not primary_only:
+        raise ValueError("Complete manuscript tables require both main trace diagnostics")
     if primary_only:
-        print("Generated primary claim, loss, coverage and development-selection tables")
+        print("Generated primary tables and available main-trace confidence summaries")
         return
     secondary = json.loads((ROOT / "results/secondary_analysis.json").read_text())
     if not secondary["complete"]: raise ValueError("All registered controls must be complete")

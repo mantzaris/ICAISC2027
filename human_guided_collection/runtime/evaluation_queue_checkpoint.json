@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T00:07:38.359946+00:00",
+  "updated_utc": "2026-11-27T00:19:50.711134+00:00",
   "completed": [
     "evaluation_main_synthetic",
     "evaluation_main_real",
@@ -12,8 +12,10 @@
     "evaluation_no_cap_synthetic",
     "evaluation_no_cap_real",
     "evaluation_constant_reliability_synthetic",
-    "evaluation_constant_reliability_real"
+    "evaluation_constant_reliability_real",
+    "evaluation_automatic_eig_synthetic",
+    "evaluation_automatic_eig_real"
   ],
   "total_runs": 27,
-  "last_run_seconds": 430.9336384179769
+  "last_run_seconds": 377.3839859570144
 }

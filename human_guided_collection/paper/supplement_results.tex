@@ -22,6 +22,8 @@ Figure~\ref{fig:primary-intervals} presents all frozen claim intervals and their
 
 The all-condition Full--List difference is $+.0010$ with interval $[-.0049,.0073]$ for synthetic cases and $+.0006$ with interval $[-.0007,.0025]$ for native cases. Full--Pre-mission is $-.0006$ with interval $[-.0043,.0031]$ and $-.0007$ with interval $[-.0030,.0008]$, respectively. These comparisons do not establish an advantage from graph serialization or repeated intervention. Native Full--Automatic is $-.0037$ with interval $[-.0095,-.0002]$, but its secondary Holm-adjusted one-sided randomization $p$-value is .246. The unadjusted interval and multiplicity-adjusted test answer different questions.
 
+The secondary sign-randomization test additionally assumes symmetry of cluster-level paired contributions. Holm correction applies to its specified comparison family; it does not remove uncertainty about the benchmark, generative model or selected acquisition coefficient.
+
 Native outcome strata remain descriptive. On the 48 positive-target episodes, Full has mean Brier loss .08944 and mean predicted probability .78475; Agentic has loss .39130 and mean probability .38241. On the 213 negative-target episodes, their losses are .00255 and .00110, respectively. Automatic's corresponding positive/negative losses are .09068/.00677, and Pre-mission's are .09480/.00219. These conditional summaries explain the overall loss difference without redefining the primary population or excluding adverse outcomes.
 
 \subsection{Interpretation of the registered controls}
@@ -31,13 +33,25 @@ The paired main Full reference on the component subset has synthetic mean loss .
 
 Removing expiry reduces all-condition synthetic loss by .004965, with interval $[-.009141,-.001343]$. The useful-report difference is $-.015913$ with interval $[-.026453,-.007034]$; the misleading difference is $+.001187$ with interval $[-.004761,.006444]$, and the irrelevant difference is $-.000168$ with interval $[-.000518,.000014]$. Thus the average benefit of retaining context does not establish a benefit on misleading reports. Native expiry removal has zero loss difference, consistent with expiry lying beyond its last scored epoch.
 
-Constant reliability raises synthetic loss by .015087 with interval $[.007123,.023967]$ and native loss by .005396 with interval $[.002823,.008394]$. This supports the empirical usefulness of online weight adaptation in these descriptive controls, without establishing calibration or a general Bayesian guarantee. Each control is an end-to-end rerun: changed scores and knowledge can also alter subsequent agent inputs and proposals. It is not an intervention holding all generated annotations fixed.
+With constant reliability, synthetic loss rises by .015087; its interval is $[.007123,.023967]$. Native loss rises by .005396, with interval $[.002823,.008394]$. These descriptive controls support the empirical usefulness of online weight adaptation, without establishing calibration or a general Bayesian guarantee. Each control is an end-to-end rerun: changed scores and knowledge can also alter subsequent agent inputs and proposals. It is not an intervention holding all generated annotations fixed.
 
 The raw generated likelihood control retains an early probability-elicitation failure. Against 864 analytically specified hypothetical probabilities, its mean absolute error is 0.33113, maximum error .88, and 384 entries differ by more than .1. These hypothetical inputs never contain an evaluated world's hidden state. The diagnostic justifies the primary analytical conditional model for this study; it does not estimate language models' general ability to construct scientific likelihoods.
 
 The correct-mechanism diagnostic receives an evaluator-only annotation at epoch 3 without the target outcome. It is separate from the agent-visible evidence and is not a mathematical upper bound on achievable performance. The weight-one control is redundant with the selected $\lambda=1$ setting and is interpreted as a nested consistency check.
 
 \subsection{Trace mechanisms and semantic interpretation}
+Figure~\ref{fig:decision-curves} shows recorded target estimates across the twelve decision epochs. Useful synthetic loss rises when contextual annotations expire at epoch 10; native losses mostly settle after early returns. These curves are descriptive, and the simulated clock excludes generative inference and human reading time.
+
+Table~\ref{tab:confidence} reports a retrospective confidence diagnostic. Full's native mean epoch of sustained correct confidence is 2.86 versus Agentic's 2.68; its fraction ever confidently wrong is 3.8\% versus 18.4\%. Useful synthetic values are 7.13 and 28.4\% for Full, versus 6.80 and 22.8\% for Automatic. Neither confidence speed nor lower terminal loss alone establishes a reliable online stopping policy. The statistic uses the eventual target and subsequent trajectory, assigning epoch 12 when the condition is never attained.
+
+\input{confidence_table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{decision_curves.pdf}
+\caption{Mean Brier loss at each decision epoch in the complete primary cohorts. Report conditions reuse the same synthetic worlds. Curves summarize recorded forecasts without defining new success thresholds; overlapping Full and zero-term native curves are retained.}
+\label{fig:decision-curves}
+\end{figure}
+
 Same-history reranking removes the verification term while preserving each saved Full state's current annotations and feasible set. It changes 539 of 11,520 synthetic decisions and zero of 3132 native decisions. This is distinct from the on-policy comparison: Full and zero-term synthetic paths differ in 367 of 960 episodes, since their later annotations can also diverge. Native paths match in all 261 episodes. The maximum absolute verification contribution is .08258 bits for synthetic cases and .06740 bits for native cases. There are 23,158 negative feasible synthetic verification entries and none in native replay. Counts of changed scores also include candidates that resource constraints make infeasible; a changed score need not create an available decision opportunity.
 
 After inspecting the primary results, we added comparisons of complete action paths and first/last request epochs. All native methods issue requests at epochs 0 and 1 only. Full matches the paths of Automatic, Autonomous, Display, List, Pre-mission, Lexical and Zero term in every native episode; Agentic differs in 77. Thus common-path numerical comparisons measure belief changes on the same acquired observations. They do not show useful follow-up collection. This post-hoc diagnostic is not a new confirmatory claim or a randomized mediation analysis. Synthetic Full requests continue through epochs 6--9, so its follow-up interventions face additional collection opportunities.
