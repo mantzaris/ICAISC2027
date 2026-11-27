@@ -61,8 +61,16 @@ def messages(view, interactive=False):
     )
     # A decoding constraint does not make its label vocabulary visible to the LM.
     instructions += " Output JSON MUST match this schema: " + json.dumps(schema(view), separators=(",", ":"))
+    payload = dict(view)
+    # Hashes and character offsets remain in the ledger; repeating them for every
+    # sentence wastes the language model's context without adding semantic facts.
+    documents = {}
+    for p in view["passages"]:
+        documents[p["report_id"]] = dict(id=p["report_id"], issued=p["issue_time"], expires_epoch=p["expires"])
+    payload["documents"] = list(documents.values())
+    payload["passages"] = [{"id": p["id"], "text": p["text"]} for p in view["passages"]]
     return [{"role": "system", "content": instructions},
-            {"role": "user", "content": json.dumps(view, separators=(",", ":"), ensure_ascii=False)}]
+            {"role": "user", "content": json.dumps(payload, separators=(",", ":"), ensure_ascii=False)}]
 
 
 VERIFY_SCHEMA = {"type": "object", "properties": {
@@ -83,6 +91,11 @@ def parse(record, view):
         if proposal["onset"] not in (4, 8, 99): return None, "invalid_onset"
         if view["domain"] == "synthetic" and proposal["predicate"] != "nominal" and proposal["onset"] == 99:
             return None, "mechanism_needs_onset"
+        if view["domain"] == "synthetic" and proposal["predicate"] != "nominal":
+            stated = {int(x) for x in re.findall(r"(?:epoch|step)\s+(\d+)", selected["text"], re.IGNORECASE)}
+            if proposal["onset"] not in stated: return None, "onset_not_cited"
+        elif proposal["onset"] != 99:
+            return None, "invalid_nonmechanism_onset"
         proposal.update(passage_record=selected)
         return proposal, "proposed"
     except (ValueError, KeyError, TypeError):

@@ -53,3 +53,29 @@ Unit checks no longer draw evaluation worlds. The final synthetic evaluation
 seed range was changed before freeze to 19,800,000, excluding the handful of
 earlier test-only draws. Added the new equation's derivation and boundedness/zero
 case proof. Original first-stage source, hypotheses and results remain unchanged.
+
+## F04 — Development contract and source-role checks
+
+The v2 development runs completed (192 primary synthetic, 48 primary native and
+96 secondary synthetic rollouts). Native prompts frequently exceeded the context
+limit because provenance metadata was repeated for each passage. More seriously,
+both agents could treat a procedural document's absence of a claim as a positive
+normal-operation assertion. The generative semantic checker could agree with that
+mistake. These are development failures, not evidence of a successful method.
+
+Version 3 keeps document hashes/offsets in the ledger but sends document timing
+once and compact passage text to the model. Procedural source roles cannot
+instantiate current event predicates. Explicit mechanism onsets must occur in
+the cited passage. Added a pinned CUDA DeBERTa entailment model as a separate
+content check; the generative verifier retains timing and ontology-scope checks.
+The complete gate requires both checks. The entailment model has its own errors
+and is not described as ground truth. The strict and content-only development
+probes are retained, including false positives and missed claims.
+
+Ten GPU tests passed. Added a feasible operator override, transactional rejection,
+invalid-output counting, frozen-resource checks and a full replay implementation.
+The v3 probes completed with the combined gate. Before reviewing their task-loss
+summaries, semantic inspection identified an ambiguity in the normal-operation
+template itself: absence of reported faults is weaker than an explicit assessment
+of normal operation. The next development revision will make that assessment
+explicit and align the predicate descriptions. All earlier runs remain retained.

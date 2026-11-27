@@ -79,8 +79,11 @@ class Episode:
         return info
 
     def public_view(self, interactive=False, representation="graph"):
+        # Procedural documents define the schema but cannot assert a current
+        # event predicate. This uses source role, never the hidden semantic label.
+        eligible = [r for r in self.available_reports() if r["group"] != "protocol"]
         view = dict(domain=self.world.domain, epoch=self.epoch, context=self.world.context,
-                    episode_start_utc=self.world.start_time, passages=passages(self.available_reports()))
+                    episode_start_utc=self.world.start_time, passages=passages(eligible))
         if not interactive: return view
         info = self.state()
         history = [dict(o) for o in self.observations]
@@ -111,7 +114,10 @@ class Episode:
         if annotation is None: return None
         self.annotations.append(annotation)
         proposal = annotation.get("proposal")
-        if not proposal: return dict(accepted=False, reason=annotation["status"])
+        if not proposal:
+            if annotation["status"] not in ("abstained", "no_available_passages"):
+                self.invalid += 1
+            return dict(accepted=False, reason=annotation["status"])
         if self.gate and not annotation.get("verified", False):
             return dict(accepted=False, reason="semantic_gate_rejected")
         passage = proposal["passage_record"]
@@ -120,6 +126,8 @@ class Episode:
         if (report is None or passage["document_sha256"] != report["sha256"] or
             report["text"][passage["offset"]:passage["offset"] + len(passage["text"])] != passage["text"]):
             raise AssertionError("Unavailable or modified citation")
+        if report["group"] == "protocol":
+            return dict(accepted=False, reason="procedural_source_cannot_assert_event")
         confidence = .65 if proposal["confidence"] == "moderate" else .80
         group = passage["group"]
         version = digest([passage["document_sha256"], passage["offset"], proposal["predicate"], proposal["onset"],
@@ -135,9 +143,15 @@ class Episode:
             confidence=confidence, logodds=logodds, accepted_epoch=self.epoch, expires=passage["expires"], version=version)
         return dict(accepted=True, reason="knowledge_updated", version=version)
 
-    def step(self, annotation=None):
-        before = self.state(); outcome = self.apply(annotation); info = self.state()
-        action = info["action"]
+    def step(self, annotation=None, override=None):
+        before = self.state()
+        if override is not None:
+            if type(override) is not int or override not in (-1, 0, 1, 2, 3):
+                raise ValueError("Choose wait (-1) or source 0--3")
+            if override >= 0 and not bool(before["feasible"][override]):
+                raise ValueError("Choice violates the access window or resource budget")
+        outcome = self.apply(annotation); info = self.state()
+        action = info["action"] if override is None else override
         if action >= 0:
             if not bool(info["feasible"][action]): raise AssertionError("Infeasible action")
             forecasts = {g: dict(version=self.knowledge[g]["version"], probabilities=[float(info["branch_forecast"][0, action]), float(info["branch_forecast"][i + 1, action])]) for i, g in enumerate(info["groups"])}
@@ -152,7 +166,7 @@ class Episode:
                 "branch_target_probability", "branch_forecast", "target_influence", "predictive_discrimination", "feasible", "frontier", "preference")
         record = dict(epoch=self.epoch, observations=[dict(o) for o in self.observations],
                       knowledge={g: dict(k) for g, k in self.knowledge.items()}, intervention=outcome,
-                      action=action, before_action=before["action"], eig_action= eig_action,
+                      action=action, human_override=override, before_action=before["action"], eig_action=eig_action,
                       budget_after=self.budget.tolist(), numeric={k: info[k].tolist() for k in keys})
         self.records.append(record); self.epoch += 1
         return record

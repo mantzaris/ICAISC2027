@@ -1,6 +1,7 @@
 """Checks for mathematical properties, temporal access, and attribution."""
 import json
 import torch
+import pytest
 from study.common import tensor
 from .numerics import scores, native_conditional
 from .data import synthetic, SEED_BASE
@@ -90,3 +91,19 @@ def test_abstention_is_noop_and_nominal_verifier_has_no_sentinel_time():
     proposal = actors.rule_proposal(view)
     encoded = json.dumps(actors.verification_messages(proposal, view))
     assert '99' not in encoded and 'candidate_claim' in encoded
+
+
+def test_procedural_source_is_context_not_an_event_claim():
+    world = synthetic("development", 1)[0]
+    e = Episode(world, "test")
+    assert e.public_view()["passages"] == []
+    assert "C tests" in e.world.reports[0]["text"]
+
+
+def test_operator_override_is_feasible_and_transactional():
+    e = Episode(synthetic("development", 1)[0], "test")
+    e.receive(); e.step(override=3); e.receive()
+    previous = len(e.records)
+    with pytest.raises(ValueError): e.step(override=0)
+    assert len(e.records) == previous and e.epoch == 1
+    assert e.step(override=-1)["human_override"] == -1

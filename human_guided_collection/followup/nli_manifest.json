@@ -1,0 +1,8 @@
+{
+  "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "dtype": "float32",
+  "device": "cuda",
+  "purpose": "Independent semantic entailment gate",
+  "downloaded_utc": "2026-11-27T05:21:33.181058+00:00"
+}

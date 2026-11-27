@@ -62,6 +62,11 @@ def scan(tag):
             count = annotation_counts[method]; count["reviews"] += 1; count["status_" + item["status"]] += 1
             proposal = item.get("proposal")
             if proposal is None: continue
+            if "verifier" in item:
+                count["verifier_" + item["verifier"]["finish_reason"]] += 1
+            if "entailment" in item:
+                count["nli_supported"] += item["entailment"]["accepted"]
+                count["generative_supported"] += item["generative_supported"]
             count["proposed"] += 1
             accepted = bool((interventions[item["review_epoch"]] or {}).get("accepted"))
             count["accepted"] += accepted; count["verified"] += bool(item["verified"])
@@ -89,6 +94,8 @@ def scan(tag):
 
 def final(tags):
     protocol = json.loads((ROOT / "followup/protocol.json").read_text())
+    if protocol["resource_hashes"]["followup/analyze.py"] != digest((ROOT / "followup/analyze.py").read_bytes()):
+        raise RuntimeError("Primary analysis implementation changed after freeze")
     all_rows = {}; inventories = []
     for tag in tags:
         summary, rows = scan(tag); inventories.append(summary)

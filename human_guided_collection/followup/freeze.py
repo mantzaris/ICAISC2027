@@ -46,7 +46,7 @@ if __name__ == "__main__":
             "followup_eval_phi_real": make_args("followup_eval_phi_real", "real", "secondary", 128,
                                                 "auto_eig,auto_ipv,review_ipv,ungated_ipv")}
     hashes = {name: digest((ROOT / name).read_bytes()) for name in required +
-              ["runtime/model_manifest.json", "runtime/model_manifest_secondary.json", "followup/analysis_plan.md",
+              ["runtime/model_manifest.json", "runtime/model_manifest_secondary.json", "followup/nli_manifest.json", "followup/analysis_plan.md",
                "followup/analyze.py", "followup/test_followup.py", "followup/derivation.md"]}
     value = dict(frozen_utc=now(), original_protocol_sha256=digest((ROOT / "protocol.json").read_bytes()),
                  original_final_commit="5e17447", deadline_utc="2026-11-27T22:13:07Z", selection=selection,

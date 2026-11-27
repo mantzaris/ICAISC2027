@@ -10,7 +10,7 @@ from .data import synthetic, prepare_native
 from .engine import Episode
 from . import actors
 
-SCIENCE_FILES = ["followup/data.py", "followup/numerics.py", "followup/actors.py", "followup/engine.py", "followup/run.py"]
+SCIENCE_FILES = ["followup/data.py", "followup/numerics.py", "followup/actors.py", "followup/engine.py", "followup/run.py", "followup/entailment.py"]
 
 
 def source_hashes():
@@ -32,8 +32,13 @@ def annotations(generator, views, keys, epochs, interactive=False):
             check_seeds.append(actors.seed(key, epoch, 1)); indices.append(index)
     if check_messages:
         checked = generator.generate(check_messages, check_seeds, schema=actors.VERIFY_SCHEMA, max_tokens=160)
-        for index, record in zip(indices, checked):
-            result[index].update(verified=actors.verified(record), verifier=record)
+        from .entailment import Entailment, pair
+        if not hasattr(generator, "content_checker"):
+            generator.content_checker = Entailment()
+        supported = generator.content_checker.score([pair(result[index]["proposal"], views[index]) for index in indices])
+        for index, record, nli in zip(indices, checked, supported):
+            result[index].update(verified=actors.verified(record) and nli["accepted"], verifier=record,
+                                 generative_supported=actors.verified(record), entailment=nli)
     return result
 
 
@@ -41,7 +46,9 @@ def shared_annotations(worlds, args, generator_holder):
     directory = ROOT / "runs" / "followup_shared" / args.model
     directory.mkdir(parents=True, exist_ok=True)
     pending = []; result = {}
-    signature = digest({p: digest((ROOT / p).read_bytes()) for p in ("followup/actors.py", "followup/data.py")})
+    model_manifest = "runtime/model_manifest" + ("_secondary" if args.model == "secondary" else "") + ".json"
+    signature = digest({p: digest((ROOT / p).read_bytes()) for p in ("followup/actors.py", "followup/data.py", "followup/engine.py",
+                        "followup/entailment.py", "followup/nli_manifest.json", model_manifest)})
     for world in worlds:
         episode = Episode(world, "extract")
         for epoch in (0, 4, 8):
@@ -113,6 +120,10 @@ def run(args):
     if args.split == "evaluation":
         protocol = json.loads((ROOT / "followup/protocol.json").read_text())
         if protocol["source_hashes"] != source_hashes(): raise RuntimeError("Follow-up source changed after freeze")
+        for name, expected in protocol["resource_hashes"].items():
+            if digest((ROOT / name).read_bytes()) != expected: raise RuntimeError("Frozen resource changed: " + name)
+        for name, expected in protocol["raw_sources"].items():
+            if digest((ROOT / name).read_bytes()) != expected: raise RuntimeError("Frozen original data changed: " + name)
         if protocol["runs"].get(args.tag) != vars(args): raise RuntimeError("Unregistered follow-up evaluation")
         if protocol["selection"] != json.loads((ROOT / "followup/selection.json").read_text()): raise RuntimeError("Changed selection")
     worlds = load_worlds(args)
