@@ -102,8 +102,11 @@ The main manuscript has four figures.
 
 The GPU unit suite passed 14 checks. Raw native reconstruction passed all 1,285
 tensor-field and 2,827 metadata comparisons across 257 cases, restoring the exact
-evaluated cache afterward. Full replay and the independent audit remain in
-progress; their final coverage and device accounting will be added before delivery.
+evaluated cache afterward. Full replay passed all **28,945 rollouts**, **347,340
+decisions** and **79,514 actor/checker inputs**, with **zero numerical discrepancy**.
+It also checked 129,940 active citations, 8,711 same-path inference identities and
+7,302 common annotation states. The independent audit and device accounting remain
+in progress and will be added before delivery.
 
 The interface demonstrates functionality. Agent inputs are structured graph or
 list records, not a test of human visual comprehension. The ontology is finite,

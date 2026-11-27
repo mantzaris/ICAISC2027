@@ -247,3 +247,17 @@ to change choices. It does not alter predictions, parameters, primary contrasts,
 or the secondary multiplicity family. Candidate cells and epochs are repeated
 within cases, not independent samples. Increased secondary-table display precision
 to avoid rendering a small negative interval endpoint as negative zero.
+
+## F14 — November 27, 2026, 08:46 UTC
+
+Full numerical replay completed at 08:44:58 UTC across all five registered runs:
+28,945 rollouts, 347,340 decisions and 79,514 reconstructed actor/checker inputs,
+with zero numerical discrepancy. The checks include 129,940 active citations,
+8,711 shared-extraction same-path identities and 7,302 common annotation states.
+The independent record and fresh entailment audit is now running.
+
+The original 395.7 MB archive was hashed again on both the local machine and Pod;
+both remain `930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef`.
+Added all-arm simulated collection-resource reporting to the final renderer and
+publication input/output hash checks to packaging. These report existing traces
+and do not modify frozen predictions, sampling or inferential comparisons.

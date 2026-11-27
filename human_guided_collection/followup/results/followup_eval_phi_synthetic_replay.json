@@ -1,0 +1,32 @@
+{
+  "completed_utc": "2026-11-27T08:39:10.713184+00:00",
+  "tag": "followup_eval_phi_synthetic",
+  "rollouts": 1536,
+  "decisions": 18432,
+  "actor_inputs": 5738,
+  "citation_checks": 6568,
+  "origins": 1536,
+  "maximum_error": 0.0,
+  "same_path_inference_checks": 768,
+  "common_annotation_states": 1152,
+  "source_hashes": {
+    "followup/data.py": "4e068f0b10c7f0bb69688c0066508c0ca7ee1b7553fd0c092184bc1746de5f7a",
+    "followup/numerics.py": "c8cc4d91639b3cca3c8dc75b0176d89764e4ba34bfc19285d0ac8b55ddcc867b",
+    "followup/actors.py": "13cea07365b46a404b72fd5bd9169905bf95dc40b6ca20a5e2fa1da539b51789",
+    "followup/engine.py": "95980c161aa88beac5c2981abe9d4d5a0be9e775b1bc87719e3aa7295a9e0ea7",
+    "followup/run.py": "50acbf40d4e8a70668804b892fd12607f132d10c40bfca6429136f9d81ea8ef9",
+    "followup/entailment.py": "c0a50727dcc23cf3b152d6ba99927fbc715348b7f97c7beff6f2195121c56e17",
+    "study/__init__.py": "d31699aae6063dd9d5e54d588f943ffb2207ad6a93bb322bd80c92667e758c9c",
+    "study/common.py": "c977eb117d0c084f52c3c61e6e951dea5ac9d10fb957ce66683a530e154e3e9f",
+    "study/engine.py": "406c5315fbaf1310c03eb87cd64deb3bdb855ef14ede7a1d50e094f53ac7d353",
+    "study/graph.py": "811e4e5b7ebc6ac6cd975d638cf4b2f6ed5b6bff87ff8ee99b8cda65c8405396",
+    "study/model.py": "6f32019e1e1eb9e7fed657d1cb1b72671a449a199c0e3ea16d3a1857bcbb88bd",
+    "study/numerics.py": "a0a714121923892942505766b0aae9a20c2749c8a6e6481d012dcd17112f551f",
+    "study/real.py": "242d9a96f93b1578b8335b29fe623148ebbec6775fcac76cb37d05aa98b63ad5",
+    "study/rules.py": "b53616c6d3a7dd37bfc817ad07d93ebe9a95fc5a2a4d9e13ec084e316376ce01",
+    "study/run.py": "6a522c2245555c21160b42101045c860eb7f120b990a800cb0db999cd58ecfb1",
+    "study/synthetic.py": "dc4003b9d937ae2d00775a8aea62da10a281db3cb2a9e86ca101dab42bc5cb87"
+  },
+  "summary_sha256": "34732a85fe64ad63212002f948d1bb46def45377524ac008a5b89bc8aff315fa",
+  "pass": true
+}
