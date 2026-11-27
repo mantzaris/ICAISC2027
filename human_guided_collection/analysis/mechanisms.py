@@ -4,7 +4,7 @@ from collections import Counter
 import gzip
 import json
 import torch
-from study.common import ROOT,tensor,write_json
+from study.common import ROOT,tensor,write_json,digest
 
 def choices(scores,feasible,costs,delays):
     # Every row has four actions. Batch Pareto dominance and preferences on CUDA.
@@ -21,10 +21,22 @@ def analyze(tag):
     folder=ROOT/"runs"/tag
     if not (folder/"complete.json").exists():raise ValueError("Only complete runs are analyzed")
     reasons=Counter();modes=Counter();confidences=Counter();rows=[];curves={};paths={};examples=[]
-    collection_epochs={}
+    collection_epochs={};malformed_example=None
     for path in sorted(folder.glob("*.json.gz")):
         with gzip.open(path,"rt") as stream:data=json.load(stream)
         summary=data["summary"];method=summary["method"]
+        if method=="full" and malformed_example is None:
+            for index,generation in enumerate(data["generations"]):
+                if generation["finish_reason"]!="stop":continue
+                try:json.loads(generation["text"])
+                except json.JSONDecodeError as error:
+                    malformed_example={"record_file":str(path.relative_to(ROOT)),
+                        "record_sha256":digest(path.read_bytes()),"episode":summary["id"],
+                        "generation_index":index,"finish_reason":generation["finish_reason"],
+                        "output_tokens":generation["output_tokens"],"parser_error":str(error),
+                        "text":generation["text"],
+                        "selection":"First filename-ordered Full episode with a stop-terminated unparsable generation; first such generation in that episode. No target or loss filter. Post-hoc format diagnostic."}
+                    break
         paths[(summary["id"],method)]=[r["action"] for r in data["records"]]
         requested=[r["epoch"] for r in data["records"] if r["action"]>=0]
         collection_epochs.setdefault(method,[]).append((requested[0],requested[-1]) if requested else (12,12))
@@ -97,6 +109,7 @@ def analyze(tag):
             "accepted_proposal_confidence_counts":{m:{confidence:n for (method,confidence),n in confidences.items() if method==m}
                                                      for m in sorted({m for m,c in confidences})},
             "confidence_count_scope":"Post-hoc diagnostic of model actuation. These are accepted proposal counts, including repeated reviews, not independent observations or calibrated probabilities.",
+            "first_stop_terminated_malformed_full_generation":malformed_example,
             "curves":curves_out,"deterministically_selected_examples":examples}
     write_json(ROOT/"results"/(tag+"_mechanisms.json"),output)
     print(json.dumps({"tag":tag,**diagnostic},indent=2))

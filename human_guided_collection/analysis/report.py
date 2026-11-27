@@ -105,7 +105,7 @@ def main():
         table(lines, ["Full intervention outcome", "Count"], sorted(mechanism["intervention_outcomes"]["full"].items()))
         delayed = audit["runs"][tag]["delayed_group_update_counts_by_method"].get("full", {})
         lines += [f"Of {delayed.get('retained_group_packet_updates', 0)} retained provenance-group packet updates, {delayed.get('different_predicate_from_request', 0)} applied an earlier predicate's forecast comparison to a different current predicate. This is a structural exposure count, not an estimated performance effect.", ""]
-    lines += ["### Independent-model actuation check", "",
+    lines += ["### Effect of independent-model annotations", "",
               "These post-hoc trace counts explain the registered Phi sensitivity, rather than redefining its evaluation population. A proposal confidence of 0.5 has zero initial log-odds. An active annotation can therefore have no numerical influence. Counts include repeated reviews.", ""]
     rows = []
     for domain in ("synthetic", "real"):
@@ -118,6 +118,16 @@ def main():
                      diagnostic["same_state_choice_changed_by_term"]])
     table(lines, ["Phi cohort", "Accepted Full confidence counts", "Decisions with knowledge",
                   "Changed acquisition scores", "Changed same-state choices"], rows)
+    native_phi = read("results/evaluation_secondary_real_mechanisms.json")
+    failures = native_phi["intervention_outcomes"]["full"]
+    malformed = sum(n for reason, n in failures.items() if reason.startswith(("Expecting", "Unterminated")))
+    arm = secondary["runs"]["evaluation_secondary_real"]["tables"]["all"]["full"]
+    examples = [row for row in native_phi["deterministically_selected_examples"]
+                if row["intervention"]["reason"] == "knowledge_updated"]
+    citation = (" Its sole accepted proposal cites " + json.dumps(examples[0]["intervention"]["proposal"]["quote"]) + "."
+                if failures.get("knowledge_updated", 0) == 1 and examples else "")
+    lines += [f"Native Phi Full has {arm['invalid']} invalid interventions among {arm['reviews']} reviews: {failures.get('generation truncated', 0)} truncated outputs, {malformed} parsing failures, {failures.get('quote is not exact report evidence', 0)} inexact citations and {failures.get('uncited annotation', 0)} uncited annotations." + citation + " The saved trace diagnostic retains a filename-ordered malformed-output example with its source-record hash. This is a failure of the tested model/output contract, not an isolated comparison of intrinsic reasoning ability.", "",
+              "For forecasts committed with zero group support, deleting that factor leaves the prediction unchanged and gives a zero reliability increment. Without an older non-neutral pending forecast or a reset to nonzero support, the rule cannot strengthen an initially neutral claim. Re-citing the same predicate preserves its internal support even if the displayed confidence changes. The Phi synthetic traces expose this limitation.", ""]
     annotation = read("results/evaluation_main_synthetic_annotation_audit.json")
     lines += ["Token counts distinguish logical requests and exact-output reuse; internal vLLM prefix reuse is not a per-arm timing measurement. Simulated collection costs and deadlines exclude inference/reading time.", "",
               "## Report interpretation diagnostic", "",

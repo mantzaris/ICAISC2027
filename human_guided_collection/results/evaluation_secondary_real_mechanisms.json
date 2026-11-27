@@ -1,0 +1,480 @@
+{
+  "tag": "evaluation_secondary_real",
+  "same_history_diagnostic": {
+    "full_decisions": 3132,
+    "decisions_with_knowledge": 3,
+    "score_changed_from_information_gain": 3,
+    "same_state_choice_changed_by_term": 0,
+    "negative_feasible_verification_values": 0,
+    "maximum_absolute_verification": 0.00026096985749088825
+  },
+  "full_vs_zero_actual_paths_differ": 0,
+  "full_vs_zero_paired_paths": 261,
+  "full_vs_method_actual_paths": {
+    "agentic": {
+      "paired_episodes": 261,
+      "different_paths": 107
+    },
+    "automatic": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    },
+    "eig": {
+      "paired_episodes": 261,
+      "different_paths": 0
+    }
+  },
+  "collection_timing_by_method": {
+    "eig": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "agentic": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "automatic": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    },
+    "full": {
+      "episodes": 261,
+      "first_request_epoch_counts_including_none_at_12": [
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        261,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 261
+    }
+  },
+  "path_timing_scope": "Descriptive diagnostics added after primary results were inspected. Path agreement and timing are not a randomized mediation analysis or a new confirmatory claim.",
+  "intervention_outcomes": {
+    "agentic": {
+      "generation truncated": 338,
+      "Expecting ',' delimiter: line 1 column 77 (char 76)": 23,
+      "no_change": 460,
+      "uncited annotation": 60,
+      "Expecting ',' delimiter: line 1 column 78 (char 77)": 25,
+      "Expecting ',' delimiter: line 1 column 79 (char 78)": 26,
+      "Expecting property name enclosed in double quotes: line 1 column 175 (char 174)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 77 (char 76)": 7,
+      "Expecting ',' delimiter: line 1 column 74 (char 73)": 5,
+      "abstained": 33,
+      "Expecting ',' delimiter: line 1 column 75 (char 74)": 16,
+      "Unterminated string starting at: line 1 column 131 (char 130)": 3,
+      "Expecting property name enclosed in double quotes: line 1 column 76 (char 75)": 3,
+      "Expecting ',' delimiter: line 1 column 76 (char 75)": 17,
+      "quote is not exact report evidence": 8,
+      "Expecting ',' delimiter: line 1 column 160 (char 159)": 2,
+      "Expecting property name enclosed in double quotes: line 1 column 75 (char 74)": 3,
+      "Expecting property name enclosed in double quotes: line 1 column 78 (char 77)": 5,
+      "Expecting ',' delimiter: line 1 column 73 (char 72)": 1,
+      "display_only": 4,
+      "Expecting ',' delimiter: line 1 column 151 (char 150)": 1,
+      "Expecting ',' delimiter: line 1 column 82 (char 81)": 1,
+      "Expecting ',' delimiter: line 2 column 1 (char 83)": 1,
+      "citation exceeds the registered length limit": 1
+    },
+    "automatic": {
+      "no_change": 428,
+      "generation truncated": 420,
+      "Expecting ',' delimiter: line 1 column 208 (char 207)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 152 (char 151)": 1,
+      "abstained": 24,
+      "Expecting ',' delimiter: line 1 column 77 (char 76)": 34,
+      "knowledge_updated": 3,
+      "Expecting ',' delimiter: line 1 column 76 (char 75)": 16,
+      "quote is not exact report evidence": 3,
+      "Expecting ',' delimiter: line 1 column 78 (char 77)": 22,
+      "Expecting ',' delimiter: line 1 column 160 (char 159)": 3,
+      "Expecting ',' delimiter: line 1 column 89 (char 88)": 2,
+      "Unterminated string starting at: line 1 column 54 (char 53)": 1,
+      "Unterminated string starting at: line 1 column 248 (char 247)": 1,
+      "Expecting ',' delimiter: line 1 column 79 (char 78)": 4,
+      "Expecting property name enclosed in double quotes: line 1 column 77 (char 76)": 7,
+      "Expecting property name enclosed in double quotes: line 1 column 78 (char 77)": 6,
+      "uncited annotation": 34,
+      "Expecting ',' delimiter: line 1 column 74 (char 73)": 7,
+      "Expecting ',' delimiter: line 1 column 188 (char 187)": 1,
+      "Expecting ',' delimiter: line 1 column 128 (char 127)": 1,
+      "Expecting ',' delimiter: line 1 column 75 (char 74)": 16,
+      "Expecting ',' delimiter: line 1 column 151 (char 150)": 1,
+      "Expecting ',' delimiter: line 1 column 194 (char 193)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 79 (char 78)": 2,
+      "Expecting property name enclosed in double quotes: line 1 column 76 (char 75)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 75 (char 74)": 3,
+      "Expecting property name enclosed in double quotes: line 1 column 214 (char 213)": 1
+    },
+    "eig": {
+      "no_change": 327,
+      "Expecting ',' delimiter: line 1 column 76 (char 75)": 24,
+      "Expecting ',' delimiter: line 1 column 78 (char 77)": 53,
+      "generation truncated": 190,
+      "Expecting ',' delimiter: line 1 column 79 (char 78)": 15,
+      "quote is not exact report evidence": 239,
+      "Expecting property name enclosed in double quotes: line 1 column 78 (char 77)": 6,
+      "uncited annotation": 83,
+      "Expecting ',' delimiter: line 1 column 74 (char 73)": 15,
+      "Expecting property name enclosed in double quotes: line 1 column 75 (char 74)": 4,
+      "Expecting ',' delimiter: line 1 column 77 (char 76)": 22,
+      "Expecting ',' delimiter: line 1 column 211 (char 210)": 1,
+      "Expecting ',' delimiter: line 1 column 75 (char 74)": 7,
+      "abstained": 14,
+      "Expecting ',' delimiter: line 1 column 123 (char 122)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 79 (char 78)": 6,
+      "Expecting property name enclosed in double quotes: line 1 column 80 (char 79)": 18,
+      "Expecting property name enclosed in double quotes: line 1 column 76 (char 75)": 1,
+      "Expecting ',' delimiter: line 1 column 451 (char 450)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 487 (char 486)": 1,
+      "Expecting ',' delimiter: line 1 column 171 (char 170)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 296 (char 295)": 1,
+      "Expecting ',' delimiter: line 1 column 80 (char 79)": 1,
+      "Expecting ',' delimiter: line 1 column 290 (char 289)": 1,
+      "Unterminated string starting at: line 1 column 108 (char 107)": 1,
+      "Expecting ',' delimiter: line 1 column 113 (char 112)": 1,
+      "Expecting ',' delimiter: line 1 column 169 (char 168)": 1,
+      "Expecting ',' delimiter: line 1 column 214 (char 213)": 1,
+      "Expecting ',' delimiter: line 1 column 98 (char 97)": 1,
+      "Expecting ',' delimiter: line 1 column 101 (char 100)": 1,
+      "knowledge_updated": 1,
+      "Expecting ',' delimiter: line 1 column 83 (char 82)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 77 (char 76)": 2,
+      "Expecting ',' delimiter: line 1 column 140 (char 139)": 1,
+      "Expecting ',' delimiter: line 1 column 107 (char 106)": 1
+    },
+    "full": {
+      "quote is not exact report evidence": 239,
+      "Expecting property name enclosed in double quotes: line 1 column 80 (char 79)": 18,
+      "Expecting property name enclosed in double quotes: line 1 column 79 (char 78)": 6,
+      "uncited annotation": 83,
+      "generation truncated": 190,
+      "Expecting ',' delimiter: line 1 column 76 (char 75)": 24,
+      "no_change": 327,
+      "Expecting property name enclosed in double quotes: line 1 column 78 (char 77)": 6,
+      "abstained": 14,
+      "Expecting ',' delimiter: line 1 column 78 (char 77)": 53,
+      "Expecting ',' delimiter: line 1 column 74 (char 73)": 15,
+      "Expecting property name enclosed in double quotes: line 1 column 75 (char 74)": 4,
+      "Expecting ',' delimiter: line 1 column 79 (char 78)": 15,
+      "Expecting ',' delimiter: line 1 column 77 (char 76)": 22,
+      "Expecting ',' delimiter: line 1 column 290 (char 289)": 1,
+      "Expecting ',' delimiter: line 1 column 451 (char 450)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 77 (char 76)": 2,
+      "Unterminated string starting at: line 1 column 108 (char 107)": 1,
+      "Expecting ',' delimiter: line 1 column 75 (char 74)": 7,
+      "knowledge_updated": 1,
+      "Expecting ',' delimiter: line 1 column 113 (char 112)": 1,
+      "Expecting ',' delimiter: line 1 column 101 (char 100)": 1,
+      "Expecting ',' delimiter: line 1 column 211 (char 210)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 76 (char 75)": 1,
+      "Expecting ',' delimiter: line 1 column 169 (char 168)": 1,
+      "Expecting ',' delimiter: line 1 column 80 (char 79)": 1,
+      "Expecting ',' delimiter: line 1 column 123 (char 122)": 1,
+      "Expecting ',' delimiter: line 1 column 98 (char 97)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 487 (char 486)": 1,
+      "Expecting ',' delimiter: line 1 column 171 (char 170)": 1,
+      "Expecting ',' delimiter: line 1 column 214 (char 213)": 1,
+      "Expecting ',' delimiter: line 1 column 83 (char 82)": 1,
+      "Expecting ',' delimiter: line 1 column 140 (char 139)": 1,
+      "Expecting ',' delimiter: line 1 column 107 (char 106)": 1,
+      "Expecting property name enclosed in double quotes: line 1 column 296 (char 295)": 1
+    }
+  },
+  "accepted_predicates": {
+    "automatic": {
+      "low_flow": 2,
+      "high_flow": 1
+    },
+    "eig": {
+      "low_flow": 1
+    },
+    "full": {
+      "low_flow": 1
+    }
+  },
+  "accepted_proposal_confidence_counts": {
+    "automatic": {
+      "0.090011": 1,
+      "0.08": 1,
+      "0.06": 1
+    },
+    "eig": {
+      "0.222": 1
+    },
+    "full": {
+      "0.222": 1
+    }
+  },
+  "confidence_count_scope": "Post-hoc diagnostic of model actuation. These are accepted proposal counts, including repeated reviews, not independent observations or calibrated probabilities.",
+  "first_stop_terminated_malformed_full_generation": {
+    "record_file": "runs/evaluation_secondary_real/00927065c6a645b37e10a4fb.json.gz",
+    "record_sha256": "d402c9304badc71acdc6ebb3752ccca08321ae1014a2e1f823c10d5c428f5f2f",
+    "episode": "Iowa_2024-02-21",
+    "generation_index": 1,
+    "finish_reason": "stop",
+    "output_tokens": 71,
+    "parser_error": "Expecting property name enclosed in double quotes: line 1 column 80 (char 79)",
+    "text": "{\"report_id\": \"none\", \"predicate\": \"high_flow\", \"quote\": \":{\", \"confidence\": 0,05, \"select\": -1, \"reason\": \":{\"}",
+    "selection": "First filename-ordered Full episode with a stop-terminated unparsable generation; first such generation in that episode. No target or loss filter. Post-hoc format diagnostic."
+  },
+  "curves": {
+    "eig/native": {
+      "brier_by_epoch": [
+        0.1669065141289561,
+        0.1484981895576872,
+        0.13685174825902102,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06981204652552982,
+        0.06981204652552982,
+        0.06981204652552982
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.67816091954023,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    },
+    "agentic/native": {
+      "brier_by_epoch": [
+        0.16690651412895607,
+        0.15482642451785958,
+        0.11360406973034505,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481,
+        0.06882778459441481
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.471264367816092,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    },
+    "automatic/native": {
+      "brier_by_epoch": [
+        0.1669065141289561,
+        0.14849818955768718,
+        0.13685174825902102,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205,
+        0.07063823954714205
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.7701149425287355,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    },
+    "full/native": {
+      "brier_by_epoch": [
+        0.1669065141289561,
+        0.14849818955768718,
+        0.13685174825902102,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.06980490510913026,
+        0.0698120465255298,
+        0.0698120465255298,
+        0.0698120465255298
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 2.67816091954023,
+      "ever_wrong_confident_fraction": 0.1839080459770115
+    }
+  },
+  "deterministically_selected_examples": [
+    {
+      "episode": "Cedar_2025-11-05",
+      "epoch": 9,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "low_flow",
+          "quote": ",",
+          "confidence": 0.222,
+          "select": -1,
+          "reason": ","
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.05932137695829867,
+          0.00034342512263207947,
+          1.4645940006330349e-05,
+          0.04469674305241039
+        ],
+        "verification": [
+          0.00026096985749088825,
+          1.1880127767036483e-06,
+          4.989519369736129e-08,
+          0.0002207790136432329
+        ],
+        "score": [
+          0.05958234681578956,
+          0.0003446131354087831,
+          1.469583520002771e-05,
+          0.04491752206605362
+        ],
+        "forecast_one": [
+          0.2216724938832172,
+          0.3059479201349198,
+          0.18166490691796505,
+          0.17380357302670346
+        ],
+        "feasible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "frontier": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "utility": [
+          0.03972156454385971,
+          0.00013784525416351325,
+          3.6739588000069274e-06,
+          0.0064167888665790885
+        ],
+        "target_probability": 0.043329084541695304,
+        "branch_target_probability": [
+          0.043329084541695304,
+          0.0036742192284139642
+        ],
+        "group_disagreement": [
+          0.014492572705826046
+        ]
+      },
+      "action": -1
+    }
+  ]
+}
