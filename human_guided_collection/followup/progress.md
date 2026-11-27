@@ -283,3 +283,27 @@ the supplement has 31 pages. There are no overflow or missing-reference warnings
 The publication hash checks and all follow-up package prerequisites pass. The
 Pod reports no active GPU compute process. PDF/source packaging, named-source
 rebuild and the separate archive transfer/verification are the remaining tasks.
+
+## F16 — November 27, 2026, 08:59 UTC
+
+The revised paper bundle was packaged from source commit `05b80e5`. Anonymous
+and named main PDFs each have 13 pages, the supplement has 31, and all four
+required main figures are present. Both networks have 36 nodes. A fresh named
+source ZIP extraction rebuilt successfully with exactly matching PDF text and
+no overflow or missing references. Author/anonymity checks passed.
+
+All owned queue, postprocessing, monitor and workbench processes are stopped;
+the GPU has no active compute job. The Pod itself remains running. The separate
+follow-up archive completed at 08:56:03 UTC, occupies 492,120,967 bytes, and has
+SHA-256 `813fef90bdf2ce0ef3aec4a21f144ea86f61c924fb233fd15a34916f9c63f010`.
+Both remote and local verification passed all 136,363 evidence files plus the
+detailed inventory. The original archive remains unchanged on both machines.
+
+Scientific work, manuscript delivery and preservation are complete within the
+original 28-hour window. Final transfer/completion metadata is intentionally
+outside the immutable archive snapshot. Only source, small figures and compact
+evidence/manifests are committed on `main`; full archives, datasets, generations,
+rollouts, environments and model weights remain ignored. No push or submission
+was performed. The new equation's null findings and the limited Phi synthetic
+gating improvement remain the final reported results; no evaluation retuning
+or selective removal of failed cases was performed.

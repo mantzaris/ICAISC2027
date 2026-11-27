@@ -14,6 +14,15 @@ Model weights and environments are excluded. Original first-stage rollouts stay
 in their separate immutable archive. The two archives together preserve both
 experiments; neither belongs in Git.
 
+The delivered follow-up archive is 492,120,967 bytes and has SHA-256
+`813fef90bdf2ce0ef3aec4a21f144ea86f61c924fb233fd15a34916f9c63f010`.
+All 136,363 evidence files passed full member verification both locally and on
+the Pod. Its inventory is an additional archive member. The immutable snapshot
+contains the completed scientific checks and paper package; final transfer,
+session-completion and delivery-summary records were written afterward and are
+tracked alongside it. The original archive still has checksum
+`930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef`.
+
 Verify the compressed archive and every member without extraction or a GPU:
 
 ```bash

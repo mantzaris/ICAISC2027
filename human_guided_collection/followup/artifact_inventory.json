@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-27T08:56:03.363654+00:00",
+  "protocol_sha256": "3972ea94483d00b48a948e5ab575e252b8b4264c642d451e81cc0d9e78ef249d",
+  "archive_path": "/workspace/ICAISC2027/human_guided_collection/artifacts/followup_exact_reproduction.tar.gz",
+  "archive_bytes": 492120967,
+  "archive_sha256": "813fef90bdf2ce0ef3aec4a21f144ea86f61c924fb233fd15a34916f9c63f010",
+  "member_count": 136364,
+  "uncompressed_source_bytes": 1200461240,
+  "file_inventory_sha256": "e941bd9695cd1cf33aa322b920ec8b2a708fb8be9da76cf3e5bfd5d985bfec32",
+  "original_archive_sha256": "930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef",
+  "scope": "Self-contained follow-up numerical replay and source/paper snapshot. Original first-stage rollouts remain in the separate immutable original archive. Cached generation text includes development history; model weights and environments are excluded.",
+  "excluded": [
+    "model weights",
+    "Python environment",
+    "credentials",
+    "original first-stage rollout archive"
+  ],
+  "git_policy": "Bulk archive and per-file inventory ignored; compact manifest tracked."
+}

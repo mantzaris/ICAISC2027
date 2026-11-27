@@ -148,3 +148,12 @@ original exact archive are preserved. Its mixed findings are still reported in
 the manuscript. The stages use different targets and acquisition schedules and
 must not be presented as a direct before/after accuracy comparison. See the
 [follow-up reproduction guide](../REPRODUCE.md) and [complete statistical output](final.json).
+
+The revised [anonymous paper](../../artifacts/submission/ICAISC2027_anonymous.pdf)
+has 13 pages and four figures; the named version has 13 pages and the supplement
+31. A fresh extraction of the named source ZIP rebuilds to identical PDF text.
+The separate 492.1 MB follow-up archive passed all 136,363 member-file checks on
+the Pod and locally. Its checksum is recorded in the [inventory](../artifact_inventory.json).
+The original archive is unchanged. Both archives are ignored by Git; source and
+compact evidence are committed on `main`, with manual pushing retained.
+Study-owned jobs have stopped, while the Pod itself remains running.
