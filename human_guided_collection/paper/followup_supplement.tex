@@ -84,7 +84,9 @@ bonus, even if it would matter after a later measurement.
 
 The unweighted predictive-JS comparator tests that influence weighting. The
 Brier comparator uses the law of total variance to compute exact one-step Bayes
-risk reduction under the current model. Neither comparator is retuned after
+risk reduction under the current model with report weights held fixed. It does
+not integrate the later generalized reliability update into an optimal adaptive
+policy. Neither comparator is retuned after
 evaluation. The equal-domain selection objective includes all three synthetic
 report conditions; its selected coefficient is not chosen to maximize a favorable
 held-out contrast. Grid candidates and unfavorable development results remain

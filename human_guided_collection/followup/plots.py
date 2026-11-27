@@ -71,7 +71,7 @@ def main():
             c = summaries[domain]["annotation_counts"][method]
             rows.append([model + " " + LABELS[method], str(c.get("proposed", 0)), str(c.get("semantically_supported_proposals", 0)),
                          str(c.get("unsupported_proposals", 0)), str(c.get("supported_accepted", 0)), str(c.get("unsupported_accepted", 0))])
-    table("followup_semantics_table.tex", "Synthetic annotation semantics, including repeated reviews. Supported means faithful to the report, even when the report is deceptive. These are annotation counts, not independent samples.",
+    table("followup_semantics_table.tex", "Synthetic annotation semantics, including repeated reviews. S/U denotes matching/not matching the report's evaluator predicate and onset, even when the report is deceptive; confidence calibration is not assessed. These are annotation counts, not independent samples.",
           "tab:followup-semantics", ["Model/arm", "Prop.", "S", "U", "Acc. S", "Acc. U"], rows, "lrrrrr")
     # Retain every secondary contrast; these are renderings of frozen analysis,
     # not a selected subset or additional significance tests.

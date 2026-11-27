@@ -76,8 +76,9 @@ Nonnegativity does not guarantee better decisions: both models may be wrong, a
 currently target-neutral report may matter after another observation, and scarce
 resources can be wasted on verification. We therefore compare IPV with target
 information gain, the original contraction, predictive JS without $\Delta^2$,
-information about the complete latent hypothesis, and exact one-step Brier-risk
-reduction $\operatorname{Var}_{Y_a}\{\mathbb E[Z\mid Y_a]\}$.
+information about the complete latent hypothesis, and one-step Brier-risk
+reduction $\operatorname{Var}_{Y_a}\{\mathbb E[Z\mid Y_a]\}$, exact under the
+current fixed report weights. It does not optimize subsequent adaptive updates.
 
 \subsection{Operator control and generative substitutes}
 The linked graph/list workbench exposes reports, annotations, source associations,
