@@ -112,3 +112,23 @@ in the native schema and canonicalizes the onset of synthetic normal-operation
 claims, preserving the raw output. Fourteen GPU tests passed. The complete
 5,760-rollout synthetic development grid finished at 06:09 UTC; the native grid
 and second-model development checks follow. No fresh evaluation has been opened.
+
+## F07 — November 27, 2026, 06:18 UTC
+
+The full selection grids completed: 5,760 synthetic and 945 native rollouts
+(384 synthetic episodes and 63 eligible 2023 native cases across 15 variants).
+The prespecified equal-domain loss objective selected coefficient 1 for IPV,
+unweighted predictive JS, and the original contraction. The complete grids and
+selection details are retained; development gains are small.
+
+The second-model preflight completed 96 synthetic and 48 native rollouts. Its
+synthetic gate rejected all 15 unsupported shared proposals and retained 25
+supported proposals. Native Phi remains a weak extractor: 15/36 shared reviews
+hit the generation length limit and only 4/36 passed both semantic checks.
+This limitation is retained for the registered model-sensitivity evaluation.
+
+Exact replay reconstructed all 1,728 preflight decisions and 585 actor/checker
+inputs with zero numerical error, including identical-annotation and same-path
+inference checks. Corrected a replay-only helper-name collision before this run;
+the scientific engine and stored rollouts were unchanged. Four primary
+comparisons and the fresh evaluation registry are now ready to freeze.

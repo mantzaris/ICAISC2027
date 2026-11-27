@@ -62,8 +62,8 @@ def replay(tag):
                     actor_inputs += 1
                     if "verifier" in item:
                         if item["verifier"]["messages"] != actors.verification_messages(proposed, view): raise AssertionError("Verifier messages mismatch")
-                        from .entailment import pair
-                        nli = item["entailment"]; inputs = pair(proposed, view)
+                        from .entailment import pair as entailment_pair
+                        nli = item["entailment"]; inputs = entailment_pair(proposed, view)
                         if nli["pair_sha256"] != digest(inputs) or [nli["premise"], nli["hypothesis"]] != inputs:
                             raise AssertionError("NLI inputs mismatch")
                         if nli["threshold"] != .70 or nli["accepted"] != (nli["probabilities"]["entailment"] >= .70):

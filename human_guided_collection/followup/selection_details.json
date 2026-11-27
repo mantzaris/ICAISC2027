@@ -1,0 +1,115 @@
+{
+  "selected_utc": "2026-11-27T06:14:18.336416+00:00",
+  "coefficients": {
+    "ipv": 1.0,
+    "committee": 1.0,
+    "contraction": 1.0
+  },
+  "objective": "Equal-domain mean Brier; all three synthetic report conditions; smallest coefficient breaks exact ties.",
+  "inputs": [
+    {
+      "tag": "followup_dev_grid_synthetic_v5",
+      "summary_sha256": "72ebaa909244a800b7ac8b3857e3b4c831f27177ba0fd1e7056ea159851bbb45"
+    },
+    {
+      "tag": "followup_dev_grid_real_v5",
+      "summary_sha256": "26732d3f47328aa8b609f264098069439906477f89a8d24e7c40081888d9ae52"
+    }
+  ],
+  "grids": {
+    "ipv": [
+      {
+        "coefficient": 1.0,
+        "objective": 0.09042888934381776,
+        "domain_means": [
+          0.10658194767234365,
+          0.0742758310152919
+        ]
+      },
+      {
+        "coefficient": 4.0,
+        "objective": 0.09144719921822736,
+        "domain_means": [
+          0.10861856742116283,
+          0.0742758310152919
+        ]
+      },
+      {
+        "coefficient": 16.0,
+        "objective": 0.09188743115644982,
+        "domain_means": [
+          0.10934493067702344,
+          0.07442993163587618
+        ]
+      },
+      {
+        "coefficient": 64.0,
+        "objective": 0.0904797428060467,
+        "domain_means": [
+          0.10655229819860379,
+          0.07440718741348963
+        ]
+      }
+    ],
+    "committee": [
+      {
+        "coefficient": 1.0,
+        "objective": 0.09228903381426809,
+        "domain_means": [
+          0.10807579664405105,
+          0.07650227098448512
+        ]
+      },
+      {
+        "coefficient": 4.0,
+        "objective": 0.09307743498889257,
+        "domain_means": [
+          0.10847930940149367,
+          0.07767556057629145
+        ]
+      },
+      {
+        "coefficient": 16.0,
+        "objective": 0.09458243403671215,
+        "domain_means": [
+          0.11050126538050412,
+          0.0786636026929202
+        ]
+      },
+      {
+        "coefficient": 64.0,
+        "objective": 0.09567925538444912,
+        "domain_means": [
+          0.10865968786957023,
+          0.082698822899328
+        ]
+      }
+    ],
+    "contraction": [
+      {
+        "coefficient": 0.25,
+        "objective": 0.09364610405368588,
+        "domain_means": [
+          0.11310130451172058,
+          0.07419090359565118
+        ]
+      },
+      {
+        "coefficient": 1.0,
+        "objective": 0.09012680202177559,
+        "domain_means": [
+          0.10757108002557011,
+          0.07268252401798105
+        ]
+      },
+      {
+        "coefficient": 4.0,
+        "objective": 0.09191783478345457,
+        "domain_means": [
+          0.10962913088077772,
+          0.07420653868613142
+        ]
+      }
+    ]
+  }
+}
