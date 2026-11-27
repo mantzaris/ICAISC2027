@@ -49,4 +49,4 @@ Paired differences are resampled in 10,000 CUDA cluster-bootstrap draws, preserv
 
 Additional controls remove adaptive windows, provenance grouping, expiry/influence limits, or reliability adaptation; substitute the raw generated likelihoods; and supply a synthetic evaluator-only correct-mechanism annotation. Stress cases halve budgets, deny the independent source, move the true onset outside the model catalog, or delay native reports by one hour. The last is explicitly semi-synthetic. Agent-seed repeats are nested within worlds and do not increase the independent sample size.
 
-All posterior, acquisition, clustering, graph-layout and statistical operations execute on an NVIDIA RTX 6000 Ada GPU. CPU work handles parsing, tokenization, control flow, serialization and rendering. No CPU scientific fallback or offline model retraining is used.
+Posterior, acquisition, clustering, graph-layout and inferential resampling calculations execute on an NVIDIA RTX 6000 Ada GPU. CPU work handles parsing, tokenization, control flow, categorical bookkeeping, serialization and rendering. No CPU scientific fallback or offline model retraining is used.
