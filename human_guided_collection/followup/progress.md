@@ -96,3 +96,19 @@ true mechanism. This isolates acquisition from extraction failure. The primary
 family and margins are unchanged. Added tests for same-path inference identity,
 cited onset enforcement and the control's restricted information. Final v4
 development probes are running before the full coefficient grid and freeze.
+
+## F06 — November 27, 2026, 06:12 UTC
+
+The v4 synthetic preflight's shared extractor proposed 66 annotations: 64 matched
+the report semantics and two did not; the combined gate retained the 64 supported
+annotations and rejected both unsupported ones. Interactive review retained 64
+supported annotations and rejected 16 unsupported proposals. These small,
+development-only checks establish a usable contract, not task improvement.
+
+Native context overflow is resolved, but the preflight exposed another contract
+error: the generator supplied a synthetic mechanism-onset field for native
+weather/river predicates. Version 5 fixes that field to the nonapplicable sentinel
+in the native schema and canonicalizes the onset of synthetic normal-operation
+claims, preserving the raw output. Fourteen GPU tests passed. The complete
+5,760-rollout synthetic development grid finished at 06:09 UTC; the native grid
+and second-model development checks follow. No fresh evaluation has been opened.

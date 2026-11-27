@@ -139,3 +139,13 @@ def test_exact_semantic_control_reads_report_content_without_target():
     assert proposal["predicate"] == labels["r1"]["predicate"]
     assert proposal["passage_record"]["text"] == world.reports[1]["text"]
     assert "truth" not in json.dumps(view) and "semantic_label" not in json.dumps(view)
+
+
+def test_nonapplicable_onset_is_fixed_by_the_typed_contract():
+    assert actors.schema(dict(domain="real", passages=[]))["properties"]["onset"]["enum"] == [99]
+    e = Episode(synthetic("development", 1)[0], "test"); e.epoch = 4; view = e.public_view()
+    p = actors.rule_proposal(view); raw = {k: v for k, v in p.items() if k != "passage_record"}; raw["onset"] = 4
+    record = dict(finish_reason="stop", text=json.dumps(raw))
+    parsed, status = actors.parse(record, view)
+    assert status == "proposed" and parsed["onset"] == 99 and parsed["onset_normalized_from"] == 4
+    assert json.loads(record["text"])["onset"] == 4

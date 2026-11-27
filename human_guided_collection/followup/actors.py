@@ -34,7 +34,7 @@ def schema(view):
     return {"type": "object", "properties": {
         "passage": {"type": "string", "enum": ["none"] + [p["id"] for p in view["passages"]]},
         "predicate": {"type": "string", "enum": ["abstain"] + list(allowed)},
-        "onset": {"type": "integer", "enum": [4, 8, 99]},
+        "onset": {"type": "integer", "enum": [4, 8, 99] if view["domain"] == "synthetic" else [99]},
         "confidence": {"type": "string", "enum": ["moderate", "strong"]},
         "reason": {"type": "string"}},
         "required": ["passage", "predicate", "onset", "confidence", "reason"], "additionalProperties": False}
@@ -90,6 +90,9 @@ def parse(record, view):
         if proposal["predicate"] not in allowed: return None, "invalid_predicate"
         if proposal["confidence"] not in ("moderate", "strong"): return None, "invalid_confidence"
         if proposal["onset"] not in (4, 8, 99): return None, "invalid_onset"
+        if proposal["predicate"] == "nominal" and proposal["onset"] != 99:
+            proposal["onset_normalized_from"] = proposal["onset"]
+            proposal["onset"] = 99  # Normal operation has no change/fault onset.
         if view["domain"] == "synthetic" and proposal["predicate"] != "nominal" and proposal["onset"] == 99:
             return None, "mechanism_needs_onset"
         if view["domain"] == "synthetic" and proposal["predicate"] != "nominal":
