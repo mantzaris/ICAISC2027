@@ -122,24 +122,22 @@ result or a selected predictive success.}
 
 \section{Experiments}
 \subsection{First-stage findings that motivated the follow-up}
-The original frozen study evaluated 320 synthetic worlds in three report
-conditions and 261 native episodes from 2024--2025. Nine main arms and registered
-controls totaled 26,427 rollouts. Its Full method combined graph annotations with
-information gain and target-disagreement contraction; native replay predicted a
-calibration 95th-percentile discharge threshold.
+The original frozen stage used 320 synthetic worlds in three report conditions
+and 261 native cases from 2024--2025. Its Full method combined graph annotations
+with target information gain and disagreement contraction; the native target was
+a calibration 95th-percentile discharge threshold.
 
-Native Full reduced Brier loss from .0729 to .0185 versus the development-selected
-direct agent, supporting its .02 target. Useful synthetic Full instead scored
-.1604 versus automatic insertion's .1492, ruling out that target: the cross-domain
-claim failed. Contraction's misleading-report difference was $+.000011$, with
-95\% interval $[-.009154,.009178]$, ruling out its .01 target. Change protection
-remained inconclusive; all original intervals and controls remain in the supplement.
+Native Full scored .0185 versus the selected direct agent's .0729, supporting its
+.02 improvement target. Useful synthetic Full instead scored .1604 versus
+automatic insertion's .1492, ruling out that target and failing the cross-domain
+claim. Contraction also failed its .01 misleading-report target. All original
+intervals and controls remain in the supplement.
 
-All native numerical arms collected at $0,1$, before later reviews, and followed
-identical paths. Superiority over automatic insertion was not established after
-multiplicity correction. Procedural text could induce unsupported nominal claims,
-and the Phi integration largely failed. These findings motivate the follow-up;
-they are not evidence for its revised equation or task.
+Native numerical arms followed identical paths at $0,1$, before later reviews;
+superiority over automatic insertion was not established. Unsupported procedural
+interpretations and a largely failed Phi integration motivated the follow-up's
+scope checks and recurring collection schedule. The changed task requires a
+separate evaluation.
 
 \input{followup_design}
 \section{Follow-up Results}

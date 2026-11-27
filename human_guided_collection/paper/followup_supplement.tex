@@ -135,4 +135,129 @@ the fixed selection rule. The workbench illustration uses fixed A/wait/B/wait
 requests followed by a shared-fault annotation. None of these figures was
 selected using held-out performance.
 
-% Complete follow-up tables and audit evidence are inserted after fixed evaluation.
+\subsection{Complete cohorts, selection and primary analysis}
+All five fixed runs completed: 19,968 Qwen synthetic rollouts, 3,341 Qwen native,
+1,536 Phi synthetic, 1,028 Phi native and 3,072 exact-text synthetic controls.
+The main synthetic cases are 512 latent worlds crossed with three report
+conditions; 250 worlds have a positive target. The 257 native cases contain 67
+positive targets and span 22 fortnight blocks. Phi uses the first 32 worlds per
+regime (128 worlds, 384 report-condition episodes) and every native case.
+These reused cases do not constitute an independent dataset replication.
+
+Table~\ref{tab:followup-selection} retains the complete coefficient grids.
+The synthetic/native development runs contain 5,760/945 rollouts across fifteen
+variants. The equal-domain objective chooses coefficient 1 for all three
+tunable scores. No choice was revised after evaluation.
+Table~\ref{tab:followup-claims} contains all four primary contrasts, including the
+two failed equation margins and two inconclusive review margins. The conjunction
+needed for either cross-domain claim is not satisfied.
+
+\input{followup_selection_table}
+\input{followup_claims_table}
+
+The synthetic equation comparison uses 1,024 useful-plus-misleading episodes
+clustered into 512 worlds. Native comparisons use 257 cases and 22 blocks.
+Increasing the native block width to 28 days gives eleven blocks: the equation
+difference remains identically zero, while the review difference is $+.000368$
+with 98.75\% interval $[-.004138,.005511]$. The latter excludes the $-.005$ margin
+under the specified classification rule, whereas the primary fortnight interval
+$[-.006691,.008347]$ is inconclusive. Neither blocking establishes an improvement
+over zero. Finite blocks and longer-range dependence limit both analyses.
+
+\subsection{All methods and behavioral effects}
+Table~\ref{tab:followup-losses} reports every main arm. Shared EIG has useful,
+misleading and irrelevant mean losses .02014, .08511 and .05898; shared IPV has
+.02057, .08489 and .05898. Graph-review IPV has .02752, .07114 and .05898.
+Thus its better misleading-report mean accompanies a worse useful-report mean.
+Pooling only the favorable condition would change the prespecified estimand.
+
+\input{followup_losses_table}
+
+Shared IPV differs from EIG on 75 of 1,536 synthetic paths, all after epoch 4;
+the same-history shadow comparison also changes 75 individual choices. Native
+shared IPV changes zero paths and zero shadow choices, although it makes 881
+requests after the later review boundary. Graph-review IPV differs from shared
+EIG on 540 synthetic and 51 native paths; 42 native paths differ after epoch 4.
+List-review IPV differs on 544 synthetic and 50 native paths. These counts
+establish behavioral opportunities and changes, not human usability.
+
+The alternative scores can change behavior: Brier acquisition changes 580
+synthetic and 16 native paths; predictive JS changes 712 and 37; contraction
+changes 182 and 11; latent-hypothesis information changes 1,464 and 252.
+Synthetic sensor-only and pre-mission losses agree by construction. The exact-text
+EIG/IPV aggregate means equal their shared Qwen counterparts, with the same
+$+.000101$ useful-plus-misleading equation contrast; its descriptive 95\%
+interval is $[-.000187,.000420]$ and Holm $p=1$.
+
+\subsection{Semantic checks and model failures}
+Table~\ref{tab:followup-semantics} distinguishes a proposal's report predicate/onset
+from its source truth. Qwen shared extraction proposes and accepts 2,048 supported
+synthetic claims. It abstains at 1,024 later review points and has no operational
+passage at the 1,536 initial points. State-dependent review proposes 2,531 claims,
+of which 489 are unsupported and all rejected. The 2,042 supported proposals are
+accepted. These results concern finite repeated templates, not independent
+language-understanding samples or confidence calibration.
+
+\input{followup_semantics_table}
+\input{followup_phi_table}
+
+Phi shared extraction proposes 640 synthetic claims: 355 supported and 285
+unsupported. Gating accepts only the supported claims, while the ungated arm
+accepts all 640. Its mean loss falls from .087843 to .074053, a difference of
+$-.013790$ with descriptive 95\% interval $[-.022136,-.006044]$. The secondary
+one-sided sign test gives raw $p=.000400$, adjusted to .024399 across 61 contrasts.
+This is a positive synthetic component result, not confirmation of either primary
+IPV or review claim. Phi graph review accepts 266 supported claims and rejects
+480 unsupported proposals.
+
+Native Qwen shared extraction produces 769 proposals and accepts 295; graph
+review produces 768 and accepts 314. The ungated shared arm's mean loss is
+.118381 versus gated IPV's .123978. The gated-minus-ungated difference is
+$+.005597$, with descriptive interval $[-.001472,.012892]$ and Holm $p=1$.
+No expert semantic labels are available to determine whether a rejected native
+interpretation was wrong or merely difficult for the automated checker.
+
+\begin{table}[t]
+\caption{Native output accounting. Each row has 771 review points. Length denotes
+the generation limit, Invalid a JSON/contract parsing failure, Context an input
+limit, and Accepted the intersection of both semantic checks. Failures remain in
+the evaluated cohort as no new annotation.}
+\label{tab:followup-native-contract}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule Model/role & Length & Invalid & Context & Abstain & Proposed & Accepted\\
+\midrule
+Qwen shared & 0 & 0 & 2 & 0 & 769 & 295\\
+Qwen graph & 0 & 0 & 2 & 1 & 768 & 314\\
+Phi shared & 67 & 132 & 4 & 111 & 457 & 21\\
+Phi graph & 39 & 169 & 10 & 38 & 515 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phi's native shared and review arms accept only 21 and 4 annotations,
+respectively. Their mean losses are .136067 and .132863. Ungated Phi instead
+scores .127960. These results do not show a native gating benefit, and the small
+number of accepted interventions limits the second model's usefulness as a
+review-policy check. Its EIG and IPV predictions are identical in both domains.
+
+\subsection{Complete secondary family}
+Table~\ref{tab:followup-secondary} retains all 61 contrasts. Only two one-sided
+tests survive Holm correction at .05: Phi's synthetic shared gating comparison
+and native shared IPV versus latent-hypothesis information gain ($p=.032998$).
+For the latter, target EIG has exactly the same forecasts as IPV, so this result
+does not support the new verification term. Graph review versus sensors has
+descriptive intervals below zero in both main domains, but adjusted values .860
+and .918 do not establish the advantage. Graph over list superiority and all
+four primary improvement claims remain unsupported.
+
+\input{followup_secondary_table}
+
+\subsection{Reconstruction and execution evidence}
+Rebuilding the 2026 cohort directly from pinned raw sources reproduces every
+saved world field: 1,285 tensor-field comparisons and 2,827 metadata comparisons
+across 257 cases. The exact original processed-cache bytes are restored after
+the comparison. This checks the saved readers and data, not historical publication
+vintages or the physical accuracy of the environmental measurements.
+
+% Insert completed full replay, independent audit, resource and device accounting.
