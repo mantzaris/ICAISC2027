@@ -1,24 +1,24 @@
 \subsection{Tasks and chronological separation}
-Four synthetic sources have normal accuracies \((.80,.85,.90,.94)\), sampling periods \((1,2,4,1)\), delays \((1,1,1,2)\), and a twelve-epoch horizon. Eighteen hypotheses combine the target with nominal operation, individual or shared faults, or genuine change, with non-nominal onset at epoch 4 or 8. Faults reverse source polarity; genuine change alters the process. The fixed prior favors nominal operation (.6 versus .1 per exceptional mechanism), while evaluation balances stable, change, single-fault and shared-fault regimes. Target values and modeled onsets are equiprobable within each mechanism. CUDA observations use disjoint development/evaluation seeds.
+The synthetic horizon has twelve epochs. Four source accuracies are .80, .85, .90 and .94, with periods \((1,2,4,1)\) and delays \((1,1,1,2)\). Eighteen hypotheses combine the binary target with nominal operation, polarity-reversing individual/shared faults, or genuine process change, with non-nominal onset at epoch 4 or 8. The prior favors nominal operation (.6 versus .1 per exceptional mechanism); evaluation balances stable, change, single-fault and shared-fault regimes. Targets and modeled onsets are equiprobable within mechanisms. CUDA observations use disjoint development/evaluation seeds.
 
 Each world is paired with useful, irrelevant and misleading reports describing a mechanism without the target outcome. A bulletin arrives at epoch 3 and a same-provider copy at epoch 7; both expire at epoch 10, potentially discarding useful context. Development/evaluation templates differ in wording. The resource envelope is \((15,10,2)\), with source costs \((1,1,0),(2,1,0),(3,2,0),(4,2,1)\) in normalized units.
 
-Native replay combines USGS discharge, ASOS observations and original NWS forecast discussions and flood statements for Cedar, Iowa and Skunk~\cite{usgswaterdata,iemasos,iemretrieve}. Calibration uses 2021--2022, development 2023, and evaluation 2024--2025. Development/evaluation candidate dates are fourteen/seven days apart. Eligibility depends on measurement/report availability, not outcome values; the supplement specifies stations, anchors and excerpts.
+Native replay combines USGS discharge, ASOS observations and original NWS reports for Cedar, Iowa and Skunk~\cite{usgswaterdata,iemasos,iemretrieve}. Calibration uses 2021--2022, development 2023, and evaluation 2024--2025. Development/evaluation dates are fourteen/seven days apart. Eligibility uses measurement/report availability, never outcome values; the supplement specifies stations, anchors and excerpts.
 
-Twelve quarter-hour decisions from 12:00 through 14:45 UTC predict downstream discharge above its calibration 95th percentile at 17:45. Inputs discretize upstream discharge, its three-hour rise, hourly rain and current downstream discharge. These include derived features, not four independent intelligence modalities. Maximum measurement ages are thirty minutes for discharge and ninety for weather; missing returns contribute no evidence. Report receipt lags issuance by five minutes.
+Twelve quarter-hour decisions from 12:00--14:45 UTC predict downstream discharge above its calibration 95th percentile at 17:45. Inputs discretize upstream discharge, its three-hour rise, hourly rain and current downstream discharge; these are not independent modalities. Maximum ages are thirty minutes for discharge and ninety for weather. Missing returns add no evidence. Reports arrive five minutes after issuance.
 
 Native hypotheses are daily calibration trajectories, with likelihood .85 for a matching binary value, .15 for its opposite, and .5 for calibration missingness. Missing returns are not forecast. Each source can be acquired once within envelope \((5,4,1)\). Costs and delays are simulated; measurements and reports are native.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{network_native.pdf}
-\caption{Native development network: 32 nodes and 51 typed links, with $\lambda=1$. Two original reports share one provider group, so repeated high-flow proposals retain one active factor. The cumulative ledger preserves two returned packets although the short current event window has no fresh label nodes at epoch 9. Energy is exhausted; positive candidate scores cannot authorize another request. This illustrates recorded knowledge and resource dependencies, not a successful prediction or human-performance result.}
+\caption{Native development network: 32 nodes, 51 typed links, $\lambda=1$. Two reports share one provider and one active factor. The cumulative ledger retains two packets despite no fresh event labels at epoch 9. Exhausted energy prevents further requests. This shows knowledge/resource dependencies, not predictive success or human performance.}
 \label{fig:native-network}
 \end{figure}
 
 \subsection{Agents, controls and prospective claims}
-Pinned Qwen3-8B~\cite{yang2025qwen} performs report interpretation and sequential intervention in BF16 with vLLM~\cite{kwon2023vllm}. The shared briefing permits uncertain report hypotheses before sensor confirmation. Primary synthetic likelihoods are analytical CUDA calculations: initial generative elicitation failed an outcome-independent consistency audit and remains a separate control. It received declared hypothetical conditions, never episode truth. Native likelihoods use calibration trajectories. Pinned Phi-3.5-mini-instruct~\cite{microsoft2024phi} tests analyst-model sensitivity with the numerical forecast model fixed.
+Pinned Qwen3-8B~\cite{yang2025qwen} interprets reports and intervenes using BF16 vLLM~\cite{kwon2023vllm}. The briefing permits uncertain hypotheses before sensor confirmation. Synthetic likelihoods are analytical CUDA calculations: initial generative elicitation failed an outcome-independent hypothetical audit and remains a separate control. Native likelihoods use calibration trajectories. Pinned Phi-3.5-mini-instruct~\cite{microsoft2024phi} tests analyst-model sensitivity with numerical forecasts fixed.
 
-Reviews at epochs \(0,3,6,9\) permit one knowledge change and at most 256 output tokens, with Qwen3 thinking mode disabled. The guided-decoding schema enumerates available actions, report IDs and predicates; emitted text still undergoes validation. Pending requests and intervention feedback are visible. Invalid annotations leave knowledge unchanged; unparsed or context-limit failures use numerical collection. A parsed feasible Agentic choice can execute despite an invalid supplemental citation. All episodes remain in evaluation. Exact-output reuse requires matching model, prompt, schema, seed and settings; logical and fresh tokens are reported separately.
+Reviews at epochs \(0,3,6,9\) permit one knowledge change and 256 output tokens, with Qwen thinking disabled. Schema guidance enumerates available actions, reports and predicates; emitted text still requires validation. Pending requests and feedback are visible. Invalid annotations preserve knowledge; unparsed/context-limit failures use numerical collection. A parsed feasible Agentic choice can execute despite an invalid citation. Failures remain in evaluation. Exact-output reuse requires matching model, prompt, schema, seed and settings; logical and fresh tokens are counted separately.
 
 \begin{table}[t]
 \caption{Main arms. All report-aware arms share report availability, review opportunities, ontology and generative backbone unless explicitly restricted.}
@@ -28,15 +28,15 @@ Reviews at epochs \(0,3,6,9\) permit one knowledge change and at most 256 output
 \toprule
 Arm & Intervention and collection behavior\\
 \midrule
-Autonomous & No report interpretation; numerical information-gain collection.\\
-Lexical & Frozen passage rules propose moderate-confidence annotations.\\
-Automatic & Generative automatic report insertion with the same new score and numerical controller as Full.\\
-Agentic & Generative collection choice at review epochs; numerical control between reviews. Annotations are display-only.\\
-Pre-mission & Graph-based annotation at epoch 0 only; subsequent collection is autonomous.\\
-Full & Repeated graph-based knowledge revision and numerical collection.\\
-List & Same node/relationship information in tables instead of graph serialization.\\
-Display & Full agent reviews, with annotations prevented from changing inference.\\
-Zero term & Full method with \(\lambda=0\).\\
+Autonomous & Report-free information-gain collection.\\
+Lexical & Frozen passage rules; moderate-confidence annotations.\\
+Automatic & Automatic generative insertion; Full's score and controller.\\
+Agentic & Generative choices at reviews; numerical control otherwise. Display-only annotations.\\
+Pre-mission & Graph annotation at epoch 0 only; numerical collection.\\
+Full & Repeated graph-based knowledge revision; numerical collection.\\
+List & Full with equivalent node/relationship information in tables.\\
+Display & Full reviews, with no annotation influence on inference.\\
+Zero term & Full with \(\lambda=0\).\\
 \bottomrule
 \end{tabular}
 \end{table}

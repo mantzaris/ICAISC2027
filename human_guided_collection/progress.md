@@ -186,3 +186,9 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Full minus Automatic is **-0.001601**, with an unadjusted interval **[-0.002822, -0.000485]**. These sensitivity results do not replace the primary multiplicity-adjusted comparisons. All repeats reuse the same **261 native cases**.
 - Full has **184 invalid interventions out of 1,044 reviews**, versus Agentic's 191. All failures remain included. The manuscript now builds to **fifteen main pages**, with all four required figures, and seventeen supplement pages; there are no overflowing text boxes or unresolved references in that checkpoint build.
 - The local status command now distinguishes actual local rollout files from retained compact evidence, with an evidence timestamp. Reproduction instructions require fresh validation for any future regenerated outputs; the original pass markers only certify the archived study.
+
+## Checkpoint 19 — compact main-paper layout
+
+- Condensed repeated exposition while retaining all primary claim decisions, the acquisition equation, comparison-arm interpretation, citation failures and independent-model limitations. Both anonymous and named main versions now compile to **thirteen pages** with **four figures**, without overflowing text or unresolved references.
+- Visually inspected both network pages in the compiled anonymous manuscript. The **44-node/108-link synthetic** and **32-node/51-link native** diagrams remain legible, with their development-only scope and typed exports explicit.
+- The final native decoding repeat and registered weight-one consistency check are still pending. No scientific implementation, registered sample, inference setting or primary-analysis definition changed. Full replay and final packaging remain required before completion.

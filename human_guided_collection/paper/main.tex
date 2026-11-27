@@ -26,36 +26,34 @@
 \end{abstract}
 
 \section{Introduction}
-An information-collection system can receive accurate measurements yet make a poor decision because it lacks a contextual fact: two apparent sources share a relay, a maintenance operation reverses an indicator, or a disagreement reflects different acquisition times. Such facts often appear in reports rather than sensor schemas. A useful human contribution is therefore not merely approval of an automatically ranked option. It is a scoped, inspectable change to the knowledge on which that ranking depends.
+Accurate measurements can support a poor decision when contextual knowledge is missing: apparent sources share a relay, maintenance reverses an indicator, or acquisition times explain a disagreement. Such facts often appear in reports rather than sensor schemas. An operator should be able to make a scoped, inspectable change to the knowledge driving collection.
 
-DARPA's Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence topic motivates information gathering under bandwidth, power, emissions and decision-time constraints~\cite{darpa2026amcomdi}. Its stated operator role is confined to pre-mission input and after-action assessment. We study a deliberate extension: an operator can intervene during collection through a linked evidence network and list. This is an open environmental and synthetic research prototype, not an evaluation on operational intelligence.
+DARPA's Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence topic motivates collection under bandwidth, power, emissions and decision-time constraints~\cite{darpa2026amcomdi}. Its operator role is confined to pre-mission input and after-action assessment. We deliberately extend this to intervention during collection through a linked network and list, using open environmental and synthetic tasks rather than operational intelligence.
 
-The interface connects report passages, uncertain annotations, sensing sources and feasible collection actions. An annotation has a numerical consequence and an expiry; a displayed edge alone does not change inference. We propose an acquisition equation that combines target information gain with expected reduction in disagreement between the current model and a model with one report-provenance group removed. The question is falsifiable: does this intervention mechanism improve prediction against a strong report-aware automatic comparator, and does the new equation add a measurable benefit?
-
-Our contributions are the report-to-model intervention method, its acquisition equation for report-group verification, and a replayable GPU implementation with synthetic and native-report evaluation. Reasoning agents substitute for analysts in the experiments. This provides a controlled test of computational mechanisms; it does not establish human usability, visual comprehension, or superiority of human judgment.
+Our contribution combines a report-to-model intervention method, a new acquisition equation for checking report groups, and a replayable GPU implementation. Cited annotations change inference within explicit validity periods. We test whether this mechanism improves prediction against a strong report-aware comparator and whether the equation adds benefit. Generative agents substitute for analysts, testing computational mechanisms without establishing human usability or judgment.
 
 \section{Related Work and Methodological Inheritance}
-Mantzaris et al.~\cite{mantzaris2019adaptive} construct adaptive monitoring networks from discretized event attributes. Their procedure uses Hamming-distance affinity propagation, ranks candidate windows by cluster-entropy statistics and partition variation, and represents variable-label associations through one- and two-step walks. We retain this event-to-network foundation, adapting it to causally available streaming prefixes. We add typed report provenance, operational annotations, collection options and model-removal comparisons. These additions distinguish an inferential intervention from exploratory graph inspection.
+Mantzaris et al.~\cite{mantzaris2019adaptive} construct monitoring networks from discretized events using Hamming-distance affinity propagation, entropy and partition-variation window ranking, and one- and two-step association walks. We retain this foundation on causally available streaming prefixes, adding typed report provenance, operational annotations, collection options and model-removal comparisons.
 
-Mixed-initiative interfaces motivate explicit division of responsibility between people and automation~\cite{horvitz1999mixedinitiative}; semantic interaction connects visual interaction to underlying analytic models~\cite{endert2012semantic}. Here, moving a node has no statistical meaning. A cited, validated annotation is the operation that changes the model. The operator can preview that change before choosing an action.
+Mixed-initiative interfaces divide responsibility between people and automation~\cite{horvitz1999mixedinitiative}; semantic interaction connects visual interaction to analytic models~\cite{endert2012semantic}. Here, a cited annotation changes the model, while moving a node does not. The operator previews the change before choosing an action.
 
-Information-based acquisition is established in Bayesian active learning~\cite{houlsby2011active}. Query by committee selects queries using model disagreement~\cite{seung1992committee}, and noisy Bayesian active learning uses extrinsic Jensen--Shannon divergence~\cite{naghshvar2013noisy}. BED-LLM connects language-model predictions with sequential Bayesian experimental design~\cite{choudhury2026bedllm}. We use that information-gathering principle, without claiming to reproduce its task benchmark. The proposed extension is the explicit report-group deletion construction and its expected target-disagreement contraction. The ingredients and the general use of disagreement in acquisition are established.
+Information-based acquisition~\cite{houlsby2011active}, committee disagreement~\cite{seung1992committee} and extrinsic Jensen--Shannon divergence~\cite{naghshvar2013noisy} are established active-learning tools. BED-LLM connects language-model predictions with Bayesian experimental design~\cite{choudhury2026bedllm}. Our proposed extension is the explicit report-group deletion construction and expected target-disagreement contraction, not disagreement-based acquisition itself or a reproduction of those benchmarks.
 
-Agent substitution also has limits. Evidence that simulated users differ from real users across tasks and populations~\cite{seshadri2026simulation} motivates a separate model-family check and restrained interpretation. In our experiment, graph and list inputs are serialized relationships. Any difference between them is a representation effect for the surrogate, not evidence that a human benefits from a particular visual layout.
+Simulated users differ from real users~\cite{seshadri2026simulation}, motivating a model-family check and restrained interpretation. Our agents receive serialized graph/list relationships; their performance cannot establish benefits of a visual layout for humans.
 
 \section{Report-Grounded Collection Method}
 \subsection{Causal evidence and typed interactions}
-At decision epoch \(t\), the history \(\mathcal H_t\) contains only observations whose return times have passed, available report excerpts, prior interventions and remaining resources. The synthetic latent hypothesis \(h=(Z,\Theta)\) combines a binary terminal target with a source mechanism and onset. Native real hypotheses are calibration-period multivariate trajectories with an associated later downstream label. The catalog is bounded; generative agents interpret reports within its ontology rather than inventing unrestricted model structure.
+History \(\mathcal H_t\) contains returned observations, available report excerpts, interventions and remaining resources. Synthetic hypothesis \(h=(Z,\Theta)\) combines a binary terminal target, source mechanism and onset. Native hypotheses are calibration trajectories with later downstream labels. Generative interpretation stays within this bounded ontology.
 
-The event graph uses candidate windows \(W=\{4,8,12\}\) for twelve-step episodes. Hamming affinities, forty damped affinity-propagation iterations, cluster statistics, co-occurrence products and layout arithmetic run on CUDA. Partition variation compares overlapping event identities. A two-epoch age tolerance forms rows with explicit missing tokens. Missingness can affect clustering but cannot mediate a graph edge: its rows and columns are masked before squaring the co-occurrence matrix. An empty current event graph remains a valid interface state.
+Candidate windows are \(W=\{4,8,12\}\). Hamming affinities, forty damped affinity-propagation iterations, cluster statistics, co-occurrence products and layout run on CUDA. Partition variation compares overlapping events. A two-epoch age tolerance introduces missing tokens; these affect clustering but are masked before squaring the co-occurrence matrix, preventing missingness-mediated edges. Empty graphs remain valid.
 
-Observed association, two-step association, citation, proposed source effect and collection links have distinct types. Source, report, annotation and action nodes supplement event labels. The linked list exposes the same relationships. A proposal identifies an available report, an exact passage of at most 180 characters, a permitted predicate and confidence. The validator checks these fields and records document hashes and passage offsets. Exact citation proves where text came from, not whether the annotation follows from it.
+Typed links distinguish direct/two-step association, citation, proposed source effects and collection. Source, report, annotation and action nodes supplement event labels; the list exposes identical relationships. Proposals specify an available report, exact passage of at most 180 characters, permitted predicate and confidence. Validation records document hashes and passage offsets, establishing provenance rather than entailment.
 
-Figures~\ref{fig:synthetic-network} and~\ref{fig:native-network} expand fixed development traces into cumulative provenance networks. They add historical decision, packet and resource nodes to explain the compact actor graph; they are not additional evaluated interfaces. Cases are selected by development identifier, without outcome or benefit selection. Node/edge records and GEXF exports retain the displayed relationships.
+Figures~\ref{fig:synthetic-network} and~\ref{fig:native-network} expand fixed development traces into cumulative provenance networks, adding historical decisions, packets and resources to explain the compact actor graph. These are publication views, not additional evaluated interfaces. Selection uses development identifiers, never outcomes; JSON/GEXF exports retain every relationship.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{network_synthetic.pdf}
-\caption{Synthetic development network: 44 nodes and 108 typed links, at the development setting $\lambda=.5$. Reports r1/r2 share provider group G1; r0 belongs to G2. Diamonds show active hypotheses with proposal confidence $c$, not verified truth. Decisions d0--d9 and reviews u0/u3/u6/u9 expose collection and revision history. Outlined candidates marked $\times$ are infeasible despite their rounded scores. The layout uses CUDA; proximity has no probabilistic meaning.}
+\caption{Synthetic development network: 44 nodes, 108 typed links, $\lambda=.5$. Reports r1/r2 share provider G1; r0 belongs to G2. Diamonds show claims and proposal confidence $c$, not verified truth. Decision/review nodes expose intervention history. Outlined $\times$ candidates are infeasible despite their scores. CUDA-layout proximity has no probabilistic meaning.}
 \label{fig:synthetic-network}
 \end{figure}
 
@@ -69,7 +67,7 @@ Let \(p_t^0(h)\) be the observation-based distribution. Each active provenance g
        \clip(\ell_{t,g},-\kappa,\kappa)\phi_g(h')\right]} .
  \label{eq:knowledge}
 \end{equation}
-Here \(\ell\) is a bounded support log-odds and \(\kappa=2\). A copy from the same provider replaces the current statement rather than adding an independent factor. Re-citing the same predicate preserves its learned support. Expired claims are removed, and all competing hypotheses retain positive probability.
+Here \(\ell\) is bounded support log-odds and \(\kappa=2\). Same-provider copies replace rather than multiply factors; same-predicate re-citation preserves learned support. Claims expire, while all hypotheses retain positive probability.
 
 For each requested packet, the system commits both full-model and group-removal predictive probabilities before observing its value. A returned non-missing value \(y\) updates the group's log-odds by
 \[
@@ -77,12 +75,10 @@ For each requested packet, the system commits both full-model and group-removal 
  \ell_{t,g}+\tfrac12\log\frac{p_t^K(y\mid a)}{p_t^{-g}(y\mid a)},
  \operatorname{logit}(.05),\operatorname{logit}(.95)\right).
 \]
-The corresponding reliability is \(\rho_{t,g}=\operatorname{sigmoid}(\ell_{t,g})\).
-This is a generalized, bounded adaptation rule, not a guarantee of calibrated Bayesian updating; observations also enter the observation likelihood. Constant-reliability and influence/expiry controls test the consequences. Language-model weights remain frozen.
+Reliability is \(\rho_{t,g}=\operatorname{sigmoid}(\ell_{t,g})\). Observations also enter the likelihood, so this bounded adaptation is not guaranteed calibrated Bayesian updating. Component controls test its consequences. Language-model weights remain frozen.
 
 \subsection{A report-group verification acquisition equation}
-The first acquisition objective is one-step target information gain,
-\(I_{p_t^K}(Z;Y_a\mid\mathcal H_t)\). A candidate may look informative because a disputed report changes which mechanism is plausible. To expose that dependence, remove each active report group in turn while keeping collected observations and other current support weights fixed. This is a current-state model deletion, not a reconstruction of the actions that would have occurred without the report.
+One-step target information gain is \(I_{p_t^K}(Z;Y_a\mid\mathcal H_t)\). To expose dependence on disputed reports, remove each active group while fixing collected observations and other current weights. This deletes a current factor without reconstructing the policy that would have operated without it.
 
 For the binary returned observation, define
 \[
@@ -120,7 +116,7 @@ Resource and availability limits precede scoring:
 \end{equation}
 Pending requests reserve their full cost. Feasible options form a Pareto set over higher score and lower energy, bandwidth, emissions and delay. The default selection maximizes \(S/(E+0.5B+2M)\) on this set, with deterministic source-order ties; it waits when no positive option remains. A human may choose any feasible option through the workbench. Experimental annotation arms use the default controller to isolate knowledge effects; the direct-agent comparator selects actions itself.
 
-Every epoch records observed packets, active knowledge, full and removed-model target probabilities, information gain, verification, feasibility, frontier membership, resource changes, interventions and selected action. The UI explains rejection through actual resource, deadline, duplicate-packet, dominance or preference checks. Replay consumes saved structured generations rather than relying on fresh sampling. It verifies actor inputs, knowledge states, discrete actions and numerical arrays.
+Each epoch records packets, knowledge, full/removed-model probabilities, score components, feasibility/frontier membership, resources, interventions and action. Rejection explanations expose resource, deadline, duplicate-packet, dominance or preference checks. Replay uses saved generations to verify actor inputs, knowledge, actions and numerical arrays.
 
 \section{Experimental Design}
 \input{experimental_details}

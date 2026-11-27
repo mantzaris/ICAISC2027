@@ -1,11 +1,11 @@
 \subsection{Frozen primary claims}
-The main experiment contains 320 latent synthetic worlds, each paired with three report conditions, and 261 native catchment/date episodes. Nine arms produce 10,989 main rollouts. Synthetic targets are balanced, with 160 positive worlds; native replay contains 48 positive targets. Native comparisons use 52 fortnight clusters. Development selected $\lambda=1$, Automatic for the useful-synthetic comparison and Agentic for native replay. Those comparators remain fixed even though their ranking changes on evaluation.
+The main cohorts contain 320 synthetic worlds with three report conditions and 261 native episodes, giving 10,989 nine-arm rollouts. Positive targets number 160 synthetic worlds and 48 native episodes. Native comparisons use 52 fortnight clusters. Development selected $\lambda=1$, Automatic for useful synthetic reports and Agentic for native replay; these remain fixed despite their evaluation ranking changing.
 
-Figure~\ref{fig:primary-intervals} reports every primary comparison. On useful synthetic reports, Full has mean Brier loss 0.1604 versus Automatic's 0.1492. The paired difference is $+0.0112$ with interval $[-0.0058,0.0287]$. Its lower bound exceeds $-0.02$, ruling out the specified practical improvement. This does not establish equivalence or exclude every smaller benefit.
+Figure~\ref{fig:primary-intervals} reports every primary comparison. Useful-synthetic Brier loss is 0.1604 for Full versus Automatic's 0.1492. Their difference, $+0.0112$ with interval $[-0.0058,0.0287]$, rules out the specified 0.02 improvement, without establishing equivalence or excluding smaller benefits.
 
-On native replay, Full scores 0.0185 versus Agentic's 0.0729. The difference is $-0.0543$ with interval $[-0.0830,-0.0286]$, supporting the native component of H1. Using 27 calendar blocks of twenty-eight days gives $[-0.0891,-0.0235]$ and the same margin decision. Nevertheless, H1 requires both domains and is not supported as a conjunction.
+Native Full scores 0.0185 versus Agentic's 0.0729: difference $-0.0543$, interval $[-0.0830,-0.0286]$. This supports the native H1 component; using 27 twenty-eight-day blocks gives the same decision, $[-0.0891,-0.0235]$. H1 nevertheless requires both domains and is not supported as a conjunction.
 
-For misleading synthetic reports, Full and the zero-term arm score 0.160773 and 0.160762, respectively. The paired difference is $+0.000011$. Its interval is $[-0.009154,0.009178]$, ruling out the registered 0.01 benefit of the proposed equation. The conclusion concerns this implemented term, coefficient and population; it is not a general impossibility result for annotation-aware acquisition.
+For misleading reports, Full and zero term score 0.160773 and 0.160762. Their difference, $+0.000011$ with interval $[-0.009154,0.009178]$, rules out the equation's registered 0.01 benefit. This concerns the tested term, coefficient and population, not all annotation-aware acquisition.
 
 The +0.02 protection margin is supported for irrelevant and misleading reports. It remains inconclusive for genuine process changes: the paired difference is $+0.0075$ with interval $[-0.0167,0.0292]$, from 240 report-condition episodes sharing eighty latent-world clusters. The overall protection conjunction is consequently not established.
 
@@ -16,16 +16,16 @@ The +0.02 protection margin is supported for irrelevant and misleading reports. 
 \end{figure}
 
 \subsection{What the comparison arms establish}
-The complete nine-arm results (supplement) prevent the successful native comparison from standing in for universal superiority. Automatic also performs well on native replay, scoring 0.0222. Full's difference from Automatic is only $-0.0037$; the secondary one-sided sign-randomization test has Holm-adjusted $p=0.246$. Full's native advantages over Agentic, Autonomous and Display each have adjusted $p=0.0016$. These results are consistent with useful report-derived inference under numerical control, without establishing a special advantage over automatic report insertion.
+The complete nine-arm results are in the supplement. Native Automatic scores 0.0222; Full's difference is $-0.0037$, with secondary Holm-adjusted one-sided randomization $p=0.246$. Native advantages over Agentic, Autonomous and Display each have adjusted $p=0.0016$. These support useful report-derived inference under numerical control, without establishing superiority to automatic insertion.
 
-Descriptively, native positive-case Brier loss is 0.0894 for Full versus 0.3913 for Agentic, across 48 cases. On the 213 negative cases it is 0.0025 versus 0.0011. The overall gain thus accompanies lower prediction error on positive cases, with a smaller increase in negative-case error.
+On the 48 native positive cases, Full/Agentic Brier losses are 0.0894/0.3913; on 213 negatives, 0.0025/0.0011. Lower positive-case error accompanies a smaller increase in negative-case error.
 
-The native Full and zero-term arms have the same Brier estimate and a paired difference of zero. Pre-mission scores 0.0192 and List 0.0179. Neither the Full--Pre-mission nor Full--List paired interval excludes zero in either domain's all-condition comparison. Additional reviews and graph serialization thus do not demonstrate an advantage here. In synthetic evaluation, the lowest useful-report mean belongs to the lexical rule arm, 0.1280; the all-condition Full mean, 0.1657, also exceeds Autonomous's 0.1449 and Agentic's 0.1354. Richer generative intervention is not automatically better knowledge engineering.
+Native Full and zero term match; Pre-mission scores 0.0192 and List 0.0179. Neither Full--Pre-mission nor Full--List intervals exclude zero in either domain's all-condition comparison, so repeated reviews and graph serialization show no established advantage. Lexical has the lowest useful-synthetic mean, 0.1280. All-condition synthetic Full, 0.1657, exceeds Autonomous's 0.1449 and Agentic's 0.1354.
 
 \subsection{Collection choices and report interpretation}
 Removing the verification term while holding each saved Full history fixed changes 539 of 11,520 synthetic decisions. The actual Full and zero-term policies differ in 367 of 960 synthetic episode paths, including subsequent changes in annotations. Native scores change at 2523 of 3132 decisions, but the term changes no collection choice.
 
-A post-hoc path/timing audit finds that every arm in the main native cohort requests its two sources at epochs 0 and 1, before the first follow-up review. Full matches every numerical controller's complete collection path in all 261 cases; Agentic differs in 77. Consequently, predictive differences among these numerical arms concern belief revision on the same acquisitions. The native result does not demonstrate improved scheduling or useful late re-orchestration.
+A post-hoc audit finds that all main native arms request two sources at epochs 0 and 1, before follow-up reviews. Full matches every numerical controller's path in all 261 cases; Agentic differs in 77. Numerical-arm differences therefore concern belief revision on common acquisitions, not improved scheduling or late re-orchestration.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{decision_curves.pdf}
@@ -33,9 +33,7 @@ A post-hoc path/timing audit finds that every arm in the main native cohort requ
 \label{fig:decision-trajectories}
 \end{figure}
 
-The synthetic template audit finds 2472 accepted positive-support Full proposals derived from the generic protocol, compared with 1338 for Automatic. These counts include repeated reviews. That passage asserts no particular mechanism, yet the agent can infer nominal operation from its instruction to assess maintenance claims cautiously. Exact citation validation accepts the passage without validating this inference. This concrete failure distinguishes trace reproducibility from semantic knowledge quality.
-
-The development network in Figure~\ref{fig:synthetic-network} illustrates the resulting inspection task: nominal and change claims coexist under different provenance groups. The diagram makes that conflict visible without resolving whether either interpretation is justified.
+The synthetic template audit counts 2472 accepted positive-support Full proposals from the generic protocol versus Automatic's 1338, including repeated reviews. The passage asserts no mechanism, yet can prompt a nominal-operation claim. Exact citation accepts the passage without validating that inference. Figure~\ref{fig:synthetic-network} makes conflicting nominal/change claims visible without resolving their justification.
 
 \subsection{Registered component controls}
 Holding reliability fixed raises paired Brier loss by 0.0151 in synthetic evaluation and 0.0054 in native replay, with unadjusted intervals $[0.0071,0.0240]$ and $[0.0028,0.0084]$. Removing expiry reduces synthetic loss by 0.0050, chiefly on useful reports. Fixed windows, provenance-group removal and removal of the extra influence cap have zero or negligible mean effects on their registered nested cohorts. These descriptive comparisons distinguish the useful reliability adaptation from the unconfirmed verification term; they do not establish that every protective component improves prediction.
