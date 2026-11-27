@@ -142,3 +142,14 @@ Case selection uses fixed development identifiers, never performance. The paper
 packager verifies these exports and requires at least four main-PDF figures.
 
 From `paper/`, `make` builds the anonymous PDF, `make named` builds the author version, and `make supplement` builds extended supporting material. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. `runtime/package_paper.py` requires complete registered-run coverage, matching protocol hashes, and passing source/audit/replay evidence before checking anonymous/named metadata and producing a named-source ZIP. Its compact manifest records evidence coverage, hashes and page counts. Compiled PDFs and ZIPs are excluded from Git. Submission and repository pushing remain with the author; see [delivery notes](docs/submission_notes.md).
+
+## Attention-focused manuscript revision
+
+The three science archives preserve their original source/PDF snapshots.
+A later editorial revision emphasizes operator attention and adds a future
+visual-clutter/fatigue validation design. It changes no numerical study result
+or frozen primary claim. The latest PDF and named source ZIP are under
+artifacts/submission; runtime/paper_attention_revision.json links their
+validation to the immutable science archive. Rebuild the current source ZIP
+for the current wording, rather than expecting its PDF hash to match the
+earlier PDF inside the third-stage science archive.

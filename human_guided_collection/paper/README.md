@@ -1,13 +1,17 @@
 # ICAISC 2027 manuscript
 
-The current paper is **Selective Structural Review for Human-Guided Collection
-Orchestration**. It presents cited executable dependency edits, downstream
+The current paper is **Selective Structural Review for Collection with Limited
+Operator Attention**. It presents cited executable dependency edits, downstream
 review-gain planning, a functional graph/list workbench and the third GPU study.
+The current framing treats review counts as a proxy for potential attention
+demands. Visual clutter, human workload and cognitive fatigue remain unmeasured.
+The supplement adds a proposed focused-display design and separate human
+validation requirements; no primary result has changed.
 Earlier experiments, failed hypotheses and complete controls remain in the
 supplement and their unchanged evidence archives.
 
 The anonymous and named main PDFs each have **13 LNCS pages and four figures**.
-The anonymous supplement has **41 pages**. Both main network diagrams have
+The anonymous supplement has **43 pages**. Both main network diagrams have
 **40 nodes and 58 typed links**, with JSON/GEXF exports. The official preference
 is around twelve pages, not a stated hard maximum.
 

@@ -1,10 +1,11 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Selective Structural Review for Human-Guided Collection Orchestration},
- pdfsubject={GPU study with generative analyst substitutes},
- pdfkeywords={Knowledge engineering, Human-computer interaction, Active sensing, Selective review}}
+\hypersetup{pdftitle={Selective Structural Review for Collection with Limited Operator Attention},
+ pdfsubject={Computational review-demand proxies with generative analyst substitutes},
+ pdfkeywords={Knowledge engineering, Human-computer interaction, Active sensing, Selective review, Operator attention}}
 \graphicspath{{../figures/}}
 \newcommand{\JS}{\operatorname{JS}}
 \newcommand{\clip}{\operatorname{clip}}
@@ -15,8 +16,8 @@
 \renewcommand{\textfraction}{0.06}
 \renewcommand{\floatpagefraction}{0.85}
 \begin{document}
-\title{Selective Structural Review for Human-Guided Collection Orchestration}
-\titlerunning{Selective Structural Review for Collection Orchestration}
+\title{Selective Structural Review for Collection with Limited Operator Attention}
+\titlerunning{Selective Review under Limited Operator Attention}
 \input{authors}
 \maketitle
 \begin{abstract}
@@ -25,11 +26,12 @@
 \end{abstract}
 
 \section{Introduction}
-A report may reveal that two apparently separate feeds copy the same measurement,
-or that a processing stage complements a binary indicator. Such knowledge can
-change which observation is worth acquiring even when it does not change the
-current target forecast. A useful human-in-the-loop system should support that
-structural intervention and decide when requesting it justifies its cost.
+An operator has limited attention for inspecting streams, reports and competing
+explanations. Reducing avoidable review could help limit workload and cognitive
+fatigue, but indiscriminate filtering can conceal important evidence. We study
+when to request a report interpretation, treating attention as a limited review
+budget. A report may reveal copied measurements or changed encoding, altering
+which observation is worth collecting without changing the current forecast.
 
 DARPA's Autonomous Metacognitive Collection Orchestration for Multi-Domain
 Intelligence topic motivates choices constrained by resources and decision
@@ -51,11 +53,10 @@ results and test a new, separately frozen objective: \emph{fewer reviews at
 noninferior forecast quality, with a nontrivial benefit over never reviewing}.
 
 The contribution is an executable report-to-dependency contract, a downstream
-structural-review gain that accounts for later collection, and a GPU evaluation
-with matched editor capabilities and explicit information boundaries. Generative
-agents substitute for report interpreters. A functioning human workbench
-demonstrates the intervention path; it does not establish human performance
-or a benefit from viewing a network rather than a list.
+review-gain equation, and a GPU evaluation of charged review requests as a proxy
+for potential attention demands. Generative agents substitute for interpreters.
+The full graph/list workbench demonstrates cited intervention; actual visual
+clutter, human workload and fatigue are not measured.
 
 \section{Related Work and Methodological Inheritance}
 Mantzaris et al.~\cite{mantzaris2019adaptive} form monitoring networks from event
@@ -67,6 +68,12 @@ ledger. The short snapshot experiment supplies only a small event overlay:
 it does not test the advantage of adaptive window selection. Longer streaming
 experiments are retained in the supplement. Crucially, co-occurrence links and
 layout proximity never become unverified causal or independence assertions.
+
+Visual clutter can interfere with search~\cite{rosenholtz2007clutter}, and
+sustained demanding work can impair cognitive control~\cite{vanderlinden2003fatigue}.
+These motivate selective presentation without equating fewer items with less
+fatigue. Attention management also trades interruption against continued
+awareness~\cite{iqbal2010notifications}.
 
 Mixed-initiative interaction~\cite{horvitz1999mixedinitiative} and semantic
 interaction~\cite{endert2012semantic} connect human actions to analytic models.
@@ -97,7 +104,8 @@ one B acquisition. Candidate graph components remain uncertain; a citation is
 not ground truth. Original features, source channels, observations, edit
 operators, reports, actions and resource constraints have distinct types.
 The fixed development context was selected before evaluating losses.
-All nodes and typed links are retained in JSON/GEXF.}
+All nodes and typed links are retained in JSON/GEXF. This full audit view
+is not a demonstration of reduced visual clutter.}
 \label{fig:repair-synthetic}
 \end{figure}
 
@@ -126,7 +134,7 @@ human-performance result.}
 \input{repair_design}
 \section{Results}
 \input{repair_results}
-\section{Discussion and Limitations}
+\section{Operator Attention and Limitations}
 \input{repair_discussion}
 \section{Conclusion}
 \input{repair_conclusion}

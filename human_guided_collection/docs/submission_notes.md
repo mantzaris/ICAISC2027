@@ -9,7 +9,7 @@ ICAISC requests an anonymous PDF and non-anonymous source files, prefers
 around twelve pages and lists December 22, 2026 for submission.
 [Official instructions, checked November 27, 2026](https://icaisc.eu/#submission).
 The current main versions have 13 pages and four figures; the supplement has
-41 pages. Both main networks have 40 nodes and 58 typed links.
+43 pages. Both main networks have 40 nodes and 58 typed links.
 The package records exact counts, checksums and author metadata.
 
 The manuscript's AI declaration covers Codex assistance with method, code,
@@ -35,3 +35,10 @@ locks, replay/audit/raw reconstruction/interface evidence, figure hashes,
 author metadata and clean LaTeX output. A separate third reproduction archive
 then records the final package without changing either earlier archive.
 These operations perform no submission, publication or push.
+
+The attention-focused revision changes motivation and interpretation, not the
+frozen analyses. It uses cognitive fatigue as a research goal, without claiming
+that fewer agent reviews measure human fatigue. The focused visual interface
+and participant validation are proposed future work. The full science archive
+retains its earlier paper snapshot; the current manuscript bundle is separately
+versioned. See [attention scope](attention_focus.md).

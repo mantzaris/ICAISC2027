@@ -248,3 +248,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - The third archive is 72,877,637 bytes and retains 1,372,657,590 uncompressed evidence bytes. All 804 evidence files pass full per-member checks locally and remotely; archive SHA-256 matches. The original two archive hashes are unchanged.
 - All owned study/GPU processes have stopped; the Pod itself is retained. Original execution window was not reset. Completion is within 28 hours and is recorded in repair/session.json.
 - Compact sources, figures and evidence are committed on main. Full traces, data, models, compiled manuscript PDFs and archives remain ignored. Nothing was pushed or submitted.
+
+## Checkpoint 27 — operator-attention framing
+
+- Following the user request, revised the title, abstract, introduction, discussion and conclusion around limited operator attention and avoidable review demands. Cognitive fatigue is a motivating hypothesis, not an observed outcome.
+- Added verified primary literature on visual clutter, subjective workload, fatigue and notification self-checking. The proposed visual-selection/participant evaluation separates display exposure, workload and fatigue, and retains critical-cue detection and decision quality.
+- Defined spurious material carefully: low predicted review value is not proof of falsehood or irrelevance; conflicting evidence must remain inspectable. A focused display is proposed future work, not a new evaluated interface.
+- No scientific source, frozen comparison, held-out result or completed archive changed. The joint primary claim remains unsupported. Current manuscript packaging is being validated separately from the archived earlier paper.

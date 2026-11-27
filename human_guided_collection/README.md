@@ -1,7 +1,11 @@
 # Selective structural review for human-guided collection
 
-The current ICAISC 2027 manuscript studies **when report review is worth the
-collection time it consumes**. Cited annotations change candidate measurement
+The current ICAISC 2027 manuscript focuses on **allocating limited operator
+attention through selective report review**. Cognitive fatigue and visual
+distraction motivate the work; the measured outcome remains charged review
+requests. Lower visual clutter, workload and fatigue have not been demonstrated.
+The [attention-focused revision and future validation plan](docs/attention_focus.md)
+distinguishes these outcomes without changing the completed primary claim. Cited annotations change candidate measurement
 dependencies; a new downstream review-gain equation accounts for later sensing.
 A linked network/list workbench lets an operator inspect, preview and commit
 those edits, override acquisition, and export a reproducible decision trace.
@@ -35,7 +39,7 @@ development selection nor native snapshots.
 
 The anonymous main paper has **13 LNCS pages and four figures**, including
 two networks with **40 nodes and 58 typed links each**. The named version also
-has 13 pages; the supplement has 41. The workbench passes fifteen scripted
+has 13 pages; the supplement has 43. The workbench passes fifteen scripted
 browser checks. These establish functionality, not human usability or a
 graph-over-list benefit. [Launch and reproduction guide](repair/REPRODUCE.md).
 
@@ -65,7 +69,9 @@ The [third archive](artifacts/repair_exact_reproduction.tar.gz) is **72.9 MB**.
 All 804 evidence files passed checks on both machines against the
 [manifest](repair/artifact_inventory.json); its archive SHA-256 is identical
 on both copies. It retains raw bytes, editor outputs, full trajectories and
-the paper snapshot. [Local verification](repair/results/archive_verification_local.json). Weights and environments are excluded. See the
+the paper snapshot before the attention-focused editorial revision. The
+current PDF/source bundle and its revision record are separate from that immutable
+science archive. [Local verification](repair/results/archive_verification_local.json). Weights and environments are excluded. See the
 [parent reproduction guide](REPRODUCE.md) and [third-stage guide](repair/REPRODUCE.md).
 
 The method builds on [Mantzaris et al. (2019)](https://link.springer.com/article/10.1186/s40537-019-0187-2):
