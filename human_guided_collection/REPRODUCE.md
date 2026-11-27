@@ -68,12 +68,16 @@ The runtime session file contains the user-authorized execution deadline. A late
 
 Deterministic replay and analysis can run after the original deadline because they consume saved artifacts. Fresh generative execution checks the active authorized session window. The original queue additionally retains its original deadline; a later authorized regeneration can invoke each recorded `study.run` configuration under its separately documented session instead of treating the archived queue's deadline as a new authorization.
 
-Fresh generation also needs a separate working copy with empty `runs/` and
-generation-output cache directories; otherwise completed episodes and identical
-requests are deliberately reused. Preserve the original archive, record the new
-hardware and execution window, and distinguish those new outputs from the
-original study. The model-download scripts create new local snapshot-path files
-without changing the pinned model manifests.
+Fresh evaluation generation needs a separate working copy with empty evaluation
+run folders and generation-output caches; otherwise completed episodes and
+identical requests are deliberately reused. Preserve the original calibration
+inputs and development traces if using the frozen selection and publication
+demonstrations. Remove copied evaluation results and queue/audit/replay/package
+completion metadata in that new working copy, then rerun analysis and validation
+against its new outputs. Original pass markers certify only the original records.
+Preserve the original archive, record the new hardware and execution window, and
+distinguish those new outputs from the original study. The model-download scripts
+create new local snapshot-path files without changing the pinned model manifests.
 
 ## Frozen execution and analysis
 
@@ -90,6 +94,12 @@ On the execution machine, `python3 runtime/status.py` reads completion markers,
 current batch checkpoints, remaining authorized time and the latest device sample.
 Add `--watch` for a read-only status line every 55 seconds. It does not inspect
 performance outcomes, modify the protocol, or launch computation.
+
+In a source checkout without bulk rollouts, the same status command reads retained
+queue and analysis/replay evidence. It labels that source and its timestamp;
+an intermediate rollout total excludes later batches not yet represented in the
+downloaded analysis. Completion metadata does not imply that the full records have
+been unpacked locally.
 
 The runner rejects changed scientific code, resources or unregistered evaluation arguments. Each completed batch is saved atomically. A restarted run skips intact completed episodes and refuses to mix changed configurations. Logical generation requests and newly generated tokens are distinct: identical complete prompts, schemas, parameters and seeds reuse the exact same output.
 

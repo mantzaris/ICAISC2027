@@ -32,6 +32,21 @@ def status():
         elif (folder / "configuration.json").exists():
             saved += checkpoint.get("completed", 0)
             active.append({"run": tag, **checkpoint})
+    local_records = bool(complete or active)
+    counts_source = "local run markers and batch checkpoints"
+    evidence_utc = None
+    if not local_records:
+        # A source checkout deliberately omits bulk rollouts. Retained execution
+        # evidence can still report the original study's status without implying
+        # that those records are available here for numerical replay.
+        queue = (read(ROOT / "runtime/evaluation_queue_complete.json")
+                 or read(ROOT / "runtime/evaluation_queue_checkpoint.json", {}))
+        complete = [tag for tag in queue.get("runs", queue.get("completed", [])) if tag in tags]
+        snapshot = (read(ROOT / "results/replay_all.json")
+                    or read(ROOT / "results/secondary_analysis.json", {}))
+        saved = snapshot.get("episodes", snapshot.get("completed_episodes"))
+        evidence_utc = snapshot.get("completed_utc", snapshot.get("analyzed_utc"))
+        counts_source = "retained compact evidence; rollout count excludes any later unanalysed batches"
     stage = "generation" if active else "awaiting generation or remote-only records"
     replay = read(ROOT / "runtime/replay_queue_checkpoint.json")
     postprocess = read(ROOT / "runtime/postprocess_checkpoint.json")
@@ -44,7 +59,11 @@ def status():
     result = {"utc": current.isoformat(), "stage": stage,
               "remaining_authorized_hours": round((deadline - current).total_seconds() / 3600, 2),
               "completed_runs": len(complete), "registered_runs": len(tags),
-              "saved_rollouts": saved, "active": active}
+              "saved_rollouts": saved, "active": active,
+              "local_run_records_available": local_records,
+              "record_counts_source": counts_source}
+    if evidence_utc:
+        result["rollout_count_evidence_utc"] = evidence_utc
     if replay:
         result["replayed_runs"] = len(replay["completed"])
     if postprocess:
