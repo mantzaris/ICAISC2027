@@ -1,0 +1,71 @@
+{
+  "completed_utc": "2026-11-27T17:19:02.602744+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "runs": {
+    "repair_primary": {
+      "editor": "generative",
+      "model": "primary",
+      "actual_report_truth": 0.9,
+      "methods": [
+        "closed_graph",
+        "sensor_mixture",
+        "all_review",
+        "fixed_one",
+        "entropy_review",
+        "myopic_review",
+        "independent_edit",
+        "selective_value",
+        "structural_oracle"
+      ]
+    },
+    "repair_secondary": {
+      "editor": "generative",
+      "model": "secondary",
+      "actual_report_truth": 0.9,
+      "methods": [
+        "closed_graph",
+        "sensor_mixture",
+        "all_review",
+        "fixed_one",
+        "entropy_review",
+        "myopic_review",
+        "independent_edit",
+        "selective_value"
+      ]
+    },
+    "repair_exact_text": {
+      "editor": "exact_text",
+      "model": "primary",
+      "actual_report_truth": 0.9,
+      "methods": [
+        "sensor_mixture",
+        "all_review",
+        "selective_value"
+      ]
+    },
+    "repair_deception_stress": {
+      "editor": "exact_text",
+      "model": "primary",
+      "actual_report_truth": 0.55,
+      "methods": [
+        "sensor_mixture",
+        "all_review",
+        "selective_value"
+      ]
+    }
+  },
+  "evidence": {
+    "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+    "registered_runs": 4,
+    "audited_and_replayed_rollouts": 220984,
+    "audited_and_replayed_decisions": 883936,
+    "maximum_replay_error": 0.0,
+    "public_editor_inputs": 38432,
+    "fresh_nli_pairs": 4,
+    "native_reconstructed_snapshots": 354,
+    "primary_targets_supported": 4,
+    "primary_joint_supported": false
+  },
+  "pass_integrity": true,
+  "primary_joint_supported": false
+}

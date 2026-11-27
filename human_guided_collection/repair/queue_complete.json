@@ -1,0 +1,10 @@
+{
+  "completed_utc": "2026-11-27T16:59:11.707825+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "runs": [
+    "repair_primary",
+    "repair_secondary",
+    "repair_exact_text",
+    "repair_deception_stress"
+  ]
+}

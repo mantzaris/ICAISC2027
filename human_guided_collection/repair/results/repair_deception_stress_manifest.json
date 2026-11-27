@@ -1,0 +1,471 @@
+{
+  "tag": "repair_deception_stress",
+  "completed_utc": "2026-11-27T16:59:11.678948+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "cases": 9608,
+  "rollouts": 28824,
+  "methods": [
+    "sensor_mixture",
+    "all_review",
+    "selective_value"
+  ],
+  "seconds": 47.344271421432495,
+  "chunks": [
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000000.json",
+      "sha256": "89748c4679a29bfae3ac6934e3114cec2df5c8d5805666be69490e5b196f03f7",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000128.json",
+      "sha256": "acbbd6a63b81c2dcd851f8376d3f74e4ac74bc396277921ee1685754e10f92b4",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000256.json",
+      "sha256": "c120c6bf0b7a0a71418bf12e11fc4188a07d273c039397600706b9ea8e831f69",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000384.json",
+      "sha256": "ffcf4d4292712b142907d9a84a8110a68bebb0260fae012dd82c1090289a0cf6",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000512.json",
+      "sha256": "e2cf950d6508d35aa481894d5e9cf24355c8fec2bd10a86e80261a475544475a",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000640.json",
+      "sha256": "cd8f9a32c922610721df4e72c78ebbcf588ed72cdb39d6b60ee9b01f4a406fdc",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000768.json",
+      "sha256": "04b6cdbff8b644aedc89bc9be941791518e79f5aaaba867fdc8c19de31928fbd",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_000896.json",
+      "sha256": "0fa33bfea519ea009f9c5b158dce4b9500258f4f88bf6851b4df0d7a6b7f692d",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001024.json",
+      "sha256": "150d9df10d71fc190991554ec216e8dabc36b8c4df27544ce1b4473821519768",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001152.json",
+      "sha256": "b37b97d4f3146a3413987d1d007aa39d5c31a106a54a3e0e9c1f2cb571ff465b",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001280.json",
+      "sha256": "d2683d1a5fc90c5da79dd5dae2396d7ddbbc76c079d829446aeb080522a9488e",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001408.json",
+      "sha256": "f0f4cbb3fd6f22fe414bcf808431399ff11d7e5761b52da071de5b7ae236de4b",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001536.json",
+      "sha256": "7ea678d350ae411b212f39237a8200513765592008805d76c2512ed34ca6394f",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001664.json",
+      "sha256": "37dea467c840fcb9dd2775f3343a3ff0c52458d9009e450a4dde400046f32195",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001792.json",
+      "sha256": "b3dca2ffa678b3b3d20557d50861d0a634802b67f084e151407b1c6234cb8bed",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_001920.json",
+      "sha256": "f7376541b5a5c6709f57dcb7e5d44de60a2af294bfd62b1ca723804ef68d4dfa",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002048.json",
+      "sha256": "300db464241902f47b8260372d175262c68d6fa20281540ab92cfc1cd70acde0",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002176.json",
+      "sha256": "f3335eebbce062bc8f1abcf142b27b5dc18f27230e8f10eb3dc7c0313375200b",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002304.json",
+      "sha256": "5fd7d3ee1d5b666b7cd0c832dd781b826f1f4b51bf09bda33d1178c382c67d8d",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002432.json",
+      "sha256": "f81c369ff430dd8e5e5103dd2b54fb2534ad5f6f8e4af5dafa74ab217d988018",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002560.json",
+      "sha256": "e8301e216ebd3f3167aed4a8d5a1f75ad258c33e53d4bbe5d74cce652a8474e7",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002688.json",
+      "sha256": "f131a6d3a1aa805997d2f69b6d50fc668e14d8c3a00358d5c8843e4b519d958e",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002816.json",
+      "sha256": "913f30e4e4bb94e55333a5475bd2696969563c4f2cc5a68e7cfcdc0acd7e6ee3",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_002944.json",
+      "sha256": "2eebdc99f50880af25b8c9f6dc4859ac665dcbd18946f1b4c3fd0f2397dabab3",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003072.json",
+      "sha256": "c730e5609e6337c086607b763a75c9dea3a180df888c0a0f332ba8f3f0c8d6b4",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003200.json",
+      "sha256": "0e20f244b04140914b3c6963d1272b2f5bd3dbfad5c400826c4c79fbcbdee091",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003328.json",
+      "sha256": "1edaa28b71c56c744e5f562d8fe145b487df494895d6068dd94d16927843dab2",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003456.json",
+      "sha256": "13bbe6cee5638bbc38278e3912a68cbf01befec1a8f93461ed8e3b31991219f5",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003584.json",
+      "sha256": "02d36a1ae29fd519e1655673bdc7de7f939babff512fe45707417c99c4bf0368",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003712.json",
+      "sha256": "48f8bb7c2ace26ceed5052cb1ffee8d8d88c8d7800822fb77f09c8b2e96941aa",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003840.json",
+      "sha256": "9fc8f465c808cf2e0acb1fa67c0b7027237787a01e8656fcc3388a525bd3b581",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_003968.json",
+      "sha256": "bbdadab6f2b60a020d319dd1326ca00f6a34151d469798e91c3a1e472cab6e65",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004096.json",
+      "sha256": "15f596f8b5c9979f292d17498fcba71a24ad9fbdcad6c2388c4ea52da70e23d5",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004224.json",
+      "sha256": "0329dc05b7a08522866ee2fd41b5b14444f2d7df8a41dc2b03b23d695e12f992",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004352.json",
+      "sha256": "a8f95ea9fb2655d969ef8e59096f1dafe67fe4e29d64a182c8b0bea6c732cde5",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004480.json",
+      "sha256": "bee208530e6adc5f0dafd47d126fffb4f165bba67384006e37e55d57227c745d",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004608.json",
+      "sha256": "675cb237cc8340854259a25373046121ab497bf096f931ce3cc113a676f5f5d3",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004736.json",
+      "sha256": "b2269b671517422cfc7684bc5c8fd70331136ea5ac7bf2e4764273d67cf49aae",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004864.json",
+      "sha256": "b7e36afab5f0a5b409ee7cff21368852c0ce62b97e52e1ae799707d2d648d48b",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_004992.json",
+      "sha256": "5c7f2886908b54df011dfd15c80e37b8f5a61f0ecb57e1dc363c02e167800538",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005120.json",
+      "sha256": "0ff897011f55bce19c4d0d28751cc86750b604edd34bcf101a47e7a7919652dc",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005248.json",
+      "sha256": "14b3d27608c036cec40f7de505fb228cd4e9f3d016a6ce3e53ad1f19881f943e",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005376.json",
+      "sha256": "8bd27301a5201ab8b56351c142c901221daf4bb6adafbc60ac132e8a89186eb2",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005504.json",
+      "sha256": "ef2bf2e278e7490db549f3017cddb3e249c0069bcf48e7d7c3d9e67cecf2d939",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005632.json",
+      "sha256": "34bcd97155fa355c10c64f44a78a42f31a9fbe68caec17e6f6d280a3b30c8482",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005760.json",
+      "sha256": "5bcb9a7c387187835058fc52a038c1d3f541fdc7ffb622b2fe65cd5153decfe5",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_005888.json",
+      "sha256": "0799c9fe0026b54efe18e92732fc16ce756ad36b3c10507574fc5468da0cda36",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006016.json",
+      "sha256": "4d2d45c0e21418dfd84fa1b9bd1c870e400f6869f67a4b1a13777b81618d02ec",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006144.json",
+      "sha256": "a7de04fb700297a5dfae486b7eaf0e26b81a1ced1d01464c7d0b4758e884fe64",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006272.json",
+      "sha256": "7fcb12fee419db8ec0540550b3a1813c50f694a217d680c078ab9bb156dabf9a",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006400.json",
+      "sha256": "70f7e9c230a72c5eb690eaac7788f4f397e7632f54c67b559c378179e1a14321",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006528.json",
+      "sha256": "d41be9c71fd4853266a2780acc083d5ce1a3c9efa89f9acccbd40a08966bf84c",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006656.json",
+      "sha256": "7dd69712435b5a05582550bd2eff1291073f7409a891e8fa39bfde4917e93e2a",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006784.json",
+      "sha256": "36905f763f12847c917e7d3e4ae9f2228e8b650e5bde1771c3e4324905777659",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_006912.json",
+      "sha256": "9e6b204d68656c77d17dbf056118284cc07894af9548aed3a730ad7606d0305f",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007040.json",
+      "sha256": "1be7d7d76f1bd23d8c843177673a9dc965c4cce7c14f175fa309efeb63a22995",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007168.json",
+      "sha256": "2639a55671399f610baaebc4039514eb7fbc6c64e1845bb072971d6de1805e05",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007296.json",
+      "sha256": "603f8280a7f1470f9573e9d188b63ed5f056d52a7269aa8cd8c078f0f24b36cd",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007424.json",
+      "sha256": "8d5f87eded44ec32dd8441d0d22c71c9cbb68d0fd9ade51489495d41da16bbcf",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007552.json",
+      "sha256": "59d446d1aa235f461e9e7faf4819876fdab0912427e793fd860945dba06a9bd6",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007680.json",
+      "sha256": "43dc1303de4e1a266f8d32f786c22e45a6ea55821e70a93a5a0772f57b7b2fa9",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007808.json",
+      "sha256": "da0dbff7fa0af3ead04a97de14c457608ed75726b9793401921b2baa3a93f41c",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_007936.json",
+      "sha256": "cc75a28b95346886a475be8fef8553e9a073d061ee0b179ebb63fc38fc017c9a",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008064.json",
+      "sha256": "b67dd1195f9d74c8e587230d5b3c71b1283569b795411b559eba90fd01670c43",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008192.json",
+      "sha256": "0b8de74d351d971ebfab18fca4f0e9ed5a72344e7a78b2561e25606a5d1db8e2",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008320.json",
+      "sha256": "9062654c73a39e532c75997d47088fcacbe22f61f6b3c13e7cbfd74cfa89e71a",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008448.json",
+      "sha256": "72f5f594289c57bcc31adfa7b5e48421870f0f345600a9c49e09e93f74eed66b",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008576.json",
+      "sha256": "2ad3b410e6ca786e530107d88d506e30a28632cdeb8cdd1dc43d465ca3b11639",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008704.json",
+      "sha256": "c2c08e5550810e238546677d606d4bbd01f9e7c78c44d9747286f5599ae3c525",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008832.json",
+      "sha256": "c292b31df0b189dba2fafecef0411d82962ce7eb0f88fdcd7f847982480e95cd",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_008960.json",
+      "sha256": "100f8cc9a8dded1764d16e96914cec44e20ef2b483d1648e578fd8e72eee1188",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_009088.json",
+      "sha256": "5e0a69f3fb9b97e62b2864b394fe6eda7b6b68f8296f2354e775d1d8ecebf834",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_009216.json",
+      "sha256": "6d946eeecbd8697a1a2333d59c8e3b08b9231daf6a2c3f12e7f95f7c1f3d9a14",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_009344.json",
+      "sha256": "78f4345479848be561e487c37857e3cb990720e619f9366ce97f3216367817c9",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_009472.json",
+      "sha256": "15e459f7a55310cae7b796368b38f11756f4d0258a6b50fefef536ca95ee0ae7",
+      "cases": 128,
+      "rows": 384
+    },
+    {
+      "path": "runs/repair/repair_deception_stress/chunk_009600.json",
+      "sha256": "209c191a0abb33982fb905ef5e898b165dfe93db7e9bce55f625bfdf57214e09",
+      "cases": 8,
+      "rows": 24
+    }
+  ]
+}

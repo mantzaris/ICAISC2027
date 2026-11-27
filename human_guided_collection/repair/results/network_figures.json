@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-27T17:19:57.697990+00:00",
+  "figures": {
+    "synthetic": {
+      "node_count": 40,
+      "edge_count": 58,
+      "development_only": true,
+      "scenario_id": "583a0efe8557",
+      "actions": [
+        5,
+        1
+      ],
+      "artifacts": {
+        "figures/network_repair_synthetic.pdf": "e59d2edc74dacda88a90b2bd323712df0ed34b291ba698313ea2ec05de3954f8",
+        "figures/network_repair_synthetic.gexf": "d2749b987da8f1b1c0aae8b6179b0f391aac9433e3df065d6ebb000656cd9108",
+        "repair/results/network_synthetic.json": "a6fd576e294f43a339a2f976f988aabd0af616027a2f4b4e8af73ca4971557e2"
+      }
+    },
+    "native": {
+      "node_count": 40,
+      "edge_count": 58,
+      "development_only": true,
+      "scenario_id": "8dcb02c02bf3",
+      "actions": [
+        5,
+        1
+      ],
+      "artifacts": {
+        "figures/network_repair_native.pdf": "0bb7850e7730fca0afc0509e662f679b2b09653050817494a5265aee41dcbc43",
+        "figures/network_repair_native.gexf": "867622c0bea67c4469c5a63e6d1326e266158858c6d1d83d835cf49a9336b206",
+        "repair/results/network_native.json": "66110169cfaf7745cf9704fa30d42a9b9bf350de37bde92de320d08a4b05faed"
+      }
+    }
+  },
+  "selection": "Development context index 0, fixed structure 1, review polarity then collect B. No target/loss selection.",
+  "renderer_sha256": "f53c9768ca846c4508dc20be0695d7d94d8e6f138217dc871cd6c871887b5cd0"
+}

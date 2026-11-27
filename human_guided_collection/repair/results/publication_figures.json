@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-27T17:19:58.673091+00:00",
+  "script_sha256": "f53c9768ca846c4508dc20be0695d7d94d8e6f138217dc871cd6c871887b5cd0",
+  "source_artifacts": {
+    "repair/results/final.json": "2801459c77cc1d0830f81c6515f5bf073edb5d1aff79a0cda72a754ade1f6640",
+    "repair/results/interface_validation.json": "0427d3dd6ddecadb50ee4f549861698921e23979001a5aca85133887094e3a40",
+    "repair/results/network_figures.json": "4272fbbc12ede5d9dec40b0a62fa1afa4a8d61d0ee0df2284484ccfa6cf2b261"
+  },
+  "artifacts": {
+    "figures/network_repair_synthetic.pdf": "e59d2edc74dacda88a90b2bd323712df0ed34b291ba698313ea2ec05de3954f8",
+    "figures/network_repair_native.pdf": "0bb7850e7730fca0afc0509e662f679b2b09653050817494a5265aee41dcbc43",
+    "figures/repair_workbench.pdf": "634296c2b2fd9319b739ec105242e6af7a4f19f44515b03b8005c899885a6038",
+    "figures/repair_primary.pdf": "5c43b5b26cb5e46ec8fa8887141ee678179e9f79f62607e7cbf042cb8e3fa406",
+    "paper/repair_losses_table.tex": "fe4433a685fa516895200d0e2fe42eedba9746564632553ce91ed071a78dc9f1",
+    "paper/repair_claims_table.tex": "fa0d4db26554c28fa6ef6c699119c0a40a7d311a91ef9f721ebb82e805669def",
+    "paper/repair_secondary_table.tex": "6590aa983a6037d1ea2a6b2a3f9af87df57c239c543d28eba85816801e4a72cc",
+    "paper/repair_controls_table.tex": "61967cb8db658b0ff232ee0190bff4ae69fc5b84103f0a0b0ac231d67e8fcfb6",
+    "paper/repair_subgroups_table.tex": "1f510094032b8f78fc2f89c22ee71e16038adb7bfb3ef183b4289946560120bc"
+  }
+}

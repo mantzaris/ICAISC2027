@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-11-27T16:18:33.129658+00:00",
-  "split": "development",
+  "updated_utc": "2026-11-27T16:49:15.034469+00:00",
+  "split": "evaluation",
   "model": "secondary",
-  "done": 1048,
-  "total": 1048,
-  "fresh_calls": 1048,
-  "fresh_tokens": 38297,
-  "seconds": 18.414668083190918
+  "done": 19216,
+  "total": 19216,
+  "fresh_calls": 19216,
+  "fresh_tokens": 719016,
+  "seconds": 471.86909556388855
 }

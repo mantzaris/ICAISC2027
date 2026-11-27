@@ -76,9 +76,19 @@ assert evaluate("document.querySelectorAll('#network .node.selected').length===1
 checks.append("network and list share selection and expose typed connections")
 before=evaluate("state.probability")
 # Layout is a client-only operation and cannot mutate inference.
-evaluate("document.querySelector('#network .node').setAttribute('transform','translate(120,90)')")
+evaluate("document.getElementById('network').scrollIntoView({block:'center'});window.dragEvents=[];for(const type of ['pointerdown','pointermove','pointerup'])document.getElementById('network').addEventListener(type,e=>window.dragEvents.push({type,target:e.target.tagName,node:e.target.closest('.node')?.dataset.node}),true)")
+position=evaluate("(()=>{for(const n of document.querySelectorAll('#network .node')){const r=n.querySelector('circle').getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(document.elementFromPoint(x,y)?.closest('.node')===n){window.dragNode=n;return {x,y};}}return null;})()")
+assert position is not None
+transform=evaluate("window.dragNode.getAttribute('transform')")
+call("Input.dispatchMouseEvent",dict(type="mouseMoved",**position))
+call("Input.dispatchMouseEvent",dict(type="mousePressed",button="left",buttons=1,clickCount=1,**position))
+call("Input.dispatchMouseEvent",dict(type="mouseMoved",buttons=1,x=position["x"]+70,y=position["y"]+20))
+call("Input.dispatchMouseEvent",dict(type="mouseReleased",button="left",clickCount=1,x=position["x"]+70,y=position["y"]+20))
+assert evaluate("window.dragNode.getAttribute('transform')")!=transform, evaluate("window.dragEvents")
 assert evaluate("state.probability")==before
 checks.append("layout changes leave the numerical forecast unchanged")
+evaluate("renderGraph();select('claim_preview')")
+evaluate("window.scrollTo(0,0)")
 assert evaluate("document.documentElement.scrollWidth<=window.innerWidth")
 call("Page.captureScreenshot",dict(format="png"))
 shot=call("Page.captureScreenshot",dict(format="png",captureBeyondViewport=True,clip=dict(x=0,y=0,width=1500,height=1700,scale=1)))

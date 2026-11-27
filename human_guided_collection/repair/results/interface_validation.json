@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-27T16:39:39.617345+00:00",
+  "checked_utc": "2026-11-27T17:08:31.513918+00:00",
   "checks": [
     "36-node network and six scored actions; unread text withheld",
     "public export excludes target, actual structure and unread responses",
@@ -18,13 +18,13 @@
     "no JavaScript exceptions"
   ],
   "source_hashes": {
-    "repair/workbench.py": "3e79b262286a25172c7a235677034df8166fe2a7b5286e212774f0a6fa9a9c04",
-    "repair/network.py": "339bf0e3cd7733988b1a4a57574707200be8d6659f890b769b1ba4e10a6c5fc4",
+    "repair/workbench.py": "1d213c348dc1211c0e21af2ee5c8896c03296d9cd35777eaee37a77a6e4c77f8",
+    "repair/network.py": "619069a1f3083abcc9c7dd93f8255cd3eda89045c93c4fbd93249056aa8ad6e6",
     "repair/server.py": "17aaefc0f147e8863e032e8d144fad4f41b028c1e638de38a5ced6a3eb275400",
-    "repair/interface_check.py": "354d3bc12a856a789e845d88b81517233bc2992a8266b09d0eed13c13498fd7d",
-    "repair/interface/index.html": "024ac30fd3d5d64d3075dc0fa211c6674ad801eb69ddde3195ea6b29c4646999",
+    "repair/interface_check.py": "e36a662ba7bbc7763344029563f0185298d98d958f928d4cefd122a10ccfc043",
+    "repair/interface/index.html": "53e6d7f04f92de514aca8914f9cc663483e1bfed41b3c74eae5f32dcc8a47863",
     "repair/interface/style.css": "ac51e880be658d83de568821c9efa72a0a1c6a76c37569a36611455a4dbee384",
-    "repair/interface/app.js": "d85d71c063c3a29dbef8fa9157ed6b0c74e1f7d75472bc9d612d371721450a38"
+    "repair/interface/app.js": "a712b172e3c6f174c2815f1f27633238a54d0871f02f7c038b4a8a3e09a3b10f"
   },
   "preview": {
     "domain": "synthetic",
@@ -37,7 +37,7 @@
     "remaining_sensors": 3,
     "reviews": 1,
     "probability": 0.7444863857949409,
-    "before_probability": 0.744486385794941,
+    "before_probability": 0.7444863857949409,
     "model_posterior": [
       0.05079339846233885,
       0.4492066015376612,
@@ -57,23 +57,23 @@
         "feasible": true,
         "loss": 0.13906234073132018,
         "why": "Higher expected loss than the recommended action",
-        "before_loss": 0.14399367767078872
+        "before_loss": 0.15936015542932963
       },
       {
         "id": 1,
         "label": "Collect B",
         "feasible": true,
         "loss": 0.13617362404862593,
-        "why": "Higher expected loss than the recommended action",
-        "before_loss": 0.14621683477748593
+        "why": "Equivalent loss at numerical precision",
+        "before_loss": 0.16557960338288225
       },
       {
         "id": 2,
         "label": "Collect C",
         "feasible": true,
         "loss": 0.13617362404862593,
-        "why": "Higher expected loss than the recommended action",
-        "before_loss": 0.14391471608512063
+        "why": "Equivalent loss at numerical precision",
+        "before_loss": 0.15936015542932963
       },
       {
         "id": 3,
@@ -81,7 +81,7 @@
         "feasible": true,
         "loss": 0.1361736240486259,
         "why": "Lowest expected continuation loss",
-        "before_loss": 0.14421459173621926
+        "before_loss": 0.15936015542932963
       },
       {
         "id": 4,
@@ -89,7 +89,7 @@
         "feasible": true,
         "loss": 0.14232224861646006,
         "why": "Higher expected loss than the recommended action",
-        "before_loss": 0.14426161404596544
+        "before_loss": 0.17561290783772737
       },
       {
         "id": 5,
@@ -97,7 +97,7 @@
         "feasible": false,
         "loss": 0.282863740019745,
         "why": "Already acquired/reviewed",
-        "before_loss": 0.1462050125658265
+        "before_loss": 71.6649501115988
       }
     ],
     "recommended": 3,
@@ -133,6 +133,7 @@
       "semantic_authority": "human_attestation",
       "output": 1
     },
+    "preview_baseline": "Abstention after the same charged review tick",
     "annotation_choices": [
       "preserve_bits",
       "complement_bits",

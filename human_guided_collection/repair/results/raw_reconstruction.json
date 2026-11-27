@@ -1,0 +1,9 @@
+{
+  "completed_utc": "2026-11-27T17:06:26.388218+00:00",
+  "raw_files": 36,
+  "cases": 354,
+  "tensor_checks": 708,
+  "metadata_checks": 2478,
+  "maximum_error": 0.0,
+  "pass": true
+}

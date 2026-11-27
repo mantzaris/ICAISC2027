@@ -1,0 +1,3542 @@
+{
+  "completed_utc": "2026-11-27T16:59:29.330622+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "primary": [
+    {
+      "id": "synthetic_quality",
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "brier",
+      "threshold": 0.005,
+      "direction": "less",
+      "interval": {
+        "mean": -0.002107124712741549,
+        "lower": -0.005246911387367896,
+        "upper": 0.0010365033061001385,
+        "confidence": 0.99,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "supported"
+    },
+    {
+      "id": "synthetic_review_reduction",
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "review_reduction",
+      "threshold": 0.3,
+      "direction": "greater",
+      "interval": {
+        "mean": 0.57305908203125,
+        "lower": 0.54583740234375,
+        "upper": 0.5999755859375,
+        "confidence": 0.99,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "supported"
+    },
+    {
+      "id": "semi_native_quality",
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "brier",
+      "threshold": 0.005,
+      "direction": "less",
+      "interval": {
+        "mean": -0.004001707237418665,
+        "lower": -0.009320578226167426,
+        "upper": 0.0010172014740451733,
+        "confidence": 0.99,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "supported"
+    },
+    {
+      "id": "semi_native_review_reduction",
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "review_reduction",
+      "threshold": 0.3,
+      "direction": "greater",
+      "interval": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "confidence": 0.99,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "supported"
+    },
+    {
+      "id": "synthetic_changed_benefit",
+      "domain": "synthetic",
+      "reference": "sensor_mixture",
+      "metric": "brier",
+      "changed_only": true,
+      "threshold": -0.005,
+      "direction": "less",
+      "interval": {
+        "mean": 0.0007125818962615992,
+        "lower": -0.004314066207713553,
+        "upper": 0.005751707460743786,
+        "confidence": 0.99,
+        "episodes": 6144,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "target_ruled_out"
+    }
+  ],
+  "joint_primary_supported": false,
+  "secondary": [
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "closed_graph",
+      "interval": {
+        "mean": -0.16133828433134503,
+        "lower": -0.1680492713419382,
+        "upper": -0.1547246231164685,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.001399929984472692,
+      "significant": true
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "sensor_mixture",
+      "interval": {
+        "mean": -0.008777604688541555,
+        "lower": -0.012693691944753446,
+        "upper": -0.004857766400859614,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.001399929984472692,
+      "significant": true
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "all_review",
+      "interval": {
+        "mean": -0.002107124712741549,
+        "lower": -0.004489370802216481,
+        "upper": 0.0003130278276987227,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.0423978790640831,
+      "p_holm": 0.5087745487689972,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "interval": {
+        "mean": 0.000514642818738091,
+        "lower": -0.0016190604826592536,
+        "upper": 0.0026246997317601033,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.6856657266616821,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "interval": {
+        "mean": -0.0026685952251893318,
+        "lower": -0.005014698704758818,
+        "upper": -0.0003124990684123254,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.012849356979131699,
+      "p_holm": 0.25698713958263397,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "myopic_review",
+      "interval": {
+        "mean": -0.008777604688541555,
+        "lower": -0.012693691944753446,
+        "upper": -0.004857766400859614,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.001399929984472692,
+      "significant": true
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "synthetic",
+      "reference": "independent_edit",
+      "interval": {
+        "mean": -0.0039725384192374116,
+        "lower": -0.006772816049139895,
+        "upper": -0.0011910672070608202,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.0023998799733817577,
+      "p_holm": 0.05279735941439867,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "closed_graph",
+      "interval": {
+        "mean": -0.0027436631546534046,
+        "lower": -0.005382727061752158,
+        "upper": 2.45750024234669e-05,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.028048597276210785,
+      "p_holm": 0.41757911443710327,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "sensor_mixture",
+      "interval": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "all_review",
+      "interval": {
+        "mean": -0.004001707237418665,
+        "lower": -0.008001488399663291,
+        "upper": -0.0001225690968217357,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.026098694652318954,
+      "p_holm": 0.41757911443710327,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "interval": {
+        "mean": 0.00024913548720702905,
+        "lower": -0.0006520457811568445,
+        "upper": 0.001220410878644094,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.6903654932975769,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "interval": {
+        "mean": -0.0058046567566375565,
+        "lower": -0.011013811249200233,
+        "upper": -0.0007910759287977664,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.014499275013804436,
+      "p_holm": 0.26098695024847984,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "myopic_review",
+      "interval": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_primary",
+      "domain": "semi_native",
+      "reference": "independent_edit",
+      "interval": {
+        "mean": -0.0009232418550877212,
+        "lower": -0.003911121336515538,
+        "upper": 0.0018244136294833459,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.27898603677749634,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "closed_graph",
+      "interval": {
+        "mean": -0.16133828433134503,
+        "lower": -0.1680492713419382,
+        "upper": -0.1547246231164685,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.001399929984472692,
+      "significant": true
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "sensor_mixture",
+      "interval": {
+        "mean": -0.008777604688541555,
+        "lower": -0.012693691944753446,
+        "upper": -0.004857766400859614,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.001399929984472692,
+      "significant": true
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "all_review",
+      "interval": {
+        "mean": -0.002107124712741549,
+        "lower": -0.004489370802216481,
+        "upper": 0.0003130278276987227,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.0423978790640831,
+      "p_holm": 0.5087745487689972,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "interval": {
+        "mean": 0.000514642818738091,
+        "lower": -0.0016190604826592536,
+        "upper": 0.0026246997317601033,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.6856657266616821,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "interval": {
+        "mean": -0.0026685952251893318,
+        "lower": -0.005014698704758818,
+        "upper": -0.0003124990684123254,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.012849356979131699,
+      "p_holm": 0.25698713958263397,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "myopic_review",
+      "interval": {
+        "mean": -0.008777604688541555,
+        "lower": -0.012693691944753446,
+        "upper": -0.004857766400859614,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.001399929984472692,
+      "significant": true
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "reference": "independent_edit",
+      "interval": {
+        "mean": -0.0039725384192374116,
+        "lower": -0.006772816049139895,
+        "upper": -0.0011910672070608202,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.0023998799733817577,
+      "p_holm": 0.05279735941439867,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "closed_graph",
+      "interval": {
+        "mean": -0.0027436631546534046,
+        "lower": -0.005382727061752158,
+        "upper": 2.45750024234669e-05,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.028048597276210785,
+      "p_holm": 0.41757911443710327,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "sensor_mixture",
+      "interval": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "all_review",
+      "interval": {
+        "mean": -0.004001707237418665,
+        "lower": -0.008001488399663291,
+        "upper": -0.0001225690968217357,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.026098694652318954,
+      "p_holm": 0.41757911443710327,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "interval": {
+        "mean": 0.00024913548720702905,
+        "lower": -0.0006520457811568445,
+        "upper": 0.001220410878644094,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.6903654932975769,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "interval": {
+        "mean": -0.0058046567566375565,
+        "lower": -0.011013811249200233,
+        "upper": -0.0007910759287977664,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.014499275013804436,
+      "p_holm": 0.26098695024847984,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "myopic_review",
+      "interval": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "reference": "independent_edit",
+      "interval": {
+        "mean": -0.0009232418550877212,
+        "lower": -0.003911121336515538,
+        "upper": 0.0018244136294833459,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "p_one_sided": 0.27898603677749634,
+      "p_holm": 1.0,
+      "significant": false
+    }
+  ],
+  "secondary_family_size": 28,
+  "native_28day": [
+    {
+      "id": "semi_native_quality",
+      "interval": {
+        "mean": -0.004001707237418665,
+        "lower": -0.009569445724601415,
+        "upper": 0.0015172628526790987,
+        "confidence": 0.99,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "supported"
+    },
+    {
+      "id": "semi_native_review_reduction",
+      "interval": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "confidence": 0.99,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 8421
+      },
+      "classification": "supported"
+    }
+  ],
+  "summary": {
+    "repair_primary": {
+      "semi_native": {
+        "all_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.14224083856079034,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.9675141242937854
+        },
+        "closed_graph": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.1409827944780251,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 0.9265536723163842
+        },
+        "entropy_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.14404378808000923,
+          "reviews": 0.8559322033898306,
+          "sensors": 2.5819209039548023,
+          "ticks": 3.437853107344633,
+          "emissions": 0.9088983050847458
+        },
+        "fixed_one": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13798999583616461,
+          "reviews": 1.0,
+          "sensors": 3.0,
+          "ticks": 4.0,
+          "emissions": 1.0
+        },
+        "independent_edit": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.1391623731784594,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "myopic_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "selective_value": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "sensor_mixture": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "structural_oracle": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13826301656317982,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 0.9915254237288136
+        }
+      },
+      "synthetic": {
+        "all_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09983235438680582,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.5498046875
+        },
+        "closed_graph": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.25906351400540933,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 0.6767578125
+        },
+        "entropy_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10039382489925361,
+          "reviews": 1.4169921875,
+          "sensors": 2.2919921875,
+          "ticks": 3.708984375,
+          "emissions": 0.674072265625
+        },
+        "fixed_one": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09721058685532619,
+          "reviews": 1.0,
+          "sensors": 3.0,
+          "ticks": 4.0,
+          "emissions": 0.996337890625
+        },
+        "independent_edit": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.1016977680933017,
+          "reviews": 0.6656494140625,
+          "sensors": 2.8309326171875,
+          "ticks": 3.49658203125,
+          "emissions": 0.8248291015625
+        },
+        "myopic_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10650283436260582,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "selective_value": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09772522967406427,
+          "reviews": 0.8538818359375,
+          "sensors": 2.6041259765625,
+          "ticks": 3.4580078125,
+          "emissions": 0.8416748046875
+        },
+        "sensor_mixture": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10650283436260582,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "structural_oracle": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.06714083734479681,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 0.83837890625
+        }
+      }
+    },
+    "repair_secondary": {
+      "semi_native": {
+        "all_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.14224083856079034,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.9675141242937854
+        },
+        "closed_graph": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.1409827944780251,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 0.9265536723163842
+        },
+        "entropy_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.14404378808000923,
+          "reviews": 0.8559322033898306,
+          "sensors": 2.5819209039548023,
+          "ticks": 3.437853107344633,
+          "emissions": 0.9088983050847458
+        },
+        "fixed_one": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13798999583616461,
+          "reviews": 1.0,
+          "sensors": 3.0,
+          "ticks": 4.0,
+          "emissions": 1.0
+        },
+        "independent_edit": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.1391623731784594,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "myopic_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "selective_value": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "sensor_mixture": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        }
+      },
+      "synthetic": {
+        "all_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09983235438680582,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.5498046875
+        },
+        "closed_graph": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.25906351400540933,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 0.6767578125
+        },
+        "entropy_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10039382489925361,
+          "reviews": 1.4169921875,
+          "sensors": 2.2919921875,
+          "ticks": 3.708984375,
+          "emissions": 0.674072265625
+        },
+        "fixed_one": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09721058685532619,
+          "reviews": 1.0,
+          "sensors": 3.0,
+          "ticks": 4.0,
+          "emissions": 0.996337890625
+        },
+        "independent_edit": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.1016977680933017,
+          "reviews": 0.6656494140625,
+          "sensors": 2.8309326171875,
+          "ticks": 3.49658203125,
+          "emissions": 0.8248291015625
+        },
+        "myopic_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10650283436260582,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "selective_value": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09772522967406427,
+          "reviews": 0.8538818359375,
+          "sensors": 2.6041259765625,
+          "ticks": 3.4580078125,
+          "emissions": 0.8416748046875
+        },
+        "sensor_mixture": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10650283436260582,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        }
+      }
+    },
+    "repair_exact_text": {
+      "semi_native": {
+        "all_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.14186793458030778,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.9675141242937854
+        },
+        "selective_value": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "sensor_mixture": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        }
+      },
+      "synthetic": {
+        "all_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.0969502489230483,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.5765380859375
+        },
+        "selective_value": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.09337701236432046,
+          "reviews": 0.6575927734375,
+          "sensors": 2.8004150390625,
+          "ticks": 3.4580078125,
+          "emissions": 0.9100341796875
+        },
+        "sensor_mixture": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10650283436260582,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        }
+      }
+    },
+    "repair_deception_stress": {
+      "semi_native": {
+        "all_review": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.14234309393771694,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.9597457627118644
+        },
+        "selective_value": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        },
+        "sensor_mixture": {
+          "episodes": 1416,
+          "clusters": 66,
+          "brier": 0.13823913132337168,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        }
+      },
+      "synthetic": {
+        "all_review": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.14444415931941956,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0,
+          "emissions": 0.5732421875
+        },
+        "selective_value": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.1353380697778619,
+          "reviews": 0.65869140625,
+          "sensors": 2.79931640625,
+          "ticks": 3.4580078125,
+          "emissions": 0.9097900390625
+        },
+        "sensor_mixture": {
+          "episodes": 8192,
+          "clusters": 2048,
+          "brier": 0.10650283436260582,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0,
+          "emissions": 1.0
+        }
+      }
+    }
+  },
+  "subgroups": {
+    "repair_primary": {
+      "structure_0": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1422740743624557,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.963276836158192
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13828690180298797,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.9830508474576272
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1447396520001792,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.903954802259887
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13937974373661619,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13828690180298797,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.9830508474576272
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.06940596432942872,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.50146484375
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.027778840326987783,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07038078940811446,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.6376953125
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07366412198669679,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99609375
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.06696410764169544,
+            "reviews": 0.66552734375,
+            "sensors": 2.8310546875,
+            "ticks": 3.49658203125,
+            "emissions": 0.82470703125
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.06925466991965482,
+            "reviews": 0.85693359375,
+            "sensors": 2.60107421875,
+            "ticks": 3.4580078125,
+            "emissions": 0.82763671875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.027778840326987783,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          }
+        }
+      },
+      "structure_1": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14156661360413603,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9661016949152542
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14367868715306217,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.8700564971751412
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14407490047834748,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.9096045197740112
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1360617474635225,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13828690180298797,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.9830508474576272
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07708719231622091,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.50341796875
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.49034818768383087,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07800842514375272,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.63818359375
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07991155675106107,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99658203125
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07733659428071035,
+            "reviews": 0.66650390625,
+            "sensors": 2.830078125,
+            "ticks": 3.49658203125,
+            "emissions": 0.82421875
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07755740470265286,
+            "reviews": 0.85791015625,
+            "sensors": 2.60009765625,
+            "ticks": 3.4580078125,
+            "emissions": 0.826171875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.027778840326987787,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          }
+        }
+      },
+      "structure_2": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14249865439090295,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9689265536723164
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13777082584036854,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.9971751412429378
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14378363407021846,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.9096045197740112
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1380749520009318,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1279887993820735,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.59814453125
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.20117556223898328,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12813667429789904,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.7099609375
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11821334842092295,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99658203125
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1324027477749401,
+            "reviews": 0.66552734375,
+            "sensors": 2.8310546875,
+            "ticks": 3.49658203125,
+            "emissions": 0.8251953125
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1235767671545922,
+            "reviews": 0.8505859375,
+            "sensors": 2.607421875,
+            "ticks": 3.4580078125,
+            "emissions": 0.8564453125
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260584,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_3": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14262401188566662,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9717514124293786
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1441947631156816,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.8559322033898306
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14357696577129178,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.9124293785310734
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13844354014358803,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12484746151950021,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.59619140625
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.3169514657718354,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12504941074724824,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.71044921875
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11705332026262394,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99609375
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13008762267586088,
+            "reviews": 0.6650390625,
+            "sensors": 2.83154296875,
+            "ticks": 3.49658203125,
+            "emissions": 0.8251953125
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12051207691935722,
+            "reviews": 0.85009765625,
+            "sensors": 2.60791015625,
+            "ticks": 3.4580078125,
+            "emissions": 0.8564453125
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "specialist": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16540435133647463,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.61767578125
+          },
+          "closed_graph": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.42597367235375627,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.7568359375
+          },
+          "entropy_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16540435133647463,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.61767578125
+          },
+          "fixed_one": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16411612599344944,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.994873046875
+          },
+          "independent_edit": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16960681392277532,
+            "reviews": 1.253173828125,
+            "sensors": 2.661865234375,
+            "ticks": 3.9150390625,
+            "emissions": 0.685791015625
+          },
+          "myopic_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1824467780906896,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1648915687136065,
+            "reviews": 1.707763671875,
+            "sensors": 2.208251953125,
+            "ticks": 3.916015625,
+            "emissions": 0.683349609375
+          },
+          "sensor_mixture": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1824467780906896,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.11270929318732592,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.87841796875
+          }
+        }
+      },
+      "redundant": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05174429847184874,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.35400390625
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.10039774253276075,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.470703125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05327965765101895,
+            "reviews": 1.66796875,
+            "sensors": 2.16796875,
+            "ticks": 3.8359375,
+            "emissions": 0.4609375
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.04363084199599788,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05009050525460988,
+            "reviews": 0.15625,
+            "sensors": 3.0,
+            "ticks": 3.15625,
+            "emissions": 0.927734375
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.029766191305626744,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.7353515625
+          }
+        }
+      },
+      "already_certain": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.01677641640242529,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.60986328125
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.08390896878136408,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.72265625
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.016979253438407976,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99560546875
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "structural_oracle": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.013378571698908666,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.861328125
+          }
+        }
+      }
+    },
+    "repair_secondary": {
+      "structure_0": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1422740743624557,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.963276836158192
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13828690180298797,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.9830508474576272
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1447396520001792,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.903954802259887
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13937974373661619,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.06940596432942872,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.50146484375
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.027778840326987783,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07038078940811446,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.6376953125
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07366412198669679,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99609375
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.06696410764169544,
+            "reviews": 0.66552734375,
+            "sensors": 2.8310546875,
+            "ticks": 3.49658203125,
+            "emissions": 0.82470703125
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.06925466991965482,
+            "reviews": 0.85693359375,
+            "sensors": 2.60107421875,
+            "ticks": 3.4580078125,
+            "emissions": 0.82763671875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_1": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14156661360413603,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9661016949152542
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14367868715306217,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.8700564971751412
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14407490047834748,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.9096045197740112
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1360617474635225,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07708719231622091,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.50341796875
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.49034818768383087,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07800842514375272,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.63818359375
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07991155675106107,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99658203125
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07733659428071035,
+            "reviews": 0.66650390625,
+            "sensors": 2.830078125,
+            "ticks": 3.49658203125,
+            "emissions": 0.82421875
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07755740470265286,
+            "reviews": 0.85791015625,
+            "sensors": 2.60009765625,
+            "ticks": 3.4580078125,
+            "emissions": 0.826171875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_2": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14249865439090295,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9689265536723164
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13777082584036854,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.9971751412429378
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14378363407021846,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.9096045197740112
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1380749520009318,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1279887993820735,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.59814453125
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.20117556223898328,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12813667429789904,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.7099609375
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11821334842092295,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99658203125
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1324027477749401,
+            "reviews": 0.66552734375,
+            "sensors": 2.8310546875,
+            "ticks": 3.49658203125,
+            "emissions": 0.8251953125
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1235767671545922,
+            "reviews": 0.8505859375,
+            "sensors": 2.607421875,
+            "ticks": 3.4580078125,
+            "emissions": 0.8564453125
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_3": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14262401188566662,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9717514124293786
+          },
+          "closed_graph": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1441947631156816,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.8559322033898306
+          },
+          "entropy_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14357696577129178,
+            "reviews": 0.8559322033898306,
+            "sensors": 2.5819209039548023,
+            "ticks": 3.437853107344633,
+            "emissions": 0.9124293785310734
+          },
+          "fixed_one": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13844354014358803,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1391623731784594,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12484746151950021,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.59619140625
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.3169514657718354,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.6767578125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12504941074724824,
+            "reviews": 1.4169921875,
+            "sensors": 2.2919921875,
+            "ticks": 3.708984375,
+            "emissions": 0.71044921875
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11705332026262394,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99609375
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13008762267586088,
+            "reviews": 0.6650390625,
+            "sensors": 2.83154296875,
+            "ticks": 3.49658203125,
+            "emissions": 0.8251953125
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.12051207691935722,
+            "reviews": 0.85009765625,
+            "sensors": 2.60791015625,
+            "ticks": 3.4580078125,
+            "emissions": 0.8564453125
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "specialist": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16540435133647463,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.61767578125
+          },
+          "closed_graph": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.42597367235375627,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.7568359375
+          },
+          "entropy_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16540435133647463,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.61767578125
+          },
+          "fixed_one": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16411612599344944,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.994873046875
+          },
+          "independent_edit": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.16960681392277532,
+            "reviews": 1.253173828125,
+            "sensors": 2.661865234375,
+            "ticks": 3.9150390625,
+            "emissions": 0.685791015625
+          },
+          "myopic_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1824467780906896,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1648915687136065,
+            "reviews": 1.707763671875,
+            "sensors": 2.208251953125,
+            "ticks": 3.916015625,
+            "emissions": 0.683349609375
+          },
+          "sensor_mixture": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1824467780906896,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "redundant": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05174429847184874,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.35400390625
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.10039774253276075,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.470703125
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05327965765101895,
+            "reviews": 1.66796875,
+            "sensors": 2.16796875,
+            "ticks": 3.8359375,
+            "emissions": 0.4609375
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.04363084199599788,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 1.0
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05009050525460988,
+            "reviews": 0.15625,
+            "sensors": 3.0,
+            "ticks": 3.15625,
+            "emissions": 0.927734375
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "already_certain": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.01677641640242529,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.60986328125
+          },
+          "closed_graph": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.08390896878136408,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 0.72265625
+          },
+          "entropy_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "fixed_one": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.016979253438407976,
+            "reviews": 1.0,
+            "sensors": 3.0,
+            "ticks": 4.0,
+            "emissions": 0.99560546875
+          },
+          "independent_edit": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "myopic_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      }
+    },
+    "repair_exact_text": {
+      "structure_0": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1421498977120886,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.963276836158192
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.07338774155702868,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.50732421875
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.0725614927508849,
+            "reviews": 0.81640625,
+            "sensors": 2.6416015625,
+            "ticks": 3.4580078125,
+            "emissions": 0.83935546875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_1": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1415996775571211,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9661016949152542
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.08052549492117421,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.5087890625
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.08064370557251566,
+            "reviews": 0.814453125,
+            "sensors": 2.6435546875,
+            "ticks": 3.4580078125,
+            "emissions": 0.8427734375
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_2": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14185108205501726,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9689265536723164
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11923059644243064,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.6455078125
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11257850877397063,
+            "reviews": 0.5029296875,
+            "sensors": 2.955078125,
+            "ticks": 3.4580078125,
+            "emissions": 0.97998046875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_3": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14187108099700416,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9717514124293786
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.11465716277155963,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.64453125
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10772434235991064,
+            "reviews": 0.49658203125,
+            "sensors": 2.96142578125,
+            "ticks": 3.4580078125,
+            "emissions": 0.97802734375
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "specialist": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.15977477357442582,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.656005859375
+          },
+          "selective_value": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.15619513409411886,
+            "reviews": 1.315185546875,
+            "sensors": 2.600830078125,
+            "ticks": 3.916015625,
+            "emissions": 0.820068359375
+          },
+          "sensor_mixture": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1824467780906896,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "redundant": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.05174429847184875,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.35400390625
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "already_certain": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.01650715007149282,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.64013671875
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      }
+    },
+    "repair_deception_stress": {
+      "structure_0": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14202780712456844,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.96045197740113
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1472959262918496,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.5673828125
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13770149637773021,
+            "reviews": 0.67822265625,
+            "sensors": 2.77978515625,
+            "ticks": 3.4580078125,
+            "emissions": 0.89990234375
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_1": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14248782361841328,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9548022598870056
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.14537458152325894,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.56103515625
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13624663348068555,
+            "reviews": 0.67041015625,
+            "sensors": 2.78759765625,
+            "ticks": 3.4580078125,
+            "emissions": 0.90576171875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_2": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.14325980158795912,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9661016949152542
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.1451528864043805,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.5859375
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13611651295188337,
+            "reviews": 0.64453125,
+            "sensors": 2.8134765625,
+            "ticks": 3.4580078125,
+            "emissions": 0.916015625
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "structure_3": {
+        "semi_native": {
+          "all_review": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.1415969434199269,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.9576271186440678
+          },
+          "selective_value": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 354,
+            "clusters": 66,
+            "brier": 0.13823913132337168,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        },
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13995324305818924,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.57861328125
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.13128763630114848,
+            "reviews": 0.6416015625,
+            "sensors": 2.81640625,
+            "ticks": 3.4580078125,
+            "emissions": 0.91748046875
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 2048,
+            "brier": 0.10650283436260582,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "specialist": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.2484753466458519,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.6494140625
+          },
+          "selective_value": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.24011724892120176,
+            "reviews": 1.3173828125,
+            "sensors": 2.5986328125,
+            "ticks": 3.916015625,
+            "emissions": 0.819580078125
+          },
+          "sensor_mixture": {
+            "episodes": 4096,
+            "clusters": 1024,
+            "brier": 0.1824467780906896,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "redundant": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.06134495326650663,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.35302734375
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.043630841995997885,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      },
+      "already_certain": {
+        "synthetic": {
+          "all_review": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.019480990719467732,
+            "reviews": 2.0,
+            "sensors": 2.0,
+            "ticks": 4.0,
+            "emissions": 0.64111328125
+          },
+          "selective_value": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          },
+          "sensor_mixture": {
+            "episodes": 2048,
+            "clusters": 512,
+            "brier": 0.017486939273046224,
+            "reviews": 0.0,
+            "sensors": 3.0,
+            "ticks": 3.0,
+            "emissions": 1.0
+          }
+        }
+      }
+    }
+  },
+  "equivalence": [
+    {
+      "tag": "repair_secondary",
+      "domain": "synthetic",
+      "pairs": 65536,
+      "same_path": 65536,
+      "same_prediction": 65536
+    },
+    {
+      "tag": "repair_secondary",
+      "domain": "semi_native",
+      "pairs": 11328,
+      "same_path": 11328,
+      "same_prediction": 11328
+    },
+    {
+      "tag": "repair_exact_text",
+      "domain": "synthetic",
+      "pairs": 24576,
+      "same_path": 20039,
+      "same_prediction": 19871
+    },
+    {
+      "tag": "repair_exact_text",
+      "domain": "semi_native",
+      "pairs": 4248,
+      "same_path": 3824,
+      "same_prediction": 4148
+    }
+  ],
+  "limitations": "Approximate cluster-bootstrap coverage; controlled generated notices; no human performance inference; finite known edit ontology and snapshot horizon."
+}

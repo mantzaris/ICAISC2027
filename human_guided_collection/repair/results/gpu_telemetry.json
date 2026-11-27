@@ -1,0 +1,22 @@
+{
+  "completed_utc": "2026-11-27T17:09:35.396024+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "start_utc": "2026-11-27T16:29:33.135779+00:00",
+  "end_utc": "2026-11-27T17:09:26.745559+00:00",
+  "samples": 476,
+  "observed_minutes": 39.89349629481634,
+  "maximum_gap_seconds": 5.080720663070679,
+  "means": {
+    "utilization": 27.166463577584867,
+    "power_watts": 131.97570893519526,
+    "memory_mib": 19393.188280976112
+  },
+  "peak_memory_mib": 41822.0,
+  "device_kwh": 0.08774954092353285,
+  "fresh_generations": 38432,
+  "fresh_output_tokens": 1366304,
+  "rollouts": 220984,
+  "decisions": 883936,
+  "telemetry_sha256": "e8a3eca7ad4428714b0f76987da47522b83e63ebacb887212d582a8d52c08ec9",
+  "scope": "Third-stage evaluation generation, numerical runs, analysis, full replay/audit and brief concurrent development-interface/figure work. Includes pre-scoring correction idle time. Excludes initial development. Device power is not wall-plug power; shared precomputation prevents per-arm GPU-savings claims."
+}

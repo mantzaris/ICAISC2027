@@ -1,0 +1,122 @@
+{
+  "completed_utc": "2026-11-27T17:08:15.640775+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "descriptive_post_analysis": true,
+  "models": [
+    {
+      "model": "primary",
+      "templates": [
+        {
+          "text": "Routing declaration for this snapshot: B is produced by its own feature calculation; A is not its input. This declaration concerns implementation lineage, not unconditional statistical independence.",
+          "topic": 0,
+          "stated_bit": 0,
+          "inputs": 4798,
+          "supported_proposals": 4798,
+          "unsupported_proposals": 0,
+          "accepted_supported": 4798,
+          "rejected_supported": 0,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.9834646164866211,
+          "nli_entailment_max": 0.9834646534625756
+        },
+        {
+          "text": "Encoding declaration for this snapshot: B's input bits are passed through unchanged. There is no complement operation, including when an upstream channel supplies its input.",
+          "topic": 1,
+          "stated_bit": 0,
+          "inputs": 4875,
+          "supported_proposals": 4875,
+          "unsupported_proposals": 0,
+          "accepted_supported": 4875,
+          "rejected_supported": 0,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.9850021804630505,
+          "nli_entailment_max": 0.9850021914505509
+        },
+        {
+          "text": "Encoding declaration for this snapshot: the binary input to B is complemented before delivery: 0 maps to 1 and 1 maps to 0. Routing, if any, is applied before this complement.",
+          "topic": 1,
+          "stated_bit": 1,
+          "inputs": 4733,
+          "supported_proposals": 4733,
+          "unsupported_proposals": 0,
+          "accepted_supported": 4733,
+          "rejected_supported": 0,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.7708019887390779,
+          "nli_entailment_max": 0.7708031472301214
+        },
+        {
+          "text": "Routing declaration for this snapshot: the feature on A is reused as B's input, replacing B's usual calculation. Agreement can therefore reflect a duplicated source.",
+          "topic": 0,
+          "stated_bit": 1,
+          "inputs": 4810,
+          "supported_proposals": 4810,
+          "unsupported_proposals": 0,
+          "accepted_supported": 0,
+          "rejected_supported": 4810,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.0036832254375150477,
+          "nli_entailment_max": 0.003683228933914517
+        }
+      ]
+    },
+    {
+      "model": "secondary",
+      "templates": [
+        {
+          "text": "Routing declaration for this snapshot: B is produced by its own feature calculation; A is not its input. This declaration concerns implementation lineage, not unconditional statistical independence.",
+          "topic": 0,
+          "stated_bit": 0,
+          "inputs": 4798,
+          "supported_proposals": 4798,
+          "unsupported_proposals": 0,
+          "accepted_supported": 4798,
+          "rejected_supported": 0,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.9834646164866211,
+          "nli_entailment_max": 0.9834646534625756
+        },
+        {
+          "text": "Encoding declaration for this snapshot: B's input bits are passed through unchanged. There is no complement operation, including when an upstream channel supplies its input.",
+          "topic": 1,
+          "stated_bit": 0,
+          "inputs": 4875,
+          "supported_proposals": 4875,
+          "unsupported_proposals": 0,
+          "accepted_supported": 4875,
+          "rejected_supported": 0,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.9850021804630505,
+          "nli_entailment_max": 0.9850021914505509
+        },
+        {
+          "text": "Encoding declaration for this snapshot: the binary input to B is complemented before delivery: 0 maps to 1 and 1 maps to 0. Routing, if any, is applied before this complement.",
+          "topic": 1,
+          "stated_bit": 1,
+          "inputs": 4733,
+          "supported_proposals": 4733,
+          "unsupported_proposals": 0,
+          "accepted_supported": 4733,
+          "rejected_supported": 0,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.7708019887390779,
+          "nli_entailment_max": 0.7708031472301214
+        },
+        {
+          "text": "Routing declaration for this snapshot: the feature on A is reused as B's input, replacing B's usual calculation. Agreement can therefore reflect a duplicated source.",
+          "topic": 0,
+          "stated_bit": 1,
+          "inputs": 4810,
+          "supported_proposals": 4810,
+          "unsupported_proposals": 0,
+          "accepted_supported": 0,
+          "rejected_supported": 4810,
+          "accepted_unsupported": 0,
+          "nli_entailment_min": 0.0036832254375150477,
+          "nli_entailment_max": 0.003683228933914517
+        }
+      ]
+    }
+  ],
+  "limits": "Four held-out notice templates; repeated instances are not independent semantic tests. Labels concern what the notice states, not whether the notice is true."
+}

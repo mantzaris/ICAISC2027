@@ -36,7 +36,9 @@ class Workbench:
             loss=float(q[a])+(cost if a>=4 else 0.)
             why=("Already acquired/reviewed" if values[a] else "Collection budget exhausted" if a<4 and sum(v!=0 for v in values[:4])>=3
                  else "Decision deadline reached" if sum(v!=0 for v in values)>=4 or self.finished else
-                 "Lowest expected continuation loss" if a==best else "Higher expected loss than the recommended action")
+                 "Lowest expected continuation loss" if a==best else
+                 "Equivalent loss at numerical precision" if abs(loss-float(self.policy["value"][0,i]))<1e-10 else
+                 "Higher expected loss than the recommended action")
             options.append(dict(id=a,label=LABELS[a],feasible=feasible,loss=loss,why=why))
         return options,best
 
@@ -78,10 +80,14 @@ class Workbench:
         self.finished=sum(v!=0 for v in self.values)>=4;self.save()
 
     def state(self):
-        actual=list(self.values);preview=list(actual)
+        actual=list(self.values);reference=list(actual)
+        # Preview against abstention after the SAME already-paid review tick,
+        # so annotation and lost collection time are not conflated.
+        if self.pending is not None:reference[self.pending["topic"]+4]=3
+        preview=list(reference)
         if self.staged:preview[self.pending["topic"]+4]=self.staged["output"]+1
-        i=state_index(preview);j=state_index(actual);options,best=self.options(preview)
-        prior_options,_=self.options(actual)
+        i=state_index(preview);j=state_index(reference);options,best=self.options(preview)
+        prior_options,_=self.options(reference)
         for option,before in zip(options,prior_options):option["before_loss"]=before["loss"]
         reports=[]
         for t,r in enumerate(self.case.reports):
@@ -97,6 +103,7 @@ class Workbench:
             model_posterior=self.table["model_posterior"][0,i].tolist(),observed=[v-1 if v else None for v in actual[:4]],
             options=options,recommended=best,stop_loss=float(self.table["risk"][0,i]),review_price=self.selection["review_cost"],
             reports=reports,pending_topic=None if self.pending is None else self.pending["topic"],staged=self.staged,
+            preview_baseline="Abstention after the same charged review tick" if self.pending is not None else "Current evidence",
             annotation_choices=[] if self.pending is None else list(OPERATIONS[self.pending["topic"]]) + ["abstain"],
             ledger=copy.deepcopy(self.ledger),finished=self.finished,
             scope="Development demonstration; generated notices; human interpretations are not experimental observations.")

@@ -1,0 +1,853 @@
+{
+  "nodes": [
+    {
+      "id": "xA",
+      "kind": "feature",
+      "label": "Original A",
+      "x": -2.973827938679637,
+      "y": 0.6614031865798587,
+      "color": "#98c1d9"
+    },
+    {
+      "id": "sA",
+      "kind": "source",
+      "label": "Channel A",
+      "source": 0,
+      "x": -1.9634820818258472,
+      "y": -0.3206516751695627,
+      "color": "#19799d"
+    },
+    {
+      "id": "oA",
+      "kind": "observation",
+      "label": "A = unread",
+      "value": null,
+      "x": -1.0800240347792343,
+      "y": -1.0310521729088546,
+      "color": "#64a69a"
+    },
+    {
+      "id": "xB",
+      "kind": "feature",
+      "label": "Original B",
+      "x": -2.2880818360965516,
+      "y": 0.764381514359126,
+      "color": "#98c1d9"
+    },
+    {
+      "id": "sB",
+      "kind": "source",
+      "label": "Channel B",
+      "source": 1,
+      "x": -1.5635129177704166,
+      "y": 0.7400225228534557,
+      "color": "#19799d"
+    },
+    {
+      "id": "oB",
+      "kind": "observation",
+      "label": "B = 1",
+      "value": 1,
+      "x": -0.19828185391753725,
+      "y": -1.5244598286132742,
+      "color": "#64a69a"
+    },
+    {
+      "id": "xC",
+      "kind": "feature",
+      "label": "Original C",
+      "x": -3.3280253949760747,
+      "y": -0.08209456721992978,
+      "color": "#98c1d9"
+    },
+    {
+      "id": "sC",
+      "kind": "source",
+      "label": "Channel C",
+      "source": 2,
+      "x": -1.0114997949365814,
+      "y": 0.26416053964709607,
+      "color": "#19799d"
+    },
+    {
+      "id": "oC",
+      "kind": "observation",
+      "label": "C = unread",
+      "value": null,
+      "x": 0.16234704568833971,
+      "y": -0.45543500889811633,
+      "color": "#64a69a"
+    },
+    {
+      "id": "xD",
+      "kind": "feature",
+      "label": "Original D",
+      "x": -2.8343260510589627,
+      "y": 1.5230758758985035,
+      "color": "#98c1d9"
+    },
+    {
+      "id": "sD",
+      "kind": "source",
+      "label": "Channel D",
+      "source": 3,
+      "x": -1.3764222785743039,
+      "y": -0.2693662267052671,
+      "color": "#19799d"
+    },
+    {
+      "id": "oD",
+      "kind": "observation",
+      "label": "D = unread",
+      "value": null,
+      "x": -0.3597271879466615,
+      "y": -0.9947284622679385,
+      "color": "#64a69a"
+    },
+    {
+      "id": "route",
+      "kind": "edit",
+      "label": "Route B",
+      "x": -0.15420570009725207,
+      "y": 1.6659954313294667,
+      "color": "#be6658"
+    },
+    {
+      "id": "polarity",
+      "kind": "edit",
+      "label": "Encode B",
+      "x": 0.08914852366536416,
+      "y": 0.8822538369565889,
+      "color": "#be6658"
+    },
+    {
+      "id": "target",
+      "kind": "target",
+      "label": "Target p = 0.480",
+      "x": -1.5278133573152524,
+      "y": 2.4594189731839142,
+      "color": "#566a97"
+    },
+    {
+      "id": "m0",
+      "kind": "model",
+      "label": "M0: 0.10",
+      "posterior": 0.10055129812783366,
+      "alias": 0,
+      "flip": 0,
+      "x": -0.31950301801083364,
+      "y": 2.358687491838955,
+      "color": "#7e70a6"
+    },
+    {
+      "id": "m1",
+      "kind": "model",
+      "label": "M1: 0.32",
+      "posterior": 0.315049388658047,
+      "alias": 0,
+      "flip": 1,
+      "x": -0.3298508936094222,
+      "y": 3.3656080464699993,
+      "color": "#7e70a6"
+    },
+    {
+      "id": "m2",
+      "kind": "model",
+      "label": "M2: 0.08",
+      "posterior": 0.07903128868566647,
+      "alias": 1,
+      "flip": 0,
+      "x": 0.2971311960857264,
+      "y": 3.021966371803568,
+      "color": "#7e70a6"
+    },
+    {
+      "id": "m3",
+      "kind": "model",
+      "label": "M3: 0.51",
+      "posterior": 0.5053680245284529,
+      "alias": 1,
+      "flip": 1,
+      "x": 0.6699092721943329,
+      "y": 2.292849381639343,
+      "color": "#7e70a6"
+    },
+    {
+      "id": "providerr0",
+      "kind": "provider",
+      "label": "desk_0",
+      "x": 3.3761741435206183,
+      "y": 2.1451147677483418,
+      "color": "#b5842e"
+    },
+    {
+      "id": "r0",
+      "kind": "report",
+      "label": "Lineage notice",
+      "report_id": "r0",
+      "text": null,
+      "read": false,
+      "x": 1.7232497885033637,
+      "y": 1.1038658895902704,
+      "color": "#e2a53b"
+    },
+    {
+      "id": "providerr1",
+      "kind": "provider",
+      "label": "desk_1",
+      "x": 2.624982526031656,
+      "y": 2.598046920921247,
+      "color": "#b5842e"
+    },
+    {
+      "id": "r1",
+      "kind": "report",
+      "label": "Polarity notice",
+      "report_id": "r1",
+      "text": "Current calibration check: B reverses the polarity of its input. A binary one becomes zero and a zero becomes one after any copying step.",
+      "read": true,
+      "x": 1.7294821896352177,
+      "y": 1.8007775598999767,
+      "color": "#e2a53b"
+    },
+    {
+      "id": "energy",
+      "kind": "resource",
+      "label": "Energy / bandwidth",
+      "x": 1.4051647160724174,
+      "y": -2.654335557260796,
+      "color": "#89919c"
+    },
+    {
+      "id": "time",
+      "kind": "resource",
+      "label": "Four ticks",
+      "x": 1.6815809001369564,
+      "y": -1.9378937745756664,
+      "color": "#89919c"
+    },
+    {
+      "id": "effort",
+      "kind": "resource",
+      "label": "Review effort",
+      "x": 2.0337637618764814,
+      "y": -2.6616056595941675,
+      "color": "#89919c"
+    },
+    {
+      "id": "tick0",
+      "kind": "tick",
+      "label": "Tick 0",
+      "elapsed": true,
+      "x": 3.5,
+      "y": -0.5444565982833728,
+      "color": "#acb3bd"
+    },
+    {
+      "id": "tick1",
+      "kind": "tick",
+      "label": "Tick 1",
+      "elapsed": true,
+      "x": 3.2264301883755357,
+      "y": -1.6480273209415786,
+      "color": "#acb3bd"
+    },
+    {
+      "id": "tick2",
+      "kind": "tick",
+      "label": "Tick 2",
+      "elapsed": false,
+      "x": 3.121221617300137,
+      "y": -0.1371352536251661,
+      "color": "#acb3bd"
+    },
+    {
+      "id": "tick3",
+      "kind": "tick",
+      "label": "Tick 3",
+      "elapsed": false,
+      "x": 3.2118577443161014,
+      "y": -1.0168612518872795,
+      "color": "#acb3bd"
+    },
+    {
+      "id": "action0",
+      "kind": "action",
+      "label": "Collect A",
+      "action": 0,
+      "feasible": true,
+      "loss": 0.2321985643959326,
+      "x": -1.1471219303915448,
+      "y": -3.126226280877231,
+      "color": "#569083"
+    },
+    {
+      "id": "action1",
+      "kind": "action",
+      "label": "Collect B",
+      "action": 1,
+      "feasible": false,
+      "loss": 0.3650760143179955,
+      "x": -0.4012669732442354,
+      "y": -2.5402492678079587,
+      "color": "#569083"
+    },
+    {
+      "id": "action2",
+      "kind": "action",
+      "label": "Collect C",
+      "action": 2,
+      "feasible": true,
+      "loss": 0.2230217122202064,
+      "x": -1.0060726777139806,
+      "y": -2.4606886376767765,
+      "color": "#569083"
+    },
+    {
+      "id": "action3",
+      "kind": "action",
+      "label": "Collect D",
+      "action": 3,
+      "feasible": true,
+      "loss": 0.2230217122202064,
+      "x": -1.8073395392741807,
+      "y": -2.7165968657892616,
+      "color": "#569083"
+    },
+    {
+      "id": "action4",
+      "kind": "action",
+      "label": "Review lineage",
+      "action": 4,
+      "feasible": true,
+      "loss": 0.22617156208453887,
+      "x": -0.9879757720744144,
+      "y": -1.8421701679515126,
+      "color": "#569083"
+    },
+    {
+      "id": "action5",
+      "kind": "action",
+      "label": "Review polarity",
+      "action": 5,
+      "feasible": false,
+      "loss": 0.37580592049348904,
+      "x": -1.5596852714297709,
+      "y": -2.106194753072955,
+      "color": "#569083"
+    },
+    {
+      "id": "decision0",
+      "kind": "decision",
+      "label": "Review polarity",
+      "record": {
+        "tick": 0,
+        "action": 5,
+        "label": "Review polarity",
+        "before": {
+          "state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state_index": 0,
+          "probability": 0.744486385794941,
+          "model_posterior": [
+            0.25,
+            0.25000000000000006,
+            0.25,
+            0.25
+          ],
+          "feasible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "continuation_loss_without_query_price": [
+            0.14399367767078872,
+            0.14621683477748593,
+            0.14391471608512063,
+            0.14421459173621926,
+            0.13426161404596543,
+            0.13620501256582648
+          ],
+          "bayes_risk": 0.19022640716092729,
+          "planned_loss": 0.14391471608512063,
+          "planned_action": 2
+        },
+        "human_override": true,
+        "origin": "human_development_demo",
+        "result": 1,
+        "annotation": {
+          "operation": "complement_bits",
+          "quote": "Current calibration check: B reverses the polarity of its input. A binary one becomes zero and a zero becomes one after any copying step.",
+          "report_id": "r1",
+          "document_sha256": "80c076f7f82f32e9b243a3fb072f41301ee9ca1a656c7d049757a4068f896e52",
+          "semantic_authority": "human_attestation",
+          "output": 1
+        },
+        "next_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "x": 1.351014716179159,
+      "y": -1.0049432065971853,
+      "color": "#477b79"
+    },
+    {
+      "id": "claim0",
+      "kind": "annotation",
+      "label": "complement_bits",
+      "operation": "complement_bits",
+      "quote": "Current calibration check: B reverses the polarity of its input. A binary one becomes zero and a zero becomes one after any copying step.",
+      "report_id": "r1",
+      "document_sha256": "80c076f7f82f32e9b243a3fb072f41301ee9ca1a656c7d049757a4068f896e52",
+      "semantic_authority": "human_attestation",
+      "output": 1,
+      "x": 0.9459077189305363,
+      "y": 1.186593681488911,
+      "color": "#ca7949"
+    },
+    {
+      "id": "decision1",
+      "kind": "decision",
+      "label": "Collect B",
+      "record": {
+        "tick": 1,
+        "action": 1,
+        "label": "Collect B",
+        "before": {
+          "state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "state_index": 2,
+          "probability": 0.7444863857949409,
+          "model_posterior": [
+            0.05079339846233885,
+            0.4492066015376612,
+            0.05079339846233886,
+            0.4492066015376612
+          ],
+          "feasible": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "continuation_loss_without_query_price": [
+            0.13906234073132018,
+            0.13617362404862593,
+            0.13617362404862593,
+            0.1361736240486259,
+            0.13232224861646005,
+            0.272863740019745
+          ],
+          "bayes_risk": 0.19022640716092734,
+          "planned_loss": 0.1361736240486259,
+          "planned_action": 3
+        },
+        "human_override": true,
+        "origin": "human_development_demo",
+        "result": 1,
+        "next_state": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "x": 1.9442222914672398,
+      "y": -0.22836023300801034,
+      "color": "#477b79"
+    },
+    {
+      "id": "s1:1",
+      "kind": "event",
+      "label": "Event 1:1",
+      "value": 1,
+      "x": 0.2110711463248041,
+      "y": -2.9140904574575397,
+      "color": "#64a69a"
+    }
+  ],
+  "edges": [
+    {
+      "source": "xA",
+      "target": "sA",
+      "type": "original_feature",
+      "weight": 1.0
+    },
+    {
+      "source": "sA",
+      "target": "oA",
+      "type": "not_acquired",
+      "weight": 1.0
+    },
+    {
+      "source": "xB",
+      "target": "sB",
+      "type": "candidate_input",
+      "weight": 1.0
+    },
+    {
+      "source": "sB",
+      "target": "oB",
+      "type": "acquired",
+      "weight": 1.0
+    },
+    {
+      "source": "xC",
+      "target": "sC",
+      "type": "original_feature",
+      "weight": 1.0
+    },
+    {
+      "source": "sC",
+      "target": "oC",
+      "type": "not_acquired",
+      "weight": 1.0
+    },
+    {
+      "source": "xD",
+      "target": "sD",
+      "type": "original_feature",
+      "weight": 1.0
+    },
+    {
+      "source": "sD",
+      "target": "oD",
+      "type": "not_acquired",
+      "weight": 1.0
+    },
+    {
+      "source": "xA",
+      "target": "route",
+      "type": "possible_copy",
+      "weight": 1.0
+    },
+    {
+      "source": "xB",
+      "target": "route",
+      "type": "possible_own_feature",
+      "weight": 1.0
+    },
+    {
+      "source": "route",
+      "target": "polarity",
+      "type": "then_encode",
+      "weight": 1.0
+    },
+    {
+      "source": "polarity",
+      "target": "sB",
+      "type": "compiled_measurement",
+      "weight": 1.0
+    },
+    {
+      "source": "m0",
+      "target": "route",
+      "type": "candidate_alias",
+      "weight": 0.10055129812783366
+    },
+    {
+      "source": "m0",
+      "target": "polarity",
+      "type": "candidate_polarity",
+      "weight": 0.10055129812783366
+    },
+    {
+      "source": "m0",
+      "target": "target",
+      "type": "mixture_component",
+      "weight": 0.10055129812783366
+    },
+    {
+      "source": "m1",
+      "target": "route",
+      "type": "candidate_alias",
+      "weight": 0.315049388658047
+    },
+    {
+      "source": "m1",
+      "target": "polarity",
+      "type": "candidate_polarity",
+      "weight": 0.315049388658047
+    },
+    {
+      "source": "m1",
+      "target": "target",
+      "type": "mixture_component",
+      "weight": 0.315049388658047
+    },
+    {
+      "source": "m2",
+      "target": "route",
+      "type": "candidate_alias",
+      "weight": 0.07903128868566647
+    },
+    {
+      "source": "m2",
+      "target": "polarity",
+      "type": "candidate_polarity",
+      "weight": 0.07903128868566647
+    },
+    {
+      "source": "m2",
+      "target": "target",
+      "type": "mixture_component",
+      "weight": 0.07903128868566647
+    },
+    {
+      "source": "m3",
+      "target": "route",
+      "type": "candidate_alias",
+      "weight": 0.5053680245284529
+    },
+    {
+      "source": "m3",
+      "target": "polarity",
+      "type": "candidate_polarity",
+      "weight": 0.5053680245284529
+    },
+    {
+      "source": "m3",
+      "target": "target",
+      "type": "mixture_component",
+      "weight": 0.5053680245284529
+    },
+    {
+      "source": "providerr0",
+      "target": "r0",
+      "type": "publishes",
+      "weight": 1.0
+    },
+    {
+      "source": "r0",
+      "target": "route",
+      "type": "describes",
+      "weight": 1.0
+    },
+    {
+      "source": "providerr1",
+      "target": "r1",
+      "type": "publishes",
+      "weight": 1.0
+    },
+    {
+      "source": "r1",
+      "target": "polarity",
+      "type": "describes",
+      "weight": 1.0
+    },
+    {
+      "source": "tick0",
+      "target": "time",
+      "type": "consumes_tick",
+      "weight": 1.0
+    },
+    {
+      "source": "tick1",
+      "target": "time",
+      "type": "consumes_tick",
+      "weight": 1.0
+    },
+    {
+      "source": "tick2",
+      "target": "time",
+      "type": "consumes_tick",
+      "weight": 1.0
+    },
+    {
+      "source": "tick3",
+      "target": "time",
+      "type": "consumes_tick",
+      "weight": 1.0
+    },
+    {
+      "source": "action0",
+      "target": "sA",
+      "type": "requests",
+      "weight": 1.0
+    },
+    {
+      "source": "action0",
+      "target": "time",
+      "type": "costs_time",
+      "weight": 1.0
+    },
+    {
+      "source": "action0",
+      "target": "energy",
+      "type": "costs_resource",
+      "weight": 1.0
+    },
+    {
+      "source": "action1",
+      "target": "sB",
+      "type": "requests",
+      "weight": 1.0
+    },
+    {
+      "source": "action1",
+      "target": "time",
+      "type": "costs_time",
+      "weight": 1.0
+    },
+    {
+      "source": "action1",
+      "target": "energy",
+      "type": "costs_resource",
+      "weight": 1.0
+    },
+    {
+      "source": "action2",
+      "target": "sC",
+      "type": "requests",
+      "weight": 1.0
+    },
+    {
+      "source": "action2",
+      "target": "time",
+      "type": "costs_time",
+      "weight": 1.0
+    },
+    {
+      "source": "action2",
+      "target": "energy",
+      "type": "costs_resource",
+      "weight": 1.0
+    },
+    {
+      "source": "action3",
+      "target": "sD",
+      "type": "requests",
+      "weight": 1.0
+    },
+    {
+      "source": "action3",
+      "target": "time",
+      "type": "costs_time",
+      "weight": 1.0
+    },
+    {
+      "source": "action3",
+      "target": "energy",
+      "type": "costs_resource",
+      "weight": 1.0
+    },
+    {
+      "source": "action4",
+      "target": "r0",
+      "type": "requests",
+      "weight": 1.0
+    },
+    {
+      "source": "action4",
+      "target": "time",
+      "type": "costs_time",
+      "weight": 1.0
+    },
+    {
+      "source": "action4",
+      "target": "effort",
+      "type": "costs_resource",
+      "weight": 1.0
+    },
+    {
+      "source": "action5",
+      "target": "r1",
+      "type": "requests",
+      "weight": 1.0
+    },
+    {
+      "source": "action5",
+      "target": "time",
+      "type": "costs_time",
+      "weight": 1.0
+    },
+    {
+      "source": "action5",
+      "target": "effort",
+      "type": "costs_resource",
+      "weight": 1.0
+    },
+    {
+      "source": "decision0",
+      "target": "tick0",
+      "type": "recorded_at",
+      "weight": 1.0
+    },
+    {
+      "source": "decision0",
+      "target": "action5",
+      "type": "chose",
+      "weight": 1.0
+    },
+    {
+      "source": "r1",
+      "target": "claim0",
+      "type": "cites_exact_passage",
+      "weight": 1.0
+    },
+    {
+      "source": "claim0",
+      "target": "polarity",
+      "type": "supports_edit",
+      "weight": 1.0
+    },
+    {
+      "source": "claim0",
+      "target": "decision0",
+      "type": "applied_by",
+      "weight": 1.0
+    },
+    {
+      "source": "decision1",
+      "target": "tick1",
+      "type": "recorded_at",
+      "weight": 1.0
+    },
+    {
+      "source": "decision1",
+      "target": "action1",
+      "type": "chose",
+      "weight": 1.0
+    },
+    {
+      "source": "sB",
+      "target": "s1:1",
+      "type": "event_label",
+      "weight": 1.0
+    }
+  ],
+  "layout_device": "cuda",
+  "event_window": 2,
+  "event_window_scores": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "interpretation": "Typed provenance and conditional model relations; spatial proximity and event associations are not causal evidence."
+}

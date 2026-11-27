@@ -1,0 +1,34 @@
+{
+  "updated_utc": "2026-11-27T17:06:13.766727+00:00",
+  "current": {
+    "tag": "repair_deception_stress",
+    "rollouts": 28824,
+    "decisions": 115296,
+    "maximum_error": 0.0
+  },
+  "completed": {
+    "rollouts": 192160,
+    "decisions": 768640,
+    "maximum_error": 0.0,
+    "runs": [
+      {
+        "tag": "repair_primary",
+        "rollouts": 86472,
+        "decisions": 345888,
+        "maximum_error": 0.0
+      },
+      {
+        "tag": "repair_secondary",
+        "rollouts": 76864,
+        "decisions": 307456,
+        "maximum_error": 0.0
+      },
+      {
+        "tag": "repair_exact_text",
+        "rollouts": 28824,
+        "decisions": 115296,
+        "maximum_error": 0.0
+      }
+    ]
+  }
+}

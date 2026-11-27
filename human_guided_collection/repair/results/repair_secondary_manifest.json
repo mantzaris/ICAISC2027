@@ -1,0 +1,476 @@
+{
+  "tag": "repair_secondary",
+  "completed_utc": "2026-11-27T16:57:32.814350+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "cases": 9608,
+  "rollouts": 76864,
+  "methods": [
+    "closed_graph",
+    "sensor_mixture",
+    "all_review",
+    "fixed_one",
+    "entropy_review",
+    "myopic_review",
+    "independent_edit",
+    "selective_value"
+  ],
+  "seconds": 135.4823021888733,
+  "chunks": [
+    {
+      "path": "runs/repair/repair_secondary/chunk_000000.json",
+      "sha256": "0649f499882f07c8c45ad5b75186ae3bffddc454fac6daf7d48504f1553a09bf",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000128.json",
+      "sha256": "3b2ac2ef6e7c8e49d5e30cbab2af21bbb599668f22adbb876616dc820b2b9959",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000256.json",
+      "sha256": "f9b9d36f8752359a1e03e046518ceece103b221d35352d691b2536e7bafcefdb",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000384.json",
+      "sha256": "65412619270534f83209db34a35920584eab5372f38f9e46db248077bca715e6",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000512.json",
+      "sha256": "ddcc42a306dfd7e4838d507a93405d785ed53a48fc07abd3885e33e473197977",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000640.json",
+      "sha256": "fb5fe884fe228d6a0ba4e82d746e671fa59c19a8a6dbe906633d2566f122aaeb",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000768.json",
+      "sha256": "ce7c2e31f3cbeee39e3063afbeb9911eb6aa04ee3f1f2dd2628c875afb49a31b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_000896.json",
+      "sha256": "f8215a95613c10fccacb1c24f9df3bff59214c6ab61ad0478b5d062e2e0f4a84",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001024.json",
+      "sha256": "e7c4d18816942d363d89793a3e6c4c8e2b82d3b65a92a2b2965fd904528fe0a3",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001152.json",
+      "sha256": "94c2818a63e6e6ec384a6e6c7cf74084eea391747362da0549716e77bfb68c9b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001280.json",
+      "sha256": "7821bcbaec41c32352a3a7efbd92f8adce07632f69efdfdd5dbc509783b4770b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001408.json",
+      "sha256": "1e90a19825790de323d0cc8ebbef4a76b6377862e5b98f9782518043924890f1",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001536.json",
+      "sha256": "9eba467d21dce69edec634386e5cd132192ea284a54ed111fa8ef02590908711",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001664.json",
+      "sha256": "a58d9f267107aa246c7a7bfad1533ac5e504cec27f046e7ec5adcaf8380d676e",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001792.json",
+      "sha256": "c9b07ad61efeac94da302607da7df0211417decac8b9b46f7a7bdcb3ba5386dd",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_001920.json",
+      "sha256": "6826a04c67eab736a7d6370bb55c1cc483030613e59e6cac5f30cb27b0c264df",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002048.json",
+      "sha256": "fb6a11caed8b0eb32b81563dcc6b8fb60b26cf37039ef2bae4722eed471baddb",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002176.json",
+      "sha256": "9b1df8d10b6355a04fecd59c9adc0ca1a58d8968ed08b60c025377a37b27dd35",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002304.json",
+      "sha256": "8355125a0179e09dbcc57af09820c7fdaefb52f38b6c4ccacec48602b24c34e9",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002432.json",
+      "sha256": "f6bdc63eae111980cb4ca4eff8c9806b6fb733292ef55e3db9f68c5160ff9880",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002560.json",
+      "sha256": "120d3de9a2850f2cd65e9cd1e3f0b0ef43c4f37e2f04434d5634021f499804f3",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002688.json",
+      "sha256": "49c7cb3861ffc339172388367001cde2a3b80a43c0d4725e21848e26156f450b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002816.json",
+      "sha256": "8044451b22236a97c7487bb6219518e5abb0807a195315c591571b0b433588e0",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_002944.json",
+      "sha256": "5afb94a239c989f6647edd2fbfa2339a2c4b2776bdfbe707601e1ce02a58fdf2",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003072.json",
+      "sha256": "3297fcef73c2d23693b09ac956cf1a6f0351dbb54bf836a9efd32085c624b427",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003200.json",
+      "sha256": "83972da3caa8f11f89bb2966ea6e32ece7f67e8ce8de9d61733147cab8adf5af",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003328.json",
+      "sha256": "0f025d9023854d56c4aac0ba6558d4ffc13a86b5fe8c73f7ce0dbb50fd749a77",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003456.json",
+      "sha256": "a2fe3f0d9fa53a2355a04185b6f3359e7269c8092e9437a193e162989c609933",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003584.json",
+      "sha256": "93d8489f1e234fdae07a6f4f68821ef34a83fe5df3be6c9934fed6093dd3efdc",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003712.json",
+      "sha256": "223c294c1a8f6c22390d34becc2e24d150aff9e035de2cf9ec8108f44f947e9d",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003840.json",
+      "sha256": "a95ef899b9157e7827cd456e80b6cdeda5bca38282d0c667b57df477b27f66b4",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_003968.json",
+      "sha256": "e6dd7a3ed1120d1a8bf839d4d0552a7d6587ab92aea532cafe889c81ed7890b7",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004096.json",
+      "sha256": "4bd3669f32220393592849b8b9eda32d94ac29fdbeb5e17e3fa5a1216b129285",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004224.json",
+      "sha256": "51d25823cc085988c57d41e3aea40442ce9ed2bfa599f23ea75bb439f994db19",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004352.json",
+      "sha256": "b32b1ed285c961b3c8db84afbb2bf062e56c181ccf0c6b42f0388024e7ef34ac",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004480.json",
+      "sha256": "23101f8a95d2efb9b631da9df37c9c71897492dcec46307222ae2d8153a45987",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004608.json",
+      "sha256": "a2c0f71c511fc9b8ceee4411e7cacde7b721a3a58b26926be44367c20d1c3d87",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004736.json",
+      "sha256": "012fa783f9c09117716b51072c1f848dc89ad95f843e854f75471da1ce9e12fa",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004864.json",
+      "sha256": "56f1ceb50e36fdc1d464350189596a2dead09f418b7819d3a2fa81b7d69dc6c5",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_004992.json",
+      "sha256": "5172ca031f415717dc4539c5f8c51cd36cd400d7bb088b2b4c718ac2307b926f",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005120.json",
+      "sha256": "4bc92f9c902a00e241947329c0861f17ed66684ba768a20eb1664dd0b4cbe738",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005248.json",
+      "sha256": "ca41f21b27a55859da0c4251a5357c6464d29c18890c3c91b98bd45f933dd7d6",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005376.json",
+      "sha256": "25e0f4bf8b75c208e4522e164ba1b589650eabf24f69c0de276e8384df864725",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005504.json",
+      "sha256": "d4ddd9f8db208e4ea8b6443a72f88a9414bd065df2e4b5a783d31b8d709944de",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005632.json",
+      "sha256": "94e9a6ab60f6afc56128e1dbc4446f9ad1058a1bd2a07b17c2be5026554c7869",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005760.json",
+      "sha256": "e8b2c4ffbaf3f21ceb330b54efbf74e4bd4bb8c039de03c9c915635268584547",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_005888.json",
+      "sha256": "98abcd149d1195a3b213017f130dd9851adbb5b40990fdf8276960e4fc24ceb1",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006016.json",
+      "sha256": "62cc11f82a7c94809b69f62dd6abc5088d85211b807cebad9568a2e5ec22a36f",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006144.json",
+      "sha256": "d6df9de7d0d1d5cd69a669876c8302cb575cae308c9c0734df574f2b3982d90b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006272.json",
+      "sha256": "2230f8220d0794312e42fd6e2301710e9c03af675fabe33b2226dd8a196c222a",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006400.json",
+      "sha256": "860478cb6392ae2eba3fe5ce15c42047b916b5f6235de6a4281fd3611fd54d0a",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006528.json",
+      "sha256": "c56e3258b081e6e5238dc6c36f79d31a89ec8b28806eb1aea1944cab10750ff3",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006656.json",
+      "sha256": "056b06e8222bc54860ba8781c27ea102f863066a36e93245d119e313b45ae2d6",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006784.json",
+      "sha256": "2925a41a9c7eebe1e77d47628ba8c61f0cf191912d7166f2df35e6d3a1bb4f7b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_006912.json",
+      "sha256": "c3b82bb27318722946fd9fc854db38a5a312f4df34cf0c7964d9c50809a3aaca",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007040.json",
+      "sha256": "232f3195312ab912edfcd80acf4224f741753dcdf90a0afd3c5a60e5f3f566e0",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007168.json",
+      "sha256": "a5f149dbd150b7f1c35fa15e20b63aad6380adb6e15ccd14fce67a80359d1118",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007296.json",
+      "sha256": "339bbb9d0b3e8e435037d5620ae83bb3055dd72065e5065352b41ed145a745cf",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007424.json",
+      "sha256": "01d72607b905bd5b89c855074c786c1b1e6c467121496713a0d8ee1416b4ce39",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007552.json",
+      "sha256": "9bcaf1d36c3a7287bb1a26e5935f8897ba5d276042352de1747cd4df6e4cb33b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007680.json",
+      "sha256": "44d55daffb2c75c71cbc7f4fe3a9d8c33ee1d226bc1dcbde064ccc2051cc6154",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007808.json",
+      "sha256": "c3f0f860bdbf20ee842c888675db479848bd34802155741824c535c14e0b39fb",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_007936.json",
+      "sha256": "effd6d2c6976c2282fb3ca307bd017aa3ff8a7e49e82a78dc033e1a047a73728",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008064.json",
+      "sha256": "524ec1b6c0d2cd237b65275e33beac645c98e39054794a69f8cf6045cdf26cfb",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008192.json",
+      "sha256": "cc38070efd46559b73926b4cddbb23706082ca1bdd34c2bb90f83a752bed6a84",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008320.json",
+      "sha256": "15250b3afcc9f6473acead9e4fa63b857a67dd3fc3c3d19764712b7263f4955e",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008448.json",
+      "sha256": "8328a910d0034401b3071be09b68cec401bd878f7c82b3f751321bbc68a72027",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008576.json",
+      "sha256": "7625516daae617c09887d6a00c8b0e1a307d995001b4a6fa09b45e060a77c23f",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008704.json",
+      "sha256": "e69ce53809b7e167164f07c4cb6a45162e1fb59898605f3ed8780eb8ad1ab6fe",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008832.json",
+      "sha256": "4a72811c77f578ee1c596a25f27a03d3301ae5746c10400d5bea9fa559ecb3d2",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_008960.json",
+      "sha256": "44d2adf5b8514abcbccd4ed8ac503a8f33726839a2523156c6627b158b5ebeca",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_009088.json",
+      "sha256": "363036cbea9d6f0a9e3d4a07946a62f00d398ef7d7f2aa58870fe06c0470a612",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_009216.json",
+      "sha256": "65c7b05c36d5dba78c6ee056034a5b1eec9e8cd24f2281c789760551398e458b",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_009344.json",
+      "sha256": "24c5712bf2780fdc6c3b0ba712b7b70cab8f0e101fd27cdcbbff356b468c04ef",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_009472.json",
+      "sha256": "45969a7dffa979f4eaf303a96e1835cc2d6e39891aef074b15a7900dde9e95b5",
+      "cases": 128,
+      "rows": 1024
+    },
+    {
+      "path": "runs/repair/repair_secondary/chunk_009600.json",
+      "sha256": "274987aa83af5f7444ed1ae0da3e38f114285e26c3f98ca1d579524e4a81cd8a",
+      "cases": 8,
+      "rows": 64
+    }
+  ]
+}

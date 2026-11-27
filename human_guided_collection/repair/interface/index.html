@@ -7,7 +7,7 @@
 <div class="scenario"><label>Dataset <select id="domain"><option value="synthetic">Synthetic</option><option value="semi_native">USGS + controlled notices</option></select></label>
 <label>Context <input id="contextIndex" type="number" min="0" value="0"></label><button id="reset">Load context</button></div></header>
 <div id="notice" role="status" aria-live="polite"></div><p id="context" class="context"></p>
-<section class="metrics" aria-label="Current decision state"><div><small>Target probability</small><strong id="probability">—</strong><span id="beforeProbability"></span></div>
+<section class="metrics" aria-label="Current decision state"><div><small id="probabilityLabel">Target probability</small><strong id="probability">—</strong><span id="beforeProbability"></span></div>
 <div><small>Decision ticks</small><strong id="ticks">—</strong></div><div><small>Sensor requests left</small><strong id="budget">—</strong></div><div><small>Reviews opened</small><strong id="reviews">—</strong></div></section>
 <div class="workspace"><section class="panel network-panel"><div class="panel-heading"><h2>Evidence and decisions</h2><div class="tabs"><button id="graphTab" class="active">Network</button><button id="listTab">Linked list</button></div></div>
 <div id="legend"></div><div id="graphContainer"><svg id="network" viewBox="0 0 900 600" aria-label="Interactive provenance and decision network"></svg></div>

@@ -90,16 +90,26 @@ def build(state):
 
 def gexf(graph):
     ns="http://www.gexf.net/1.2draft";ET.register_namespace("",ns)
+    viz="http://www.gexf.net/1.2draft/viz";ET.register_namespace("viz",viz)
     root=ET.Element("{"+ns+"}gexf",version="1.2");g=ET.SubElement(root,"{"+ns+"}graph",mode="static",defaultedgetype="directed")
+    node_fields=("kind","report_id","operation","quote","document_sha256","posterior","feasible","action")
     for entity in ("node","edge"):
         attributes=ET.SubElement(g,"{"+ns+"}attributes",{"class":entity})
         ET.SubElement(attributes,"{"+ns+"}attribute",id="record",title="record",type="string")
+        for field in (node_fields if entity=="node" else ("relationship",)):
+            ET.SubElement(attributes,"{"+ns+"}attribute",id=field,title=field,type="string")
     nodes=ET.SubElement(g,"{"+ns+"}nodes")
     for n in graph["nodes"]:
         element=ET.SubElement(nodes,"{"+ns+"}node",id=n["id"],label=n["label"])
         values=ET.SubElement(element,"{"+ns+"}attvalues");ET.SubElement(values,"{"+ns+"}attvalue",{"for":"record","value":json.dumps(n,separators=(",",":"))})
+        for field in node_fields:
+            if field in n:ET.SubElement(values,"{"+ns+"}attvalue",{"for":field,"value":str(n[field])})
+        ET.SubElement(element,"{"+viz+"}position",x=str(n["x"]),y=str(n["y"]),z="0")
+        color=n["color"].lstrip("#")
+        ET.SubElement(element,"{"+viz+"}color",r=str(int(color[:2],16)),g=str(int(color[2:4],16)),b=str(int(color[4:6],16)))
     edges=ET.SubElement(g,"{"+ns+"}edges")
     for i,e in enumerate(graph["edges"]):
         element=ET.SubElement(edges,"{"+ns+"}edge",id=str(i),source=e["source"],target=e["target"],label=e["type"],weight=str(e["weight"]))
         values=ET.SubElement(element,"{"+ns+"}attvalues");ET.SubElement(values,"{"+ns+"}attvalue",{"for":"record","value":json.dumps(e,separators=(",",":"))})
+        ET.SubElement(values,"{"+ns+"}attvalue",{"for":"relationship","value":e["type"]})
     return ET.tostring(root,encoding="unicode",xml_declaration=True)

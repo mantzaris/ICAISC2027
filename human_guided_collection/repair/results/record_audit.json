@@ -1,0 +1,36 @@
+{
+  "completed_utc": "2026-11-27T17:06:26.389907+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "runs": [
+    "repair_primary",
+    "repair_secondary",
+    "repair_exact_text",
+    "repair_deception_stress"
+  ],
+  "rollouts": 220984,
+  "decisions": 883936,
+  "maximum_replay_error": 0.0,
+  "inputs": 38432,
+  "models": [
+    {
+      "model": "primary",
+      "accepted": 14406,
+      "abstention": 4810,
+      "correct_interpretation": 14406,
+      "incorrect_interpretation": 0,
+      "inputs": 19216
+    },
+    {
+      "model": "secondary",
+      "accepted": 14406,
+      "abstention": 4810,
+      "correct_interpretation": 14406,
+      "incorrect_interpretation": 0,
+      "inputs": 19216
+    }
+  ],
+  "unique_nli_pairs": 4,
+  "fresh_nli_max_error": 1.4878500645965076e-06,
+  "fresh_nli_decision_mismatches": 0,
+  "pass": true
+}
