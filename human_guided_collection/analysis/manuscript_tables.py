@@ -21,7 +21,8 @@ def interval(row):
 def estimate_cell(row):
     if row is None:
         return "---"
-    return r"\shortstack{" + number(row["mean"]) + r"\\" + interval(row) + "}"
+    # An interval immediately after \\ would be parsed as optional row spacing.
+    return r"\shortstack{" + number(row["mean"]) + r"\\{}" + interval(row) + "}"
 
 
 def write(name, lines):

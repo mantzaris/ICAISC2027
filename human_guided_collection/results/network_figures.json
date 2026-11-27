@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-27T01:09:48.794048+00:00",
+  "generated_utc": "2026-11-27T03:29:26.550400+00:00",
   "selection": "First lexicographic Full development identifier; useful-report condition for synthetic, all native development cases. No outcome or performance selection.",
   "scope": "Expanded publication provenance views; not the literal evaluated agent view or a newly tested human interface.",
   "renderer_sha256": "1a9d43a5788726560afd61fc2a383770df616364b20bbb40c53efbd96893decf",
@@ -81,7 +81,7 @@
         ]
       },
       "artifacts": {
-        "figures/network_synthetic.pdf": "18f6bb048ca050cffec97039499ea6d51e02b2497dd984cfdee1d6895b91649c",
+        "figures/network_synthetic.pdf": "58b6f7638caaf7ca41ded41c95b140cb1f089e246e11671bf4e8f59d59d06031",
         "figures/network_synthetic.gexf": "79a4435a34daf8a6546d205865f6600c52357d895eb6f16f15ea3779026b2ccf",
         "results/network_synthetic.json": "7ee3c5dd076bab52ad8bad8aa16ecf74ef30fd0dfcca438b2e943cec8c15b52e"
       }
@@ -159,7 +159,7 @@
         ]
       },
       "artifacts": {
-        "figures/network_native.pdf": "d1f1bd4aa64e05e5948b2538b3a570d308f656eb703587938f110f1576d4a6fd",
+        "figures/network_native.pdf": "c4f6a379620ab7e7b99cdbbe96cce1a2e485023b2ae48aa6cc515b353a6f8403",
         "figures/network_native.gexf": "bbaac913d058a3a0264f73fccf19964cc4fc2b4b17b9550d6f4709c025c22a5d",
         "results/network_native.json": "0b1296a87bdea7c4cd31bc4d6782a4905a3c6f763c97639b65cfbe9addc16f54"
       }

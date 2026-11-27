@@ -1,0 +1,1787 @@
+{
+  "checked_utc": "2026-11-27T03:28:58.615939+00:00",
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
+  "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+  "pass": true,
+  "runs": {
+    "evaluation_main_synthetic": {
+      "world_origins_matched": 8640,
+      "visible_views": 27840,
+      "collections": 69624,
+      "decisions": 103680,
+      "episodes": 8640,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 27840
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 16461,
+        "abstained": 3202,
+        "display_only": 6994,
+        "quote is not exact report evidence": 698,
+        "no_change": 485
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 7867965,
+          "logical_output_tokens": 313284,
+          "uncached_request_input_tokens": 6482066,
+          "uncached_request_output_tokens": 233703,
+          "cached_reviews": 960,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 2556.0499999999997
+        },
+        "automatic": {
+          "logical_input_tokens": 5261666,
+          "logical_output_tokens": 319020,
+          "uncached_request_input_tokens": 5261666,
+          "uncached_request_output_tokens": 319020,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 1682.0
+        },
+        "agentic": {
+          "logical_input_tokens": 4606726,
+          "logical_output_tokens": 312949,
+          "uncached_request_input_tokens": 4606726,
+          "uncached_request_output_tokens": 312949,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 1322.0
+        },
+        "rules": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 0.0
+        },
+        "list": {
+          "logical_input_tokens": 7858062,
+          "logical_output_tokens": 312090,
+          "uncached_request_input_tokens": 7858062,
+          "uncached_request_output_tokens": 312090,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 2545.0999999999995
+        },
+        "premission": {
+          "logical_input_tokens": 1385899,
+          "logical_output_tokens": 79581,
+          "uncached_request_input_tokens": 1385899,
+          "uncached_request_output_tokens": 79581,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 960,
+          "input_tokens_p95": 1445.0
+        },
+        "display": {
+          "logical_input_tokens": 6708190,
+          "logical_output_tokens": 313830,
+          "uncached_request_input_tokens": 5322291,
+          "uncached_request_output_tokens": 234249,
+          "cached_reviews": 960,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 2051.0
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        },
+        "eig": {
+          "logical_input_tokens": 7838069,
+          "logical_output_tokens": 313574,
+          "uncached_request_input_tokens": 6452170,
+          "uncached_request_output_tokens": 233993,
+          "cached_reviews": 960,
+          "context_limit_reviews": 0,
+          "reviews": 3840,
+          "input_tokens_p95": 2525.0499999999997
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 9415,
+          "update_discarded_by_same_epoch_expiry": 107
+        },
+        "automatic": {
+          "retained_group_packet_updates": 9186,
+          "update_discarded_by_same_epoch_expiry": 77
+        },
+        "agentic": {},
+        "rules": {
+          "retained_group_packet_updates": 2830
+        },
+        "list": {
+          "retained_group_packet_updates": 9352,
+          "update_discarded_by_same_epoch_expiry": 110
+        },
+        "premission": {
+          "retained_group_packet_updates": 8337
+        },
+        "display": {},
+        "autonomous": {},
+        "eig": {
+          "retained_group_packet_updates": 9279,
+          "update_discarded_by_same_epoch_expiry": 87
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_main_real": {
+      "world_origins_matched": 2349,
+      "visible_views": 7569,
+      "collections": 4698,
+      "decisions": 28188,
+      "episodes": 2349,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 7565,
+        "length": 4
+      },
+      "intervention_outcomes": {
+        "abstained": 980,
+        "knowledge_updated": 3671,
+        "display_only": 1636,
+        "quote is not exact report evidence": 1066,
+        "citation exceeds the registered length limit": 160,
+        "no_change": 51,
+        "generation truncated": 4,
+        "retracted": 1
+      },
+      "generation_resources_by_method": {
+        "rules": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 0.0
+        },
+        "eig": {
+          "logical_input_tokens": 3320947,
+          "logical_output_tokens": 105231,
+          "uncached_request_input_tokens": 2100248,
+          "uncached_request_output_tokens": 62658,
+          "cached_reviews": 420,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3830.3999999999996
+        },
+        "premission": {
+          "logical_input_tokens": 743348,
+          "logical_output_tokens": 26484,
+          "uncached_request_input_tokens": 743348,
+          "uncached_request_output_tokens": 26484,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 261,
+          "input_tokens_p95": 3211.0
+        },
+        "agentic": {
+          "logical_input_tokens": 2539787,
+          "logical_output_tokens": 107759,
+          "uncached_request_input_tokens": 2539787,
+          "uncached_request_output_tokens": 107759,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 2949.7
+        },
+        "automatic": {
+          "logical_input_tokens": 2703157,
+          "logical_output_tokens": 111028,
+          "uncached_request_input_tokens": 2703157,
+          "uncached_request_output_tokens": 111028,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3169.0
+        },
+        "full": {
+          "logical_input_tokens": 3321413,
+          "logical_output_tokens": 105215,
+          "uncached_request_input_tokens": 2578065,
+          "uncached_request_output_tokens": 78731,
+          "cached_reviews": 261,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3830.5499999999997
+        },
+        "list": {
+          "logical_input_tokens": 3317223,
+          "logical_output_tokens": 104995,
+          "uncached_request_input_tokens": 3317223,
+          "uncached_request_output_tokens": 104995,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3829.5499999999997
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        },
+        "display": {
+          "logical_input_tokens": 3102949,
+          "logical_output_tokens": 105493,
+          "uncached_request_input_tokens": 1901914,
+          "uncached_request_output_tokens": 63415,
+          "cached_reviews": 414,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3515.85
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "rules": {
+          "retained_group_packet_updates": 32
+        },
+        "eig": {
+          "retained_group_packet_updates": 405
+        },
+        "premission": {
+          "retained_group_packet_updates": 405
+        },
+        "agentic": {},
+        "automatic": {
+          "retained_group_packet_updates": 418
+        },
+        "full": {
+          "retained_group_packet_updates": 405
+        },
+        "list": {
+          "retained_group_packet_updates": 394
+        },
+        "autonomous": {},
+        "display": {}
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.1669065141289561
+    },
+    "evaluation_fixed_window_synthetic": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 4145,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1673,
+        "abstained": 132,
+        "quote is not exact report evidence": 115
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3960016,
+          "logical_output_tokens": 156758,
+          "uncached_request_input_tokens": 1183683,
+          "uncached_request_output_tokens": 37527,
+          "cached_reviews": 1442,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2598.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 4689,
+          "update_discarded_by_same_epoch_expiry": 50
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_fixed_window_real": {
+      "world_origins_matched": 261,
+      "visible_views": 1044,
+      "collections": 522,
+      "decisions": 3132,
+      "episodes": 261,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1043,
+        "length": 1
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 847,
+        "quote is not exact report evidence": 170,
+        "citation exceeds the registered length limit": 23,
+        "generation truncated": 1,
+        "no_change": 3
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3353663,
+          "logical_output_tokens": 105178,
+          "uncached_request_input_tokens": 890351,
+          "uncached_request_output_tokens": 26179,
+          "cached_reviews": 783,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3849.85
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 405
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_no_grouping_synthetic": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 4142,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1691,
+        "abstained": 95,
+        "quote is not exact report evidence": 85,
+        "no_change": 49
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3935043,
+          "logical_output_tokens": 157250,
+          "uncached_request_input_tokens": 3242129,
+          "uncached_request_output_tokens": 117431,
+          "cached_reviews": 480,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2521.2
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 4675,
+          "update_discarded_by_same_epoch_expiry": 52
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_no_grouping_real": {
+      "world_origins_matched": 261,
+      "visible_views": 1044,
+      "collections": 522,
+      "decisions": 3132,
+      "episodes": 261,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1043,
+        "length": 1
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 846,
+        "quote is not exact report evidence": 169,
+        "citation exceeds the registered length limit": 25,
+        "generation truncated": 1,
+        "no_change": 3
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3315182,
+          "logical_output_tokens": 105378,
+          "uncached_request_input_tokens": 2114147,
+          "uncached_request_output_tokens": 63300,
+          "cached_reviews": 414,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3820.5499999999997
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 405
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_no_expiry_synthetic": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 4140,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1673,
+        "abstained": 131,
+        "quote is not exact report evidence": 114,
+        "no_change": 2
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3932749,
+          "logical_output_tokens": 156688,
+          "uncached_request_input_tokens": 1161760,
+          "uncached_request_output_tokens": 37634,
+          "cached_reviews": 1440,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2541.4999999999995
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 4729
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_no_expiry_real": {
+      "world_origins_matched": 261,
+      "visible_views": 1044,
+      "collections": 522,
+      "decisions": 3132,
+      "episodes": 261,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1043,
+        "length": 1
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 846,
+        "quote is not exact report evidence": 169,
+        "citation exceeds the registered length limit": 25,
+        "generation truncated": 1,
+        "no_change": 3
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3321230,
+          "logical_output_tokens": 105241,
+          "uncached_request_input_tokens": 719524,
+          "uncached_request_output_tokens": 21542,
+          "cached_reviews": 829,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3830.5499999999997
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 405
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_no_cap_synthetic": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 4145,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1679,
+        "abstained": 134,
+        "quote is not exact report evidence": 107
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3933466,
+          "logical_output_tokens": 156757,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 1920,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2541.4999999999995
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 4689,
+          "update_discarded_by_same_epoch_expiry": 51
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_no_cap_real": {
+      "world_origins_matched": 261,
+      "visible_views": 1044,
+      "collections": 522,
+      "decisions": 3132,
+      "episodes": 261,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1043,
+        "length": 1
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 846,
+        "quote is not exact report evidence": 169,
+        "citation exceeds the registered length limit": 25,
+        "generation truncated": 1,
+        "no_change": 3
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3321413,
+          "logical_output_tokens": 105215,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 1044,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3830.5499999999997
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 405
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_constant_reliability_synthetic": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 4135,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1679,
+        "abstained": 115,
+        "quote is not exact report evidence": 125,
+        "no_change": 1
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3939197,
+          "logical_output_tokens": 157102,
+          "uncached_request_input_tokens": 2700490,
+          "uncached_request_output_tokens": 95572,
+          "cached_reviews": 741,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2534.2999999999997
+        }
+      },
+      "delayed_group_update_counts_by_method": {},
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_constant_reliability_real": {
+      "world_origins_matched": 261,
+      "visible_views": 1044,
+      "collections": 522,
+      "decisions": 3132,
+      "episodes": 261,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1043,
+        "length": 1
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 846,
+        "quote is not exact report evidence": 169,
+        "citation exceeds the registered length limit": 25,
+        "generation truncated": 1,
+        "no_change": 3
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3321152,
+          "logical_output_tokens": 105221,
+          "uncached_request_input_tokens": 2042843,
+          "uncached_request_output_tokens": 60830,
+          "cached_reviews": 438,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3830.199999999999
+        }
+      },
+      "delayed_group_update_counts_by_method": {},
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_automatic_eig_synthetic": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 3913,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1756,
+        "abstained": 160,
+        "quote is not exact report evidence": 4
+      },
+      "generation_resources_by_method": {
+        "automatic": {
+          "logical_input_tokens": 2628803,
+          "logical_output_tokens": 159088,
+          "uncached_request_input_tokens": 1439976,
+          "uncached_request_output_tokens": 75911,
+          "cached_reviews": 974,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 1679.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "automatic": {
+          "retained_group_packet_updates": 4560,
+          "update_discarded_by_same_epoch_expiry": 45
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_automatic_eig_real": {
+      "world_origins_matched": 261,
+      "visible_views": 1044,
+      "collections": 522,
+      "decisions": 3132,
+      "episodes": 261,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1044
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 876,
+        "quote is not exact report evidence": 130,
+        "no_change": 16,
+        "citation exceeds the registered length limit": 21,
+        "retracted": 1
+      },
+      "generation_resources_by_method": {
+        "automatic": {
+          "logical_input_tokens": 2702750,
+          "logical_output_tokens": 110861,
+          "uncached_request_input_tokens": 1750147,
+          "uncached_request_output_tokens": 68416,
+          "cached_reviews": 401,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3171.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "automatic": {
+          "retained_group_packet_updates": 418
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.1669065141289561
+    },
+    "evaluation_generated_forecasts": {
+      "world_origins_matched": 1920,
+      "visible_views": 5760,
+      "collections": 18087,
+      "decisions": 23040,
+      "episodes": 1920,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 5760
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 5145,
+        "abstained": 420,
+        "quote is not exact report evidence": 194,
+        "no_change": 1
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3948190,
+          "logical_output_tokens": 161152,
+          "uncached_request_input_tokens": 3948190,
+          "uncached_request_output_tokens": 161152,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2585.05
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        },
+        "automatic": {
+          "logical_input_tokens": 2682018,
+          "logical_output_tokens": 157129,
+          "uncached_request_input_tokens": 2682018,
+          "uncached_request_output_tokens": 157129,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 1699.0
+        },
+        "eig": {
+          "logical_input_tokens": 3948743,
+          "logical_output_tokens": 160927,
+          "uncached_request_input_tokens": 3257749,
+          "uncached_request_output_tokens": 119102,
+          "cached_reviews": 480,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2569.45
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 5116,
+          "update_discarded_by_same_epoch_expiry": 180
+        },
+        "autonomous": {},
+        "automatic": {
+          "retained_group_packet_updates": 5462,
+          "update_discarded_by_same_epoch_expiry": 233
+        },
+        "eig": {
+          "retained_group_packet_updates": 5112,
+          "update_discarded_by_same_epoch_expiry": 173
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_mechanism_oracle": {
+      "world_origins_matched": 480,
+      "visible_views": 1920,
+      "collections": 3993,
+      "decisions": 5760,
+      "episodes": 480,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1920
+      },
+      "intervention_outcomes": {
+        "abstained": 480,
+        "knowledge_updated": 1440
+      },
+      "generation_resources_by_method": {
+        "oracle": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 0.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "oracle": {
+          "retained_group_packet_updates": 2403,
+          "update_discarded_by_same_epoch_expiry": 105
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_stress_tight_budget": {
+      "world_origins_matched": 768,
+      "visible_views": 2304,
+      "collections": 3673,
+      "decisions": 9216,
+      "episodes": 768,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 2304
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 2104,
+        "no_change": 32,
+        "abstained": 105,
+        "quote is not exact report evidence": 63
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 1511907,
+          "logical_output_tokens": 63899,
+          "uncached_request_input_tokens": 1511907,
+          "uncached_request_output_tokens": 63899,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 2372.2
+        },
+        "automatic": {
+          "logical_input_tokens": 1018778,
+          "logical_output_tokens": 65205,
+          "uncached_request_input_tokens": 1018778,
+          "uncached_request_output_tokens": 65205,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 1611.0
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        },
+        "eig": {
+          "logical_input_tokens": 1510949,
+          "logical_output_tokens": 63925,
+          "uncached_request_input_tokens": 1234166,
+          "uncached_request_output_tokens": 47465,
+          "cached_reviews": 192,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 2375.25
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 1028
+        },
+        "automatic": {
+          "retained_group_packet_updates": 979
+        },
+        "autonomous": {},
+        "eig": {
+          "retained_group_packet_updates": 1024
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_stress_source_denial": {
+      "world_origins_matched": 768,
+      "visible_views": 2304,
+      "collections": 6796,
+      "decisions": 9216,
+      "episodes": 768,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 2304
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 2048,
+        "quote is not exact report evidence": 80,
+        "abstained": 176
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 1586397,
+          "logical_output_tokens": 62853,
+          "uncached_request_input_tokens": 1549380,
+          "uncached_request_output_tokens": 61646,
+          "cached_reviews": 15,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 2615.3
+        },
+        "automatic": {
+          "logical_input_tokens": 1056747,
+          "logical_output_tokens": 63832,
+          "uncached_request_input_tokens": 1028413,
+          "uncached_request_output_tokens": 62457,
+          "cached_reviews": 18,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 1699.0
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        },
+        "eig": {
+          "logical_input_tokens": 1588551,
+          "logical_output_tokens": 62816,
+          "uncached_request_input_tokens": 1273071,
+          "uncached_request_output_tokens": 45523,
+          "cached_reviews": 208,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 2650.5
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 1976,
+          "update_discarded_by_same_epoch_expiry": 9
+        },
+        "automatic": {
+          "retained_group_packet_updates": 2030,
+          "update_discarded_by_same_epoch_expiry": 12
+        },
+        "autonomous": {},
+        "eig": {
+          "retained_group_packet_updates": 1995,
+          "update_discarded_by_same_epoch_expiry": 7
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_stress_unmodeled_onset": {
+      "world_origins_matched": 768,
+      "visible_views": 2304,
+      "collections": 6163,
+      "decisions": 9216,
+      "episodes": 768,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 2304
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 2040,
+        "abstained": 161,
+        "quote is not exact report evidence": 103
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 1575405,
+          "logical_output_tokens": 62737,
+          "uncached_request_input_tokens": 703037,
+          "uncached_request_output_tokens": 24269,
+          "cached_reviews": 463,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 2551.2
+        },
+        "automatic": {
+          "logical_input_tokens": 1053802,
+          "logical_output_tokens": 63864,
+          "uncached_request_input_tokens": 440041,
+          "uncached_request_output_tokens": 23112,
+          "cached_reviews": 480,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 1684.65
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        },
+        "eig": {
+          "logical_input_tokens": 1568184,
+          "logical_output_tokens": 62730,
+          "uncached_request_input_tokens": 702091,
+          "uncached_request_output_tokens": 24311,
+          "cached_reviews": 462,
+          "context_limit_reviews": 0,
+          "reviews": 768,
+          "input_tokens_p95": 2525.65
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 1856,
+          "update_discarded_by_same_epoch_expiry": 10
+        },
+        "automatic": {
+          "retained_group_packet_updates": 1840,
+          "update_discarded_by_same_epoch_expiry": 12
+        },
+        "autonomous": {},
+        "eig": {
+          "retained_group_packet_updates": 1818,
+          "update_discarded_by_same_epoch_expiry": 9
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_delayed_reports": {
+      "world_origins_matched": 1044,
+      "visible_views": 3132,
+      "collections": 2088,
+      "decisions": 12528,
+      "episodes": 1044,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 3132
+      },
+      "intervention_outcomes": {
+        "abstained": 1566,
+        "knowledge_updated": 1254,
+        "quote is not exact report evidence": 276,
+        "no_change": 6,
+        "citation exceeds the registered length limit": 29,
+        "retracted": 1
+      },
+      "generation_resources_by_method": {
+        "eig": {
+          "logical_input_tokens": 2519926,
+          "logical_output_tokens": 87485,
+          "uncached_request_input_tokens": 672142,
+          "uncached_request_output_tokens": 19785,
+          "cached_reviews": 843,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3542.85
+        },
+        "automatic": {
+          "logical_input_tokens": 1958795,
+          "logical_output_tokens": 88948,
+          "uncached_request_input_tokens": 1958795,
+          "uncached_request_output_tokens": 88948,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 2918.85
+        },
+        "full": {
+          "logical_input_tokens": 2520222,
+          "logical_output_tokens": 87495,
+          "uncached_request_input_tokens": 2520222,
+          "uncached_request_output_tokens": 87495,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3544.0
+        },
+        "autonomous": {
+          "logical_input_tokens": 0,
+          "logical_output_tokens": 0,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 0,
+          "input_tokens_p95": 0.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "eig": {},
+        "automatic": {},
+        "full": {},
+        "autonomous": {}
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_secondary_synthetic": {
+      "world_origins_matched": 384,
+      "visible_views": 1536,
+      "collections": 2836,
+      "decisions": 4608,
+      "episodes": 384,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1536
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 745,
+        "citation exceeds the registered length limit": 249,
+        "quote is not exact report evidence": 164,
+        "display_only": 324,
+        "no_change": 54
+      },
+      "generation_resources_by_method": {
+        "automatic": {
+          "logical_input_tokens": 587419,
+          "logical_output_tokens": 45331,
+          "uncached_request_input_tokens": 587419,
+          "uncached_request_output_tokens": 45331,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 1833.0
+        },
+        "eig": {
+          "logical_input_tokens": 844816,
+          "logical_output_tokens": 52062,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 384,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 2596.7
+        },
+        "full": {
+          "logical_input_tokens": 844816,
+          "logical_output_tokens": 52062,
+          "uncached_request_input_tokens": 844816,
+          "uncached_request_output_tokens": 52062,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 2596.7
+        },
+        "agentic": {
+          "logical_input_tokens": 526462,
+          "logical_output_tokens": 40165,
+          "uncached_request_input_tokens": 526462,
+          "uncached_request_output_tokens": 40165,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 1504.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "automatic": {
+          "retained_group_packet_updates": 761
+        },
+        "eig": {
+          "retained_group_packet_updates": 690
+        },
+        "full": {
+          "retained_group_packet_updates": 690
+        },
+        "agentic": {}
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_seed_100003_synthetic": {
+      "world_origins_matched": 384,
+      "visible_views": 1536,
+      "collections": 3149,
+      "decisions": 4608,
+      "episodes": 384,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1536
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1022,
+        "abstained": 96,
+        "quote is not exact report evidence": 58,
+        "display_only": 348,
+        "no_change": 12
+      },
+      "generation_resources_by_method": {
+        "automatic": {
+          "logical_input_tokens": 526990,
+          "logical_output_tokens": 31979,
+          "uncached_request_input_tokens": 526990,
+          "uncached_request_output_tokens": 31979,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 1678.85
+        },
+        "eig": {
+          "logical_input_tokens": 784212,
+          "logical_output_tokens": 31302,
+          "uncached_request_input_tokens": 645643,
+          "uncached_request_output_tokens": 23407,
+          "cached_reviews": 96,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 2536.0
+        },
+        "full": {
+          "logical_input_tokens": 785895,
+          "logical_output_tokens": 31271,
+          "uncached_request_input_tokens": 785895,
+          "uncached_request_output_tokens": 31271,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 2537.6499999999996
+        },
+        "agentic": {
+          "logical_input_tokens": 460409,
+          "logical_output_tokens": 31111,
+          "uncached_request_input_tokens": 460409,
+          "uncached_request_output_tokens": 31111,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 1319.6999999999998
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "automatic": {
+          "retained_group_packet_updates": 908,
+          "update_discarded_by_same_epoch_expiry": 2
+        },
+        "eig": {
+          "retained_group_packet_updates": 896,
+          "update_discarded_by_same_epoch_expiry": 1
+        },
+        "full": {
+          "retained_group_packet_updates": 900,
+          "update_discarded_by_same_epoch_expiry": 2
+        },
+        "agentic": {}
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_seed_200003_synthetic": {
+      "world_origins_matched": 384,
+      "visible_views": 1536,
+      "collections": 3144,
+      "decisions": 4608,
+      "episodes": 384,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 1536
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 1023,
+        "abstained": 102,
+        "quote is not exact report evidence": 43,
+        "display_only": 349,
+        "no_change": 19
+      },
+      "generation_resources_by_method": {
+        "automatic": {
+          "logical_input_tokens": 525037,
+          "logical_output_tokens": 31866,
+          "uncached_request_input_tokens": 525037,
+          "uncached_request_output_tokens": 31866,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 1666.0
+        },
+        "eig": {
+          "logical_input_tokens": 784115,
+          "logical_output_tokens": 31246,
+          "uncached_request_input_tokens": 645546,
+          "uncached_request_output_tokens": 23329,
+          "cached_reviews": 96,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 2507.0
+        },
+        "full": {
+          "logical_input_tokens": 785505,
+          "logical_output_tokens": 31204,
+          "uncached_request_input_tokens": 785505,
+          "uncached_request_output_tokens": 31204,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 2515.0499999999997
+        },
+        "agentic": {
+          "logical_input_tokens": 460394,
+          "logical_output_tokens": 31212,
+          "uncached_request_input_tokens": 460394,
+          "uncached_request_output_tokens": 31212,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 384,
+          "input_tokens_p95": 1319.6999999999998
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "automatic": {
+          "retained_group_packet_updates": 898,
+          "update_discarded_by_same_epoch_expiry": 2
+        },
+        "eig": {
+          "retained_group_packet_updates": 894,
+          "update_discarded_by_same_epoch_expiry": 2
+        },
+        "full": {
+          "retained_group_packet_updates": 908,
+          "update_discarded_by_same_epoch_expiry": 3
+        },
+        "agentic": {}
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    },
+    "evaluation_secondary_real": {
+      "world_origins_matched": 1044,
+      "visible_views": 4176,
+      "collections": 2088,
+      "decisions": 12528,
+      "episodes": 1044,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 3038,
+        "length": 1138
+      },
+      "intervention_outcomes": {
+        "no_change": 1542,
+        "Expecting ',' delimiter: line 1 column 76 (char 75)": 81,
+        "Expecting ',' delimiter: line 1 column 78 (char 77)": 153,
+        "generation truncated": 1138,
+        "Expecting ',' delimiter: line 1 column 77 (char 76)": 101,
+        "Expecting ',' delimiter: line 1 column 208 (char 207)": 1,
+        "quote is not exact report evidence": 489,
+        "Expecting property name enclosed in double quotes: line 1 column 80 (char 79)": 36,
+        "Expecting property name enclosed in double quotes: line 1 column 79 (char 78)": 14,
+        "uncited annotation": 260,
+        "Expecting ',' delimiter: line 1 column 79 (char 78)": 60,
+        "Expecting property name enclosed in double quotes: line 1 column 152 (char 151)": 1,
+        "abstained": 85,
+        "knowledge_updated": 5,
+        "Expecting property name enclosed in double quotes: line 1 column 78 (char 77)": 23,
+        "Expecting property name enclosed in double quotes: line 1 column 175 (char 174)": 1,
+        "Expecting property name enclosed in double quotes: line 1 column 77 (char 76)": 18,
+        "Expecting ',' delimiter: line 1 column 74 (char 73)": 42,
+        "Expecting property name enclosed in double quotes: line 1 column 75 (char 74)": 14,
+        "Expecting ',' delimiter: line 1 column 211 (char 210)": 2,
+        "Expecting ',' delimiter: line 1 column 160 (char 159)": 5,
+        "Expecting ',' delimiter: line 1 column 75 (char 74)": 46,
+        "Unterminated string starting at: line 1 column 131 (char 130)": 3,
+        "Expecting property name enclosed in double quotes: line 1 column 76 (char 75)": 6,
+        "Expecting ',' delimiter: line 1 column 89 (char 88)": 2,
+        "Unterminated string starting at: line 1 column 54 (char 53)": 1,
+        "Unterminated string starting at: line 1 column 248 (char 247)": 1,
+        "Expecting ',' delimiter: line 1 column 290 (char 289)": 2,
+        "Expecting ',' delimiter: line 1 column 451 (char 450)": 2,
+        "Expecting ',' delimiter: line 1 column 123 (char 122)": 2,
+        "Unterminated string starting at: line 1 column 108 (char 107)": 2,
+        "Expecting ',' delimiter: line 1 column 188 (char 187)": 1,
+        "Expecting property name enclosed in double quotes: line 1 column 487 (char 486)": 2,
+        "Expecting ',' delimiter: line 1 column 171 (char 170)": 2,
+        "Expecting ',' delimiter: line 1 column 128 (char 127)": 1,
+        "Expecting ',' delimiter: line 1 column 73 (char 72)": 1,
+        "Expecting property name enclosed in double quotes: line 1 column 296 (char 295)": 2,
+        "Expecting ',' delimiter: line 1 column 151 (char 150)": 2,
+        "Expecting ',' delimiter: line 1 column 194 (char 193)": 1,
+        "Expecting ',' delimiter: line 1 column 113 (char 112)": 2,
+        "Expecting ',' delimiter: line 1 column 101 (char 100)": 2,
+        "Expecting ',' delimiter: line 1 column 80 (char 79)": 2,
+        "display_only": 4,
+        "Expecting ',' delimiter: line 1 column 169 (char 168)": 2,
+        "Expecting ',' delimiter: line 1 column 82 (char 81)": 1,
+        "Expecting ',' delimiter: line 2 column 1 (char 83)": 1,
+        "Expecting ',' delimiter: line 1 column 98 (char 97)": 2,
+        "Expecting ',' delimiter: line 1 column 214 (char 213)": 2,
+        "citation exceeds the registered length limit": 1,
+        "Expecting ',' delimiter: line 1 column 83 (char 82)": 2,
+        "Expecting ',' delimiter: line 1 column 140 (char 139)": 2,
+        "Expecting ',' delimiter: line 1 column 107 (char 106)": 2,
+        "Expecting property name enclosed in double quotes: line 1 column 214 (char 213)": 1
+      },
+      "generation_resources_by_method": {
+        "eig": {
+          "logical_input_tokens": 3538405,
+          "logical_output_tokens": 147224,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 1044,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 4040.7
+        },
+        "agentic": {
+          "logical_input_tokens": 2924573,
+          "logical_output_tokens": 167098,
+          "uncached_request_input_tokens": 2924573,
+          "uncached_request_output_tokens": 167098,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3424.0
+        },
+        "automatic": {
+          "logical_input_tokens": 2929937,
+          "logical_output_tokens": 181924,
+          "uncached_request_input_tokens": 2929937,
+          "uncached_request_output_tokens": 181924,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3428.0
+        },
+        "full": {
+          "logical_input_tokens": 3538405,
+          "logical_output_tokens": 147224,
+          "uncached_request_input_tokens": 3538405,
+          "uncached_request_output_tokens": 147224,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 4040.7
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "eig": {},
+        "agentic": {},
+        "automatic": {},
+        "full": {}
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_seed_100003_real": {
+      "world_origins_matched": 1044,
+      "visible_views": 4176,
+      "collections": 2088,
+      "decisions": 12528,
+      "episodes": 1044,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 4174,
+        "length": 2
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 2595,
+        "display_only": 839,
+        "quote is not exact report evidence": 615,
+        "citation exceeds the registered length limit": 90,
+        "no_change": 34,
+        "generation truncated": 2,
+        "retracted": 1
+      },
+      "generation_resources_by_method": {
+        "eig": {
+          "logical_input_tokens": 3324285,
+          "logical_output_tokens": 105900,
+          "uncached_request_input_tokens": 2131072,
+          "uncached_request_output_tokens": 64104,
+          "cached_reviews": 411,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3832.0999999999995
+        },
+        "agentic": {
+          "logical_input_tokens": 2539787,
+          "logical_output_tokens": 108316,
+          "uncached_request_input_tokens": 2539787,
+          "uncached_request_output_tokens": 108316,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 2949.7
+        },
+        "automatic": {
+          "logical_input_tokens": 2703990,
+          "logical_output_tokens": 111846,
+          "uncached_request_input_tokens": 2703990,
+          "uncached_request_output_tokens": 111846,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3169.0
+        },
+        "full": {
+          "logical_input_tokens": 3324699,
+          "logical_output_tokens": 105914,
+          "uncached_request_input_tokens": 3324699,
+          "uncached_request_output_tokens": 105914,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3830.85
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "eig": {
+          "retained_group_packet_updates": 409
+        },
+        "agentic": {},
+        "automatic": {
+          "retained_group_packet_updates": 418
+        },
+        "full": {
+          "retained_group_packet_updates": 409
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_seed_200003_real": {
+      "world_origins_matched": 1044,
+      "visible_views": 4176,
+      "collections": 2088,
+      "decisions": 12528,
+      "episodes": 1044,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 4174,
+        "length": 2
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 2584,
+        "display_only": 846,
+        "quote is not exact report evidence": 630,
+        "citation exceeds the registered length limit": 83,
+        "no_change": 31,
+        "generation truncated": 2
+      },
+      "generation_resources_by_method": {
+        "eig": {
+          "logical_input_tokens": 3321550,
+          "logical_output_tokens": 104955,
+          "uncached_request_input_tokens": 2112374,
+          "uncached_request_output_tokens": 62940,
+          "cached_reviews": 417,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3829.5499999999997
+        },
+        "agentic": {
+          "logical_input_tokens": 2539787,
+          "logical_output_tokens": 107437,
+          "uncached_request_input_tokens": 2539787,
+          "uncached_request_output_tokens": 107437,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 2949.7
+        },
+        "automatic": {
+          "logical_input_tokens": 2703316,
+          "logical_output_tokens": 110114,
+          "uncached_request_input_tokens": 2703316,
+          "uncached_request_output_tokens": 110114,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3169.0
+        },
+        "full": {
+          "logical_input_tokens": 3321936,
+          "logical_output_tokens": 104929,
+          "uncached_request_input_tokens": 3321936,
+          "uncached_request_output_tokens": 104929,
+          "cached_reviews": 0,
+          "context_limit_reviews": 0,
+          "reviews": 1044,
+          "input_tokens_p95": 3828.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "eig": {
+          "retained_group_packet_updates": 401
+        },
+        "agentic": {},
+        "automatic": {
+          "retained_group_packet_updates": 414
+        },
+        "full": {
+          "retained_group_packet_updates": 401
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.16690651412895607
+    },
+    "evaluation_weight_one": {
+      "world_origins_matched": 960,
+      "visible_views": 3840,
+      "collections": 8069,
+      "decisions": 11520,
+      "episodes": 960,
+      "pass": true,
+      "auditor_sha256": "7d5fb2085bf235d48538c1c0f331378bfe00fd533b7be2f2b5b244d3a42decac",
+      "max_budget_error": 0.0,
+      "max_brier_error": 0.0,
+      "generation_finish_reasons": {
+        "stop": 3840
+      },
+      "intervention_outcomes": {
+        "knowledge_updated": 3433,
+        "abstained": 294,
+        "quote is not exact report evidence": 113
+      },
+      "generation_resources_by_method": {
+        "full": {
+          "logical_input_tokens": 3933466,
+          "logical_output_tokens": 156757,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 1920,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 2541.4999999999995
+        },
+        "automatic": {
+          "logical_input_tokens": 2631749,
+          "logical_output_tokens": 159506,
+          "uncached_request_input_tokens": 0,
+          "uncached_request_output_tokens": 0,
+          "cached_reviews": 1920,
+          "context_limit_reviews": 0,
+          "reviews": 1920,
+          "input_tokens_p95": 1683.0
+        }
+      },
+      "delayed_group_update_counts_by_method": {
+        "full": {
+          "retained_group_packet_updates": 4689,
+          "update_discarded_by_same_epoch_expiry": 51
+        },
+        "automatic": {
+          "retained_group_packet_updates": 4598,
+          "update_discarded_by_same_epoch_expiry": 45
+        }
+      },
+      "delayed_group_update_interpretation": "Structural exposure counts, not an effect estimate. Forecasts are keyed by provenance group, so an old predicate's precommitted comparison can adjust a replacement predicate when its packet returns. Same-epoch expiry discards that update before scoring.",
+      "token_accounting": "Logical inputs include context-limit requests; uncached-request tokens exclude those failures. Internal vLLM prefix reuse is not measured. These are token counts, not per-arm GPU time.",
+      "calibration_prevalence_forecast_brier": 0.25
+    }
+  },
+  "scope": "All saved evaluation episodes; record audit complements numerical replay. Exact citation is not semantic entailment.",
+  "episodes": 26427,
+  "decisions": 317124,
+  "collections": 166336,
+  "visible_views": 91893,
+  "world_origins_matched": 26427
+}

@@ -66,7 +66,7 @@ The primary model is Qwen3-8B revision `b968826d9c46dd6066d109eabc6255188de91218
 
 The runtime session file contains the user-authorized execution deadline. A later reproduction needs its own explicit execution window; the original run's deadline must remain preserved in the archived protocol. Do not silently disable the deadline check to extend the current authorized study.
 
-Deterministic replay and analysis can run after the original deadline because they consume saved artifacts. Fresh generative execution checks the active authorized session window. The original queue additionally retains its original deadline; a later authorized regeneration can invoke each recorded `study.run` configuration under its separately documented session instead of treating the archived queue's deadline as a new authorization.
+The individual `analysis/replay.py` and analysis scripts can run after the original deadline because they consume saved artifacts. Fresh generative execution checks the active authorized session window. The original orchestration queues, including `runtime/replay_queue.py`, also retain their deadline checks; they are not permission for a later execution window. A later authorized regeneration can invoke each recorded `study.run` configuration under its separately documented session while preserving the archived session record.
 
 Fresh evaluation generation needs a separate working copy with empty evaluation
 run folders and generation-output caches; otherwise completed episodes and

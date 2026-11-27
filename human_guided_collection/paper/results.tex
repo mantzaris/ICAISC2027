@@ -43,5 +43,9 @@ The native improvement is not reproduced under the frozen Phi setup. Full scores
 
 Phi behaves differently on synthetic reports: all accepted Full and Automatic proposals have confidence .5 and remain numerically neutral. These controls expose both output-validation failures and a zero-support state that the reliability rule cannot strengthen on its own. They do not isolate intrinsic reasoning ability or establish transfer to other analyst models. The fixed prompts, decoding stack and output budget are part of the evaluated setup.
 
-% Final decoding controls, resource accounting and complete replay evidence
-% are added after the complete frozen registry finishes. No interim PDF is packaged.
+Both Qwen native decoding repeats retain the primary pattern: Full--Agentic differences are $-.0532$ and $-.0533$, with descriptive intervals $[-.0812,-.0281]$ and $[-.0812,-.0283]$. Neither synthetic repeat recovers the useful-report improvement. Repeated decoding reuses the same worlds and does not establish population replication.
+
+\subsection{Compute and reproducibility}
+All 27 registered runs completed, totaling 26,427 rollouts and 317,124 decisions. The evaluation workflow took 6.94 hours on one RTX 6000 Ada, with 78.5\% time-weighted GPU utilization and 43,320 MiB peak device memory. Integrated device energy was 1.737 kWh; this includes shared-device diagnostics and excludes development and subsequent replay, rather than measuring isolated per-arm or wall-plug consumption. The independent record audit matched every saved world's source inputs. Detailed resource counts and integrity checks are retained in the supplement.
+
+% Add the full numerical replay result only after its completion.

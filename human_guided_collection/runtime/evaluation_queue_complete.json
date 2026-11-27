@@ -1,0 +1,32 @@
+{
+  "completed_utc": "2026-11-27T03:28:19.574288+00:00",
+  "runs": [
+    "evaluation_main_synthetic",
+    "evaluation_main_real",
+    "evaluation_fixed_window_synthetic",
+    "evaluation_fixed_window_real",
+    "evaluation_no_grouping_synthetic",
+    "evaluation_no_grouping_real",
+    "evaluation_no_expiry_synthetic",
+    "evaluation_no_expiry_real",
+    "evaluation_no_cap_synthetic",
+    "evaluation_no_cap_real",
+    "evaluation_constant_reliability_synthetic",
+    "evaluation_constant_reliability_real",
+    "evaluation_automatic_eig_synthetic",
+    "evaluation_automatic_eig_real",
+    "evaluation_generated_forecasts",
+    "evaluation_mechanism_oracle",
+    "evaluation_stress_tight_budget",
+    "evaluation_stress_source_denial",
+    "evaluation_stress_unmodeled_onset",
+    "evaluation_delayed_reports",
+    "evaluation_secondary_synthetic",
+    "evaluation_seed_100003_synthetic",
+    "evaluation_seed_200003_synthetic",
+    "evaluation_secondary_real",
+    "evaluation_seed_100003_real",
+    "evaluation_seed_200003_real",
+    "evaluation_weight_one"
+  ]
+}

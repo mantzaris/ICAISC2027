@@ -427,6 +427,58 @@
       "high_flow": 48
     }
   },
+  "accepted_proposal_confidence_counts": {
+    "automatic": {
+      "0.65": 220,
+      "0.6": 415,
+      "0.75": 208,
+      "0.5": 17,
+      "0.15": 4,
+      "0.8": 4,
+      "0.3": 4,
+      "0.7": 4
+    },
+    "eig": {
+      "0.6": 487,
+      "0.75": 155,
+      "0.3": 10,
+      "0.65": 158,
+      "0.5": 8,
+      "0.7": 20,
+      "0.15": 8
+    },
+    "full": {
+      "0.65": 158,
+      "0.75": 155,
+      "0.6": 487,
+      "0.7": 20,
+      "0.15": 8,
+      "0.3": 10,
+      "0.5": 8
+    },
+    "list": {
+      "0.6": 533,
+      "0.65": 104,
+      "0.75": 160,
+      "0.7": 22,
+      "0.15": 8,
+      "0.5": 8
+    },
+    "premission": {
+      "0.75": 39,
+      "0.6": 115,
+      "0.65": 39,
+      "0.7": 5,
+      "0.15": 2,
+      "0.3": 2,
+      "0.5": 2
+    },
+    "rules": {
+      "0.65": 64
+    }
+  },
+  "confidence_count_scope": "Post-hoc diagnostic of model actuation. These are accepted proposal counts, including repeated reviews, not independent observations or calibrated probabilities.",
+  "first_stop_terminated_malformed_full_generation": null,
   "curves": {
     "rules/native": {
       "brier_by_epoch": [
