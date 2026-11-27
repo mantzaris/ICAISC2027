@@ -229,3 +229,21 @@ postprocessing pipeline will regenerate its final artifact manifest after replay
 The revised abstract and results report the null equation finding, inconclusive
 review comparisons, synthetic gating benefit and native/model limitations.
 Final audit, PDF/source packaging and the separate follow-up archive remain open.
+
+## F13 — November 27, 2026, 08:30 UTC
+
+The complete follow-up findings are now reported in the revised main manuscript,
+supplement and study summary. Current builds have 13 anonymous main pages, 13
+named pages and 30 supplement pages, without overflow or undefined references.
+The named first page has been visually checked against the supplied authors and
+affiliations. The four main figures include two 36-node development networks.
+The packaged delivery remains guarded until all validation is complete.
+
+Full replay has passed the first 19,000 synthetic rollouts with zero numerical
+discrepancy. Before the independent auditor starts, added a descriptive count of
+non-negligible IPV bonuses on feasible candidate cells and request epochs. This
+post-analysis diagnostic will distinguish a vanishing term from a term too small
+to change choices. It does not alter predictions, parameters, primary contrasts,
+or the secondary multiplicity family. Candidate cells and epochs are repeated
+within cases, not independent samples. Increased secondary-table display precision
+to avoid rendering a small negative interval endpoint as negative zero.

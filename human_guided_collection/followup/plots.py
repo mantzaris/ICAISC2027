@@ -91,8 +91,8 @@ def main():
         if row["tag"] != current_tag:
             current_tag = row["tag"]
             lines.append(r"\multicolumn{5}{l}{\textit{" + titles[current_tag] + r"}}\\")
-        lines.append(" & ".join([SHORT[row["method"]], SHORT[row["reference"]], f"{row['mean']:+.4f}",
-            f"$[{row['lower']:+.4f},{row['upper']:+.4f}]$", f"{row['holm_p']:.4f}"]) + r"\\")
+        lines.append(" & ".join([SHORT[row["method"]], SHORT[row["reference"]], f"{row['mean']:+.5f}",
+            f"$[{row['lower']:+.5f},{row['upper']:+.5f}]$", f"{row['holm_p']:.4f}"]) + r"\\")
     lines += [r"\end{longtable}", r"\endgroup"]
     (ROOT / "paper/followup_secondary_table.tex").write_text("\n".join(lines) + "\n")
     selection = json.loads((ROOT / "followup/selection_details.json").read_text())

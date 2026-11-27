@@ -1,5 +1,11 @@
 # Prospective strengthening study
 
+**Evaluation completed November 27, 2026:** all five runs and 28,945 rollouts are
+finished. Final replay and independent validation are in progress. See the
+[complete findings](results/study_summary.md), [frozen protocol](protocol.json)
+and [reproduction guide](REPRODUCE.md). The planning text below is retained as
+the prospective rationale; it is not a statement that the new equation succeeded.
+
 This study was requested after the completed first study was inspected. It is a
 separate, explicitly motivated follow-up, not a replacement of the original
 registered claims. The original protocol, scientific source, results and reproduction

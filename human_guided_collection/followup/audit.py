@@ -33,7 +33,7 @@ def audit():
         if digest((ROOT / name).read_bytes()) != expected: raise AssertionError("Frozen bytes changed: " + name)
     costs = tensor([[1, 1, 0], [1, 1, 0], [1, 1, 0], [3, 2, 1]])
     runs = {}; unique_nli = {}; nli_records = 0
-    summary_indices = {}; control_paths = {}; resources = {}
+    summary_indices = {}; control_paths = {}; resources = {}; score_diagnostics = {}
     for tag, args in protocol["runs"].items():
         folder = ROOT / "runs" / tag
         config = json.loads((folder / "configuration.json").read_text())
@@ -53,6 +53,7 @@ def audit():
                 mean_requests=float(tensor([r["actions"] for r in subset]).mean()),
                 mean_post_review_requests=float(tensor([r["post_review_actions"] for r in subset]).mean()))
         seen = set(); counts = Counter(); maximum_brier_error = 0.
+        ipv_candidates = []; ipv_epochs = Counter()
         for path in sorted(folder.glob("*.json.gz")):
             if len(seen) % 1000 == 0: check_deadline(reserve_minutes=35)
             with gzip.open(path, "rt") as stream: data = json.load(stream)
@@ -100,6 +101,14 @@ def audit():
                 for name in ("gain", "ipv", "brier_gain", "score", "target_probability", "branch_forecast"):
                     if not bool(torch.isfinite(tensor(r["numeric"][name])).all()): raise AssertionError("Non-finite numerical output")
                 if float(tensor(r["numeric"]["ipv"]).min()) < -1e-12: raise AssertionError("Negative IPV term")
+                if tag in ("followup_eval_synthetic", "followup_eval_real") and row["method"] == "auto_ipv":
+                    available = tensor(r["numeric"]["feasible"]).bool()
+                    if bool(available.any()):
+                        bonus = tensor(r["numeric"]["ipv"])[available]
+                        ipv_candidates.extend(bonus.tolist())
+                        ipv_epochs["feasible_request_epochs"] += 1
+                        ipv_epochs["epochs_with_active_claim"] += bool(r["knowledge"])
+                        ipv_epochs["epochs_with_bonus_above_tolerance"] += bool((bonus > 1e-12).any())
                 counts["decisions"] += 1
             if not torch.equal(spent, tensor(row["spent"])): raise AssertionError("Resource total mismatch")
             probability = data["records"][-1]["numeric"]["target_probability"]
@@ -123,6 +132,14 @@ def audit():
                     unique_nli[signature].append(nli)
             counts["rollouts"] += 1
         if seen != expected: raise AssertionError("Missing rollout")
+        if ipv_candidates:
+            values = tensor(ipv_candidates)
+            positive = values[values > 1e-12]
+            score_diagnostics[tag] = dict(ipv_epochs, method="auto_ipv", numerical_tolerance=1e-12,
+                feasible_candidate_cells=len(ipv_candidates), cells_with_bonus_above_tolerance=int(positive.numel()),
+                maximum_bonus=float(values.max()),
+                positive_bonus_quantiles_25_50_75=(torch.quantile(positive, tensor([.25, .5, .75])).tolist()
+                    if positive.numel() else []))
         runs[tag] = dict(counts, maximum_brier_error=maximum_brier_error, pass_=True)
         print(json.dumps(dict(tag=tag, **runs[tag])), flush=True)
     # Descriptive identity check only: this does not add a hypothesis test or
@@ -161,8 +178,8 @@ def audit():
                   raw_files=len(protocol["raw_sources"]), unique_nli_pairs=len(unique_nli), nli_records=nli_records,
                   nli_decision_checks=nli_decision_checks, maximum_nli_probability_error=maximum_nli_error,
                   nli_probability_tolerance=1e-4, resource_summaries=resources,
-                  exact_text_identity=exact_text_identity,
-                  diagnostic_scope="Resource means and cross-control identity are descriptive checks, not additional inferential tests.",
+                  exact_text_identity=exact_text_identity, score_diagnostics=score_diagnostics,
+                  diagnostic_scope="Resource means, cross-control identity and bonus magnitudes are post-analysis descriptive checks, not additional inferential tests or tuning criteria. Candidate cells/epochs are repeated within cases.",
                   **{"pass": True})
     write_json(ROOT / "followup/results/record_audit.json", output)
     print(json.dumps(output, indent=2))

@@ -120,7 +120,7 @@ invocation: directly running a file inside `followup/` can shadow Python's stand
 `websocket-client`, and is a scripted development test, not a participant study.
 
 From `paper/`, `make all named supplement` builds the anonymous/named manuscript
-and supplement. `python3 runtime/package_paper.py` requires complete first-stage
+and supplement. From the project root, `python3 -m runtime.package_paper` requires complete first-stage
 and follow-up evidence, matching frozen hashes, passing replay/raw reconstruction/
 entailment/interface checks, more than twenty nodes in each network, at least
 four main figures, and correct anonymous/named author metadata. The named source
