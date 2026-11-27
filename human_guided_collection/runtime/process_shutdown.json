@@ -1,0 +1,18 @@
+{
+  "stopped_utc": "2026-11-27T04:21:26.790870+00:00",
+  "processes": [
+    {
+      "pid": 10531,
+      "script": "interface/server.py",
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 3394,
+      "script": "runtime/monitor.py",
+      "signal": "SIGTERM"
+    }
+  ],
+  "all_owned_services_stopped": true,
+  "pod_left_running": true,
+  "reason": "Finish study-owned services and stabilize log files before evidence archive."
+}

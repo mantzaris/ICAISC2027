@@ -1,0 +1,17 @@
+{
+  "verified_utc": "2026-11-27T04:19:49.393135+00:00",
+  "pass": true,
+  "zip_sha256": "937a060af706ff48763a811328c6de34f7c6d0d879c6d6351f9fd824c514eb30",
+  "default_build": "named authors",
+  "builds": {
+    "main": {
+      "pages": 14,
+      "text_matches_reference": true
+    },
+    "supplement": {
+      "pages": 20,
+      "text_matches_reference": true
+    }
+  },
+  "scope": "Fresh source-ZIP extraction builds named main and anonymous supplement; PDF text matches the packaged reference versions."
+}
