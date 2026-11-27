@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-11-27T04:43:27Z",
+  "deadline_utc": "2026-11-27T22:13:07Z",
+  "original_start_utc": "2026-11-26T18:13:07Z",
+  "original_final_commit": "5e17447",
+  "status": "development",
+  "original_results_preserved": true,
+  "push_authorized": false,
+  "branch": "main"
+}
