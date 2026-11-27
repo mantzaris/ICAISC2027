@@ -90,3 +90,9 @@ defaults to named authors. No weights, data or run records belong in Git.
 Before making a new archive, stop all third-stage writers, ensure final PDFs and
 metadata have been copied to the CUDA host, and use a fresh destination.
 The repair.archive module refuses to overwrite the delivered archive.
+
+The delivered archive is 72,877,637 bytes, SHA-256
+fb6f16244b84644f87cb2e24da0ef4b0bd95ce851dae05db15987cb51581def9.
+All 804 evidence files passed independent local and remote streaming verification.
+Post-snapshot completion/transfer checks remain in the repository; the archive
+is not rewritten to include its own verification.

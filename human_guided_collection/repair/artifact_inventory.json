@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-27T17:28:29.747333+00:00",
+  "protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "archive_path": "/workspace/ICAISC2027/human_guided_collection/artifacts/repair_exact_reproduction.tar.gz",
+  "archive_bytes": 72877637,
+  "archive_sha256": "fb6f16244b84644f87cb2e24da0ef4b0bd95ce851dae05db15987cb51581def9",
+  "member_count": 805,
+  "uncompressed_source_bytes": 1372657590,
+  "file_inventory_sha256": "c0ba328ca17d3a941eb93e428565a70ce8c587c4cda2999b2e53da1dc6ca6af7",
+  "earlier_archive_sha256": {
+    "original": "930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef",
+    "ipv": "813fef90bdf2ce0ef3aec4a21f144ea86f61c924fb233fd15a34916f9c63f010"
+  },
+  "scope": "Self-contained third-stage numerical replay, editor records, raw USGS files, source and manuscript snapshot. Full earlier trajectories remain in their two unchanged archives.",
+  "excluded": [
+    "model weights",
+    "Python environment",
+    "credentials",
+    "redundant cross-study output cache",
+    "earlier rollout archives"
+  ],
+  "git_policy": "Bulk archive and per-file inventory ignored; compact manifest tracked."
+}

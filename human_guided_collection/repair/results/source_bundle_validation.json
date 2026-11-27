@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-11-27T17:26:48.500902+00:00",
+  "source_zip_sha256": "850f6a2bef26e85bd325e0a914dc3a4c13071d2b61323994054791f5ac68d34f",
+  "named_reference_sha256": "ccee873cfd8d875aed8cfa058921713290675b09e0d2fe5727cc7367bd5e3aa6",
+  "supplement_reference_sha256": "d2d1e29d62c6fb01fa760ff889e1a5e0d98ba6e6df14a4cea31101cdecc4df56",
+  "zip_members": 67,
+  "default_build_named": true,
+  "named_text_identical": true,
+  "supplement_text_identical": true,
+  "clean_latex": true,
+  "scope": "Independent ZIP extraction/build and PDF text comparison; binary PDF bytes may contain different build timestamps.",
+  "pass": true
+}

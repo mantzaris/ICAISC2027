@@ -61,9 +61,11 @@ and acquisition schedules are not pooled or treated as a before/after trial.
 
 Each stage has its own ignored reproduction archive. The original and IPV
 archives remain unchanged, at 395.7 MB and 492.1 MB respectively.
-The third archive retains its raw bytes, editor outputs, full trajectories and
-paper snapshot; its compact inventory and transfer checks are recorded after
-packaging. Weights and environments are excluded. See the
+The [third archive](artifacts/repair_exact_reproduction.tar.gz) is **72.9 MB**.
+All 804 evidence files passed checks on both machines against the
+[manifest](repair/artifact_inventory.json); its archive SHA-256 is identical
+on both copies. It retains raw bytes, editor outputs, full trajectories and
+the paper snapshot. [Local verification](repair/results/archive_verification_local.json). Weights and environments are excluded. See the
 [parent reproduction guide](REPRODUCE.md) and [third-stage guide](repair/REPRODUCE.md).
 
 The method builds on [Mantzaris et al. (2019)](https://link.springer.com/article/10.1186/s40537-019-0187-2):
@@ -79,6 +81,9 @@ interaction boundary. Public environmental data and controlled notices do not
 constitute an operational intelligence evaluation. The [initial research
 plan](research_plan.md) remains as planning history.
 
+All three stages and delivery completed within the original 28-hour limit;
+[session metadata](repair/session.json) records the elapsed time. All owned study
+jobs have stopped; **the Pod itself remains running**.
 The original execution deadline is November 27, 2026, 22:13:07 UTC.
 All commits stay on main; **nothing is pushed or submitted**. The user handles
 pushing and submission. [Delivery notes](docs/submission_notes.md).

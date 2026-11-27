@@ -52,3 +52,8 @@ Both publication networks have 40 nodes and 58 typed links.
 See [REPRODUCE.md](REPRODUCE.md) for numerical replay and interface launch.
 Bulk traces, data and models are ignored by Git. All commits stay on main;
 nothing is pushed or submitted by this workflow.
+
+The separate reproduction archive is 72,877,637 bytes. All 804 evidence files
+passed verification locally and on the Pod; see the [inventory](artifact_inventory.json).
+The original two archives remain byte-identical. Study jobs are stopped; the
+Pod remains running. [Completion record](session.json).

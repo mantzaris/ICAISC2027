@@ -16,6 +16,13 @@ def main():
     for name,item in package["files"].items():
         if sha256(ROOT/"artifacts/submission"/name)!=item["sha256"]:
             raise ValueError("Packaged manuscript changed: "+name)
+    rebuilt=json.loads((ROOT/"repair/results/source_bundle_validation.json").read_text())
+    if not rebuilt["pass"]:raise ValueError("Source ZIP rebuild failed")
+    for field,name in (("source_zip_sha256","ICAISC2027_named_source.zip"),
+                       ("named_reference_sha256","ICAISC2027_named.pdf"),
+                       ("supplement_reference_sha256","supplement_anonymous.pdf")):
+        if rebuilt[field]!=package["files"][name]["sha256"]:
+            raise ValueError("Source rebuild refers to an older paper package")
     for directory in Path("/proc").iterdir():
         if not directory.name.isdigit() or int(directory.name)==os.getpid():continue
         try:args=(directory/"cmdline").read_bytes().decode().split("\0")
@@ -33,7 +40,7 @@ def main():
     for prefix in ("study","tests","analysis","runtime","docs","interface","paper","figures","results","followup","repair"):
         paths += [p for p in (ROOT/prefix).rglob("*") if p.is_file()
             and "__pycache__" not in p.parts
-            and p.suffix not in (".pyc",".png",".aux",".log",".out",".blg",".toc",".zip")
+            and p.suffix not in (".pyc",".png",".aux",".log",".out",".blg",".bbl",".toc",".zip")
             and p.name!="DescriptionTexts.txt"
             and str(p.relative_to(ROOT)) not in (
                 "repair/artifact_inventory.json","repair/results/archive_verification_remote.json",

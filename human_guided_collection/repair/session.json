@@ -3,7 +3,19 @@
   "original_started_utc": "2026-11-26T18:13:07Z",
   "deadline_utc": "2026-11-27T22:13:07Z",
   "branch": "main",
-  "status": "development",
+  "status": "complete",
   "push_authorized": false,
-  "preserve_previous_stages": true
+  "preserve_previous_stages": true,
+  "source_commit": "227a1b8",
+  "scientific_evaluation_complete": true,
+  "primary_targets_supported": 4,
+  "primary_joint_supported": false,
+  "completed_utc": "2026-11-27T17:30:47.975326+00:00",
+  "total_elapsed_hours": 23.294715368333332,
+  "within_original_deadline": true,
+  "local_and_remote_archive_verified": true,
+  "owned_jobs_stopped": true,
+  "pod_still_running": true,
+  "push_performed": false,
+  "submission_performed": false
 }

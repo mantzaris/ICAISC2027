@@ -240,3 +240,11 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Both generative models correctly interpret all four notice templates, but the shared verifier rejects every copied-source declaration. This shared failure explains identical downstream model results. Exact-text control improves synthetic means without resolving the failed joint target.
 - Ten CUDA checks and fifteen browser checks pass. Two publication networks each contain 40 nodes/58 typed links; the main manuscript has four figures. All three-stage evidence guards pass; PDF layout and archive packaging are in progress.
 - Original deadline remains November 27, 2026, 22:13:07 UTC. All source changes stay on main; no push or submission.
+
+## Checkpoint 26 — third-stage delivery verified
+
+- Revised main paper: 13 anonymous/named LNCS pages, four figures, two 40-node/58-link networks. Supplement: 41 pages preserving all three studies. Builds have no overfull content or unresolved references.
+- Independent extraction and compilation of the 67-member named-source ZIP reproduces both named-paper and supplement text. Author/anonymity checks pass.
+- The third archive is 72,877,637 bytes and retains 1,372,657,590 uncompressed evidence bytes. All 804 evidence files pass full per-member checks locally and remotely; archive SHA-256 matches. The original two archive hashes are unchanged.
+- All owned study/GPU processes have stopped; the Pod itself is retained. Original execution window was not reset. Completion is within 28 hours and is recorded in repair/session.json.
+- Compact sources, figures and evidence are committed on main. Full traces, data, models, compiled manuscript PDFs and archives remain ignored. Nothing was pushed or submitted.
