@@ -12,6 +12,9 @@ ORDER = ["sensor_eig", "rules_eig", "auto_eig", "auto_brier", "auto_latent", "au
 LABELS = dict(zip(ORDER, ["Sensor EIG", "Lexical EIG", "Shared EIG", "Shared Brier", "Shared latent IG",
     "Shared contraction", "Shared predictive JS", "Shared IPV", "Graph-review IPV", "Graph-review EIG",
     "List-review IPV", "Pre-mission IPV", "Ungated IPV"]))
+SHORT = dict(zip(ORDER, ["Sensors", "Lexical", "EIG", "Brier", "Latent IG", "Contraction",
+    "Predictive JS", "IPV", "Review IPV", "Review EIG", "List IPV", "Pre-mission", "Ungated"]))
+SHORT.update(gold_eig="Exact-text EIG", gold_ipv="Exact-text IPV")
 
 
 def table(path, caption, label, headers, rows, columns):
@@ -69,9 +72,43 @@ def main():
             rows.append([model + " " + LABELS[method], str(c.get("proposed", 0)), str(c.get("semantically_supported_proposals", 0)),
                          str(c.get("unsupported_proposals", 0)), str(c.get("supported_accepted", 0)), str(c.get("unsupported_accepted", 0))])
     table("followup_semantics_table.tex", "Synthetic annotation semantics, including repeated reviews. Supported means faithful to the report, even when the report is deceptive. These are annotation counts, not independent samples.",
-          "tab:followup-semantics", ["Model/arm", "Proposed", "Supported", "Unsupported", "Accepted S", "Accepted U"], rows, "lrrrrr")
+          "tab:followup-semantics", ["Model/arm", "Prop.", "S", "U", "Acc. S", "Acc. U"], rows, "lrrrrr")
+    # Retain every secondary contrast; these are renderings of frozen analysis,
+    # not a selected subset or additional significance tests.
+    titles = dict(followup_eval_synthetic="Qwen synthetic (all three report conditions)",
+                  followup_eval_real="Qwen native (all cases)",
+                  followup_eval_phi_synthetic="Phi synthetic (all three report conditions)",
+                  followup_eval_phi_real="Phi native (all cases)",
+                  followup_eval_semantic_control="Exact-text synthetic (useful + misleading)")
+    lines = [r"\begingroup\small\setlength{\tabcolsep}{3pt}",
+             r"\begin{longtable}{llrrl}",
+             r"\caption{Every secondary follow-up contrast. Differences are method minus reference; negative favors the first. Intervals are descriptive 95\% paired cluster-bootstrap intervals. One-sided sign-randomization $p$ values are Holm-adjusted across the entire secondary family. EIG, Brier, latent IG, contraction, predictive JS and IPV use shared gated extraction.}\label{tab:followup-secondary}\\",
+             r"\toprule Method & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endfirsthead",
+             r"\toprule Method & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endhead",
+             r"\bottomrule\endfoot"]
+    current_tag = None
+    for row in final["secondary"]:
+        if row["tag"] != current_tag:
+            current_tag = row["tag"]
+            lines.append(r"\multicolumn{5}{l}{\textit{" + titles[current_tag] + r"}}\\")
+        lines.append(" & ".join([SHORT[row["method"]], SHORT[row["reference"]], f"{row['mean']:+.4f}",
+            f"$[{row['lower']:+.4f},{row['upper']:+.4f}]$", f"{row['holm_p']:.4f}"]) + r"\\")
+    lines += [r"\end{longtable}", r"\endgroup"]
+    (ROOT / "paper/followup_secondary_table.tex").write_text("\n".join(lines) + "\n")
+    selection = json.loads((ROOT / "followup/selection_details.json").read_text())
+    rows = [[dict(ipv="IPV", committee="Predictive JS", contraction="Contraction")[method], f"{item['coefficient']:g}",
+             f"{item['domain_means'][0]:.5f}", f"{item['domain_means'][1]:.5f}", f"{item['objective']:.5f}"]
+            for method, grid in selection["grids"].items() for item in grid]
+    table("followup_selection_table.tex", "Complete development coefficient grids. Selection minimizes the equal-domain mean, using every synthetic report condition. All three selected coefficients are 1; these are development results, not held-out effects.",
+          "tab:followup-selection", ["Score", "$\\lambda$", "Synthetic", "Native", "Objective"], rows, "lrrrr")
+    rows = [[LABELS[m]] + [f"{summaries['phi_synthetic']['means'][m][c]:.4f}" for c in ("useful", "misleading", "irrelevant")]
+            + [f"{summaries['phi_native']['means'][m]['all']:.4f}"]
+            for m in ("auto_eig", "auto_ipv", "review_ipv", "ungated_ipv")]
+    table("followup_phi_table.tex", "Second-model sensitivity with Phi: four arms on 128 of the same synthetic worlds and all native cases. The DeBERTa gate is unchanged. These are within-model arm comparisons, not an independent dataset replication.",
+          "tab:followup-phi", ["Arm", "Useful", "Misleading", "Irrelevant", "Native"], rows, "lrrrr")
     files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "paper/followup_losses_table.tex",
-             "paper/followup_claims_table.tex", "paper/followup_semantics_table.tex"]
+             "paper/followup_claims_table.tex", "paper/followup_semantics_table.tex",
+             "paper/followup_secondary_table.tex", "paper/followup_selection_table.tex", "paper/followup_phi_table.tex"]
     write_json(folder / "publication_figures.json", dict(generated_utc=now(), source_final_sha256=digest((folder / "final.json").read_bytes()),
         script_sha256=digest(Path(__file__).read_bytes()), artifacts={p: digest((ROOT / p).read_bytes()) for p in files}))
 
