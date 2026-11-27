@@ -79,7 +79,7 @@ The corresponding reliability is \(\rho_{t,g}=\operatorname{sigmoid}(\ell_{t,g})
 This is a generalized, bounded adaptation rule, not a guarantee of calibrated Bayesian updating; observations also enter the observation likelihood. Constant-reliability and influence/expiry controls test the consequences. Language-model weights remain frozen.
 
 \subsection{A report-group verification acquisition equation}
-The first acquisition objective is target information gain,
+The first acquisition objective is one-step target information gain,
 \(I_{p_t^K}(Z;Y_a\mid\mathcal H_t)\). A candidate may look informative because a disputed report changes which mechanism is plausible. To expose that dependence, remove each active report group in turn while keeping collected observations and other current support weights fixed. This is a current-state model deletion, not a reconstruction of the actions that would have occurred without the report.
 
 For the binary returned observation, define
