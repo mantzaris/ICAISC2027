@@ -12,6 +12,20 @@ def read(path, default=None):
     return json.loads(path.read_text()) if path.exists() else default
 
 
+def recent_phase(tag):
+    log = ROOT / ".runtime" / (tag + ".log")
+    if not log.exists(): return None
+    with log.open("rb") as stream:
+        stream.seek(max(0, log.stat().st_size - 16384))
+        lines = stream.read().decode("utf-8", errors="replace").splitlines()
+    for line in reversed(lines):
+        try: item = json.loads(line)
+        except ValueError: continue
+        if isinstance(item, dict) and "phase" in item:
+            return {k: item[k] for k in ("phase", "completed", "total", "utc", "batch_size") if k in item}
+    return None
+
+
 def status():
     session = read(ROOT / "followup/session.json", {})
     protocol = read(ROOT / "followup/protocol.json", {})
@@ -25,6 +39,11 @@ def status():
         if check:
             rows[tag] = dict(completed=check["completed"], total=check["total"], evidence_utc=check["updated_utc"],
                              complete=complete is not None, evidence="live run checkpoint")
+        elif (folder / "configuration.json").exists():
+            config = read(folder / "configuration.json")
+            rows[tag] = dict(completed=0, total=len(config["world_ids"]) * len(config["variants"]),
+                             complete=False, status="initialized; awaiting first completed rollout batch",
+                             latest_logged_phase=recent_phase(tag))
         else:
             summary = read(ROOT / "followup/results" / (tag + ".json"))
             rows[tag] = (dict(completed=summary["episodes"], total=summary["episodes"], evidence_utc=summary["updated_utc"],
