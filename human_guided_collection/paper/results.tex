@@ -25,7 +25,7 @@ The native Full and zero-term arms have the same Brier estimate and a paired dif
 \subsection{Collection choices and report interpretation}
 Removing the verification term while holding each saved Full history fixed changes 539 of 11,520 synthetic decisions. The actual Full and zero-term policies differ in 367 of 960 synthetic episode paths, including subsequent changes in annotations. Native scores change at 2523 of 3132 decisions, but the term changes no collection choice.
 
-A post-hoc path/timing audit finds that every native arm requests its two sources at epochs 0 and 1, before the first follow-up review. Full matches every numerical controller's complete collection path in all 261 cases; Agentic differs in 77. Consequently, predictive differences among numerical native arms concern belief revision on the same acquisitions. The native result does not demonstrate improved scheduling or useful late re-orchestration.
+A post-hoc path/timing audit finds that every arm in the main native cohort requests its two sources at epochs 0 and 1, before the first follow-up review. Full matches every numerical controller's complete collection path in all 261 cases; Agentic differs in 77. Consequently, predictive differences among these numerical arms concern belief revision on the same acquisitions. The native result does not demonstrate improved scheduling or useful late re-orchestration.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{decision_curves.pdf}
