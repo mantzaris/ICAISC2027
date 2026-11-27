@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "verified_files": 99541,
+  "uncompressed_file_bytes": 1089146934,
+  "archive_sha256": "930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef",
+  "archive_bytes": 395681478,
+  "compact_manifest_checked": true,
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
+  "verified_utc": "2026-11-27T04:23:35.782864+00:00",
+  "location": "authorized RunPod"
+}

@@ -47,6 +47,12 @@ then, and verify its output with the command above before transferring it. Keep
 the original archive intact; a later reproduction should use a separate output
 directory.
 
+The delivered archive is 395,681,478 bytes. All 99,541 evidence files were verified
+on the Pod and again after local transfer, against the archive and per-file
+inventories. The archive is an immutable snapshot made before its own verification;
+final transfer checks and session-completion metadata live in the compact repository
+files. Neither the archive nor model weights are tracked by Git.
+
 The original acquisition path was `runtime/fetch_data.py`, followed by `python -m study.real`. The frozen data manifest records each query. Re-downloading is useful for inspecting the acquisition method, but a changed upstream file is a new data version, not an exact replacement for the archived benchmark.
 
 ## Environment and pinned models

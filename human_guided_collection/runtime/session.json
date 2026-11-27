@@ -6,11 +6,20 @@
   "push_authorized": false,
   "remote_root": "/workspace/ICAISC2027/human_guided_collection",
   "gpu": "NVIDIA RTX 6000 Ada Generation",
-  "status": "packaging",
+  "status": "complete",
   "source_baseline_commit": "a5d5329",
   "protocol_frozen_utc": "2026-11-26T20:30:23.621845+00:00",
   "freeze_commit": "c31bdb1ab4a2203d418a1cf86636090e68d71e06",
   "evaluation_completed_utc": "2026-11-27T03:28:19.574288+00:00",
   "analysis_replay_completed_utc": "2026-11-27T04:16:06.123084+00:00",
-  "elapsed_hours_through_validation": 10.049756412222221
+  "elapsed_hours_through_validation": 10.049756412222221,
+  "completed_utc": "2026-11-27T04:27:12.124332+00:00",
+  "elapsed_hours": 10.234756758888889,
+  "archive_sha256": "930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef",
+  "archive_verified_files": 99541,
+  "local_archive": "artifacts/exact_reproduction.tar.gz",
+  "study_services_stopped": true,
+  "pod_left_running": true,
+  "push_performed": false,
+  "submission_performed": false
 }

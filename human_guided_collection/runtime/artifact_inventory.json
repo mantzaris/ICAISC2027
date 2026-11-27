@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-11-27T04:22:51.561191+00:00",
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
+  "archive_path": "/workspace/ICAISC2027/human_guided_collection/artifacts/exact_reproduction.tar.gz",
+  "archive_bytes": 395681478,
+  "archive_sha256": "930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef",
+  "member_count": 99542,
+  "uncompressed_source_bytes": 1089146934,
+  "file_inventory_sha256": "61f985329c1c0c6903a83c6e4218376b838c740a4e7e43d71bb50e29d98b9724",
+  "excluded": [
+    "model weights",
+    "Python environment",
+    "compiled caches",
+    "SSH credentials"
+  ],
+  "contents": [
+    "data/raw",
+    "data/processed",
+    "runs",
+    ".cache/generations",
+    "runtime logs",
+    "frozen protocol",
+    "source",
+    "compact results",
+    "manuscript and figures"
+  ],
+  "git_policy": "The archive and detailed bulk inventory are ignored; only this compact manifest is tracked."
+}
