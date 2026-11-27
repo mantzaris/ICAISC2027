@@ -1,0 +1,15 @@
+{
+  "tag": "evaluation_fixed_window_synthetic",
+  "checked_utc": "2026-11-27T03:33:09.918652+00:00",
+  "episodes": 480,
+  "decisions": 5760,
+  "actions_matched": 5760,
+  "messages_matched": 1920,
+  "knowledge_matched": 5760,
+  "max_numeric_error": 0.0,
+  "constraint_violations": 0,
+  "failures": [],
+  "pass": true,
+  "verifier_sha256": "a7e10975fab3a69ef3c8be73647491250540cef00ff5b0b2d917718714ec11d7",
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021"
+}

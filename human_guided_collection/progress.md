@@ -201,3 +201,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - The selected-weight consistency run gives **zero paired terminal-loss differences** for both Automatic and Full on its nested cohort. Every model request reuses an identical saved output; this is a consistency check, not a new efficacy experiment.
 - Evaluation-workflow telemetry records **6.94 hours**, **78.50%** time-weighted GPU utilization, **43,320 MiB** peak device memory, and **1.73665 kWh** integrated device energy. This excludes development and subsequent full replay and does not estimate per-arm speedup or wall-plug energy.
 - Populated all registered-control and model-failure tables directly from the completed analysis. Corrected a LaTeX line-break escape in the table renderer; numerical cells and scientific analyses are unchanged. Final manuscript checks and exact-artifact packaging remain pending.
+
+## Checkpoint 21 — native main replay and half the registry verified
+
+- At the **03:48 UTC** replay checkpoint, **14 of 27 runs** have passed complete numerical replay, covering **7,275 rollouts**. Additional active-run counts are reported separately and are not treated as final passes.
+- The native main replay passed all **2,349 rollouts**, **28,188 decisions/actions/knowledge states**, and **7,569 actor-input comparisons**, with maximum numerical error **0.0**, no resource violations and no failures. Every retained completed-run result matches the frozen protocol and current verifier hashes and the independent audit's episode count.
+- The anonymous main manuscript builds to **thirteen pages**, the named version to **fourteen**, and the supplement to **twenty**, without overflowing boxes or unresolved references. All four main figures remain present. Sensitivity, stress and generation-accounting tables were visually checked in the compiled supplement.
+- The tracked project totals approximately **2.2 MB**. No model weights, environments, bulk datasets or rollout files are tracked. Full replay, final manuscript integrity wording and archive validation remain pending.
