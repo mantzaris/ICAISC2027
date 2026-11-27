@@ -1,0 +1,111 @@
+\subsection{Scoped knowledge that changes the model}
+History $\mathcal H_t$ contains returned observations, currently available reports,
+accepted annotations and remaining resources. A report claim is a bounded model
+preference, not an observation of its truth. Let $p_t^0(h)$ be the observation-based
+distribution over hypotheses and let $\phi_g(h)\in[-1,1]$ express compatibility with
+the current claim from provenance group $g$. We use
+\begin{equation}
+ p_t^K(h)\propto p_t^0(h)\exp\!\left\{
+ \sum_{g\in\mathcal G_t}\clip(\ell_{t,g},-2,2)\phi_g(h)\right\}.
+ \label{eq:knowledge}
+\end{equation}
+One active claim per provider prevents copied reports from multiplying evidence.
+Claims have explicit expiry and immutable versions. Synthetic claims specify a
+mechanism and onset; native claims concern rain or river rise over the next eight
+hours. Unrepresented concepts require extending the ontology and compatibility
+model; free text alone cannot add a latent mechanism.
+
+For each requested measurement, the system commits full-model and group-removal
+forecasts before receiving its value. If the same claim version remains active,
+a non-missing return $y$ updates its support by
+\[
+ \ell_{t+1,g}=\clip\!\left(\ell_{t,g}
+ +\tfrac12\log\frac{p_t^K(y\mid a)}{p_t^{-g}(y\mid a)},
+ \operatorname{logit}(.05),\operatorname{logit}(.95)\right).
+\]
+The removal model deletes only the current factor, keeping observations and other
+weights fixed. It does not reconstruct an alternative historical policy.
+Same-predicate synthetic reissues preserve learned support. Observations also
+enter the likelihood, so this bounded adaptation is not asserted to be a
+calibrated joint Bayesian update. Language-model weights remain frozen.
+
+\subsection{Influence-weighted predictive verification}
+The first experiment used expected contraction of full/removed-model target
+disagreement. That term can be negative when an observation reveals disagreement,
+and its registered improvement margin failed. The follow-up instead asks whether
+a measurement distinguishes a report factor whose presence changes the decision.
+Define
+\[
+ \Delta_{t,g}=p_t^K(Z=1)-p_t^{-g}(Z=1),\qquad
+ J_{t,g}(a)=\JS\!\left(p_t^K(Y_a),p_t^{-g}(Y_a)\right).
+\]
+Our proposed \emph{influence-weighted predictive verification} (IPV) score is
+\begin{equation}
+ \boxed{S_t^{\mathrm{IPV}}(a)=I_{p_t^K}(Z;Y_a\mid\mathcal H_t)
+ +\lambda\frac{\sum_g\omega_{t,g}\Delta_{t,g}^{2}J_{t,g}(a)}
+                    {\max(1,\sum_g\omega_{t,g})}},
+ \label{eq:ipv}
+\end{equation}
+where $\omega_{t,g}=4\rho_{t,g}(1-\rho_{t,g})v_{t,g}$,
+$\rho_{t,g}=\operatorname{sigmoid}(\ell_{t,g})$, and validity $v$ decreases
+linearly during a claim's last four epochs. All information quantities use bits.
+The novelty proposed here is this provenance-specific influence weighting of
+established quantities, not Jensen--Shannon divergence itself.
+
+To interpret the product, construct a fair binary selector $M$ between the full
+and group-removed models. Then $I(M;Y_a)=J_{t,g}(a)$. Under Brier loss, the two
+Bayes actions are their target probabilities, so
+\begin{equation}
+ \Delta_{t,g}^{2}J_{t,g}(a)
+ =4\operatorname{Var}_M\!\{\mathbb E[Z\mid M]\}\,I(M;Y_a).
+ \label{eq:interpretation}
+\end{equation}
+The fair selector is an explanatory construction, not a probability that the
+report is correct. This product prioritizes distinguishable model choices with
+consequential target influence; it is not a derived optimal-design objective.
+
+\textbf{Proposition.} For binary targets and readings, the normalized additional
+term lies in $[0,1]$. It vanishes if every positive-weight group has either
+$\Delta_{t,g}=0$ or identical predictive reading distributions. For $\lambda\geq0$,
+$I(Z;Y_a)\leq S_t^{\mathrm{IPV}}(a)\leq I(Z;Y_a)+\lambda\leq1+\lambda$.
+\emph{Proof.} Squared probability differences and binary JS divergences lie in
+$[0,1]$. Their product has the same bounds; the normalization forms a subconvex
+combination. Equal distributions have zero JS, giving the stated zero cases.
+
+Nonnegativity does not guarantee better decisions: both models may be wrong, a
+currently target-neutral report may matter after another observation, and scarce
+resources can be wasted on verification. We therefore compare IPV with target
+information gain, the original contraction, predictive JS without $\Delta^2$,
+information about the complete latent hypothesis, and exact one-step Brier-risk
+reduction $\operatorname{Var}_{Y_a}\{\mathbb E[Z\mid Y_a]\}$.
+
+\subsection{Operator control and generative substitutes}
+The linked graph/list workbench exposes reports, annotations, source associations,
+candidate scores and their resource consequences. Selecting a cited passage
+previews its effect before commitment. The human can choose any feasible source
+or wait. A layout change has no inferential effect. GEXF export retains typed
+links, citations, hashes and claim attributes for inspection in Gephi.
+
+The experiment substitutes generative annotations for human input, while a common
+numerical policy selects collections. A proposal identifies an existing passage
+of at most 300 characters, a permitted predicate, onset where applicable, and
+moderate (.65) or strong (.80) support. A source-role check excludes procedural
+documents from event assertions. A separate generative scope check and a pinned
+CUDA DeBERTa entailment classifier~\cite{laurerdeberta} must both support a proposal;
+the classifier threshold is .70. The first checks time, place and ontology scope;
+the second checks content. Neither supplies expert ground truth or detects a
+factually deceptive but faithfully interpreted report. The human demonstration
+records the operator's attestation in place of this surrogate gate.
+
+Feasibility precedes ranking. At epochs $0,4,8$, available energy, bandwidth and
+emissions reset to $(3,2,1)$ with no carry-over. Requests at even epochs $0$--$10$
+return one epoch later. A/B/C cost $(1,1,0)$; D costs $(3,2,1)$. Among feasible
+Pareto options over higher score and lower costs/delay, the default policy
+maximizes $S/(E+0.5B+2M)$, with source-order ties. It waits if no positive option
+remains. This recurring capacity permits decisions after later report reviews.
+
+The ledger stores exact actor/checker inputs, raw outputs, citation offsets,
+claim versions, predictions, score components, feasibility, resources and action.
+``Why and why not'' explanations expose access-window, resource, dominance and
+preference checks. Replay reconstructs each input and decision using saved model
+outputs; it does not assert deterministic fresh language-model generation.

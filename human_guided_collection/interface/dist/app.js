@@ -39,8 +39,8 @@ function renderDetails(){
 }
 function edgeKind(edge){return ["observed","two_step"].includes(edge.type)?"undirected":"directed";}
 function showReport(){const report=state.reports.find(r=>r.id===$("report").value);$("report-text").textContent=report?.text||"No report is available at this step.";$("report-meta").textContent=report?`Provider ${report.group} · available step ${report.arrival} · expires step ${report.expires}${report.expires<=state.epoch?' · Expired: inspection only':''}`:"";}
-function render(){const s=state;renderDomain(s);$("mode").textContent=s.mode;$("clock").textContent=s.finished?"Complete":`${s.epoch} / ${s.deadline}`;$("probability").textContent=(100*s.current_target_probability).toFixed(1)+"%";$("resources").textContent=s.remaining.map(x=>Number(x).toFixed(0)).join(" / ");$("window").textContent=s.graph.window?`${s.graph.window} steps`:"No observations";$("pending").textContent=s.pending.length;const oldReport=$("report").value;$("report").replaceChildren(...s.reports.map(r=>{const option=el("option",r.id+" · "+r.group);option.value=r.id;return option;}));if(s.reports.some(r=>r.id===oldReport))$("report").value=oldReport;else if(s.reports.length)$("report").value=s.reports.at(-1).id;showReport();renderGraph();renderDetails();$("staged").textContent=s.staged?"Preview staged: "+s.staged.reason.replaceAll("_"," ")+". Commit it with the next collection or wait.":"";const body=$("options");body.replaceChildren();for(const option of s.options){const row=el("tr",undefined,option.feasible?(option.id===s.recommended?"recommended":""):"infeasible"),name=el("td");name.append(el("strong",option.source+" · arrives "+option.arrival));if(option.id===s.recommended)name.firstChild.append(el("span","recommended","badge"));name.append(el("small",option.description));row.append(name,el("td",fmt(option.gain)),el("td",fmt(option.verification)),el("td",fmt(option.before_score)+" → "+fmt(option.score)),el("td",option.cost.join(" / ")),el("td",option.why.join("; ")));const cell=el("td"),button=el("button","Collect "+option.source);button.disabled=!option.feasible||s.finished;button.onclick=()=>api("/api/step",{choice:option.id});cell.append(button);row.append(cell);body.append(row);}$("recommended").disabled=s.finished||s.recommended<0;$("wait").disabled=s.finished;const ledger=$("ledger");ledger.replaceChildren();for(const r of s.ledger){const item=el("article");item.append(el("small","STEP "+r.epoch),el("strong",r.action<0?"Wait":"Collect "+"ABCD"[r.action]),el("small",r.human_override===null?"Controller selected":"Operator selected"));if(r.intervention?.accepted)item.append(el("small",r.intervention.reason.replaceAll("_"," ")));ledger.append(item);}if(!s.ledger.length)ledger.textContent="No collection decisions yet.";}
-$("two-step").onchange=renderGraph;$("report").onchange=showReport;$("confidence").oninput=()=>$("confidence-value").value=Number($("confidence").value).toFixed(2);$("use-selection").onclick=()=>{const text=window.getSelection().toString();if(text&&$("report-text").textContent.includes(text))$("quote").value=text.slice(0,180);};$("annotation-form").onsubmit=e=>{e.preventDefault();api("/api/annotate",{report_id:$("report").value,predicate:$("predicate").value,quote:$("quote").value,confidence:Number($("confidence").value),select:-1,reason:"Operator annotation from cited report passage."});};$("discard").onclick=()=>api("/api/discard",{});$("wait").onclick=()=>api("/api/step",{choice:-1});$("recommended").onclick=()=>api("/api/step",{});$("reset").onclick=()=>{selected=null;$("quote").value="";api("/api/reset",{regime:$("regime").value,condition:$("condition").value,domain:$("domain").value,native_id:$("native-case").value||null});};
+function render(){const s=state;renderDomain(s);configureAnnotations(s);$("mode").textContent=s.mode;$("clock").textContent=s.finished?"Complete":`${s.epoch} / ${s.deadline}`;$("probability").textContent=(100*s.current_target_probability).toFixed(1)+"%";$("resources").textContent=s.remaining.map(x=>Number(x).toFixed(0)).join(" / ");$("window").textContent=s.graph.window?`${s.graph.window} steps`:"No observations";$("pending").textContent=s.pending.length;const oldReport=$("report").value;$("report").replaceChildren(...s.reports.map(r=>{const option=el("option",r.id+" · "+r.group);option.value=r.id;return option;}));if(s.reports.some(r=>r.id===oldReport))$("report").value=oldReport;else if(s.reports.length)$("report").value=s.reports.at(-1).id;showReport();renderGraph();renderDetails();$("staged").textContent=s.staged?"Preview staged: "+s.staged.reason.replaceAll("_"," ")+". Commit it with the next collection or wait.":"";const body=$("options");body.replaceChildren();for(const option of s.options){const row=el("tr",undefined,option.feasible?(option.id===s.recommended?"recommended":""):"infeasible"),name=el("td");name.append(el("strong",option.source+" · arrives "+option.arrival));if(option.id===s.recommended)name.firstChild.append(el("span","recommended","badge"));name.append(el("small",option.description));row.append(name,el("td",fmt(option.gain)),el("td",fmt(option.verification)),el("td",fmt(option.before_score)+" → "+fmt(option.score)),el("td",option.cost.join(" / ")),el("td",option.why.join("; ")));const cell=el("td"),button=el("button","Collect "+option.source);button.disabled=!option.feasible||s.finished;button.onclick=()=>api("/api/step",{choice:option.id});cell.append(button);row.append(cell);body.append(row);}$("recommended").disabled=s.finished||s.recommended<0;$("wait").disabled=s.finished;const ledger=$("ledger");ledger.replaceChildren();for(const r of s.ledger){const item=el("article");item.append(el("small","STEP "+r.epoch),el("strong",r.action<0?"Wait":"Collect "+"ABCD"[r.action]),el("small",r.human_override===null?"Controller selected":"Operator selected"));if(r.intervention?.accepted)item.append(el("small",r.intervention.reason.replaceAll("_"," ")));ledger.append(item);}if(!s.ledger.length)ledger.textContent="No collection decisions yet.";}
+$("two-step").onchange=renderGraph;$("report").onchange=showReport;$("confidence").oninput=()=>$("confidence-value").value=Number($("confidence").value).toFixed(2);$("use-selection").onclick=()=>{const text=window.getSelection().toString();if(text&&$("report-text").textContent.includes(text))$("quote").value=text.slice(0,state.annotation_max_length||180);};$("annotation-form").onsubmit=e=>{e.preventDefault();api("/api/annotate",{report_id:$("report").value,predicate:$("predicate").value,quote:$("quote").value,confidence:Number($("confidence").value),onset:Number($("onset").value),select:-1,reason:"Operator annotation from cited report passage."});};$("discard").onclick=()=>api("/api/discard",{});$("wait").onclick=()=>api("/api/step",{choice:-1});$("recommended").onclick=()=>api("/api/step",{});$("reset").onclick=()=>{selected=null;$("quote").value="";api("/api/reset",{regime:$("regime").value,condition:$("condition").value,domain:$("domain").value,native_id:$("native-case").value||null});};
 $("export").onclick=()=>{
   if(!state)return;
   const escape=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&apos;"}[c]));
@@ -66,19 +66,33 @@ function renderDomain(s){
     selectDomain().then(()=>{if(s.domain==="real")$("native-case").value=s.scenario_id;});
   }
   $("scenario-description").textContent=s.scenario_description+" · Verification weight "+s.score_weight;
-  const entries=s.domain==="real"?[
+  const entries=s.annotation_choices||(s.domain==="real"?[
     ["high_flow","Future downstream high flow"],["low_flow","Future downstream low flow"],
     ["abstain","Retract this report’s annotation"]
   ]:[
     ["shared_AB","A and B share a polarity fault"],["fault_A","A has a polarity fault"],
     ["fault_B","B has a polarity fault"],["world_change","The process genuinely changed"],
     ["nominal","No exceptional mechanism"],["abstain","Retract this report’s annotation"]
-  ];
-  if($("predicate").dataset.domain!==s.domain){
+  ]);
+  const choiceKey=s.domain+":"+(s.method_version||"original");
+  if($("predicate").dataset.domain!==choiceKey){
     $("predicate").replaceChildren(...entries.map(([value,text])=>{const option=el("option",text);option.value=value;return option;}));
-    $("predicate").dataset.domain=s.domain;
+    $("predicate").dataset.domain=choiceKey;
   }
 }
+function configureAnnotations(s){
+  const followup=s.method_version==="followup_ipv";
+  const max=s.annotation_max_length||180;
+  $("quote").maxLength=max;$("quote-limit").textContent=`(up to ${max} characters)`;
+  if($("confidence").dataset.version!==String(followup)){
+    Object.assign($("confidence"),followup?{min:".65",max:".80",step:".15",value:".80"}:{min:".05",max:".95",step:".05",value:".70"});
+    $("confidence").dataset.version=String(followup);
+    $("confidence-value").value=Number($("confidence").value).toFixed(2);
+  }
+  $("support-hint").textContent=followup?"Choose moderate (0.65) or strong (0.80) support. Your attestation supplies the semantic check in this demonstration; the cited claim may still be false.":"A report claim can be plausible before it is confirmed. Confidence above 0.5 supports it; below 0.5 opposes it.";
+  $("onset-field").hidden=!followup||s.domain!=="synthetic"||["nominal","abstain"].includes($("predicate").value);
+}
+$("predicate").onchange=()=>{if(state)configureAnnotations(state);};
 async function selectDomain(){
   const native=$("domain").value==="real";
   $("regime").hidden=native;$("condition").hidden=native;$("native-case").hidden=!native;

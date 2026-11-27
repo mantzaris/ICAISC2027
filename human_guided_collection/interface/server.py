@@ -147,7 +147,11 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,KeyError,TypeError) as exc:self.json_response({"error":str(exc)},400)
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8777);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8777)
+    p.add_argument("--followup",action="store_true",help="Use the IPV follow-up development controller")
+    a=p.parse_args()
+    if a.followup:
+        from followup.workbench import Workbench
     server=HTTPServer(("127.0.0.1",a.port),Handler);server.workbench=Workbench()
     print(f"Collection workbench: http://127.0.0.1:{a.port}",flush=True)
     server.serve_forever()
