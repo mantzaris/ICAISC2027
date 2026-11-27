@@ -72,6 +72,11 @@ a posterior probability of report truth: before clipping, a factor with
 compatibilities $+1/-1$ changes their relative odds by $\exp(2\operatorname{logit}(.80))=16$.
 Online support revision also reuses observations entering the likelihood, so
 calibration and an ordinary joint Bayesian interpretation are not guaranteed.
+The public knowledge view displays the proposal's support, not its subsequently
+adapted internal log-odds. Reviewers see the resulting target probability and
+candidate scores; the full ledger retains the internal weights. This partial
+feedback contract applies to both graph and list review and limits conclusions
+about an operator's understanding of the adaptation.
 
 \subsection{IPV identities and limits}
 For a fair binary full/removed-model selector, predictive JS equals $I(M;Y_a)$.

@@ -189,3 +189,16 @@ additions do not change experimental predictions or registered analyses.
 The revised main manuscript currently compiles without overfull text or equations;
 the final result sections and fourth figure await complete fixed-sample analysis.
 The existing submission bundle remains the completed first-stage version.
+
+## F11 — November 27, 2026, 07:34 UTC
+
+The primary native evaluation completed all 3,341 rollouts (257 cases across
+thirteen arms) at 07:33:46 UTC. Together the two main runs now contain 23,309
+completed rollouts. The fixed queue advanced to the Phi synthetic sensitivity
+check; Phi native and exact-text synthetic controls follow without retuning.
+
+Clarified the native inclusion criteria, the distinction between predicate/onset
+semantic labels and confidence calibration, and the fixed-model scope of the
+one-step Brier score. Documented that the public knowledge view shows proposed
+support, while adapted log-odds remain in the full ledger. These are reporting
+clarifications of the frozen implementation, not post-evaluation changes.
