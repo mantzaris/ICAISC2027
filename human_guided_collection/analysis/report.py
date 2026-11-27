@@ -119,6 +119,27 @@ def main():
                          counts.get("accepted_matches_report_mechanism", 0),
                          counts.get("accepted_differs_from_report_mechanism", 0)])
     table(lines, ["Arm", "Report condition", "Generic protocol", "Irrelevant passage", "Faithful to bulletin", "Differs from bulletin"], rows)
+    telemetry = read("results/gpu_telemetry.json")
+    workflow = telemetry["evaluation_workflow"]
+    networks = read("results/network_figures.json")
+    lines += ["## GPU resources and publication networks", "", telemetry["scope"], ""]
+    if workflow["available"]:
+        table(lines, ["Evaluation-workflow measure", "Value"], [
+            ["Elapsed hours", f"{workflow['window_seconds'] / 3600:.3f}"],
+            ["Observed integration hours", f"{workflow['observed_interval_seconds'] / 3600:.3f}"],
+            ["Time-weighted GPU utilization", f"{workflow['time_weighted_utilization_percent']:.2f}%"],
+            ["Time-weighted GPU power", f"{workflow['time_weighted_power_watts']:.2f} W"],
+            ["Peak GPU memory", f"{workflow['maximum_memory_mib']:.0f} MiB"],
+            ["Integrated device energy", f"{workflow['observed_gpu_energy_kwh']:.3f} kWh"],
+            ["Excluded sampling gaps longer than 30 seconds", workflow["gaps_over_30_seconds"]],
+        ])
+    else:
+        lines += ["Insufficient physical samples for an integrated workflow estimate.", ""]
+    lines += ["The evaluation interval excludes the subsequent complete replay queue. It includes shared-device diagnostics; no CPU comparison, per-arm speedup or wall-plug energy claim follows from it.", "",
+              "The main manuscript contains two expanded development provenance networks, primary-effect intervals and decision curves. The network examples are selected by fixed development identifiers rather than performance; they are distinct from the compact actor graph used in evaluation.", ""]
+    table(lines, ["Development network", "Nodes", "Typed links"],
+          [[domain.title(), item["node_count"], item["edge_count"]]
+           for domain, item in networks["figures"].items()])
     lines += [
               "## Integrity and scope", "",
               f"All {len(protocol['registered_runs'])} registered runs completed. Independent record audit: {audit['episodes']:,} rollouts, {audit['decisions']:,} decisions, {audit['collections']:,} collection requests; {audit['world_origins_matched']:,} saved worlds match their registered source inputs. Numerical replay: {replay['actions_matched']:,} matched actions, {replay['knowledge_matched']:,} matched knowledge states, and {replay['messages_matched']:,} matched actor inputs; maximum numerical error {replay['max_numeric_error']}; resource violations {replay['constraint_violations']}.", "",
