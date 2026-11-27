@@ -1,0 +1,294 @@
+[
+  {
+    "path": "usgs/05464500_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05464500&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1936121,
+    "sha256": "9d7472569f1e4464b86d2f9ce9dc5e3f4117d83a913571f9d22a2d5aebe19827",
+    "retrieved_utc": "2026-11-27T04:49:18.965961+00:00",
+    "verified_utc": "2026-11-27T04:49:18.970677+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05464000_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05464000&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1997611,
+    "sha256": "b04ed4379304b885840942a1d76ce21c8ac933af244b71b886410f503ab714ce",
+    "retrieved_utc": "2026-11-27T04:49:16.916937+00:00",
+    "verified_utc": "2026-11-27T04:49:16.921190+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05465500_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05465500&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2351670,
+    "sha256": "17dffc4068d6d7e40145d4a19c87d86abbbbbaae5a67e64fae51b8ba8d6cc6ba",
+    "retrieved_utc": "2026-11-27T04:49:23.083009+00:00",
+    "verified_utc": "2026-11-27T04:49:23.087730+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05454500_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05454500&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2309932,
+    "sha256": "394c31b1d839b8babec4d411b87a04f967c0122939b05097a41a725d19919388",
+    "retrieved_utc": "2026-11-27T04:50:00.146443+00:00",
+    "verified_utc": "2026-11-27T04:50:00.151589+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05474000_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05474000&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1908292,
+    "sha256": "c9ff37d1f3c7a6278b46ae995acba309f5454b8f5ed609a104c15d56ae233d44",
+    "retrieved_utc": "2026-11-27T04:50:00.240444+00:00",
+    "verified_utc": "2026-11-27T04:50:00.245271+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05471500_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05471500&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1909844,
+    "sha256": "e3cd19fb335fda24e916faa433daa5fa2dce850df5def6519483b4c2ec6d1b52",
+    "retrieved_utc": "2026-11-27T04:50:00.145443+00:00",
+    "verified_utc": "2026-11-27T04:50:00.150728+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "asos/CID_2026.csv",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=CID&data=tmpf&data=dwpf&data=mslp&data=p01i&year1=2026&month1=1&day1=1&year2=2026&month2=11&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=no&elev=no&missing=M&trace=T&direct=no&report_type=3",
+    "kind": "asos",
+    "bytes": 321764,
+    "sha256": "5e52163714beb6f0317efc10549dde8c7a6d846ded82642339e5315db6919a62",
+    "retrieved_utc": "2026-11-27T04:50:00.749450+00:00",
+    "verified_utc": "2026-11-27T04:50:00.751055+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "asos/IOW_2026.csv",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=IOW&data=tmpf&data=dwpf&data=mslp&data=p01i&year1=2026&month1=1&day1=1&year2=2026&month2=11&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=no&elev=no&missing=M&trace=T&direct=no&report_type=3",
+    "kind": "asos",
+    "error": "HTTP Error 429: Too Many Requests",
+    "bytes": 329816,
+    "sha256": "d08593a961dfeb15ff418eb40cc88761e05ccdbbdacb408b3db752b4634d1034",
+    "retrieved_utc": "2026-11-27T04:50:03.142478+00:00",
+    "verified_utc": "2026-11-27T04:50:03.144267+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "asos/BRL_2026.csv",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=BRL&data=tmpf&data=dwpf&data=mslp&data=p01i&year1=2026&month1=1&day1=1&year2=2026&month2=11&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=no&elev=no&missing=M&trace=T&direct=no&report_type=3",
+    "kind": "asos",
+    "error": "HTTP Error 429: Too Many Requests",
+    "bytes": 322225,
+    "sha256": "a74870e67f5a19ca6d2876d50c4e815a7677a6293a429c7098a027f4c7110da5",
+    "retrieved_utc": "2026-11-27T04:50:09.241549+00:00",
+    "verified_utc": "2026-11-27T04:50:09.243477+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-01-01&edate=2026-02-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1118249,
+    "sha256": "897e81798fbeac185432df49514ecbbf8a8d27984eadcdfc1900121cbed4ea37",
+    "retrieved_utc": "2026-11-27T04:50:01.517459+00:00",
+    "verified_utc": "2026-11-27T04:50:01.521335+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-02-01&edate=2026-03-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1045423,
+    "sha256": "579aab0471a7f7981404b18174027922c74204656484df42e6e31e3af3b92543",
+    "retrieved_utc": "2026-11-27T04:50:02.292468+00:00",
+    "verified_utc": "2026-11-27T04:50:02.296135+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-03-01&edate=2026-04-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1212756,
+    "sha256": "cd2a5f5e36312fb325173ebc4f59fab06b346ed42d55903cc57b02cb3670d030",
+    "retrieved_utc": "2026-11-27T04:50:03.164478+00:00",
+    "verified_utc": "2026-11-27T04:50:03.166874+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-04-01&edate=2026-05-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1095174,
+    "sha256": "307b45ee3a8feb63e1cb253ebbb651652e22e731ed1a1cc9385d0e4002df6f8a",
+    "retrieved_utc": "2026-11-27T04:50:03.960487+00:00",
+    "verified_utc": "2026-11-27T04:50:03.964406+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-05-01&edate=2026-06-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1005351,
+    "sha256": "4bae50519a70e6a0f450cad3f35c88578d01578b60d963fa10f22f594a14991f",
+    "retrieved_utc": "2026-11-27T04:50:03.910487+00:00",
+    "verified_utc": "2026-11-27T04:50:03.913921+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-06-01&edate=2026-07-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1092483,
+    "sha256": "bb9b838acfcf24adbe90516a9aafa94a11548f0338e8c745ba2b8aed62bee1e6",
+    "retrieved_utc": "2026-11-27T04:50:04.762497+00:00",
+    "verified_utc": "2026-11-27T04:50:04.765980+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-07-01&edate=2026-08-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1012095,
+    "sha256": "9b6c9336f81f9f748d04a28d6db33216542e1d868e5e5aa614951531f43132ae",
+    "retrieved_utc": "2026-11-27T04:50:04.798497+00:00",
+    "verified_utc": "2026-11-27T04:50:04.802116+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-08-01&edate=2026-09-01&limit=9999",
+    "kind": "afd",
+    "bytes": 966059,
+    "sha256": "7807531dd55e95a6fd8d5181618bb57fd19a0d4a2da871db9f549ee716c490b3",
+    "retrieved_utc": "2026-11-27T04:50:05.557506+00:00",
+    "verified_utc": "2026-11-27T04:50:05.560288+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-09-01&edate=2026-10-01&limit=9999",
+    "kind": "afd",
+    "bytes": 1010841,
+    "sha256": "05ff49c247a506e2f091dca50b22316395ddf9af4647b08c53f516c13143e9ca",
+    "retrieved_utc": "2026-11-27T04:50:05.573506+00:00",
+    "verified_utc": "2026-11-27T04:50:05.575809+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/AFDDVN_2026_10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFDDVN&fmt=zip&sdate=2026-10-01&edate=2026-11-01&limit=9999",
+    "kind": "afd",
+    "bytes": 720786,
+    "sha256": "30e8e3561d5e8c88d576f5cd425b4ffb82aa274a176a973ce4a47f3314784d0c",
+    "retrieved_utc": "2026-11-27T04:50:06.207514+00:00",
+    "verified_utc": "2026-11-27T04:50:06.210796+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-01-01&edate=2026-02-01&limit=9999",
+    "kind": "afd",
+    "bytes": 6798,
+    "sha256": "983279e810af24fd99972068c3de2c64864e2d0b1b362628f7e16527c9d2613d",
+    "retrieved_utc": "2026-11-27T04:50:05.813509+00:00",
+    "verified_utc": "2026-11-27T04:50:05.814813+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-02-01&edate=2026-03-01&limit=9999",
+    "kind": "afd",
+    "bytes": 22,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+    "retrieved_utc": "2026-11-27T04:50:06.066512+00:00",
+    "verified_utc": "2026-11-27T04:50:06.067765+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-03-01&edate=2026-04-01&limit=9999",
+    "kind": "afd",
+    "bytes": 22,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+    "retrieved_utc": "2026-11-27T04:50:06.304515+00:00",
+    "verified_utc": "2026-11-27T04:50:06.306392+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-04-01&edate=2026-05-01&limit=9999",
+    "kind": "afd",
+    "bytes": 477135,
+    "sha256": "dbddb0ee865f23eedd6accc964475c37a795b75d7dabf926b987725892ab0467",
+    "retrieved_utc": "2026-11-27T04:50:06.765520+00:00",
+    "verified_utc": "2026-11-27T04:50:06.768310+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-05-01&edate=2026-06-01&limit=9999",
+    "kind": "afd",
+    "bytes": 10431,
+    "sha256": "2d9fae2216a47098bc44a2f8e302cbc8341bb2f7ef85564ca27de422e1130ff5",
+    "retrieved_utc": "2026-11-27T04:50:06.563518+00:00",
+    "verified_utc": "2026-11-27T04:50:06.564772+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-06-01&edate=2026-07-01&limit=9999",
+    "kind": "afd",
+    "bytes": 140626,
+    "sha256": "d44e1b950f58467aaf5106769c9ae45cbf1f79618210787fe876c707e86245c2",
+    "retrieved_utc": "2026-11-27T04:50:06.959522+00:00",
+    "verified_utc": "2026-11-27T04:50:06.961680+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-07-01&edate=2026-08-01&limit=9999",
+    "kind": "afd",
+    "bytes": 58765,
+    "sha256": "3baff514859ccfbc712b9c7d2def655ec0ef11ec4a2432caac5174ce6eed06d1",
+    "retrieved_utc": "2026-11-27T04:50:07.136525+00:00",
+    "verified_utc": "2026-11-27T04:50:07.138218+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-08-01&edate=2026-09-01&limit=9999",
+    "kind": "afd",
+    "bytes": 25395,
+    "sha256": "ea8a7cf2deddf5e24929746cd997a4eb5175233532bfc5af35aa30f85f8dd131",
+    "retrieved_utc": "2026-11-27T04:50:07.247526+00:00",
+    "verified_utc": "2026-11-27T04:50:07.248897+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-09-01&edate=2026-10-01&limit=9999",
+    "kind": "afd",
+    "bytes": 144168,
+    "sha256": "f779546865d2191ab2a6d33d42954b1953ffac79d505e7f8fcc7f3a3c5be47e3",
+    "retrieved_utc": "2026-11-27T04:50:07.579530+00:00",
+    "verified_utc": "2026-11-27T04:50:07.581954+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "reports/FLSDVN_2026_10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=FLSDVN&fmt=zip&sdate=2026-10-01&edate=2026-11-01&limit=9999",
+    "kind": "afd",
+    "bytes": 173399,
+    "sha256": "5b806fa61bb362aa3e09ef20c745e7d5665486d99770881e72777cad64338f33",
+    "retrieved_utc": "2026-11-27T04:50:07.650531+00:00",
+    "verified_utc": "2026-11-27T04:50:07.653021+00:00",
+    "status": "ok"
+  }
+]
