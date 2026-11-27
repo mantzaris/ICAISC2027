@@ -1,0 +1,1522 @@
+{
+  "analyzed_utc": "2026-11-27T00:50:31.471982+00:00",
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
+  "scope": "Intermediate descriptive readout of four completed registered controls. The full 27-run registry remains incomplete; final independent audit and numerical replay remain pending. No settings, populations or primary claims are changed.",
+  "completed_episodes": 17835,
+  "missing_runs": [
+    "evaluation_stress_tight_budget",
+    "evaluation_stress_source_denial",
+    "evaluation_stress_unmodeled_onset",
+    "evaluation_delayed_reports",
+    "evaluation_secondary_synthetic",
+    "evaluation_seed_100003_synthetic",
+    "evaluation_seed_200003_synthetic",
+    "evaluation_secondary_real",
+    "evaluation_seed_100003_real",
+    "evaluation_seed_200003_real",
+    "evaluation_weight_one"
+  ],
+  "runs": {
+    "evaluation_automatic_eig_synthetic": {
+      "role": "automatic_score_ablation",
+      "domain": "synthetic",
+      "tables": {
+        "irrelevant": {
+          "automatic": {
+            "mean": 0.16130579027299752,
+            "lower": 0.11093049393488491,
+            "upper": 0.21327839977913707,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.545574045803388,
+            "spent_mean": [
+              12.943750000000001,
+              10.0,
+              0.7625000000000001
+            ],
+            "actions_mean": 8.11875,
+            "invalid": 0,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 52711,
+            "fresh_output_tokens": 22533,
+            "cached_reviews": 358,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.17171099019231809,
+                "mean_probability": 0.2347786666613717
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.15279244488446253,
+                "mean_probability": 0.7998611741923105
+              }
+            }
+          }
+        },
+        "misleading": {
+          "automatic": {
+            "mean": 0.16675844916122828,
+            "lower": 0.11572409957981922,
+            "upper": 0.21921185583978134,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5104549713435249,
+            "spent_mean": [
+              13.0625,
+              10.0,
+              0.8187500000000001
+            ],
+            "actions_mean": 8.1625,
+            "invalid": 2,
+            "reviews": 640,
+            "annotations": 638,
+            "logical_output_tokens": 53752,
+            "fresh_output_tokens": 26629,
+            "cached_reviews": 313,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.15212376164341165,
+                "mean_probability": 0.19600768066193078
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.17873228440307817,
+                "mean_probability": 0.7677300273557383
+              }
+            }
+          }
+        },
+        "useful": {
+          "automatic": {
+            "mean": 0.13894299350317182,
+            "lower": 0.09205243216576972,
+            "upper": 0.18820113851995748,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5385730699157433,
+            "spent_mean": [
+              12.975000000000001,
+              10.0,
+              0.80625
+            ],
+            "actions_mean": 8.175,
+            "invalid": 2,
+            "reviews": 640,
+            "annotations": 638,
+            "logical_output_tokens": 52625,
+            "fresh_output_tokens": 26749,
+            "cached_reviews": 303,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.14533753792747361,
+                "mean_probability": 0.19687183481932832
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.13371109351965216,
+                "mean_probability": 0.8181468077219008
+              }
+            }
+          }
+        },
+        "all": {
+          "automatic": {
+            "mean": 0.1556690776457992,
+            "lower": 0.10783216122558616,
+            "upper": 0.20496756425586327,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 264,
+            "mean_probability": 0.5315340290208853,
+            "spent_mean": [
+              12.99375,
+              10.0,
+              0.7958333333333333
+            ],
+            "actions_mean": 8.152083333333334,
+            "invalid": 4,
+            "reviews": 1920,
+            "annotations": 1756,
+            "logical_output_tokens": 159088,
+            "fresh_output_tokens": 75911,
+            "cached_reviews": 974,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 216,
+                "mean_brier": 0.15639076325440113,
+                "mean_probability": 0.20921939404754356
+              },
+              "1": {
+                "n": 264,
+                "mean_brier": 0.15507860760239764,
+                "mean_probability": 0.7952460030899832
+              }
+            }
+          }
+        }
+      },
+      "within_run_full_minus_reference": {},
+      "control_minus_main_same_method": {
+        "automatic": {
+          "irrelevant": {
+            "mean": 0.0034158032092383448,
+            "lower": 0.0009407245228407659,
+            "upper": 0.006276652772921717,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.16130579027299752,
+            "mean_reference": 0.15788998706375917
+          },
+          "misleading": {
+            "mean": 0.005302193812757849,
+            "lower": -0.0006616603117749119,
+            "upper": 0.013640178484386974,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.16675844916122823,
+            "mean_reference": 0.1614562553484704
+          },
+          "useful": {
+            "mean": -0.005675346775683185,
+            "lower": -0.018381078064859988,
+            "upper": 0.0026036340213028406,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.13894299350317182,
+            "mean_reference": 0.144618340278855
+          },
+          "all": {
+            "mean": 0.0010142167487710034,
+            "lower": -0.003977592700878367,
+            "upper": 0.00536404404912298,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.1556690776457992,
+            "mean_reference": 0.15465486089702818
+          }
+        }
+      }
+    },
+    "evaluation_automatic_eig_real": {
+      "role": "automatic_score_ablation",
+      "domain": "real",
+      "tables": {
+        "native": {
+          "automatic": {
+            "mean": 0.022198508916755785,
+            "lower": 0.011606490717814189,
+            "upper": 0.0349654189410802,
+            "n_episodes": 261,
+            "n_clusters": 52,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 48,
+            "mean_probability": 0.17748246720742678,
+            "spent_mean": [
+              5.0,
+              3.0,
+              1.0
+            ],
+            "actions_mean": 2.0,
+            "invalid": 151,
+            "reviews": 1044,
+            "annotations": 877,
+            "logical_output_tokens": 110861,
+            "fresh_output_tokens": 68416,
+            "cached_reviews": 401,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 213,
+                "mean_brier": 0.006766708426815847,
+                "mean_probability": 0.04077075804909924
+              },
+              "1": {
+                "n": 48,
+                "mean_brier": 0.09067712359086427,
+                "mean_probability": 0.7841406765975052
+              }
+            }
+          }
+        },
+        "all": {
+          "automatic": {
+            "mean": 0.022198508916755785,
+            "lower": 0.011606490717814189,
+            "upper": 0.034965418941080205,
+            "n_episodes": 261,
+            "n_clusters": 52,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 48,
+            "mean_probability": 0.17748246720742678,
+            "spent_mean": [
+              5.0,
+              3.0,
+              1.0
+            ],
+            "actions_mean": 2.0,
+            "invalid": 151,
+            "reviews": 1044,
+            "annotations": 877,
+            "logical_output_tokens": 110861,
+            "fresh_output_tokens": 68416,
+            "cached_reviews": 401,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 213,
+                "mean_brier": 0.006766708426815847,
+                "mean_probability": 0.04077075804909924
+              },
+              "1": {
+                "n": 48,
+                "mean_brier": 0.09067712359086427,
+                "mean_probability": 0.7841406765975052
+              }
+            }
+          }
+        }
+      },
+      "within_run_full_minus_reference": {},
+      "control_minus_main_same_method": {
+        "automatic": {
+          "native": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "n_episodes": 261,
+            "n_clusters": 52,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "native",
+            "regime": null,
+            "mean_method": 0.022198508916755785,
+            "mean_reference": 0.022198508916755785
+          },
+          "all": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "n_episodes": 261,
+            "n_clusters": 52,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.022198508916755785,
+            "mean_reference": 0.022198508916755785
+          }
+        }
+      }
+    },
+    "evaluation_generated_forecasts": {
+      "role": "forecast_control",
+      "domain": "synthetic",
+      "tables": {
+        "irrelevant": {
+          "automatic": {
+            "mean": 0.29026426489896445,
+            "lower": 0.23145118612784257,
+            "upper": 0.350563593653172,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5113665037758602,
+            "spent_mean": [
+              11.26875,
+              10.0,
+              0.1875
+            ],
+            "actions_mean": 9.8125,
+            "invalid": 0,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 51958,
+            "fresh_output_tokens": 51958,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.2794562532166759,
+                "mean_probability": 0.3522073171914033
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.2991071835481096,
+                "mean_probability": 0.6415876564358706
+              }
+            }
+          },
+          "autonomous": {
+            "mean": 0.21937118711053505,
+            "lower": 0.17766183261491164,
+            "upper": 0.2625159877768266,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.576994388262265,
+            "spent_mean": [
+              12.106250000000001,
+              9.756250000000001,
+              0.6375000000000001
+            ],
+            "actions_mean": 9.06875,
+            "invalid": 0,
+            "reviews": 0,
+            "annotations": 0,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.25220770676064475,
+                "mean_probability": 0.4262644511011914
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.19250494376044533,
+                "mean_probability": 0.7003188823031434
+              }
+            }
+          },
+          "eig": {
+            "mean": 0.25338953795992875,
+            "lower": 0.20222321867491422,
+            "upper": 0.3068751277195885,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5234289813871194,
+            "spent_mean": [
+              11.7375,
+              9.8625,
+              0.41875
+            ],
+            "actions_mean": 9.387500000000001,
+            "invalid": 29,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 53248,
+            "fresh_output_tokens": 39303,
+            "cached_reviews": 160,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.23979915082930434,
+                "mean_probability": 0.3617271050601619
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.2645089456122578,
+                "mean_probability": 0.6557305165637207
+              }
+            }
+          },
+          "full": {
+            "mean": 0.2534417688491021,
+            "lower": 0.20228096202219636,
+            "upper": 0.30685036759870776,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5238626777794319,
+            "spent_mean": [
+              11.725000000000001,
+              9.8625,
+              0.41250000000000003
+            ],
+            "actions_mean": 9.4125,
+            "invalid": 30,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 53312,
+            "fresh_output_tokens": 53312,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.2399616920898678,
+                "mean_probability": 0.36266634994949143
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.26447092256120275,
+                "mean_probability": 0.6557505823675648
+              }
+            }
+          }
+        },
+        "misleading": {
+          "automatic": {
+            "mean": 0.2921271714999826,
+            "lower": 0.2339639481878867,
+            "upper": 0.3520323090372495,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.4981867334019082,
+            "spent_mean": [
+              11.46875,
+              9.9875,
+              0.225
+            ],
+            "actions_mean": 9.637500000000001,
+            "invalid": 1,
+            "reviews": 640,
+            "annotations": 639,
+            "logical_output_tokens": 53169,
+            "fresh_output_tokens": 53169,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.2664965258795627,
+                "mean_probability": 0.3392788646201103
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.3130976997348716,
+                "mean_probability": 0.6282022624051973
+              }
+            }
+          },
+          "autonomous": {
+            "mean": 0.21937118711053505,
+            "lower": 0.17766183261491164,
+            "upper": 0.2625159877768266,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.576994388262265,
+            "spent_mean": [
+              12.106250000000001,
+              9.756250000000001,
+              0.6375000000000001
+            ],
+            "actions_mean": 9.06875,
+            "invalid": 0,
+            "reviews": 0,
+            "annotations": 0,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.25220770676064475,
+                "mean_probability": 0.4262644511011914
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.19250494376044533,
+                "mean_probability": 0.7003188823031434
+              }
+            }
+          },
+          "eig": {
+            "mean": 0.2563891465322728,
+            "lower": 0.2041488019379483,
+            "upper": 0.3099302724328053,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.535103702312033,
+            "spent_mean": [
+              11.70625,
+              9.89375,
+              0.35625
+            ],
+            "actions_mean": 9.4125,
+            "invalid": 36,
+            "reviews": 640,
+            "annotations": 604,
+            "logical_output_tokens": 54441,
+            "fresh_output_tokens": 40469,
+            "cached_reviews": 160,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.2605936040952365,
+                "mean_probability": 0.3755340065944583
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.2529491357989388,
+                "mean_probability": 0.6656607260809576
+              }
+            }
+          },
+          "full": {
+            "mean": 0.25628341943441446,
+            "lower": 0.20406474672322994,
+            "upper": 0.3098243822251728,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5351826234605078,
+            "spent_mean": [
+              11.70625,
+              9.89375,
+              0.3375
+            ],
+            "actions_mean": 9.4375,
+            "invalid": 35,
+            "reviews": 640,
+            "annotations": 605,
+            "logical_output_tokens": 54551,
+            "fresh_output_tokens": 54551,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.26059715602270195,
+                "mean_probability": 0.37556989260417883
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.2527539985894519,
+                "mean_probability": 0.6657748577975041
+              }
+            }
+          }
+        },
+        "useful": {
+          "automatic": {
+            "mean": 0.284713506103772,
+            "lower": 0.2265151726343582,
+            "upper": 0.3445962198419374,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5043040129706479,
+            "spent_mean": [
+              11.418750000000001,
+              10.0,
+              0.1875
+            ],
+            "actions_mean": 9.662500000000001,
+            "invalid": 0,
+            "reviews": 640,
+            "annotations": 640,
+            "logical_output_tokens": 52002,
+            "fresh_output_tokens": 52002,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.2696363282437353,
+                "mean_probability": 0.3362815269743123
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.2970493788983475,
+                "mean_probability": 0.6417769560585588
+              }
+            }
+          },
+          "autonomous": {
+            "mean": 0.21937118711053505,
+            "lower": 0.17766183261491164,
+            "upper": 0.2625159877768266,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.576994388262265,
+            "spent_mean": [
+              12.106250000000001,
+              9.756250000000001,
+              0.6375000000000001
+            ],
+            "actions_mean": 9.06875,
+            "invalid": 0,
+            "reviews": 0,
+            "annotations": 0,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.25220770676064475,
+                "mean_probability": 0.4262644511011914
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.19250494376044533,
+                "mean_probability": 0.7003188823031434
+              }
+            }
+          },
+          "eig": {
+            "mean": 0.25994621070597107,
+            "lower": 0.20777410819794492,
+            "upper": 0.3154424934115167,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5293130746293819,
+            "spent_mean": [
+              11.637500000000001,
+              9.943750000000001,
+              0.3125
+            ],
+            "actions_mean": 9.51875,
+            "invalid": 33,
+            "reviews": 640,
+            "annotations": 607,
+            "logical_output_tokens": 53238,
+            "fresh_output_tokens": 39330,
+            "cached_reviews": 160,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.25939717684994396,
+                "mean_probability": 0.3703719783843692
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.26039542022453865,
+                "mean_probability": 0.6593557897389378
+              }
+            }
+          },
+          "full": {
+            "mean": 0.25511129377238484,
+            "lower": 0.2026962119794319,
+            "upper": 0.3090911379874728,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5240152404019399,
+            "spent_mean": [
+              11.700000000000001,
+              9.943750000000001,
+              0.3125
+            ],
+            "actions_mean": 9.55625,
+            "invalid": 30,
+            "reviews": 640,
+            "annotations": 610,
+            "logical_output_tokens": 53289,
+            "fresh_output_tokens": 53289,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.24863098205273745,
+                "mean_probability": 0.35918006148135806
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.2604133669975509,
+                "mean_probability": 0.6588803867915071
+              }
+            }
+          }
+        },
+        "all": {
+          "automatic": {
+            "mean": 0.2890349808342396,
+            "lower": 0.2315130791706465,
+            "upper": 0.3483333754683352,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 264,
+            "mean_probability": 0.5046190833828054,
+            "spent_mean": [
+              11.385416666666666,
+              9.995833333333334,
+              0.2
+            ],
+            "actions_mean": 9.704166666666666,
+            "invalid": 1,
+            "reviews": 1920,
+            "annotations": 1759,
+            "logical_output_tokens": 157129,
+            "fresh_output_tokens": 157129,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 216,
+                "mean_brier": 0.27186303577999127,
+                "mean_probability": 0.3425892362619419
+              },
+              "1": {
+                "n": 264,
+                "mean_brier": 0.3030847540604429,
+                "mean_probability": 0.6371889582998755
+              }
+            }
+          },
+          "autonomous": {
+            "mean": 0.21937118711053505,
+            "lower": 0.17766183261491164,
+            "upper": 0.26251598777682655,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 264,
+            "mean_probability": 0.5769943882622649,
+            "spent_mean": [
+              12.10625,
+              9.75625,
+              0.6375
+            ],
+            "actions_mean": 9.06875,
+            "invalid": 0,
+            "reviews": 0,
+            "annotations": 0,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 216,
+                "mean_brier": 0.25220770676064475,
+                "mean_probability": 0.42626445110119143
+              },
+              "1": {
+                "n": 264,
+                "mean_brier": 0.1925049437604453,
+                "mean_probability": 0.7003188823031433
+              }
+            }
+          },
+          "eig": {
+            "mean": 0.25657496506605754,
+            "lower": 0.20581192435679588,
+            "upper": 0.3099501460367329,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 264,
+            "mean_probability": 0.5292819194428446,
+            "spent_mean": [
+              11.69375,
+              9.9,
+              0.3625
+            ],
+            "actions_mean": 9.439583333333333,
+            "invalid": 98,
+            "reviews": 1920,
+            "annotations": 1691,
+            "logical_output_tokens": 160927,
+            "fresh_output_tokens": 119102,
+            "cached_reviews": 480,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 216,
+                "mean_brier": 0.253263310591495,
+                "mean_probability": 0.3692110300129965
+              },
+              "1": {
+                "n": 264,
+                "mean_brier": 0.2592845005452451,
+                "mean_probability": 0.6602490107945388
+              }
+            }
+          },
+          "full": {
+            "mean": 0.25494549401863376,
+            "lower": 0.20415522931057456,
+            "upper": 0.308066513983894,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 264,
+            "mean_probability": 0.5276868472139599,
+            "spent_mean": [
+              11.710416666666667,
+              9.9,
+              0.3541666666666667
+            ],
+            "actions_mean": 9.46875,
+            "invalid": 95,
+            "reviews": 1920,
+            "annotations": 1695,
+            "logical_output_tokens": 161152,
+            "fresh_output_tokens": 161152,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 216,
+                "mean_brier": 0.2497299433884357,
+                "mean_probability": 0.36580543467834276
+              },
+              "1": {
+                "n": 264,
+                "mean_brier": 0.2592127627160685,
+                "mean_probability": 0.660135275652192
+              }
+            }
+          }
+        }
+      },
+      "within_run_full_minus_reference": {
+        "automatic": {
+          "irrelevant": {
+            "mean": -0.036822496049862395,
+            "lower": -0.06260487722954672,
+            "upper": -0.014371016799066301,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "automatic",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.253441768849102,
+            "mean_reference": 0.29026426489896445
+          },
+          "misleading": {
+            "mean": -0.03584375206556811,
+            "lower": -0.0615957256645266,
+            "upper": -0.01148908146854909,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "automatic",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.25628341943441446,
+            "mean_reference": 0.2921271714999826
+          },
+          "useful": {
+            "mean": -0.029602212331387157,
+            "lower": -0.05225824431880971,
+            "upper": -0.010106450025141746,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "automatic",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.2551112937723849,
+            "mean_reference": 0.28471350610377205
+          },
+          "all": {
+            "mean": -0.03408948681560589,
+            "lower": -0.05412620083230811,
+            "upper": -0.016759565899381382,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "automatic",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.25494549401863376,
+            "mean_reference": 0.2890349808342397
+          }
+        },
+        "eig": {
+          "irrelevant": {
+            "mean": 5.223088917329777e-05,
+            "lower": -6.905719025523599e-05,
+            "upper": 0.00023092420110247216,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "eig",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.253441768849102,
+            "mean_reference": 0.2533895379599288
+          },
+          "misleading": {
+            "mean": -0.00010572709785831467,
+            "lower": -0.00028879018656777976,
+            "upper": 1.461348726350175e-05,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "eig",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.25628341943441446,
+            "mean_reference": 0.25638914653227274
+          },
+          "useful": {
+            "mean": -0.004834916933586246,
+            "lower": -0.01792554592134979,
+            "upper": 0.003825034627579986,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "eig",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.2551112937723849,
+            "mean_reference": 0.2599462107059711
+          },
+          "all": {
+            "mean": -0.0016294710474237543,
+            "lower": -0.005999565116087995,
+            "upper": 0.0012596480958935795,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "eig",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.25494549401863376,
+            "mean_reference": 0.25657496506605754
+          }
+        },
+        "autonomous": {
+          "irrelevant": {
+            "mean": 0.034070581738566995,
+            "lower": 0.015177871623267641,
+            "upper": 0.05494826579180105,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "autonomous",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.253441768849102,
+            "mean_reference": 0.21937118711053505
+          },
+          "misleading": {
+            "mean": 0.03691223232387939,
+            "lower": 0.01532261528892947,
+            "upper": 0.061229236162888646,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "autonomous",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.25628341943441446,
+            "mean_reference": 0.21937118711053505
+          },
+          "useful": {
+            "mean": 0.035740106661849784,
+            "lower": 0.014640401042306982,
+            "upper": 0.05865834506730168,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "autonomous",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.2551112937723849,
+            "mean_reference": 0.21937118711053505
+          },
+          "all": {
+            "mean": 0.03557430690809872,
+            "lower": 0.0171362583242361,
+            "upper": 0.05595639139937695,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "full",
+            "reference": "autonomous",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.25494549401863376,
+            "mean_reference": 0.21937118711053505
+          }
+        }
+      },
+      "control_minus_main_same_method": {
+        "automatic": {
+          "irrelevant": {
+            "mean": 0.13237427783520528,
+            "lower": 0.0826908170353561,
+            "upper": 0.18288300205996635,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.29026426489896445,
+            "mean_reference": 0.15788998706375917
+          },
+          "misleading": {
+            "mean": 0.13067091615151216,
+            "lower": 0.07774833170669707,
+            "upper": 0.18506739866767447,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.2921271714999826,
+            "mean_reference": 0.1614562553484704
+          },
+          "useful": {
+            "mean": 0.140095165824917,
+            "lower": 0.08697559078231176,
+            "upper": 0.19488253535788663,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.28471350610377205,
+            "mean_reference": 0.144618340278855
+          },
+          "all": {
+            "mean": 0.13438011993721147,
+            "lower": 0.08460133716325827,
+            "upper": 0.18566208860995234,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.2890349808342397,
+            "mean_reference": 0.15465486089702818
+          }
+        },
+        "autonomous": {
+          "irrelevant": {
+            "mean": 0.07750265250793882,
+            "lower": 0.036089228680832065,
+            "upper": 0.11902432041395807,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.21937118711053505,
+            "mean_reference": 0.1418685346025962
+          },
+          "misleading": {
+            "mean": 0.07750265250793882,
+            "lower": 0.036089228680832065,
+            "upper": 0.11902432041395807,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.21937118711053505,
+            "mean_reference": 0.1418685346025962
+          },
+          "useful": {
+            "mean": 0.07750265250793882,
+            "lower": 0.036089228680832065,
+            "upper": 0.11902432041395807,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.21937118711053505,
+            "mean_reference": 0.1418685346025962
+          },
+          "all": {
+            "mean": 0.07750265250793882,
+            "lower": 0.036089228680832065,
+            "upper": 0.11902432041395804,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.21937118711053505,
+            "mean_reference": 0.1418685346025962
+          }
+        },
+        "eig": {
+          "irrelevant": {
+            "mean": 0.08437597669699226,
+            "lower": 0.03895061171569161,
+            "upper": 0.13049229194070663,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.2533895379599288,
+            "mean_reference": 0.16901356126293648
+          },
+          "misleading": {
+            "mean": 0.09776582236691916,
+            "lower": 0.052608122676202455,
+            "upper": 0.1440046087343638,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.25638914653227274,
+            "mean_reference": 0.1586233241653536
+          },
+          "useful": {
+            "mean": 0.1061167016447489,
+            "lower": 0.06199082761317044,
+            "upper": 0.15187790002845947,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.2599462107059711,
+            "mean_reference": 0.1538295090612222
+          },
+          "all": {
+            "mean": 0.09608616690288677,
+            "lower": 0.05378380804044432,
+            "upper": 0.13951998350438807,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.25657496506605754,
+            "mean_reference": 0.16048879816317077
+          }
+        },
+        "full": {
+          "irrelevant": {
+            "mean": 0.0840781515254731,
+            "lower": 0.038226323057384874,
+            "upper": 0.13070108045254117,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "irrelevant",
+            "regime": null,
+            "mean_method": 0.253441768849102,
+            "mean_reference": 0.16936361732362892
+          },
+          "misleading": {
+            "mean": 0.09522276261746299,
+            "lower": 0.049938977463595914,
+            "upper": 0.14172181535631448,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "misleading",
+            "regime": null,
+            "mean_method": 0.25628341943441446,
+            "mean_reference": 0.16106065681695145
+          },
+          "useful": {
+            "mean": 0.10349249691216676,
+            "lower": 0.06119438684615929,
+            "upper": 0.14782581105623266,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": "useful",
+            "regime": null,
+            "mean_method": 0.2551112937723849,
+            "mean_reference": 0.1516187968602181
+          },
+          "all": {
+            "mean": 0.09426447035170092,
+            "lower": 0.052036128859287364,
+            "upper": 0.13760130384658945,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "method": "registered_control",
+            "reference": "main_setting",
+            "condition": null,
+            "regime": null,
+            "mean_method": 0.25494549401863376,
+            "mean_reference": 0.16068102366693282
+          }
+        }
+      }
+    },
+    "evaluation_mechanism_oracle": {
+      "role": "oracle_diagnostic",
+      "domain": "synthetic",
+      "tables": {
+        "irrelevant": {
+          "oracle": {
+            "mean": 0.12234399837974651,
+            "lower": 0.07942097548591472,
+            "upper": 0.16737051409909712,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5465561100287654,
+            "spent_mean": [
+              12.725000000000001,
+              9.950000000000001,
+              0.70625
+            ],
+            "actions_mean": 8.31875,
+            "invalid": 0,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.1367312070634901,
+                "mean_probability": 0.19539098081822706
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.11057264582031992,
+                "mean_probability": 0.8338730339282967
+              }
+            }
+          }
+        },
+        "misleading": {
+          "oracle": {
+            "mean": 0.12234399837974651,
+            "lower": 0.07942097548591472,
+            "upper": 0.16737051409909712,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5465561100287654,
+            "spent_mean": [
+              12.725000000000001,
+              9.950000000000001,
+              0.70625
+            ],
+            "actions_mean": 8.31875,
+            "invalid": 0,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.1367312070634901,
+                "mean_probability": 0.19539098081822706
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.11057264582031992,
+                "mean_probability": 0.8338730339282967
+              }
+            }
+          }
+        },
+        "useful": {
+          "oracle": {
+            "mean": 0.12234399837974651,
+            "lower": 0.07942097548591472,
+            "upper": 0.16737051409909712,
+            "n_episodes": 160,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 88,
+            "mean_probability": 0.5465561100287654,
+            "spent_mean": [
+              12.725000000000001,
+              9.950000000000001,
+              0.70625
+            ],
+            "actions_mean": 8.31875,
+            "invalid": 0,
+            "reviews": 640,
+            "annotations": 480,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 72,
+                "mean_brier": 0.1367312070634901,
+                "mean_probability": 0.19539098081822706
+              },
+              "1": {
+                "n": 88,
+                "mean_brier": 0.11057264582031992,
+                "mean_probability": 0.8338730339282967
+              }
+            }
+          }
+        },
+        "all": {
+          "oracle": {
+            "mean": 0.12234399837974651,
+            "lower": 0.07942097548591472,
+            "upper": 0.1673705140990971,
+            "n_episodes": 480,
+            "n_clusters": 160,
+            "draws": 10000,
+            "seed": 451,
+            "positives": 264,
+            "mean_probability": 0.5465561100287654,
+            "spent_mean": [
+              12.725,
+              9.95,
+              0.70625
+            ],
+            "actions_mean": 8.31875,
+            "invalid": 0,
+            "reviews": 1920,
+            "annotations": 1440,
+            "logical_output_tokens": 0,
+            "fresh_output_tokens": 0,
+            "cached_reviews": 0,
+            "outcome_strata_descriptive": {
+              "0": {
+                "n": 216,
+                "mean_brier": 0.1367312070634901,
+                "mean_probability": 0.1953909808182271
+              },
+              "1": {
+                "n": 264,
+                "mean_brier": 0.11057264582031993,
+                "mean_probability": 0.8338730339282967
+              }
+            }
+          }
+        }
+      },
+      "within_run_full_minus_reference": {}
+    }
+  }
+}
