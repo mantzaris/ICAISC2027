@@ -155,3 +155,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - With one additional hour of report receipt delay, Full scores **0.03136** versus Automatic's **0.03185**. Their within-task difference is **-0.00048**, with descriptive interval **[-0.00550, +0.00430]**. Full and zero term again have identical losses.
 - Full improves on the report-free controller within this delayed task, but no advantage over Automatic is established. This registry contains Automatic, not Agentic, so it is not a repeat of the native primary comparison.
 - Remaining model-family and decoding controls continue without changing the frozen protocol. Full audit/replay and final packaging remain pending. The latest tracked project footprint is approximately **1.4 MB**, with no bulk records or weights committed.
+
+## Checkpoint 15 — independent-model synthetic behavior
+
+- The Phi synthetic run completes the first **21 registered runs**, totaling **21,567 rollouts**. Both main manuscript versions still compile to fourteen pages with four figures; the current supplement has sixteen pages. No overflow or unresolved references were found.
+- Phi Full, Automatic and zero term each score **0.14030** in every synthetic report condition. Full rejects **168 of 384** interventions; Automatic rejects **71 of 384**. All failures remain in evaluation.
+- Post-hoc trace inspection finds that all **216** accepted Full proposals and **313** accepted Automatic proposals have confidence **0.5**, giving zero initial log-odds. Knowledge is recorded at all **1,152** Full decisions, yet the verification contribution is zero throughout. Identical losses here are not evidence that influential knowledge integration generalizes to the second model.
+- Extended the descriptive trace renderer to retain accepted-confidence counts. The final postprocessing pipeline also applies the same check to the completed Phi native cohort; no scientific code, experimental setting, outcome or primary analysis is changed. Decoding repeats and native-model runs remain in progress.

@@ -20,7 +20,7 @@ def choices(scores,feasible,costs,delays):
 def analyze(tag):
     folder=ROOT/"runs"/tag
     if not (folder/"complete.json").exists():raise ValueError("Only complete runs are analyzed")
-    reasons=Counter();modes=Counter();rows=[];curves={};paths={};examples=[]
+    reasons=Counter();modes=Counter();confidences=Counter();rows=[];curves={};paths={};examples=[]
     collection_epochs={}
     for path in sorted(folder.glob("*.json.gz")):
         with gzip.open(path,"rt") as stream:data=json.load(stream)
@@ -36,6 +36,7 @@ def analyze(tag):
                 reasons[(method,event["reason"])]+=1
                 if event["accepted"] and event["reason"]=="knowledge_updated":
                     modes[(method,event["proposal"]["predicate"])]+=1
+                    confidences[(method,str(event["proposal"]["confidence"]))]+=1
             if method=="full":
                 n=record["numeric"]
                 rows.append({"gain":n["gain"],"score":n["score"],"verification":n["verification"],
@@ -93,6 +94,9 @@ def analyze(tag):
                                      for m in sorted({m for m,r in reasons})},
             "accepted_predicates":{m:{predicate:n for (method,predicate),n in modes.items() if method==m}
                                      for m in sorted({m for m,p in modes})},
+            "accepted_proposal_confidence_counts":{m:{confidence:n for (method,confidence),n in confidences.items() if method==m}
+                                                     for m in sorted({m for m,c in confidences})},
+            "confidence_count_scope":"Post-hoc diagnostic of model actuation. These are accepted proposal counts, including repeated reviews, not independent observations or calibrated probabilities.",
             "curves":curves_out,"deterministically_selected_examples":examples}
     write_json(ROOT/"results"/(tag+"_mechanisms.json"),output)
     print(json.dumps({"tag":tag,**diagnostic},indent=2))

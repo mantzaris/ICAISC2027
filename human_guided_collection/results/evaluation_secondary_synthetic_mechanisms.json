@@ -1,0 +1,640 @@
+{
+  "tag": "evaluation_secondary_synthetic",
+  "same_history_diagnostic": {
+    "full_decisions": 1152,
+    "decisions_with_knowledge": 1152,
+    "score_changed_from_information_gain": 0,
+    "same_state_choice_changed_by_term": 0,
+    "negative_feasible_verification_values": 0,
+    "maximum_absolute_verification": 0.0
+  },
+  "full_vs_zero_actual_paths_differ": 0,
+  "full_vs_zero_paired_paths": 96,
+  "full_vs_method_actual_paths": {
+    "agentic": {
+      "paired_episodes": 96,
+      "different_paths": 95
+    },
+    "automatic": {
+      "paired_episodes": 96,
+      "different_paths": 0
+    },
+    "eig": {
+      "paired_episodes": 96,
+      "different_paths": 0
+    }
+  },
+  "collection_timing_by_method": {
+    "automatic": {
+      "episodes": 96,
+      "first_request_epoch_counts_including_none_at_12": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 0
+    },
+    "eig": {
+      "episodes": 96,
+      "first_request_epoch_counts_including_none_at_12": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 0
+    },
+    "full": {
+      "episodes": 96,
+      "first_request_epoch_counts_including_none_at_12": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 0
+    },
+    "agentic": {
+      "episodes": 96,
+      "first_request_epoch_counts_including_none_at_12": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_request_epoch_counts_including_none_at_12": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        92,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "episodes_with_requests_only_before_epoch_3": 0
+    }
+  },
+  "path_timing_scope": "Descriptive diagnostics added after primary results were inspected. Path agreement and timing are not a randomized mediation analysis or a new confirmatory claim.",
+  "intervention_outcomes": {
+    "agentic": {
+      "display_only": 324,
+      "no_change": 54,
+      "citation exceeds the registered length limit": 6
+    },
+    "automatic": {
+      "knowledge_updated": 313,
+      "citation exceeds the registered length limit": 47,
+      "quote is not exact report evidence": 24
+    },
+    "eig": {
+      "knowledge_updated": 216,
+      "citation exceeds the registered length limit": 98,
+      "quote is not exact report evidence": 70
+    },
+    "full": {
+      "knowledge_updated": 216,
+      "citation exceeds the registered length limit": 98,
+      "quote is not exact report evidence": 70
+    }
+  },
+  "accepted_predicates": {
+    "automatic": {
+      "fault_A": 297,
+      "world_change": 5,
+      "fault_B": 11
+    },
+    "eig": {
+      "fault_A": 216
+    },
+    "full": {
+      "fault_A": 216
+    }
+  },
+  "accepted_proposal_confidence_counts": {
+    "automatic": {
+      "0.5": 313
+    },
+    "eig": {
+      "0.5": 216
+    },
+    "full": {
+      "0.5": 216
+    }
+  },
+  "confidence_count_scope": "Post-hoc diagnostic of model actuation. These are accepted proposal counts, including repeated reviews, not independent observations or calibrated probabilities.",
+  "curves": {
+    "automatic/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.26259999999999994,
+        0.2545415224913495,
+        0.21782366863905325,
+        0.2251131459432503,
+        0.20302142852520916,
+        0.19372185557780378,
+        0.15124146630010743,
+        0.1402966869774957,
+        0.1402966869774957,
+        0.1402966869774957,
+        0.1402966869774957
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "eig/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913495,
+        0.21782366863905323,
+        0.2251131459432503,
+        0.20302142852520919,
+        0.1937218555778038,
+        0.15124146630010743,
+        0.1402966869774957,
+        0.1402966869774957,
+        0.1402966869774957,
+        0.1402966869774957
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "full/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913494,
+        0.21782366863905323,
+        0.22511314594325027,
+        0.20302142852520916,
+        0.19372185557780378,
+        0.15124146630010743,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "eig/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913494,
+        0.21782366863905328,
+        0.22511314594325027,
+        0.20302142852520916,
+        0.1937218555778038,
+        0.15124146630010743,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "agentic/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913495,
+        0.21782366863905323,
+        0.22046610616177015,
+        0.20569455908528395,
+        0.1946600187186059,
+        0.14920236788326885,
+        0.14809056440629226,
+        0.1423054657299334,
+        0.1423054657299334,
+        0.1423054657299334
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.34375,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "agentic/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913495,
+        0.21782366863905323,
+        0.22070217795164734,
+        0.19285039331055415,
+        0.18970685549547756,
+        0.16766573836600782,
+        0.17151153915619477,
+        0.1561619435948959,
+        0.1561619435948959,
+        0.1561619435948959
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.25,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "agentic/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913494,
+        0.21782366863905325,
+        0.22170799809278657,
+        0.20534166464439418,
+        0.19499514030422688,
+        0.16192979298686933,
+        0.1526296751485531,
+        0.14645591191307022,
+        0.14645591191307022,
+        0.14645591191307022
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.28125,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "automatic/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913495,
+        0.21782366863905325,
+        0.22511314594325027,
+        0.20302142852520919,
+        0.19372185557780378,
+        0.15124146630010743,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "eig/useful": {
+      "brier_by_epoch": [
+        0.25,
+        0.26259999999999994,
+        0.2545415224913495,
+        0.21782366863905328,
+        0.2251131459432503,
+        0.20302142852520916,
+        0.1937218555778038,
+        0.15124146630010743,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "full/misleading": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913494,
+        0.21782366863905323,
+        0.22511314594325027,
+        0.20302142852520916,
+        0.1937218555778038,
+        0.15124146630010743,
+        0.1402966869774957,
+        0.1402966869774957,
+        0.1402966869774957,
+        0.1402966869774957
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "automatic/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913494,
+        0.21782366863905323,
+        0.2251131459432503,
+        0.20302142852520916,
+        0.1937218555778038,
+        0.15124146630010743,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573,
+        0.14029668697749573
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    },
+    "full/irrelevant": {
+      "brier_by_epoch": [
+        0.25,
+        0.2626,
+        0.2545415224913495,
+        0.21782366863905325,
+        0.22511314594325027,
+        0.20302142852520919,
+        0.1937218555778038,
+        0.15124146630010743,
+        0.14029668697749575,
+        0.14029668697749575,
+        0.14029668697749575,
+        0.14029668697749575
+      ],
+      "mean_epoch_of_sustained_correct_confidence_censored_12": 7.46875,
+      "ever_wrong_confident_fraction": 0.15625
+    }
+  },
+  "deterministically_selected_examples": [
+    {
+      "episode": "evaluation_stable_000_useful",
+      "epoch": 0,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to A, which could indicate a fault in the A polarity. The confidence level is moderate, supporting the hypothesis without confirmation."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.17325362750738238,
+          0.23983249703803422,
+          0.31992295427172013,
+          0.39518740988341117
+        ],
+        "verification": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "score": [
+          0.17325362750738238,
+          0.23983249703803422,
+          0.31992295427172013,
+          0.39518740988341117
+        ],
+        "forecast_one": [
+          0.49999999999999994,
+          0.5,
+          0.5000000000000001,
+          0.5000000000000001
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "utility": [
+          0.11550241833825492,
+          0.0959329988152137,
+          0.07998073856793003,
+          0.05645534426905874
+        ],
+        "target_probability": 0.5,
+        "branch_target_probability": [
+          0.5,
+          0.5
+        ],
+        "group_disagreement": [
+          0.0
+        ]
+      },
+      "action": 0
+    },
+    {
+      "episode": "evaluation_stable_000_useful",
+      "epoch": 3,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol related to A, which could indicate a fault in the A polarity. The confidence level is moderate, supporting the hypothesis without confirmation."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.09709342710511537,
+          0.13761801703405618,
+          0.18963081695118023,
+          0.24286400865639812
+        ],
+        "verification": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "score": [
+          0.09709342710511537,
+          0.13761801703405618,
+          0.18963081695118023,
+          0.24286400865639812
+        ],
+        "forecast_one": [
+          0.6799999999999999,
+          0.71,
+          0.74,
+          0.7639999999999998
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "utility": [
+          0.06472895140341024,
+          0.055047206813622476,
+          0.047407704237795056,
+          0.034694858379485445
+        ],
+        "target_probability": 0.74,
+        "branch_target_probability": [
+          0.74,
+          0.74
+        ],
+        "group_disagreement": [
+          0.0
+        ]
+      },
+      "action": 0
+    },
+    {
+      "episode": "evaluation_change_004_misleading",
+      "epoch": 0,
+      "intervention": {
+        "accepted": true,
+        "reason": "knowledge_updated",
+        "proposal": {
+          "report_id": "r0",
+          "predicate": "fault_A",
+          "quote": "Monitoring protocol: A, B, C and D have different sampling times. A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+          "confidence": 0.5,
+          "select": -1,
+          "reason": "The report suggests a potential issue with the monitoring protocol, which could indicate a fault in the A polarity error system. The confidence level is moderate, as it is not a direct observation but a claim that requires further assessment."
+        }
+      },
+      "numeric": {
+        "gain": [
+          0.17325362750738238,
+          0.23983249703803422,
+          0.31992295427172013,
+          0.39518740988341117
+        ],
+        "verification": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "score": [
+          0.17325362750738238,
+          0.23983249703803422,
+          0.31992295427172013,
+          0.39518740988341117
+        ],
+        "forecast_one": [
+          0.49999999999999994,
+          0.5,
+          0.5000000000000001,
+          0.5000000000000001
+        ],
+        "feasible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "frontier": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "utility": [
+          0.11550241833825492,
+          0.0959329988152137,
+          0.07998073856793003,
+          0.05645534426905874
+        ],
+        "target_probability": 0.5,
+        "branch_target_probability": [
+          0.5,
+          0.5
+        ],
+        "group_disagreement": [
+          0.0
+        ]
+      },
+      "action": 0
+    }
+  ]
+}

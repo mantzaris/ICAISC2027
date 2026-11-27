@@ -105,6 +105,19 @@ def main():
         table(lines, ["Full intervention outcome", "Count"], sorted(mechanism["intervention_outcomes"]["full"].items()))
         delayed = audit["runs"][tag]["delayed_group_update_counts_by_method"].get("full", {})
         lines += [f"Of {delayed.get('retained_group_packet_updates', 0)} retained provenance-group packet updates, {delayed.get('different_predicate_from_request', 0)} applied an earlier predicate's forecast comparison to a different current predicate. This is a structural exposure count, not an estimated performance effect.", ""]
+    lines += ["### Independent-model actuation check", "",
+              "These post-hoc trace counts explain the registered Phi sensitivity, rather than redefining its evaluation population. A proposal confidence of 0.5 has zero initial log-odds. An active annotation can therefore have no numerical influence. Counts include repeated reviews.", ""]
+    rows = []
+    for domain in ("synthetic", "real"):
+        mechanism = read("results/evaluation_secondary_" + domain + "_mechanisms.json")
+        diagnostic = mechanism["same_history_diagnostic"]
+        confidence = mechanism["accepted_proposal_confidence_counts"].get("full", {})
+        rows.append(["Synthetic" if domain == "synthetic" else "Native",
+                     json.dumps(confidence, sort_keys=True), diagnostic["decisions_with_knowledge"],
+                     diagnostic["score_changed_from_information_gain"],
+                     diagnostic["same_state_choice_changed_by_term"]])
+    table(lines, ["Phi cohort", "Accepted Full confidence counts", "Decisions with knowledge",
+                  "Changed acquisition scores", "Changed same-state choices"], rows)
     annotation = read("results/evaluation_main_synthetic_annotation_audit.json")
     lines += ["Token counts distinguish logical requests and exact-output reuse; internal vLLM prefix reuse is not a per-arm timing measurement. Simulated collection costs and deadlines exclude inference/reading time.", "",
               "## Report interpretation diagnostic", "",

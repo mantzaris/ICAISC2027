@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T01:35:55.922826+00:00",
+  "updated_utc": "2026-11-27T01:41:49.267483+00:00",
   "completed": [
     "evaluation_main_synthetic",
     "evaluation_main_real",
@@ -20,8 +20,9 @@
     "evaluation_stress_tight_budget",
     "evaluation_stress_source_denial",
     "evaluation_stress_unmodeled_onset",
-    "evaluation_delayed_reports"
+    "evaluation_delayed_reports",
+    "evaluation_secondary_synthetic"
   ],
   "total_runs": 27,
-  "last_run_seconds": 965.8726738409605
+  "last_run_seconds": 353.3436440820806
 }
