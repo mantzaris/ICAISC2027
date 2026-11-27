@@ -51,6 +51,15 @@ and dependence approximation, not an estimated hydrological sensor model. All
 numerical arms share it, and missing-return probability is not modeled in
 acquisition. Calendar-block inference does not remove possible model misspecification.
 
+The fixed 2026 grid contains 300 candidate catchment/date pairs. Measurement
+eligibility retains 257: 80 Cedar, 99 Iowa and 78 Skunk cases. Starting discharge
+must be finite and positive, target discharge finite, and every source must have
+at least one available reading in the decision window. Availability is not
+uniform over catchments or seasons, so this cohort does not represent all
+calendar conditions equally. The corresponding calibration libraries contain
+539, 616 and 552 trajectories, respectively. Report usefulness and target class
+do not determine inclusion.
+
 Native report factors prefer calibration trajectories containing the asserted
 event in the four two-hour epochs beginning at acceptance. Any positive feature
 supports the event; all known-negative features oppose it; otherwise compatibility

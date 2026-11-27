@@ -170,3 +170,22 @@ development identifier. The native example has no accepted active claim; it is
 retained rather than replaced with a favorable case. The workbench preview figure
 uses fixed A/wait/B/wait requests and an explicit human annotation. Device telemetry
 will disclose these brief concurrent development checks during evaluation.
+
+## F10 — November 27, 2026, 07:11 UTC
+
+The primary synthetic evaluation completed all 19,968 registered rollouts at
+07:10:46 UTC; the queue advanced to 257 eligible fresh native cases (80 Cedar,
+99 Iowa, 78 Skunk) across thirteen arms. No partial effect
+estimates have been used to alter the experiment. The frozen scientific source,
+coefficients, prompts and sample registry remain unchanged.
+
+Prepared complete secondary-comparison and development-grid table rendering,
+including the second-model sensitivity results. Added independent checks that
+hidden condition/regime fields and evaluation identifiers never enter model
+messages. The supplement now explains the shared-extraction same-path forecast
+identity and its elementary loss-difference bound. These audit and exposition
+additions do not change experimental predictions or registered analyses.
+
+The revised main manuscript currently compiles without overfull text or equations;
+the final result sections and fourth figure await complete fixed-sample analysis.
+The existing submission bundle remains the completed first-stage version.
