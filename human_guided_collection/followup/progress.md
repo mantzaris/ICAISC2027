@@ -28,3 +28,28 @@ increase greater than 10% at +46 hours, after a +22-hour collection deadline.
 Two-hour epochs and refreshed resource windows allow decisions after reviews.
 Initial synthetic development probes are running with both shared extraction and
 state-dependent graph/list review. No fresh evaluation has started.
+
+## F03 — November 27, 2026, 05:10 UTC
+
+The first development probe completed 144 rollouts. It exposed two annotation
+contract problems before evaluation: the checker interpreted sentinel onset 99
+as a literal time, and the proposer confused ontology labels when the schema was
+enforced by decoding but omitted from its prompt. A ten-case development-only
+diagnostic compared implicit-schema guided, visible-schema guided and
+visible-schema unconstrained generation. The full responses are retained in
+`decoder_diagnostic.json`; this does not isolate a decoder defect.
+
+Made the schema visible, rendered verifier inputs as explicit natural-language
+claims without sentinel times, clarified that single-source faults exclude a
+shared fault, and treated abstention as a safe no-op even with an unnecessary
+citation. Added native gauge place names from the original USGS source inventory.
+The revised contract is being checked on primary synthetic/native and secondary
+synthetic development cases. A descriptive annotation counter was also corrected
+to avoid counting the status name `proposed` twice; the first probe is reanalyzed.
+
+Recorded four primary comparisons, a 0.005 absolute Brier margin, simultaneous
+98.75% intervals, fixed sample sizes and the complete development selection rule.
+Unit checks no longer draw evaluation worlds. The final synthetic evaluation
+seed range was changed before freeze to 19,800,000, excluding the handful of
+earlier test-only draws. Added the new equation's derivation and boundedness/zero
+case proof. Original first-stage source, hypotheses and results remain unchanged.

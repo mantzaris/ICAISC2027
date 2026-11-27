@@ -17,6 +17,11 @@ END = dt.datetime(2026, 11, 1, tzinfo=UTC)
 N = int((END - START).total_seconds() // 900)
 PREDICATES = ("nominal", "fault_A", "fault_B", "shared_AB", "world_change")
 NATIVE_PREDICATES = ("rain_likely", "rain_unlikely", "upstream_rising", "downstream_rising")
+SEED_BASE = {"development": 8700000, "evaluation": 19800000}
+SITE_LABELS = {
+    "Cedar": ("Cedar River at Waterloo, IA", "Cedar River at Cedar Rapids, IA"),
+    "Iowa": ("Iowa River at Iowa City, IA", "Iowa River at Wapello, IA"),
+    "Skunk": ("South Skunk River near Oskaloosa, IA", "Skunk River at Augusta, IA")}
 
 
 @dataclass
@@ -56,7 +61,7 @@ def synthetic(split, per_regime=8):
     likelihood = torch.where(signals.bool(), accuracy, 1 - accuracy)
     prior = torch.where(cause == 0, tensor(.2), tensor(.0375)); prior /= prior.sum()
     worlds = []
-    seed_base = {"development": 8700000, "evaluation": 9800000}[split]
+    seed_base = SEED_BASE[split]
     for regime, name in enumerate(("stable", "single_fault", "shared_fault", "change")):
         for index in range(per_regime):
             generator = torch.Generator(device="cuda").manual_seed(seed_base + regime * 10000 + index)
@@ -230,7 +235,7 @@ def prepare_native(split):
             instant = episode["start"]
             prior = (2 * torch.cos((months - instant.month) * (2 * torch.pi / 12))).softmax(0)
             group = f"fortnight_{(instant.date() - dt.date(2026 if fresh else 2023, 1, 1)).days // 14}"
-            context = (f"Catchment: {config['name']} River. Upstream gauge {config['up']}; downstream gauge {config['down']}; rain station {config['station']}. "
+            context = (f"Catchment: {config['name']} River. Upstream gauge {config['up']} ({SITE_LABELS[config['name']][0]}); downstream gauge {config['down']} ({SITE_LABELS[config['name']][1]}); rain station {config['station']}. "
                 "Target: downstream discharge 46 hours after episode start is more than 10% greater than at start. Decision deadline is +22 hours. "
                 "Each epoch is two hours. Predicates describe the next eight hours relative to the current review. Regional rain is contextual evidence; a flood-stage statement is not evidence of a 10% rise. "
                 "Rain means hourly precipitation greater than 0.01 inch; rising means a 3-hour discharge increase greater than 2%.")

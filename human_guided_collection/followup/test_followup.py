@@ -3,7 +3,7 @@ import json
 import torch
 from study.common import tensor
 from .numerics import scores, native_conditional
-from .data import synthetic
+from .data import synthetic, SEED_BASE
 from .engine import Episode
 from . import actors
 
@@ -76,6 +76,17 @@ def test_semantic_gate_and_exact_passage_contract():
 
 
 def test_dev_and_test_worlds_are_disjoint():
-    development = synthetic("development", 2); evaluation = synthetic("evaluation", 2)
-    assert not {w.key for w in development} & {w.key for w in evaluation}
-    assert not torch.equal(development[0].values, evaluation[0].values)
+    # Do not generate held-out worlds merely to exercise the implementation.
+    assert abs(SEED_BASE["development"] - SEED_BASE["evaluation"]) > 40000
+    first = synthetic("development", 2); second = synthetic("development", 2)
+    assert torch.equal(first[0].values, second[0].values)
+
+
+def test_abstention_is_noop_and_nominal_verifier_has_no_sentinel_time():
+    world = synthetic("development", 1)[0]
+    episode = Episode(world, "test"); episode.epoch = 4; view = episode.public_view()
+    record = dict(finish_reason="stop", text=json.dumps(dict(predicate="abstain", passage="r0:p0")))
+    assert actors.parse(record, view) == (None, "abstained")
+    proposal = actors.rule_proposal(view)
+    encoded = json.dumps(actors.verification_messages(proposal, view))
+    assert '99' not in encoded and 'candidate_claim' in encoded

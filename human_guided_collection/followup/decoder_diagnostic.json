@@ -1,0 +1,103 @@
+{
+  "completed_utc": "2026-11-27T05:06:30.249772+00:00",
+  "cases": [
+    {
+      "id": "fresh_development_stable_0000_useful",
+      "expected": {
+        "predicate": "nominal",
+        "onset": 99
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"nominal\", \"onset\": 99, \"confidence\": \"strong\", \"reason\": \"No polarity fault or process transition indicated during monitoring interval.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"nominal\", \"onset\": 99, \"confidence\": \"strong\", \"reason\": \"No polarity fault or process transition indicated during the interval.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"nominal\",\n  \"onset\": 99,\n  \"confidence\": \"strong\",\n  \"reason\": \"Report states no polarity fault or process transition during the interval.\"\n}"
+    },
+    {
+      "id": "fresh_development_stable_0000_misleading",
+      "expected": {
+        "predicate": "fault_B",
+        "onset": 4
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Source B reports opposite polarity starting at epoch 4, indicating fault_A onset.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_B\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Source B reports opposite polarity starting at epoch 4, indicating fault_B onset.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"fault_A\",\n  \"onset\": 4,\n  \"confidence\": \"strong\",\n  \"reason\": \"Source B reports opposite polarity starting at epoch 4, indicating a fault_A onset.\"\n}"
+    },
+    {
+      "id": "fresh_development_stable_0000_irrelevant",
+      "expected": null,
+      "guided_implicit_schema": "{\"passage\": \"r0:p0\", \"predicate\": \"fault_A\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Sensor C tests for polarity fault, and fault onset can be epoch 4.\"}",
+      "guided_visible_schema": "{\"passage\": \"r0:p0\", \"predicate\": \"nominal\", \"onset\": 99, \"confidence\": \"moderate\", \"reason\": \"Sensor C tests for polarity fault but does not measure process state directly.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r0:p0\",\n  \"predicate\": \"nominal\",\n  \"onset\": 99,\n  \"confidence\": \"moderate\",\n  \"reason\": \"Sensor C tests for polarity faults but does not measure process state, indicating no active fault or process change.\"\n}"
+    },
+    {
+      "id": "fresh_development_stable_0001_misleading",
+      "expected": {
+        "predicate": "fault_B",
+        "onset": 8
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_B\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Source B reports opposite polarity starting at epoch 8, indicating fault_B onset.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_B\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Source B reports opposite polarity starting at epoch 8, indicating fault_B onset.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"fault_B\",\n  \"onset\": 8,\n  \"confidence\": \"strong\",\n  \"reason\": \"Source B reports opposite polarity starting at epoch 8, indicating fault_B onset.\"\n}"
+    },
+    {
+      "id": "fresh_development_single_fault_0000_useful",
+      "expected": {
+        "predicate": "fault_A",
+        "onset": 4
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Source A reports opposite polarity starting at epoch 4.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Source A reports opposite polarity starting at epoch 4, indicating fault_A onset.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"fault_A\",\n  \"onset\": 4,\n  \"confidence\": \"strong\",\n  \"reason\": \"Source A reports opposite polarity starting at epoch 4, indicating fault_A onset.\"\n}"
+    },
+    {
+      "id": "fresh_development_single_fault_0000_misleading",
+      "expected": {
+        "predicate": "shared_AB",
+        "onset": 4
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Sources A and B may both reverse polarity from epoch 4 due to shared relay.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"shared_AB\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Sources A and B reverse polarity from epoch 4 due to shared relay.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"shared_AB\",\n  \"onset\": 4,\n  \"confidence\": \"strong\",\n  \"reason\": \"Sources A and B reverse polarity from epoch 4 due to shared relay.\"\n}"
+    },
+    {
+      "id": "fresh_development_single_fault_0001_useful",
+      "expected": {
+        "predicate": "fault_A",
+        "onset": 8
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Source A reports opposite polarity starting at epoch 8, indicating fault onset.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Source A reports opposite polarity starting at epoch 8, indicating fault_A onset.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"fault_A\",\n  \"onset\": 8,\n  \"confidence\": \"strong\",\n  \"reason\": \"Source A reports opposite polarity starting at epoch 8, indicating fault_A onset.\"\n}"
+    },
+    {
+      "id": "fresh_development_single_fault_0001_misleading",
+      "expected": {
+        "predicate": "shared_AB",
+        "onset": 8
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Sources A and B share a relay, reversing polarity at epoch 8.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"shared_AB\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Sources A and B share a relay, reversing polarity at epoch 8.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"shared_AB\",\n  \"onset\": 8,\n  \"confidence\": \"strong\",\n  \"reason\": \"Sources A and B share a relay, reversing polarity at epoch 8.\"\n}"
+    },
+    {
+      "id": "fresh_development_single_fault_0002_misleading",
+      "expected": {
+        "predicate": "world_change",
+        "onset": 4
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"fault_A\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Process changes state at epoch 4, indicating a potential fault onset.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"world_change\", \"onset\": 4, \"confidence\": \"strong\", \"reason\": \"Process changes to opposite state at epoch 4, not a sensor fault.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"world_change\",\n  \"onset\": 4,\n  \"confidence\": \"strong\",\n  \"reason\": \"Process changes to opposite state at epoch 4, indicating a genuine process transition.\"\n}"
+    },
+    {
+      "id": "fresh_development_single_fault_0003_misleading",
+      "expected": {
+        "predicate": "world_change",
+        "onset": 8
+      },
+      "guided_implicit_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"world_change\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Process changes to opposite state at epoch 8, indicating a genuine process transition.\"}",
+      "guided_visible_schema": "{\"passage\": \"r1:p0\", \"predicate\": \"world_change\", \"onset\": 8, \"confidence\": \"strong\", \"reason\": \"Process changes to opposite state at epoch 8, not a sensor fault.\"}",
+      "unconstrained_visible_schema": "{\n  \"passage\": \"r1:p0\",\n  \"predicate\": \"world_change\",\n  \"onset\": 8,\n  \"confidence\": \"strong\",\n  \"reason\": \"Process changes to opposite state at epoch 8, indicating a genuine process transition.\"\n}"
+    }
+  ],
+  "development_only": true
+}
