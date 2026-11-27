@@ -2,7 +2,7 @@
 
 This study was requested after the completed first study was inspected. It is a
 separate, explicitly motivated follow-up, not a replacement of the original
-registered claims. The original protocol, source, results and reproduction
+registered claims. The original protocol, scientific source, results and reproduction
 archive remain unchanged. The original 28-hour deadline, November 27, 2026 at
 22:13:07 UTC, also applies to this work.
 
@@ -17,7 +17,7 @@ The proposed **influence-weighted predictive verification** equation is
 
 \[
  S_t^{\mathrm{IPV}}(a)=I_{p_t^K}(Z;Y_a)+\lambda
- \frac{\sum_g\omega_{t,g}\Delta_{t,g}^{,2}
+ \frac{\sum_g\omega_{t,g}\Delta_{t,g}^{2}
        \operatorname{JS}(p_t^K(Y_a),p_t^{-g}(Y_a))}
       {\max(1,\sum_g\omega_{t,g})},\qquad
  \Delta_{t,g}=p_t^K(Z=1)-p_t^{-g}(Z=1).
