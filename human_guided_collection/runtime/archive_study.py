@@ -38,12 +38,13 @@ def main():
     # but secrets, service PID files and cached model binaries are excluded.
     paths += [p for p in sorted((ROOT / ".runtime").glob("*"))
               if p.is_file() and (p.suffix == ".log" or p.name in (
-                  "likelihood_generations.json", "gpu_monitor.jsonl", "workbench_figure_state.json"))]
+                  "likelihood_generations.json", "gpu_monitor.jsonl", "workbench_figure_state.json",
+                  "interface_session.json"))]
     for prefix in ("study", "tests", "analysis", "runtime", "docs", "interface", "paper", "figures", "results"):
         paths += [p for p in sorted((ROOT / prefix).rglob("*")) if p.is_file()
                   and "__pycache__" not in p.parts and p.suffix not in (
                       ".pyc", ".png", ".aux", ".log", ".out", ".bbl", ".blg", ".toc")
-                  and p.name not in ("artifact_inventory.json",)]
+                  and p.name not in ("artifact_inventory.json", "DescriptionTexts.txt")]
     paths += [p for p in ROOT.iterdir() if p.is_file()
               and (p.suffix in (".json", ".md", ".bib", ".txt") or p.name == ".gitignore")]
     paths = sorted(set(paths))

@@ -1,11 +1,19 @@
 {
-  "updated_utc": "2026-11-26T23:21:05.871862+00:00",
+  "updated_utc": "2026-11-27T00:07:38.359946+00:00",
   "completed": [
     "evaluation_main_synthetic",
     "evaluation_main_real",
     "evaluation_fixed_window_synthetic",
-    "evaluation_fixed_window_real"
+    "evaluation_fixed_window_real",
+    "evaluation_no_grouping_synthetic",
+    "evaluation_no_grouping_real",
+    "evaluation_no_expiry_synthetic",
+    "evaluation_no_expiry_real",
+    "evaluation_no_cap_synthetic",
+    "evaluation_no_cap_real",
+    "evaluation_constant_reliability_synthetic",
+    "evaluation_constant_reliability_real"
   ],
   "total_runs": 27,
-  "last_run_seconds": 242.47688538499642
+  "last_run_seconds": 430.9336384179769
 }

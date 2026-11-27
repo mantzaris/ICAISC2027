@@ -17,6 +17,8 @@ Open http://127.0.0.1:8777. Advance to step 3 to receive a contextual report. Se
 
 The network includes observed co-occurrence, two-step associations, report citations, proposed source effects, and collection links. GEXF export preserves the node types, typed edges, report citation, document hash, support, expiry, collection scores and feasibility for Gephi inspection. Link types have different meanings; spatial proximity is not a probability or causal claim.
 
+The node's support value records the latest proposal, while collected evidence can change its internal learned weight. Repeating the same active hypothesis preserves that learned weight. The current target forecast and option scores reflect the numerical state; the complete trace retains the internal weight for replay.
+
 Expired reports remain visible for inspection, but cannot support a new active
 human annotation. The bounded prototype exposes the two most recent available
 reports, matching the experimental review context.
