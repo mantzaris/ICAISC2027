@@ -95,6 +95,11 @@ current batch checkpoints, remaining authorized time and the latest device sampl
 Add `--watch` for a read-only status line every 55 seconds. It does not inspect
 performance outcomes, modify the protocol, or launch computation.
 
+During replay, the status distinguishes completed-run passes from partial counts
+reported by active replay logs. Partial counts are progress, not a final pass;
+old preflight logs from before evaluation completion are excluded. The retained
+replay checkpoint has its own evidence timestamp.
+
 In a source checkout without bulk rollouts, the same status command reads retained
 queue and analysis/replay evidence. It labels that source and its timestamp;
 an intermediate rollout total excludes later batches not yet represented in the

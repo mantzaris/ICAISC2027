@@ -15,6 +15,23 @@ def read(path, default=None):
         return default
 
 
+def last_json_line(path):
+    """Ignore incomplete log writes and JSON fragments at the tail boundary."""
+    if not path.exists():
+        return None
+    with path.open("rb") as stream:
+        stream.seek(max(0, path.stat().st_size - 16384))
+        lines = stream.read().splitlines()
+    for line in reversed(lines):
+        try:
+            value = json.loads(line)
+            if isinstance(value, dict):
+                return value
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+    return None
+
+
 def status():
     current = dt.datetime.now(dt.timezone.utc)
     session = read(ROOT / "runtime/session.json", {})
@@ -66,20 +83,35 @@ def status():
         result["rollout_count_evidence_utc"] = evidence_utc
     if replay:
         result["replayed_runs"] = len(replay["completed"])
+        result["replay_checkpoint_utc"] = replay["updated_utc"]
+        covered, partial = 0, []
+        queue = read(ROOT / "runtime/evaluation_queue_complete.json", {})
+        cutoff = dt.datetime.fromisoformat(queue["completed_utc"]).timestamp() if queue else None
+        for tag in tags:
+            if tag in replay["completed"]:
+                checked = read(ROOT / "results" / (tag + "_replay.json"), {})
+                if checked.get("pass"):
+                    covered += checked["episodes"]
+            elif local_records and cutoff is not None:
+                log = ROOT / ".runtime" / (tag + "_replay.log")
+                # Exclude old preflight logs from before full evaluation ended.
+                if log.exists() and log.stat().st_mtime >= cutoff:
+                    checked = last_json_line(log)
+                    if checked and "episodes" in checked:
+                        covered += checked["episodes"]
+                        partial.append({"run": tag, **checked})
+        result["replay_rollouts_reported"] = covered
+        result["replay_active_progress"] = partial
+        result["replay_progress_scope"] = (
+            "Completed-run passes plus latest logged partial counts; partial counts are not final passes."
+            if local_records else "Retained completed-run replay results; no local partial logs.")
     if postprocess:
         result["analysis_tasks_completed"] = len(postprocess["completed"])
     # The monitor samples the whole device; these are not per-arm measurements.
     telemetry = ROOT / ".runtime/gpu_monitor.jsonl"
-    if telemetry.exists():
-        with telemetry.open("rb") as stream:
-            stream.seek(max(0, telemetry.stat().st_size - 4096))
-            lines = stream.read().splitlines()
-        for line in reversed(lines):
-            try:
-                result["latest_gpu_sample"] = json.loads(line)
-                break
-            except (json.JSONDecodeError, UnicodeDecodeError):
-                continue
+    sample = last_json_line(telemetry)
+    if sample:
+        result["latest_gpu_sample"] = sample
     return result
 
 
