@@ -1,0 +1,38 @@
+{
+  "completed_utc": "2026-11-27T16:40:47.779777+00:00",
+  "split": "evaluation",
+  "model": "primary",
+  "cases": 9608,
+  "inputs": 19216,
+  "response_sha256": "8657471c0fb22a2c663a376c0e18784c92fba856eed192fdc9fe829f2fc42333",
+  "counts": [
+    [
+      [
+        4798.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4810.0
+      ]
+    ],
+    [
+      [
+        4875.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4733.0,
+        0.0
+      ]
+    ]
+  ],
+  "statuses": {
+    "accepted": 14406,
+    "semantic_rejection": 4810
+  }
+}

@@ -3,7 +3,7 @@ import unittest
 import torch
 from study.common import tensor, ROOT, now, write_json
 from .numerics import *
-from .data import synthetic, cases
+from .data import synthetic, native_snapshots, cases
 from .actors import public_view, messages, parse
 from .engine import evaluate
 
@@ -75,6 +75,12 @@ class RepairChecks(unittest.TestCase):
         self.assertAlmostEqual(result["mean"], 2.)
         self.assertAlmostEqual(result["lower"], 1.)
         self.assertAlmostEqual(result["upper"], 4.)
+
+    def test_report_seeds_do_not_depend_on_dataset_concatenation(self):
+        a=synthetic("development",4);b=native_snapshots("development")[:2]
+        separated=cases(a)+cases(b);combined=cases(a+b)
+        self.assertEqual([c.key for c in separated],[c.key for c in combined])
+        for x,y in zip(separated,combined):self.assertEqual(x.reports,y.reports)
 
 
 if __name__ == "__main__":

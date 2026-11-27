@@ -27,4 +27,7 @@ if [[ -d "$STUDY_ROOT/repair" ]]; then
     -e "$TRANSFER_SSH" "$REMOTE_STUDY/repair/" "$STUDY_ROOT/repair/"
   rsync -azu --include='*.json' --include='*.md' --exclude='*' \
     -e "$TRANSFER_SSH" "$REMOTE_STUDY/repair/results/" "$STUDY_ROOT/repair/results/"
+  mkdir -p "$STUDY_ROOT/repair/amendments"
+  rsync -azu --include='*.json' --exclude='*' \
+    -e "$TRANSFER_SSH" "$REMOTE_STUDY/repair/amendments/" "$STUDY_ROOT/repair/amendments/"
 fi

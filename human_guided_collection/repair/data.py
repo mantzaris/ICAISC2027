@@ -89,7 +89,10 @@ def reports(snapshot, structure, index, report_truth=.90):
 
 def cases(snapshots, report_truth=.90):
     result = []
-    for index, snapshot in enumerate(snapshots):
+    domain_indices = {}
+    for snapshot in snapshots:
+        index = domain_indices.get(snapshot.domain, 0)
+        domain_indices[snapshot.domain] = index + 1
         for structure in range(4):
             alias, flip = grids()["models"][structure].tolist()
             values = snapshot.values.clone()

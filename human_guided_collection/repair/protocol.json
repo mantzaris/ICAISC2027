@@ -8,14 +8,14 @@
   "source_hashes": {
     "repair/__init__.py": "d3abe0dd48a0301e2158d43b583e1c943d1b2f87edc394395b205f23b66aff77",
     "repair/numerics.py": "22403ad62d88da07f3226db1439e3747d7946f65f683638dbad5d9f961953f66",
-    "repair/data.py": "675a34b432c7333f3f39eaf6dbc451d00a65760aade495c1a7889c79d59d625c",
+    "repair/data.py": "06ce4c57bab722908bda146862e8b6633b6d04719a3c4e1f21caf2a65ec604e1",
     "repair/actors.py": "05cc58e2673fafcf38094bb00e5b987534a22e24cb574f5a6671ca99ce61957c",
     "repair/engine.py": "c49ac1dc644446a561a9dce46eb972e44b5a5ae3ecca0a6741035331134207bf",
     "repair/generate.py": "49e32cdfca9b849f3c90b131dde6136172c0048e4383972b1de4955bce144ae7",
     "repair/run.py": "d1426ec8420f80ca4e65205c6a003f76fff5096c36ced57be0eeb5108adee207",
     "repair/analyze.py": "d3619c7c19c19a20a9ad9dbd279f5a992bd27f6753dfa15c0c4f771463302948",
     "repair/freeze.py": "e6ae01defc19ccb8c92353956318979ac29dcf47bad41fdb3e9e8f67f304c6fb",
-    "repair/test_repair.py": "8292f13bbdd901c555ae9fbe9c7c1c42d82c0ef29c769ff30f4a937d43782533",
+    "repair/test_repair.py": "85f74a9af4e222f8fa76f52e69bf9ad1adb53b19518bad6bdf950908d2072cc2",
     "repair/develop.py": "28d138a749232bb78c7b7f658d13eda2a686f8cf79c95c5dc4b457b1dbbd62ad",
     "repair/analysis_plan.md": "3e68342620c16d6a1774b1992a94e5656f3e6d08ba4397b2cdd7f5b6e7b57fdd",
     "repair/derivation.md": "179fb0a6068f1e8fce8d5028d803e9f82898ce57e24643458d9537a446fda9ec",
@@ -23,17 +23,19 @@
     "study/model.py": "6f32019e1e1eb9e7fed657d1cb1b72671a449a199c0e3ea16d3a1857bcbb88bd",
     "study/real.py": "242d9a96f93b1578b8335b29fe623148ebbec6775fcac76cb37d05aa98b63ad5",
     "followup/entailment.py": "c0a50727dcc23cf3b152d6ba99927fbc715348b7f97c7beff6f2195121c56e17",
-    "analysis/statistics.py": "f2cc713cd8bc15f490a507742d6a7aa539175d81a7ea4c300a341936bff019ad"
+    "analysis/statistics.py": "f2cc713cd8bc15f490a507742d6a7aa539175d81a7ea4c300a341936bff019ad",
+    "repair/amend.py": "4cc972848d17c4e8a6633506293a90451632e0cd59e89214eed9c35d13150de2"
   },
   "resource_hashes": {
     "repair/selection.json": "d5fb869b862050c1a54277788ca45ef73b4b214683cfff86eda5bf4491a9662b",
-    "repair/unit_checks.json": "435cc2d8b6c236eee46ccd557e85d324ee27190522e316f971290d983942ebf7",
+    "repair/unit_checks.json": "33c83a932f6c66c9002fd4423ce3095e726b6b1c533d04fa5093150607f62ba5",
     "repair/development_history.json": "2670718b26b844e76a551841ae083e630bda289ddce2c7079bc5d8a1ddf7ff0e",
     "repair/editor_development_primary_summary.json": "b3d61601a4d131bb5719cf15e2fa83e96a607b81a841139270ce961d2ce19a39",
     "repair/editor_development_secondary_summary.json": "1cbb270b90ffe4c20c58487414176e56be5b1358827e9aee90e9dcc63c359005",
     "runtime/model_manifest.json": "a2348f11c52ed4869b28f7082357f29cdc635f923f0a36442f43683d91ab7a68",
     "runtime/model_manifest_secondary.json": "f23b940a2c762d756a008f59261b90f8feecf3dcc1320d012112ba882a45d673",
-    "followup/nli_manifest.json": "33f1b3a3ca7da853cda16b6d0252fe387cc122322a7eb9c435fb2e2766fe4dc9"
+    "followup/nli_manifest.json": "33f1b3a3ca7da853cda16b6d0252fe387cc122322a7eb9c435fb2e2766fe4dc9",
+    "repair/amendments/pre_scoring_seed_boundary.json": "f25a31e0d80a0fec2c58952dbb4ef0e5a20b12b21f93bc5254d051d2e381acab"
   },
   "raw_sources": [
     {
@@ -518,5 +520,11 @@
     }
   },
   "sensitivity": "28-day native clusters; fixed structural and source-utility strata; exact-text channel with same calibrated planner; actual report reliability .55 while planner retains .90 (stress, no retuning).",
-  "claim_limits": "Report templates and faults are controlled, including on native sensor trajectories. Review-call count is a surrogate cost, not measured human workload. Finite candidate edits, not open-world graph discovery. Oracle is privileged; no claim of arbitrary deception robustness or human visual-comprehension benefit."
+  "claim_limits": "Report templates and faults are controlled, including on native sensor trajectories. Review-call count is a surrogate cost, not measured human workload. Finite candidate edits, not open-world graph discovery. Oracle is privileged; no claim of arbitrary deception robustness or human visual-comprehension benefit.",
+  "amendment": {
+    "applied_utc": "2026-11-27T16:49:28.047745+00:00",
+    "parent_protocol_sha256": "fa41a8bc2c791ea39b931d00bc085566419a8e5636091c8ecb99d338d5c5045a",
+    "record": "repair/amendments/pre_scoring_seed_boundary.json",
+    "type": "pre_scoring_implementation_correction"
+  }
 }

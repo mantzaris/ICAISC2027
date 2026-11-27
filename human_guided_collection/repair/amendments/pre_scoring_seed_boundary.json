@@ -1,0 +1,21 @@
+{
+  "applied_utc": "2026-11-27T16:49:28.047745+00:00",
+  "original_protocol_sha256": "fa41a8bc2c791ea39b931d00bc085566419a8e5636091c8ecb99d338d5c5045a",
+  "reason": "cases() previously seeded notices by position in a possibly concatenated snapshot list. Generation built the domains separately while the runner combined them. Use a per-domain context counter so all construction routes produce the same notices.",
+  "timing": "Caught during editor generation, before any held-out numerical rollout or score existed. No policy/comparison/sample-size/selection change.",
+  "evaluation_chunks_before_correction": 0,
+  "development_grid_maximum_change": 0.0,
+  "reconstructed_editor_inputs": 40528,
+  "native_unchanged_snapshots": 354,
+  "preserved_initial_files": [
+    "initial_protocol.json",
+    "initial_data.py.txt",
+    "initial_test_repair.py.txt",
+    "initial_unit_checks.json"
+  ],
+  "changed_scientific_files": [
+    "repair/data.py",
+    "repair/test_repair.py"
+  ],
+  "selection_sha256": "d5fb869b862050c1a54277788ca45ef73b4b214683cfff86eda5bf4491a9662b"
+}
