@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-27T08:54:22.753272+00:00",
+  "owned_writers": {
+    "followup_queue": {
+      "pid": "31963",
+      "active": false
+    },
+    "followup_postprocess": {
+      "pid": "32448",
+      "active": false
+    },
+    "followup_monitor": {
+      "pid": "31962",
+      "active": false
+    },
+    "followup_interface": {
+      "pid": "32731",
+      "active": false
+    }
+  },
+  "gpu_compute_processes": [],
+  "pod_stopped": false,
+  "pass": true
+}

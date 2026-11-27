@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-27T08:53:40.103136+00:00",
+  "pass": true,
+  "source_zip_sha256": "752a220c62a4c57443016964ef380abf71a28e8294c7d70836a88ca217f464e6",
+  "command": "make all in a fresh extraction of source/paper",
+  "rebuilt_pages": 13,
+  "named_pdf_text_matches_packaged_version": true,
+  "pdf_text_sha256": "26924410042d063e53b2ee8cf7aab02f835a24cd5ac7fed2ae47de871996fd67",
+  "overflow_or_undefined_references": false,
+  "note": "PDF creation metadata can differ; the rebuilt text is identical. Repository default remains anonymous, source ZIP default is named."
+}

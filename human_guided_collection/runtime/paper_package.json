@@ -1,11 +1,21 @@
 {
-  "packaged_utc": "2026-11-27T04:19:16.128206+00:00",
-  "git_commit": "6d9f5922071d2e2731c7b2dc482f232e90cedccd",
+  "packaged_utc": "2026-11-27T08:52:57.315081+00:00",
+  "git_commit": "05b80e5935f9f405726bc97883934049bea15771",
   "completed_evidence": {
     "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
     "registered_runs": 27,
     "audited_and_replayed_rollouts": 26427,
-    "audited_and_replayed_decisions": 317124
+    "audited_and_replayed_decisions": 317124,
+    "followup": {
+      "protocol_sha256": "3972ea94483d00b48a948e5ab575e252b8b4264c642d451e81cc0d9e78ef249d",
+      "registered_runs": 5,
+      "audited_and_replayed_rollouts": 28945,
+      "audited_and_replayed_decisions": 347340,
+      "maximum_replay_error": 0.0,
+      "fresh_nli_pair_checks": 1148,
+      "native_raw_reconstruction_cases": 257,
+      "interface_validation": "Functional development demonstration only; no participant evaluation."
+    }
   },
   "main_figure_numbers": [
     1,
@@ -14,31 +24,31 @@
     4
   ],
   "network_node_counts": {
-    "synthetic": 44,
-    "native": 32
+    "synthetic": 36,
+    "native": 36
   },
   "local_directory": "/home/resort/Documents/repos/ICAISC2027/human_guided_collection/artifacts/submission",
   "files": {
     "ICAISC2027_anonymous.pdf": {
-      "bytes": 394475,
-      "sha256": "969162e15768b3c459decaa66caf2754ba506deb6f16a4db1a83cfd893b76c7d",
+      "bytes": 416726,
+      "sha256": "1791989abdc37b97d7c4b9329bcc217414234cdc78be637d4328df846a93fe9f",
       "pages": 13,
       "author_metadata": "Anonymous authors"
     },
     "ICAISC2027_named.pdf": {
-      "bytes": 414497,
-      "sha256": "c2fdc9cb0c4d180e746cc1248d9c2ee17d5c623f1c81d089a0fcbc26b632fb84",
-      "pages": 14,
+      "bytes": 435639,
+      "sha256": "7ddeacec3c5c11d0301c5451607469afd966133950449b683e37a7bd5e044903",
+      "pages": 13,
       "author_metadata": "Alexander V. Mantzaris, Haley Stinebrickner, James H. Korris"
     },
     "ICAISC2027_named_source.zip": {
-      "bytes": 266250,
-      "sha256": "937a060af706ff48763a811328c6de34f7c6d0d879c6d6351f9fd824c514eb30"
+      "bytes": 429804,
+      "sha256": "752a220c62a4c57443016964ef380abf71a28e8294c7d70836a88ca217f464e6"
     },
     "supplement_anonymous.pdf": {
-      "bytes": 409484,
-      "sha256": "35f3aa3b9771dfc6e72d6411e44452250ab85b20973b57609d8163eb840b3c56",
-      "pages": 20,
+      "bytes": 471354,
+      "sha256": "f70e64cfcda041aab622b915a516b38a355a60b966ed96ed9deff08a76ca11fd",
+      "pages": 31,
       "author_metadata": "Anonymous authors"
     }
   },
