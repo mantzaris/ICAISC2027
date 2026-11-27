@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def completed_followup_evidence():
     names = ("protocol.json", "queue_complete.json", "postprocess_complete.json", "results/final.json",
              "results/replay_all.json", "results/record_audit.json", "results/raw_reconstruction.json",
-             "results/interface_validation.json")
+             "results/interface_validation.json", "results/publication_figures.json", "results/gpu_telemetry.json")
     values = {}
     for name in names:
         path = ROOT / "followup" / name
@@ -42,6 +42,14 @@ def completed_followup_evidence():
     for name, expected_hash in values["results/interface_validation.json"]["source_hashes"].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected_hash:
             raise ValueError("Human workbench changed after validation: " + name)
+    publication = values["results/publication_figures.json"]
+    if hashlib.sha256((ROOT / "followup/plots.py").read_bytes()).hexdigest() != publication["script_sha256"]:
+        raise ValueError("Publication renderer changed after the final render")
+    for name, expected_hash in {**publication["source_artifacts"], **publication["artifacts"]}.items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected_hash:
+            raise ValueError("Publication input/output changed: " + name)
+    if values["results/gpu_telemetry.json"]["rollouts"] != replay["rollouts"]:
+        raise ValueError("GPU accounting does not cover the complete follow-up")
     return dict(protocol_sha256=signature, registered_runs=len(expected), audited_and_replayed_rollouts=replay["rollouts"],
                 audited_and_replayed_decisions=replay["decisions"], maximum_replay_error=replay["maximum_error"],
                 fresh_nli_pair_checks=audit["unique_nli_pairs"], native_raw_reconstruction_cases=values["results/raw_reconstruction.json"]["cases"],

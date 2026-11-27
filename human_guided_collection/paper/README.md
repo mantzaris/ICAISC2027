@@ -1,12 +1,23 @@
 # ICAISC 2027 manuscript
 
-**Revision in progress:** the prospective IPV follow-up is running from the
-protocol committed as `086d73e`. The TeX source is being revised to present both
-stages. The existing compiled bundle below is the completed first-stage version;
-it will be replaced only after the fixed follow-up evaluation, audits, replay,
-browser checks and manuscript validation finish.
+**Final validation in progress:** the prospective IPV follow-up has completed
+all five runs and 28,945 rollouts under the protocol committed as `086d73e`.
+The revised source presents both stages and all follow-up results. The existing
+delivery bundle remains the first-stage version until full replay, independent
+audit and final manuscript validation finish.
 
-The completed draft is prepared for author review, with an anonymous submission version. All 27 registered runs and full numerical replay are complete; results come from the frozen outputs. The anonymous main paper has **13 LNCS pages and four figures**; the named version has **14 pages**, and the supplement has **20 pages**. The conference preference is around twelve pages, rather than a stated hard maximum.
+The anonymous main draft has **13 LNCS pages and four figures**; the named version
+also has **13 pages**, and the current supplement has **30 pages**. Final package
+counts will be recorded after validation. ICAISC prefers around twelve pages,
+rather than stating a hard maximum.
+
+The follow-up adds a bounded influence-weighted predictive verification equation,
+shared-extraction controls, a recurring collection schedule, exact-text and
+second-model checks, and new synthetic/2026 native cohorts. Its equation margins
+are ruled out and agent-review margins remain inconclusive. A secondary synthetic
+Phi comparison supports semantic gating; human performance and a native gating
+advantage are unestablished. The manuscript retains the first stage's mixed
+results and does not pool the changed tasks.
 
 Build from this directory with `make`. The small official LNCS class and bibliography style were copied from the existing project's template directory; no sibling study text or results are reused.
 
@@ -20,7 +31,7 @@ anonymous. The supplement is supporting material, subject to the submission
 portal's permitted uploads.
 
 The main paper must retain at least four figures, including two complex networks
-with more than twenty nodes each, as requested. The current networks have 44 and
-32 nodes; their JSON/GEXF exports and development provenance are retained. They
+with more than twenty nodes each, as requested. Both current networks have 36
+nodes; their JSON/GEXF exports and development provenance are retained. They
 expand the recorded ledger for publication and are not an additional evaluated
 human interface. The package manifest records the final page and figure counts.

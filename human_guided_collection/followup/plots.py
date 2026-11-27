@@ -106,11 +106,16 @@ def main():
             for m in ("auto_eig", "auto_ipv", "review_ipv", "ungated_ipv")]
     table("followup_phi_table.tex", "Second-model sensitivity with Phi: four arms on 128 of the same synthetic worlds and all native cases. The DeBERTa gate is unchanged. These are within-model arm comparisons, not an independent dataset replication.",
           "tab:followup-phi", ["Arm", "Useful", "Misleading", "Irrelevant", "Native"], rows, "lrrrr")
-    files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "paper/followup_losses_table.tex",
+    files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "figures/followup_workbench.pdf", "paper/followup_losses_table.tex",
              "paper/followup_claims_table.tex", "paper/followup_semantics_table.tex",
              "paper/followup_secondary_table.tex", "paper/followup_selection_table.tex", "paper/followup_phi_table.tex"]
+    inputs = ["followup/results/" + name + ".json" for name in ("final", "followup_eval_synthetic",
+        "followup_eval_real", "followup_eval_phi_synthetic", "followup_eval_phi_real")]
+    inputs += ["followup/selection_details.json"]
     write_json(folder / "publication_figures.json", dict(generated_utc=now(), source_final_sha256=digest((folder / "final.json").read_bytes()),
-        script_sha256=digest(Path(__file__).read_bytes()), artifacts={p: digest((ROOT / p).read_bytes()) for p in files}))
+        script_sha256=digest(Path(__file__).read_bytes()), source_artifacts={p: digest((ROOT / p).read_bytes()) for p in inputs},
+        artifacts={p: digest((ROOT / p).read_bytes()) for p in files},
+        workbench_scope="Previously rendered fixed development demonstration; its PDF is retained, not rerun by this result renderer."))
 
 
 if __name__ == "__main__": main()
