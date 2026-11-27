@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structural review workbench</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><p class="eyebrow">COLLECTION WORKBENCH · DEVELOPMENT</p><h1>Review where it changes the next decision.</h1>
+<p class="subtitle">Connect a report to a source relationship. Preview the consequences, then choose what to collect.</p></div>
+<div class="scenario"><label>Dataset <select id="domain"><option value="synthetic">Synthetic</option><option value="semi_native">USGS + controlled notices</option></select></label>
+<label>Context <input id="contextIndex" type="number" min="0" value="0"></label><button id="reset">Load context</button></div></header>
+<div id="notice" role="status" aria-live="polite"></div><p id="context" class="context"></p>
+<section class="metrics" aria-label="Current decision state"><div><small>Target probability</small><strong id="probability">—</strong><span id="beforeProbability"></span></div>
+<div><small>Decision ticks</small><strong id="ticks">—</strong></div><div><small>Sensor requests left</small><strong id="budget">—</strong></div><div><small>Reviews opened</small><strong id="reviews">—</strong></div></section>
+<div class="workspace"><section class="panel network-panel"><div class="panel-heading"><h2>Evidence and decisions</h2><div class="tabs"><button id="graphTab" class="active">Network</button><button id="listTab">Linked list</button></div></div>
+<div id="legend"></div><div id="graphContainer"><svg id="network" viewBox="0 0 900 600" aria-label="Interactive provenance and decision network"></svg></div>
+<div id="listContainer" hidden><table><thead><tr><th>Node</th><th>Type</th><th>Connections</th></tr></thead><tbody id="nodeList"></tbody></table></div>
+<p class="hint">Select a node to inspect its links. Dragging moves the drawing only. Association and proximity do not establish causality.</p>
+<div class="exports"><a href="/api/export.gexf" download="structural-review.gexf">Export GEXF</a><a href="/api/export.json" download="structural-review.json">Export decision trace</a><span id="graphCount"></span></div></section>
+<aside class="panel"><h2>Selected node</h2><div id="selected"><p>Select a node in the network or list.</p></div><hr><h2>Report review</h2><div id="reportReview"><p>Choose a review action to open its report. Reading a report consumes one tick.</p></div></aside></div>
+<section class="panel"><div class="panel-heading"><h2>What to do next</h2><span id="recommendation"></span></div>
+<p class="hint">Lower expected loss is better. Values include later collection and the review price; current uncertainty alone can miss a useful report.</p><div id="options" class="options"></div><button id="stop" class="secondary">Stop and retain forecast</button></section>
+<section class="panel"><h2>Decision ledger</h2><div id="ledger"></div></section>
+<footer>Development demonstration with generated processing notices. Human interpretations are recorded separately from the agent experiments. Review counts are not a measurement of human workload.</footer>
+</main><script src="app.js"></script></body></html>
