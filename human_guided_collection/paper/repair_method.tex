@@ -1,0 +1,89 @@
+\subsection{Cited edits that compile a joint observation law}
+Let $Z\in\{0,1\}$ be the target and $X=(X_A,X_B,X_C,X_D)$ the original
+snapshot. An edit $\theta=(a,f)\in\{0,1\}^2$ specifies whether B copies A
+($a=1$) and whether its input is complemented ($f=1$). The transformation
+$T_\theta$ leaves A,C,D unchanged and sets
+$S_B=(X_A\text{ if }a=1\text{ else }X_B)\oplus f$.
+Compile the full observation law by a push-forward:
+\begin{equation}
+ P_\theta(z,s)=\sum_x {\bf1}\{s=T_\theta(x)\}P_0(z,x).
+ \label{eq:repair-compile}
+\end{equation}
+For an alias, A and B carry the same underlying reading; treating them as
+independent would count noise twice. Equation~\ref{eq:repair-compile} preserves
+both this dependence and any correlations already present in $P_0$.
+It applies executable operators from a finite known vocabulary, rather than
+discovering unrestricted graph structures.
+
+Each of two report topics describes one structure bit. A bounded generative
+editor selects an operation and an existing passage ID, or abstains. The
+validator retains the exact text and hash, checks topic/operation compatibility,
+and requires a pinned entailment model's support score to be at least .70.
+This tests support by the passage, not truth about the source. A rejected
+interpretation remains an abstention and still costs a review tick.
+
+Let $D_q$ be a notice's stated bit and $R_q\in\{0,1,\bot\}$ its interpreted
+output. With prior $\pi_\theta=1/4$, declared notice channel
+$P(D_q\mid\theta_q)$ and development-calibrated editor confusion $C_q$, use
+\begin{equation}
+ P(\theta,z,s,r)=\pi_\theta P_\theta(z,s)
+   \prod_{q=0}^1\sum_{d=0}^1P(D_q=d\mid\theta_q)C_q(r_q\mid d).
+ \label{eq:repair-joint}
+\end{equation}
+Only acquired measurements and requested report outputs condition this
+distribution. The selector sees report topic and availability, never unread
+text or a cached response. Report evidence changes the weights of compiled
+structures coherently; it does not force a hard overwrite. Online conditioning
+requires no offline retraining, but handles only this declared model family.
+
+\subsection{Downstream structural-review gain}
+For belief $b$, the Bayes risk of the posterior-mean Brier forecast is
+$r(b)=p_b(1-p_b)$. With $h$ remaining ticks and physical budget $B$, define
+$Q_h(\mathrm{stop}\mid b,B)=r(b)$ and
+\begin{align}
+ Q_h(u\mid b,B)&=\kappa{\bf1}\{u\text{ is review}\}
+       +\E_y[J_{h-1}(b^{u,y},B-c_u)], \label{eq:repair-q}\\
+ J_h(b,B)&=\min_{u\in\mathcal A(b,B)\cup\{\mathrm{stop}\}}Q_h(u\mid b,B),
+ \qquad J_0(b,B)=r(b). \nonumber
+\end{align}
+Both acquisition and review consume a tick; at most three distinct sensors
+may be acquired. Our downstream structural-review gain is
+\begin{equation}
+ \mathcal G_h(q\mid b,B)=
+ \min_{u\in\mathcal A_{\rm sensor}\cup\{\mathrm{stop}\}}
+       Q_h(u\mid b,B)-Q_h(q\mid b,B).
+ \label{eq:repair-gain}
+\end{equation}
+A positive gain favors reviewing $q$ now over sensing or stopping now.
+Both terms retain later conditional actions, including later review.
+The controller minimizes $Q_h$; improvements over stopping must exceed
+$10^{-12}$. Exact computed ties follow source order. This is an
+application-specific value-of-information formulation using standard Bellman
+recursion, not a new general optimality theorem.
+
+\paragraph{Zero immediate influence can hide useful review.}
+Let $Z,M$ be independent fair bits and $S_B=Z\oplus M$. A report reveals $M$
+with .90 accuracy. Since $R\perp Z$, reviewing alone provides zero target
+information and leaves Brier Bayes risk at .25. B alone also leaves risk .25.
+Together they give $P(Z=S_B\oplus R)=.90$, with risk $.90(.10)=.09$.
+Thus review has .16 downstream value despite zero immediate target influence.
+This diagnostic, reproduced by a CUDA check, motivates looking beyond a
+current-target influence bonus.
+
+\subsection{Human interaction and reproducible explanations}
+The workbench exposes the same finite edits through linked network and list
+views. Opening a report consumes its tick; an operator cites a passage,
+previews the changed graph weights and action values, then commits or abstains.
+Discarding a preview does not refund the already opened review. Dragging a
+node changes layout only. An acquisition override records its alternatives,
+resource constraints, interpretation and exact source hash.
+Figures~\ref{fig:repair-synthetic}--\ref{fig:repair-workbench} show fixed
+development examples. The human demonstration uses explicit operator
+attestations and never inserts those records into the agent experiment.
+
+The finite model has 144 complete sensor/report outcomes and 1,296 partial
+observation states. Joint-law compilation, posterior tables, dynamic
+programming, event networks, layouts and statistical resampling use CUDA
+float64. Generation uses BF16 and the entailment model FP32 on the GPU.
+Tokenization, parsing, orchestration and publication rendering use the CPU.
+Exact enumeration is practical here; it is not a large-scale planning claim.

@@ -1,5 +1,7 @@
 # Reproducing the study
 
+**Three completed stages:** use [repair/REPRODUCE.md](repair/REPRODUCE.md) for the current selective structural-review manuscript and [followup/REPRODUCE.md](followup/REPRODUCE.md) for IPV. The instructions below preserve the original study. Each stage has a separate immutable archive; their targets and episodes are not pooled.
+
 The scientific implementation requires CUDA. The recorded environment is Python 3.12, PyTorch 2.8.0 with CUDA 12.8, vLLM 0.11.0, and an NVIDIA RTX 6000 Ada (48 GB class). Exact package versions are in [requirements.txt](requirements.txt) and [environment.json](runtime/environment.json). CPU parsing, tokenization, file I/O and figure rendering are permitted; scientific tensors and statistical resampling use the GPU.
 
 ## Files and storage

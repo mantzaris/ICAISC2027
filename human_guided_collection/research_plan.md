@@ -2,6 +2,8 @@
 
 Prepared November 26, 2026 for ICAISC 2027.
 
+**Current implemented direction (November 27):** [Selective structural review](repair/README.md) treats report review as a costly acquisition whose value depends on later sensing. Its [separate prospective plan](repair/analysis_plan.md) and [new equation/derivation](repair/derivation.md) supersede this initial proposal for the main paper. Four of five primary targets pass; the changed-structure target and joint claim fail. All three studies remain reported, with no test-based retuning.
+
 **Planning history:** This document preserves the initial proposal. Execution follows the [prospectively frozen protocol](protocol.json) and [documented refinements](docs/prospective_refinements.md), including all assigned misleading reports for H2 and the user's 28-hour execution window. The original multi-week schedule below is superseded. See [execution checkpoints](progress.md) for the current state.
 
 **Working title:** Human Guided Collection through Report Grounded Adaptive Evidence Graphs

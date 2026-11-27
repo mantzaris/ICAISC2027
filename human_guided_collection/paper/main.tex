@@ -1,11 +1,10 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Human-Guided Collection Orchestration with Report-Grounded Graph Annotations},
-  pdfsubject={GPU study with generative analyst surrogates},
-  pdfkeywords={Knowledge engineering, Human-computer interaction, Active sensing, Generative agents}}
+\hypersetup{pdftitle={Selective Structural Review for Human-Guided Collection Orchestration},
+ pdfsubject={GPU study with generative analyst substitutes},
+ pdfkeywords={Knowledge engineering, Human-computer interaction, Active sensing, Selective review}}
 \graphicspath{{../figures/}}
 \newcommand{\JS}{\operatorname{JS}}
 \newcommand{\clip}{\operatorname{clip}}
@@ -16,136 +15,121 @@
 \renewcommand{\textfraction}{0.06}
 \renewcommand{\floatpagefraction}{0.85}
 \begin{document}
-\title{Human-Guided Collection Orchestration with Report-Grounded Graph Annotations}
-\titlerunning{Report-Grounded Collection Orchestration}
+\title{Selective Structural Review for Human-Guided Collection Orchestration}
+\titlerunning{Selective Structural Review for Collection Orchestration}
 \input{authors}
 \maketitle
 \begin{abstract}
 \input{abstract}
-\keywords{Knowledge engineering \and Human--computer interaction \and Active sensing \and Generative agents \and Metacognition}
+\keywords{Knowledge engineering \and Human--computer interaction \and Active sensing \and Generative agents \and Value of information}
 \end{abstract}
 
 \section{Introduction}
-Reports can contain facts absent from a sensor schema: two apparently independent
-sources share equipment, maintenance reverses an indicator, or a forecast changes
-which observation is useful. A monitoring interface becomes more useful when an
-operator can turn such knowledge into a scoped, inspectable intervention in
-collection, then see its consequences before acting.
+A report may reveal that two apparently separate feeds copy the same measurement,
+or that a processing stage complements a binary indicator. Such knowledge can
+change which observation is worth acquiring even when it does not change the
+current target forecast. A useful human-in-the-loop system should support that
+structural intervention and decide when requesting it justifies its cost.
 
 DARPA's Autonomous Metacognitive Collection Orchestration for Multi-Domain
-Intelligence topic motivates collection under bandwidth, power, emissions and
- decision-time constraints~\cite{darpa2026amcomdi}. We investigate intervention
-\emph{during} collection through a linked annotated network and list. Open
- environmental replay and controlled synthetic worlds provide testbeds; this is
-not an operational intelligence evaluation.
+Intelligence topic motivates choices constrained by resources and decision
+time~\cite{darpa2026amcomdi}. We study a bounded computational part of that
+problem: deciding between sensing, report review and stopping, with a linked
+network/list interface for cited structural edits. Synthetic worlds and public
+environmental measurements provide testbeds; they do not constitute an
+operational intelligence evaluation.
+During-collection operator intervention extends the topic's stated
+mission-entry/exit interaction boundary.
 
-The contribution has three parts: an executable report-to-model annotation
-contract, influence-weighted predictive verification (IPV) for acquisition, and a
-GPU study that separates extraction, knowledge revision and collection effects.
-A completed first experiment exposed unsupported interpretations and collection
-that ended before later reviews. A separately frozen follow-up addresses these
-limitations and tests a new equation against stronger matched controls. Generative
-agents substitute for operators; neither their performance nor the functioning
-workbench establishes human usability or expertise.
+Two completed stages motivated a change in target. A first annotation method
+helped one native comparison but failed its cross-domain improvement claim.
+A subsequent influence-weighted predictive verification (IPV) bonus failed its
+.005 Brier-improvement target and changed no native collection paths. Its
+exact-text control reproduced the main synthetic forecasts, showing that
+better extraction alone would not resolve the limitation. We retain those
+results and test a new, separately frozen objective: \emph{fewer reviews at
+noninferior forecast quality, with a nontrivial benefit over never reviewing}.
+
+The contribution is an executable report-to-dependency contract, a downstream
+structural-review gain that accounts for later collection, and a GPU evaluation
+with matched editor capabilities and explicit information boundaries. Generative
+agents substitute for report interpreters. A functioning human workbench
+demonstrates the intervention path; it does not establish human performance
+or a benefit from viewing a network rather than a list.
 
 \section{Related Work and Methodological Inheritance}
-Mantzaris et al.~\cite{mantzaris2019adaptive} construct monitoring networks through
-Hamming-distance affinity propagation, entropy/partition-variation window ranking,
-and one- and two-step event-label associations. We retain this basis on causally
-available streaming prefixes. Candidate windows are $\{4,8,12\}$; forty damped
-clustering iterations, window statistics, co-occurrence products and layout run
-on CUDA. Missing tokens affect clustering but are masked before squaring the
-co-occurrence matrix, preventing missingness-mediated links.
+Mantzaris et al.~\cite{mantzaris2019adaptive} form monitoring networks from event
+co-occurrence, using Hamming-distance affinity propagation and
+entropy/partition-variation criteria for adaptive windows. We retain the
+event-label representation and its CUDA implementation, then add typed
+provenance, executable measurement edits, candidate actions and a decision
+ledger. The short snapshot experiment supplies only a small event overlay:
+it does not test the advantage of adaptive window selection. Longer streaming
+experiments are retained in the supplement. Crucially, co-occurrence links and
+layout proximity never become unverified causal or independence assertions.
 
-Our extension adds typed report provenance, scoped model factors, collection
-options and a replay ledger. Mixed-initiative systems divide responsibility
-between people and automation~\cite{horvitz1999mixedinitiative}; semantic
-interaction connects visual actions with analytic models~\cite{endert2012semantic}.
-Here, a cited annotation changes inference while node movement changes only
-layout. Figures~\ref{fig:synthetic-network} and~\ref{fig:native-network} expand
-fixed development traces into cumulative provenance networks. They explain the
-recorded computation and are not additional evaluated interfaces.
+Mixed-initiative interaction~\cite{horvitz1999mixedinitiative} and semantic
+interaction~\cite{endert2012semantic} connect human actions to analytic models.
+Learning to defer already models selective expert access
+~\cite{mozannar2020defer}. Value-of-information communication trades expected
+task benefit against user effort~\cite{dong2026value}, while edit discovery
+selects costly editor invocations under partial feedback
+~\cite{mirrokni2026edit}. LLM-elicited feature acquisition separates probabilistic
+knowledge from numerical planning~\cite{perets2026acquisition}.
 
-Information-based acquisition~\cite{houlsby2011active}, committee disagreement
-~\cite{seung1992committee}, extrinsic JS~\cite{naghshvar2013noisy}, and LLM-assisted
-Bayesian experimental design~\cite{choudhury2026bedllm} are established ideas.
-Prediction-oriented~\cite{bickfordsmith2023prediction} and loss-driven
-acquisition~\cite{huang2026loss} already distinguish useful prediction from
-parameter learning; our target-EIG and Brier controls reflect that distinction.
-Recent robust design addresses misspecification through maximin information
-criteria~\cite{abdulsamad2026robust} or downstream decision stability
-~\cite{harikumar2026robust}. IPV proposes a particular report-deletion and squared
-influence weighting; it does not claim to originate disagreement, robust design,
-or their information identities. Its guarantees are boundedness and zero cases,
-not optimality or robustness to arbitrary deception.
+We therefore do not claim to originate selective review, value of information,
+Bellman planning or LLM-to-model elicitation. Our specialization couples a cited
+measurement-dependency edit to its \emph{future acquisition value}, preserving
+shared-source dependence and charging review against the same finite decision
+clock as sensing. Prediction-oriented and loss-driven acquisition
+~\cite{bickfordsmith2023prediction,huang2026loss} also motivate measuring terminal
+forecast loss rather than latent-parameter information alone. Agent substitutes
+have known validity limits~\cite{seshadri2026simulation}; no participant inference
+is made here.
 
-Simulated users can differ from real users~\cite{seshadri2026simulation}.
-Our graph/list comparison concerns serialized node/relationship records, not
-visual comprehension. A model-family check tests sensitivity of this computational
-substitute, rather than validating it as a human model.
-
-\section{Report-Grounded Collection Method}
-\input{followup_method}
+\section{Selective Structural Review}
+\input{repair_method}
 
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{network_followup_synthetic.pdf}
-\caption{Synthetic development provenance network: 36 nodes and 66 typed links
-under the selected IPV controller.
-The cumulative view adds decisions, returned packets and resource dependencies to
-the compact event graph. Reports R2/R3 share an operational provider; procedural
-R1 cannot assert an event predicate. Claim confidence is support, not verified
-truth. No target outcome is displayed. The JSON/GEXF exports preserve all typed links.}
-\label{fig:synthetic-network}
+\centering\includegraphics[width=\linewidth]{network_repair_synthetic.pdf}
+\caption{Synthetic development provenance network after a polarity review and
+one B acquisition. Candidate graph components remain uncertain; a citation is
+not ground truth. Original features, source channels, observations, edit
+operators, reports, actions and resource constraints have distinct types.
+The fixed development context was selected before evaluating losses.
+All nodes and typed links are retained in JSON/GEXF.}
+\label{fig:repair-synthetic}
 \end{figure}
 
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{network_followup_native.pdf}
-\caption{Native development provenance network: 36 nodes and 62 typed links at
-epoch 8. Open triangles are reviews adding no accepted claim; this fixed case has
-no active report factor. Resource renewal permits
-collection after later report reviews. All NWS products share one provenance
-group. Edges distinguish observation association, citation, proposed effects,
-requests and resource use; proximity has no probabilistic or causal meaning.
-Both network cases are selected by development identifier, never predictive loss.}
-\label{fig:native-network}
+\centering\includegraphics[width=\linewidth]{network_repair_native.pdf}
+\caption{Corresponding network for the first eligible Wapsipinicon development
+snapshot. Measurements and calibration trajectories are native USGS data;
+the routing/encoding notices and transformations are controlled. The same
+scripted review/acquisition sequence is used as in Fig.~\ref{fig:repair-synthetic}.
+Neither network displays the target outcome or the actual hidden structure.}
+\label{fig:repair-native}
 \end{figure}
 
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{followup_workbench.pdf}
-\caption{Human-workbench preview after fixed development requests A, wait, B,
-wait. The cited shared-fault annotation changes candidate scores before the
-operator commits a collection or wait. The linked list exposes the same nodes
-and relations. This is a scripted functional demonstration, not a participant
-result or a selected predictive success.}
-\label{fig:human-workbench}
+\centering\includegraphics[width=\linewidth]{repair_workbench.pdf}
+\caption{Publication rendering of a browser-validated development preview.
+The cited polarity declaration changes graph weights and continuation values
+while leaving the current target probability unchanged. The human interface
+links node selection to a list, supports preview/discard, and records an
+operator's acquisition choice. This is a functional demonstration, not a
+human-performance result.}
+\label{fig:repair-workbench}
 \end{figure}
 
-\section{Experiments}
-\subsection{First-stage findings that motivated the follow-up}
-The original frozen stage used 320 synthetic worlds in three report conditions
-and 261 native cases from 2024--2025. Its Full method combined graph annotations
-with target information gain and disagreement contraction; the native target was
-a calibration 95th-percentile discharge threshold.
-
-Native Full scored .0185 versus the selected direct agent's .0729, supporting its
-.02 improvement target. Useful synthetic Full instead scored .1604 versus
-automatic insertion's .1492, ruling out that target and failing the cross-domain
-claim. Contraction also failed its .01 misleading-report target. All original
-intervals and controls remain in the supplement.
-
-Native numerical arms followed identical paths at $0,1$, before later reviews;
-superiority over automatic insertion was not established. Unsupported procedural
-interpretations and a largely failed Phi integration motivated the follow-up's
-scope checks and recurring collection schedule. The changed task requires a
-separate evaluation.
-
-\input{followup_design}
-\section{Follow-up Results}
-\input{followup_results}
+\section{Prospective Evaluation}
+\input{repair_design}
+\section{Results}
+\input{repair_results}
 \section{Discussion and Limitations}
-\input{followup_discussion}
+\input{repair_discussion}
 \section{Conclusion}
-\input{followup_conclusion}
+\input{repair_conclusion}
 \input{ai_declaration}
 \bibliographystyle{splncs04}
 \bibliography{references}

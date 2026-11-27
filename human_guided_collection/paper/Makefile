@@ -22,6 +22,8 @@ named.pdf: $(TEX_SOURCES)
 
 supplement.pdf: $(TEX_SOURCES)
 	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
+	bibtex supplement
+	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
 	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
 
 clean:

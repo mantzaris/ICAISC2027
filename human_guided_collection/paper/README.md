@@ -1,36 +1,33 @@
 # ICAISC 2027 manuscript
 
-**Completed and validated:** the prospective IPV follow-up has completed all five
-runs and 28,945 rollouts under the protocol committed as `086d73e`. Full replay,
-independent record/fresh entailment audit, raw reconstruction and workbench checks
-have passed. The revised source presents both stages and all follow-up results.
+The current paper is **Selective Structural Review for Human-Guided Collection
+Orchestration**. It presents cited executable dependency edits, downstream
+review-gain planning, a functional graph/list workbench and the third GPU study.
+Earlier experiments, failed hypotheses and complete controls remain in the
+supplement and their unchanged evidence archives.
 
-The anonymous main draft has **13 LNCS pages and four figures**; the named version
-also has **13 pages**, and the supplement has **31 pages**. All three compile
-without overfull content or missing references. ICAISC prefers around twelve pages,
-rather than stating a hard maximum.
+The anonymous and named main PDFs each have **13 LNCS pages and four figures**.
+The anonymous supplement has **41 pages**. Both main network diagrams have
+**40 nodes and 58 typed links**, with JSON/GEXF exports. The official preference
+is around twelve pages, not a stated hard maximum.
 
-The follow-up adds a bounded influence-weighted predictive verification equation,
-shared-extraction controls, a recurring collection schedule, exact-text and
-second-model checks, and new synthetic/2026 native cohorts. Its equation margins
-are ruled out and agent-review margins remain inconclusive. A secondary synthetic
-Phi comparison supports semantic gating; human performance and a native gating
-advantage are unestablished. The manuscript retains the first stage's mixed
-results and does not pool the changed tasks.
+The results support review efficiency against always-review: 57.3% fewer
+synthetic reviews and no semi-native reviews within the prespecified quality
+tolerance. Overall synthetic Brier improves in a corrected secondary test.
+The changed-structure target fails, so the joint primary claim is unsupported.
+The manuscript identifies the shared semantic-gate failure, competing simple
+policy, native never-review equivalence and report-reliability stress.
+Human usability, visual-comprehension gains and arbitrary deception robustness
+are not claimed.
 
-Build from this directory with `make`. The small official LNCS class and bibliography style were copied from the existing project's template directory; no sibling study text or results are reused.
+Build with make, make named and make supplement from this directory.
+The repository defaults to anonymous authors. The [review bundle](../artifacts/submission/)
+includes anonymous/named PDFs, an anonymous supplement, and a source ZIP
+that builds named authors by default, as required for the conference source
+upload. Submission remains the author's decision.
 
-The compiled PDF and temporary LaTeX files are excluded from Git. Small publication figure PDFs and text sources remain tracked. The author decides when to submit and manually pushes the repository.
-
-The review bundle is under [`../artifacts/submission/`](../artifacts/submission/).
-The [package manifest](../runtime/paper_package.json) records its exact hashes,
-author metadata, page counts and completed validation coverage. The named source
-ZIP builds the named version by default; the repository's default build remains
-anonymous. The supplement is supporting material, subject to the submission
-portal's permitted uploads.
-
-The main paper must retain at least four figures, including two complex networks
-with more than twenty nodes each, as requested. Both current networks have 36
-nodes; their JSON/GEXF exports and development provenance are retained. They
-expand the recorded ledger for publication and are not an additional evaluated
-human interface. The package manifest records the final page and figure counts.
+The [package manifest](../runtime/paper_package.json) checks all three studies,
+frozen sources, replay/audits, figure hashes, author metadata and counts.
+The builder rejects overfull content and undefined references.
+Compiled manuscript PDFs, temporary LaTeX output and archives are ignored.
+Small publication figure PDFs and source text are tracked on main.

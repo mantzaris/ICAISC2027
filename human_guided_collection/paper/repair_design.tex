@@ -1,0 +1,85 @@
+\subsection{Data, development and resource envelope}
+The new protocol, scientific source, selections and analysis were hash-locked
+and committed before opening evaluation outcomes. An initial development probe
+found correct-structure headroom but little value in its ordinary sensor
+configuration. We therefore declared a heterogeneous synthetic benchmark:
+50\% contexts have a high-quality specialist B, 25\% have redundant strong
+channels, and 25\% already have a near-certain prior. This is a designed
+mixture, not an operational prevalence estimate. All four alias/polarity
+combinations are crossed within each context. Sixty-four development contexts
+and 2,048 fresh evaluation contexts give 8,192 held-out episodes.
+
+The semi-native test uses new USGS~\cite{usgswaterdata} gauge pairs for
+Wapsipinicon, Maquoketa and Turkey, identified in the supplement.
+Calibration is 2021--2022, development 2023, and evaluation
+2024--2026 through October. Four features indicate downstream/upstream
+3-hour and 24-hour discharge rises. The target is a downstream rise exceeding
+10\% at +46 hours. A seasonally weighted, smoothed mixture of calibration
+prototypes defines $P_0$. Fixed calendar dates and finite-data eligibility
+retain 354 evaluation snapshots, crossed with the four structures for
+1,416 episodes. No target-value or usefulness filter is applied.
+
+The trajectories and targets are native measurements. Transformations and
+processing notices are generated, with each notice correct about its structure
+bit with probability .90. They are explicitly \emph{semi-synthetic}; they do
+not describe documented station faults. Retrospective archive timestamps do
+not establish historical publication vintages. Earlier stages with native
+weather/flood prose remain separately reported in the supplement.
+
+Each episode has four decision ticks and at most three distinct sensor
+requests. One review or acquisition returns on the next tick. Sensor requests
+cost one simulated energy/bandwidth unit; D additionally has one emissions
+unit for accounting. These abstract resources are not measured hardware
+demands. The new experiment concerns a snapshot, not asynchronous multirate
+stream performance.
+
+\subsection{Matched controllers and analyst substitutes}
+All reviewing controllers receive the same report text, editor outputs,
+permitted edits and charged review time. Strong sensor-only inference uses
+the same four-structure mixture without reports. Comparators are: always
+reviewing both notices; fixed one-topic review; uncertainty-triggered review;
+myopic review based on immediate Brier-risk reduction; and an independence
+ablation that retains target-conditional sensor marginals while discarding
+dependence. A closed nominal graph is a weaker descriptive baseline.
+A privileged correct-structure oracle diagnoses available headroom.
+
+Development selects $\kappa=.01$ from six fixed prices, a polarity-only fixed
+review, and an uncertainty threshold of .15 in Brier-risk units. The price
+selection rule maximizes savings subject to recorded development quality,
+call-count and nontrivial-benefit constraints; it is not fitted to test outcomes.
+Every arm uses the same numerical continuation planner except for its declared
+review rule or inference ablation.
+
+Pinned Qwen3-8B~\cite{yang2025qwen} and Phi-3.5-mini~\cite{microsoft2024phi}
+independently interpret reports, with temperature .2, top-$p$ .9, an
+8192-token context, and 192 output tokens. Pinned DeBERTa entailment
+~\cite{laurerdeberta} gates interpretations. Editor confusion is fitted on
+development with .5 cell smoothing. Generations are precomputed so paired
+policies face identical interpretations, but unopened outputs are inaccessible
+to their selectors. Only requested reviews are charged in the simulated
+ledger. Hence fewer charged reviews do not imply measured inference-time
+savings in this deliberately shared-output experiment.
+
+\subsection{Falsifiable targets and analysis}
+The five primary requirements are: selective review is within .005 Brier loss
+of always-review in each domain; it uses at least 30\% fewer reviews in each
+domain; and it improves Brier loss by .005 over the sensor mixture on synthetic
+changed structures. The last requirement prevents never reviewing from
+satisfying the joint claim. The .005 tolerance is a declared engineering
+margin, not a validated operational threshold.
+
+Twenty thousand paired CUDA cluster-bootstrap draws give five two-sided 99\%
+intervals, with nominal Bonferroni family coverage of 95\%. Synthetic contexts
+are clusters; native 14-day calendar blocks are shared across catchments and
+structures, with a 28-day sensitivity. Noninferiority requires the full
+interval below +.005. All five requirements must pass. A fixed secondary
+family contains 28 one-sided cluster sign-randomization comparisons, with
+Holm adjustment; its symmetry assumption and approximate interval coverage
+remain limitations.
+
+An exact-text control interprets the notice's stated bit, even when wrong,
+under the same calibrated planner. A registered deception stress reduces
+actual notice reliability to .55 while retaining the .90 planning assumption.
+Both are separate from the primary inference. Full numerical replay,
+public-input reconstruction, fresh entailment checks and reconstruction from
+the 36 original USGS files audit the execution.

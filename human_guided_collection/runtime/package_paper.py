@@ -63,12 +63,18 @@ def main():
     if followup:
         from followup.package_checks import completed_followup_evidence
         evidence["followup"] = completed_followup_evidence()
-    networks = json.loads((ROOT / ("followup/results/network_figures.json" if followup else "results/network_figures.json")).read_text())
+    repair = (ROOT / "repair/protocol.json").exists()
+    if repair:
+        from repair.package_checks import completed_repair_evidence
+        evidence["repair"] = completed_repair_evidence()
+    network_folder = "repair/results" if repair else "followup/results" if followup else "results"
+    network_prefix = "network_repair_" if repair else "network_followup_" if followup else "network_"
+    networks = json.loads((ROOT / network_folder / "network_figures.json").read_text())
     network_counts = {}
     for domain in ("synthetic", "native"):
         item = networks["figures"][domain]
-        graph = json.loads((ROOT / ("followup/results" if followup else "results") / ("network_" + domain + ".json")).read_text())
-        xml = ET.parse(ROOT / "figures" / (("network_followup_" if followup else "network_") + domain + ".gexf"))
+        graph = json.loads((ROOT / network_folder / ("network_" + domain + ".json")).read_text())
+        xml = ET.parse(ROOT / "figures" / (network_prefix + domain + ".gexf"))
         ns = {"g": "http://www.gexf.net/1.2draft"}
         count = len(graph["nodes"])
         if (count <= 20 or count != item["node_count"]
@@ -82,6 +88,10 @@ def main():
         network_counts[domain] = count
     paper = ROOT / "paper"
     subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
+    for name in ("main", "named", "supplement"):
+        log = (paper / (name + ".log")).read_text()
+        if re.search(r"Overfull \\[hv]box|LaTeX Warning:.*undefined|There were undefined references", log):
+            raise ValueError("Unresolved publication layout/reference issue: " + name)
     for filename in ("main.pdf", "supplement.pdf"):
         info = pdf_info(paper / filename)
         if info.get("Author") != "Anonymous authors":

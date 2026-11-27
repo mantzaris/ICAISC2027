@@ -1,0 +1,77 @@
+\subsection{Review efficiency and the failed joint target}
+Figure~\ref{fig:repair-primary} reports every primary interval, and
+Table~\ref{tab:repair-losses} includes the stronger and simpler comparators.
+Selective review uses .854 reviews per synthetic episode instead of two:
+a 57.3\% reduction, with 99\% interval $[54.6,60.0]\%$.
+Its Brier difference from always-review is $-.00211$, with interval
+$[-.00525,.00104]$, whose upper bound is below the +.005 noninferiority margin.
+For semi-native episodes it requests no reviews. Its difference from
+always-review is $-.00400$, interval $[-.00932,.00102]$, also meeting the
+margin. Both review-reduction requirements exceed 30\%.
+The native conclusions persist with 28-day blocks, where the quality
+interval is $[-.00957,.00152]$.
+
+The nontrivial-benefit requirement fails. For changed synthetic structures,
+the Brier difference from the sensor mixture is $+.00071$.
+The 99\% interval $[-.00431,.00575]$ rules out the declared .005 improvement.
+It does
+not establish equivalence or harm. Consequently, four primary requirements
+pass but the joint claim is unsupported. Native selective review exactly
+matches never-review, so its efficiency result is avoiding review expense,
+not evidence of successful native structural repair.
+
+\input{repair_losses_table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{repair_primary.pdf}
+\caption{All five primary targets. Lines are paired 99\% cluster-bootstrap
+intervals; orange marks show the prespecified thresholds. Lower Brier
+differences and higher review savings favor the proposal. The red interval
+rules out the required changed-structure benefit. Four supported components
+do not imply support for the joint claim.}
+\label{fig:repair-primary}
+\end{figure}
+
+\subsection{Secondary comparisons and failure diagnosis}
+Across all synthetic structures, selective review improves on the strong
+sensor mixture by .00878 Brier, from .10650 to .09773; the descriptive 95\%
+interval is $[-.01269,-.00486]$ and Holm-adjusted $p=.0014$.
+This secondary gain does not replace the failed changed-structure target.
+Within the fixed 28-comparison family, only comparisons with the sensor
+mixture, identical myopic policy, and weak closed graph are significant for
+each model. Fixed polarity review has slightly lower mean Brier (.09721)
+with one review. Superiority over that simpler policy, always-review or the
+independence ablation is not established.
+
+Qwen and Phi produce identical downstream paths and forecasts across all
+76,864 common episode--controller pairs. Their raw proposals interpret all
+four evaluation notice templates correctly, but the common entailment gate
+rejects every alias-positive declaration: 4,810 of 19,216 inputs per model.
+Its support probability for that wording is approximately .00368, below .70.
+Thus agreement reflects a shared bottleneck, not independent validation of
+analyst capability. Repeated instances of four templates are not thousands of
+independent semantic challenges.
+
+The exact-text control lowers selective synthetic Brier to .09338 while
+using .658 reviews; this is descriptive evidence that the gate limits this
+stage. It does not overturn the earlier IPV exact-text result, which tested
+a different intervention. Under .55 actual notice truth with .90 assumed,
+selective Brier deteriorates to .13534, compared with .10650 for sensor-only
+inference. Correct extraction cannot compensate for false reports.
+
+\subsection{Execution and interface evidence}
+All 220,984 rollouts and 883,936 decision records reproduce exactly from
+saved outputs. An independent audit reconstructs 38,432 public editor inputs;
+rebuilding 354 native snapshots from 36 raw files also gives zero numerical
+difference. Ten scientific checks and fifteen scripted browser checks pass.
+These establish implementation consistency, not forecast-model validity or
+human usability. Both displayed provenance networks have 40 nodes and 58
+typed links, with machine-readable exports.
+
+The evaluation/audit telemetry window spans 39.89 minutes on one RTX 6000 Ada,
+with 38,432 fresh generations, 1,366,304 output tokens and .08775 kWh of
+integrated device energy. It includes shared precomputation and brief
+interface/figure work, and excludes development. It neither measures
+per-policy compute savings nor establishes a GPU speedup over CPU execution.
+The supplement retains complete controls, subgroup results, provenance and
+the documented pre-scoring correction.
