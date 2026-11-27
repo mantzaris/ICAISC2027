@@ -148,3 +148,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Misleading-report Full minus zero term is **-0.00008**, **+0.00452** and **-0.00545**, with intervals spanning zero in every setting. These controls do not establish a consistent verification-term benefit.
 - Under tight budgets, all-condition Full is worse than Autonomous by **0.02686**, with unadjusted interval **[0.00981, 0.04598]**. Every arm exhausts bandwidth in that stress setting. Comparisons remain within each altered task rather than substituting a main-run baseline.
 - Clarified the registered fixed-window implementation: it selects the largest available candidate during startup, bypassing adaptive ranking. No scientific source changed. The discussion was condensed while retaining the limits on human performance, semantics and native scheduling; both current main layouts are fourteen pages with all four figures.
+
+## Checkpoint 14 — native report-delay control
+
+- At **01:36 UTC**, **20 registered runs and 21,183 rollouts** are complete. The independent Phi-model synthetic run has started. `results/delay_checkpoint.json` preserves the completed native report-delay readout with its incomplete-study scope.
+- With one additional hour of report receipt delay, Full scores **0.03136** versus Automatic's **0.03185**. Their within-task difference is **-0.00048**, with descriptive interval **[-0.00550, +0.00430]**. Full and zero term again have identical losses.
+- Full improves on the report-free controller within this delayed task, but no advantage over Automatic is established. This registry contains Automatic, not Agentic, so it is not a repeat of the native primary comparison.
+- Remaining model-family and decoding controls continue without changing the frozen protocol. Full audit/replay and final packaging remain pending. The latest tracked project footprint is approximately **1.4 MB**, with no bulk records or weights committed.
