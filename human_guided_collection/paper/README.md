@@ -1,10 +1,17 @@
 # ICAISC 2027 manuscript
 
-The manuscript is prepared for anonymous author review. Results are populated only from frozen experiment outputs. The target is approximately twelve LNCS pages including references, following the conference's current preference.
+The completed draft is prepared for author review, with an anonymous submission version. All 27 registered runs and full numerical replay are complete; results come from the frozen outputs. The anonymous main paper has **13 LNCS pages and four figures**; the named version has **14 pages**, and the supplement has **20 pages**. The conference preference is around twelve pages, rather than a stated hard maximum.
 
 Build from this directory with `make`. The small official LNCS class and bibliography style were copied from the existing project's template directory; no sibling study text or results are reused.
 
 The compiled PDF and temporary LaTeX files are excluded from Git. Small publication figure PDFs and text sources remain tracked. The author decides when to submit and manually pushes the repository.
+
+The review bundle is under [`../artifacts/submission/`](../artifacts/submission/).
+The [package manifest](../runtime/paper_package.json) records its exact hashes,
+author metadata, page counts and completed validation coverage. The named source
+ZIP builds the named version by default; the repository's default build remains
+anonymous. The supplement is supporting material, subject to the submission
+portal's permitted uploads.
 
 The main paper must retain at least four figures, including two complex networks
 with more than twenty nodes each, as requested. The current networks have 44 and

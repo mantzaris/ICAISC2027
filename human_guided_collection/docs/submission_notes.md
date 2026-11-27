@@ -8,4 +8,8 @@ The manuscript includes a factual AI-use declaration covering Codex's assistance
 
 The source package builds the named version by default. The supplement contains extended methods and descriptive controls; the main paper contains the primary claims and results. The supplement is a companion artifact, not an assertion that the submission portal accepts a separate supplementary upload.
 
+The completed anonymous main draft is 13 pages with four figures, including networks of 44 and 32 nodes. The named version is 14 pages, and the anonymous supplement is 20 pages. This retains the requested visual evidence while slightly exceeding the conference's approximate twelve-page preference. The package manifest records the final checked counts and hashes.
+
+The paper's positive native comparison is bounded: the joint two-domain improvement claim and the new-equation target are not supported. Agent substitution does not establish human usability or expert performance. The source and supplement retain these conclusions, the failed Phi integration, all registered controls and complete audit/replay evidence.
+
 `runtime/package_paper.py` requires every registered run and matching, passing audit/replay evidence before creating the PDF/source bundle. It records coverage, hashes and page counts. The reproduction archive then verifies its PDF copies against that package manifest. These steps perform no submission or publication. Repository pushing remains manual as requested.

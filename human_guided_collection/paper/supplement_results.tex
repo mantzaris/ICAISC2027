@@ -110,10 +110,6 @@ Full's synthetic review outcomes are 3356 knowledge updates, 266 abstentions, 21
 \subsection{Generation resources and computational integrity}
 \input{tokens_table}
 
-All 27 registered runs completed at 03:28:19 UTC on 27 November 2026, with 26,427 rollouts, 317,124 decision epochs and 166,336 collection requests. The independent record audit passes for every rollout and matches all 26,427 saved world origins to the frozen source inputs. Recomputed primary outputs are identical to the first analysis apart from its timestamp. The scientific source, primary analysis and analysis-plan hashes remain unchanged.
+All 27 registered runs completed at 03:28:19 UTC on 27 November 2026, with 26,427 rollouts, 317,124 decision epochs and 166,336 collection requests. Independent audit matched every saved world to its frozen source inputs. Full numerical replay finished at 04:16:05 UTC, matching all 317,124 actions and knowledge states and 91,893 actor inputs, with maximum numerical error zero and no resource violations. Primary outputs equal the first analysis apart from its timestamp; scientific source, primary analysis and analysis-plan hashes remain unchanged.
 
 Device telemetry covers 24,990.86 seconds (6.94 hours) of the evaluation workflow, integrating 24,989.45 seconds across 4958 samples. No inter-sample gaps exceed thirty seconds. Time-weighted utilization is 78.50\%, power 250.18 W, and used device memory 40,690.77 MiB; peak device memory is 43,320 MiB. Trapezoidal integration gives 1.73665 kWh. These physical-device measurements include loading, controller work, gaps and occasional concurrent diagnostics. They exclude earlier development and later full replay, and are neither wall-plug energy nor isolated per-arm measurements. No CPU speedup claim is made.
-
-Table~\ref{tab:tokens} separates logical model requests from exact-output reuse. Cache allocation depends on execution order, so fresh-token differences do not identify intrinsic per-arm runtime. Internal model-server prefix reuse is also distinct from the saved-output cache. The simulated collection clock excludes inference and reading time.
-
-% Add complete numerical replay evidence only after its completion.

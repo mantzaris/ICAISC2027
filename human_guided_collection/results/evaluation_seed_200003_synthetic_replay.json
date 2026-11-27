@@ -1,0 +1,15 @@
+{
+  "tag": "evaluation_seed_200003_synthetic",
+  "checked_utc": "2026-11-27T04:01:09.296069+00:00",
+  "episodes": 384,
+  "decisions": 4608,
+  "actions_matched": 4608,
+  "messages_matched": 1536,
+  "knowledge_matched": 4608,
+  "max_numeric_error": 0.0,
+  "constraint_violations": 0,
+  "failures": [],
+  "pass": true,
+  "verifier_sha256": "a7e10975fab3a69ef3c8be73647491250540cef00ff5b0b2d917718714ec11d7",
+  "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021"
+}

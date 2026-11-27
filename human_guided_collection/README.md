@@ -2,7 +2,7 @@
 
 This project develops an ICAISC 2027 paper on how an analyst can contribute report-derived domain knowledge to collection orchestration. A linked network diagram and ranked list let the analyst inspect evidence, annotate nodes and relationships, challenge assumptions, and change which observation the system requests next.
 
-**Status:** All 27 GPU evaluation runs and 26,427 rollouts are complete. The independent record audit passed; full numerical replay is continuing. The [frozen primary analysis](results/primary_analysis.json) supports the native improvement against the preselected Agentic comparator, rules out the useful-synthetic improvement margin, and rules out the new equation's misleading-report target. The joint improvement claim is therefore not supported. The protocol was frozen at 20:30 UTC on November 26, 2026, with verification weight 1.0 and Automatic as the synthetic comparator. Follow the [checkpoints](progress.md), [prospective refinements](docs/prospective_refinements.md), and [analysis specification](docs/analysis_plan.md).
+**Status:** All **27 GPU evaluation runs and 26,427 rollouts** are complete. Independent audit and full numerical replay passed across **317,124 decisions** and **91,893 actor inputs**, with zero numerical error and no resource violations. The [completed study report](results/study_summary.md) records the results and limitations. Native improvement against the preselected Agentic comparator is supported; the useful-synthetic and new-equation improvement margins are ruled out. The joint improvement claim is not supported. The protocol was frozen before evaluation at 20:30 UTC on November 26, 2026. Follow the [checkpoints](progress.md), [prospective refinements](docs/prospective_refinements.md), and [analysis specification](docs/analysis_plan.md).
 
 **Working paper title:** Human-Guided Collection Orchestration with Report-Grounded Graph Annotations
 
@@ -10,9 +10,18 @@ Start with the [research plan](research_plan.md). The [bibliography](references.
 
 The [local workbench](interface/README.md) supports report citations, typed annotations, score previews, feasible collection choices, linked graph/list inspection and GEXF export. The [manuscript source](paper/main.tex) defaults to anonymous submission; the named author list is maintained separately.
 
+Review files are generated under `artifacts/submission/` and excluded from Git:
+
+- [Anonymous main paper](artifacts/submission/ICAISC2027_anonymous.pdf)
+- [Named author version](artifacts/submission/ICAISC2027_named.pdf)
+- [Anonymous supplement](artifacts/submission/supplement_anonymous.pdf)
+- [Named manuscript source ZIP](artifacts/submission/ICAISC2027_named_source.zip)
+
+The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris, with Korris at Creative Technologies Inc. The author retains submission and publication decisions; see [delivery notes](docs/submission_notes.md).
+
 The main manuscript has four figures, including two expanded development provenance networks: [44-node synthetic diagram](figures/network_synthetic.pdf) ([GEXF](figures/network_synthetic.gexf)) and [32-node native-data diagram](figures/network_native.pdf) ([GEXF](figures/network_native.gexf)). Their [provenance manifest](results/network_figures.json) records source traces, node/link counts and checksums. These publication views expand the recorded history; the agent experiments use the compact graph representation described in the methods.
 
-Primary numerical sensor calculations execute on CUDA. Report interpretation and sequential analyst substitution use frozen generative models. An early generated probability table failed a hypothetical consistency check and remains a separately labeled control. Model weights, original data and full rollouts stay on the authorized RunPod and are excluded from Git. All source commits remain on `main`; pushing is manual.
+Primary numerical sensor calculations execute on CUDA. Report interpretation and sequential analyst substitution use frozen generative models. An early generated probability table failed a hypothetical consistency check and remains a separately labeled control. Model weights, original data, full rollouts and the exact reproduction archive are excluded from Git. The archive preserves original bytes and saved generations; [reproduction instructions](REPRODUCE.md) explain verification and replay. All source commits remain on `main`; pushing is manual.
 
 The proposed contribution combines:
 
