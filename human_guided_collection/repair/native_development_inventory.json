@@ -1,0 +1,303 @@
+{
+  "source_sha256": "675a34b432c7333f3f39eaf6dbc451d00a65760aade495c1a7889c79d59d625c",
+  "cache_sha256": "090075bd92b28aaa09347b554f1672bed9f619cefd7a46d998b7fa5e9a0b116f",
+  "cases": 67,
+  "catchments": [
+    {
+      "catchment": "Wapsipinicon",
+      "upstream": "05421000",
+      "downstream": "05422000",
+      "calibration": 546,
+      "eligible": 21,
+      "cases": [
+        {
+          "key": "repair_development_Wapsipinicon_2023-01-03",
+          "start": "2023-01-03T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-01-17",
+          "start": "2023-01-17T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-03-14",
+          "start": "2023-03-14T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-03-28",
+          "start": "2023-03-28T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-04-11",
+          "start": "2023-04-11T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-05-23",
+          "start": "2023-05-23T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-06-06",
+          "start": "2023-06-06T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-06-20",
+          "start": "2023-06-20T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-07-04",
+          "start": "2023-07-04T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-07-18",
+          "start": "2023-07-18T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-08-01",
+          "start": "2023-08-01T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-08-15",
+          "start": "2023-08-15T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-08-29",
+          "start": "2023-08-29T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-09-12",
+          "start": "2023-09-12T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-09-26",
+          "start": "2023-09-26T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-10-10",
+          "start": "2023-10-10T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-10-24",
+          "start": "2023-10-24T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-11-07",
+          "start": "2023-11-07T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-11-21",
+          "start": "2023-11-21T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-12-05",
+          "start": "2023-12-05T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Wapsipinicon_2023-12-19",
+          "start": "2023-12-19T12:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "catchment": "Maquoketa",
+      "upstream": "05416900",
+      "downstream": "05418500",
+      "calibration": 632,
+      "eligible": 25,
+      "cases": [
+        {
+          "key": "repair_development_Maquoketa_2023-01-03",
+          "start": "2023-01-03T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-01-17",
+          "start": "2023-01-17T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-01-31",
+          "start": "2023-01-31T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-02-14",
+          "start": "2023-02-14T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-02-28",
+          "start": "2023-02-28T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-03-14",
+          "start": "2023-03-14T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-03-28",
+          "start": "2023-03-28T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-04-11",
+          "start": "2023-04-11T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-04-25",
+          "start": "2023-04-25T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-05-09",
+          "start": "2023-05-09T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-05-23",
+          "start": "2023-05-23T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-06-06",
+          "start": "2023-06-06T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-06-20",
+          "start": "2023-06-20T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-07-04",
+          "start": "2023-07-04T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-07-18",
+          "start": "2023-07-18T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-08-01",
+          "start": "2023-08-01T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-08-15",
+          "start": "2023-08-15T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-08-29",
+          "start": "2023-08-29T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-09-12",
+          "start": "2023-09-12T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-09-26",
+          "start": "2023-09-26T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-10-10",
+          "start": "2023-10-10T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-10-24",
+          "start": "2023-10-24T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-11-07",
+          "start": "2023-11-07T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-11-21",
+          "start": "2023-11-21T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Maquoketa_2023-12-05",
+          "start": "2023-12-05T12:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "catchment": "Turkey",
+      "upstream": "05411850",
+      "downstream": "05412500",
+      "calibration": 524,
+      "eligible": 21,
+      "cases": [
+        {
+          "key": "repair_development_Turkey_2023-02-28",
+          "start": "2023-02-28T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-03-14",
+          "start": "2023-03-14T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-03-28",
+          "start": "2023-03-28T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-04-11",
+          "start": "2023-04-11T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-04-25",
+          "start": "2023-04-25T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-05-09",
+          "start": "2023-05-09T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-05-23",
+          "start": "2023-05-23T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-06-06",
+          "start": "2023-06-06T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-06-20",
+          "start": "2023-06-20T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-07-04",
+          "start": "2023-07-04T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-07-18",
+          "start": "2023-07-18T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-08-01",
+          "start": "2023-08-01T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-08-15",
+          "start": "2023-08-15T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-08-29",
+          "start": "2023-08-29T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-09-12",
+          "start": "2023-09-12T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-09-26",
+          "start": "2023-09-26T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-10-10",
+          "start": "2023-10-10T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-10-24",
+          "start": "2023-10-24T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-11-07",
+          "start": "2023-11-07T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-11-21",
+          "start": "2023-11-21T12:00:00+00:00"
+        },
+        {
+          "key": "repair_development_Turkey_2023-12-05",
+          "start": "2023-12-05T12:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "scope": "Native observations and targets, controlled feature transformations and generated notices."
+}

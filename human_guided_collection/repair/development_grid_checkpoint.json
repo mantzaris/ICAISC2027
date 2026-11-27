@@ -1,0 +1,350 @@
+[
+  {
+    "review_cost": 0.0,
+    "summary": {
+      "synthetic": {
+        "all_review": {
+          "brier": 0.11420098419152809,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.100725632366449,
+          "reviews": 1.2734375,
+          "sensors": 2.6015625,
+          "ticks": 3.875
+        },
+        "sensor_mixture": {
+          "brier": 0.12043268295246995,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.08561269589604437,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "brier": 0.11263937954461915,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.11439597210240184,
+          "reviews": 0.914179104477612,
+          "sensors": 2.906716417910448,
+          "ticks": 3.8208955223880596
+        },
+        "sensor_mixture": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.11400630127606427,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      }
+    },
+    "eligible": true
+  },
+  {
+    "review_cost": 0.0003,
+    "summary": {
+      "synthetic": {
+        "all_review": {
+          "brier": 0.11420098419152809,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.10071149578706622,
+          "reviews": 0.92578125,
+          "sensors": 2.69921875,
+          "ticks": 3.625
+        },
+        "sensor_mixture": {
+          "brier": 0.12043268295246995,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.08561269589604437,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "brier": 0.11263937954461915,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.11562370758150967,
+          "reviews": 0.23880597014925373,
+          "sensors": 2.9850746268656714,
+          "ticks": 3.2238805970149254
+        },
+        "sensor_mixture": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.11400630127606427,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      }
+    },
+    "eligible": true
+  },
+  {
+    "review_cost": 0.001,
+    "summary": {
+      "synthetic": {
+        "all_review": {
+          "brier": 0.11420098419152809,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.10356909637667444,
+          "reviews": 0.7890625,
+          "sensors": 2.7421875,
+          "ticks": 3.53125
+        },
+        "sensor_mixture": {
+          "brier": 0.12043268295246995,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.08561269589604437,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "brier": 0.11263937954461915,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.11543452392354935,
+          "reviews": 0.14925373134328357,
+          "sensors": 3.0,
+          "ticks": 3.1492537313432836
+        },
+        "sensor_mixture": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.11400630127606427,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      }
+    },
+    "eligible": true
+  },
+  {
+    "review_cost": 0.003,
+    "summary": {
+      "synthetic": {
+        "all_review": {
+          "brier": 0.11420098419152809,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.10357307742442137,
+          "reviews": 0.7578125,
+          "sensors": 2.7421875,
+          "ticks": 3.5
+        },
+        "sensor_mixture": {
+          "brier": 0.12043268295246995,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.08561269589604437,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "brier": 0.11263937954461915,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.11456450816219704,
+          "reviews": 0.029850746268656716,
+          "sensors": 3.0,
+          "ticks": 3.029850746268657
+        },
+        "sensor_mixture": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.11400630127606427,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      }
+    },
+    "eligible": true
+  },
+  {
+    "review_cost": 0.01,
+    "summary": {
+      "synthetic": {
+        "all_review": {
+          "brier": 0.11420098419152809,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.10920166547694923,
+          "reviews": 0.61328125,
+          "sensors": 2.80859375,
+          "ticks": 3.421875
+        },
+        "sensor_mixture": {
+          "brier": 0.12043268295246995,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.08561269589604437,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "brier": 0.11263937954461915,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.11459587307239937,
+          "reviews": 0.014925373134328358,
+          "sensors": 3.0,
+          "ticks": 3.014925373134328
+        },
+        "sensor_mixture": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.11400630127606427,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      }
+    },
+    "eligible": true
+  },
+  {
+    "review_cost": 0.03,
+    "summary": {
+      "synthetic": {
+        "all_review": {
+          "brier": 0.11420098419152809,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.1225660633028682,
+          "reviews": 0.21875,
+          "sensors": 3.0,
+          "ticks": 3.21875
+        },
+        "sensor_mixture": {
+          "brier": 0.12043268295246995,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.08561269589604437,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "brier": 0.11263937954461915,
+          "reviews": 2.0,
+          "sensors": 2.0,
+          "ticks": 4.0
+        },
+        "selective_value": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "sensor_mixture": {
+          "brier": 0.11510820590700695,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        },
+        "structural_oracle": {
+          "brier": 0.11400630127606427,
+          "reviews": 0.0,
+          "sensors": 3.0,
+          "ticks": 3.0
+        }
+      }
+    },
+    "eligible": false
+  }
+]

@@ -68,6 +68,14 @@ class RepairChecks(unittest.TestCase):
             self.assertEqual(len(actions), len(set(actions)))
             self.assertEqual(r["reviews"], sum(a >= 4 for a in actions))
 
+    def test_cluster_interval_preserves_episode_weighting(self):
+        from .analyze import interval
+        result = interval([0., 2., 4.], ["a", "a", "b"], draws=2000)
+        self.assertEqual(result["clusters"], 2)
+        self.assertAlmostEqual(result["mean"], 2.)
+        self.assertAlmostEqual(result["lower"], 1.)
+        self.assertAlmostEqual(result["upper"], 4.)
+
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RepairChecks)

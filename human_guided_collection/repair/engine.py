@@ -18,7 +18,9 @@ def choose(method, state, table, sensor, full, row, fixed_topic=1, entropy_thres
         immediate = table["risk"][row, i] - (table["branches"][row, i] * table["risk"][row, grids()["children"][i]]).sum(-1)
         candidates = [a for a in (5, 4) if bool(available[a])]
         if candidates:
-            best = max(candidates, key=lambda a: float(immediate[a]))
+            best = candidates[0]
+            for a in candidates[1:]:
+                if float(immediate[a]) > float(immediate[best]) + 1e-12: best = a
             if ((method == "entropy_review" and float(table["risk"][row, i]) > entropy_threshold)
                     or (method == "myopic_review" and float(immediate[best]) > full["review_cost"] + 1e-12)):
                 return best

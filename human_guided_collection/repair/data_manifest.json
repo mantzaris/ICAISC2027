@@ -1,0 +1,362 @@
+[
+  {
+    "path": "usgs/05421000_2021.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05421000&startDT=2021-01-01&endDT=2021-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2496682,
+    "sha256": "246d750cd0dfe49b4d9b1ee9f1b7276cdb4b76315323c2cedf0b968b367655ae",
+    "retrieved_utc": "2026-11-27T16:07:43.133871+00:00",
+    "verified_utc": "2026-11-27T16:20:19.568521+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05422000_2021.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05422000&startDT=2021-01-01&endDT=2021-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2210300,
+    "sha256": "437e80b4cf0b6cc73a3da5374bb52081e2f8f0759872ecfbef92396879cd2431",
+    "retrieved_utc": "2026-11-27T16:07:41.069846+00:00",
+    "verified_utc": "2026-11-27T16:20:19.568921+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05416900_2021.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05416900&startDT=2021-01-01&endDT=2021-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2271569,
+    "sha256": "d998708f9255c7ef871882820c076266f0d1c361973dfc1a001a60e02282c6ef",
+    "retrieved_utc": "2026-11-27T16:07:41.075846+00:00",
+    "verified_utc": "2026-11-27T16:20:19.569177+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05418500_2021.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05418500&startDT=2021-01-01&endDT=2021-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2290414,
+    "sha256": "485eb2b729f2f3f251746373be8b4ac565f0a05efaf09f31342bf3c844aa632d",
+    "retrieved_utc": "2026-11-27T16:08:59.516797+00:00",
+    "verified_utc": "2026-11-27T16:20:19.572785+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05411850_2021.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05411850&startDT=2021-01-01&endDT=2021-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2562158,
+    "sha256": "e3be4c5ec55a5cefdeaee47fa660f805f42f2eb19a1b9e7a9c0a1eaec44b10ba",
+    "retrieved_utc": "2026-11-27T16:08:24.366371+00:00",
+    "verified_utc": "2026-11-27T16:20:19.572469+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05412500_2021.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05412500&startDT=2021-01-01&endDT=2021-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2142827,
+    "sha256": "df839cb33207ddc5425c867f94b44a689dd2192ed38b29d14e69a03f98d8435f",
+    "retrieved_utc": "2026-11-27T16:08:30.715448+00:00",
+    "verified_utc": "2026-11-27T16:20:19.571933+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05421000_2022.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05421000&startDT=2022-01-01&endDT=2022-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2172332,
+    "sha256": "2c605fdca76daee8b179ada2c61f9654c135de8ccf645dda826b5980c189d19b",
+    "retrieved_utc": "2026-11-27T16:09:16.770007+00:00",
+    "verified_utc": "2026-11-27T16:20:19.573407+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05422000_2022.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05422000&startDT=2022-01-01&endDT=2022-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2383263,
+    "sha256": "15e68c8059daffcc94bd3e8e9b835d1c4348fd4c60b01ab16a13b1860c461ee8",
+    "retrieved_utc": "2026-11-27T16:09:02.674836+00:00",
+    "verified_utc": "2026-11-27T16:20:19.575133+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05416900_2022.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05416900&startDT=2022-01-01&endDT=2022-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2251624,
+    "sha256": "fb5e8b61fa25cf0c49e3190299f7b18d386c8289a704ddeec16a6ed2517f1d6f",
+    "retrieved_utc": "2026-11-27T16:09:37.885263+00:00",
+    "verified_utc": "2026-11-27T16:20:19.575387+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05418500_2022.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05418500&startDT=2022-01-01&endDT=2022-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2367792,
+    "sha256": "ebc9765cbdff338093e23af6aa0aa283f1ffc58fd116223f41e5ea4a748f4c2c",
+    "retrieved_utc": "2026-11-27T16:09:46.906372+00:00",
+    "verified_utc": "2026-11-27T16:20:19.575907+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05411850_2022.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05411850&startDT=2022-01-01&endDT=2022-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2057020,
+    "sha256": "081b0170d94c9172ba4ecf41b4705802d34785f3d056ec106066eb773231c60a",
+    "retrieved_utc": "2026-11-27T16:09:54.909469+00:00",
+    "verified_utc": "2026-11-27T16:20:19.576935+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05412500_2022.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05412500&startDT=2022-01-01&endDT=2022-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2355088,
+    "sha256": "ed5ba3035d87b675be8832ffad4c61bceed5e068c209af56ac094995f9689201",
+    "retrieved_utc": "2026-11-27T16:10:21.062787+00:00",
+    "verified_utc": "2026-11-27T16:20:19.577893+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05421000_2023.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05421000&startDT=2023-01-01&endDT=2023-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2495077,
+    "sha256": "eea1e3cbe5ebaaa21c3a44fa5a55a15e9e9b96cda39320dc83f16a6052184671",
+    "retrieved_utc": "2026-11-27T16:10:49.546132+00:00",
+    "verified_utc": "2026-11-27T16:20:19.578606+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05422000_2023.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05422000&startDT=2023-01-01&endDT=2023-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2374303,
+    "sha256": "ae5e5630dc80fbc75667cdcb934230adc44b153707838ed4332f83185aa4a212",
+    "retrieved_utc": "2026-11-27T16:10:34.094944+00:00",
+    "verified_utc": "2026-11-27T16:20:19.579452+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05416900_2023.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05416900&startDT=2023-01-01&endDT=2023-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2695161,
+    "sha256": "3aa393bd141ace9eba56151682eb0440f2175e79c1b0fe16bb27f8aaa7c9b279",
+    "retrieved_utc": "2026-11-27T16:11:05.728328+00:00",
+    "verified_utc": "2026-11-27T16:20:19.582237+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05418500_2023.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05418500&startDT=2023-01-01&endDT=2023-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2673179,
+    "sha256": "27a7ea4150ac72555ef03b833eafc8fca97520c85caecd5882b02aa496dc8413",
+    "retrieved_utc": "2026-11-27T16:11:09.168370+00:00",
+    "verified_utc": "2026-11-27T16:20:19.583267+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05411850_2023.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05411850&startDT=2023-01-01&endDT=2023-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2233169,
+    "sha256": "0d4d128c3cc41823974e6a22c44d601bf69463b701e3fb7e457211c61c9cad8c",
+    "retrieved_utc": "2026-11-27T16:11:22.509532+00:00",
+    "verified_utc": "2026-11-27T16:20:19.581929+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05412500_2023.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05412500&startDT=2023-01-01&endDT=2023-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2611198,
+    "sha256": "ecc7a9d6c482db398f0dc3401a936d48e81b9f573eab06583a61c0120bc22936",
+    "retrieved_utc": "2026-11-27T16:11:44.938804+00:00",
+    "verified_utc": "2026-11-27T16:20:19.585655+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05421000_2024.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05421000&startDT=2024-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2702536,
+    "sha256": "b6ea16d7480677ac32021fcc861eeada6cba1c27f59e03006951a149a235743f",
+    "retrieved_utc": "2026-11-27T16:20:55.970512+00:00",
+    "verified_utc": "2026-11-27T16:20:55.975647+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05422000_2024.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05422000&startDT=2024-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2554858,
+    "sha256": "401e89482f3dae88ab254e70c1ec6efcaab817c65ab754fb5e9b7296534e2d6f",
+    "retrieved_utc": "2026-11-27T16:20:54.645496+00:00",
+    "verified_utc": "2026-11-27T16:20:54.650300+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05416900_2024.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05416900&startDT=2024-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2700486,
+    "sha256": "73e8c628c84b82afd330a0680ea1992b2930dbff2d4fe39a87e33b1dbf0516e8",
+    "retrieved_utc": "2026-11-27T16:20:52.586471+00:00",
+    "verified_utc": "2026-11-27T16:20:52.591872+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05418500_2024.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05418500&startDT=2024-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2237161,
+    "sha256": "87b75d8e70ec82011e9be3e25c34eac1ee09677efe5211b85e04b02d0d1cff15",
+    "retrieved_utc": "2026-11-27T16:21:20.393809+00:00",
+    "verified_utc": "2026-11-27T16:21:20.398755+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05411850_2024.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05411850&startDT=2024-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2273384,
+    "sha256": "62c1d8b59db4643abb4b98e6dcc9e6f292e19047eeb9696ec0197e4680e68e27",
+    "retrieved_utc": "2026-11-27T16:21:37.043012+00:00",
+    "verified_utc": "2026-11-27T16:21:37.048507+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05412500_2024.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05412500&startDT=2024-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2550544,
+    "sha256": "c403fe764307b4a26df65ae149edecda2c56ad4e01b69e5caa0337273faf9094",
+    "retrieved_utc": "2026-11-27T16:21:38.550030+00:00",
+    "verified_utc": "2026-11-27T16:21:38.555917+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05421000_2025.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05421000&startDT=2025-01-01&endDT=2025-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2407144,
+    "sha256": "194f9ed0f76b6c08a766c587d71ec04267eb54ef1f234322f3c341a3bf27ef2a",
+    "retrieved_utc": "2026-11-27T16:22:02.491322+00:00",
+    "verified_utc": "2026-11-27T16:22:02.494040+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05422000_2025.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05422000&startDT=2025-01-01&endDT=2025-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2129206,
+    "sha256": "51944da6282c67329983dd1fa8ac88163908a3b14cff0510454157fdbe23198c",
+    "retrieved_utc": "2026-11-27T16:22:08.787399+00:00",
+    "verified_utc": "2026-11-27T16:22:08.792464+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05416900_2025.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05416900&startDT=2025-01-01&endDT=2025-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2325867,
+    "sha256": "0a5865686bab6108964844e861c1ad2c413e7e88e26ebd607a00156bca200da4",
+    "retrieved_utc": "2026-11-27T16:22:22.886570+00:00",
+    "verified_utc": "2026-11-27T16:22:22.891136+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05418500_2025.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05418500&startDT=2025-01-01&endDT=2025-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2449770,
+    "sha256": "fc42c4755d08e10d5def2d3e1e078cd9a0fda302b33788f7b622348beff39032",
+    "retrieved_utc": "2026-11-27T16:22:46.410857+00:00",
+    "verified_utc": "2026-11-27T16:22:46.414795+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05411850_2025.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05411850&startDT=2025-01-01&endDT=2025-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2045714,
+    "sha256": "a31fd98f70f46eb3ee8876b7f57c9cf54d4fe7538451ac4b8cf6d3d9d2daab1d",
+    "retrieved_utc": "2026-11-27T16:23:03.639066+00:00",
+    "verified_utc": "2026-11-27T16:23:03.643655+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05412500_2025.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05412500&startDT=2025-01-01&endDT=2025-12-31&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2340676,
+    "sha256": "a79e892bd836eadff71f6d898ff5de5e586a2b7c47392c8466a70f8b46530fbe",
+    "retrieved_utc": "2026-11-27T16:22:56.845984+00:00",
+    "verified_utc": "2026-11-27T16:22:56.849067+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05421000_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05421000&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1916210,
+    "sha256": "7f9fbae28efd5a6c8f385487c4dbca54d080464c30f5457aa7cfe6e1a0c0a768",
+    "retrieved_utc": "2026-11-27T16:11:53.201904+00:00",
+    "verified_utc": "2026-11-27T16:22:46.416979+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05422000_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05422000&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1880122,
+    "sha256": "5163f57fc3ba42696438e60af6e9b6f2efc47c155a056d946599629038133849",
+    "retrieved_utc": "2026-11-27T16:11:53.478908+00:00",
+    "verified_utc": "2026-11-27T16:22:46.419040+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05416900_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05416900&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1981044,
+    "sha256": "222fc6d5998c5ea548c7b2afbedd12d0f53fa45c42c1d97696a9581f5b8e42e7",
+    "retrieved_utc": "2026-11-27T16:12:12.572139+00:00",
+    "verified_utc": "2026-11-27T16:22:46.421221+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05418500_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05418500&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2323726,
+    "sha256": "1a0db0cc136ab6f00790480cc7cde46406e818b54c882449736c7045ddc0bbfd",
+    "retrieved_utc": "2026-11-27T16:12:55.061656+00:00",
+    "verified_utc": "2026-11-27T16:22:46.424247+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05411850_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05411850&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 1874675,
+    "sha256": "ddd822517e92cbbabe917ffe4b9d27a0193cd1c4a0983a2572a6c691a6b8ebe2",
+    "retrieved_utc": "2026-11-27T16:12:34.795409+00:00",
+    "verified_utc": "2026-11-27T16:22:46.426259+00:00",
+    "status": "ok"
+  },
+  {
+    "path": "usgs/05412500_2026.json",
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=05412500&startDT=2026-01-01&endDT=2026-11-01&parameterCd=00060&siteStatus=all",
+    "kind": "usgs",
+    "bytes": 2327935,
+    "sha256": "6e5f5a54418dd3226982919ecffbf837554f11959aa8033c957825d4c92bb46d",
+    "retrieved_utc": "2026-11-27T16:13:01.512735+00:00",
+    "verified_utc": "2026-11-27T16:22:46.429221+00:00",
+    "status": "ok"
+  }
+]
