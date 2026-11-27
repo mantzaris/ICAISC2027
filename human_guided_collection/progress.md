@@ -162,3 +162,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Phi Full, Automatic and zero term each score **0.14030** in every synthetic report condition. Full rejects **168 of 384** interventions; Automatic rejects **71 of 384**. All failures remain in evaluation.
 - Post-hoc trace inspection finds that all **216** accepted Full proposals and **313** accepted Automatic proposals have confidence **0.5**, giving zero initial log-odds. Knowledge is recorded at all **1,152** Full decisions, yet the verification contribution is zero throughout. Identical losses here are not evidence that influential knowledge integration generalizes to the second model.
 - Extended the descriptive trace renderer to retain accepted-confidence counts. The final postprocessing pipeline also applies the same check to the completed Phi native cohort; no scientific code, experimental setting, outcome or primary analysis is changed. Decoding repeats and native-model runs remain in progress.
+
+## Checkpoint 16 — both synthetic decoding repeats complete
+
+- At **01:57 UTC**, **23 registered runs and 22,335 rollouts** are complete. `results/synthetic_decode_checkpoint.json` preserves both Qwen decoding repeats. The Phi native run is now active.
+- Useful-report Full minus Automatic is **+0.00777**, with descriptive interval **[-0.00034, +0.01835]**, for offset 100003. For offset 200003 it is **+0.03037**, with interval **[+0.00172, +0.07868]**. Neither recovers the proposed improvement.
+- Misleading-report Full minus zero term is **+0.00070** and **+0.00351**; both intervals include zero. The repeats show no consistent verification-term benefit. They reuse the same **32 worlds** per condition and do not increase the independent sample size.
+- The README now links both complex network PDFs and their GEXF exports directly. The manuscript describes the native outcome strata as prediction error rather than an unmeasured classification-sensitivity statistic. All frozen scientific settings remain unchanged.

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T01:41:49.267483+00:00",
+  "updated_utc": "2026-11-27T01:56:22.530886+00:00",
   "completed": [
     "evaluation_main_synthetic",
     "evaluation_main_real",
@@ -21,8 +21,10 @@
     "evaluation_stress_source_denial",
     "evaluation_stress_unmodeled_onset",
     "evaluation_delayed_reports",
-    "evaluation_secondary_synthetic"
+    "evaluation_secondary_synthetic",
+    "evaluation_seed_100003_synthetic",
+    "evaluation_seed_200003_synthetic"
   ],
   "total_runs": 27,
-  "last_run_seconds": 353.3436440820806
+  "last_run_seconds": 433.90219610894565
 }

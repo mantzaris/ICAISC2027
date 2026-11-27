@@ -10,6 +10,8 @@ Start with the [research plan](research_plan.md). The [bibliography](references.
 
 The [local workbench](interface/README.md) supports report citations, typed annotations, score previews, feasible collection choices, linked graph/list inspection and GEXF export. The [manuscript source](paper/main.tex) defaults to anonymous submission; the named author list is maintained separately.
 
+The main manuscript has four figures, including two expanded development provenance networks: [44-node synthetic diagram](figures/network_synthetic.pdf) ([GEXF](figures/network_synthetic.gexf)) and [32-node native-data diagram](figures/network_native.pdf) ([GEXF](figures/network_native.gexf)). Their [provenance manifest](results/network_figures.json) records source traces, node/link counts and checksums. These publication views expand the recorded history; the agent experiments use the compact graph representation described in the methods.
+
 Primary numerical sensor calculations execute on CUDA. Report interpretation and sequential analyst substitution use frozen generative models. An early generated probability table failed a hypothetical consistency check and remains a separately labeled control. Model weights, original data and full rollouts stay on the authorized RunPod and are excluded from Git. All source commits remain on `main`; pushing is manual.
 
 The proposed contribution combines:
