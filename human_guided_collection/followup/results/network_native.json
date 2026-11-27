@@ -1,0 +1,743 @@
+{
+  "nodes": [
+    {
+      "id": "s1:1",
+      "source": 1,
+      "value": 1,
+      "x": -4.123322563730554,
+      "y": 0.36039206439696975,
+      "kind": "observation",
+      "label": "event B=1"
+    },
+    {
+      "id": "source:0",
+      "kind": "source",
+      "label": "Source A",
+      "source": 0,
+      "x": -0.4383059550954687,
+      "y": 0.6491941378823294,
+      "description": "A: upstream 05464000 3-hour rise >2%"
+    },
+    {
+      "id": "source:1",
+      "kind": "source",
+      "label": "Source B",
+      "source": 1,
+      "x": -1.5323457440253279,
+      "y": 0.14233904071867723,
+      "description": "B: upstream 05464000 24-hour rise >5%"
+    },
+    {
+      "id": "source:2",
+      "kind": "source",
+      "label": "Source C",
+      "source": 2,
+      "x": -0.2059064440977048,
+      "y": 0.009248454681920117,
+      "description": "C: ASOS CID hourly rain >0.01 inch"
+    },
+    {
+      "id": "source:3",
+      "kind": "source",
+      "label": "Source D",
+      "source": 3,
+      "x": -1.8173358153751922,
+      "y": 1.2099690513187487,
+      "description": "D: downstream 05464500 3-hour rise >2%"
+    },
+    {
+      "id": "report:r0",
+      "kind": "report",
+      "label": "R1\narr 0",
+      "report_id": "r0",
+      "group": "NWS_DVN",
+      "expires": 4,
+      "document_sha256": "949695ffb4fbe8eff6760fb8d4f592ec0c8a052d6c9a0d98dd5cc1b8948ba61f",
+      "x": -0.9630154633706974,
+      "y": 3.589931593384387
+    },
+    {
+      "id": "report:r1",
+      "kind": "report",
+      "label": "R2\narr 0",
+      "report_id": "r1",
+      "group": "NWS_DVN",
+      "expires": 4,
+      "document_sha256": "a268ef77754b5f97471525f670f49962d772b74514899d596518862dcdd67108",
+      "x": -1.7124380640966699,
+      "y": 2.59269496651852
+    },
+    {
+      "id": "report:r3",
+      "kind": "report",
+      "label": "R3\narr 3",
+      "report_id": "r3",
+      "group": "NWS_DVN",
+      "expires": 8,
+      "document_sha256": "97e5895777be173ddcea7806c53ed6f2fc996dcb46bd2d471d73092834f68c03",
+      "x": -1.9668495613727592,
+      "y": 3.74726083212401
+    },
+    {
+      "id": "report:r2",
+      "kind": "report",
+      "label": "R4\narr 4",
+      "report_id": "r2",
+      "group": "NWS_DVN",
+      "expires": 8,
+      "document_sha256": "7b2dc0b540041a713e1eac4865486c86e810c94cfd6d61028610a8c3d447da89",
+      "x": -0.6085217551628891,
+      "y": 3.042664113907514
+    },
+    {
+      "id": "report:r4",
+      "kind": "report",
+      "label": "R5\narr 8",
+      "report_id": "r4",
+      "group": "NWS_DVN",
+      "expires": 12,
+      "document_sha256": "8f4f5969a11636029efa6ef0492f00d6f5adc8ab3dce7a34c45a8d1976ed16ad",
+      "x": -2.920387878353222,
+      "y": 2.055705568319831
+    },
+    {
+      "id": "report:r5",
+      "kind": "report",
+      "label": "R6\narr 8",
+      "report_id": "r5",
+      "group": "NWS_DVN",
+      "expires": 12,
+      "document_sha256": "378f6c316eb7099ff43c88929c196b3ddbc0032935bbcb4c7cf1b0aca6d7edee",
+      "x": -2.3663282196731266,
+      "y": 2.6205654274776338
+    },
+    {
+      "id": "action:0",
+      "kind": "action",
+      "label": "Collect A\nS=0.001",
+      "action": 0,
+      "score": 0.0006152939440766669,
+      "feasible": true,
+      "x": 3.2634609333070115,
+      "y": 2.1818186738502647
+    },
+    {
+      "id": "action:1",
+      "kind": "action",
+      "label": "Collect B\nS=0.030",
+      "action": 1,
+      "score": 0.030429051677190233,
+      "feasible": true,
+      "x": 3.2744242728666277,
+      "y": 0.9397221993600998
+    },
+    {
+      "id": "action:2",
+      "kind": "action",
+      "label": "Collect C\nS=0.000",
+      "action": 2,
+      "score": 0.00017828822497623076,
+      "feasible": true,
+      "x": 3.3845070600777336,
+      "y": -0.24405229235633383
+    },
+    {
+      "id": "action:3",
+      "kind": "action",
+      "label": "Collect D\nS=0.071",
+      "action": 3,
+      "score": 0.07122675415899027,
+      "feasible": true,
+      "x": 3.5107304826736594,
+      "y": -1.1917210695114373
+    },
+    {
+      "id": "group:NWS_DVN",
+      "kind": "provenance",
+      "label": "G1",
+      "group": "NWS_DVN",
+      "x": 0.06154712312033355,
+      "y": 3.673035521361511
+    },
+    {
+      "id": "decision:0",
+      "kind": "decision",
+      "label": "d0:B",
+      "epoch": 0,
+      "action": 1,
+      "x": -3.657977356616363,
+      "y": -2.8852753393890525
+    },
+    {
+      "id": "review:0",
+      "kind": "review",
+      "label": "u0\nrain likely",
+      "epoch": 0,
+      "accepted": false,
+      "reason": "semantic_gate_rejected",
+      "quote": "Latest HRRR runs and the 00z HREF suggests this may occur rather quickly prior to midnight, with some light QPF amounts less than a tenth of an inch reaching the surface.",
+      "proposed_predicate": "rain_likely",
+      "x": -0.19754067062915065,
+      "y": 2.0536624773607497
+    },
+    {
+      "id": "decision:1",
+      "kind": "decision",
+      "label": "d1:wait",
+      "epoch": 1,
+      "action": -1,
+      "x": -2.9329729586895827,
+      "y": -3.5796692258930625
+    },
+    {
+      "id": "decision:2",
+      "kind": "decision",
+      "label": "d2:A",
+      "epoch": 2,
+      "action": 0,
+      "x": -1.8615126447428576,
+      "y": -3.3954416611384644
+    },
+    {
+      "id": "decision:3",
+      "kind": "decision",
+      "label": "d3:wait",
+      "epoch": 3,
+      "action": -1,
+      "x": -0.9285686399413291,
+      "y": -3.7360725293858215
+    },
+    {
+      "id": "decision:4",
+      "kind": "decision",
+      "label": "d4:B",
+      "epoch": 4,
+      "action": 1,
+      "x": -0.12753186454192889,
+      "y": -3.07366780851585
+    },
+    {
+      "id": "review:4",
+      "kind": "review",
+      "label": "u4\nupstream rising",
+      "epoch": 4,
+      "accepted": false,
+      "reason": "semantic_gate_rejected",
+      "quote": "The river is expected to rise above flood stage Friday afternoon to a crest of 13.",
+      "proposed_predicate": "upstream_rising",
+      "x": 0.4126192020161597,
+      "y": 1.021158221710416
+    },
+    {
+      "id": "decision:5",
+      "kind": "decision",
+      "label": "d5:wait",
+      "epoch": 5,
+      "action": -1,
+      "x": 0.754175084961562,
+      "y": -3.6537411390298113
+    },
+    {
+      "id": "decision:6",
+      "kind": "decision",
+      "label": "d6:B",
+      "epoch": 6,
+      "action": 1,
+      "x": 1.6015979098509752,
+      "y": -3.285256371531029
+    },
+    {
+      "id": "decision:7",
+      "kind": "decision",
+      "label": "d7:wait",
+      "epoch": 7,
+      "action": -1,
+      "x": 2.6099609071287455,
+      "y": -3.5732603972806216
+    },
+    {
+      "id": "decision:8",
+      "kind": "decision",
+      "label": "d8:B",
+      "epoch": 8,
+      "action": 1,
+      "x": 3.464421538638083,
+      "y": -3.1231760530408024
+    },
+    {
+      "id": "review:8",
+      "kind": "review",
+      "label": "u8\ndownstream rising",
+      "epoch": 8,
+      "accepted": false,
+      "reason": "semantic_gate_rejected",
+      "quote": "Cedar River near Conesville.",
+      "proposed_predicate": "downstream_rising",
+      "x": 0.8813471027393773,
+      "y": 0.48565414101154497
+    },
+    {
+      "id": "belief",
+      "kind": "belief",
+      "label": "Belief\np=0.730",
+      "probability": 0.7298598611239584,
+      "x": 1.4951529894483315,
+      "y": -0.6158374105714252
+    },
+    {
+      "id": "packet:1:0",
+      "kind": "packet",
+      "label": "1:0=1",
+      "source": 1,
+      "acquired": 0,
+      "arrival": 1,
+      "value": 1,
+      "x": -1.9722324434629674,
+      "y": -0.8895732588345963
+    },
+    {
+      "id": "packet:0:2",
+      "kind": "packet",
+      "label": "0:2=1",
+      "source": 0,
+      "acquired": 2,
+      "arrival": 3,
+      "value": 1,
+      "x": -1.0750696162660394,
+      "y": -1.1120401502434571
+    },
+    {
+      "id": "packet:1:4",
+      "kind": "packet",
+      "label": "1:4=1",
+      "source": 1,
+      "acquired": 4,
+      "arrival": 5,
+      "value": 1,
+      "x": -2.8440846898425267,
+      "y": -0.9295535936331333
+    },
+    {
+      "id": "packet:1:6",
+      "kind": "packet",
+      "label": "1:6=1",
+      "source": 1,
+      "acquired": 6,
+      "arrival": 7,
+      "value": 1,
+      "x": -1.8972577641529196,
+      "y": -1.5860485373922595
+    },
+    {
+      "id": "resource:E",
+      "kind": "resource",
+      "label": "E=3",
+      "remaining_before_decision": 3.0,
+      "x": 4.625150142347277,
+      "y": 2.3050086598294444
+    },
+    {
+      "id": "resource:B",
+      "kind": "resource",
+      "label": "B=2",
+      "remaining_before_decision": 2.0,
+      "x": 4.747354397631014,
+      "y": 0.743255639418369
+    },
+    {
+      "id": "resource:M",
+      "kind": "resource",
+      "label": "M=1",
+      "remaining_before_decision": 1.0,
+      "x": 5.021742557929318,
+      "y": -1.0831879054308207
+    }
+  ],
+  "edges": [
+    {
+      "source": "source:1",
+      "target": "s1:1",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "action:0",
+      "target": "source:0",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:1",
+      "target": "source:1",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:2",
+      "target": "source:2",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:3",
+      "target": "source:3",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r0",
+      "target": "group:NWS_DVN",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "group:NWS_DVN",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r3",
+      "target": "group:NWS_DVN",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r2",
+      "target": "group:NWS_DVN",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r4",
+      "target": "group:NWS_DVN",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r5",
+      "target": "group:NWS_DVN",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "review:0",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r0",
+      "target": "review:0",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "decision:1",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:1",
+      "target": "decision:2",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "decision:3",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:3",
+      "target": "decision:4",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "review:4",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r3",
+      "target": "review:4",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "decision:5",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:5",
+      "target": "decision:6",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "decision:7",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:7",
+      "target": "decision:8",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:8",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:8",
+      "target": "review:8",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r5",
+      "target": "review:8",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "source:1",
+      "target": "packet:1:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "packet:1:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:0",
+      "target": "decision:1",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:0",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:0",
+      "target": "s1:1",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:0:2",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "packet:0:2",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:0:2",
+      "target": "decision:3",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:0:2",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "source:1",
+      "target": "packet:1:4",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "packet:1:4",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:4",
+      "target": "decision:5",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:4",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:4",
+      "target": "s1:1",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:1",
+      "target": "packet:1:6",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "packet:1:6",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:6",
+      "target": "decision:7",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:6",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:6",
+      "target": "s1:1",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "belief",
+      "target": "action:0",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:0",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:0",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:1",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:1",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:1",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:2",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:2",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:2",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:3",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:3",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 3
+    },
+    {
+      "source": "action:3",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 2
+    },
+    {
+      "source": "action:3",
+      "target": "resource:M",
+      "type": "cost",
+      "weight": 1
+    }
+  ],
+  "epoch": 8,
+  "adaptive_window": 4,
+  "layout_device": "cuda",
+  "scope": "Expanded development provenance ledger at epoch 8, after annotation and before requesting the epoch-8 packet. No target truth or future measurement is shown.",
+  "layout": {
+    "device": "cuda:0",
+    "iterations": 240,
+    "seed": 20261127,
+    "meaning": "Soft typed anchors and force layout; distance and edge layout weights are not probabilities."
+  },
+  "source_run": "followup_dev_grid_real_v5",
+  "source_record": "runs/followup_dev_grid_real_v5/7c95543f115a7529de66cd30.json.gz",
+  "source_record_sha256": "25fcac9777514930a1ecba2c5bbea9d5702fce5bfc4f00c9125be15da6454f20"
+}

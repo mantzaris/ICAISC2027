@@ -152,3 +152,21 @@ raw-byte native reconstruction, and complete trace replay to run after all fixed
 samples finish. The manuscript is being reorganized around both studies and the
 new equation; the existing compiled submission bundle still represents stage one
 until the revised evidence and publication checks are complete.
+
+## F09 — November 27, 2026, 06:39 UTC
+
+The revised human workbench passed 17 browser integration checks at 06:37:39 UTC,
+including exact citation preview/discard, diagnostic-source override, rejected
+infeasible requests, resource renewal, graph/list navigation, GEXF attributes,
+native 2023 navigation and desktop/mobile layout. No JavaScript exceptions were
+observed. This is scripted functional validation, not a participant study or a
+semantic-truth audit. The initial direct-file browser-check invocation encountered
+Python's local `queue.py` name shadowing; module invocation resolved it without
+changing the interface or scientific implementation.
+
+Rendered and visually inspected both new cumulative development networks: each
+has 36 nodes, with 66 synthetic and 62 native links. Case selection is fixed by
+development identifier. The native example has no accepted active claim; it is
+retained rather than replaced with a favorable case. The workbench preview figure
+uses fixed A/wait/B/wait requests and an explicit human annotation. Device telemetry
+will disclose these brief concurrent development checks during evaluation.

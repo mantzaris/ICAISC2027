@@ -1,0 +1,162 @@
+{
+  "checked_utc": "2026-11-27T06:37:39.012236+00:00",
+  "pass": true,
+  "checks": [
+    "four scored options render",
+    "300-character exact citation contract",
+    "odd-step access rejected transactionally",
+    "resource renewal at steps 4 and 8",
+    "annotation preview changes scores and graph",
+    "discard removes only staged knowledge",
+    "linked graph/list selection",
+    "GEXF retains citation hash and typed relations without dangling edges",
+    "operator override commits diagnostic request and annotation",
+    "fabricated citation rejected",
+    "uncited synthetic onset rejected",
+    "desktop/mobile no horizontal overflow",
+    "episode completion handled",
+    "63 native 2023 scenarios",
+    "native scope and sentinel onset",
+    "native annotation commits",
+    "no JavaScript exceptions"
+  ],
+  "source_hashes": {
+    "followup/workbench.py": "98c4bc7db731525c5de77071d8577b92f9daf592985da021987c9bc66fb14b5b",
+    "followup/interface_check.py": "34b35df0ea9e2c559f66df8728ee5ba1b5da99184555d70e98550c170be5a670",
+    "interface/server.py": "be4245001b5aecc03e82ab72b606619f31ab2023e9dea9c6c6fd69d80079653e",
+    "interface/dist/app.js": "b02ab023fdeffdc8a4adea81c023ece9399860d18370eeb4979a22600ba7f926",
+    "interface/dist/index.html": "767f29d87f3744e504708d34ca21fa2415d353945a65009787e36eeba27d2c79",
+    "interface/dist/style.css": "d842bf4a54c3c26ae7716a7853a54fedcd43aadf9330f939b3862fca875e0bb0"
+  },
+  "scope": "Scripted development integration check, not a human participant evaluation or an annotation-truth audit.",
+  "preview": {
+    "epoch": 4,
+    "options": [
+      {
+        "id": 0,
+        "source": "A",
+        "description": "A fast process indicator",
+        "arrival": 5,
+        "acquired": 4,
+        "feasible": true,
+        "pareto": false,
+        "gain": 0.003509144748277293,
+        "verification": 0.00020995747491349306,
+        "score": 0.0037191022231907863,
+        "before_score": 0.02649879828969548,
+        "cost": [
+          1,
+          1,
+          0
+        ],
+        "why": [
+          "dominated by another feasible option"
+        ]
+      },
+      {
+        "id": 1,
+        "source": "B",
+        "description": "B second process indicator",
+        "arrival": 5,
+        "acquired": 4,
+        "feasible": true,
+        "pareto": false,
+        "gain": 0.004607065912985708,
+        "verification": 0.0002762464917740965,
+        "score": 0.0048833124047598046,
+        "before_score": 0.03563432566606206,
+        "cost": [
+          1,
+          1,
+          0
+        ],
+        "why": [
+          "dominated by another feasible option"
+        ]
+      },
+      {
+        "id": 2,
+        "source": "C",
+        "description": "C polarity-fault diagnostic",
+        "arrival": 5,
+        "acquired": 4,
+        "feasible": true,
+        "pareto": true,
+        "gain": 0.05779752039070246,
+        "verification": 0.0003827185904922227,
+        "score": 0.05818023898119468,
+        "before_score": 0.029191352063825615,
+        "cost": [
+          1,
+          1,
+          0
+        ],
+        "why": [
+          "highest preference score on the feasible frontier"
+        ]
+      },
+      {
+        "id": 3,
+        "source": "D",
+        "description": "D independent process check",
+        "arrival": 5,
+        "acquired": 4,
+        "feasible": true,
+        "pareto": true,
+        "gain": 0.11315699156896913,
+        "verification": 7.830595819847756e-06,
+        "score": 0.11316482216478899,
+        "before_score": 0.15590122701730835,
+        "cost": [
+          3,
+          2,
+          1
+        ],
+        "why": [
+          "lower score under the declared resource preference"
+        ]
+      }
+    ],
+    "knowledge": [
+      {
+        "predicate": "shared_AB",
+        "onset": 4,
+        "quote": "Sources A and B may both reverse polarity from epoch 4 because they share a serviced relay.",
+        "report_id": "r1",
+        "passage_id": "human:193d51cc7650d2fc",
+        "group": "operations",
+        "document_sha256": "89de3bc360373876746a3767913ff62e1f8425e4010a0e8cf7801101de465810",
+        "passage_offsets": [
+          0,
+          91
+        ],
+        "confidence": 0.8,
+        "logodds": 1.3862943611198908,
+        "accepted_epoch": 4,
+        "expires": 12,
+        "version": "2c28c72475affaba8e005b4f350cd0127d1f79a57cb076d70f12edb24bc8dce6"
+      }
+    ]
+  },
+  "native": {
+    "description": "Cedar \u00b7 2023-02-28 \u00b7 Predict downstream discharge rising >10% at +46 hours",
+    "sources": [
+      "A: upstream 05464000 3-hour rise >2%",
+      "B: upstream 05464000 24-hour rise >5%",
+      "C: ASOS CID hourly rain >0.01 inch",
+      "D: downstream 05464500 3-hour rise >2%"
+    ],
+    "reports": [
+      {
+        "id": "r0",
+        "group": "NWS_DVN",
+        "arrival": 0
+      },
+      {
+        "id": "r1",
+        "group": "NWS_DVN",
+        "arrival": 0
+      }
+    ]
+  }
+}

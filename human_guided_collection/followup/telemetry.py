@@ -21,6 +21,6 @@ if __name__ == "__main__":
                   rollouts=sum(r["rollouts"] for r in runs.values()),
                   fresh_generations=sum(r["fresh_generations"] for r in runs.values()),
                   fresh_output_tokens=sum(r["fresh_output_tokens"] for r in runs.values()),
-                  scope="Dedicated monitor from queue launch through evaluation completion, including initialization, annotation generation, numerical control and intervening summary scans. Replay and manuscript rendering are later. Device energy is not wall-plug consumption or isolated per-arm cost. No CPU/GPU speedup is measured; saved generations may be reused.")
+                  scope="Dedicated monitor from queue launch through evaluation completion, including initialization, annotation generation, numerical control, intervening summary scans and concurrent development-interface/figure checks. Full replay is later. Device energy is not wall-plug consumption or isolated per-arm cost. No CPU/GPU speedup is measured; saved generations may be reused.")
     write_json(ROOT / "followup/results/gpu_telemetry.json", output)
     print(json.dumps(output, indent=2))

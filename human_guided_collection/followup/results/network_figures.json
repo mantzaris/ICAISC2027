@@ -1,0 +1,74 @@
+{
+  "generated_utc": "2026-11-27T06:36:57.822130+00:00",
+  "selection": "First lexicographic selected-IPV development identifier; useful reports for synthetic. Selection never uses outcome or loss.",
+  "figures": {
+    "synthetic": {
+      "source_run": "followup_dev_grid_synthetic_v5",
+      "source_record": "runs/followup_dev_grid_synthetic_v5/ec09a7a17d38f4ec100f061a.json.gz",
+      "source_record_sha256": "c76f5bb332a6064e8807887bfd3f07899dea4cf17def207f80efa91ec8c00192",
+      "node_count": 36,
+      "edge_count": 66,
+      "node_types": {
+        "observation": 2,
+        "source": 4,
+        "annotation": 1,
+        "report": 3,
+        "action": 4,
+        "provenance": 2,
+        "decision": 9,
+        "review": 3,
+        "belief": 1,
+        "packet": 4,
+        "resource": 3
+      },
+      "epoch": 8,
+      "development_only": true,
+      "layout_device": "cuda:0",
+      "spec": {
+        "name": "auto_ipv_1",
+        "rule": "ipv",
+        "coefficient": 1.0,
+        "interaction": "automatic"
+      },
+      "artifacts": {
+        "figures/network_followup_synthetic.pdf": "cb364d13e8d2e1edc576241c55635c39d37b81eb1acc1f8b7aff8f7c807721e7",
+        "figures/network_followup_synthetic.gexf": "bb11f70241c878ccc2ade1d8ec9cb9fd4f0675a84e52f3b8d2d86939dbcab973",
+        "followup/results/network_synthetic.json": "3d9516f2df594875ffa28c0acfa82f79f20e21b3c92e9863bd9723a0fbd617d3"
+      }
+    },
+    "native": {
+      "source_run": "followup_dev_grid_real_v5",
+      "source_record": "runs/followup_dev_grid_real_v5/7c95543f115a7529de66cd30.json.gz",
+      "source_record_sha256": "25fcac9777514930a1ecba2c5bbea9d5702fce5bfc4f00c9125be15da6454f20",
+      "node_count": 36,
+      "edge_count": 62,
+      "node_types": {
+        "observation": 1,
+        "source": 4,
+        "report": 6,
+        "action": 4,
+        "provenance": 1,
+        "decision": 9,
+        "review": 3,
+        "belief": 1,
+        "packet": 4,
+        "resource": 3
+      },
+      "epoch": 8,
+      "development_only": true,
+      "layout_device": "cuda:0",
+      "spec": {
+        "name": "auto_ipv_1",
+        "rule": "ipv",
+        "coefficient": 1.0,
+        "interaction": "automatic"
+      },
+      "artifacts": {
+        "figures/network_followup_native.pdf": "0c4990783ff532ef96b3f377369a067203fea9a59a3976edaac1ad28854a71d2",
+        "figures/network_followup_native.gexf": "7834d7a6c4b7560910df7dd27324416f7963be5a1dcc7d42316069395fbfcf91",
+        "followup/results/network_native.json": "ed52c4f2ca02592110ab48da410771f4bd18b6eca52137b005f28742c4555311"
+      }
+    }
+  },
+  "renderer_sha256": "dd7a2d97d457030213d259ba7a40ba752843fae5baad9e753bd02f65c4a951c8"
+}

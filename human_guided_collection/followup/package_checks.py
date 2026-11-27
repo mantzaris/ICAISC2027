@@ -33,6 +33,9 @@ def completed_followup_evidence():
     for name, expected_hash in {**protocol["source_hashes"], **protocol["resource_hashes"]}.items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected_hash:
             raise ValueError("Frozen source/resource changed: " + name)
+    for name, expected_hash in values["results/interface_validation.json"]["source_hashes"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected_hash:
+            raise ValueError("Human workbench changed after validation: " + name)
     return dict(protocol_sha256=signature, registered_runs=len(expected), audited_and_replayed_rollouts=replay["rollouts"],
                 audited_and_replayed_decisions=replay["decisions"], maximum_replay_error=replay["maximum_error"],
                 fresh_nli_pair_checks=audit["unique_nli_pairs"], native_raw_reconstruction_cases=values["results/raw_reconstruction.json"]["cases"],

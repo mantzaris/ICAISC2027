@@ -86,7 +86,8 @@ substitute, rather than validating it as a human model.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{network_followup_synthetic.pdf}
-\caption{Synthetic development provenance network under the selected IPV controller.
+\caption{Synthetic development provenance network: 36 nodes and 66 typed links
+under the selected IPV controller.
 The cumulative view adds decisions, returned packets and resource dependencies to
 the compact event graph. Reports R2/R3 share an operational provider; procedural
 R1 cannot assert an event predicate. Claim confidence is support, not verified
@@ -96,12 +97,24 @@ truth. No target outcome is displayed. The JSON/GEXF exports preserve all typed 
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{network_followup_native.pdf}
-\caption{Native development provenance network at epoch 8. Resource renewal permits
+\caption{Native development provenance network: 36 nodes and 62 typed links at
+epoch 8. Open triangles are reviews adding no accepted claim; this fixed case has
+no active report factor. Resource renewal permits
 collection after later report reviews. All NWS products share one provenance
 group. Edges distinguish observation association, citation, proposed effects,
 requests and resource use; proximity has no probabilistic or causal meaning.
 Both network cases are selected by development identifier, never predictive loss.}
 \label{fig:native-network}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{followup_workbench.pdf}
+\caption{Human-workbench preview after fixed development requests A, wait, B,
+wait. The cited shared-fault annotation changes candidate scores before the
+operator commits a collection or wait. The linked list exposes the same nodes
+and relations. This is a scripted functional demonstration, not a participant
+result or a selected predictive success.}
+\label{fig:human-workbench}
 \end{figure}
 
 \section{Experiments}

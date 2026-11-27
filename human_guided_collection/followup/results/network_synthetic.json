@@ -1,0 +1,774 @@
+{
+  "nodes": [
+    {
+      "id": "s1:1",
+      "source": 1,
+      "value": 1,
+      "x": -4.294483022838275,
+      "y": 0.5309242372018836,
+      "kind": "observation",
+      "label": "event B=1"
+    },
+    {
+      "id": "s2:0",
+      "source": 2,
+      "value": 0,
+      "x": -3.2373466042618166,
+      "y": 0.8132529761019516,
+      "kind": "observation",
+      "label": "event C=0"
+    },
+    {
+      "id": "source:0",
+      "kind": "source",
+      "label": "Source A",
+      "source": 0,
+      "x": -1.572592581829138,
+      "y": 1.563808513114469,
+      "description": "A fast process indicator"
+    },
+    {
+      "id": "source:1",
+      "kind": "source",
+      "label": "Source B",
+      "source": 1,
+      "x": -0.6445662400036635,
+      "y": -0.28342543724340563,
+      "description": "B second process indicator"
+    },
+    {
+      "id": "source:2",
+      "kind": "source",
+      "label": "Source C",
+      "source": 2,
+      "x": -1.7699539893622114,
+      "y": 0.8050168900011775,
+      "description": "C polarity-fault diagnostic"
+    },
+    {
+      "id": "source:3",
+      "kind": "source",
+      "label": "Source D",
+      "source": 3,
+      "x": -0.17374982203339243,
+      "y": 1.0067489119296316,
+      "description": "D independent process check"
+    },
+    {
+      "id": "claim:operations",
+      "kind": "annotation",
+      "label": "world change\nc=0.80",
+      "predicate": "world_change",
+      "onset": 4,
+      "quote": "The process itself may change to its opposite state at epoch 4; this is not a sensor polarity fault.",
+      "report_id": "r1",
+      "passage_id": "r1:p0",
+      "group": "operations",
+      "document_sha256": "7754cb2a1c06968d90d3a38b8db616eca90b7db44991d3c1a25a78345f571c59",
+      "passage_offsets": [
+        0,
+        100
+      ],
+      "confidence": 0.8,
+      "logodds": 2.052791838153226,
+      "accepted_epoch": 8,
+      "expires": 12,
+      "version": "90feb9d667cdf764ef10d2a5326597f55ca1ae9b8c4251d06c38f9236d145053",
+      "x": 0.8809858647122999,
+      "y": 2.140450944353008
+    },
+    {
+      "id": "report:r0",
+      "kind": "report",
+      "label": "R1\narr 0",
+      "report_id": "r0",
+      "group": "protocol",
+      "expires": 12,
+      "document_sha256": "b4ee2b4c461ae5153fd99b838ec3864de736859677adb341fc429140e4198f28",
+      "x": -2.051397794805533,
+      "y": 3.6701461385137475
+    },
+    {
+      "id": "report:r1",
+      "kind": "report",
+      "label": "R2\narr 3",
+      "report_id": "r1",
+      "group": "operations",
+      "expires": 12,
+      "document_sha256": "7754cb2a1c06968d90d3a38b8db616eca90b7db44991d3c1a25a78345f571c59",
+      "x": -0.8100979311982832,
+      "y": 2.9668118440531663
+    },
+    {
+      "id": "report:r2",
+      "kind": "report",
+      "label": "R3\narr 7",
+      "report_id": "r2",
+      "group": "operations",
+      "expires": 12,
+      "document_sha256": "3e4c9c0d493570dc00e877b9e380a3d75650a75fe3a9040f7cc4125ad800d274",
+      "x": -2.694135052201133,
+      "y": 2.4018933014502704
+    },
+    {
+      "id": "action:0",
+      "kind": "action",
+      "label": "Collect A\nS=0.024",
+      "action": 0,
+      "score": 0.02376876225309092,
+      "feasible": true,
+      "x": 3.2403904404218644,
+      "y": 2.2191349972189762
+    },
+    {
+      "id": "action:1",
+      "kind": "action",
+      "label": "Collect B\nS=0.031",
+      "action": 1,
+      "score": 0.03126959048748515,
+      "feasible": true,
+      "x": 3.3437822511158743,
+      "y": 0.9114157914100912
+    },
+    {
+      "id": "action:2",
+      "kind": "action",
+      "label": "Collect C\nS=0.020",
+      "action": 2,
+      "score": 0.01972950177654644,
+      "feasible": true,
+      "x": 3.2889939644670076,
+      "y": -0.23978022340504535
+    },
+    {
+      "id": "action:3",
+      "kind": "action",
+      "label": "Collect D\nS=0.085",
+      "action": 3,
+      "score": 0.08508848212737716,
+      "feasible": true,
+      "x": 3.5857122765390557,
+      "y": -1.1970028054595747
+    },
+    {
+      "id": "group:operations",
+      "kind": "provenance",
+      "label": "G1",
+      "group": "operations",
+      "x": -0.6241130525454444,
+      "y": 4.14332890057317
+    },
+    {
+      "id": "group:protocol",
+      "kind": "provenance",
+      "label": "G2",
+      "group": "protocol",
+      "x": 0.3514763641194347,
+      "y": 3.7734678259123293
+    },
+    {
+      "id": "decision:0",
+      "kind": "decision",
+      "label": "d0:B",
+      "epoch": 0,
+      "action": 1,
+      "x": -3.6047069931386915,
+      "y": -2.9269306005125544
+    },
+    {
+      "id": "review:0",
+      "kind": "review",
+      "label": "u0\nno claim",
+      "epoch": 0,
+      "accepted": false,
+      "reason": "no_available_passages",
+      "quote": "",
+      "proposed_predicate": null,
+      "x": -0.4247266209446028,
+      "y": 2.042881591828467
+    },
+    {
+      "id": "decision:1",
+      "kind": "decision",
+      "label": "d1:wait",
+      "epoch": 1,
+      "action": -1,
+      "x": -2.911108649173065,
+      "y": -3.6149594754163172
+    },
+    {
+      "id": "decision:2",
+      "kind": "decision",
+      "label": "d2:B",
+      "epoch": 2,
+      "action": 1,
+      "x": -1.8835107144297814,
+      "y": -3.4199740872615214
+    },
+    {
+      "id": "decision:3",
+      "kind": "decision",
+      "label": "d3:wait",
+      "epoch": 3,
+      "action": -1,
+      "x": -0.9455598707321452,
+      "y": -3.713083473749621
+    },
+    {
+      "id": "decision:4",
+      "kind": "decision",
+      "label": "d4:B",
+      "epoch": 4,
+      "action": 1,
+      "x": -0.09904767417450518,
+      "y": -3.131375120762698
+    },
+    {
+      "id": "review:4",
+      "kind": "review",
+      "label": "u4\nworld change",
+      "epoch": 4,
+      "accepted": true,
+      "reason": "knowledge_updated",
+      "quote": "The process itself may change to its opposite state at epoch 4; this is not a sensor polarity fault.",
+      "proposed_predicate": "world_change",
+      "x": 0.29211598294631674,
+      "y": 0.333572855402089
+    },
+    {
+      "id": "decision:5",
+      "kind": "decision",
+      "label": "d5:wait",
+      "epoch": 5,
+      "action": -1,
+      "x": 0.7679885716494476,
+      "y": -3.6659745417551877
+    },
+    {
+      "id": "decision:6",
+      "kind": "decision",
+      "label": "d6:C",
+      "epoch": 6,
+      "action": 2,
+      "x": 1.5829421183270245,
+      "y": -3.216585348064185
+    },
+    {
+      "id": "decision:7",
+      "kind": "decision",
+      "label": "d7:wait",
+      "epoch": 7,
+      "action": -1,
+      "x": 2.5952648731113297,
+      "y": -3.5514275503581225
+    },
+    {
+      "id": "decision:8",
+      "kind": "decision",
+      "label": "d8:B",
+      "epoch": 8,
+      "action": 1,
+      "x": 3.4978492409446704,
+      "y": -3.142909874206914
+    },
+    {
+      "id": "review:8",
+      "kind": "review",
+      "label": "u8\nworld change",
+      "epoch": 8,
+      "accepted": true,
+      "reason": "knowledge_updated",
+      "quote": "The process itself may change to its opposite state at epoch 4; this is not a sensor polarity fault.",
+      "proposed_predicate": "world_change",
+      "x": 0.9248172494535117,
+      "y": 0.7770622841065727
+    },
+    {
+      "id": "belief",
+      "kind": "belief",
+      "label": "Belief\np=0.980",
+      "probability": 0.9799010849477024,
+      "x": 1.4712185138668354,
+      "y": -0.5183736359774352
+    },
+    {
+      "id": "packet:1:0",
+      "kind": "packet",
+      "label": "1:0=0",
+      "source": 1,
+      "acquired": 0,
+      "arrival": 1,
+      "value": 0,
+      "x": -1.4309172499981693,
+      "y": -1.505350830570025
+    },
+    {
+      "id": "packet:1:2",
+      "kind": "packet",
+      "label": "1:2=0",
+      "source": 1,
+      "acquired": 2,
+      "arrival": 3,
+      "value": 0,
+      "x": -1.3218430611391638,
+      "y": -0.8531905860072078
+    },
+    {
+      "id": "packet:1:4",
+      "kind": "packet",
+      "label": "1:4=1",
+      "source": 1,
+      "acquired": 4,
+      "arrival": 5,
+      "value": 1,
+      "x": -2.785799303834888,
+      "y": -0.8943013521273809
+    },
+    {
+      "id": "packet:2:6",
+      "kind": "packet",
+      "label": "2:6=0",
+      "source": 2,
+      "acquired": 6,
+      "arrival": 7,
+      "value": 0,
+      "x": -2.0937087226831674,
+      "y": -1.2738691063895804
+    },
+    {
+      "id": "resource:E",
+      "kind": "resource",
+      "label": "E=3",
+      "remaining_before_decision": 3.0,
+      "x": 4.639379690922216,
+      "y": 2.3002204839920295
+    },
+    {
+      "id": "resource:B",
+      "kind": "resource",
+      "label": "B=2",
+      "remaining_before_decision": 2.0,
+      "x": 4.759690460569461,
+      "y": 0.7328624524218739
+    },
+    {
+      "id": "resource:M",
+      "kind": "resource",
+      "label": "M=1",
+      "remaining_before_decision": 1.0,
+      "x": 5.028063528049228,
+      "y": -1.0888667311588291
+    }
+  ],
+  "edges": [
+    {
+      "source": "s1:1",
+      "target": "s2:0",
+      "type": "observed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "claim:operations",
+      "type": "cites",
+      "weight": 1.0
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:0",
+      "type": "proposed_effect",
+      "weight": 0.8
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:1",
+      "type": "proposed_effect",
+      "weight": 0.8
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:3",
+      "type": "proposed_effect",
+      "weight": 0.8
+    },
+    {
+      "source": "source:1",
+      "target": "s1:1",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "source:2",
+      "target": "s2:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "action:0",
+      "target": "source:0",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:1",
+      "target": "source:1",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:2",
+      "target": "source:2",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:3",
+      "target": "source:3",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r0",
+      "target": "group:protocol",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "group:operations",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r2",
+      "target": "group:operations",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "group:operations",
+      "target": "claim:operations",
+      "type": "current_claim",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "review:0",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "decision:1",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:1",
+      "target": "decision:2",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "decision:3",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:3",
+      "target": "decision:4",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "review:4",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "review:4",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "decision:5",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:5",
+      "target": "decision:6",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "source:2",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "decision:7",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:7",
+      "target": "decision:8",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:8",
+      "target": "source:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:8",
+      "target": "review:8",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "review:8",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "review:8",
+      "target": "claim:operations",
+      "type": "revises",
+      "weight": 1.0
+    },
+    {
+      "source": "source:1",
+      "target": "packet:1:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "packet:1:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:0",
+      "target": "decision:1",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:0",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "source:1",
+      "target": "packet:1:2",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "packet:1:2",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:2",
+      "target": "decision:3",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:2",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "source:1",
+      "target": "packet:1:4",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "packet:1:4",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:4",
+      "target": "decision:5",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:4",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:1:4",
+      "target": "s1:1",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:2",
+      "target": "packet:2:6",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "packet:2:6",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:2:6",
+      "target": "decision:7",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:2:6",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:2:6",
+      "target": "s2:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "claim:operations",
+      "target": "belief",
+      "type": "updates",
+      "weight": 1.0
+    },
+    {
+      "source": "belief",
+      "target": "action:0",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:0",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:0",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:1",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:1",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:1",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:2",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:2",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:2",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:3",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:3",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 3
+    },
+    {
+      "source": "action:3",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 2
+    },
+    {
+      "source": "action:3",
+      "target": "resource:M",
+      "type": "cost",
+      "weight": 1
+    }
+  ],
+  "epoch": 8,
+  "adaptive_window": 4,
+  "layout_device": "cuda",
+  "scope": "Expanded development provenance ledger at epoch 8, after annotation and before requesting the epoch-8 packet. No target truth or future measurement is shown.",
+  "layout": {
+    "device": "cuda:0",
+    "iterations": 240,
+    "seed": 20261127,
+    "meaning": "Soft typed anchors and force layout; distance and edge layout weights are not probabilities."
+  },
+  "source_run": "followup_dev_grid_synthetic_v5",
+  "source_record": "runs/followup_dev_grid_synthetic_v5/ec09a7a17d38f4ec100f061a.json.gz",
+  "source_record_sha256": "c76f5bb332a6064e8807887bfd3f07899dea4cf17def207f80efa91ec8c00192"
+}
