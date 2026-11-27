@@ -140,3 +140,11 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - JSON and GEXF node/edge counts agree. Exports retain citation, provenance, feasibility and relation attributes for inspection. The final packager verifies their hashes/counts and requires four main-PDF figure captions.
 - The main paper now contains the two network figures, the complete primary-interval figure and decision-time curves. The nine-arm and numerical claim tables remain in the supplement. The original interactive preview remains as a separately labeled supplemental demonstration.
 - Initial layout validation gives **four main figures**, fourteen anonymous pages and fifteen named pages, without overflowing text. Final results, pagination and packaging remain pending while the stress and alternate-agent experiments continue.
+
+## Checkpoint 13 — complete synthetic stress tests
+
+- At **01:21 UTC**, **19 registered runs and 20,139 rollouts** are complete. `results/stress_checkpoint.json` preserves the three synthetic stress readouts. The native report-delay control is running; alternate-model and decoding repeats remain scheduled.
+- Within tight-budget, denied-source and unmodeled-onset tasks, useful-report Full minus Automatic is **+0.02162**, **-0.00094** and **-0.02093**, respectively. All three descriptive cluster intervals include zero. A favorable point estimate under onset shift is not treated as a successful primary-margin claim.
+- Misleading-report Full minus zero term is **-0.00008**, **+0.00452** and **-0.00545**, with intervals spanning zero in every setting. These controls do not establish a consistent verification-term benefit.
+- Under tight budgets, all-condition Full is worse than Autonomous by **0.02686**, with unadjusted interval **[0.00981, 0.04598]**. Every arm exhausts bandwidth in that stress setting. Comparisons remain within each altered task rather than substituting a main-run baseline.
+- Clarified the registered fixed-window implementation: it selects the largest available candidate during startup, bypassing adaptive ranking. No scientific source changed. The discussion was condensed while retaining the limits on human performance, semantics and native scheduling; both current main layouts are fourteen pages with all four figures.
