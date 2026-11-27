@@ -1,0 +1,79 @@
+"""Publication rendering from already-computed CUDA summaries; no new tests."""
+import json
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from study.common import ROOT, digest, write_json, now
+from analysis.figures import setup, save
+
+ORDER = ["sensor_eig", "rules_eig", "auto_eig", "auto_brier", "auto_latent", "auto_contraction",
+         "auto_committee", "auto_ipv", "review_ipv", "review_eig", "review_list_ipv", "premission_ipv", "ungated_ipv"]
+LABELS = dict(zip(ORDER, ["Sensor EIG", "Lexical EIG", "Shared EIG", "Shared Brier", "Shared latent IG",
+    "Shared contraction", "Shared predictive JS", "Shared IPV", "Graph-review IPV", "Graph-review EIG",
+    "List-review IPV", "Pre-mission IPV", "Ungated IPV"]))
+
+
+def table(path, caption, label, headers, rows, columns):
+    value = "\\begin{table}[t]\n\\caption{" + caption + "}\n\\label{" + label + "}\n\\centering\\small\n"
+    value += "\\begin{tabular}{" + columns + "}\n\\toprule\n"
+    value += " & ".join(headers) + "\\\\\n\\midrule\n"
+    value += "\n".join(" & ".join(row) + "\\\\" for row in rows)
+    value += "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
+    (ROOT / "paper" / path).write_text(value)
+
+
+def main():
+    folder = ROOT / "followup/results"
+    final = json.loads((folder / "final.json").read_text())
+    summaries = {key: json.loads((folder / (tag + ".json")).read_text()) for key, tag in (
+        ("synthetic", "followup_eval_synthetic"), ("native", "followup_eval_real"),
+        ("phi_synthetic", "followup_eval_phi_synthetic"), ("phi_native", "followup_eval_phi_real"))}
+    setup()
+    fig, axes = plt.subplots(2, 1, figsize=(4.8, 3.25))
+    for ax, domain, title in zip(axes, ("synthetic", "real"), ("Synthetic: useful + misleading reports", "Fresh native environmental replay")):
+        rows = [r for r in final["primary"] if r["claim"].endswith("_" + domain)]
+        for i, row in enumerate(rows):
+            ax.plot([row["lower"], row["upper"]], [i, i], color="#0072B2", lw=1.7)
+            ax.plot(row["mean"], i, "o", color="#0072B2", ms=4.5)
+            ax.plot(-row["margin"], i, "|", color="#D55E00", ms=13, mew=1.6)
+        ax.axvline(0, color=".55", ls=":", lw=.8)
+        ax.set_yticks(range(len(rows)), ["Shared IPV − shared EIG", "Review IPV − shared IPV"])
+        ax.set_ylim(1.55, -.55); ax.set_title(title, loc="left"); ax.grid(axis="x", color=".93")
+    axes[-1].set_xlabel("Paired terminal Brier difference (negative favors first method)")
+    fig.tight_layout(h_pad=1.3); save(fig, "followup_primary")
+    fig, axes = plt.subplots(1, 4, figsize=(8.2, 4.5), sharey=True)
+    for ax, domain, condition, title in zip(axes, ("synthetic", "synthetic", "synthetic", "native"),
+            ("useful", "misleading", "irrelevant", "all"), ("Useful", "Misleading", "Irrelevant", "Native 2026")):
+        for i, method in enumerate(ORDER):
+            color = "#D55E00" if method == "auto_ipv" else "#0072B2" if method == "review_ipv" else "#64748B"
+            ax.plot(summaries[domain]["means"][method][condition], i, "o", color=color, ms=4.5)
+        ax.set_title(title); ax.grid(axis="x", color=".92"); ax.set_xlabel("Mean Brier")
+    axes[0].set_yticks(range(len(ORDER)), [LABELS[m] for m in ORDER]); axes[0].invert_yaxis()
+    fig.tight_layout(); save(fig, "followup_all_methods")
+    rows = [[LABELS[m]] + [f"{summaries['synthetic']['means'][m][c]:.4f}" for c in ("useful", "misleading", "irrelevant")]
+            + [f"{summaries['native']['means'][m]['all']:.4f}"] for m in ORDER]
+    table("followup_losses_table.tex", "All thirteen follow-up main arms; lower terminal Brier loss is better. Synthetic report conditions share the same latent worlds.",
+          "tab:followup-losses", ["Arm", "Useful", "Misleading", "Irrelevant", "Native"], rows, "lrrrr")
+    rows = []
+    for row in final["primary"]:
+        claim = ("Equation" if row["claim"].startswith("equation") else "Review") + (", synthetic" if row["claim"].endswith("synthetic") else ", native")
+        status = dict(supported="Supported", margin_ruled_out="Margin ruled out", inconclusive="Inconclusive")[row["status"]]
+        rows.append([claim, f"{row['mean']:+.5f}", f"$[{row['lower']:+.5f},{row['upper']:+.5f}]$", status])
+    table("followup_claims_table.tex", "Every follow-up primary contrast, with simultaneous-family 98.75\\% cluster-bootstrap intervals and a fixed $-.005$ improvement target.",
+          "tab:followup-claims", ["Contrast", "$\\Delta$ Brier", "Interval", "Decision"], rows, "lrll")
+    rows = []
+    for model, domain in (("Qwen", "synthetic"), ("Phi", "phi_synthetic")):
+        for method in ("auto_ipv", "review_ipv", "ungated_ipv"):
+            c = summaries[domain]["annotation_counts"][method]
+            rows.append([model + " " + LABELS[method], str(c.get("proposed", 0)), str(c.get("semantically_supported_proposals", 0)),
+                         str(c.get("unsupported_proposals", 0)), str(c.get("supported_accepted", 0)), str(c.get("unsupported_accepted", 0))])
+    table("followup_semantics_table.tex", "Synthetic annotation semantics, including repeated reviews. Supported means faithful to the report, even when the report is deceptive. These are annotation counts, not independent samples.",
+          "tab:followup-semantics", ["Model/arm", "Proposed", "Supported", "Unsupported", "Accepted S", "Accepted U"], rows, "lrrrrr")
+    files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "paper/followup_losses_table.tex",
+             "paper/followup_claims_table.tex", "paper/followup_semantics_table.tex"]
+    write_json(folder / "publication_figures.json", dict(generated_utc=now(), source_final_sha256=digest((folder / "final.json").read_bytes()),
+        script_sha256=digest(Path(__file__).read_bytes()), artifacts={p: digest((ROOT / p).read_bytes()) for p in files}))
+
+
+if __name__ == "__main__": main()

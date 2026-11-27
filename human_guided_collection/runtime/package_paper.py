@@ -59,12 +59,16 @@ def completed_evidence():
 
 def main():
     evidence = completed_evidence()
-    networks = json.loads((ROOT / "results/network_figures.json").read_text())
+    followup = (ROOT / "followup/protocol.json").exists()
+    if followup:
+        from followup.package_checks import completed_followup_evidence
+        evidence["followup"] = completed_followup_evidence()
+    networks = json.loads((ROOT / ("followup/results/network_figures.json" if followup else "results/network_figures.json")).read_text())
     network_counts = {}
     for domain in ("synthetic", "native"):
         item = networks["figures"][domain]
-        graph = json.loads((ROOT / "results" / ("network_" + domain + ".json")).read_text())
-        xml = ET.parse(ROOT / "figures" / ("network_" + domain + ".gexf"))
+        graph = json.loads((ROOT / ("followup/results" if followup else "results") / ("network_" + domain + ".json")).read_text())
+        xml = ET.parse(ROOT / "figures" / (("network_followup_" if followup else "network_") + domain + ".gexf"))
         ns = {"g": "http://www.gexf.net/1.2draft"}
         count = len(graph["nodes"])
         if (count <= 20 or count != item["node_count"]

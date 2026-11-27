@@ -132,3 +132,23 @@ inputs with zero numerical error, including identical-annotation and same-path
 inference checks. Corrected a replay-only helper-name collision before this run;
 the scientific engine and stored rollouts were unchanged. Four primary
 comparisons and the fresh evaluation registry are now ready to freeze.
+
+## F08 — November 27, 2026, 06:30 UTC
+
+The follow-up protocol froze at 06:17:52 UTC and was committed on `main` as
+`086d73e` before evaluation launch at 06:18:45 UTC. Every local scientific-source
+and resource hash matches the frozen remote protocol. The fixed queue has begun
+the 19,968-rollout primary synthetic run; 2,688 rollouts were complete at 06:28.
+No prompts, coefficients, cohorts or scientific engine files changed after freeze.
+
+The human workbench now has a separate IPV mode with exact passage selection,
+typed scope/onset, preview and feasible collection override. A CUDA smoke check
+passed for synthetic manual intervention and native 2023 navigation. Browser
+integration remains to be checked after the evaluation workload. Human input is
+explicitly labeled and excluded from scientific rollouts.
+
+Prepared independent resource/chronology audits, fresh DeBERTa re-execution,
+raw-byte native reconstruction, and complete trace replay to run after all fixed
+samples finish. The manuscript is being reorganized around both studies and the
+new equation; the existing compiled submission bundle still represents stage one
+until the revised evidence and publication checks are complete.

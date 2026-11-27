@@ -1,5 +1,11 @@
 # ICAISC 2027 manuscript
 
+**Revision in progress:** the prospective IPV follow-up is running from the
+protocol committed as `086d73e`. The TeX source is being revised to present both
+stages. The existing compiled bundle below is the completed first-stage version;
+it will be replaced only after the fixed follow-up evaluation, audits, replay,
+browser checks and manuscript validation finish.
+
 The completed draft is prepared for author review, with an anonymous submission version. All 27 registered runs and full numerical replay are complete; results come from the frozen outputs. The anonymous main paper has **13 LNCS pages and four figures**; the named version has **14 pages**, and the supplement has **20 pages**. The conference preference is around twelve pages, rather than a stated hard maximum.
 
 Build from this directory with `make`. The small official LNCS class and bibliography style were copied from the existing project's template directory; no sibling study text or results are reused.
