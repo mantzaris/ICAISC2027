@@ -255,3 +255,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Added verified primary literature on visual clutter, subjective workload, fatigue and notification self-checking. The proposed visual-selection/participant evaluation separates display exposure, workload and fatigue, and retains critical-cue detection and decision quality.
 - Defined spurious material carefully: low predicted review value is not proof of falsehood or irrelevance; conflicting evidence must remain inspectable. A focused display is proposed future work, not a new evaluated interface.
 - No scientific source, frozen comparison, held-out result or completed archive changed. The joint primary claim remains unsupported. Current manuscript packaging is being validated separately from the archived earlier paper.
+
+## Checkpoint 28 — attention revision verified
+
+- The revised anonymous/named main PDFs remain 13 pages with four figures and both 40-node networks. The supplement is 43 pages, including the explicitly untested visual/workload/fatigue validation design.
+- All three frozen registry guards pass; scientific results are unchanged. Both manuscript versions and the supplement compile without overfull content or undefined references. Independent source-ZIP extraction/build reproduces named-paper and supplement text.
+- Current package hashes match locally and on the Pod. The third-stage science archive remains byte-identical and retains its earlier paper snapshot. The editorial revision record links the current bundle to that archive.
+- No new model inference, participant study or visual-clutter experiment was run. All changes stay on main, no push/submission, and the original 28-hour deadline is retained.
