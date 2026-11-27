@@ -13,7 +13,8 @@ from study.common import ROOT, digest, now, tensor, write_json, check_deadline
 
 def hidden_keys(value):
     if isinstance(value, dict):
-        return set(value).intersection({"truth", "semantic_label", "true_mechanism"}) | set().union(
+        return set(value).intersection({"truth", "semantic_label", "true_mechanism", "regime",
+                                       "condition", "world_id", "world_key", "split"}) | set().union(
             *(hidden_keys(v) for v in value.values()))
     if isinstance(value, list): return set().union(*(hidden_keys(v) for v in value))
     return set()
@@ -99,6 +100,8 @@ def audit():
                     if name not in annotation: continue
                     payload = json.loads(annotation[name]["messages"][1]["content"])
                     if hidden_keys(payload): raise AssertionError("Hidden evaluator fields in model context")
+                    if any(data["world"]["key"] in message["content"] for message in annotation[name]["messages"]):
+                        raise AssertionError("Evaluation identifier exposed in model context")
                     counts["model_contexts"] += 1
                 if "entailment" in annotation:
                     nli = annotation["entailment"]; nli_records += 1

@@ -81,6 +81,20 @@ report conditions; its selected coefficient is not chosen to maximize a favorabl
 held-out contrast. Grid candidates and unfavorable development results remain
 available in the compact selection records.
 
+Matched shared-extraction arms have a useful identity. If their complete request
+paths agree, they receive the same readings, proposals and verdicts. Induction
+over the common update gives identical claim support and terminal forecasts.
+Thus, for paired Brier losses $L_i^A,L_i^B$ and request paths $\pi_i^A,\pi_i^B$,
+\[
+ \left|\frac1n\sum_i(L_i^A-L_i^B)\right|
+ \leq \frac1n\sum_i\mathbf 1\{\pi_i^A\ne\pi_i^B\}.
+\]
+Equal-path differences vanish and every remaining difference is bounded by one.
+This elementary diagnostic bound is not an improvement guarantee. It does not
+apply to state-dependent review: even along equal paths, different candidate
+scores can change the agent's inputs and annotations. Replay checks the identity
+only for the shared-extraction acquisition controls.
+
 \subsection{Interface and publication views}
 The revised workbench passed seventeen scripted browser checks: typed citation
 preview/discard, a diagnostic-source override, transactionally rejected invalid
