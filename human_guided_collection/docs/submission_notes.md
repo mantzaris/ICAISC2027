@@ -8,4 +8,4 @@ The manuscript includes a factual AI-use declaration covering Codex's assistance
 
 The source package builds the named version by default. The supplement contains extended methods and descriptive controls; the main paper contains the primary claims and results. The supplement is a companion artifact, not an assertion that the submission portal accepts a separate supplementary upload.
 
-`runtime/package_paper.py` creates the PDF/source bundle and records hashes and page counts. It performs no submission or publication. Repository pushing remains manual as requested.
+`runtime/package_paper.py` requires every registered run and matching, passing audit/replay evidence before creating the PDF/source bundle. It records coverage, hashes and page counts. The reproduction archive then verifies its PDF copies against that package manifest. These steps perform no submission or publication. Repository pushing remains manual as requested.

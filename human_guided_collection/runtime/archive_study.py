@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import tarfile
 from study.common import ROOT, digest, now, write_json
+from runtime.package_paper import completed_evidence
 
 
 def sha256(path):
@@ -19,6 +20,7 @@ def sha256(path):
 
 
 def main():
+    evidence = completed_evidence()
     protocol = json.loads((ROOT / "protocol.json").read_text())
     replay = json.loads((ROOT / "results/replay_all.json").read_text())
     audit = json.loads((ROOT / "results/record_audit.json").read_text())
@@ -27,6 +29,14 @@ def main():
         raise ValueError("Source inventory, full replay and independent record audit must pass before archiving")
     if set(replay["runs"]) != set(protocol["registered_runs"]):
         raise ValueError("Replay coverage differs from the registry")
+    package = json.loads((ROOT / "runtime/paper_package.json").read_text())
+    if package["completed_evidence"] != evidence:
+        raise ValueError("Paper package refers to different completion evidence")
+    for filename, packaged in (("main.pdf", "ICAISC2027_anonymous.pdf"),
+                               ("named.pdf", "ICAISC2027_named.pdf"),
+                               ("supplement.pdf", "supplement_anonymous.pdf")):
+        if sha256(ROOT / "paper" / filename) != package["files"][packaged]["sha256"]:
+            raise ValueError("Paper PDF differs from the final package: " + filename)
     folder = ROOT / "artifacts"
     folder.mkdir(exist_ok=True)
     destination = folder / "exact_reproduction.tar.gz"

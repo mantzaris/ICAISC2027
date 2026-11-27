@@ -20,7 +20,43 @@ def pdf_info(path):
             for line in info.splitlines() if ":" in line}
 
 
+def completed_evidence():
+    required = ("protocol.json", "runtime/evaluation_queue_complete.json",
+                "runtime/postprocess_complete.json", "results/primary_analysis.json",
+                "results/secondary_analysis.json", "results/record_audit.json",
+                "results/replay_all.json", "results/source_inventory_audit.json")
+    missing = [name for name in required if not (ROOT / name).is_file()]
+    if missing:
+        raise ValueError("Cannot package an incomplete study; missing: " + ", ".join(missing))
+    data = {name: json.loads((ROOT / name).read_text()) for name in required}
+    protocol = data["protocol.json"]
+    expected = set(protocol["registered_runs"])
+    for name in ("runtime/evaluation_queue_complete.json", "results/secondary_analysis.json",
+                 "results/record_audit.json", "results/replay_all.json"):
+        if set(data[name]["runs"]) != expected:
+            raise ValueError("Incomplete registered-run coverage in " + name)
+    if not data["results/secondary_analysis.json"]["complete"]:
+        raise ValueError("Registered control analysis is incomplete")
+    for name in ("results/record_audit.json", "results/replay_all.json",
+                 "results/source_inventory_audit.json"):
+        if not data[name]["pass"]:
+            raise ValueError("A required integrity check did not pass: " + name)
+    protocol_hash = hashlib.sha256(json.dumps(protocol, sort_keys=True, separators=(",", ":"),
+                                              allow_nan=False).encode()).hexdigest()
+    for name in ("results/primary_analysis.json", "results/secondary_analysis.json",
+                 "results/record_audit.json", "results/replay_all.json"):
+        if data[name]["protocol_sha256"] != protocol_hash:
+            raise ValueError("Evidence refers to a different protocol: " + name)
+    audit, replay = data["results/record_audit.json"], data["results/replay_all.json"]
+    if audit["episodes"] != replay["episodes"] or audit["decisions"] != replay["decisions"]:
+        raise ValueError("Audit and replay coverage differ")
+    return {"protocol_sha256": protocol_hash, "registered_runs": len(expected),
+            "audited_and_replayed_rollouts": replay["episodes"],
+            "audited_and_replayed_decisions": replay["decisions"]}
+
+
 def main():
+    evidence = completed_evidence()
     paper = ROOT / "paper"
     subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
     for filename in ("main.pdf", "supplement.pdf"):
@@ -67,6 +103,7 @@ def main():
             files[path.name] = item
     manifest = {"packaged_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "completed_evidence": evidence,
                 "local_directory": str(output), "files": files,
                 "submission_performed": False, "push_performed": False}
     (ROOT / "runtime/paper_package.json").write_text(json.dumps(manifest, indent=2) + "\n")
