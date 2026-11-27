@@ -132,3 +132,9 @@ to overwrite a prior follow-up archive or snapshot an active owned writer.
 Verify every member on the Pod and after local transfer. Completion/transfer
 metadata written after archiving remains in the compact repository alongside the
 immutable snapshot. Keep bulk data and model weights out of Git.
+
+`bash runtime/pull_evidence.sh` copies compact follow-up results, completion
+metadata, figure exports and generated manuscript tables from the authorized Pod.
+It does not copy model weights, raw observations, rollouts or bulk archives.
+`runtime/sync_source.sh` excludes generated queue/postprocessing state so a later
+source transfer cannot replace the Pod's newer progress with a local checkpoint.

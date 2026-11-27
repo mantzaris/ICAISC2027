@@ -34,6 +34,13 @@ native annotation-accuracy estimate. Acceptance requires both checks. Source
 truth is distinct: a semantically faithful annotation of a deceptive report is
 still accepted as that report's claim.
 
+The ungated control removes the two semantic acceptance checks while retaining
+parsing, exact-citation, source-role and onset constraints; the shared checker
+outputs remain recorded. The synthetic pre-mission control has no operational
+bulletin at epoch 0 because bulletins arrive at 3 and 7. It consequently coincides
+with sensor-only acquisition there and does not independently isolate interface
+presentation or annotation skill.
+
 \subsection{Exact models, repeated sensing and claim credit}
 Qwen3-8B and Phi-3.5-mini retain the original pinned revisions and BF16 inference
 stack. DeBERTa uses the pinned model manifest and CUDA float32; controller,

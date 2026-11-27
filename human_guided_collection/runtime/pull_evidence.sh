@@ -14,3 +14,10 @@ rsync -azu --include='*_checkpoint.json' --include='*_complete.json' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/runtime/" "$STUDY_ROOT/runtime/"
 rsync -azu --include='*_table.tex' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/paper/" "$STUDY_ROOT/paper/"
+if [[ -f "$STUDY_ROOT/followup/protocol.json" ]]; then
+  rsync -azu --include='*.json' --include='*.md' --exclude='*' \
+    -e "$TRANSFER_SSH" "$REMOTE_STUDY/followup/results/" "$STUDY_ROOT/followup/results/"
+  rsync -azu --include='queue*.json' --include='postprocess*.json' \
+    --include='native_evaluation_inventory.json' --include='artifact_inventory.json' --exclude='*' \
+    -e "$TRANSFER_SSH" "$REMOTE_STUDY/followup/" "$STUDY_ROOT/followup/"
+fi
