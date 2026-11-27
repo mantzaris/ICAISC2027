@@ -1,9 +1,13 @@
 {
-  "updated_utc": "2026-11-27T08:44:59.324111+00:00",
-  "active": "independent_audit",
+  "updated_utc": "2026-11-27T08:49:16.938016+00:00",
+  "active": null,
   "completed": [
     "final_analysis",
     "raw_reconstruction",
-    "full_replay"
+    "full_replay",
+    "independent_audit",
+    "figures_and_tables",
+    "development_networks",
+    "compute_accounting"
   ]
 }

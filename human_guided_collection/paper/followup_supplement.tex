@@ -185,9 +185,20 @@ The alternative scores can change behavior: Brier acquisition changes 580
 synthetic and 16 native paths; predictive JS changes 712 and 37; contraction
 changes 182 and 11; latent-hypothesis information changes 1,464 and 252.
 Synthetic sensor-only and pre-mission losses agree by construction. The exact-text
-EIG/IPV aggregate means equal their shared Qwen counterparts, with the same
+EIG/IPV paths and terminal forecasts exactly equal their shared Qwen counterparts
+in all 1,536 pairs per arm, with the same
 $+.000101$ useful-plus-misleading equation contrast; its descriptive 95\%
 interval is $[-.000187,.000420]$ and Holm $p=1$.
+
+A post-analysis descriptive audit distinguishes a weak bonus from a vanished
+one. Under shared IPV, synthetic data contain 8,533 feasible request epochs,
+3,583 with a bonus above $10^{-12}$; native data contain 1,395 and 552, respectively.
+Among feasible candidate cells, 12,368/30,207 synthetic and 1,944/4,956 native
+bonuses exceed that tolerance. Their conditional medians are $5.05\times10^{-5}$
+and $4.12\times10^{-7}$ bits, and maxima .04375 and .00474. Thus the native term
+is not identically zero, but does not change any selected action at the frozen
+coefficient. These repeated cells/epochs are descriptive checks, not independent
+samples, additional hypothesis tests or grounds for selecting a new coefficient.
 
 \subsection{Semantic checks and model failures}
 Table~\ref{tab:followup-semantics} distinguishes a proposal's report predicate/onset
@@ -267,4 +278,30 @@ inference and 7,302 common annotation states. These are repeated computational
 checks, not independent semantic-accuracy observations. Replay uses saved
 generations and makes no claim of deterministic fresh language-model output.
 
-% Insert completed independent audit, resource table and device accounting.
+The independent record audit covers the same complete cohort, verifies all 128
+frozen raw files and scientific/resource hashes, and finds no resource, chronology,
+citation or hidden-context violations. Fresh CUDA execution of all 1,148 distinct
+entailment pairs checks 34,671 recorded decisions. Maximum probability difference
+is $6.28\times10^{-6}$, below the $10^{-4}$ batching tolerance, with every acceptance
+decision unchanged. This establishes execution consistency, not the classifier's
+semantic correctness. No human demonstration record enters an experimental run.
+
+Table~\ref{tab:followup-resources} retains simulated collection use for all main
+arms. Shared IPV averages 5.56 requests synthetically and 5.43 natively, including
+3.56 and 3.43 at epochs 4 or later. These means use all three synthetic report
+conditions. All methods obey the same recurring resource envelope; their actual
+spending can differ. Physical inference costs and analyst reading time are not
+charged against this simulated collection budget.
+
+\input{followup_resources_table}
+
+The five-run evaluation workflow used one NVIDIA RTX 6000 Ada GPU with 48 GB of
+memory. It generated 21,420 fresh model responses and 1,054,394 output tokens;
+exact cached requests can be reused. The dedicated monitor spans 98.50 minutes,
+with 1,173 samples and no intersample gap above 30 seconds. Across 98.43 observed
+minutes, mean utilization is 64.1\%, mean device power 214 W, peak memory
+42,769 MiB and integrated device energy .351 kWh. The interval includes model
+initialization, annotation generation, numerical control, summary scans and brief
+concurrent development-interface/figure checks; it excludes later full replay
+and this independent audit. These are workflow device measurements, not wall-plug
+consumption, isolated per-arm costs or evidence of speedup over a CPU baseline.

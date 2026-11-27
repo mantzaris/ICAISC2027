@@ -1,0 +1,39 @@
+\begin{table}[t]
+\caption{Mean simulated collection use per episode. Later counts requests at epochs 4 or later. E/B/M are energy, bandwidth and emissions in declared model units; they exclude inference, analyst time and physical GPU energy. These are descriptive totals under a common resource envelope, not isolated hardware costs.}
+\label{tab:followup-resources}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Arm & Requests & Later & E & B & M\\
+\midrule
+\multicolumn{6}{l}{\textit{Synthetic: all three report conditions}}\\
+Sensors & 5.13 & 3.13 & 6.87 & 6.00 & 0.87\\
+Lexical & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+EIG & 5.56 & 3.56 & 6.44 & 6.00 & 0.44\\
+Brier & 5.18 & 3.18 & 6.82 & 6.00 & 0.82\\
+Latent IG & 6.00 & 4.00 & 6.00 & 6.00 & 0.00\\
+Contraction & 5.59 & 3.59 & 6.38 & 5.98 & 0.39\\
+Predictive JS & 5.61 & 3.61 & 6.39 & 6.00 & 0.39\\
+IPV & 5.56 & 3.56 & 6.44 & 6.00 & 0.44\\
+Review IPV & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+Review EIG & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+List IPV & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+Pre-mission & 5.13 & 3.13 & 6.87 & 6.00 & 0.87\\
+Ungated & 5.56 & 3.56 & 6.44 & 6.00 & 0.44\\
+\multicolumn{6}{l}{\textit{Native: all eligible cases}}\\
+Sensors & 5.28 & 3.28 & 6.72 & 6.00 & 0.72\\
+Lexical & 5.31 & 3.31 & 6.69 & 6.00 & 0.69\\
+EIG & 5.43 & 3.43 & 6.57 & 6.00 & 0.57\\
+Brier & 5.41 & 3.41 & 6.59 & 6.00 & 0.59\\
+Latent IG & 6.00 & 4.00 & 6.00 & 6.00 & 0.00\\
+Contraction & 5.41 & 3.42 & 6.58 & 6.00 & 0.58\\
+Predictive JS & 5.47 & 3.47 & 6.53 & 6.00 & 0.53\\
+IPV & 5.43 & 3.43 & 6.57 & 6.00 & 0.57\\
+Review IPV & 5.40 & 3.40 & 6.60 & 6.00 & 0.60\\
+Review EIG & 5.40 & 3.40 & 6.60 & 6.00 & 0.60\\
+List IPV & 5.40 & 3.40 & 6.60 & 6.00 & 0.60\\
+Pre-mission & 5.28 & 3.28 & 6.72 & 6.00 & 0.72\\
+Ungated & 5.44 & 3.44 & 6.56 & 6.00 & 0.56\\
+\bottomrule
+\end{tabular}
+\end{table}

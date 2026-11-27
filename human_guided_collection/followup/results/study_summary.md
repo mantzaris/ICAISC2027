@@ -1,4 +1,4 @@
-# Prospective follow-up: complete evaluation, validation in progress
+# Prospective follow-up: completed study and validation
 
 The follow-up strengthens the experimental design and reproducibility of the
 paper, but **does not establish an improvement from the new IPV equation or from
@@ -9,6 +9,8 @@ All five registered runs completed at **2026-11-27 07:57:15 UTC**, totaling
 **28,945 rollouts**. The protocol was committed as `086d73e` before evaluation.
 The original 28-hour deadline remains **2026-11-27 22:13:07 UTC**.
 No coefficient, prompt, cohort or scientific source was changed after freeze.
+All seven postprocessing phases passed by **08:49:16 UTC**, including full replay,
+raw reconstruction, independent audit and fresh entailment execution.
 
 ## What changed
 
@@ -85,11 +87,18 @@ This is not simply the original early-collection problem: native IPV now makes
 881 requests after later reviews. At the selected coefficient, its bonus still
 does not change the native ranking decisions.
 
-The exact-text control gives the same aggregate equation contrast as shared
-Qwen. Thus synthetic report interpretation error does not explain this small
+The exact-text control gives exactly the same paths and terminal forecasts as
+shared Qwen in all 1,536 pairs per arm. Thus synthetic report interpretation error does not explain this small
 equation effect. Graph review improves the misleading-report mean while worsening
 the useful-report mean; its prespecified pooled improvement remains uncertain.
 No additional coefficient was chosen after observing these results.
+
+A post-analysis descriptive audit finds positive native IPV bonuses at 552 of
+1,395 feasible request epochs. Among native feasible candidate cells, 1,944/4,956
+bonuses exceed 1e-12; their conditional median is 4.12e-7 bits and maximum .00474.
+The term is therefore not identically zero, but changes no selected native action
+at the frozen coefficient. Repeated cells/epochs are not independent samples and
+these diagnostics were not used for tuning or additional hypothesis tests.
 
 ## Human interface and verification
 
@@ -105,8 +114,19 @@ tensor-field and 2,827 metadata comparisons across 257 cases, restoring the exac
 evaluated cache afterward. Full replay passed all **28,945 rollouts**, **347,340
 decisions** and **79,514 actor/checker inputs**, with **zero numerical discrepancy**.
 It also checked 129,940 active citations, 8,711 same-path inference identities and
-7,302 common annotation states. The independent audit and device accounting remain
-in progress and will be added before delivery.
+7,302 common annotation states. The independent audit passed the complete cohort
+and all 128 pinned raw files, without resource, chronology, citation or hidden
+model-context violations. Fresh CUDA entailment execution checked all **1,148
+distinct pairs** against **34,671 recorded decisions**. Every acceptance decision
+matched; maximum probability difference was 6.28e-6, below the 1e-4 tolerance.
+
+The evaluation workflow generated **21,420 fresh model responses** and **1,054,394
+output tokens** on one NVIDIA RTX 6000 Ada GPU. Its 98.50-minute telemetry window
+recorded 64.1% mean utilization, 214 W mean device power, 42,769 MiB peak memory
+and .351 kWh over observed intervals, with no gap above 30 seconds. This includes
+initialization and brief concurrent development checks; later replay/audit are
+excluded. It is not wall-plug energy, per-arm attribution or a CPU speedup claim.
+The supplement reports all-arm simulated collection costs separately.
 
 The interface demonstrates functionality. Agent inputs are structured graph or
 list records, not a test of human visual comprehension. The ontology is finite,

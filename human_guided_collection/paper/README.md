@@ -1,14 +1,13 @@
 # ICAISC 2027 manuscript
 
-**Final validation in progress:** the prospective IPV follow-up has completed
-all five runs and 28,945 rollouts under the protocol committed as `086d73e`.
-The revised source presents both stages and all follow-up results. The existing
-delivery bundle remains the first-stage version until full replay, independent
-audit and final manuscript validation finish.
+**Completed and validated:** the prospective IPV follow-up has completed all five
+runs and 28,945 rollouts under the protocol committed as `086d73e`. Full replay,
+independent record/fresh entailment audit, raw reconstruction and workbench checks
+have passed. The revised source presents both stages and all follow-up results.
 
 The anonymous main draft has **13 LNCS pages and four figures**; the named version
-also has **13 pages**, and the current supplement has **30 pages**. Final package
-counts will be recorded after validation. ICAISC prefers around twelve pages,
+also has **13 pages**, and the supplement has **31 pages**. All three compile
+without overfull content or missing references. ICAISC prefers around twelve pages,
 rather than stating a hard maximum.
 
 The follow-up adds a bounded influence-weighted predictive verification equation,

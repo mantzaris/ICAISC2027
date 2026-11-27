@@ -1,0 +1,19 @@
+{
+  "completed_utc": "2026-11-27T08:49:16.937562+00:00",
+  "phases": [
+    "final_analysis",
+    "raw_reconstruction",
+    "full_replay",
+    "independent_audit",
+    "figures_and_tables",
+    "development_networks",
+    "compute_accounting"
+  ],
+  "runs": [
+    "followup_eval_synthetic",
+    "followup_eval_real",
+    "followup_eval_phi_synthetic",
+    "followup_eval_phi_real",
+    "followup_eval_semantic_control"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "analyzed_utc": "2026-11-27T08:49:16.222147+00:00",
+  "evaluation_workflow": {
+    "available": true,
+    "samples": 1173,
+    "window_seconds": 5909.902393341064,
+    "observed_interval_seconds": 5905.874650001526,
+    "gaps_over_30_seconds": 0,
+    "time_weighted_utilization_percent": 64.1246919573643,
+    "time_weighted_memory_mib": 39375.11670566748,
+    "time_weighted_power_watts": 213.99322892735472,
+    "maximum_memory_mib": 42769.0,
+    "maximum_temperature_c": 61.0,
+    "observed_gpu_energy_kwh": 0.35106032944278814
+  },
+  "runs": {
+    "followup_eval_synthetic": {
+      "rollouts": 19968,
+      "completed_utc": "2026-11-27T07:10:46.277017+00:00",
+      "fresh_generations": 13093,
+      "fresh_output_tokens": 594994
+    },
+    "followup_eval_real": {
+      "rollouts": 3341,
+      "completed_utc": "2026-11-27T07:33:46.497609+00:00",
+      "fresh_generations": 3450,
+      "fresh_output_tokens": 158498
+    },
+    "followup_eval_phi_synthetic": {
+      "rollouts": 1536,
+      "completed_utc": "2026-11-27T07:38:26.492690+00:00",
+      "fresh_generations": 2403,
+      "fresh_output_tokens": 122985
+    },
+    "followup_eval_phi_real": {
+      "rollouts": 1028,
+      "completed_utc": "2026-11-27T07:54:33.542206+00:00",
+      "fresh_generations": 2474,
+      "fresh_output_tokens": 177917
+    },
+    "followup_eval_semantic_control": {
+      "rollouts": 3072,
+      "completed_utc": "2026-11-27T07:57:11.498446+00:00",
+      "fresh_generations": 0,
+      "fresh_output_tokens": 0
+    }
+  },
+  "rollouts": 28945,
+  "fresh_generations": 21420,
+  "fresh_output_tokens": 1054394,
+  "scope": "Dedicated monitor from queue launch through evaluation completion, including initialization, annotation generation, numerical control, intervening summary scans and concurrent development-interface/figure checks. Full replay is later. Device energy is not wall-plug consumption or isolated per-arm cost. No CPU/GPU speedup is measured; saved generations may be reused."
+}

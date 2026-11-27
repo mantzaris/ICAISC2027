@@ -1,0 +1,480 @@
+{
+  "completed_utc": "2026-11-27T08:49:06.259357+00:00",
+  "protocol_sha256": "3972ea94483d00b48a948e5ab575e252b8b4264c642d451e81cc0d9e78ef249d",
+  "runs": {
+    "followup_eval_synthetic": {
+      "decisions": 239616,
+      "observation_checks": 680614,
+      "citation_checks": 90064,
+      "model_contexts": 52895,
+      "rollouts": 19968,
+      "maximum_brier_error": 0.0,
+      "pass_": true
+    },
+    "followup_eval_real": {
+      "decisions": 40092,
+      "observation_checks": 115673,
+      "model_contexts": 15911,
+      "rollouts": 3341,
+      "citation_checks": 14912,
+      "maximum_brier_error": 0.0,
+      "pass_": true
+    },
+    "followup_eval_phi_synthetic": {
+      "decisions": 18432,
+      "observation_checks": 51687,
+      "citation_checks": 6568,
+      "model_contexts": 5738,
+      "rollouts": 1536,
+      "maximum_brier_error": 0.0,
+      "pass_": true
+    },
+    "followup_eval_phi_real": {
+      "decisions": 12336,
+      "observation_checks": 35295,
+      "model_contexts": 4970,
+      "rollouts": 1028,
+      "citation_checks": 2012,
+      "maximum_brier_error": 0.0,
+      "pass_": true
+    },
+    "followup_eval_semantic_control": {
+      "decisions": 36864,
+      "observation_checks": 105722,
+      "rollouts": 3072,
+      "citation_checks": 16384,
+      "maximum_brier_error": 0.0,
+      "pass_": true
+    }
+  },
+  "rollouts": 28945,
+  "decisions": 347340,
+  "raw_files": 128,
+  "unique_nli_pairs": 1148,
+  "nli_records": 34671,
+  "nli_decision_checks": 34671,
+  "maximum_nli_probability_error": 6.2823474319961825e-06,
+  "nli_probability_tolerance": 0.0001,
+  "resource_summaries": {
+    "followup_eval_synthetic": {
+      "sensor_eig": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.873046875,
+          6.0,
+          0.873046875
+        ],
+        "mean_requests": 5.126953125,
+        "mean_post_review_requests": 3.126953125
+      },
+      "rules_eig": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.469401041666666,
+          6.0,
+          0.46940104166666663
+        ],
+        "mean_requests": 5.530598958333333,
+        "mean_post_review_requests": 3.530598958333333
+      },
+      "auto_eig": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.444661458333333,
+          6.0,
+          0.4446614583333333
+        ],
+        "mean_requests": 5.555338541666666,
+        "mean_post_review_requests": 3.5553385416666665
+      },
+      "auto_brier": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.819010416666666,
+          6.0,
+          0.8190104166666666
+        ],
+        "mean_requests": 5.180989583333333,
+        "mean_post_review_requests": 3.180989583333333
+      },
+      "auto_latent": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.0,
+          6.0,
+          0.0
+        ],
+        "mean_requests": 6.0,
+        "mean_post_review_requests": 4.0
+      },
+      "auto_contraction": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.376302083333333,
+          5.983072916666666,
+          0.39322916666666663
+        ],
+        "mean_requests": 5.58984375,
+        "mean_post_review_requests": 3.58984375
+      },
+      "auto_committee": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.387369791666666,
+          6.0,
+          0.38736979166666663
+        ],
+        "mean_requests": 5.612630208333333,
+        "mean_post_review_requests": 3.612630208333333
+      },
+      "auto_ipv": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.444661458333333,
+          6.0,
+          0.4446614583333333
+        ],
+        "mean_requests": 5.555338541666666,
+        "mean_post_review_requests": 3.5553385416666665
+      },
+      "review_ipv": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.472005208333333,
+          6.0,
+          0.4720052083333333
+        ],
+        "mean_requests": 5.527994791666666,
+        "mean_post_review_requests": 3.5279947916666665
+      },
+      "review_eig": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.472005208333333,
+          6.0,
+          0.4720052083333333
+        ],
+        "mean_requests": 5.527994791666666,
+        "mean_post_review_requests": 3.5279947916666665
+      },
+      "review_list_ipv": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.468098958333333,
+          6.0,
+          0.4680989583333333
+        ],
+        "mean_requests": 5.531901041666666,
+        "mean_post_review_requests": 3.5319010416666665
+      },
+      "premission_ipv": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.873046875,
+          6.0,
+          0.873046875
+        ],
+        "mean_requests": 5.126953125,
+        "mean_post_review_requests": 3.126953125
+      },
+      "ungated_ipv": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.444661458333333,
+          6.0,
+          0.4446614583333333
+        ],
+        "mean_requests": 5.555338541666666,
+        "mean_post_review_requests": 3.5553385416666665
+      }
+    },
+    "followup_eval_real": {
+      "sensor_eig": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.715953307392996,
+          6.0,
+          0.7159533073929961
+        ],
+        "mean_requests": 5.284046692607004,
+        "mean_post_review_requests": 3.2840466926070038
+      },
+      "rules_eig": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.692607003891051,
+          6.0,
+          0.6926070038910506
+        ],
+        "mean_requests": 5.307392996108949,
+        "mean_post_review_requests": 3.3073929961089497
+      },
+      "auto_eig": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.571984435797665,
+          6.0,
+          0.5719844357976653
+        ],
+        "mean_requests": 5.428015564202335,
+        "mean_post_review_requests": 3.428015564202335
+      },
+      "auto_brier": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.591439688715953,
+          6.0,
+          0.5914396887159533
+        ],
+        "mean_requests": 5.408560311284047,
+        "mean_post_review_requests": 3.4085603112840466
+      },
+      "auto_latent": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.0,
+          6.0,
+          0.0
+        ],
+        "mean_requests": 6.0,
+        "mean_post_review_requests": 4.0
+      },
+      "auto_contraction": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.57976653696498,
+          5.996108949416342,
+          0.5836575875486382
+        ],
+        "mean_requests": 5.412451361867705,
+        "mean_post_review_requests": 3.4163424124513617
+      },
+      "auto_committee": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.533073929961089,
+          6.0,
+          0.5330739299610895
+        ],
+        "mean_requests": 5.466926070038911,
+        "mean_post_review_requests": 3.4669260700389106
+      },
+      "auto_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.571984435797665,
+          6.0,
+          0.5719844357976653
+        ],
+        "mean_requests": 5.428015564202335,
+        "mean_post_review_requests": 3.428015564202335
+      },
+      "review_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.599221789883268,
+          6.0,
+          0.5992217898832685
+        ],
+        "mean_requests": 5.400778210116732,
+        "mean_post_review_requests": 3.4007782101167314
+      },
+      "review_eig": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.599221789883268,
+          6.0,
+          0.5992217898832685
+        ],
+        "mean_requests": 5.400778210116732,
+        "mean_post_review_requests": 3.4007782101167314
+      },
+      "review_list_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.603112840466927,
+          6.0,
+          0.603112840466926
+        ],
+        "mean_requests": 5.396887159533074,
+        "mean_post_review_requests": 3.396887159533074
+      },
+      "premission_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.719844357976654,
+          6.0,
+          0.7198443579766537
+        ],
+        "mean_requests": 5.280155642023346,
+        "mean_post_review_requests": 3.280155642023346
+      },
+      "ungated_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.556420233463035,
+          6.0,
+          0.556420233463035
+        ],
+        "mean_requests": 5.443579766536965,
+        "mean_post_review_requests": 3.443579766536965
+      }
+    },
+    "followup_eval_phi_synthetic": {
+      "auto_eig": {
+        "episodes": 384,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.596354166666666,
+          6.0,
+          0.5963541666666666
+        ],
+        "mean_requests": 5.403645833333333,
+        "mean_post_review_requests": 3.403645833333333
+      },
+      "auto_ipv": {
+        "episodes": 384,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.596354166666666,
+          6.0,
+          0.5963541666666666
+        ],
+        "mean_requests": 5.403645833333333,
+        "mean_post_review_requests": 3.403645833333333
+      },
+      "review_ipv": {
+        "episodes": 384,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.635416666666666,
+          6.0,
+          0.6354166666666666
+        ],
+        "mean_requests": 5.364583333333333,
+        "mean_post_review_requests": 3.364583333333333
+      },
+      "ungated_ipv": {
+        "episodes": 384,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.466145833333333,
+          6.0,
+          0.4661458333333333
+        ],
+        "mean_requests": 5.533854166666666,
+        "mean_post_review_requests": 3.5338541666666665
+      }
+    },
+    "followup_eval_phi_real": {
+      "auto_eig": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.692607003891051,
+          6.0,
+          0.6926070038910506
+        ],
+        "mean_requests": 5.307392996108949,
+        "mean_post_review_requests": 3.3073929961089497
+      },
+      "auto_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.692607003891051,
+          6.0,
+          0.6926070038910506
+        ],
+        "mean_requests": 5.307392996108949,
+        "mean_post_review_requests": 3.3073929961089497
+      },
+      "review_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.708171206225681,
+          6.0,
+          0.708171206225681
+        ],
+        "mean_requests": 5.291828793774319,
+        "mean_post_review_requests": 3.291828793774319
+      },
+      "ungated_ipv": {
+        "episodes": 257,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.634241245136187,
+          6.0,
+          0.6342412451361867
+        ],
+        "mean_requests": 5.365758754863814,
+        "mean_post_review_requests": 3.3657587548638133
+      }
+    },
+    "followup_eval_semantic_control": {
+      "gold_eig": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.444661458333333,
+          6.0,
+          0.4446614583333333
+        ],
+        "mean_requests": 5.555338541666666,
+        "mean_post_review_requests": 3.5553385416666665
+      },
+      "gold_ipv": {
+        "episodes": 1536,
+        "mean_spent_energy_bandwidth_emissions": [
+          6.444661458333333,
+          6.0,
+          0.4446614583333333
+        ],
+        "mean_requests": 5.555338541666666,
+        "mean_post_review_requests": 3.5553385416666665
+      }
+    }
+  },
+  "exact_text_identity": {
+    "auto_eig": {
+      "cases": 1536,
+      "control": "gold_eig",
+      "maximum_forecast_difference": 0.0,
+      "differing_forecasts": 0,
+      "differing_paths": 0
+    },
+    "auto_ipv": {
+      "cases": 1536,
+      "control": "gold_ipv",
+      "maximum_forecast_difference": 0.0,
+      "differing_forecasts": 0,
+      "differing_paths": 0
+    }
+  },
+  "score_diagnostics": {
+    "followup_eval_synthetic": {
+      "feasible_request_epochs": 8533,
+      "epochs_with_active_claim": 3860,
+      "epochs_with_bonus_above_tolerance": 3583,
+      "method": "auto_ipv",
+      "numerical_tolerance": 1e-12,
+      "feasible_candidate_cells": 30207,
+      "cells_with_bonus_above_tolerance": 12368,
+      "maximum_bonus": 0.04375350797570437,
+      "positive_bonus_quantiles_25_50_75": [
+        8.254389289023686e-06,
+        5.047639407615811e-05,
+        0.00032215774128611035
+      ]
+    },
+    "followup_eval_real": {
+      "feasible_request_epochs": 1395,
+      "epochs_with_active_claim": 552,
+      "epochs_with_bonus_above_tolerance": 552,
+      "method": "auto_ipv",
+      "numerical_tolerance": 1e-12,
+      "feasible_candidate_cells": 4956,
+      "cells_with_bonus_above_tolerance": 1944,
+      "maximum_bonus": 0.0047403012497927695,
+      "positive_bonus_quantiles_25_50_75": [
+        4.571651164117416e-08,
+        4.121740484147928e-07,
+        3.1964178650082276e-06
+      ]
+    }
+  },
+  "diagnostic_scope": "Resource means, cross-control identity and bonus magnitudes are post-analysis descriptive checks, not additional inferential tests or tuning criteria. Candidate cells/epochs are repeated within cases.",
+  "pass": true
+}

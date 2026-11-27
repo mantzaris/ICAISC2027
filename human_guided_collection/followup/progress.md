@@ -261,3 +261,25 @@ both remain `930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef`.
 Added all-arm simulated collection-resource reporting to the final renderer and
 publication input/output hash checks to packaging. These report existing traces
 and do not modify frozen predictions, sampling or inferential comparisons.
+
+## F15 — November 27, 2026, 08:52 UTC
+
+All seven postprocessing phases passed by 08:49:16 UTC. The independent audit
+verified the entire 28,945-rollout/347,340-decision cohort and all 128 pinned raw
+files. Fresh CUDA entailment execution checked 1,148 unique pairs against 34,671
+recorded decisions: all acceptance decisions agree, with maximum probability
+difference 6.28e-6 below the 1e-4 tolerance. No resource, chronology, citation,
+hidden-context or human-demo contamination violation was found.
+
+The exact-text control matches every shared-Qwen path and terminal forecast in
+all 1,536 pairs per arm. The descriptive score audit finds a positive native IPV
+bonus at 552 feasible request epochs, but no changed action at the frozen
+coefficient. The manuscript reports these mechanisms and preserves the negative
+primary equation result. All-arm collection costs and measured GPU workflow
+accounting are now included separately.
+
+The final main builds have 13 anonymous and 13 named pages with four figures;
+the supplement has 31 pages. There are no overflow or missing-reference warnings.
+The publication hash checks and all follow-up package prerequisites pass. The
+Pod reports no active GPU compute process. PDF/source packaging, named-source
+rebuild and the separate archive transfer/verification are the remaining tasks.

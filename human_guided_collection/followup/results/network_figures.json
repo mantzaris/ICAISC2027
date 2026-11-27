@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-27T06:36:57.822130+00:00",
+  "generated_utc": "2026-11-27T08:49:11.490038+00:00",
   "selection": "First lexicographic selected-IPV development identifier; useful reports for synthetic. Selection never uses outcome or loss.",
   "figures": {
     "synthetic": {
@@ -31,7 +31,7 @@
         "interaction": "automatic"
       },
       "artifacts": {
-        "figures/network_followup_synthetic.pdf": "cb364d13e8d2e1edc576241c55635c39d37b81eb1acc1f8b7aff8f7c807721e7",
+        "figures/network_followup_synthetic.pdf": "b8e78432ac29bd790b3a46ec479dcfec3e25d0684a3babe4a97991a01d5c64fc",
         "figures/network_followup_synthetic.gexf": "bb11f70241c878ccc2ade1d8ec9cb9fd4f0675a84e52f3b8d2d86939dbcab973",
         "followup/results/network_synthetic.json": "3d9516f2df594875ffa28c0acfa82f79f20e21b3c92e9863bd9723a0fbd617d3"
       }
@@ -64,7 +64,7 @@
         "interaction": "automatic"
       },
       "artifacts": {
-        "figures/network_followup_native.pdf": "0c4990783ff532ef96b3f377369a067203fea9a59a3976edaac1ad28854a71d2",
+        "figures/network_followup_native.pdf": "300019a99f074df480b98102bce29be1c1884c658e39e432a07cfdaa7b3d2e99",
         "figures/network_followup_native.gexf": "7834d7a6c4b7560910df7dd27324416f7963be5a1dcc7d42316069395fbfcf91",
         "followup/results/network_native.json": "ed52c4f2ca02592110ab48da410771f4bd18b6eca52137b005f28742c4555311"
       }
