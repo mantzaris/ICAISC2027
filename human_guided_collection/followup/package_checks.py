@@ -16,6 +16,12 @@ def completed_followup_evidence():
         if not path.exists(): raise ValueError("Follow-up is incomplete: " + name)
         values[name] = json.loads(path.read_text())
     protocol = values["protocol.json"]; expected = set(protocol["runs"])
+    original_bytes = (ROOT / "protocol.json").read_bytes()
+    if hashlib.sha256(original_bytes).hexdigest() != protocol["original_protocol_sha256"]:
+        raise ValueError("Referenced first-stage protocol changed")
+    for name, checksum in json.loads(original_bytes)["analysis_hashes"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != checksum:
+            raise ValueError("Transitive statistical helper changed: " + name)
     signature = hashlib.sha256(json.dumps(protocol, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
     for name in ("queue_complete.json", "postprocess_complete.json", "results/record_audit.json"):
         if set(values[name]["runs"]) != expected: raise ValueError("Incomplete follow-up coverage: " + name)

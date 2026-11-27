@@ -21,6 +21,13 @@ def hidden_keys(value):
 
 def audit():
     protocol = json.loads((ROOT / "followup/protocol.json").read_text())
+    original_bytes = (ROOT / "protocol.json").read_bytes()
+    if digest(original_bytes) != protocol["original_protocol_sha256"]:
+        raise AssertionError("Referenced first-stage protocol changed")
+    # The shared statistical helper is transitively pinned by that protocol.
+    for name, expected in json.loads(original_bytes)["analysis_hashes"].items():
+        if digest((ROOT / name).read_bytes()) != expected:
+            raise AssertionError("Original statistical helper changed: " + name)
     for name, expected in {**protocol["source_hashes"], **protocol["resource_hashes"], **protocol["raw_sources"]}.items():
         if digest((ROOT / name).read_bytes()) != expected: raise AssertionError("Frozen bytes changed: " + name)
     costs = tensor([[1, 1, 0], [1, 1, 0], [1, 1, 0], [3, 2, 1]])
