@@ -19,6 +19,7 @@ def main():
         ["analysis/telemetry.py"],
         ["analysis/manuscript_tables.py"],
         ["analysis/figures.py"],
+        ["analysis/network_figures.py"],
         ["runtime/replay_queue.py"],
         ["analysis/report.py"],
     ]

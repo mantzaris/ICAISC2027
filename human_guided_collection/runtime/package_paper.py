@@ -3,8 +3,10 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +59,23 @@ def completed_evidence():
 
 def main():
     evidence = completed_evidence()
+    networks = json.loads((ROOT / "results/network_figures.json").read_text())
+    network_counts = {}
+    for domain in ("synthetic", "native"):
+        item = networks["figures"][domain]
+        graph = json.loads((ROOT / "results" / ("network_" + domain + ".json")).read_text())
+        xml = ET.parse(ROOT / "figures" / ("network_" + domain + ".gexf"))
+        ns = {"g": "http://www.gexf.net/1.2draft"}
+        count = len(graph["nodes"])
+        if (count <= 20 or count != item["node_count"]
+                or len({n["id"] for n in graph["nodes"]}) != count
+                or len(xml.findall(".//g:node", ns)) != count
+                or len(xml.findall(".//g:edge", ns)) != len(graph["edges"])):
+            raise ValueError("Network diagram does not meet its node-count/export contract: " + domain)
+        for filename, checksum in item["artifacts"].items():
+            if digest(ROOT / filename) != checksum:
+                raise ValueError("Network artifact changed: " + filename)
+        network_counts[domain] = count
     paper = ROOT / "paper"
     subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
     for filename in ("main.pdf", "supplement.pdf"):
@@ -68,6 +87,10 @@ def main():
                             "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu", "james.korris@cretecinc.com"):
             if identifying in text:
                 raise ValueError(filename + " contains author-identifying text: " + identifying)
+        if filename == "main.pdf":
+            figure_numbers = sorted(set(int(n) for n in re.findall(r"(?m)^Fig\.\s+(\d+)\.", text)))
+            if len(figure_numbers) < 4:
+                raise ValueError("The main paper must contain at least four figure captions")
     named = subprocess.check_output(["pdftotext", str(paper / "named.pdf"), "-"], text=True)
     for required in ("Alexander V. Mantzaris", "Haley Stinebrickner", "James H. Korris",
                      "Creative Technologies Inc.", "james.korris@cretecinc.com",
@@ -104,6 +127,7 @@ def main():
     manifest = {"packaged_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "completed_evidence": evidence,
+                "main_figure_numbers": figure_numbers, "network_node_counts": network_counts,
                 "local_directory": str(output), "files": files,
                 "submission_performed": False, "push_performed": False}
     (ROOT / "runtime/paper_package.json").write_text(json.dumps(manifest, indent=2) + "\n")

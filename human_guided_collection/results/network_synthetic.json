@@ -1,0 +1,1100 @@
+{
+  "nodes": [
+    {
+      "id": "s0:0",
+      "source": 0,
+      "value": 0,
+      "x": -4.24157203614626,
+      "y": 0.3692120077449747,
+      "kind": "observation",
+      "label": "event A=0"
+    },
+    {
+      "id": "s2:0",
+      "source": 2,
+      "value": 0,
+      "x": -3.2867452746090735,
+      "y": 1.13055902044427,
+      "kind": "observation",
+      "label": "event C=0"
+    },
+    {
+      "id": "s3:0",
+      "source": 3,
+      "value": 0,
+      "x": -4.304961492223167,
+      "y": 1.4196137780938876,
+      "kind": "observation",
+      "label": "event D=0"
+    },
+    {
+      "id": "source:0",
+      "kind": "source",
+      "label": "Source A",
+      "source": 0,
+      "x": -0.87872332751039,
+      "y": -0.5598279250226531,
+      "description": "A fast indicator"
+    },
+    {
+      "id": "source:1",
+      "kind": "source",
+      "label": "Source B",
+      "source": 1,
+      "x": -1.6988399659195725,
+      "y": 1.8672566167061746,
+      "description": "B medium indicator"
+    },
+    {
+      "id": "source:2",
+      "kind": "source",
+      "label": "Source C",
+      "source": 2,
+      "x": 0.1821368713270255,
+      "y": 0.6359018022709414,
+      "description": "C slow indicator"
+    },
+    {
+      "id": "source:3",
+      "kind": "source",
+      "label": "Source D",
+      "source": 3,
+      "x": -0.9254766821056762,
+      "y": 0.3638011024063281,
+      "description": "D independent check"
+    },
+    {
+      "id": "report:r0",
+      "kind": "report",
+      "label": "r0\narr 0",
+      "report_id": "r0",
+      "group": "protocol",
+      "expires": 12,
+      "x": -1.9346842637514838,
+      "y": 3.7956398083312544,
+      "document_sha256": "67adb80fbf4abee04ca750c2799c5f513c0c3d690c15a74fce27e22daa516c1e",
+      "arrival": 0
+    },
+    {
+      "id": "report:r1",
+      "kind": "report",
+      "label": "r1\narr 3",
+      "report_id": "r1",
+      "group": "operations",
+      "expires": 10,
+      "x": -0.8161963868029374,
+      "y": 3.082416932918916,
+      "document_sha256": "673f397c831be27a03fd8656c94f9a5c48d6d9124a0a335d6f8c14325df001b9",
+      "arrival": 3
+    },
+    {
+      "id": "report:r2",
+      "kind": "report",
+      "label": "r2\narr 7",
+      "report_id": "r2",
+      "group": "operations",
+      "expires": 10,
+      "x": -2.718640909966565,
+      "y": 2.6597602201832395,
+      "document_sha256": "981b1f0bf0c963ad5a51d4f432f6d8b82ed9c4e92f5a6f816fa17f0eef70b3a8",
+      "arrival": 7
+    },
+    {
+      "id": "claim:operations",
+      "kind": "annotation",
+      "label": "change\nc=0.70",
+      "quote": "a genuine change in the monitored process is plausible around epoch 4",
+      "confidence": 0.7,
+      "group": "operations",
+      "x": 0.9451118970410733,
+      "y": 2.236398529748497
+    },
+    {
+      "id": "claim:protocol",
+      "kind": "annotation",
+      "label": "nominal\nc=0.60",
+      "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+      "confidence": 0.6,
+      "group": "protocol",
+      "x": 0.471651327725312,
+      "y": 3.0202733493562604
+    },
+    {
+      "id": "action:0",
+      "kind": "action",
+      "label": "Collect A \u00d7\nS=0.114",
+      "action": 0,
+      "score": 0.1135063849186356,
+      "feasible": false,
+      "x": 3.4294204279392404,
+      "y": 2.1920081508795057
+    },
+    {
+      "id": "action:1",
+      "kind": "action",
+      "label": "Collect B \u00d7\nS=0.150",
+      "action": 1,
+      "score": 0.15031544005686462,
+      "feasible": false,
+      "x": 3.4876611964554747,
+      "y": 1.0482344374536823
+    },
+    {
+      "id": "action:2",
+      "kind": "action",
+      "label": "Collect C \u00d7\nS=0.262",
+      "action": 2,
+      "score": 0.2618609741068275,
+      "feasible": false,
+      "x": 3.6557873319811764,
+      "y": -0.12979630778368462
+    },
+    {
+      "id": "action:3",
+      "kind": "action",
+      "label": "Collect D \u00d7\nS=0.342",
+      "action": 3,
+      "score": 0.3417560324505891,
+      "feasible": false,
+      "x": 3.6614933832752707,
+      "y": -1.2399255050169802
+    },
+    {
+      "id": "group:operations",
+      "kind": "provenance",
+      "label": "G1",
+      "group": "operations",
+      "x": -0.11543043425290693,
+      "y": 3.6529541835476507
+    },
+    {
+      "id": "group:protocol",
+      "kind": "provenance",
+      "label": "G2",
+      "group": "protocol",
+      "x": -0.6355577706079683,
+      "y": 4.560322066656317
+    },
+    {
+      "id": "decision:0",
+      "kind": "decision",
+      "label": "d0:A",
+      "epoch": 0,
+      "action": 0,
+      "x": -3.8261739255404583,
+      "y": -3.27570467399691
+    },
+    {
+      "id": "review:0",
+      "kind": "review",
+      "label": "u0\nnominal",
+      "epoch": 0,
+      "accepted": true,
+      "reason": "knowledge_updated",
+      "proposed_predicate": "nominal",
+      "quote": "A message about possible maintenance is a claim to assess, not a direct observation of the process.",
+      "x": -0.5295226658073674,
+      "y": 0.9878688976672146
+    },
+    {
+      "id": "decision:1",
+      "kind": "decision",
+      "label": "d1:A",
+      "epoch": 1,
+      "action": 0,
+      "x": -3.0287688600835168,
+      "y": -3.634705490158966
+    },
+    {
+      "id": "decision:2",
+      "kind": "decision",
+      "label": "d2:A",
+      "epoch": 2,
+      "action": 0,
+      "x": -2.168279786886885,
+      "y": -3.6494846554342923
+    },
+    {
+      "id": "decision:3",
+      "kind": "decision",
+      "label": "d3:A",
+      "epoch": 3,
+      "action": 0,
+      "x": -1.2585540738440766,
+      "y": -3.3288158617627475
+    },
+    {
+      "id": "review:3",
+      "kind": "review",
+      "label": "u3\nchange",
+      "epoch": 3,
+      "accepted": true,
+      "reason": "knowledge_updated",
+      "proposed_predicate": "world_change",
+      "quote": "a genuine change in the monitored process is plausible around epoch 4",
+      "x": 0.46672126832856026,
+      "y": 1.71960407437935
+    },
+    {
+      "id": "decision:4",
+      "kind": "decision",
+      "label": "d4:A",
+      "epoch": 4,
+      "action": 0,
+      "x": -0.48804782199968766,
+      "y": -3.7260735204306283
+    },
+    {
+      "id": "decision:5",
+      "kind": "decision",
+      "label": "d5:C",
+      "epoch": 5,
+      "action": 2,
+      "x": 0.37357244532305733,
+      "y": -3.3931641174142935
+    },
+    {
+      "id": "decision:6",
+      "kind": "decision",
+      "label": "d6:D",
+      "epoch": 6,
+      "action": 3,
+      "x": 1.1518031324162152,
+      "y": -2.9911489017525543
+    },
+    {
+      "id": "review:6",
+      "kind": "review",
+      "label": "u6\nchange",
+      "epoch": 6,
+      "accepted": true,
+      "reason": "knowledge_updated",
+      "proposed_predicate": "world_change",
+      "quote": "a genuine change in the monitored process is plausible around epoch 4",
+      "x": 1.1369763300777151,
+      "y": 0.5635458324939472
+    },
+    {
+      "id": "decision:7",
+      "kind": "decision",
+      "label": "d7:A",
+      "epoch": 7,
+      "action": 0,
+      "x": 1.9659693305617536,
+      "y": -3.581792347621022
+    },
+    {
+      "id": "decision:8",
+      "kind": "decision",
+      "label": "d8:wait",
+      "epoch": 8,
+      "action": -1,
+      "x": 2.7925966689590376,
+      "y": -3.4368440146343735
+    },
+    {
+      "id": "decision:9",
+      "kind": "decision",
+      "label": "d9:wait",
+      "epoch": 9,
+      "action": -1,
+      "x": 3.8093505161989407,
+      "y": -3.338816004316103
+    },
+    {
+      "id": "review:9",
+      "kind": "review",
+      "label": "u9\nchange",
+      "epoch": 9,
+      "accepted": true,
+      "reason": "knowledge_updated",
+      "proposed_predicate": "world_change",
+      "quote": "a genuine change in the monitored process is plausible around epoch 4",
+      "x": -0.5218097750969368,
+      "y": 1.632143220887629
+    },
+    {
+      "id": "belief",
+      "kind": "belief",
+      "label": "Belief\np=0.129",
+      "probability": 0.12934819024826,
+      "x": 0.8243316164457107,
+      "y": -0.5417994328495931
+    },
+    {
+      "id": "packet:A:0",
+      "kind": "packet",
+      "label": "A:0=1",
+      "source": 0,
+      "acquired": 0,
+      "arrival": 1,
+      "value": 1,
+      "x": -1.7968095086299902,
+      "y": -1.8536498347923123
+    },
+    {
+      "id": "packet:A:1",
+      "kind": "packet",
+      "label": "A:1=0",
+      "source": 0,
+      "acquired": 1,
+      "arrival": 2,
+      "value": 0,
+      "x": -3.020448882844117,
+      "y": -1.087650909160002
+    },
+    {
+      "id": "packet:A:2",
+      "kind": "packet",
+      "label": "A:2=1",
+      "source": 0,
+      "acquired": 2,
+      "arrival": 3,
+      "value": 1,
+      "x": -3.1358014217393353,
+      "y": -0.33045788882177785
+    },
+    {
+      "id": "packet:A:3",
+      "kind": "packet",
+      "label": "A:3=0",
+      "source": 0,
+      "acquired": 3,
+      "arrival": 4,
+      "value": 0,
+      "x": -2.828816083525015,
+      "y": -1.8461006434517875
+    },
+    {
+      "id": "packet:A:4",
+      "kind": "packet",
+      "label": "A:4=0",
+      "source": 0,
+      "acquired": 4,
+      "arrival": 5,
+      "value": 0,
+      "x": -2.440896652224878,
+      "y": -0.553258666241035
+    },
+    {
+      "id": "packet:C:4",
+      "kind": "packet",
+      "label": "C:4=0",
+      "source": 2,
+      "acquired": 4,
+      "arrival": 6,
+      "value": 0,
+      "x": -1.6709196668107515,
+      "y": -0.17103001172489682
+    },
+    {
+      "id": "packet:D:6",
+      "kind": "packet",
+      "label": "D:6=0",
+      "source": 3,
+      "acquired": 6,
+      "arrival": 8,
+      "value": 0,
+      "x": -1.8686473889861859,
+      "y": -0.9579429837819908
+    },
+    {
+      "id": "packet:A:7",
+      "kind": "packet",
+      "label": "A:7=0",
+      "source": 0,
+      "acquired": 7,
+      "arrival": 8,
+      "value": 0,
+      "x": -0.5673754652779359,
+      "y": -1.0674329290777955
+    },
+    {
+      "id": "resource:E",
+      "kind": "resource",
+      "label": "E=2",
+      "remaining_before_decision": 2.0,
+      "x": 4.747466696433809,
+      "y": 2.205285277345378
+    },
+    {
+      "id": "resource:B",
+      "kind": "resource",
+      "label": "B=0",
+      "remaining_before_decision": 0.0,
+      "x": 4.901161330075496,
+      "y": 0.7021729847983691
+    },
+    {
+      "id": "resource:M",
+      "kind": "resource",
+      "label": "M=1",
+      "remaining_before_decision": 1.0,
+      "x": 5.184202249524542,
+      "y": -1.1205119715035146
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0:0",
+      "target": "s2:0",
+      "type": "observed",
+      "weight": 1.0
+    },
+    {
+      "source": "s0:0",
+      "target": "s3:0",
+      "type": "observed",
+      "weight": 3.0
+    },
+    {
+      "source": "s2:0",
+      "target": "s3:0",
+      "type": "observed",
+      "weight": 1.0
+    },
+    {
+      "source": "s0:0",
+      "target": "s2:0",
+      "type": "two_step",
+      "weight": 3.0
+    },
+    {
+      "source": "s0:0",
+      "target": "s3:0",
+      "type": "two_step",
+      "weight": 1.0
+    },
+    {
+      "source": "s2:0",
+      "target": "s3:0",
+      "type": "two_step",
+      "weight": 3.0
+    },
+    {
+      "source": "source:0",
+      "target": "s0:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "source:2",
+      "target": "s2:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "source:3",
+      "target": "s3:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "claim:operations",
+      "type": "cites",
+      "weight": 1.0
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:0",
+      "type": "proposed_effect",
+      "weight": 0.7
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:1",
+      "type": "proposed_effect",
+      "weight": 0.7
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:2",
+      "type": "proposed_effect",
+      "weight": 0.7
+    },
+    {
+      "source": "claim:operations",
+      "target": "source:3",
+      "type": "proposed_effect",
+      "weight": 0.7
+    },
+    {
+      "source": "report:r0",
+      "target": "claim:protocol",
+      "type": "cites",
+      "weight": 1.0
+    },
+    {
+      "source": "claim:protocol",
+      "target": "source:0",
+      "type": "proposed_effect",
+      "weight": 0.6
+    },
+    {
+      "source": "claim:protocol",
+      "target": "source:1",
+      "type": "proposed_effect",
+      "weight": 0.6
+    },
+    {
+      "source": "claim:protocol",
+      "target": "source:2",
+      "type": "proposed_effect",
+      "weight": 0.6
+    },
+    {
+      "source": "claim:protocol",
+      "target": "source:3",
+      "type": "proposed_effect",
+      "weight": 0.6
+    },
+    {
+      "source": "action:0",
+      "target": "source:0",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:1",
+      "target": "source:1",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:2",
+      "target": "source:2",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "action:3",
+      "target": "source:3",
+      "type": "collects",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r0",
+      "target": "group:protocol",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "group:operations",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r2",
+      "target": "group:operations",
+      "type": "provider",
+      "weight": 1.0
+    },
+    {
+      "source": "group:protocol",
+      "target": "claim:protocol",
+      "type": "current_claim",
+      "weight": 1.0
+    },
+    {
+      "source": "group:operations",
+      "target": "claim:operations",
+      "type": "current_claim",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "review:0",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r0",
+      "target": "review:0",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "review:0",
+      "target": "claim:protocol",
+      "type": "revises",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "decision:1",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:1",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:1",
+      "target": "decision:2",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "decision:3",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:3",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:3",
+      "target": "review:3",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "review:3",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:3",
+      "target": "decision:4",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "decision:5",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:5",
+      "target": "source:2",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:5",
+      "target": "decision:6",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "source:3",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "review:6",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "review:6",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "decision:7",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:7",
+      "target": "source:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:7",
+      "target": "decision:8",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:8",
+      "target": "decision:9",
+      "type": "next",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:9",
+      "target": "review:9",
+      "type": "reviewed",
+      "weight": 1.0
+    },
+    {
+      "source": "report:r1",
+      "target": "review:9",
+      "type": "proposal_citation",
+      "weight": 1.0
+    },
+    {
+      "source": "review:9",
+      "target": "claim:operations",
+      "type": "revises",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:A:0",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:0",
+      "target": "packet:A:0",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:0",
+      "target": "decision:1",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:0",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:A:1",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:1",
+      "target": "packet:A:1",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:1",
+      "target": "decision:2",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:1",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:1",
+      "target": "s0:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:A:2",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:2",
+      "target": "packet:A:2",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:2",
+      "target": "decision:3",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:2",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:A:3",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:3",
+      "target": "packet:A:3",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:3",
+      "target": "decision:4",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:3",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:3",
+      "target": "s0:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:A:4",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:4",
+      "target": "packet:A:4",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:4",
+      "target": "decision:5",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:4",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:4",
+      "target": "s0:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:2",
+      "target": "packet:C:4",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:5",
+      "target": "packet:C:4",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:C:4",
+      "target": "decision:6",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:C:4",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:C:4",
+      "target": "s2:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:3",
+      "target": "packet:D:6",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:6",
+      "target": "packet:D:6",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:D:6",
+      "target": "decision:8",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:D:6",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:D:6",
+      "target": "s3:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "source:0",
+      "target": "packet:A:7",
+      "type": "measures",
+      "weight": 1.0
+    },
+    {
+      "source": "decision:7",
+      "target": "packet:A:7",
+      "type": "requested",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:7",
+      "target": "decision:8",
+      "type": "returned",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:7",
+      "target": "belief",
+      "type": "evidence",
+      "weight": 1.0
+    },
+    {
+      "source": "packet:A:7",
+      "target": "s0:0",
+      "type": "label",
+      "weight": 1.0
+    },
+    {
+      "source": "claim:protocol",
+      "target": "belief",
+      "type": "updates",
+      "weight": 1.0
+    },
+    {
+      "source": "claim:operations",
+      "target": "belief",
+      "type": "updates",
+      "weight": 1.0
+    },
+    {
+      "source": "belief",
+      "target": "action:0",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:0",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "action:0",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:1",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:1",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 2
+    },
+    {
+      "source": "action:1",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 1
+    },
+    {
+      "source": "belief",
+      "target": "action:2",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:2",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 3
+    },
+    {
+      "source": "action:2",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 2
+    },
+    {
+      "source": "belief",
+      "target": "action:3",
+      "type": "scores",
+      "weight": 1.0
+    },
+    {
+      "source": "action:3",
+      "target": "resource:E",
+      "type": "cost",
+      "weight": 4
+    },
+    {
+      "source": "action:3",
+      "target": "resource:B",
+      "type": "cost",
+      "weight": 2
+    },
+    {
+      "source": "action:3",
+      "target": "resource:M",
+      "type": "cost",
+      "weight": 1
+    }
+  ],
+  "epoch": 9,
+  "adaptive_window": 4,
+  "scope": "Cumulative development provenance and decision ledger, expanded beyond the evaluated actor graph. Options and budget precede the recorded epoch-9 action. No target truth, future packet value or performance loss is rendered.",
+  "layout_device": "cuda",
+  "layout": {
+    "device": "cuda:0",
+    "iterations": 240,
+    "seed": 20261127,
+    "meaning": "Soft typed anchors and force layout; distance and edge layout weights are not probabilities."
+  },
+  "source_run": "development_masked_v7",
+  "source_record": "runs/development_masked_v7/66dd8ebebce01f72911a25f1.json.gz",
+  "source_record_sha256": "7e60042a3e30b0637fc0b0ba1e0a5c6f2875a972fb3ca9805edf03aee0185263"
+}

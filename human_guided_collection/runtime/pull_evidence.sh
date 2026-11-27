@@ -7,7 +7,7 @@ TRANSFER_SSH='ssh -p 40636 -o BatchMode=yes -o UserKnownHostsFile=/tmp/icaisc202
 # --update preserves a newer locally produced browser-validation record.
 rsync -azu --include='*.json' --include='*.md' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/results/" "$STUDY_ROOT/results/"
-rsync -azu --include='*.pdf' --exclude='*' \
+rsync -azu --include='*.pdf' --include='*.gexf' --exclude='*' \
   -e "$TRANSFER_SSH" "$REMOTE_STUDY/figures/" "$STUDY_ROOT/figures/"
 rsync -azu --include='*_checkpoint.json' --include='*_complete.json' \
   --include='artifact_inventory.json' --include='source_inventory_supplement.json' --exclude='*' \

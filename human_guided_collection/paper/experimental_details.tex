@@ -9,6 +9,12 @@ Twelve quarter-hour decisions from 12:00 through 14:45 UTC predict downstream di
 
 Native hypotheses are daily calibration trajectories, with likelihood .85 for a matching binary value, .15 for its opposite, and .5 for calibration missingness. Missing returns are not forecast. Each source can be acquired once within envelope \((5,4,1)\). Costs and delays are simulated; measurements and reports are native.
 
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{network_native.pdf}
+\caption{Native development network: 32 nodes and 51 typed links, with $\lambda=1$. Two original reports share one provider group, so repeated high-flow proposals retain one active factor. The cumulative ledger preserves two returned packets although the short current event window has no fresh label nodes at epoch 9. Energy is exhausted; positive candidate scores cannot authorize another request. This illustrates recorded knowledge and resource dependencies, not a successful prediction or human-performance result.}
+\label{fig:native-network}
+\end{figure}
+
 \subsection{Agents, controls and prospective claims}
 Pinned Qwen3-8B~\cite{yang2025qwen} performs report interpretation and sequential intervention in BF16 with vLLM~\cite{kwon2023vllm}. The shared briefing permits uncertain report hypotheses before sensor confirmation. Primary synthetic likelihoods are analytical CUDA calculations: initial generative elicitation failed an outcome-independent consistency audit and remains a separate control. It received declared hypothetical conditions, never episode truth. Native likelihoods use calibration trajectories. Pinned Phi-3.5-mini-instruct~\cite{microsoft2024phi} tests analyst-model sensitivity with the numerical forecast model fixed.
 

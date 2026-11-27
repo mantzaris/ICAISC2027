@@ -1,0 +1,168 @@
+{
+  "generated_utc": "2026-11-27T01:09:48.794048+00:00",
+  "selection": "First lexicographic Full development identifier; useful-report condition for synthetic, all native development cases. No outcome or performance selection.",
+  "scope": "Expanded publication provenance views; not the literal evaluated agent view or a newly tested human interface.",
+  "renderer_sha256": "1a9d43a5788726560afd61fc2a383770df616364b20bbb40c53efbd96893decf",
+  "figures": {
+    "synthetic": {
+      "source_run": "development_masked_v7",
+      "source_record": "runs/development_masked_v7/66dd8ebebce01f72911a25f1.json.gz",
+      "source_record_sha256": "7e60042a3e30b0637fc0b0ba1e0a5c6f2875a972fb3ca9805edf03aee0185263",
+      "node_count": 44,
+      "edge_count": 108,
+      "node_types": {
+        "observation": 3,
+        "source": 4,
+        "report": 3,
+        "annotation": 2,
+        "action": 4,
+        "provenance": 2,
+        "decision": 10,
+        "review": 4,
+        "belief": 1,
+        "packet": 8,
+        "resource": 3
+      },
+      "edge_types": {
+        "observed": 3,
+        "two_step": 3,
+        "measures": 11,
+        "cites": 2,
+        "proposed_effect": 8,
+        "collects": 4,
+        "provider": 3,
+        "current_claim": 2,
+        "requested": 16,
+        "reviewed": 4,
+        "proposal_citation": 4,
+        "revises": 2,
+        "next": 9,
+        "returned": 8,
+        "evidence": 8,
+        "label": 6,
+        "updates": 2,
+        "scores": 4,
+        "cost": 9
+      },
+      "layout_device": "cuda:0",
+      "epoch": 9,
+      "only_arrived_packets": true,
+      "development_only": true,
+      "controller_options": {
+        "coefficient": 0.5,
+        "cap": 2.0,
+        "adaptive_reliability": true,
+        "expiry": true,
+        "provenance_grouping": true,
+        "fixed_window": false,
+        "periods": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "delays": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "budget": [
+          15.0,
+          10.0,
+          2.0
+        ],
+        "horizon": 12,
+        "allowed_sources": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "artifacts": {
+        "figures/network_synthetic.pdf": "18f6bb048ca050cffec97039499ea6d51e02b2497dd984cfdee1d6895b91649c",
+        "figures/network_synthetic.gexf": "79a4435a34daf8a6546d205865f6600c52357d895eb6f16f15ea3779026b2ccf",
+        "results/network_synthetic.json": "7ee3c5dd076bab52ad8bad8aa16ecf74ef30fd0dfcca438b2e943cec8c15b52e"
+      }
+    },
+    "native": {
+      "source_run": "development_grid_v7_real_1p0",
+      "source_record": "runs/development_grid_v7_real_1p0/38e8c8397657df5e82ce951f.json.gz",
+      "source_record_sha256": "5f4bb745964db9c8fc6030e07ac397614111284a2c9df700903377ccab372bae",
+      "node_count": 32,
+      "edge_count": 51,
+      "node_types": {
+        "source": 4,
+        "report": 2,
+        "annotation": 1,
+        "action": 4,
+        "provenance": 1,
+        "decision": 10,
+        "review": 4,
+        "belief": 1,
+        "packet": 2,
+        "resource": 3
+      },
+      "edge_types": {
+        "cites": 1,
+        "proposed_effect": 1,
+        "collects": 4,
+        "provider": 2,
+        "current_claim": 1,
+        "requested": 4,
+        "reviewed": 4,
+        "proposal_citation": 4,
+        "next": 9,
+        "revises": 1,
+        "measures": 2,
+        "returned": 2,
+        "evidence": 2,
+        "updates": 1,
+        "scores": 4,
+        "cost": 9
+      },
+      "layout_device": "cuda:0",
+      "epoch": 9,
+      "only_arrived_packets": true,
+      "development_only": true,
+      "controller_options": {
+        "coefficient": 1.0,
+        "cap": 2.0,
+        "adaptive_reliability": true,
+        "expiry": true,
+        "provenance_grouping": true,
+        "fixed_window": false,
+        "periods": [
+          1,
+          1,
+          4,
+          1
+        ],
+        "delays": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "budget": [
+          5.0,
+          4.0,
+          1.0
+        ],
+        "horizon": 12,
+        "allowed_sources": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "artifacts": {
+        "figures/network_native.pdf": "d1f1bd4aa64e05e5948b2538b3a570d308f656eb703587938f110f1576d4a6fd",
+        "figures/network_native.gexf": "bbaac913d058a3a0264f73fccf19964cc4fc2b4b17b9550d6f4709c025c22a5d",
+        "results/network_native.json": "0b1296a87bdea7c4cd31bc4d6782a4905a3c6f763c97639b65cfbe9addc16f54"
+      }
+    }
+  }
+}

@@ -6,6 +6,9 @@ The frozen preparation summary supplies Table~\ref{tab:coverage}; its inspection
 \input{development_table}
 Table~\ref{tab:development} records selection before held-out scoring. Native development loss is identical across the coefficient grid. The synthetic development mean determines the selected coefficient; zero remains eligible. The reported comparator ranking is also fixed at this stage and is not revised when evaluation reverses it.
 
+\input{claim_table}
+\input{loss_table}
+
 Figure~\ref{fig:primary-intervals} presents all frozen claim intervals and their practical margins. These margins are benchmark design targets in Brier units, not elicited mission utilities. The useful-synthetic and new-equation margins are ruled out; the native component is supported. Protection for genuine changes remains inconclusive, so neither the H1 nor protection conjunction is established. Figure~\ref{fig:all-losses} displays the nine arms without selecting a favorable comparator from held-out performance.
 
 \begin{figure}[t]
@@ -34,6 +37,12 @@ The paired main Full reference on the component subset has synthetic mean loss .
 Removing expiry reduces all-condition synthetic loss by .004965, with interval $[-.009141,-.001343]$. The useful-report difference is $-.015913$ with interval $[-.026453,-.007034]$; the misleading difference is $+.001187$ with interval $[-.004761,.006444]$, and the irrelevant difference is $-.000168$ with interval $[-.000518,.000014]$. Thus the average benefit of retaining context does not establish a benefit on misleading reports. Native expiry removal has zero loss difference, consistent with expiry lying beyond its last scored epoch.
 
 With constant reliability, synthetic loss rises by .015087; its interval is $[.007123,.023967]$. Native loss rises by .005396, with interval $[.002823,.008394]$. These descriptive controls support the empirical usefulness of online weight adaptation, without establishing calibration or a general Bayesian guarantee. Each control is an end-to-end rerun: changed scores and knowledge can also alter subsequent agent inputs and proposals. It is not an intervention holding all generated annotations fixed.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{component_controls.pdf}
+\caption{Registered component removals minus matched main Full, with descriptive, unadjusted 95\% cluster-bootstrap intervals. Synthetic comparisons include all three report conditions from 160 latent worlds; native comparisons use all 261 episodes. Negative values favor the control.}
+\label{fig:component-controls}
+\end{figure}
 
 The raw generated likelihood control retains an early probability-elicitation failure. Against 864 analytically specified hypothetical probabilities, its mean absolute error is 0.33113, maximum error .88, and 384 entries differ by more than .1. These hypothetical inputs never contain an evaluated world's hidden state. The diagnostic justifies the primary analytical conditional model for this study; it does not estimate language models' general ability to construct scientific likelihoods.
 

@@ -111,4 +111,11 @@ Development versions are retained as debugging history. Early raw-forecast and u
 
 The [workbench instructions](interface/README.md) describe the local service and SSH tunnel. It uses development scenarios and writes human demonstration records outside scientific run directories. A browser check script is provided for an already-started Chromium debugging endpoint; it is not required for numerical reproduction.
 
+`analysis/network_figures.py` renders two expanded development provenance networks
+with CUDA layouts. They contain 44 synthetic and 32 native nodes, and are separate
+from the compact graph representation evaluated by the agents. The retained JSON
+and GEXF exports specify every node, typed link, citation attribute and position.
+Case selection uses fixed development identifiers, never performance. The paper
+packager verifies these exports and requires at least four main-PDF figures.
+
 From `paper/`, `make` builds the anonymous PDF, `make named` builds the author version, and `make supplement` builds extended supporting material. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. `runtime/package_paper.py` requires complete registered-run coverage, matching protocol hashes, and passing source/audit/replay evidence before checking anonymous/named metadata and producing a named-source ZIP. Its compact manifest records evidence coverage, hashes and page counts. Compiled PDFs and ZIPs are excluded from Git. Submission and repository pushing remain with the author; see [delivery notes](docs/submission_notes.md).

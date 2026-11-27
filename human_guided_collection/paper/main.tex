@@ -51,10 +51,12 @@ The event graph uses candidate windows \(W=\{4,8,12\}\) for twelve-step episodes
 
 Observed association, two-step association, citation, proposed source effect and collection links have distinct types. Source, report, annotation and action nodes supplement event labels. The linked list exposes the same relationships. A proposal identifies an available report, an exact passage of at most 180 characters, a permitted predicate and confidence. The validator checks these fields and records document hashes and passage offsets. Exact citation proves where text came from, not whether the annotation follows from it.
 
+Figures~\ref{fig:synthetic-network} and~\ref{fig:native-network} expand fixed development traces into cumulative provenance networks. They add historical decision, packet and resource nodes to explain the compact actor graph; they are not additional evaluated interfaces. Cases are selected by development identifier, without outcome or benefit selection. Node/edge records and GEXF exports retain the displayed relationships.
+
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{workbench_network.pdf}
-\caption{A fixed development demonstration after scripted operator requests A, B and C. The cited annotation links a report to two sources and previews numerical collection scores. AI-assisted plotting code renders the saved CUDA layout. This illustrates an interaction, not an experimental improvement or human usability result.}
-\label{fig:workbench}
+\centering\includegraphics[width=\linewidth]{network_synthetic.pdf}
+\caption{Synthetic development network: 44 nodes and 108 typed links, at the development setting $\lambda=.5$. Reports r1/r2 share provider group G1; r0 belongs to G2. Diamonds show active hypotheses with proposal confidence $c$, not verified truth. Decisions d0--d9 and reviews u0/u3/u6/u9 expose collection and revision history. Outlined candidates marked $\times$ are infeasible despite their rounded scores. The layout uses CUDA; proximity has no probabilistic meaning.}
+\label{fig:synthetic-network}
 \end{figure}
 
 \subsection{Bounded knowledge and online revision}
