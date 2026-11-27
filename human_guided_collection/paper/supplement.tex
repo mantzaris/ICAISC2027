@@ -16,24 +16,34 @@
 \maketitle
 
 \section{Scope of the Computational Experiment}
+The material preceding Sect.~\ref{sec:followup-supplement} documents the original
+completed experiment. The later section separately specifies the prospective IPV
+follow-up, its changed task/annotation contracts and additional evidence. Results
+from the two targets and acquisition schedules are not pooled.
 The deployed workbench accepts a human's report-grounded annotation and collection override. The experiment uses generative reasoning agents as substitutes for annotation decisions. Graph inputs are structured node/edge records, not screenshots. Consequently, neither the graph--list comparison nor any downstream predictive improvement measures human perception, workload, trust, or domain expertise. A future participant study would require a distinct protocol, recruitment, consent and appropriate institutional review; none is claimed here.
 
 The synthetic task supplies controlled source faults and misleading reports. The native environmental task tests chronological ingestion of actual measurements and reports. It has simulated collection costs and communication delays, and is not an intelligence benchmark. A delayed-native-report control additionally alters receipt times. These distinctions are preserved in the run registry and results.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{workflow.pdf}
-\caption{Intervention and collection loop. Model inference, graph kernels, probabilistic updates and statistical resampling use CUDA; rendering, parsing, bookkeeping and orchestration use the CPU.}
+\caption{Original intervention and collection loop. Model inference, graph kernels, probabilistic updates and statistical resampling use CUDA; rendering, parsing, bookkeeping and orchestration use the CPU.}
 \end{figure}
 
-The main paper's two expanded networks include cumulative decision and resource dependencies to make the saved computation inspectable. They are publication views, not the compact graph serialization evaluated by the agents. The synthetic example is the first lexicographic Full development identifier with useful reports; the native example is the first Full development identifier. Neither selection uses a target label or loss. Both include only packets returned by epoch 9, with no future values. Typed GEXF exports preserve node attributes, quoted annotations, document hashes, feasibility and relation types. Their CUDA layout is visual, not an inferential probability.
+The retained original expanded networks have 44 synthetic and 32 native nodes.
+They include cumulative decisions and resources, extending the compact actor
+graph for publication. Their first lexicographic Full development identifiers
+were selected without target labels or loss, and include only packets returned
+by epoch 9. The main paper now shows separate follow-up development networks at
+epoch 8; each has 36 nodes. Both sets retain typed JSON/GEXF exports, citations,
+hashes and CUDA positions. Layout proximity is not an inferential probability.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{workbench_network.pdf}
-\caption{The separate interactive workbench preview after fixed development requests A, B and C. A cited annotation previews changes in candidate scores before commitment. AI-assisted plotting code renders the saved CUDA layout. This scripted demonstration was not selected from held-out outcomes and is not a human-performance result.}
+\caption{Original interactive workbench preview after fixed development requests A, B and C. A cited annotation previews changes in candidate scores before commitment. AI-assisted plotting code renders the saved CUDA layout. This scripted demonstration was not selected from held-out outcomes and is not a human-performance result.}
 \label{fig:workbench-preview}
 \end{figure}
 
-\section{Acquisition Properties and a Counterexample}
+\section{Original Contraction: Properties and a Counterexample}
 For a binary target, Jensen--Shannon divergence with base-2 logarithms lies in $[0,1]$. Let $C_g(a)$ denote current divergence minus expected post-observation divergence, where the expectation uses the arithmetic mixture of the two observation forecasts. Since both divergences lie in $[0,1]$ and the mixture is a probability distribution, $-1\leq C_g(a)\leq1$.
 
 Reliability and validity give nonnegative weights $\omega_g$. Therefore the normalized verification term obeys
@@ -112,4 +122,8 @@ Agent inference and report-reading time do not advance the simulated decision cl
 
 \section{Additional Evidence}
 \input{supplement_results}
+\clearpage
+\section{Prospective IPV Follow-up}
+\label{sec:followup-supplement}
+\input{followup_supplement}
 \end{document}

@@ -69,6 +69,9 @@ recorded computation and are not additional evaluated interfaces.
 Information-based acquisition~\cite{houlsby2011active}, committee disagreement
 ~\cite{seung1992committee}, extrinsic JS~\cite{naghshvar2013noisy}, and LLM-assisted
 Bayesian experimental design~\cite{choudhury2026bedllm} are established ideas.
+Prediction-oriented~\cite{bickfordsmith2023prediction} and loss-driven
+acquisition~\cite{huang2026loss} already distinguish useful prediction from
+parameter learning; our target-EIG and Brier controls reflect that distinction.
 Recent robust design addresses misspecification through maximin information
 criteria~\cite{abdulsamad2026robust} or downstream decision stability
 ~\cite{harikumar2026robust}. IPV proposes a particular report-deletion and squared
@@ -119,30 +122,24 @@ result or a selected predictive success.}
 
 \section{Experiments}
 \subsection{First-stage findings that motivated the follow-up}
-The original frozen experiment evaluated 320 synthetic worlds under three report
-conditions and 261 native episodes from 2024--2025. Its nine-arm main comparison
-and registered controls totaled 26,427 rollouts. Synthetic hypotheses combined a
-binary target with source faults/change; native replay predicted a calibration
-95th-percentile discharge threshold. Reviews occurred at $0,3,6,9$. Full combined
-repeated graph annotations with information gain plus expected contraction of
-target disagreement after report deletion.
+The original frozen study evaluated 320 synthetic worlds in three report
+conditions and 261 native episodes from 2024--2025. Nine main arms and registered
+controls totaled 26,427 rollouts. Its Full method combined graph annotations with
+information gain and target-disagreement contraction; native replay predicted a
+calibration 95th-percentile discharge threshold.
 
 Native Full reduced Brier loss from .0729 to .0185 versus the development-selected
-direct agent: paired difference $-.0543$, 95\% cluster interval
-$[-.0830,-.0286]$, supporting the .02 native target. Useful synthetic Full instead
-scored .1604 versus automatic insertion's .1492, difference $+.0112$
-$[-.0058,.0287]$, ruling out that target. The cross-domain claim failed. The
-contraction term's misleading-report difference was $+.000011$
-$[-.009154,.009178]$, ruling out its .01 target. Change protection remained
-inconclusive.
+direct agent, supporting its .02 target. Useful synthetic Full instead scored
+.1604 versus automatic insertion's .1492, ruling out that target: the cross-domain
+claim failed. Contraction's misleading-report difference was $+.000011$, with
+95\% interval $[-.009154,.009178]$, ruling out its .01 target. Change protection
+remained inconclusive; all original intervals and controls remain in the supplement.
 
-All native numerical arms followed identical acquisition paths, collecting at
-$0,1$ before later reviews. Full's advantage over automatic insertion was not
-established after secondary multiplicity correction. Exact citation could still
-support an unwarranted nominal-operation inference from procedural text, and a
-Phi integration largely failed. Full replay reproduced all 317,124 decisions
-and 91,893 actor inputs. These findings motivate the follow-up; they are not
-reinterpreted as evidence for its revised equation or interface.
+All native numerical arms collected at $0,1$, before later reviews, and followed
+identical paths. Superiority over automatic insertion was not established after
+multiplicity correction. Procedural text could induce unsupported nominal claims,
+and the Phi integration largely failed. These findings motivate the follow-up;
+they are not evidence for its revised equation or task.
 
 \input{followup_design}
 \section{Follow-up Results}

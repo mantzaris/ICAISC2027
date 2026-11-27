@@ -60,7 +60,7 @@ def main():
         claim = ("Equation" if row["claim"].startswith("equation") else "Review") + (", synthetic" if row["claim"].endswith("synthetic") else ", native")
         status = dict(supported="Supported", margin_ruled_out="Margin ruled out", inconclusive="Inconclusive")[row["status"]]
         rows.append([claim, f"{row['mean']:+.5f}", f"$[{row['lower']:+.5f},{row['upper']:+.5f}]$", status])
-    table("followup_claims_table.tex", "Every follow-up primary contrast, with simultaneous-family 98.75\\% cluster-bootstrap intervals and a fixed $-.005$ improvement target.",
+    table("followup_claims_table.tex", "Every follow-up primary contrast, with 98.75\\% per-contrast cluster-bootstrap intervals (Bonferroni nominal 95\\% family coverage) and a fixed $-.005$ improvement target.",
           "tab:followup-claims", ["Contrast", "$\\Delta$ Brier", "Interval", "Decision"], rows, "lrll")
     rows = []
     for model, domain in (("Qwen", "synthetic"), ("Phi", "phi_synthetic")):
