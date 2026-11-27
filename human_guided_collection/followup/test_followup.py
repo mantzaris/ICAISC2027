@@ -107,3 +107,35 @@ def test_operator_override_is_feasible_and_transactional():
     with pytest.raises(ValueError): e.step(override=0)
     assert len(e.records) == previous and e.epoch == 1
     assert e.step(override=-1)["human_override"] == -1
+
+
+def test_same_collection_and_annotations_give_identical_inference_across_equations():
+    world = [w for w in synthetic("development", 1) if w.regime == "single_fault" and w.condition == "useful"][0]
+    episodes = [Episode(world, rule, rule=rule, coefficient=64.) for rule in ("eig", "ipv", "committee", "contraction", "brier")]
+    forced = {0: 0, 2: 1, 4: 2, 6: 1, 8: 3}
+    for epoch in range(12):
+        for e in episodes: e.receive()
+        proposal = actors.rule_proposal(episodes[0].public_view()) if epoch in (4, 8) else None
+        annotation = dict(proposal=proposal, status="lexical", verified=True, review_epoch=epoch) if proposal else None
+        for e in episodes: e.step(annotation, override=forced.get(epoch, -1))
+        values = [e.records[-1]["numeric"]["target_probability"] for e in episodes]
+        assert len(set(values)) == 1
+
+
+def test_mechanism_onset_must_be_in_the_cited_passage():
+    world = [w for w in synthetic("development", 1) if w.regime == "single_fault" and w.condition == "useful"][0]
+    e = Episode(world, "test"); e.epoch = 4; view = e.public_view()
+    proposal = actors.rule_proposal(view)
+    wrong = {k: v for k, v in proposal.items() if k != "passage_record"}; wrong["onset"] = 8
+    result, reason = actors.parse(dict(finish_reason="stop", text=json.dumps(wrong)), view)
+    assert result is None and reason == "onset_not_cited"
+
+
+def test_exact_semantic_control_reads_report_content_without_target():
+    world = [w for w in synthetic("development", 1) if w.condition == "misleading"][0]
+    e = Episode(world, "test"); e.epoch = 4
+    view = e.public_view(); labels = {r["id"]: r["semantic_label"] for r in world.reports}
+    proposal = actors.gold_proposal(view, labels)
+    assert proposal["predicate"] == labels["r1"]["predicate"]
+    assert proposal["passage_record"]["text"] == world.reports[1]["text"]
+    assert "truth" not in json.dumps(view) and "semantic_label" not in json.dumps(view)

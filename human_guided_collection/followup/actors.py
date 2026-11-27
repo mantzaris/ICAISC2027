@@ -9,11 +9,12 @@ def passages(reports):
     result = []
     for report in reports:
         # Stable, exact spans. Long meteorological sections are cut at whitespace.
-        pieces = re.finditer(r"[^.!?]+(?:[.!?]+|$)", report["text"])
+        pieces = ([(0, report["text"])] if len(report["text"]) <= 300 else
+                  [(m.start(), m.group()) for m in re.finditer(r"[^.!?]+(?:[.!?]+|$)", report["text"])])
         spans = []
-        for match in pieces:
-            text = match.group().strip()
-            offset = match.start() + len(match.group()) - len(match.group().lstrip())
+        for start, section in pieces:
+            text = section.strip()
+            offset = start + len(section) - len(section.lstrip())
             while len(text) > 300:
                 cut = text.rfind(" ", 120, 300)
                 if cut < 0: cut = 300
@@ -45,7 +46,7 @@ def messages(view, interactive=False):
         "Select at most one CURRENT, specific, relevant claim. A report can support a hypothesis without proving it. "
         "Choose an existing passage ID; never invent text. Do not infer a fault from generic operating instructions. "
         "Abstain with passage=none and predicate=abstain if no passage supports a scoped claim. "
-        "For synthetic data: nominal means the interval has no exceptional fault or process change; fault_A means ONLY A reverses sign and B is unaffected; fault_B means ONLY B reverses sign and A is unaffected; shared_AB means BOTH A and B reverse sign through a shared cause; world_change means a genuine process transition. These are distinct, mutually exclusive mechanisms. "
+        "For synthetic data: nominal requires an explicit assessment of correct sensor polarity AND unchanged process state; mere absence of information is not a normal-operation assessment. fault_A means ONLY A reverses sign and B is unaffected; fault_B means ONLY B reverses sign and A is unaffected; shared_AB means BOTH A and B reverse sign through a shared cause; world_change means a genuine process transition. These are distinct, mutually exclusive mechanisms. "
         "For a synthetic mechanism select its explicitly stated onset 4 or 8; use onset=99 for nominal and native claims. "
         "For native data: rain_likely/rain_unlikely mean precipitation is expected/not expected in this catchment within the NEXT EIGHT HOURS; "
         "upstream_rising/downstream_rising require explicit near-term river rise, not simply a flood warning or an already high level. "
@@ -104,7 +105,7 @@ def parse(record, view):
 
 def verification_messages(proposal, view):
     meanings = {
-        "nominal": "No exceptional polarity fault or genuine process change is indicated in this monitoring interval.",
+        "nominal": "The report explicitly assesses A and B as having correct polarity and the process state as remaining unchanged during this interval.",
         "fault_A": f"Only source A may reverse polarity beginning at epoch {proposal['onset']}; B is unaffected by this mechanism.",
         "fault_B": f"Only source B may reverse polarity beginning at epoch {proposal['onset']}; A is unaffected by this mechanism.",
         "shared_AB": f"A shared mechanism may reverse both A and B beginning at epoch {proposal['onset']}.",
@@ -122,7 +123,7 @@ def verification_messages(proposal, view):
     return [{"role": "system", "content":
         "Check semantic support, not truth. Does the quoted passage support the EXACT proposed scoped claim as a plausible hypothesis? "
         "Reject a generic protocol, a mere example, a negated claim, wrong source, wrong river, or wrong time. "
-        "Fault predicates mean a sign inversion beginning at the stated epoch. Nominal means a specific report that no exceptional mechanism is indicated, not generic advice. "
+        "Fault predicates mean a sign inversion beginning at the stated epoch. Nominal requires an explicit assessment of correct sensor polarity and unchanged process state. A document making no claim about faults or process state is unrelated, not support for normal operation. "
         "Native rain predicates concern the next eight hours; river rising requires an explicit forecast of rise, not existing flood stage. "
         "A tentative advisory supports a tentative candidate claim. The report's issue time need not equal a mechanism's onset. "
         "Do not assume information absent from the passage. Region-wide forecast rain may apply to the stated Iowa catchment. "
@@ -142,10 +143,13 @@ def rule_proposal(view):
     for passage in reversed(view["passages"]):
         lower = passage["text"].lower()
         if view["domain"] == "synthetic":
-            if not any(s in lower for s in ("may", "could", "can invert", "possible", "is indicated", "is reported")): continue
+            normal = (any(s in lower for s in ("normal", "correct")) and
+                      any(s in lower for s in ("polarity", "sign")) and
+                      any(s in lower for s in ("unchanged", "no change", "no transition")))
+            if not normal and not any(s in lower for s in ("may", "could", "can invert", "possible", "is indicated", "is reported")): continue
             match = re.search(r"epoch (4|8)", lower)
             onset = int(match[1]) if match else 99
-            if any(s in lower for s in ("no polarity fault", "neither a sign-inversion")): predicate = "nominal"; onset = 99
+            if normal: predicate = "nominal"; onset = 99
             elif "process" in lower and any(s in lower for s in ("process itself", "genuine change")): predicate = "world_change"
             elif any(s in lower for s in ("both a and b", "sources a and b")): predicate = "shared_AB"
             elif any(s in lower for s in ("source a", "invert a's")): predicate = "fault_A"
@@ -162,3 +166,18 @@ def rule_proposal(view):
 
 def seed(key, epoch, phase=0):
     return (int(digest(key)[:8], 16) + epoch * 997 + phase * 50021) % (2**31 - 1)
+
+
+def gold_proposal(view, report_labels):
+    """Synthetic-only exact text interpretation; labels describe reports, not truth.
+
+    A misleading report is still interpreted as its stated (incorrect) claim.
+    This control never receives process outcomes or latent sensor mechanisms.
+    """
+    for passage in reversed(view["passages"]):
+        label = report_labels[passage["report_id"]]
+        if label is not None:
+            return dict(passage=passage["id"], predicate=label["predicate"], onset=label["onset"],
+                        confidence="strong", reason="Evaluator-only exact report semantics; claim truth unknown.",
+                        passage_record=passage)
+    return None

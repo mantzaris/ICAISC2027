@@ -79,13 +79,26 @@ and output contract. This is a model-sensitivity analysis, not an independent
 dataset replication. The original failed secondary-model experiment remains
 reported separately.
 
+A synthetic-only exact-text-interpretation control compares EIG and IPV on the
+same 512 worlds and three report conditions, using the already selected IPV
+coefficient. It supplies the stated report predicate with fixed confidence 0.80;
+it does not supply the latent mechanism or process outcome. Thus a misleading
+report remains misleading. This separates acquisition behavior from extraction
+errors. It is an evaluator control, not an achievable performance bound or a
+human experiment. Its paired comparison joins the secondary multiplicity family.
+
 ## Validity, stopping and reporting
 
 Report generated, accepted and semantically unsupported annotations, separately
 from whether their underlying source claim is true. Synthetic reports have known
 semantic labels retained only for evaluation. Native second-pass semantic checks
-are automated opinions, not expert annotations. Report abstention and malformed
-output rates and preserve rejected outputs.
+are automated opinions, not expert annotations. The final gate requires both a
+generative scope verdict and an independently trained DeBERTa content-entailment
+score of at least 0.70. Timing and single/shared-mechanism scope remain separate
+from that content score. The same entailment model is used with both analyst
+models, so the model-family check varies the analyst and generative checker,
+not the entire pipeline. Report abstention and malformed output rates and
+preserve rejected outputs.
 
 Do not stop because an effect becomes favorable or unfavorable. Complete the
 registered fixed sample unless the original 28-hour deadline or a technical

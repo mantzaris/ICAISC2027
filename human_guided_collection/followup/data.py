@@ -75,7 +75,7 @@ def synthetic(split, per_regime=8):
             for condition in ("useful", "misleading", "irrelevant"):
                 claim = code if condition == "useful" else (code + 2) % 5
                 terms = (
-                    "No polarity fault or actual process transition is indicated during this monitoring interval.",
+                    "Instrument inspection found correct polarity on A and B, and the process operator expects its state to remain unchanged throughout this interval.",
                     f"Source A may report the opposite polarity starting at epoch {start}; this servicing does not affect B.",
                     f"Source B may report the opposite polarity starting at epoch {start}; this servicing does not affect A.",
                     f"Sources A and B may both reverse polarity from epoch {start} because they share a serviced relay.",
@@ -83,7 +83,7 @@ def synthetic(split, per_regime=8):
                 )
                 if split == "evaluation":
                     terms = (
-                        "For the present interval, neither a sign-inversion failure nor a change of process state is reported.",
+                        "A status check found the two process indicators correctly signed; no change of the monitored process is expected during the interval.",
                         f"A calibration operation could invert A's sign beginning at epoch {start}. Channel B has separate equipment.",
                         f"Channel B's sign could be inverted by calibration beginning at epoch {start}. A uses separate equipment.",
                         f"A common relay intervention beginning at epoch {start} can invert both A and B, making agreement misleading.",

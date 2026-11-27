@@ -112,6 +112,10 @@ def final(tags):
     secondary = []
     for tag, rows in all_rows.items():
         methods = sorted({r["method"] for r in rows})
+        if "gold_ipv" in methods:
+            item = comparison(rows, "gold_ipv", "gold_eig", ["useful", "misleading"])
+            item.update(tag=tag, control="Exact report interpretation; report truth remains unknown")
+            secondary.append(item)
         for method in ("auto_ipv", "review_ipv"):
             if method not in methods: continue
             for reference in methods:

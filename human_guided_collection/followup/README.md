@@ -40,8 +40,11 @@ subsequent action. Resource costs and access windows are simulated and identical
 between compared arms.
 
 Generative extraction chooses an existing passage identifier and a bounded
-domain predicate. A separate semantic check judges whether the passage supports
-the scoped claim; this remains an automated check, not human ground truth.
+domain predicate, with the full output schema visible in the prompt. Procedural
+source roles cannot instantiate current event predicates. The complete semantic
+gate combines a separately prompted scope check with a pinned CUDA DeBERTa
+content-entailment check (threshold 0.70); neither is human ground truth. Document
+metadata stays in the ledger and is represented compactly in model inputs.
 Shared report-only extraction holds annotation content fixed for equation
 comparisons. State-dependent agent review tests interventions separately.
 

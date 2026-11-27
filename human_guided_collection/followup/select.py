@@ -2,6 +2,7 @@
 import argparse
 import json
 from study.common import ROOT, tensor, write_json, now, digest
+from .run import source_hashes
 
 
 if __name__ == "__main__":
@@ -13,6 +14,11 @@ if __name__ == "__main__":
         path = ROOT / "runs" / tag
         config = json.loads((path / "configuration.json").read_text())
         if config["args"]["split"] != "development" or not (path / "complete.json").exists(): raise ValueError("Incomplete/non-development selection input")
+        if config["source_hashes"] != source_hashes(): raise ValueError("Selection source differs from the development run")
+        if not config["args"]["grid"] or config["args"]["model"] != "primary" or config["args"]["limit"]:
+            raise ValueError("Selection requires the complete primary-model development grid")
+        if config["args"]["domain"] == "synthetic" and config["args"]["per_regime"] != 32:
+            raise ValueError("Selection sample differs from the declared development size")
         datasets.append((config, json.loads((path / "summary.json").read_text())))
     selected = {}; grids = {}
     for rule in ("ipv", "committee", "contraction"):

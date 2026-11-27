@@ -102,8 +102,10 @@ def variants(args):
         dict(name="review_eig", rule="eig", coefficient=0., interaction="review"),
         dict(name="review_list_ipv", rule="ipv", coefficient=selected["ipv"], interaction="list"),
         dict(name="premission_ipv", rule="ipv", coefficient=selected["ipv"], interaction="premission"),
-        dict(name="ungated_ipv", rule="ipv", coefficient=selected["ipv"], interaction="automatic", gate=False)]
-    names = args.methods.split(",") if args.methods else [s["name"] for s in all_specs]
+        dict(name="ungated_ipv", rule="ipv", coefficient=selected["ipv"], interaction="automatic", gate=False),
+        dict(name="gold_eig", rule="eig", coefficient=0., interaction="gold"),
+        dict(name="gold_ipv", rule="ipv", coefficient=selected["ipv"], interaction="gold")]
+    names = args.methods.split(",") if args.methods else [s["name"] for s in all_specs if s["interaction"] != "gold"]
     if set(names) - {s["name"] for s in all_specs}: raise ValueError("Unknown method")
     return [s for s in all_specs if s["name"] in names]
 
@@ -117,6 +119,8 @@ def load_worlds(args):
 def run(args):
     check_deadline()
     specs = variants(args)
+    if args.domain != "synthetic" and any(s["interaction"] == "gold" for s in specs):
+        raise ValueError("Exact semantic labels exist only for synthetic controls")
     if args.split == "evaluation":
         protocol = json.loads((ROOT / "followup/protocol.json").read_text())
         if protocol["source_hashes"] != source_hashes(): raise RuntimeError("Follow-up source changed after freeze")
@@ -156,6 +160,11 @@ def run(args):
                 elif mode == "rules":
                     proposal = actors.rule_proposal(episode.public_view())
                     chosen[index] = dict(proposal=proposal, status="lexical" if proposal else "abstained", verified=True, review_epoch=epoch)
+                elif mode == "gold":
+                    labels = {r["id"]: r["semantic_label"] for r in episode.world.reports}
+                    proposal = actors.gold_proposal(episode.public_view(), labels)
+                    chosen[index] = dict(proposal=proposal, status="exact_text_semantics" if proposal else "abstained",
+                                         verified=True, review_epoch=epoch)
                 elif mode in ("review", "list"):
                     view = episode.public_view(True, "list" if mode == "list" else "graph")
                     if view["passages"]:

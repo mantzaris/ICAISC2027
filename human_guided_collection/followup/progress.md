@@ -79,3 +79,20 @@ summaries, semantic inspection identified an ambiguity in the normal-operation
 template itself: absence of reported faults is weaker than an explicit assessment
 of normal operation. The next development revision will make that assessment
 explicit and align the predicate descriptions. All earlier runs remain retained.
+
+## F05 — November 27, 2026, 05:48 UTC
+
+The v4 development revision replaces ambiguous synthetic normal-operation prose
+with an explicit inspection/forecast assessment, while preserving the generated
+physical worlds and all native observations. Short reports remain whole citation
+spans so a source-independence qualifier is not separated from its mechanism.
+The scope verifier and NLI hypothesis now distinguish a normal assessment from a
+document making no assessment. The NLI content check deliberately delegates
+timing and single/shared scope to the separate scope check.
+
+Added a registered synthetic exact-report-interpretation control. It knows the
+meaning of the text, including misleading text, but never the target outcome or
+true mechanism. This isolates acquisition from extraction failure. The primary
+family and margins are unchanged. Added tests for same-path inference identity,
+cited onset enforcement and the control's restricted information. Final v4
+development probes are running before the full coefficient grid and freeze.

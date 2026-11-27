@@ -73,6 +73,9 @@ def replay(tag):
                         actor_inputs += 1
                 elif mode == "rules":
                     if item["proposal"] != actors.rule_proposal(view): raise AssertionError("Rule proposal mismatch")
+                elif mode == "gold":
+                    if item["proposal"] != actors.gold_proposal(view, {r["id"]: r["semantic_label"] for r in world.reports}):
+                        raise AssertionError("Exact report-semantic control mismatch")
                 elif item["status"] == "no_available_passages":
                     if view["passages"]: raise AssertionError("Available reports were hidden")
                 if mode == "automatic":

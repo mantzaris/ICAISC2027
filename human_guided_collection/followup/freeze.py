@@ -19,6 +19,11 @@ if __name__ == "__main__":
                 "followup/test_results.json"]
     for name in required:
         if not (ROOT / name).exists(): raise RuntimeError("Missing prerequisite " + name)
+    checks = json.loads((ROOT / "followup/test_results.json").read_text())
+    if not checks["passed"] or checks["source_hashes"] != source_hashes():
+        raise RuntimeError("CUDA checks refer to different scientific source")
+    if checks["test_source_sha256"] != digest((ROOT / "followup/test_followup.py").read_bytes()):
+        raise RuntimeError("Test source changed after its successful execution")
     selection = json.loads((ROOT / "followup/selection.json").read_text())
     raw = {}
     for kind, patterns in {"usgs": [s + "_*.json" for s in ("05464500", "05464000", "05465500", "05454500", "05474000", "05471500")],
@@ -44,7 +49,9 @@ if __name__ == "__main__":
             "followup_eval_phi_synthetic": make_args("followup_eval_phi_synthetic", "synthetic", "secondary", 32,
                                                      "auto_eig,auto_ipv,review_ipv,ungated_ipv"),
             "followup_eval_phi_real": make_args("followup_eval_phi_real", "real", "secondary", 128,
-                                                "auto_eig,auto_ipv,review_ipv,ungated_ipv")}
+                                                "auto_eig,auto_ipv,review_ipv,ungated_ipv"),
+            "followup_eval_semantic_control": make_args("followup_eval_semantic_control", "synthetic", "primary", 128,
+                                                         "gold_eig,gold_ipv")}
     hashes = {name: digest((ROOT / name).read_bytes()) for name in required +
               ["runtime/model_manifest.json", "runtime/model_manifest_secondary.json", "followup/nli_manifest.json", "followup/analysis_plan.md",
                "followup/analyze.py", "followup/test_followup.py", "followup/derivation.md"]}

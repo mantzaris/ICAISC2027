@@ -50,10 +50,10 @@ def pair(proposal, view):
         # exact onset and single/shared scope. Avoid treating NLI as an ontology
         # compiler; those additional fields still need their own checks.
         hypothesis = {
-            "nominal": "No exceptional sensor fault or change of process state is reported.",
+            "nominal": "A and B have correct polarity, and the process state is expected to remain unchanged.",
             "fault_A": "Source A's reading may have the wrong polarity.",
             "fault_B": "Source B's reading may have the wrong polarity.",
-            "shared_AB": "Sources A and B may both give readings with the wrong polarity.",
+            "shared_AB": "Both A and B may reverse polarity.",
             "world_change": "The actual physical process may change state."}[proposal["predicate"]]
     return [proposal["passage_record"]["text"], hypothesis]
 
