@@ -71,6 +71,8 @@ This native control chiefly exposes failures of the model/output contract. Full 
 
 The only accepted native Phi Full proposal cites a single comma, proposes \texttt{low\_flow}, and assigns confidence .222. This exact but uninformative citation passes the implemented substring check. Knowledge is present at only three of 3132 Full decisions; the score changes at those three, but no collection choice changes. The post-hoc inspection is a concrete provenance-versus-content failure, not an automated semantic-truth label for the native corpus. Together with the neutral synthetic proposals, it prevents interpreting the Phi check as a clean comparison of reasoning ability or evidence of robust transfer.
 
+The native Qwen repeat with decoding offset 100003 instead retains the primary pattern. Full scores .01964 versus Agentic's .07286; their difference is $-.0532$, with descriptive interval $[-.0812,-.0281]$. Full and zero term match. Full minus Automatic is $-.0016$, with interval $[-.0028,-.0005]$; this is an unadjusted sensitivity comparison, not a replacement for the primary multiplicity-adjusted analysis. Full has 184 invalid interventions among 1044 reviews, and Agentic 191. These are repeated decodes on the same 261 episodes, not an independent population replication.
+
 \subsection{Trace mechanisms and semantic interpretation}
 Figure~\ref{fig:decision-curves} shows recorded target estimates across the twelve decision epochs. Useful synthetic loss rises when contextual annotations expire at epoch 10; native losses mostly settle after early returns. These curves are descriptive, and the simulated clock excludes generative inference and human reading time.
 
