@@ -202,3 +202,30 @@ semantic labels and confidence calibration, and the fixed-model scope of the
 one-step Brier score. Documented that the public knowledge view shows proposed
 support, while adapted log-odds remain in the full ledger. These are reporting
 clarifications of the frozen implementation, not post-evaluation changes.
+
+## F12 — November 27, 2026, 08:05 UTC
+
+All five registered runs completed at 07:57:15 UTC: 28,945 rollouts across the
+main synthetic/native evaluations, both Phi checks and the exact-text control.
+The complete frozen analysis finished at 07:57:46 UTC. Both equation improvement
+margins are ruled out; both state-dependent review margins remain inconclusive.
+IPV changes 75 of 1,536 synthetic paths but none of the 257 native paths.
+
+The secondary family contains 61 contrasts. Phi's synthetic semantic gate reduces
+mean Brier loss from 0.08784 to 0.07405 (Holm p=0.0244); no native gating benefit
+is established. The native comparison against latent-hypothesis information gain
+also survives Holm correction, but identical target EIG obtains that result, so
+it is not evidence for the IPV addition. All favorable and unfavorable controls
+are retained. No new coefficient or prompt selection was performed.
+
+Raw-byte reconstruction passed for all 257 native cases, matching 1,285 tensors
+and 2,827 metadata fields and restoring the exact evaluated cache. Full replay
+is active, with the first 4,200 rollouts showing zero numerical discrepancy.
+Added descriptive resource means and a per-case Qwen/exact-text identity check
+to the independent auditor; these add no hypothesis test or confirmatory claim.
+
+Rendered the complete result figures/tables for manuscript layout review; the
+postprocessing pipeline will regenerate its final artifact manifest after replay.
+The revised abstract and results report the null equation finding, inconclusive
+review comparisons, synthetic gating benefit and native/model limitations.
+Final audit, PDF/source packaging and the separate follow-up archive remain open.

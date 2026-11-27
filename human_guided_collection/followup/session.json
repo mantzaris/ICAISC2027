@@ -3,9 +3,12 @@
   "deadline_utc": "2026-11-27T22:13:07Z",
   "original_start_utc": "2026-11-26T18:13:07Z",
   "original_final_commit": "5e17447",
-  "status": "evaluation",
+  "status": "validation_and_manuscript",
   "original_results_preserved": true,
   "push_authorized": false,
   "branch": "main",
-  "frozen_utc": "2026-11-27T06:17:52.480765+00:00"
+  "frozen_utc": "2026-11-27T06:17:52.480765+00:00",
+  "evaluation_completed_utc": "2026-11-27T07:57:15.035170+00:00",
+  "evaluation_runs": 5,
+  "evaluation_rollouts": 28945
 }

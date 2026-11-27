@@ -33,6 +33,7 @@ def audit():
         if digest((ROOT / name).read_bytes()) != expected: raise AssertionError("Frozen bytes changed: " + name)
     costs = tensor([[1, 1, 0], [1, 1, 0], [1, 1, 0], [3, 2, 1]])
     runs = {}; unique_nli = {}; nli_records = 0
+    summary_indices = {}; control_paths = {}; resources = {}
     for tag, args in protocol["runs"].items():
         folder = ROOT / "runs" / tag
         config = json.loads((folder / "configuration.json").read_text())
@@ -43,6 +44,14 @@ def audit():
         summaries = json.loads((folder / "summary.json").read_text())
         index = {(r["id"], r["method"]): r for r in summaries}
         if len(index) != len(summaries) or set(index) != expected: raise AssertionError("Summary coverage mismatch")
+        summary_indices[tag] = index
+        resources[tag] = {}
+        for method in specs:
+            subset = [r for r in summaries if r["method"] == method]
+            resources[tag][method] = dict(episodes=len(subset),
+                mean_spent_energy_bandwidth_emissions=tensor([r["spent"] for r in subset]).mean(0).tolist(),
+                mean_requests=float(tensor([r["actions"] for r in subset]).mean()),
+                mean_post_review_requests=float(tensor([r["post_review_actions"] for r in subset]).mean()))
         seen = set(); counts = Counter(); maximum_brier_error = 0.
         for path in sorted(folder.glob("*.json.gz")):
             if len(seen) % 1000 == 0: check_deadline(reserve_minutes=35)
@@ -50,6 +59,9 @@ def audit():
             row = data["summary"]; key = (row["id"], row["method"])
             if key in seen or key not in expected: raise AssertionError("Duplicate or unregistered record")
             seen.add(key)
+            if tag in ("followup_eval_synthetic", "followup_eval_semantic_control") and row["method"] in (
+                    "auto_eig", "auto_ipv", "gold_eig", "gold_ipv"):
+                control_paths[(tag, *key)] = tuple(r["action"] for r in data["records"])
             if data["spec"] != specs[row["method"]] or row != index[key]: raise AssertionError("Record specification/summary mismatch")
             if data["world"]["split"] != "evaluation": raise AssertionError("Non-evaluation case")
             if [r["epoch"] for r in data["records"]] != list(range(12)): raise AssertionError("Incomplete chronology")
@@ -113,6 +125,20 @@ def audit():
         if seen != expected: raise AssertionError("Missing rollout")
         runs[tag] = dict(counts, maximum_brier_error=maximum_brier_error, pass_=True)
         print(json.dumps(dict(tag=tag, **runs[tag])), flush=True)
+    # Descriptive identity check only: this does not add a hypothesis test or
+    # modify the frozen exact-text contrast and multiplicity family.
+    exact_text_identity = {}
+    primary_tag = "followup_eval_synthetic"; control_tag = "followup_eval_semantic_control"
+    for primary_method, control_method in (("auto_eig", "gold_eig"), ("auto_ipv", "gold_ipv")):
+        left = summary_indices[primary_tag]; right = summary_indices[control_tag]
+        keys = sorted(k for k, m in left if m == primary_method)
+        if set(keys) != {k for k, m in right if m == control_method}: raise AssertionError("Unmatched exact-text diagnostic")
+        probability_error = (tensor([left[(k, primary_method)]["probability"] for k in keys])
+                             - tensor([right[(k, control_method)]["probability"] for k in keys])).abs()
+        exact_text_identity[primary_method] = dict(cases=len(keys), control=control_method,
+            maximum_forecast_difference=float(probability_error.max()),
+            differing_forecasts=int((probability_error != 0).sum()),
+            differing_paths=sum(control_paths[(primary_tag, k, primary_method)] != control_paths[(control_tag, k, control_method)] for k in keys))
     # Re-run the independent classifier on every unique held-out premise/claim.
     from .entailment import Entailment
     checker = Entailment(); signatures = sorted(unique_nli); maximum_nli_error = 0.; nli_decision_checks = 0
@@ -134,7 +160,10 @@ def audit():
                   rollouts=sum(r["rollouts"] for r in runs.values()), decisions=sum(r["decisions"] for r in runs.values()),
                   raw_files=len(protocol["raw_sources"]), unique_nli_pairs=len(unique_nli), nli_records=nli_records,
                   nli_decision_checks=nli_decision_checks, maximum_nli_probability_error=maximum_nli_error,
-                  nli_probability_tolerance=1e-4, **{"pass": True})
+                  nli_probability_tolerance=1e-4, resource_summaries=resources,
+                  exact_text_identity=exact_text_identity,
+                  diagnostic_scope="Resource means and cross-control identity are descriptive checks, not additional inferential tests.",
+                  **{"pass": True})
     write_json(ROOT / "followup/results/record_audit.json", output)
     print(json.dumps(output, indent=2))
 

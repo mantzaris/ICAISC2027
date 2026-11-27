@@ -1,0 +1,11 @@
+{
+  "updated_utc": "2026-11-27T07:57:15.036142+00:00",
+  "active": null,
+  "completed": [
+    "followup_eval_synthetic",
+    "followup_eval_real",
+    "followup_eval_phi_synthetic",
+    "followup_eval_phi_real",
+    "followup_eval_semantic_control"
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "tag": "followup_eval_real",
+  "updated_utc": "2026-11-27T07:57:43.054655+00:00",
+  "episodes": 3341,
+  "means": {
+    "auto_brier": {
+      "all": 0.1246631254008366,
+      "native": 0.1246631254008366,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1390,
+      "post_review_actions": 876,
+      "equation_changes": 16,
+      "immediate_annotation_changes": 94,
+      "accepted": 295
+    },
+    "auto_committee": {
+      "all": 0.1245614031352011,
+      "native": 0.1245614031352011,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1405,
+      "post_review_actions": 891,
+      "equation_changes": 39,
+      "immediate_annotation_changes": 106,
+      "accepted": 295
+    },
+    "auto_contraction": {
+      "all": 0.12408775718698421,
+      "native": 0.12408775718698421,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1391,
+      "post_review_actions": 878,
+      "equation_changes": 11,
+      "immediate_annotation_changes": 85,
+      "accepted": 295
+    },
+    "auto_eig": {
+      "all": 0.1239782437455791,
+      "native": 0.1239782437455791,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1395,
+      "post_review_actions": 881,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 94,
+      "accepted": 295
+    },
+    "auto_ipv": {
+      "all": 0.1239782437455791,
+      "native": 0.1239782437455791,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1395,
+      "post_review_actions": 881,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 94,
+      "accepted": 295
+    },
+    "auto_latent": {
+      "all": 0.15300347250672133,
+      "native": 0.15300347250672133,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1542,
+      "post_review_actions": 1028,
+      "equation_changes": 854,
+      "immediate_annotation_changes": 58,
+      "accepted": 295
+    },
+    "premission_ipv": {
+      "all": 0.12816605405738113,
+      "native": 0.12816605405738113,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1357,
+      "post_review_actions": 843,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 38,
+      "accepted": 114
+    },
+    "review_eig": {
+      "all": 0.12434667238317534,
+      "native": 0.12434667238317534,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1388,
+      "post_review_actions": 874,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 88,
+      "accepted": 314
+    },
+    "review_ipv": {
+      "all": 0.12434667238317534,
+      "native": 0.12434667238317534,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1388,
+      "post_review_actions": 874,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 88,
+      "accepted": 314
+    },
+    "review_list_ipv": {
+      "all": 0.12344930174193995,
+      "native": 0.12344930174193995,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1387,
+      "post_review_actions": 873,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 90,
+      "accepted": 312
+    },
+    "rules_eig": {
+      "all": 0.1326673376972265,
+      "native": 0.1326673376972265,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1364,
+      "post_review_actions": 850,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 40,
+      "accepted": 135
+    },
+    "sensor_eig": {
+      "all": 0.13281254100063883,
+      "native": 0.13281254100063883,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1358,
+      "post_review_actions": 844,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 0,
+      "accepted": 0
+    },
+    "ungated_ipv": {
+      "all": 0.11838097602213146,
+      "native": 0.11838097602213146,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1399,
+      "post_review_actions": 885,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 204,
+      "accepted": 769
+    }
+  },
+  "annotation_counts": {
+    "review_ipv": {
+      "reviews": 771,
+      "status_proposed": 768,
+      "verifier_stop": 768,
+      "nli_supported": 387,
+      "generative_supported": 421,
+      "proposed": 768,
+      "accepted": 314,
+      "verified": 314,
+      "status_generation_context_limit": 2,
+      "status_abstained": 1
+    },
+    "auto_contraction": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 295,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    },
+    "auto_latent": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 295,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    },
+    "ungated_ipv": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 769,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    },
+    "review_list_ipv": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 386,
+      "generative_supported": 422,
+      "proposed": 769,
+      "accepted": 312,
+      "verified": 312,
+      "status_generation_context_limit": 2
+    },
+    "review_eig": {
+      "reviews": 771,
+      "status_proposed": 768,
+      "verifier_stop": 768,
+      "nli_supported": 387,
+      "generative_supported": 421,
+      "proposed": 768,
+      "accepted": 314,
+      "verified": 314,
+      "status_abstained": 1,
+      "status_generation_context_limit": 2
+    },
+    "auto_ipv": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 295,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    },
+    "premission_ipv": {
+      "reviews": 257,
+      "status_proposed": 256,
+      "verifier_stop": 256,
+      "nli_supported": 140,
+      "generative_supported": 145,
+      "proposed": 256,
+      "accepted": 114,
+      "verified": 114,
+      "status_generation_context_limit": 1
+    },
+    "auto_committee": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 295,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    },
+    "rules_eig": {
+      "reviews": 771,
+      "status_abstained": 636,
+      "status_lexical": 135,
+      "proposed": 135,
+      "accepted": 135,
+      "verified": 135
+    },
+    "auto_eig": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 295,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    },
+    "auto_brier": {
+      "reviews": 771,
+      "status_proposed": 769,
+      "verifier_stop": 769,
+      "nli_supported": 379,
+      "generative_supported": 390,
+      "proposed": 769,
+      "accepted": 295,
+      "verified": 295,
+      "status_generation_context_limit": 2
+    }
+  },
+  "predicates": {
+    "review_ipv": {
+      "rain_unlikely": 202,
+      "rain_likely": 522,
+      "upstream_rising": 27,
+      "downstream_rising": 17
+    },
+    "auto_contraction": {
+      "rain_likely": 456,
+      "rain_unlikely": 255,
+      "upstream_rising": 28,
+      "downstream_rising": 30
+    },
+    "auto_latent": {
+      "rain_likely": 456,
+      "downstream_rising": 30,
+      "rain_unlikely": 255,
+      "upstream_rising": 28
+    },
+    "ungated_ipv": {
+      "downstream_rising": 30,
+      "rain_unlikely": 255,
+      "rain_likely": 456,
+      "upstream_rising": 28
+    },
+    "review_list_ipv": {
+      "rain_likely": 523,
+      "rain_unlikely": 202,
+      "downstream_rising": 16,
+      "upstream_rising": 28
+    },
+    "review_eig": {
+      "rain_unlikely": 202,
+      "rain_likely": 522,
+      "upstream_rising": 27,
+      "downstream_rising": 17
+    },
+    "auto_ipv": {
+      "rain_likely": 456,
+      "downstream_rising": 30,
+      "upstream_rising": 28,
+      "rain_unlikely": 255
+    },
+    "premission_ipv": {
+      "rain_likely": 150,
+      "downstream_rising": 13,
+      "rain_unlikely": 86,
+      "upstream_rising": 7
+    },
+    "auto_committee": {
+      "rain_unlikely": 255,
+      "rain_likely": 456,
+      "downstream_rising": 30,
+      "upstream_rising": 28
+    },
+    "auto_eig": {
+      "rain_unlikely": 255,
+      "rain_likely": 456,
+      "upstream_rising": 28,
+      "downstream_rising": 30
+    },
+    "auto_brier": {
+      "rain_unlikely": 255,
+      "downstream_rising": 30,
+      "rain_likely": 456,
+      "upstream_rising": 28
+    },
+    "rules_eig": {
+      "rain_likely": 126,
+      "rain_unlikely": 9
+    }
+  },
+  "paths_vs_eig": {
+    "auto_brier": {
+      "paired": 257,
+      "different": 16,
+      "different_after_review": 15
+    },
+    "auto_committee": {
+      "paired": 257,
+      "different": 37,
+      "different_after_review": 32
+    },
+    "auto_contraction": {
+      "paired": 257,
+      "different": 11,
+      "different_after_review": 8
+    },
+    "auto_eig": {
+      "paired": 257,
+      "different": 0,
+      "different_after_review": 0
+    },
+    "auto_ipv": {
+      "paired": 257,
+      "different": 0,
+      "different_after_review": 0
+    },
+    "auto_latent": {
+      "paired": 257,
+      "different": 252,
+      "different_after_review": 249
+    },
+    "premission_ipv": {
+      "paired": 257,
+      "different": 56,
+      "different_after_review": 56
+    },
+    "review_eig": {
+      "paired": 257,
+      "different": 51,
+      "different_after_review": 42
+    },
+    "review_ipv": {
+      "paired": 257,
+      "different": 51,
+      "different_after_review": 42
+    },
+    "review_list_ipv": {
+      "paired": 257,
+      "different": 50,
+      "different_after_review": 41
+    },
+    "rules_eig": {
+      "paired": 257,
+      "different": 89,
+      "different_after_review": 77
+    },
+    "sensor_eig": {
+      "paired": 257,
+      "different": 92,
+      "different_after_review": 76
+    },
+    "ungated_ipv": {
+      "paired": 257,
+      "different": 122,
+      "different_after_review": 98
+    }
+  },
+  "summary_sha256": "62f1c6ee072efbac3a886b443379e8275b4dd76f4db2f67a3f1268fb7a5cf5f5"
+}

@@ -1,0 +1,158 @@
+{
+  "tag": "followup_eval_phi_real",
+  "updated_utc": "2026-11-27T07:57:44.551022+00:00",
+  "episodes": 1028,
+  "means": {
+    "auto_eig": {
+      "all": 0.13606742670023553,
+      "native": 0.13606742670023553,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1364,
+      "post_review_actions": 850,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 9,
+      "accepted": 21
+    },
+    "auto_ipv": {
+      "all": 0.13606742670023553,
+      "native": 0.13606742670023553,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1364,
+      "post_review_actions": 850,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 9,
+      "accepted": 21
+    },
+    "review_ipv": {
+      "all": 0.1328632268803823,
+      "native": 0.1328632268803823,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1360,
+      "post_review_actions": 846,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 1,
+      "accepted": 4
+    },
+    "ungated_ipv": {
+      "all": 0.12796045374845647,
+      "native": 0.12796045374845647,
+      "episodes": 257,
+      "positive": 67,
+      "actions": 1379,
+      "post_review_actions": 865,
+      "equation_changes": 1,
+      "immediate_annotation_changes": 135,
+      "accepted": 457
+    }
+  },
+  "annotation_counts": {
+    "review_ipv": {
+      "reviews": 771,
+      "status_invalid_json_contract": 169,
+      "status_proposed": 515,
+      "verifier_stop": 515,
+      "nli_supported": 15,
+      "generative_supported": 40,
+      "proposed": 515,
+      "accepted": 4,
+      "verified": 4,
+      "status_abstained": 38,
+      "status_generation_length": 39,
+      "status_generation_context_limit": 10
+    },
+    "ungated_ipv": {
+      "reviews": 771,
+      "status_proposed": 457,
+      "verifier_stop": 457,
+      "nli_supported": 25,
+      "generative_supported": 150,
+      "proposed": 457,
+      "accepted": 457,
+      "verified": 21,
+      "status_invalid_json_contract": 132,
+      "status_abstained": 111,
+      "status_generation_length": 67,
+      "status_generation_context_limit": 4
+    },
+    "auto_ipv": {
+      "reviews": 771,
+      "status_proposed": 457,
+      "verifier_stop": 457,
+      "nli_supported": 25,
+      "generative_supported": 150,
+      "proposed": 457,
+      "accepted": 21,
+      "verified": 21,
+      "status_abstained": 111,
+      "status_generation_length": 67,
+      "status_invalid_json_contract": 132,
+      "status_generation_context_limit": 4
+    },
+    "auto_eig": {
+      "reviews": 771,
+      "status_proposed": 457,
+      "verifier_stop": 457,
+      "nli_supported": 25,
+      "generative_supported": 150,
+      "proposed": 457,
+      "accepted": 21,
+      "verified": 21,
+      "status_invalid_json_contract": 132,
+      "status_generation_length": 67,
+      "status_abstained": 111,
+      "status_generation_context_limit": 4
+    }
+  },
+  "predicates": {
+    "review_ipv": {
+      "rain_unlikely": 398,
+      "upstream_rising": 31,
+      "downstream_rising": 55,
+      "rain_likely": 31
+    },
+    "ungated_ipv": {
+      "rain_unlikely": 156,
+      "rain_likely": 133,
+      "upstream_rising": 57,
+      "downstream_rising": 111
+    },
+    "auto_ipv": {
+      "rain_unlikely": 156,
+      "upstream_rising": 57,
+      "rain_likely": 133,
+      "downstream_rising": 111
+    },
+    "auto_eig": {
+      "downstream_rising": 111,
+      "upstream_rising": 57,
+      "rain_likely": 133,
+      "rain_unlikely": 156
+    }
+  },
+  "paths_vs_eig": {
+    "auto_eig": {
+      "paired": 257,
+      "different": 0,
+      "different_after_review": 0
+    },
+    "auto_ipv": {
+      "paired": 257,
+      "different": 0,
+      "different_after_review": 0
+    },
+    "review_ipv": {
+      "paired": 257,
+      "different": 12,
+      "different_after_review": 10
+    },
+    "ungated_ipv": {
+      "paired": 257,
+      "different": 130,
+      "different_after_review": 110
+    }
+  },
+  "summary_sha256": "3a4d4fec8fda845cb5c7e1677556c49d562c8ddca17799bac5ab21c7ae63a781"
+}

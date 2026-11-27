@@ -1,0 +1,501 @@
+{
+  "tag": "followup_eval_synthetic",
+  "updated_utc": "2026-11-27T07:57:40.836263+00:00",
+  "episodes": 19968,
+  "means": {
+    "auto_brier": {
+      "all": 0.05093558327260754,
+      "irrelevant": 0.04540716495059202,
+      "misleading": 0.08474493084087142,
+      "useful": 0.022654654026359192,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 7958,
+      "post_review_actions": 4886,
+      "equation_changes": 580,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    },
+    "auto_committee": {
+      "all": 0.055252276132209954,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.08450789136817588,
+      "useful": 0.022271085175640228,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8621,
+      "post_review_actions": 5549,
+      "equation_changes": 1061,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    },
+    "auto_contraction": {
+      "all": 0.05605930571907717,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.08791655368148361,
+      "useful": 0.02128351162293412,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8586,
+      "post_review_actions": 5514,
+      "equation_changes": 195,
+      "immediate_annotation_changes": 900,
+      "accepted": 2048
+    },
+    "auto_eig": {
+      "all": 0.05474521260942444,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.08511424783150301,
+      "useful": 0.020143538143956564,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8533,
+      "post_review_actions": 5461,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    },
+    "auto_ipv": {
+      "all": 0.05481269270481878,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.0848853111173557,
+      "useful": 0.0205749151442869,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8533,
+      "post_review_actions": 5461,
+      "equation_changes": 75,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    },
+    "auto_latent": {
+      "all": 0.06821129446763871,
+      "irrelevant": 0.0818309598810619,
+      "misleading": 0.09140751654716026,
+      "useful": 0.031395406974694,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 9216,
+      "post_review_actions": 6144,
+      "equation_changes": 2867,
+      "immediate_annotation_changes": 125,
+      "accepted": 2048
+    },
+    "premission_ipv": {
+      "all": 0.05897785185281375,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.05897785185281375,
+      "useful": 0.05897785185281375,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 7875,
+      "post_review_actions": 4803,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 0,
+      "accepted": 0
+    },
+    "review_eig": {
+      "all": 0.05255583654652167,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.07119491608307665,
+      "useful": 0.027494741703674615,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8491,
+      "post_review_actions": 5419,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 894,
+      "accepted": 2042
+    },
+    "review_ipv": {
+      "all": 0.05254332521966616,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.07113565171770184,
+      "useful": 0.027516472088482898,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8491,
+      "post_review_actions": 5419,
+      "equation_changes": 12,
+      "immediate_annotation_changes": 894,
+      "accepted": 2042
+    },
+    "review_list_ipv": {
+      "all": 0.052278776739234006,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.06919378776571988,
+      "useful": 0.02866469059916837,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8497,
+      "post_review_actions": 5425,
+      "equation_changes": 26,
+      "immediate_annotation_changes": 900,
+      "accepted": 2048
+    },
+    "rules_eig": {
+      "all": 0.05093272279366882,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.0609896495705381,
+      "useful": 0.03283066695765462,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8495,
+      "post_review_actions": 5423,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 900,
+      "accepted": 2048
+    },
+    "sensor_eig": {
+      "all": 0.05897785185281375,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.05897785185281375,
+      "useful": 0.05897785185281375,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 7875,
+      "post_review_actions": 4803,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 0,
+      "accepted": 0
+    },
+    "ungated_ipv": {
+      "all": 0.05481269270481878,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.0848853111173557,
+      "useful": 0.0205749151442869,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8533,
+      "post_review_actions": 5461,
+      "equation_changes": 75,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    }
+  },
+  "annotation_counts": {
+    "auto_eig": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048,
+      "status_abstained": 1024
+    },
+    "auto_committee": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_abstained": 1024,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048
+    },
+    "premission_ipv": {
+      "reviews": 1536,
+      "status_no_available_passages": 1536
+    },
+    "review_eig": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2531,
+      "verifier_stop": 2531,
+      "nli_supported": 2042,
+      "generative_supported": 2042,
+      "proposed": 2531,
+      "accepted": 2042,
+      "verified": 2042,
+      "semantically_supported_proposals": 2042,
+      "unsupported_proposals": 489,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2042,
+      "status_abstained": 541
+    },
+    "rules_eig": {
+      "reviews": 4608,
+      "status_abstained": 2560,
+      "status_lexical": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048
+    },
+    "auto_ipv": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048,
+      "status_abstained": 1024
+    },
+    "auto_latent": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_abstained": 1024,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048
+    },
+    "review_ipv": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2531,
+      "verifier_stop": 2531,
+      "nli_supported": 2042,
+      "generative_supported": 2042,
+      "proposed": 2531,
+      "accepted": 2042,
+      "verified": 2042,
+      "semantically_supported_proposals": 2042,
+      "unsupported_proposals": 489,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2042,
+      "status_abstained": 541
+    },
+    "ungated_ipv": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048,
+      "status_abstained": 1024
+    },
+    "auto_brier": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_abstained": 1024,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048
+    },
+    "review_list_ipv": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2777,
+      "verifier_stop": 2777,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2777,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 729,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048,
+      "status_abstained": 295
+    },
+    "auto_contraction": {
+      "reviews": 4608,
+      "status_no_available_passages": 1536,
+      "status_proposed": 2048,
+      "verifier_stop": 2048,
+      "nli_supported": 2048,
+      "generative_supported": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048,
+      "status_abstained": 1024
+    }
+  },
+  "predicates": {
+    "auto_eig": {
+      "fault_A": 384,
+      "world_change": 384,
+      "shared_AB": 384,
+      "fault_B": 384,
+      "nominal": 512
+    },
+    "review_eig": {
+      "nominal": 1001,
+      "world_change": 378,
+      "shared_AB": 384,
+      "fault_A": 384,
+      "fault_B": 384
+    },
+    "rules_eig": {
+      "fault_B": 384,
+      "fault_A": 384,
+      "shared_AB": 384,
+      "world_change": 384,
+      "nominal": 512
+    },
+    "auto_ipv": {
+      "fault_B": 384,
+      "shared_AB": 384,
+      "world_change": 384,
+      "nominal": 512,
+      "fault_A": 384
+    },
+    "auto_committee": {
+      "fault_A": 384,
+      "shared_AB": 384,
+      "world_change": 384,
+      "nominal": 512,
+      "fault_B": 384
+    },
+    "review_ipv": {
+      "world_change": 378,
+      "nominal": 1001,
+      "shared_AB": 384,
+      "fault_A": 384,
+      "fault_B": 384
+    },
+    "ungated_ipv": {
+      "fault_B": 384,
+      "world_change": 384,
+      "fault_A": 384,
+      "nominal": 512,
+      "shared_AB": 384
+    },
+    "review_list_ipv": {
+      "shared_AB": 384,
+      "nominal": 1241,
+      "fault_B": 384,
+      "fault_A": 384,
+      "world_change": 384
+    },
+    "auto_contraction": {
+      "world_change": 384,
+      "fault_A": 384,
+      "fault_B": 384,
+      "shared_AB": 384,
+      "nominal": 512
+    },
+    "auto_latent": {
+      "world_change": 384,
+      "fault_B": 384,
+      "nominal": 512,
+      "fault_A": 384,
+      "shared_AB": 384
+    },
+    "auto_brier": {
+      "nominal": 512,
+      "world_change": 384,
+      "fault_A": 384,
+      "shared_AB": 384,
+      "fault_B": 384
+    }
+  },
+  "paths_vs_eig": {
+    "auto_brier": {
+      "paired": 1536,
+      "different": 580,
+      "different_after_review": 580
+    },
+    "auto_committee": {
+      "paired": 1536,
+      "different": 712,
+      "different_after_review": 712
+    },
+    "auto_contraction": {
+      "paired": 1536,
+      "different": 182,
+      "different_after_review": 182
+    },
+    "auto_eig": {
+      "paired": 1536,
+      "different": 0,
+      "different_after_review": 0
+    },
+    "auto_ipv": {
+      "paired": 1536,
+      "different": 75,
+      "different_after_review": 75
+    },
+    "auto_latent": {
+      "paired": 1536,
+      "different": 1464,
+      "different_after_review": 1464
+    },
+    "premission_ipv": {
+      "paired": 1536,
+      "different": 1024,
+      "different_after_review": 1024
+    },
+    "review_eig": {
+      "paired": 1536,
+      "different": 528,
+      "different_after_review": 528
+    },
+    "review_ipv": {
+      "paired": 1536,
+      "different": 540,
+      "different_after_review": 540
+    },
+    "review_list_ipv": {
+      "paired": 1536,
+      "different": 544,
+      "different_after_review": 544
+    },
+    "rules_eig": {
+      "paired": 1536,
+      "different": 671,
+      "different_after_review": 671
+    },
+    "sensor_eig": {
+      "paired": 1536,
+      "different": 1024,
+      "different_after_review": 1024
+    },
+    "ungated_ipv": {
+      "paired": 1536,
+      "different": 75,
+      "different_after_review": 75
+    }
+  },
+  "summary_sha256": "eb02a9f46ae78ac50fb5f23dfb1895dd1cbe9037937fad726b10d382354865ad"
+}

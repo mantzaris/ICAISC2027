@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Second-model sensitivity with Phi: four arms on 128 of the same synthetic worlds and all native cases. The DeBERTa gate is unchanged. These are within-model arm comparisons, not an independent dataset replication.}
+\label{tab:followup-phi}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Useful & Misleading & Irrelevant & Native\\
+\midrule
+Shared EIG & 0.0494 & 0.0906 & 0.0822 & 0.1361\\
+Shared IPV & 0.0494 & 0.0906 & 0.0822 & 0.1361\\
+Graph-review IPV & 0.0556 & 0.0794 & 0.0822 & 0.1329\\
+Ungated IPV & 0.0781 & 0.0943 & 0.0911 & 0.1280\\
+\bottomrule
+\end{tabular}
+\end{table}

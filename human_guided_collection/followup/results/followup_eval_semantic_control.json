@@ -1,0 +1,77 @@
+{
+  "tag": "followup_eval_semantic_control",
+  "updated_utc": "2026-11-27T07:57:45.853271+00:00",
+  "episodes": 3072,
+  "means": {
+    "gold_eig": {
+      "all": 0.05474521260942444,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.08511424783150301,
+      "useful": 0.020143538143956564,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8533,
+      "post_review_actions": 5461,
+      "equation_changes": 0,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    },
+    "gold_ipv": {
+      "all": 0.05481269270481878,
+      "irrelevant": 0.05897785185281375,
+      "misleading": 0.0848853111173557,
+      "useful": 0.0205749151442869,
+      "episodes": 1536,
+      "positive": 750,
+      "actions": 8533,
+      "post_review_actions": 5461,
+      "equation_changes": 75,
+      "immediate_annotation_changes": 887,
+      "accepted": 2048
+    }
+  },
+  "annotation_counts": {
+    "gold_eig": {
+      "reviews": 4608,
+      "status_abstained": 2560,
+      "status_exact_text_semantics": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048
+    },
+    "gold_ipv": {
+      "reviews": 4608,
+      "status_abstained": 2560,
+      "status_exact_text_semantics": 2048,
+      "proposed": 2048,
+      "accepted": 2048,
+      "verified": 2048,
+      "semantically_supported_proposals": 2048,
+      "unsupported_proposals": 0,
+      "unsupported_accepted": 0,
+      "supported_accepted": 2048
+    }
+  },
+  "predicates": {
+    "gold_eig": {
+      "world_change": 384,
+      "nominal": 512,
+      "shared_AB": 384,
+      "fault_A": 384,
+      "fault_B": 384
+    },
+    "gold_ipv": {
+      "world_change": 384,
+      "fault_B": 384,
+      "fault_A": 384,
+      "shared_AB": 384,
+      "nominal": 512
+    }
+  },
+  "paths_vs_eig": {},
+  "summary_sha256": "09414d7577b21a61bfb9fa8a6d906d266e81ee969a3a99c11aba0490c0676470"
+}

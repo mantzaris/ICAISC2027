@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-11-27T08:01:58.406797+00:00",
+  "source_final_sha256": "dec771a169b0209f4a28009b79e61f3573e20f928c6e5b60e523415da957e569",
+  "script_sha256": "807580e432dde3b54ff509eca9633c7b17a416e9c5690e790c277e309c42718f",
+  "artifacts": {
+    "figures/followup_primary.pdf": "8ab2cd4352b86688e4ad70a35f0da5d1dedabae9a7411aa3ee87523fa284c354",
+    "figures/followup_all_methods.pdf": "881816c482545b7d5538fb6068296a711784bbe011bd431ebd50ae9422222bbe",
+    "paper/followup_losses_table.tex": "f7fb60a545a38d0c130a4758471d37f12b2996c3353fa58d9cf0f814a76cc7a3",
+    "paper/followup_claims_table.tex": "6e9cb496961b6366e2a91bf651c2bb7ea75a47bb038058b3983f62be03ff1d9f",
+    "paper/followup_semantics_table.tex": "dc5ab83726c6481cd4b28ee5e5f8c8dda6b4529ecf751fa2b6757a0634a734b8",
+    "paper/followup_secondary_table.tex": "180b1db192d14bffe1a1a47332016ef8ea6257aab1237dbe7e98dda0ae2c99e9",
+    "paper/followup_selection_table.tex": "4ee5f591335aa80e169b4260f68597c29c87560ca1188cd2b1e4094bc65c5a8c",
+    "paper/followup_phi_table.tex": "4e51dbed3129c778458391a24c508526896986d019ae410303532ad98de170d2"
+  }
+}

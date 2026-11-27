@@ -1,0 +1,10 @@
+{
+  "completed_utc": "2026-11-27T07:57:51.094960+00:00",
+  "cases": 257,
+  "numeric_tensor_checks": 1285,
+  "metadata_checks": 2827,
+  "original_cache_sha256": "50c0c29364e0c8d25b36298771c50336dc22bae478486e401a168ff16be32a8e",
+  "raw_readers_sha256": "4e068f0b10c7f0bb69688c0066508c0ca7ee1b7553fd0c092184bc1746de5f7a",
+  "description": "All native evaluation/calibration tensors, reports and metadata rebuilt from pinned raw public data; no saved processed cache used.",
+  "pass": true
+}

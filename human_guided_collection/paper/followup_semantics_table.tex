@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Synthetic annotation semantics, including repeated reviews. S/U denotes matching/not matching the report's evaluator predicate and onset, even when the report is deceptive; confidence calibration is not assessed. These are annotation counts, not independent samples.}
+\label{tab:followup-semantics}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model/arm & Prop. & S & U & Acc. S & Acc. U\\
+\midrule
+Qwen Shared IPV & 2048 & 2048 & 0 & 2048 & 0\\
+Qwen Graph-review IPV & 2531 & 2042 & 489 & 2042 & 0\\
+Qwen Ungated IPV & 2048 & 2048 & 0 & 2048 & 0\\
+Phi Shared IPV & 640 & 355 & 285 & 355 & 0\\
+Phi Graph-review IPV & 746 & 266 & 480 & 266 & 0\\
+Phi Ungated IPV & 640 & 355 & 285 & 355 & 285\\
+\bottomrule
+\end{tabular}
+\end{table}
