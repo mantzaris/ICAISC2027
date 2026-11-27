@@ -106,12 +106,24 @@ def main():
             for m in ("auto_eig", "auto_ipv", "review_ipv", "ungated_ipv")]
     table("followup_phi_table.tex", "Second-model sensitivity with Phi: four arms on 128 of the same synthetic worlds and all native cases. The DeBERTa gate is unchanged. These are within-model arm comparisons, not an independent dataset replication.",
           "tab:followup-phi", ["Arm", "Useful", "Misleading", "Irrelevant", "Native"], rows, "lrrrr")
+    audit = json.loads((folder / "record_audit.json").read_text())
+    rows = []
+    for tag, label in (("followup_eval_synthetic", "Synthetic: all three report conditions"),
+                       ("followup_eval_real", "Native: all eligible cases")):
+        rows.append([r"\multicolumn{6}{l}{\textit{" + label + "}}"])
+        for method in ORDER:
+            item = audit["resource_summaries"][tag][method]
+            rows.append([SHORT[method], f"{item['mean_requests']:.2f}", f"{item['mean_post_review_requests']:.2f}"]
+                + [f"{value:.2f}" for value in item["mean_spent_energy_bandwidth_emissions"]])
+    table("followup_resources_table.tex", "Mean simulated collection use per episode. Later counts requests at epochs 4 or later. E/B/M are energy, bandwidth and emissions in declared model units; they exclude inference, analyst time and physical GPU energy. These are descriptive totals under a common resource envelope, not isolated hardware costs.",
+          "tab:followup-resources", ["Arm", "Requests", "Later", "E", "B", "M"], rows, "lrrrrr")
     files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "figures/followup_workbench.pdf", "paper/followup_losses_table.tex",
              "paper/followup_claims_table.tex", "paper/followup_semantics_table.tex",
-             "paper/followup_secondary_table.tex", "paper/followup_selection_table.tex", "paper/followup_phi_table.tex"]
+             "paper/followup_secondary_table.tex", "paper/followup_selection_table.tex", "paper/followup_phi_table.tex",
+             "paper/followup_resources_table.tex"]
     inputs = ["followup/results/" + name + ".json" for name in ("final", "followup_eval_synthetic",
         "followup_eval_real", "followup_eval_phi_synthetic", "followup_eval_phi_real")]
-    inputs += ["followup/selection_details.json"]
+    inputs += ["followup/selection_details.json", "followup/results/record_audit.json"]
     write_json(folder / "publication_figures.json", dict(generated_utc=now(), source_final_sha256=digest((folder / "final.json").read_bytes()),
         script_sha256=digest(Path(__file__).read_bytes()), source_artifacts={p: digest((ROOT / p).read_bytes()) for p in inputs},
         artifacts={p: digest((ROOT / p).read_bytes()) for p in files},
