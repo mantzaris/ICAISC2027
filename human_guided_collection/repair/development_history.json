@@ -1,0 +1,13 @@
+{
+  "first_probe_utc": "2026-11-27T16:14:00Z",
+  "before_evaluation": true,
+  "initial_synthetic_contexts": 64,
+  "initial_sensor_accuracy_intervals": [[0.74, 0.84], [0.84, 0.94], [0.66, 0.76], [0.69, 0.79]],
+  "initial_expected_oracle_advantage_synthetic": 0.022716319011834258,
+  "initial_expected_free_review_advantage_synthetic": 0.001192571789799952,
+  "initial_expected_oracle_advantage_semi_native": 0.0018586560990409354,
+  "initial_expected_free_review_advantage_semi_native": 0.0004988843753233518,
+  "initial_interpreter_assumption": "Default .97 correct, .01 incorrect and .02 abstention; not measured model performance.",
+  "revision": "Expand synthetic development and evaluation to a declared balanced regime mixture: 50% high-value specialist B, 25% high-quality redundant sources, 25% already-certain target priors. This deliberately creates heterogeneous review value; it is a development design choice, not evidence of external prevalence. Keep all four structures within every context and leave semi-native rules unchanged.",
+  "reason": "Initial synthetic review advantage was smaller than the intended .005 target despite oracle headroom. The revised benchmark explicitly tests a valuable specialist alongside negative controls. No evaluation cases were inspected."
+}

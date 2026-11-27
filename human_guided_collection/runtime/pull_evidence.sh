@@ -21,3 +21,10 @@ if [[ -f "$STUDY_ROOT/followup/protocol.json" ]]; then
     --include='native_evaluation_inventory.json' --include='artifact_inventory.json' --exclude='*' \
     -e "$TRANSFER_SSH" "$REMOTE_STUDY/followup/" "$STUDY_ROOT/followup/"
 fi
+if [[ -d "$STUDY_ROOT/repair" ]]; then
+  mkdir -p "$STUDY_ROOT/repair/results"
+  rsync -azu --include='*.json' --include='*.md' --exclude='*' \
+    -e "$TRANSFER_SSH" "$REMOTE_STUDY/repair/" "$STUDY_ROOT/repair/"
+  rsync -azu --include='*.json' --include='*.md' --exclude='*' \
+    -e "$TRANSFER_SSH" "$REMOTE_STUDY/repair/results/" "$STUDY_ROOT/repair/results/"
+fi

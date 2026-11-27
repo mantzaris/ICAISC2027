@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-11-27T16:08:00Z",
+  "status": "development_before_freeze",
+  "original_deadline_utc": "2026-11-27T22:13:07Z",
+  "objective": "Select report-guided structural reviews for their downstream collection value, with fewer reviews at noninferior prediction quality.",
+  "preserve": ["original study", "IPV follow-up", "both original reproduction archives", "all frozen source and hypotheses"],
+  "structural_edits": ["B aliases A rather than independent acquisition", "B polarity reversal", "composition of alias and reversal", "explicit independent/normal declarations"],
+  "method": "Exact finite-horizon CUDA planning over collection, report review and stopping. Reports reveal noisy structural information; report-conditioned graph mixtures retain uncertainty. Generic edit operators compile joint observation distributions, including shared-source dependence.",
+  "development_gate": "Demonstrate on development cases that privileged correct structural information can improve over a strong sensor-only mixture. This oracle is diagnostic, never a human-performance claim.",
+  "data": "Fresh seeded synthetic worlds and public USGS measurements from three previously unused catchments. Controlled transformations and generated processing notices on native measurements are explicitly semi-synthetic. 2021-2022 calibration, 2023 development, untouched 2026 evaluation bytes.",
+  "proposed_primary_targets": ["Selective review uses at least 30% fewer calls than reviewing both reports in each domain", "Selective-review Brier loss is within .005 of reviewing both reports in each domain", "Selective review improves Brier by .005 over the sensor-only mixture on synthetic structurally changed cases"],
+  "fairness": "Automatic, fixed, entropy-triggered and proposed review receive the same report text, surrogate outputs, structural edit capabilities, sensing resources and per-review time cost. Selectors cannot read unopened reports or cached responses. No-review has the same candidate graph mixture without report observations.",
+  "limits": "Finite repair vocabulary; retrospective snapshot acquisition; generated notices and controlled faults are not native operational incidents; surrogate review calls are not measured human workload; no claim of human visual-comprehension benefit.",
+  "execution": "Development and unit checks, frozen prospective protocol committed on main, fixed evaluation, complete replay/audit, revised paper and separate archive. No push, no new branches, no model weights or bulk records in Git."
+}

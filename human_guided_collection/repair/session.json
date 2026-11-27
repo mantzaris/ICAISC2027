@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-11-27T16:08:00Z",
+  "original_started_utc": "2026-11-26T18:13:07Z",
+  "deadline_utc": "2026-11-27T22:13:07Z",
+  "branch": "main",
+  "status": "development",
+  "push_authorized": false,
+  "preserve_previous_stages": true
+}
