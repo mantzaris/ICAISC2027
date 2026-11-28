@@ -1,0 +1,34 @@
+{
+  "status": "posthoc_conditional_model_not_human_validation",
+  "locked_utc": "2026-11-28T00:48:46.715551+00:00",
+  "known_prior_results": true,
+  "new_user_request": true,
+  "original_deadline_reset": false,
+  "original_deadline_utc": "2026-11-27T22:13:07Z",
+  "human_parameters_fitted": false,
+  "scenarios": 4,
+  "comparisons": 24,
+  "grid_settings": 12915,
+  "draws": 20000,
+  "bootstrap_seed": 96217,
+  "randomization_seed": 96218,
+  "source_hashes": {
+    "fatigue_model/__init__.py": "6830306d9f9f0c7467c579b7993913bc80e635f25e9bcd40293af50d50b82f82",
+    "fatigue_model/design.md": "b3765013e116397e1d4c4ef7ee85adf803fa8415c8c5700f1100fc908f66e7b2",
+    "fatigue_model/model.py": "12b360bdc4bfef28c0e9c66b1a5b04981a04e77736c9c67482710e87d98e85a6",
+    "fatigue_model/analyze.py": "c754ed826754bdb65f639d7cca14dbff8875637557637ebabada1d94724a9992",
+    "fatigue_model/test_model.py": "074e3d10273e07583c765f7bcf6b65c645f1b912bba37252fdbd810ef2c8a86a",
+    "fatigue_model/freeze.py": "bb00f26696cd3bc7b05aed3f223d01d277274d802168d5993427f757d20afd74",
+    "study/common.py": "c977eb117d0c084f52c3c61e6e951dea5ac9d10fb957ce66683a530e154e3e9f",
+    "analysis/statistics.py": "f2cc713cd8bc15f490a507742d6a7aa539175d81a7ea4c300a341936bff019ad"
+  },
+  "input_hashes": {
+    "attention_metrics/results/final.json": "f1e9a9839a43752026931cec1e0cebf8708f679c5a58eef956b58f08a29f0c34",
+    "attention_metrics/protocol.json": "2e316a12d2bd923795f90fbe76865835e3449efae9c7e335d039626d0c566c4a",
+    "fatigue_model/unit_checks.json": "748c31e5bd1cc0a69c7eaa4f384efd41d93e45100ef1c76f843ed2f843dde83b",
+    "attention_metrics/results/repair_primary_extraction.json": "add5a0741594d7bf2451edeb7bcfabb9fdf290d4e0a0d2ff134a3567bf6ecf03",
+    "attention_metrics/results/repair_secondary_extraction.json": "da207aa45f00ffca0ccfdca9647ec3711270676b86c3485b5fc582d1ce9fba2a",
+    "attention_metrics/results/repair_exact_text_extraction.json": "1757becf01b6da9717ec5c3e381a83f74f91d94afaeb45996587a30a7e3f85a6",
+    "attention_metrics/results/repair_deception_stress_extraction.json": "04b28e8ce9effd2859483eba685130545b85e59f9b05121a35a979ad40a4168c"
+  }
+}

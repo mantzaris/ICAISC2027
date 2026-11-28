@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-28T00:48:46.682629+00:00",
+  "passed": true,
+  "tests": 5,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "command": ".venv/bin/python -m unittest fatigue_model.test_model -v",
+  "source_hashes": {
+    "fatigue_model/model.py": "12b360bdc4bfef28c0e9c66b1a5b04981a04e77736c9c67482710e87d98e85a6",
+    "fatigue_model/test_model.py": "074e3d10273e07583c765f7bcf6b65c645f1b912bba37252fdbd810ef2c8a86a"
+  }
+}
