@@ -1,0 +1,82 @@
+{
+  "completed_utc": "2026-11-28T01:11:53.680936+00:00",
+  "kind": "posthoc_conditional_fatigue_load_model",
+  "source_commit": "3fbadcdeeeb57809c3853afbd64ed650dfb8e8d2",
+  "original_study_deadline_utc": "2026-11-27T22:13:07Z",
+  "original_deadline_reset": false,
+  "new_user_request_after_original_completion": true,
+  "new_generations": 0,
+  "new_policy_rollouts": 0,
+  "participants": 0,
+  "original_studies_unchanged": true,
+  "analysis": {
+    "status": "posthoc_conditional_model_not_human_validation",
+    "protocol_sha256": "37d79fdb070825e4b1d0c81550a1137c88294447ae4dda09c0f85f28016a95ff",
+    "rollouts": 172944,
+    "contrasts": 24,
+    "grid_settings_per_domain": 12915,
+    "raw_results_sha256": "400636dd5f27e775ce4fcd4438dd0754ccd1a7b9aa8d2710cc1809d4ad03a8fa",
+    "publication_sha256": "1f1f75629d607c7db5c628fabc8f5df9b334628f4436ee7af0c95ebd9fc0f9d6",
+    "human_fatigue_measured": false,
+    "human_parameters_fitted": false,
+    "original_forecasts_preserved": true,
+    "all_checks_passed": true
+  },
+  "title": {
+    "text": "Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration",
+    "whitespace_words": 8,
+    "hyphen_split_words": 10,
+    "requested_phrases": [
+      "orchestration",
+      "multi-domain intelligence",
+      "cognitive fatigue"
+    ],
+    "numerical_public_word_cap_found": false,
+    "checked_utc": "2026-11-28T01:11:55.321487+00:00",
+    "sources": [
+      "https://icaisc.eu/#submission",
+      "https://link.springer.com/series/558/information-for-authors-and-editors"
+    ],
+    "note": "No numerical title-word cap found in public ICAISC instructions or the linked Springer author-instructions PDF. No unstated portal constraint is claimed verified."
+  },
+  "package_manifest_sha256": "852e2e4cc204d43587fd75b4db9399a99fd03029a49065ea416c65850aec042a",
+  "source_validation_sha256": "343596788f20d9440857c7fcd39c6ebb4eccb6d85950d0a00d727baee6ca7d0c",
+  "previous_revision_sha256": "cface5c2bf1ec606e0b7691e055fc0ff5516fae17e0787dc113a1fa079ad4cec",
+  "package_files": {
+    "ICAISC2027_anonymous.pdf": {
+      "bytes": 472591,
+      "sha256": "df0ead8e4184c4c60dd02c20eb13acc1e3e00323a9a14b89e57618698d5c68c5",
+      "pages": 14,
+      "author_metadata": "Anonymous authors"
+    },
+    "ICAISC2027_named.pdf": {
+      "bytes": 491665,
+      "sha256": "28c548de5f52f316297cd8f104836b8d3e502cf230eb8875a60ad1854787451a",
+      "pages": 14,
+      "author_metadata": "Alexander V. Mantzaris, Haley Stinebrickner, James H. Korris"
+    },
+    "ICAISC2027_named_source.zip": {
+      "bytes": 749091,
+      "sha256": "d20e48bfce528600cc77825f6520bf2f23578b1a3c8ec17bda411004227d2c8b"
+    },
+    "supplement_anonymous.pdf": {
+      "bytes": 827383,
+      "sha256": "bf560aeca952cd0493e53b906d8ea9e995ac230c9e683bcc758bcdb0271dba98",
+      "pages": 55,
+      "author_metadata": "Anonymous authors"
+    }
+  },
+  "main_figures": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "network_nodes": {
+    "synthetic": 40,
+    "native": 40
+  },
+  "submission_performed": false,
+  "push_performed": false
+}

@@ -301,3 +301,13 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 2026-11-28T01:10:51.656797+00:00
 
 The main title is now **Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration** (8 whitespace-delimited words; 10 with hyphenated components split). The official ICAISC site and linked Springer author instructions state no numerical title-word cap in their public text. The anonymous and named main PDFs both build to 14 pages, with five figures and the two unchanged 40-node networks; the supplement has 55 pages. The title page and new two-panel figure were inspected at publication size. Both attention-analysis and fatigue-model integrity checks pass. All 24 conditional comparisons, the convex-effort uncertainty and high-rejection reversal remain visible. Scientific results and primary failures are unchanged. Final source-package reproduction and a separate fifth evidence archive follow this source checkpoint.
+
+## Checkpoint 35 — conditional model and renamed paper delivered
+
+2026-11-28T01:13:28.441496+00:00
+
+- The source checkpoint is 3fbadcd. Independent source-ZIP extraction/build reproduces the named paper and anonymous supplement; anonymous and named main versions each have 14 pages and five figures, and the supplement has 55 pages.
+- The separate 5,629,805-byte fatigue-model archive contains 107 evidence files plus its inventory. Local and Pod checks agree on SHA-256 965b34b0242e02d1f4ae460f74991fa44e3b95ce3e661521dd2050696af3185e. A fresh standalone extraction also passes the model guard with all four inputs and 24 contrasts.
+- All four previous archives are byte-identical on both machines; the four current manuscript/source bundle files also match. This completion checkpoint is outside the immutable fifth archive.
+- The new eight-word title includes orchestration, multi-domain intelligence and cognitive fatigue; public ICAISC/Springer instructions provided no numerical title-word cap to verify. The title explicitly identifies modeling rather than measured human fatigue reduction.
+- All scientific work is complete. No fresh generations, policy rollouts or participants were added, and the original study deadline was not reset. Compact results and figures stay on main; tensors, input records, PDFs and archives remain ignored. Nothing was pushed or submitted; the Pod service remains running.

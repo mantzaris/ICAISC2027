@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-28T01:11:59.681043+00:00",
+  "protocol_sha256": "37d79fdb070825e4b1d0c81550a1137c88294447ae4dda09c0f85f28016a95ff",
+  "archive_path": "artifacts/fatigue_model_exact_reproduction.tar.gz",
+  "archive_sha256": "965b34b0242e02d1f4ae460f74991fa44e3b95ce3e661521dd2050696af3185e",
+  "archive_bytes": 5629805,
+  "member_count": 108,
+  "uncompressed_source_bytes": 7976285,
+  "file_inventory_sha256": "407fa0554b6ab993d06287c2f1acfa59e43339664b43eaa74209fc3307ba28d7",
+  "unchanged_previous_archives": {
+    "exact_reproduction.tar.gz": "930b177c4649be61edda082948722cf0a0326a69f09dd7dcccc70aee9e75c2ef",
+    "followup_exact_reproduction.tar.gz": "813fef90bdf2ce0ef3aec4a21f144ea86f61c924fb233fd15a34916f9c63f010",
+    "repair_exact_reproduction.tar.gz": "fb6f16244b84644f87cb2e24da0ef4b0bd95ce851dae05db15987cb51581def9",
+    "attention_metrics_exact_reproduction.tar.gz": "d9ce51a3e20f5cb2c1510ffb5c3d7469a666b03f5fa4c30b7fd23bcd7b713c0b"
+  },
+  "original_archives_modified": false,
+  "scope": "Conditional model, all compact inputs, full GPU grid, publication artifacts and current paper/source bundle. Raw upstream data and trajectories remain in the linked previous archives.",
+  "git_policy": "Archive, input records and tensors ignored; compact code/results tracked."
+}

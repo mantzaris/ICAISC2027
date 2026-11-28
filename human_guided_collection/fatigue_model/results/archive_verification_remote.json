@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "verified_files": 107,
+  "uncompressed_file_bytes": 7976285,
+  "archive_sha256": "965b34b0242e02d1f4ae460f74991fa44e3b95ce3e661521dd2050696af3185e",
+  "archive_bytes": 5629805,
+  "compact_manifest_checked": true,
+  "protocol_sha256": "37d79fdb070825e4b1d0c81550a1137c88294447ae4dda09c0f85f28016a95ff"
+}
