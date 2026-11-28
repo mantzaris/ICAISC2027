@@ -14,6 +14,14 @@ This addition is separate from the original 28-hour window, which remains closed
 It supplies evidence about simulated attention demands, not human fatigue or
 display clutter. The original three studies and their archives remain unchanged.
 
+A subsequent request adds a separate
+[conditional computational fatigue-load model](../fatigue_model/README.md).
+Its unit linear scenario produces 28.0% lower accumulated proxy load than
+always-review and 9.8% lower than fixed-one. Convex effort removes the latter
+advantage, and expensive rejection handling reverses it. The figure and complete
+cost grid show these conditions explicitly. This is an uncalibrated scenario
+model, not a participant measurement or an update to the earlier frozen plan.
+
 ## The intended contribution
 
 Use the paper to ask: **Can decision-guided review reduce the material an

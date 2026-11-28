@@ -1,10 +1,12 @@
-# Selective structural review for human-guided collection
+# Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration
 
 The current ICAISC 2027 manuscript focuses on **allocating limited operator
 attention through selective report review**. Cognitive fatigue and visual
 distraction motivate the work. Measured outcomes include charged reviews and
 an exploratory set of scheduled-text and trace diagnostics. Lower visual
-clutter, workload and fatigue have not been demonstrated.
+clutter, workload and experienced fatigue have not been demonstrated. A separate
+conditional computational model now quantifies fatigue-related load under
+explicit, uncalibrated effort assumptions.
 The [attention-focused revision and future validation plan](docs/attention_focus.md)
 distinguishes these outcomes without changing the completed primary claim. Cited annotations change candidate measurement
 dependencies; a new downstream review-gain equation accounts for later sensing.
@@ -49,9 +51,21 @@ rejected interpretations and adverse report contributions; entropy review has
 fewer mode changes. All 54 corrected comparisons and unfavorable results are
 retained. The analysis uses the GPU and leaves the original studies unchanged.
 
-The anonymous main paper has **14 LNCS pages and four figures**, including
+The [conditional fatigue-load analysis](fatigue_model/README.md) combines
+observable operations, text exposure, mode changes and rejected interpretations.
+Under illustrative unit linear costs, synthetic modeled load is **28.0% lower
+than always-review** and **9.8% lower than fixed-one review**. All 12,915 tested
+settings favor selective review over always-review in mean modeled load, but
+the fixed-one comparison reverses under expensive rejection handling and is
+inconclusive with squared effort. These are assumptions to test, not fitted
+human fatigue reductions. The [main figure](figures/fatigue_model.pdf),
+[sensitivity figure](figures/fatigue_sensitivity.pdf) and complete 24-comparison
+table retain those limits. The expected accumulation curves are transformations
+of proxy means, not independent psychological evidence.
+
+The anonymous main paper has **14 LNCS pages and five figures**, including
 two networks with **40 nodes and 58 typed links each**. The named version also
-has 14 pages; the supplement has 51. The workbench passes fifteen scripted
+has 14 pages; the supplement has 55. The workbench passes fifteen scripted
 browser checks. These establish functionality, not human usability or a
 graph-over-list benefit. [Launch and reproduction guide](repair/REPRODUCE.md).
 
@@ -65,7 +79,7 @@ Review files are local artifacts, excluded from Git:
 The named authors are Alexander V. Mantzaris and Haley Stinebrickner at UCF,
 and James H. Korris at Creative Technologies Inc. The submission PDF remains
 anonymous. The [package manifest](runtime/paper_package.json) records page counts,
-author checks, four figures, network counts and evidence coverage.
+author checks, five figures, network counts and evidence coverage.
 
 The two earlier completed studies remain intact. The
 [first stage](results/study_summary.md) has 26,427 rollouts and a failed joint
@@ -90,6 +104,8 @@ The added diagnostics have a separate small ignored evidence archive, linked
 to the unchanged third-stage archive by checksum. See the
 [diagnostic reproduction guide](attention_metrics/REPRODUCE.md); per-episode
 records, model weights and paper bundles are excluded from Git.
+The later conditional model has its own [reproduction guide](fatigue_model/REPRODUCE.md)
+and small ignored archive; it preserves all four earlier archives.
 
 The method builds on [Mantzaris et al. (2019)](https://link.springer.com/article/10.1186/s40537-019-0187-2):
 event-label networks gain typed provenance, executable edits and action traces.

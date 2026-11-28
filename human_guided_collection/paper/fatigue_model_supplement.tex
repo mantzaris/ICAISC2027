@@ -1,0 +1,120 @@
+\subsection{Separate conditional analysis and construct boundaries}
+Following the completed trace analysis, a further request motivated an explicit
+computational fatigue proxy. This is a separate post-hoc model of known data.
+The earlier nine-diagnostic analysis and its 54-test family are unchanged;
+the present model does not relabel those counts as human fatigue observations.
+All coefficients and scenarios were hash-locked before computing these model
+outputs, without claiming prospective validation or independence.
+
+Matthews et al.~\cite{matthews2023fatigue} fit fatigue-related models to human
+ratings and effort choices, using recoverable/persistent components and an
+error-related contribution in the cognitive domain. That work motivates the
+structure and convexity sensitivity here, but supplies no calibrated mapping
+from our reports to fatigue. Gate rejection is not a measured human error,
+frustration response or workload score.
+
+The observable input is $E=O+aW/25+bS+cV$, with $L=E^q$.
+The operation term represents common action overhead; text, mode changes and
+rejection handling add costs. Twenty-five words are an explicit scaling unit,
+not an empirical reading-time conversion. Only schedule quantities and returned
+gate outputs enter this model. Hidden report truth, source duplication, target
+outcomes and hindsight adverse-contribution labels do not enter $E$.
+Cross-case navigation, setup and common pre-existing fatigue are outside its
+scope. No modeled fatigue feeds back into forecasts, decisions or compliance.
+
+\subsection{Accumulation and a falsifiable calibration boundary}
+Starting with $R_0=U_0=0$, the common-cadence recurrence is
+$R_{k+1}=\rho R_k+L_{i(k)}$, $U_{k+1}=U_k+\eta L_{i(k)}$ and $F_k=R_k+U_k$.
+This coarse surrogate differs from the cited fitted participant model.
+It assumes a common retention factor between cases and does not infer rest
+from shorter simulated action sequences. For any task sequence whose
+marginal distribution has common mean load $\mu_\pi$ under policy $\pi$,
+linearity of expectation gives
+\begin{equation}
+ \mathbb E[F_{k,\pi}]
+ =\left(\sum_{j=0}^{k-1}\rho^j+\eta k\right)\mu_\pi,
+ \qquad \mu_\pi=\mathbb E[E_{i,\pi}^{q}].
+ \label{eq:fatigue-factor}
+\end{equation}
+No independence between adjacent cases is required for this mean identity.
+For common $\rho\in[0,1]$, $\eta\ge0$ and $k>0$, the factor is positive and
+cancels from ratios of expected incremental loads. Thus the plotted curves
+illustrate a workload assumption; they do not create evidence of human fatigue
+from a short episode. The four counterfactual structures are not treated as
+an observed chronological session. The illustration uses 32 hypothetical cases,
+$\rho=.95$ and $\eta=.1$; an added nonzero initial fatigue changes percentages
+of total fatigue, though a common initial state does not change load differences.
+
+For the linear model ($q=1$), let $\Delta$ denote a selective-minus-fixed-one
+mean difference. Since $\Delta V>0$, selective review has lower mean load when
+\begin{equation}
+ c<c^*(a,b)=
+ -\frac{\Delta O+(a/25)\Delta W+b\Delta S}{\Delta V}.
+ \label{eq:fatigue-boundary}
+\end{equation}
+With $a=b=1$, $c^*=3.99$ operation-equivalents, marginal bootstrap interval
+$[3.27,4.79]$. With $a=b=0$, the boundary is 2.70, interval $[2.46,2.96]$.
+Because mean words and mode changes also fall against fixed-one, the latter
+is a sufficient mean condition for nonnegative additional reading/switching
+costs within this linear model. These are derived boundaries, not observed
+human rejection costs. A participant calibration study could falsify the
+benefit by estimating costs outside the favorable region. The convex model
+need not share this boundary: concentrated effort can reverse a mean advantage.
+
+\subsection{Fixed scenarios, uncertainty and complete sensitivity}
+Four scenarios were retained without retuning: unit linear
+($a=b=c=q=1$), unit convex ($a=b=c=1,q=2$), high rejection cost
+($a=b=1,c=8,q=1$), and operations only ($a=b=c=0,q=1$).
+The four scenarios, three review references and two domains form a separate
+24-comparison exploratory family. We use 20,000 paired CUDA cluster-bootstrap
+draws (seed 96217), marginal 95\% intervals, and one-sided cluster sign
+randomization (seed 96218) with one Holm correction. The latter retains the
+cluster-symmetry assumption. Synthetic cases use 2,048 contexts; native cases
+use 66 shared 14-day blocks, with a 35-block, 28-day sensitivity retained in
+the machine-readable results. These intervals concern variation in task inputs,
+not human variability, coefficient uncertainty or psychological validation.
+
+The full grid crosses 21 word costs $a=0,.1,\ldots,2$, five mode costs
+$b=0,.5,\ldots,2$, 41 rejection costs $c=0,.2,\ldots,8$, and
+$q\in\{1,1.5,2\}$: 12,915 settings per domain. All mean synthetic loads are
+lower than always-review in this specified grid, by 1.6--55.8\%.
+The fixed-one range is $-137.1$ to $+23.7$\% reduction; the entropy range is
+$-24.4$ to $+39.2$\%. Grid settings are sensitivity assumptions, not independent
+trials or probabilities of population benefit. No favorable region was selected
+after seeing results, and no claim extends beyond these ranges.
+
+\input{fatigue_model_table}
+
+The convex fixed-one estimate is $-2.3$\% reduction, interval $[-6.2,1.5]\%$;
+its advantage is inconclusive. High rejection cost instead yields a clear
+modeled increase: $-13.2$\% reduction, interval $[-16.4,-10.0]\%$.
+The lower expected-load results therefore support a conditional computational
+claim, with retained counterexamples. They do not repair the original failed
+joint primary target or establish quality superiority over fixed-one.
+
+Native selective review never requests a report and exactly matches sensor-only
+predictions. Its unit-linear proxy falls 50.96\% against fixed-one, reflecting
+avoided scheduled review effort. Synthetic sensor-only has still lower load
+than selective review but worse Brier (.10650 versus .09773); fixed-one has
+slightly lower mean Brier (.09721). The complete Phi, exact-text and low-truth
+scenario means remain in the numerical artifact. No fatigue assumptions alter
+their original predictive scores, including the deception-related failures.
+
+Five hand-derived CUDA checks cover effort units, a convexity-induced ranking
+reversal, retention limits, the linear rejection boundary and unequal cluster
+sizes. All four input hashes match. Mean Brier reconstruction differs by at most
+$2.78\times10^{-17}$; all Phi scenario means match exactly. The common-retention
+identity agrees numerically within $2.23\times10^{-16}$ across six retention
+and three persistence values. Scientific computation uses the RTX 6000 Ada,
+takes 3.26 seconds and peaks at 629.1 MiB of allocated CUDA memory. Parsing
+and rendering use the CPU. Raw grid tensors and all results are retained.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fatigue_sensitivity.pdf}
+\caption{Conditional cost sensitivity against fixed-one at $b=1$. Colors
+show linear-model reductions, saturated at $\pm30$\% for readability;
+the complete numerical grid is retained. Contours indicate zero mean benefit
+for each exponent, and the star marks unit costs. Native no-review is equivalent
+to sensor-only. These axes are assumed costs, not estimated human parameters.}
+\end{figure}
+\input{fatigue_full_table}

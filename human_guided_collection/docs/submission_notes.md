@@ -8,9 +8,18 @@ Creative Technologies Inc.
 ICAISC requests an anonymous PDF and non-anonymous source files, prefers
 around twelve pages and lists December 22, 2026 for submission.
 [Official instructions, checked November 27, 2026](https://icaisc.eu/#submission).
-The current main versions have 13 pages and four figures; the supplement has
-43 pages. Both main networks have 40 nodes and 58 typed links.
+The current main versions have 14 pages and five figures; the supplement has
+55 pages. Both main networks have 40 nodes and 58 typed links.
 The package records exact counts, checksums and author metadata.
+
+The title is **Cognitive Fatigue Modeling for Human-Guided Multi-Domain
+Intelligence Orchestration**. It includes all three requested keyword phrases
+and has eight whitespace-delimited words, or ten if hyphenated components are
+counted separately. The November 28, 2026 UTC check of the public ICAISC
+instructions and its linked [Springer author instructions](https://link.springer.com/series/558/information-for-authors-and-editors)
+found no numerical title-word limit. This is a conservative short title, not
+a claim of verifying an unstated portal cap. The supplementary title adds
+"Supplement:"; PDF metadata and the named source use the same paper title.
 
 The manuscript's AI declaration covers Codex assistance with method, code,
 literature, figure code and drafting, separately from the generative models
@@ -42,3 +51,11 @@ that fewer agent reviews measure human fatigue. The focused visual interface
 and participant validation are proposed future work. The full science archive
 retains its earlier paper snapshot; the current manuscript bundle is separately
 versioned. See [attention scope](attention_focus.md).
+
+The subsequent fatigue-model revision adds conditional computational predictions
+from immutable saved traces. Unit linear costs imply 28.0% lower synthetic load
+than always-review and 9.8% lower than fixed-one. The convex and high-rejection
+cases show that the latter advantage is not universal. The model does not fit
+human parameters or measure experienced fatigue; all 24 comparisons and the
+full cost grid remain available. Its fifth evidence archive is independent of
+the four previous archives, which retain their historical manuscript snapshots.

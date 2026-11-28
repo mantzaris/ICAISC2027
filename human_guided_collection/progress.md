@@ -283,3 +283,21 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Source-ZIP extraction and independent LaTeX rebuilding reproduce named-paper and supplement text. No overfull content or undefined references remains. Main-text percentages match the detailed results, and the unfavorable duplicate-source comparison is explicit.
 - The separate 4,562,187-byte diagnostic archive contains 92 verified files plus its inventory. Local and Pod verification agree on SHA-256 d9ce51a3e20f5cb2c1510ffb5c3d7469a666b03f5fa4c30b7fd23bcd7b713c0b. The base third-stage archive is unchanged. This verification checkpoint is recorded outside the immutable archive.
 - All scientific computations finished; no new generations or policy rollouts were required. The added analysis preserves the original study window, protocols, results and failed joint target. Compact sources/results are committed on main; per-episode records and bundles remain ignored. Nothing was pushed or submitted.
+
+## Checkpoint 32 — conditional fatigue-load model specified
+
+- A further user request authorized a figure/table linking the computational demands to fatigue. Added a separate uncalibrated effort-accumulation model, motivated by Matthews et al. (2023), with explicit reading, mode-change and rejection costs. The previous no-composite diagnostic analysis remains intact.
+- Locked four scenarios and the full 12,915-setting grid before computing outputs. Committed model definitions, code and five passing hand-derived CUDA checks on main as cc43362. No human parameters were fitted and no original study deadline was reset.
+
+## Checkpoint 33 — conditional model computed and visualized
+
+- CUDA computation completed in 3.26 seconds. All input hashes match; original Brier means agree within 2.78e-17, Phi scenario means match exactly, and the common-retention identity agrees within 2.23e-16.
+- Synthetic unit-linear load falls 27.96% against always-review and 9.82% against fixed-one. All tested cost settings favor always-review's replacement, but the fixed-one advantage is conditional: a convex penalty gives an inconclusive 2.32% higher load, and expensive rejection handling gives 13.18% higher load.
+- The linear break-even rejection cost is 3.99 operation-equivalents, interval [3.27,4.79]. It is a calibration condition, not an estimated human cost. Main and sensitivity figures show favorable and unfavorable cases; all 24 corrected comparisons are retained.
+- The original primary result, policies and four completed evidence archives remain unchanged. Paper integration and final artifact validation are underway.
+
+## Checkpoint 34 — manuscript title and conditional-model evidence checked
+
+2026-11-28T01:10:51.656797+00:00
+
+The main title is now **Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration** (8 whitespace-delimited words; 10 with hyphenated components split). The official ICAISC site and linked Springer author instructions state no numerical title-word cap in their public text. The anonymous and named main PDFs both build to 14 pages, with five figures and the two unchanged 40-node networks; the supplement has 55 pages. The title page and new two-panel figure were inspected at publication size. Both attention-analysis and fatigue-model integrity checks pass. All 24 conditional comparisons, the convex-effort uncertainty and high-rejection reversal remain visible. Scientific results and primary failures are unchanged. Final source-package reproduction and a separate fifth evidence archive follow this source checkpoint.

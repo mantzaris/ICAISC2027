@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-11-28T01:01:07.065445+00:00",
+  "script_sha256": "922de91269cdbb4981eb877f4426b4ead6e3d137e1b9fdb5822f501edc129fe0",
+  "source_hashes": {
+    "fatigue_model/results/final.json": "400636dd5f27e775ce4fcd4438dd0754ccd1a7b9aa8d2710cc1809d4ad03a8fa",
+    "fatigue_model/results/plot_synthetic.json": "e3b2e0d04b6d1f733ad441e1521eb89d70312c867a2e4cb905b0f79c052b14be",
+    "fatigue_model/results/plot_semi_native.json": "80a3eafbce415be562285131cd6766cf6bf8442fe1ac263cf4d864df7fdf01d5"
+  },
+  "artifacts": {
+    "figures/fatigue_model.pdf": "2a35e9f9308fcf1eb568082c36f66cb25ec9f1f9b184ba285c08406d212159e1",
+    "figures/fatigue_sensitivity.pdf": "bcb75e7a894a845b749ce3b2f00b782c2aa3e0528b029cbd878b34d99e0bdc87",
+    "paper/fatigue_model_table.tex": "ebfa3cd4519f4864fdd465a0acee37e255da2872cebbfea046aefe8d83a51149",
+    "paper/fatigue_full_table.tex": "1b707cfd74ae8af5bab3f99a3b135c59d6031786c998224154b33a1a62c55a08",
+    "fatigue_model/README.md": "3181524961d7dc713fd85f8218b3d004a5603c96db6b2c91f5494b15e6fad574"
+  },
+  "font_processing": "Ghostscript TrueType subsetting; vector geometry retained"
+}

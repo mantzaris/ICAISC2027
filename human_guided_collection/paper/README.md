@@ -1,19 +1,24 @@
 # ICAISC 2027 manuscript
 
-The current paper is **Selective Structural Review for Collection with Limited
-Operator Attention**. It presents cited executable dependency edits, downstream
+The current paper is **Cognitive Fatigue Modeling for Human-Guided Multi-Domain
+Intelligence Orchestration**. It presents cited executable dependency edits, downstream
 review-gain planning, a functional graph/list workbench and the third GPU study.
 The current framing treats review counts as a proxy for potential attention
-demands. Visual clutter, human workload and cognitive fatigue remain unmeasured.
+demands. A separately locked conditional model adds an accumulated fatigue-load
+proxy, four effort scenarios and a 12,915-setting sensitivity analysis. It is
+uncalibrated: visual clutter, human workload and experienced fatigue remain unmeasured.
 The supplement adds a proposed focused-display design and separate human
 validation requirements; no primary result has changed.
 Earlier experiments, failed hypotheses and complete controls remain in the
 supplement and their unchanged evidence archives.
 
-The anonymous and named main PDFs each have **13 LNCS pages and four figures**.
-The anonymous supplement has **43 pages**. Both main network diagrams have
+The anonymous and named main PDFs each have **14 LNCS pages and five figures**.
+The anonymous supplement has **55 pages**. Both main network diagrams have
 **40 nodes and 58 typed links**, with JSON/GEXF exports. The official preference
 is around twelve pages, not a stated hard maximum.
+The title has eight words, or ten when both hyphenated terms are split.
+No numerical title-word cap was found in the public ICAISC or linked Springer
+instructions; see [the recorded check](../docs/submission_notes.md).
 
 The results support review efficiency against always-review: 57.3% fewer
 synthetic reviews and no semi-native reviews within the prespecified quality

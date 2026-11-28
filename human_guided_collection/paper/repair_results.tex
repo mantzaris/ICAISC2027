@@ -60,47 +60,28 @@ selective Brier deteriorates to .13534, compared with .10650 for sensor-only
 inference. Correct extraction cannot compensate for false reports.
 
 \subsection{Exploratory attention-demand diagnostics}
-After completing the study, we expanded attention-focused reporting to nine
-diagnostics from 172,944 saved matched-policy rollouts.
-These post-hoc outcomes describe scheduled exposure and operations, not human
-fatigue. Table~\ref{tab:attention-demands} retains favorable and unfavorable
-differences. The supplement defines every measure and reports all 54 contrasts
-(nine measures, three comparators, two domains), with marginal 95\% cluster
-intervals and one Holm correction. No policies or primary targets changed.
-
-Synthetic scheduled report-word exposure falls from 53.96 to 23.07 against
-both-review (57.3\%), and from 27.96 to 23.07 against fixed polarity (17.5\%).
-The latter difference is $-4.89$ words, interval $[-6.01,-3.78]$, adjusted
-$p=.0027$. Executed operations fall from four to 3.458 against either comparator
-(13.5\%; interval for the difference $[-.563,-.521]$, adjusted $p=.0027$).
-Misleading-notice exposures fall 55.8\% against both-review and 11.9\% against
-fixed polarity. This is fewer notices encountered, not better truth filtering:
-the misleading fraction per review is 10.58\%, versus 10.22\% for both-review
-and 10.25\% for fixed polarity.
-
-\input{attention_metrics_table}
-
+After the study, we analyzed nine trace diagnostics across 172,944 saved
+matched-policy rollouts. The supplement retains all 54 comparisons and their
+Holm correction. Synthetic scheduled text falls 17.5\% against fixed polarity
+and 57.3\% against both-review; operations fall 13.5\% against either.
+The text difference from fixed polarity is $-4.89$ words per episode,
+95\% interval $[-6.01,-3.78]$, adjusted $p=.0027$.
 Rejected outputs fall 59.9\% against both-review but rise from zero to .201
-against fixed polarity. Reports with adverse terminal loss contributions
-also rise against fixed polarity, from .200 to .282; this diagnostic deletes
-report conditioning while holding the realized sensor history fixed, without
-replanning. Mode changes decrease slightly against both-review and fixed
-polarity, but increase 29.7\% against entropy-triggered review. These tradeoffs,
-and fixed polarity's slightly better mean Brier, preclude a uniform advantage.
-Native report-exposure measures are zero because selective review never opens
-a report; this matches sensor-only inference. Human workload, display clutter
-and fatigue remain unmeasured.
+against fixed polarity. Adverse terminal report contributions also increase
+against fixed polarity, and mode changes increase against entropy review.
+Fewer misleading notices are encountered because fewer reports are requested,
+without better truth selection. These tradeoffs motivate conditional modeling
+rather than equating fewer requests with less fatigue.
+
+\input{fatigue_model_main}
 
 \subsection{Execution and interface evidence}
-All 220,984 rollouts and 883,936 decision records reproduce exactly from
-saved outputs. An independent audit reconstructs 38,432 public editor inputs;
-rebuilding 354 native snapshots from 36 raw files also gives zero numerical
-difference. Ten scientific checks and fifteen scripted browser checks pass.
-These establish implementation consistency, not forecast-model validity or
-human usability. Both displayed provenance networks have 40 nodes and 58
-typed links, with machine-readable exports.
+All 220,984 rollouts and 883,936 decisions reproduce exactly. An independent
+audit reconstructs 38,432 editor inputs; 354 native snapshots rebuilt from
+36 raw files also match exactly. Ten scientific and fifteen browser checks
+establish implementation consistency, not model validity or human usability.
+Both displayed networks have 40 nodes and 58 typed links with exported records.
 
-The shared evaluation/audit workflow used one RTX 6000 Ada; its device energy
-was .08775 kWh. The supplement retains full telemetry, controls, subgroup
-results, provenance and the pre-scoring correction. Review-call reductions
-are neither measured GPU savings nor evidence of lower human fatigue.
+The shared evaluation/audit workflow used .08775 kWh on one RTX 6000 Ada.
+Full telemetry, controls and provenance remain in the supplement; fewer
+reviews do not establish GPU-energy savings.
