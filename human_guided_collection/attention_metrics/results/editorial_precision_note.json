@@ -1,0 +1,8 @@
+{
+  "updated_utc": "2026-11-28T00:33:07.184826+00:00",
+  "scope": "Editorial clarification only; all computed values, tests, code and protocols unchanged.",
+  "change": "Describe the synthetic duplicate-source comparison with entropy as higher, rather than calling all synthetic duplicate-source comparisons inconclusive.",
+  "previous_draft_archive_sha256": "dec4ba1e0dad50656e765f559748b9923f105d24a54cdf4b5b43f886d13aead7",
+  "previous_draft_preserved_at": "artifacts/attention_metrics_pre_final.tar.gz",
+  "new_statistical_computations": false
+}
