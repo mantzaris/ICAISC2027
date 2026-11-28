@@ -1,0 +1,35 @@
+{
+  "status": "posthoc_exploratory_saved_trace_analysis",
+  "locked_utc": "2026-11-28T00:19:53.181360+00:00",
+  "authorization": "New user request for additional cognitive-fatigue-oriented metrics after the completed study.",
+  "original_deadline_utc": "2026-11-27T22:13:07Z",
+  "original_deadline_reset": false,
+  "known_prior_results": true,
+  "new_generations": false,
+  "new_rollouts": false,
+  "human_measurements": false,
+  "family_size": 54,
+  "metrics": 9,
+  "references": 3,
+  "domains": 2,
+  "draws": 20000,
+  "bootstrap_seed": 87411,
+  "randomization_seed": 87412,
+  "source_hashes": {
+    "attention_metrics/__init__.py": "1866d3599077f240392ba9b44154b9546696ea31d8a4801d41a79c355fd4b0ff",
+    "attention_metrics/design.md": "098b7a81830617e30ffaafd334baf59db929794f86ca80c1f8ef59b458ae97b1",
+    "attention_metrics/metrics.py": "6405052635bb4caa680410811b8aa7a39a124fa89c6e053dbf6897cd42588a85",
+    "attention_metrics/test_metrics.py": "f0dca0a3373d32d2b246779f6e2b9e251b1a72f101f25fe7047fb0205f7ad9df",
+    "attention_metrics/freeze.py": "d1aa6f89024b37f5d706296e18eadc4e49131f5d3defb7e8403ed6c9153eff34",
+    "attention_metrics/analyze.py": "e4144ce01158e0ed1bce8431487b18276a8e296013f254c233a09f4d01228478"
+  },
+  "input_hashes": {
+    "repair/protocol.json": "4dfed613d227feaeaa2f55d1e945737132224f131b2e891839a90595af837bde",
+    "repair/results/final.json": "2801459c77cc1d0830f81c6515f5bf073edb5d1aff79a0cda72a754ade1f6640",
+    "attention_metrics/unit_checks.json": "b9d7e0eee9114a9d26c602c359efce707308ef2994162deaca2f68dad9bf6a31",
+    "repair/results/repair_primary_manifest.json": "20c21398faea343b22bf8405e26c1e37891b89b92969759cc981d3fcd5edeff9",
+    "repair/results/repair_secondary_manifest.json": "d6a3f0b7ce0de5b84734e58d437fe4d1d9ad82ce197c3aa2c9e44e789238058f",
+    "repair/results/repair_exact_text_manifest.json": "3ab4da8d567ba3d88e6867d0700bf976bfe80e1d956c7bc9f85c2e5f0952dbea",
+    "repair/results/repair_deception_stress_manifest.json": "e34b504e46e153fa05c36873677f00563e4f286596fa22ba8890e52ec0c22600"
+  }
+}

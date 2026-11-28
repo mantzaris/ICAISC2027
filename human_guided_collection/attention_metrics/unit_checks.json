@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-11-28T00:19:53.153735+00:00",
+  "passed": true,
+  "tests": 4,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "command": ".venv/bin/python -m unittest attention_metrics.test_metrics -v",
+  "exit_code": 0,
+  "seconds": 0.565,
+  "source_hashes": {
+    "attention_metrics/metrics.py": "6405052635bb4caa680410811b8aa7a39a124fa89c6e053dbf6897cd42588a85",
+    "attention_metrics/test_metrics.py": "f0dca0a3373d32d2b246779f6e2b9e251b1a72f101f25fe7047fb0205f7ad9df"
+  }
+}
