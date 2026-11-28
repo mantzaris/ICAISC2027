@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "verified_files": 92,
+  "uncompressed_file_bytes": 5139562,
+  "archive_sha256": "d9ce51a3e20f5cb2c1510ffb5c3d7469a666b03f5fa4c30b7fd23bcd7b713c0b",
+  "archive_bytes": 4562187,
+  "compact_manifest_checked": true,
+  "protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "analysis": {
+    "status": "posthoc_exploratory_saved_trace_analysis",
+    "protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+    "rollouts": 172944,
+    "contrasts": 54,
+    "raw_results_sha256": "f1e9a9839a43752026931cec1e0cebf8708f679c5a58eef956b58f08a29f0c34",
+    "publication_sha256": "8117ed6f634e8e7564e5d0044a5363f57537e08da0ff8ea4b160d65ee580fab4",
+    "per_episode_archives_checked": true,
+    "original_forecasts_preserved": true,
+    "human_fatigue_measured": false,
+    "all_checks_passed": true
+  },
+  "checked_utc": "2026-11-28T00:36:40.259908+00:00",
+  "current_paper_files_verified": 4,
+  "base_archive_unchanged": true
+}

@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-11-28T00:35:46.707821+00:00",
+  "protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "archive_path": "artifacts/attention_metrics_exact_reproduction.tar.gz",
+  "archive_sha256": "d9ce51a3e20f5cb2c1510ffb5c3d7469a666b03f5fa4c30b7fd23bcd7b713c0b",
+  "archive_bytes": 4562187,
+  "member_count": 93,
+  "uncompressed_source_bytes": 5139562,
+  "file_inventory_sha256": "4138d5fd374086a670df1f85a0b989dd132e9272e1829308ca6a14cabb26c743",
+  "base_archive_sha256": "fb6f16244b84644f87cb2e24da0ef4b0bd95ce851dae05db15987cb51581def9",
+  "scope": "Post-hoc diagnostic code, compact per-episode records, complete statistical results and current paper bundle. Restore on top of the immutable third-stage archive for raw inputs; no weights or environments included.",
+  "original_archives_modified": false,
+  "git_policy": "Archive and per-episode records ignored; commit compact code/results only."
+}

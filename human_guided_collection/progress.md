@@ -276,3 +276,10 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Synthetic scheduled text falls 57.3% versus always-review and 17.5% versus fixed polarity; operations fall 13.5% against both. Against fixed polarity, rejected outputs and adverse terminal contributions increase. Against entropy review, mode changes increase 29.7%.
 - The raw forecasts contain algebraic zero movements represented by approximately 1e-16 roundoff. A documented reporting-only 1e-12 precision rule suppresses meaningless ratios and interpretations; all original tests remain in the 54-test family and raw results remain unchanged.
 - Human fatigue, workload, reading time and visual clutter are still unmeasured. The original fifth primary target still fails. Manuscript integration and package checks are underway.
+
+## Checkpoint 31 — attention diagnostics delivered and verified
+
+- The anonymous/named main papers have 14 pages and four figures, retaining both 40-node/58-link networks. The 51-page supplement includes all 54 exploratory contrasts, both full metric plots, controls, conditional rates and the report-deletion equation.
+- Source-ZIP extraction and independent LaTeX rebuilding reproduce named-paper and supplement text. No overfull content or undefined references remains. Main-text percentages match the detailed results, and the unfavorable duplicate-source comparison is explicit.
+- The separate 4,562,187-byte diagnostic archive contains 92 verified files plus its inventory. Local and Pod verification agree on SHA-256 d9ce51a3e20f5cb2c1510ffb5c3d7469a666b03f5fa4c30b7fd23bcd7b713c0b. The base third-stage archive is unchanged. This verification checkpoint is recorded outside the immutable archive.
+- All scientific computations finished; no new generations or policy rollouts were required. The added analysis preserves the original study window, protocols, results and failed joint target. Compact sources/results are committed on main; per-episode records and bundles remain ignored. Nothing was pushed or submitted.

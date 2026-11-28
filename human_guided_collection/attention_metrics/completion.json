@@ -1,0 +1,40 @@
+{
+  "completed_utc": "2026-11-28T00:37:27.950520+00:00",
+  "status": "complete",
+  "scope": "Newly requested post-hoc saved-trace attention-demand analysis after the original study completed.",
+  "original_deadline_reset": false,
+  "original_studies_unchanged": true,
+  "metrics": 9,
+  "contrasts": 54,
+  "rollouts": 172944,
+  "human_fatigue_measured": false,
+  "source_commit": "ddeb74f9de52b1afbbd321e4cf87840a49f1e02b",
+  "archive_sha256": "d9ce51a3e20f5cb2c1510ffb5c3d7469a666b03f5fa4c30b7fd23bcd7b713c0b",
+  "archive_bytes": 4562187,
+  "local_verified_files": 92,
+  "remote_verified_files": 92,
+  "paper_files_verified": 4,
+  "main_pages": 14,
+  "supplement_pages": 51,
+  "main_figures": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "network_nodes": {
+    "synthetic": 40,
+    "native": 40
+  },
+  "evidence_hashes": {
+    "attention_metrics/results/final.json": "f1e9a9839a43752026931cec1e0cebf8708f679c5a58eef956b58f08a29f0c34",
+    "attention_metrics/results/reporting.json": "e2360e769abec3f53bbac56a20347da1ebc01f184899127c390958e01c560f33",
+    "attention_metrics/results/archive_verification_local.json": "952b471f54f232acae5c78ea41f15b5b5063ed4d1ac555d0d33abb654f645e71",
+    "attention_metrics/results/archive_verification_remote.json": "6c9ec56810e3848e4605f93e9c8f2e057ad185df037d80dd7c4e13fc952d782d",
+    "runtime/paper_attention_metrics_revision.json": "cface5c2bf1ec606e0b7691e055fc0ff5516fae17e0787dc113a1fa079ad4cec",
+    "runtime/paper_package.json": "bf5482db1f7fc15ff93b4607083bb2637867b6427114158207f8f8d6c7887a20",
+    "repair/results/source_bundle_validation.json": "dbd1b94078b872ce44617641b247f5386cf2272dc7d6795d0b130838851ed31d"
+  },
+  "push_performed": false,
+  "submission_performed": false
+}

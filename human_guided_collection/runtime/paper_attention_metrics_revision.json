@@ -1,0 +1,65 @@
+{
+  "completed_utc": "2026-11-28T00:35:44.784801+00:00",
+  "kind": "posthoc_saved_trace_attention_metrics",
+  "source_commit": "ddeb74f9de52b1afbbd321e4cf87840a49f1e02b",
+  "original_study_deadline_utc": "2026-11-27T22:13:07Z",
+  "original_deadline_reset": false,
+  "new_user_request_after_original_completion": true,
+  "new_generations": 0,
+  "new_policy_rollouts": 0,
+  "participants": 0,
+  "original_studies_unchanged": true,
+  "analysis": {
+    "status": "posthoc_exploratory_saved_trace_analysis",
+    "protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+    "rollouts": 172944,
+    "contrasts": 54,
+    "raw_results_sha256": "f1e9a9839a43752026931cec1e0cebf8708f679c5a58eef956b58f08a29f0c34",
+    "publication_sha256": "8117ed6f634e8e7564e5d0044a5363f57537e08da0ff8ea4b160d65ee580fab4",
+    "per_episode_archives_checked": true,
+    "original_forecasts_preserved": true,
+    "human_fatigue_measured": false,
+    "all_checks_passed": true
+  },
+  "package_manifest_sha256": "bf5482db1f7fc15ff93b4607083bb2637867b6427114158207f8f8d6c7887a20",
+  "source_validation_sha256": "dbd1b94078b872ce44617641b247f5386cf2272dc7d6795d0b130838851ed31d",
+  "previous_attention_revision_sha256": "d2805a2970e190f3a29c46ffdd08ebaab8fa3686691aa518c84cbd42d5225336",
+  "base_archive_sha256": "fb6f16244b84644f87cb2e24da0ef4b0bd95ce851dae05db15987cb51581def9",
+  "package_files": {
+    "ICAISC2027_anonymous.pdf": {
+      "bytes": 412467,
+      "sha256": "409913bff6a5f11c470194abbc7abca26566d756840aa3a91eaae410a4233630",
+      "pages": 14,
+      "author_metadata": "Anonymous authors"
+    },
+    "ICAISC2027_named.pdf": {
+      "bytes": 431650,
+      "sha256": "522f5bb60a93cffcf6ae723f03594f65a5a267d8d645cb317974b3dcc568a330",
+      "pages": 14,
+      "author_metadata": "Alexander V. Mantzaris, Haley Stinebrickner, James H. Korris"
+    },
+    "ICAISC2027_named_source.zip": {
+      "bytes": 654775,
+      "sha256": "f37ec5a587c085aa998a99c2a7133be4566415c618cb9ff26250f253a098edae"
+    },
+    "supplement_anonymous.pdf": {
+      "bytes": 744476,
+      "sha256": "5dee74d324d75d0ec411aa356d1979d0174c27c06e6b66d98d8e2632a2c4c8ee",
+      "pages": 51,
+      "author_metadata": "Anonymous authors"
+    }
+  },
+  "main_figures": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "network_nodes": {
+    "synthetic": 40,
+    "native": 40
+  },
+  "submission_performed": false,
+  "push_performed": false,
+  "editorial_precision_note_sha256": "c9ae377a175d3bfd7626e1bad1a4cd1cdf77d7287cc903ebf1fda16274bcdf08"
+}
