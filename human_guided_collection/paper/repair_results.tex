@@ -59,6 +59,37 @@ a different intervention. Under .55 actual notice truth with .90 assumed,
 selective Brier deteriorates to .13534, compared with .10650 for sensor-only
 inference. Correct extraction cannot compensate for false reports.
 
+\subsection{Exploratory attention-demand diagnostics}
+After completing the study, we expanded attention-focused reporting to nine
+diagnostics from 172,944 saved matched-policy rollouts.
+These post-hoc outcomes describe scheduled exposure and operations, not human
+fatigue. Table~\ref{tab:attention-demands} retains favorable and unfavorable
+differences. The supplement defines every measure and reports all 54 contrasts
+(nine measures, three comparators, two domains), with marginal 95\% cluster
+intervals and one Holm correction. No policies or primary targets changed.
+
+Synthetic scheduled report-word exposure falls from 53.96 to 23.07 against
+both-review (57.3\%), and from 27.96 to 23.07 against fixed polarity (17.5\%).
+The latter difference is $-4.89$ words, interval $[-6.01,-3.78]$, adjusted
+$p=.0027$. Executed operations fall from four to 3.458 against either comparator
+(13.5\%; interval for the difference $[-.563,-.521]$, adjusted $p=.0027$).
+Misleading-notice exposures fall 55.8\% against both-review and 11.9\% against
+fixed polarity. This is fewer notices encountered, not better truth filtering:
+the misleading fraction per review is 10.6\%, versus 10.2\% for either comparator.
+
+\input{attention_metrics_table}
+
+Rejected outputs fall 59.9\% against both-review but rise from zero to .201
+against fixed polarity. Reports with adverse terminal loss contributions
+also rise against fixed polarity, from .200 to .282; this diagnostic deletes
+report conditioning while holding the realized sensor history fixed, without
+replanning. Mode changes decrease slightly against both-review and fixed
+polarity, but increase 29.7\% against entropy-triggered review. These tradeoffs,
+and fixed polarity's slightly better mean Brier, preclude a uniform advantage.
+Native report-exposure measures are zero because selective review never opens
+a report; this matches sensor-only inference. Human workload, display clutter
+and fatigue remain unmeasured.
+
 \subsection{Execution and interface evidence}
 All 220,984 rollouts and 883,936 decision records reproduce exactly from
 saved outputs. An independent audit reconstructs 38,432 public editor inputs;

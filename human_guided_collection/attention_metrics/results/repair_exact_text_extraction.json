@@ -1,0 +1,18 @@
+{
+  "tag": "repair_exact_text",
+  "input_manifest_sha256": "3ab4da8d567ba3d88e6867d0700bf976bfe80e1d956c7bc9f85c2e5f0952dbea",
+  "input_chunks": 76,
+  "rows": 28824,
+  "methods": [
+    "all_review",
+    "selective_value",
+    "sensor_mixture"
+  ],
+  "maximum_probability_error": 0.0,
+  "repeated_actions": 0,
+  "output": "runs/attention_metrics/repair_exact_text.jsonl.gz",
+  "output_bytes": 396617,
+  "output_sha256": "7a55f9b68c4fddea46a0d1673018b9936b65570af4946f864f647559d74ab0b0",
+  "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "completed_utc": "2026-11-28T00:20:31.962119+00:00"
+}

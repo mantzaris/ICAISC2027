@@ -1,0 +1,21 @@
+{
+  "tag": "repair_primary",
+  "input_manifest_sha256": "20c21398faea343b22bf8405e26c1e37891b89b92969759cc981d3fcd5edeff9",
+  "input_chunks": 76,
+  "rows": 57648,
+  "methods": [
+    "all_review",
+    "entropy_review",
+    "fixed_one",
+    "myopic_review",
+    "selective_value",
+    "sensor_mixture"
+  ],
+  "maximum_probability_error": 0.0,
+  "repeated_actions": 0,
+  "output": "runs/attention_metrics/repair_primary.jsonl.gz",
+  "output_bytes": 739579,
+  "output_sha256": "08871ba8c2665dc39b1986a20e20320702ae428e988dc1aab26c91fed1b46847",
+  "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "completed_utc": "2026-11-28T00:20:18.658025+00:00"
+}

@@ -5,6 +5,15 @@ the completed studies on November 27, 2026. It is not a new preregistration or
 a new experiment. The original five-target primary family remains unchanged;
 four targets passed and the joint claim failed.
 
+On November 28, a further user request authorized an
+[exploratory analysis of saved traces](../attention_metrics/README.md).
+It now measures scheduled report text, mode changes, rejected and misleading
+report exposures, duplicate-source acquisitions, terminal contribution
+diagnostics, forecast movement and executed operations, alongside review count.
+This addition is separate from the original 28-hour window, which remains closed.
+It supplies evidence about simulated attention demands, not human fatigue or
+display clutter. The original three studies and their archives remain unchanged.
+
 ## The intended contribution
 
 Use the paper to ask: **Can decision-guided review reduce the material an
@@ -48,7 +57,7 @@ current interface already performs or benefits from this filtering.
 
 | Construct | Suitable observation | Current evidence |
 | --- | --- | --- |
-| Potential review demand | Charged report-review requests | Measured in agent experiments |
+| Potential review demand | Review requests, scheduled text and trace diagnostics | Original counts plus exploratory saved-trace analysis |
 | Visual exposure/clutter | Displayed items, duplication, occlusion, perceptual search measures | Not measured |
 | Experienced workload | Human subjective workload and task-performance measures | Not measured |
 | Cognitive fatigue | Change over sustained task blocks on a separately chosen fatigue measure | Not measured |

@@ -1,0 +1,40 @@
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Synthetic diagnostics for all six matched inference policies. Means per episode; report-conditional rates are ratios of totals.}
+\begin{tabular}{lrrrrrr}\toprule
+Measure & Sensor & Both & Fixed & Entropy & Myopic & Selective \\\midrule
+Review requests & 0 & 2.00000 & 1.00000 & 1.41699 & 0 & 0.85388 \\
+Report words & 0 & 53.96021 & 27.96191 & 38.21021 & 0 & 23.06726 \\
+Mode changes & 0 & 1.00000 & 1.00000 & 0.72168 & 0 & 0.93567 \\
+Rejected interpretations & 0 & 0.50085 & 0 & 0.35645 & 0 & 0.20105 \\
+Misleading notices & 0 & 0.20447 & 0.10254 & 0.14734 & 0 & 0.09033 \\
+Duplicate sources & 0 & 0.01135 & 0.01318 & 0.00781 & 0 & 0.01111 \\
+Adverse report contributions & 0 & 0.51685 & 0.19958 & 0.35083 & 0 & 0.28162 \\
+Forecast movement & 0 & 0 & 0 & 0 & 0 & 0.00015 \\
+Executed operations & 3.00000 & 4.00000 & 4.00000 & 3.70898 & 3.00000 & 3.45801 \\
+Brier loss & 0.10650 & 0.09983 & 0.09721 & 0.10039 & 0.10650 & 0.09773 \\
+Positive deletion loss sum & 0 & 0.04562 & 0.02933 & 0.04504 & 0 & 0.04084 \\
+\midrule
+Rejected per review & -- & 0.25043 & 0 & 0.25155 & -- & 0.23545 \\
+Misleading per review & -- & 0.10223 & 0.10254 & 0.10398 & -- & 0.10579 \\
+Adverse per review & -- & 0.25842 & 0.19958 & 0.24759 & -- & 0.32981 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Semi-native diagnostics for all six matched inference policies. Means per episode; report-conditional rates are ratios of totals.}
+\begin{tabular}{lrrrrrr}\toprule
+Measure & Sensor & Both & Fixed & Entropy & Myopic & Selective \\\midrule
+Review requests & 0 & 2.00000 & 1.00000 & 0.85593 & 0 & 0 \\
+Report words & 0 & 53.92090 & 27.91949 & 23.10452 & 0 & 0 \\
+Mode changes & 0 & 1.00000 & 1.00000 & 0.55085 & 0 & 0 \\
+Rejected interpretations & 0 & 0.49929 & 0 & 0.20480 & 0 & 0 \\
+Misleading notices & 0 & 0.20763 & 0.11229 & 0.09181 & 0 & 0 \\
+Duplicate sources & 0 & 0.00212 & 0.09040 & 0.00212 & 0 & 0 \\
+Adverse report contributions & 0 & 0.11723 & 0.14548 & 0.03884 & 0 & 0 \\
+Forecast movement & 0 & 0 & 0 & 0 & 0 & 0 \\
+Executed operations & 3.00000 & 4.00000 & 4.00000 & 3.43785 & 3.00000 & 3.00000 \\
+Brier loss & 0.13824 & 0.14224 & 0.13799 & 0.14404 & 0.13824 & 0.13824 \\
+Positive deletion loss sum & 0 & 0.00286 & 0.00291 & 0.00184 & 0 & 0 \\
+\midrule
+Rejected per review & -- & 0.24965 & 0 & 0.23927 & -- & -- \\
+Misleading per review & -- & 0.10381 & 0.11229 & 0.10726 & -- & -- \\
+Adverse per review & -- & 0.05862 & 0.14548 & 0.04538 & -- & -- \\
+\bottomrule\end{tabular}\end{table}

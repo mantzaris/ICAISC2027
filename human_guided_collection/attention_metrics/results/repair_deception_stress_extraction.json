@@ -1,0 +1,18 @@
+{
+  "tag": "repair_deception_stress",
+  "input_manifest_sha256": "e34b504e46e153fa05c36873677f00563e4f286596fa22ba8890e52ec0c22600",
+  "input_chunks": 76,
+  "rows": 28824,
+  "methods": [
+    "all_review",
+    "selective_value",
+    "sensor_mixture"
+  ],
+  "maximum_probability_error": 0.0,
+  "repeated_actions": 0,
+  "output": "runs/attention_metrics/repair_deception_stress.jsonl.gz",
+  "output_bytes": 404583,
+  "output_sha256": "ed13b6bb484bfe0be95775a76e2ad03c1c30c8eab74637a1705443909d9d5da0",
+  "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "completed_utc": "2026-11-28T00:20:37.085276+00:00"
+}

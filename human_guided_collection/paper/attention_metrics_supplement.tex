@@ -1,0 +1,113 @@
+\subsection{Scope and definitions}
+This analysis followed a new request after closure of the original study window.
+The original results were known. Definitions, code and the 54-comparison family
+were hash-locked before extracting these diagnostics; that audit step does not
+make the analysis prospective or independent. We used six controllers sharing
+the same joint inference model in the Qwen and Phi runs, and three available
+matched controllers in each exact-text and low-truth run: 172,944 saved rollouts.
+There were no new generations, policy rollouts, participants or display changes.
+The original failed joint primary claim remains unchanged.
+
+For each episode we measure: (1) report-review requests; (2) scheduled report
+words, counted as whitespace-separated units in requested report bodies, once
+per request; (3) transitions between report and sensor actions in the executed
+sequence; (4) requested reports ending in interpreter abstention; (5) requests
+whose declaration is false relative to the simulated structure; (6) acquisition
+of both A and B when B copies A, possibly complemented; (7) reports with adverse
+terminal contributions, defined below; (8) total absolute target-probability
+movement immediately after reviews; and (9) total executed report/sensor actions.
+STOP and padding do not count as operations or transitions. Reports/sensors
+cannot be requested twice within an episode; repeated acquisitions are zero
+for every policy and cannot demonstrate a reduction.
+
+Word exposure is a schedule quantity, not words actually read, dwell time or
+display clutter. Mode changes are not measured human switch costs. Human
+task-switch experiments motivate investigating switching~\cite{rogers1995switch},
+but do not calibrate this simulated count. Misleading and duplicate labels are
+available only to the evaluator, never to the selector. A repeated source can
+still inform structural inference, and an abstention can still change beliefs.
+
+Let $H$ be the terminal acquired history, $\mathcal R(H)$ its reviewed reports,
+$y\in\{0,1\}$ the realized target, and $p_H=P(Y=1\mid H)$ the same calibrated
+posterior used during collection. Define the adverse-contribution diagnostic
+\begin{equation}
+ A(H,y)=\sum_{r\in\mathcal R(H)}
+ \mathbf 1\!\left\{(p_H-y)^2-(p_{H\setminus r}-y)^2>10^{-12}\right\}.
+ \label{eq:attention-adverse}
+\end{equation}
+Here $H\setminus r$ removes only the conditioning on report $r$'s interpretation;
+all sensor values and other reports stay fixed. No acquisition is replanned and
+no time is refunded. This newly specified diagnostic describes a realized
+contribution with hindsight, not the causal benefit of declining a review.
+The positive loss-difference sum is also reported descriptively. Useful learning
+may increase forecast movement, so that metric has no universal preferred
+direction. These measures are not combined into a purported fatigue score.
+
+\subsection{Inference, numerical precision and verification}
+The 54 Qwen contrasts cover nine metrics, three references (both-review, fixed
+polarity and entropy-triggered review), and two domains. We use all 8,192
+synthetic and 1,416 semi-native episodes per controller. Paired CUDA float64
+bootstrap inference uses 20,000 draws and the original 2,048 synthetic contexts
+or 66 shared native 14-day clusters. Intervals are marginal 95\%, not
+simultaneous; one-sided cluster sign randomizations assume cluster symmetry.
+One Holm correction covers the complete family. Relative reductions are ratios
+of means. Native 28-day sensitivity retains 35 shared clusters; for example,
+the text difference from fixed polarity is $-27.92$, interval $[-28.03,-27.82]$,
+and the operation difference remains $-1$. This is avoided review cost.
+
+Algebraically unchanged forecast probabilities can differ at approximately
+$10^{-16}$ through floating-point evaluation. After extraction, a reporting
+rule treats magnitudes at or below $10^{-12}$ as numerical zero and suppresses
+ratios with such baselines. Three raw native forecast-movement tests detect
+roundoff, which we do not interpret as behavioral reductions. Their raw tests
+remain in the full 54-test family, and all unmodified results and the subsequent
+reporting rule are archived. No favorable outcome is promoted to a primary target.
+
+Every original input chunk passes its SHA-256 check. Reconstructed terminal and
+intermediate probabilities match exactly; review counts and state transitions
+also match. Mean Brier reproduction differs by at most $2.78\times10^{-17}$.
+Four hand-derived checks cover STOP/padding, transitions, exposure counts and
+report deletion, including direct enumeration against the posterior table.
+All nine metrics agree exactly across 57,648 Qwen/Phi pairs. This is a shared-path
+consistency check, not independent model replication. CUDA extraction/inference
+takes 30.6 seconds, peaking at 635.1 MiB allocated memory on the RTX 6000 Ada.
+String counting, parsing, serialization and rendering use the CPU; no CPU
+versus GPU speedup or per-policy energy saving is claimed.
+
+\subsection{Complete outcomes and competing demands}
+Synthetic selective review reduces scheduled text 17.5\% against fixed polarity
+and 57.3\% against both-review. Operations fall 13.5\% against either.
+Misleading-notice exposure falls 11.9\% and 55.8\%, respectively, but its fraction
+per review is 10.58\%, versus 10.25\% for fixed polarity and 10.22\% for both.
+Thus the exposure reduction does not demonstrate improved truth selection.
+The same caution applies to correlated review/word/rejection reductions.
+
+Fixed polarity has zero rejected outputs, compared with .201 for selective;
+adverse report contributions are .200 versus .282. The synthetic mode-change
+reduction against fixed polarity and both-review is 6.4\%, with adjusted
+$p=.0497$, whereas mode changes increase 29.7\% against entropy review.
+Duplicate-source acquisition differences are small and inconclusive in the
+synthetic comparisons. These tradeoffs rule out a uniform attention-demand
+advantage. Predictive quality remains the original result: noninferiority
+against both-review, no established superiority over fixed polarity, and a
+failed changed-structure target. No human fatigue percentage is inferred.
+
+\input{attention_full_table}
+\input{attention_controls_table}
+\clearpage
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{attention_synthetic.pdf}
+\caption{All nine synthetic diagnostics and all three comparators. Filled
+points mark nonzero reductions supported after the complete Holm correction;
+intervals are marginal 95\%. Negative means fewer counted demands, not
+necessarily a psychological benefit. Forecast movement is scaled by 1,000.}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{attention_semi_native.pdf}
+\caption{All nine semi-native diagnostics. Selective review equals sensor-only
+inference and never opens a report. Forecast-movement differences are numerical
+roundoff, not a reduction in attention demands. Other zero-review outcomes
+describe avoided review cost, not demonstrated native report filtering.}
+\end{figure}
+\clearpage
+\input{attention_family_table}

@@ -1,0 +1,21 @@
+{
+  "tag": "repair_secondary",
+  "input_manifest_sha256": "d6a3f0b7ce0de5b84734e58d437fe4d1d9ad82ce197c3aa2c9e44e789238058f",
+  "input_chunks": 76,
+  "rows": 57648,
+  "methods": [
+    "all_review",
+    "entropy_review",
+    "fixed_one",
+    "myopic_review",
+    "selective_value",
+    "sensor_mixture"
+  ],
+  "maximum_probability_error": 0.0,
+  "repeated_actions": 0,
+  "output": "runs/attention_metrics/repair_secondary.jsonl.gz",
+  "output_bytes": 739581,
+  "output_sha256": "f52f365d522f1811660827d4f290960e4de9118d4c5433ccd85bf63c503b4181",
+  "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "completed_utc": "2026-11-28T00:20:26.965373+00:00"
+}

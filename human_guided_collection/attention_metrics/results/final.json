@@ -1,0 +1,2470 @@
+{
+  "completed_utc": "2026-11-28T00:20:40.196221+00:00",
+  "status": "posthoc_exploratory_saved_trace_analysis",
+  "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+  "original_protocol_sha256": "f31fea75f1a0ad2b43cde6f89bfde6d4c2c0c233c58c2e2a5360317a96da0671",
+  "family_size": 54,
+  "summary": {
+    "repair_primary": {
+      "synthetic": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.960205078125,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.5008544921875,
+          "misleading_reviews": 0.2044677734375,
+          "duplicate_sources": 0.0113525390625,
+          "adverse_reports": 0.516845703125,
+          "review_forecast_movement": 1.205476114708639e-16,
+          "operations": 4.0,
+          "brier": 0.09983235438680582,
+          "adverse_loss_mass": 0.045619558855018845,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.25042724609375,
+            "misleading_reviews": 0.10223388671875,
+            "adverse_reports": 0.2584228515625
+          }
+        },
+        "entropy_review": {
+          "reviews": 1.4169921875,
+          "report_words": 38.210205078125,
+          "mode_changes": 0.7216796875,
+          "rejected_reviews": 0.3564453125,
+          "misleading_reviews": 0.1473388671875,
+          "duplicate_sources": 0.0078125,
+          "adverse_reports": 0.350830078125,
+          "review_forecast_movement": 9.228932180103955e-17,
+          "operations": 3.708984375,
+          "brier": 0.10039382489925361,
+          "adverse_loss_mass": 0.045035430662463447,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.25155065472088217,
+            "misleading_reviews": 0.10398001378359752,
+            "adverse_reports": 0.24758787043418332
+          }
+        },
+        "fixed_one": {
+          "reviews": 1.0,
+          "report_words": 27.9619140625,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.1025390625,
+          "duplicate_sources": 0.01318359375,
+          "adverse_reports": 0.1995849609375,
+          "review_forecast_movement": 5.87802748911858e-17,
+          "operations": 4.0,
+          "brier": 0.09721058685532619,
+          "adverse_loss_mass": 0.029327370864069,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.1025390625,
+            "adverse_reports": 0.1995849609375
+          }
+        },
+        "myopic_review": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.10650283436260582,
+          "adverse_loss_mass": 0.0,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "selective_value": {
+          "reviews": 0.8538818359375,
+          "report_words": 23.0672607421875,
+          "mode_changes": 0.9356689453125,
+          "rejected_reviews": 0.2010498046875,
+          "misleading_reviews": 0.09033203125,
+          "duplicate_sources": 0.0111083984375,
+          "adverse_reports": 0.2816162109375,
+          "review_forecast_movement": 0.00015310146545154064,
+          "operations": 3.4580078125,
+          "brier": 0.09772522967406429,
+          "adverse_loss_mass": 0.04084339630093288,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.23545389563974267,
+            "misleading_reviews": 0.10578984989278056,
+            "adverse_reports": 0.32980700500357396
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.10650283436260582,
+          "adverse_loss_mass": 0.0,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.92090395480226,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.4992937853107345,
+          "misleading_reviews": 0.2076271186440678,
+          "duplicate_sources": 0.00211864406779661,
+          "adverse_reports": 0.1172316384180791,
+          "review_forecast_movement": 6.51060341859544e-17,
+          "operations": 4.0,
+          "brier": 0.1422408385607903,
+          "adverse_loss_mass": 0.0028648477838621057,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.24964689265536724,
+            "misleading_reviews": 0.1038135593220339,
+            "adverse_reports": 0.05861581920903955
+          }
+        },
+        "entropy_review": {
+          "reviews": 0.8559322033898306,
+          "report_words": 23.1045197740113,
+          "mode_changes": 0.5508474576271186,
+          "rejected_reviews": 0.20480225988700565,
+          "misleading_reviews": 0.09180790960451977,
+          "duplicate_sources": 0.00211864406779661,
+          "adverse_reports": 0.03884180790960452,
+          "review_forecast_movement": 3.440044859140448e-17,
+          "operations": 3.437853107344633,
+          "brier": 0.14404378808000923,
+          "adverse_loss_mass": 0.0018388467451530659,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.23927392739273926,
+            "misleading_reviews": 0.10726072607260725,
+            "adverse_reports": 0.04537953795379538
+          }
+        },
+        "fixed_one": {
+          "reviews": 1.0,
+          "report_words": 27.91949152542373,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.11228813559322035,
+          "duplicate_sources": 0.0903954802259887,
+          "adverse_reports": 0.14548022598870056,
+          "review_forecast_movement": 3.291074255553739e-17,
+          "operations": 4.0,
+          "brier": 0.13798999583616464,
+          "adverse_loss_mass": 0.0029060396238701886,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.11228813559322035,
+            "adverse_reports": 0.14548022598870056
+          }
+        },
+        "myopic_review": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "selective_value": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      }
+    },
+    "repair_secondary": {
+      "synthetic": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.960205078125,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.5008544921875,
+          "misleading_reviews": 0.2044677734375,
+          "duplicate_sources": 0.0113525390625,
+          "adverse_reports": 0.516845703125,
+          "review_forecast_movement": 1.205476114708639e-16,
+          "operations": 4.0,
+          "brier": 0.09983235438680582,
+          "adverse_loss_mass": 0.045619558855018845,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.25042724609375,
+            "misleading_reviews": 0.10223388671875,
+            "adverse_reports": 0.2584228515625
+          }
+        },
+        "entropy_review": {
+          "reviews": 1.4169921875,
+          "report_words": 38.210205078125,
+          "mode_changes": 0.7216796875,
+          "rejected_reviews": 0.3564453125,
+          "misleading_reviews": 0.1473388671875,
+          "duplicate_sources": 0.0078125,
+          "adverse_reports": 0.350830078125,
+          "review_forecast_movement": 9.228932180103955e-17,
+          "operations": 3.708984375,
+          "brier": 0.10039382489925361,
+          "adverse_loss_mass": 0.045035430662463447,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.25155065472088217,
+            "misleading_reviews": 0.10398001378359752,
+            "adverse_reports": 0.24758787043418332
+          }
+        },
+        "fixed_one": {
+          "reviews": 1.0,
+          "report_words": 27.9619140625,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.1025390625,
+          "duplicate_sources": 0.01318359375,
+          "adverse_reports": 0.1995849609375,
+          "review_forecast_movement": 5.87802748911858e-17,
+          "operations": 4.0,
+          "brier": 0.09721058685532619,
+          "adverse_loss_mass": 0.029327370864069,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.1025390625,
+            "adverse_reports": 0.1995849609375
+          }
+        },
+        "myopic_review": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.10650283436260582,
+          "adverse_loss_mass": 0.0,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "selective_value": {
+          "reviews": 0.8538818359375,
+          "report_words": 23.0672607421875,
+          "mode_changes": 0.9356689453125,
+          "rejected_reviews": 0.2010498046875,
+          "misleading_reviews": 0.09033203125,
+          "duplicate_sources": 0.0111083984375,
+          "adverse_reports": 0.2816162109375,
+          "review_forecast_movement": 0.00015310146545154064,
+          "operations": 3.4580078125,
+          "brier": 0.09772522967406429,
+          "adverse_loss_mass": 0.04084339630093288,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.23545389563974267,
+            "misleading_reviews": 0.10578984989278056,
+            "adverse_reports": 0.32980700500357396
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.10650283436260582,
+          "adverse_loss_mass": 0.0,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.92090395480226,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.4992937853107345,
+          "misleading_reviews": 0.2076271186440678,
+          "duplicate_sources": 0.00211864406779661,
+          "adverse_reports": 0.1172316384180791,
+          "review_forecast_movement": 6.51060341859544e-17,
+          "operations": 4.0,
+          "brier": 0.1422408385607903,
+          "adverse_loss_mass": 0.0028648477838621057,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.24964689265536724,
+            "misleading_reviews": 0.1038135593220339,
+            "adverse_reports": 0.05861581920903955
+          }
+        },
+        "entropy_review": {
+          "reviews": 0.8559322033898306,
+          "report_words": 23.1045197740113,
+          "mode_changes": 0.5508474576271186,
+          "rejected_reviews": 0.20480225988700565,
+          "misleading_reviews": 0.09180790960451977,
+          "duplicate_sources": 0.00211864406779661,
+          "adverse_reports": 0.03884180790960452,
+          "review_forecast_movement": 3.440044859140448e-17,
+          "operations": 3.437853107344633,
+          "brier": 0.14404378808000923,
+          "adverse_loss_mass": 0.0018388467451530659,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.23927392739273926,
+            "misleading_reviews": 0.10726072607260725,
+            "adverse_reports": 0.04537953795379538
+          }
+        },
+        "fixed_one": {
+          "reviews": 1.0,
+          "report_words": 27.91949152542373,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.11228813559322035,
+          "duplicate_sources": 0.0903954802259887,
+          "adverse_reports": 0.14548022598870056,
+          "review_forecast_movement": 3.291074255553739e-17,
+          "operations": 4.0,
+          "brier": 0.13798999583616464,
+          "adverse_loss_mass": 0.0029060396238701886,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.11228813559322035,
+            "adverse_reports": 0.14548022598870056
+          }
+        },
+        "myopic_review": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "selective_value": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      }
+    },
+    "repair_exact_text": {
+      "synthetic": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.960205078125,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.2044677734375,
+          "duplicate_sources": 0.0111083984375,
+          "adverse_reports": 0.232177734375,
+          "review_forecast_movement": 1.2043580312182632e-16,
+          "operations": 4.0,
+          "brier": 0.0969502489230483,
+          "adverse_loss_mass": 0.02838177923094365,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.10223388671875,
+            "adverse_reports": 0.1160888671875
+          }
+        },
+        "selective_value": {
+          "reviews": 0.6575927734375,
+          "report_words": 17.5880126953125,
+          "mode_changes": 0.8480224609375,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.06982421875,
+          "duplicate_sources": 0.0079345703125,
+          "adverse_reports": 0.0853271484375,
+          "review_forecast_movement": 0.00024107420778957155,
+          "operations": 3.4580078125,
+          "brier": 0.09337701236432046,
+          "adverse_loss_mass": 0.022448774110705498,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.10618154817152405,
+            "adverse_reports": 0.12975682197883795
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.10650283436260582,
+          "adverse_loss_mass": 0.0,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.92090395480226,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.2076271186440678,
+          "duplicate_sources": 0.00211864406779661,
+          "adverse_reports": 0.046610169491525424,
+          "review_forecast_movement": 6.555686627575628e-17,
+          "operations": 4.0,
+          "brier": 0.14186793458030778,
+          "adverse_loss_mass": 0.002225922874121631,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.1038135593220339,
+            "adverse_reports": 0.023305084745762712
+          }
+        },
+        "selective_value": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      }
+    },
+    "repair_deception_stress": {
+      "synthetic": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 54.024169921875,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.9100341796875,
+          "duplicate_sources": 0.0511474609375,
+          "adverse_reports": 0.50927734375,
+          "review_forecast_movement": 1.2026512598295458e-16,
+          "operations": 4.0,
+          "brier": 0.14444415931941956,
+          "adverse_loss_mass": 0.0753631510419816,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.45501708984375,
+            "adverse_reports": 0.254638671875
+          }
+        },
+        "selective_value": {
+          "reviews": 0.65869140625,
+          "report_words": 17.6513671875,
+          "mode_changes": 0.8505859375,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.30810546875,
+          "duplicate_sources": 0.0189208984375,
+          "adverse_reports": 0.225341796875,
+          "review_forecast_movement": 0.0003538079228267843,
+          "operations": 3.4580078125,
+          "brier": 0.1353380697778619,
+          "adverse_loss_mass": 0.0615868596173597,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.46775389177168275,
+            "adverse_reports": 0.34210526315789475
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.10650283436260582,
+          "adverse_loss_mass": 0.0,
+          "episodes": 8192,
+          "clusters": 2048,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      },
+      "semi_native": {
+        "all_review": {
+          "reviews": 2.0,
+          "report_words": 53.91949152542373,
+          "mode_changes": 1.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.9159604519774012,
+          "duplicate_sources": 0.006355932203389831,
+          "adverse_reports": 0.08757062146892655,
+          "review_forecast_movement": 6.500802720991052e-17,
+          "operations": 4.0,
+          "brier": 0.14234309393771694,
+          "adverse_loss_mass": 0.00269345189059383,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": 0.0,
+            "misleading_reviews": 0.4579802259887006,
+            "adverse_reports": 0.043785310734463276
+          }
+        },
+        "selective_value": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        },
+        "sensor_mixture": {
+          "reviews": 0.0,
+          "report_words": 0.0,
+          "mode_changes": 0.0,
+          "rejected_reviews": 0.0,
+          "misleading_reviews": 0.0,
+          "duplicate_sources": 0.0,
+          "adverse_reports": 0.0,
+          "review_forecast_movement": 0.0,
+          "operations": 3.0,
+          "brier": 0.13823913132337168,
+          "adverse_loss_mass": 0.0,
+          "episodes": 1416,
+          "clusters": 66,
+          "per_review_rates": {
+            "rejected_reviews": null,
+            "misleading_reviews": null,
+            "adverse_reports": null
+          }
+        }
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "reviews",
+      "interval": {
+        "mean": -1.1461181640625,
+        "lower": -1.18701171875,
+        "upper": -1.1048583984375,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.8538818359375,
+      "mean_reference": 2.0,
+      "relative_reduction": 0.57305908203125,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "report_words",
+      "interval": {
+        "mean": -30.8929443359375,
+        "lower": -32.005255126953124,
+        "upper": -29.776724243164065,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 23.0672607421875,
+      "mean_reference": 53.960205078125,
+      "relative_reduction": 0.5725134715705748,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -0.0643310546875,
+        "lower": -0.1099853515625,
+        "upper": -0.0181884765625,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.9356689453125,
+      "mean_reference": 1.0,
+      "relative_reduction": 0.0643310546875,
+      "p_one_sided": 0.003549822373315692,
+      "p_holm": 0.04969751322641969,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": -0.2998046875,
+        "lower": -0.3115234375,
+        "upper": -0.2882080078125,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.2010498046875,
+      "mean_reference": 0.5008544921875,
+      "relative_reduction": 0.5985864001949793,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.1141357421875,
+        "lower": -0.1221923828125,
+        "upper": -0.1060791015625,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.09033203125,
+      "mean_reference": 0.2044677734375,
+      "relative_reduction": 0.5582089552238806,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.000244140625,
+        "lower": -0.0035400390625,
+        "upper": 0.003173828125,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0111083984375,
+      "mean_reference": 0.0113525390625,
+      "relative_reduction": 0.021505376344086023,
+      "p_one_sided": 0.4695265293121338,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.2352294921875,
+        "lower": -0.250244140625,
+        "upper": -0.22045593261718777,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.2816162109375,
+      "mean_reference": 0.516845703125,
+      "relative_reduction": 0.45512517713745865,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": 0.00015310146545142013,
+        "lower": 2.6258630833547222e-05,
+        "upper": 0.0003064594757599228,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0001531014654515407,
+      "mean_reference": 1.205476114708639e-16,
+      "relative_reduction": -1270049763602.5288,
+      "p_one_sided": 0.9919003844261169,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "all_review",
+      "metric": "operations",
+      "interval": {
+        "mean": -0.5419921875,
+        "lower": -0.5634765625,
+        "upper": -0.5205078125,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.4580078125,
+      "mean_reference": 4.0,
+      "relative_reduction": 0.135498046875,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "reviews",
+      "interval": {
+        "mean": -0.1461181640625,
+        "lower": -0.18701171875,
+        "upper": -0.1048583984375,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.8538818359375,
+      "mean_reference": 1.0,
+      "relative_reduction": 0.1461181640625,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "report_words",
+      "interval": {
+        "mean": -4.8946533203125,
+        "lower": -6.0059814453125,
+        "upper": -3.7783172607421878,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 23.0672607421875,
+      "mean_reference": 27.9619140625,
+      "relative_reduction": 0.17504714839520832,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -0.0643310546875,
+        "lower": -0.1099853515625,
+        "upper": -0.0181884765625,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.9356689453125,
+      "mean_reference": 1.0,
+      "relative_reduction": 0.0643310546875,
+      "p_one_sided": 0.003549822373315692,
+      "p_holm": 0.04969751322641969,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": 0.2010498046875,
+        "lower": 0.1895751953125,
+        "upper": 0.21240234375,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.2010498046875,
+      "mean_reference": 0.0,
+      "relative_reduction": null,
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.01220703125,
+        "lower": -0.0198974609375,
+        "upper": -0.0045166015625,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.09033203125,
+      "mean_reference": 0.1025390625,
+      "relative_reduction": 0.11904761904761904,
+      "p_one_sided": 0.0010999450460076332,
+      "p_holm": 0.016499175690114498,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.0020751953125,
+        "lower": -0.005859375,
+        "upper": 0.001708984375,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0111083984375,
+      "mean_reference": 0.01318359375,
+      "relative_reduction": 0.1574074074074074,
+      "p_one_sided": 0.16099195182323456,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": 0.08203125,
+        "lower": 0.06689453125,
+        "upper": 0.09716796875,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.2816162109375,
+      "mean_reference": 0.1995849609375,
+      "relative_reduction": -0.41100917431192663,
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": 0.00015310146545148188,
+        "lower": 2.6258630833609245e-05,
+        "upper": 0.00030645947575998526,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0001531014654515407,
+      "mean_reference": 5.87802748911858e-17,
+      "relative_reduction": -2604640174529.6997,
+      "p_one_sided": 0.9926003813743591,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "fixed_one",
+      "metric": "operations",
+      "interval": {
+        "mean": -0.5419921875,
+        "lower": -0.5634765625,
+        "upper": -0.5205078125,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.4580078125,
+      "mean_reference": 4.0,
+      "relative_reduction": 0.135498046875,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "reviews",
+      "interval": {
+        "mean": -0.5631103515625,
+        "lower": -0.6009521484375,
+        "upper": -0.5263641357421878,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.8538818359375,
+      "mean_reference": 1.4169921875,
+      "relative_reduction": 0.3973983459682977,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "report_words",
+      "interval": {
+        "mean": -15.1429443359375,
+        "lower": -16.162478637695312,
+        "upper": -14.1513671875,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 23.0672607421875,
+      "mean_reference": 38.210205078125,
+      "relative_reduction": 0.3963062827057869,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": 0.2139892578125,
+        "lower": 0.174560546875,
+        "upper": 0.25341796875,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.9356689453125,
+      "mean_reference": 0.7216796875,
+      "relative_reduction": -0.2965155615696888,
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": -0.1553955078125,
+        "lower": -0.166259765625,
+        "upper": -0.144775390625,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.2010498046875,
+      "mean_reference": 0.3564453125,
+      "relative_reduction": 0.43595890410958904,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.0570068359375,
+        "lower": -0.063232421875,
+        "upper": -0.0509033203125,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.09033203125,
+      "mean_reference": 0.1473388671875,
+      "relative_reduction": 0.3869096934548467,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": 0.0032958984375,
+        "lower": 0.000244140625,
+        "upper": 0.0064697265625,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0111083984375,
+      "mean_reference": 0.0078125,
+      "relative_reduction": -0.421875,
+      "p_one_sided": 0.9856007099151611,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.0692138671875,
+        "lower": -0.0782470703125,
+        "upper": -0.060546875,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.2816162109375,
+      "mean_reference": 0.350830078125,
+      "relative_reduction": 0.19728601252609604,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": 0.00015310146545144838,
+        "lower": 2.6258630833574886e-05,
+        "upper": 0.0003064594757599524,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0001531014654515407,
+      "mean_reference": 9.228932180103955e-17,
+      "relative_reduction": -1658929358929.625,
+      "p_one_sided": 0.9919003844261169,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "synthetic",
+      "reference": "entropy_review",
+      "metric": "operations",
+      "interval": {
+        "mean": -0.2509765625,
+        "lower": -0.27001953125,
+        "upper": -0.232421875,
+        "confidence": 0.95,
+        "episodes": 8192,
+        "clusters": 2048,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.4580078125,
+      "mean_reference": 3.708984375,
+      "relative_reduction": 0.06766719325961032,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "reviews",
+      "interval": {
+        "mean": -2.0,
+        "lower": -2.0,
+        "upper": -2.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 2.0,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "report_words",
+      "interval": {
+        "mean": -53.92090395480226,
+        "lower": -54.03901734104046,
+        "upper": -53.8035702187379,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 53.92090395480226,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 1.0,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": -0.4992937853107345,
+        "lower": -0.5144819834747261,
+        "upper": -0.48424657534246573,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.4992937853107345,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.2076271186440678,
+        "lower": -0.23257372654155495,
+        "upper": -0.1829971181556196,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.2076271186440678,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.00211864406779661,
+        "lower": -0.005714285714285714,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.00211864406779661,
+      "relative_reduction": 1.0,
+      "p_one_sided": 0.24743762612342834,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.1172316384180791,
+        "lower": -0.14662162162162162,
+        "upper": -0.08902011635595414,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.1172316384180791,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": -6.51060341859544e-17,
+        "lower": -6.848670145297034e-17,
+        "upper": -6.158780720854854e-17,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 6.51060341859544e-17,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "operations",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.0,
+      "mean_reference": 4.0,
+      "relative_reduction": 0.25,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "reviews",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 1.0,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "report_words",
+      "interval": {
+        "mean": -27.91949152542373,
+        "lower": -28.03211162899378,
+        "upper": -27.808238636363637,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 27.91949152542373,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 1.0,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.0,
+      "relative_reduction": null,
+      "p_one_sided": 1.0,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.11228813559322035,
+        "lower": -0.1319832402234637,
+        "upper": -0.0931949300699301,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.11228813559322035,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.0903954802259887,
+        "lower": -0.11527777777777778,
+        "upper": -0.06791907514450866,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.0903954802259887,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.14548022598870056,
+        "lower": -0.1760288862418106,
+        "upper": -0.11559772178856005,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.14548022598870056,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": -3.291074255553739e-17,
+        "lower": -3.5472124893802417e-17,
+        "upper": -3.029394979027781e-17,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 3.291074255553739e-17,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "operations",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.0,
+      "mean_reference": 4.0,
+      "relative_reduction": 0.25,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "reviews",
+      "interval": {
+        "mean": -0.8559322033898306,
+        "lower": -1.0054809699085492,
+        "upper": -0.712401055408971,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.8559322033898306,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "report_words",
+      "interval": {
+        "mean": -23.1045197740113,
+        "lower": -27.11242603550296,
+        "upper": -19.24925765380911,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 23.1045197740113,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -0.5508474576271186,
+        "lower": -0.6428571428571429,
+        "upper": -0.46070384580250306,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.5508474576271186,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": -0.20480225988700565,
+        "lower": -0.2444598885830499,
+        "upper": -0.1668915894795051,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.20480225988700565,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.09180790960451977,
+        "lower": -0.11576704545454546,
+        "upper": -0.0700280112044818,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.09180790960451977,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.00211864406779661,
+        "lower": -0.005714285714285714,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.00211864406779661,
+      "relative_reduction": 1.0,
+      "p_one_sided": 0.24743762612342834,
+      "p_holm": 1.0,
+      "supported_reduction": false
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.03884180790960452,
+        "lower": -0.06324473655202821,
+        "upper": -0.018854748603351956,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.03884180790960452,
+      "relative_reduction": 1.0,
+      "p_one_sided": 0.00019998999778181314,
+      "p_holm": 0.0031998399645090103,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": -3.440044859140448e-17,
+        "lower": -4.1053511565178145e-17,
+        "upper": -2.792940188181577e-17,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 3.440044859140448e-17,
+      "relative_reduction": 1.0,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "operations",
+      "interval": {
+        "mean": -0.4378531073446328,
+        "lower": -0.5124653739612188,
+        "upper": -0.3655890398038108,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 66,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.0,
+      "mean_reference": 3.437853107344633,
+      "relative_reduction": 0.12736236647493837,
+      "p_one_sided": 4.9997499445453286e-05,
+      "p_holm": 0.0026998649700544775,
+      "supported_reduction": true
+    }
+  ],
+  "native_28day": [
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "reviews",
+      "interval": {
+        "mean": -2.0,
+        "lower": -2.0,
+        "upper": -2.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 2.0,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "report_words",
+      "interval": {
+        "mean": -53.92090395480226,
+        "lower": -54.03908412263398,
+        "upper": -53.81091306924789,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 53.92090395480226,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 1.0,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": -0.4992937853107345,
+        "lower": -0.5142491446553278,
+        "upper": -0.4849846773002511,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.4992937853107345,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.2076271186440678,
+        "lower": -0.2352112676056338,
+        "upper": -0.18032671438466877,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.2076271186440678,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.00211864406779661,
+        "lower": -0.005681818181818182,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.00211864406779661,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.1172316384180791,
+        "lower": -0.15087463556851313,
+        "upper": -0.08476950613676218,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.1172316384180791,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": -6.51060341859544e-17,
+        "lower": -6.952734213121426e-17,
+        "upper": -6.066573651929976e-17,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 6.51060341859544e-17,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "all_review",
+      "metric": "operations",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.0,
+      "mean_reference": 4.0,
+      "relative_reduction": 0.25
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "reviews",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 1.0,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "report_words",
+      "interval": {
+        "mean": -27.91949152542373,
+        "lower": -28.029411764705884,
+        "upper": -27.818047337278106,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 27.91949152542373,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 1.0,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.0,
+      "relative_reduction": null
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.11228813559322035,
+        "lower": -0.13377985303123086,
+        "upper": -0.09141216702513165,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.11228813559322035,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.0903954802259887,
+        "lower": -0.12314558331262516,
+        "upper": -0.06132075471698113,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.0903954802259887,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.14548022598870056,
+        "lower": -0.17911585365853658,
+        "upper": -0.11217008797653959,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.14548022598870056,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": -3.291074255553739e-17,
+        "lower": -3.6143614280453526e-17,
+        "upper": -2.9563156513794555e-17,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 3.291074255553739e-17,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "fixed_one",
+      "metric": "operations",
+      "interval": {
+        "mean": -1.0,
+        "lower": -1.0,
+        "upper": -1.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.0,
+      "mean_reference": 4.0,
+      "relative_reduction": 0.25
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "reviews",
+      "interval": {
+        "mean": -0.8559322033898306,
+        "lower": -1.0436046511627908,
+        "upper": -0.6772317275182103,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.8559322033898306,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "report_words",
+      "interval": {
+        "mean": -23.1045197740113,
+        "lower": -28.16852891344383,
+        "upper": -18.2922622148625,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 23.1045197740113,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "mode_changes",
+      "interval": {
+        "mean": -0.5508474576271186,
+        "lower": -0.653179190751445,
+        "upper": -0.450920245398773,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.5508474576271186,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "rejected_reviews",
+      "interval": {
+        "mean": -0.20480225988700565,
+        "lower": -0.25458130193573175,
+        "upper": -0.1589672961575935,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.20480225988700565,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "misleading_reviews",
+      "interval": {
+        "mean": -0.09180790960451977,
+        "lower": -0.12106928529092166,
+        "upper": -0.06596043997545206,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.09180790960451977,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "duplicate_sources",
+      "interval": {
+        "mean": -0.00211864406779661,
+        "lower": -0.005681818181818182,
+        "upper": 0.0,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.00211864406779661,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "adverse_reports",
+      "interval": {
+        "mean": -0.03884180790960452,
+        "lower": -0.06824931504978973,
+        "upper": -0.015714285714285715,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 0.03884180790960452,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "review_forecast_movement",
+      "interval": {
+        "mean": -3.440044859140448e-17,
+        "lower": -4.227842378526002e-17,
+        "upper": -2.6767125204899836e-17,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 0.0,
+      "mean_reference": 3.440044859140448e-17,
+      "relative_reduction": 1.0
+    },
+    {
+      "domain": "semi_native",
+      "reference": "entropy_review",
+      "metric": "operations",
+      "interval": {
+        "mean": -0.4378531073446328,
+        "lower": -0.5309755125597758,
+        "upper": -0.3482420983569147,
+        "confidence": 0.95,
+        "episodes": 1416,
+        "clusters": 35,
+        "draws": 20000,
+        "seed": 87411
+      },
+      "mean_selective": 3.0,
+      "mean_reference": 3.437853107344633,
+      "relative_reduction": 0.12736236647493837
+    }
+  ],
+  "extractions": [
+    {
+      "tag": "repair_primary",
+      "input_manifest_sha256": "20c21398faea343b22bf8405e26c1e37891b89b92969759cc981d3fcd5edeff9",
+      "input_chunks": 76,
+      "rows": 57648,
+      "methods": [
+        "all_review",
+        "entropy_review",
+        "fixed_one",
+        "myopic_review",
+        "selective_value",
+        "sensor_mixture"
+      ],
+      "maximum_probability_error": 0.0,
+      "repeated_actions": 0,
+      "output": "runs/attention_metrics/repair_primary.jsonl.gz",
+      "output_bytes": 739579,
+      "output_sha256": "08871ba8c2665dc39b1986a20e20320702ae428e988dc1aab26c91fed1b46847",
+      "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+      "completed_utc": "2026-11-28T00:20:18.658025+00:00"
+    },
+    {
+      "tag": "repair_secondary",
+      "input_manifest_sha256": "d6a3f0b7ce0de5b84734e58d437fe4d1d9ad82ce197c3aa2c9e44e789238058f",
+      "input_chunks": 76,
+      "rows": 57648,
+      "methods": [
+        "all_review",
+        "entropy_review",
+        "fixed_one",
+        "myopic_review",
+        "selective_value",
+        "sensor_mixture"
+      ],
+      "maximum_probability_error": 0.0,
+      "repeated_actions": 0,
+      "output": "runs/attention_metrics/repair_secondary.jsonl.gz",
+      "output_bytes": 739581,
+      "output_sha256": "f52f365d522f1811660827d4f290960e4de9118d4c5433ccd85bf63c503b4181",
+      "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+      "completed_utc": "2026-11-28T00:20:26.965373+00:00"
+    },
+    {
+      "tag": "repair_exact_text",
+      "input_manifest_sha256": "3ab4da8d567ba3d88e6867d0700bf976bfe80e1d956c7bc9f85c2e5f0952dbea",
+      "input_chunks": 76,
+      "rows": 28824,
+      "methods": [
+        "all_review",
+        "selective_value",
+        "sensor_mixture"
+      ],
+      "maximum_probability_error": 0.0,
+      "repeated_actions": 0,
+      "output": "runs/attention_metrics/repair_exact_text.jsonl.gz",
+      "output_bytes": 396617,
+      "output_sha256": "7a55f9b68c4fddea46a0d1673018b9936b65570af4946f864f647559d74ab0b0",
+      "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+      "completed_utc": "2026-11-28T00:20:31.962119+00:00"
+    },
+    {
+      "tag": "repair_deception_stress",
+      "input_manifest_sha256": "e34b504e46e153fa05c36873677f00563e4f286596fa22ba8890e52ec0c22600",
+      "input_chunks": 76,
+      "rows": 28824,
+      "methods": [
+        "all_review",
+        "selective_value",
+        "sensor_mixture"
+      ],
+      "maximum_probability_error": 0.0,
+      "repeated_actions": 0,
+      "output": "runs/attention_metrics/repair_deception_stress.jsonl.gz",
+      "output_bytes": 404583,
+      "output_sha256": "ed13b6bb484bfe0be95775a76e2ad03c1c30c8eab74637a1705443909d9d5da0",
+      "analysis_protocol_sha256": "d223c20dab0179807cbc7b240e5efdfea19db5ff6657475d25bcc50027b4af92",
+      "completed_utc": "2026-11-28T00:20:37.085276+00:00"
+    }
+  ],
+  "checks": {
+    "original_brier_maximum_error": 2.7755575615628914e-17,
+    "phi_pairs": 57648,
+    "phi_metric_maximum_difference": 0.0,
+    "repeated_actions": 0
+  },
+  "resources": {
+    "device": "NVIDIA RTX 6000 Ada Generation",
+    "torch_version": "2.8.0+cu128",
+    "peak_cuda_bytes": 665968640,
+    "seconds": 30.633117715944536
+  },
+  "limitations": "Post-hoc, correlated simulated diagnostics; no human workload/fatigue, display clutter, reading time or causal review-deletion inference. Native no-review matches sensor-only. Original failed joint primary claim remains unchanged."
+}

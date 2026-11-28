@@ -262,3 +262,17 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - All three frozen registry guards pass; scientific results are unchanged. Both manuscript versions and the supplement compile without overfull content or undefined references. Independent source-ZIP extraction/build reproduces named-paper and supplement text.
 - Current package hashes match locally and on the Pod. The third-stage science archive remains byte-identical and retains its earlier paper snapshot. The editorial revision record links the current bundle to that archive.
 - No new model inference, participant study or visual-clutter experiment was run. All changes stay on main, no push/submission, and the original 28-hour deadline is retained.
+
+## Checkpoint 29 — additional attention diagnostics locked
+
+- A new user request after completion authorized a bounded exploratory analysis of saved traces. The original 2026-11-27T22:13:07Z study deadline remains closed and unchanged; no fresh generations, policy runs or participants are added.
+- Fixed nine metrics, three matched comparators and two domains as one 54-test exploratory family. Four hand-derived CUDA checks pass, including direct posterior enumeration for the report-deletion diagnostic.
+- Committed the definitions, code and analysis lock on main as 15cbed3 before calculating the additional metrics. Known original results prevent treating this lock as a prospective experiment.
+
+## Checkpoint 30 — GPU extraction and full exploratory inference complete
+
+- Analyzed 172,944 saved matched-policy rollouts across Qwen, Phi, exact-text and deception-stress runs. All input hashes, states and acquired reports match; terminal/intermediate posterior error is zero. Original mean Brier error is at most 2.78e-17. All nine diagnostics match across 57,648 Qwen/Phi pairs.
+- Computation took 30.6 seconds on the RTX 6000 Ada, with 635.1 MiB peak allocated memory. All 54 contrasts and native 28-day sensitivity are retained.
+- Synthetic scheduled text falls 57.3% versus always-review and 17.5% versus fixed polarity; operations fall 13.5% against both. Against fixed polarity, rejected outputs and adverse terminal contributions increase. Against entropy review, mode changes increase 29.7%.
+- The raw forecasts contain algebraic zero movements represented by approximately 1e-16 roundoff. A documented reporting-only 1e-12 precision rule suppresses meaningless ratios and interpretations; all original tests remain in the 54-test family and raw results remain unchanged.
+- Human fatigue, workload, reading time and visual clutter are still unmeasured. The original fifth primary target still fails. Manuscript integration and package checks are underway.

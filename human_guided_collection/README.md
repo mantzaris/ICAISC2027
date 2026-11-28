@@ -2,8 +2,9 @@
 
 The current ICAISC 2027 manuscript focuses on **allocating limited operator
 attention through selective report review**. Cognitive fatigue and visual
-distraction motivate the work; the measured outcome remains charged review
-requests. Lower visual clutter, workload and fatigue have not been demonstrated.
+distraction motivate the work. Measured outcomes include charged reviews and
+an exploratory set of scheduled-text and trace diagnostics. Lower visual
+clutter, workload and fatigue have not been demonstrated.
 The [attention-focused revision and future validation plan](docs/attention_focus.md)
 distinguishes these outcomes without changing the completed primary claim. Cited annotations change candidate measurement
 dependencies; a new downstream review-gain equation accounts for later sensing.
@@ -37,9 +38,20 @@ The initial freeze was committed as 632a104. A documented seed-boundary
 correction, committed as 17e5396 before numerical scoring, changed neither
 development selection nor native snapshots.
 
-The anonymous main paper has **13 LNCS pages and four figures**, including
+An [additional exploratory analysis](attention_metrics/README.md), requested
+after the original study window closed, examines nine attention-demand
+diagnostics in 172,944 saved rollouts. Against fixed polarity, selective review
+supplies **17.5% fewer report words** and executes **13.5% fewer operations**.
+Against always-review, text exposure falls **57.3%**, rejected interpretations
+**59.9%**, and misleading-notice exposures **55.8%**. These are simulated
+schedule quantities, not human fatigue reductions. Fixed polarity has fewer
+rejected interpretations and adverse report contributions; entropy review has
+fewer mode changes. All 54 corrected comparisons and unfavorable results are
+retained. The analysis uses the GPU and leaves the original studies unchanged.
+
+The anonymous main paper has **14 LNCS pages and four figures**, including
 two networks with **40 nodes and 58 typed links each**. The named version also
-has 13 pages; the supplement has 43. The workbench passes fifteen scripted
+has 14 pages; the supplement has 51. The workbench passes fifteen scripted
 browser checks. These establish functionality, not human usability or a
 graph-over-list benefit. [Launch and reproduction guide](repair/REPRODUCE.md).
 
@@ -73,6 +85,11 @@ the paper snapshot before the attention-focused editorial revision. The
 current PDF/source bundle and its revision record are separate from that immutable
 science archive. [Local verification](repair/results/archive_verification_local.json). Weights and environments are excluded. See the
 [parent reproduction guide](REPRODUCE.md) and [third-stage guide](repair/REPRODUCE.md).
+
+The added diagnostics have a separate small ignored evidence archive, linked
+to the unchanged third-stage archive by checksum. See the
+[diagnostic reproduction guide](attention_metrics/REPRODUCE.md); per-episode
+records, model weights and paper bundles are excluded from Git.
 
 The method builds on [Mantzaris et al. (2019)](https://link.springer.com/article/10.1186/s40537-019-0187-2):
 event-label networks gain typed provenance, executable edits and action traces.

@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-11-28T00:29:59.654198+00:00",
+  "script_sha256": "dca755577a5b7ea7a5ce83d7b105ea6bfa5d4e8511e60f1baa41a76c4f0884bc",
+  "raw_results_sha256": "f1e9a9839a43752026931cec1e0cebf8708f679c5a58eef956b58f08a29f0c34",
+  "pdf_fonts": "Embedded TrueType, subset with Ghostscript; vector geometry retained",
+  "artifacts": {
+    "paper/attention_metrics_table.tex": "c0e389914f8c83b83647c55933e638400ce1fa6cc08187edc4298928db750ef0",
+    "paper/attention_full_table.tex": "86a7c94200728dcda7a79de724ab6d8f6f1f8625eb7d3c3d9af403b39f04f399",
+    "paper/attention_controls_table.tex": "a803f2d554e760b44eb1fc50a8bbb2f7ad9a7ab9e76eb7faf5682d7ad6c9fcdf",
+    "paper/attention_family_table.tex": "66a3a6ccab0e08065cdb581635dec47ac0ea04f8f3adc330d7d1f9d5ecd82d60",
+    "figures/attention_synthetic.pdf": "ce14ddea58232fb81f3bf01deabe40b649e9a89796a6f4e7c2e891cabfed15d2",
+    "figures/attention_semi_native.pdf": "a5422937ba0cf81335f54af8501bcdd50f6cc0a2da216a2182112c2f3886e619",
+    "attention_metrics/README.md": "509378fe2d39648ebee72dc948016b38cf300422ede536c3a9238c9175df6654",
+    "attention_metrics/results/reporting.json": "e2360e769abec3f53bbac56a20347da1ebc01f184899127c390958e01c560f33"
+  }
+}
