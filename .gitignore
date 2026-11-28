@@ -1,0 +1,28 @@
+# Shared local build, execution and dependency files.
+.runtime/
+.cache/
+.venv/
+.pytest_cache/
+__pycache__/
+node_modules/
+*.py[cod]
+*.log
+*.log.*
+.DS_Store
+
+# Model weights and bulk execution/delivery artifacts stay local.
+models/
+runs/
+artifacts/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+
+# Project rules retain explicitly required small inputs and figure previews.
+# Do not blanket-ignore PDFs: publication figures are manuscript source inputs.

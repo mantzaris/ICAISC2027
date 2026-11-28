@@ -30,3 +30,6 @@ paper/DescriptionTexts.txt
 figures/*.png
 figures/*.svg
 # Small publication figure PDFs and compact result JSON/CSV are retained.
+
+# This small preview is embedded by the tracked fatigue-model README.
+!figures/fatigue_model.png

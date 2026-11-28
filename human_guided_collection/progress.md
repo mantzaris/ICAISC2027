@@ -311,3 +311,9 @@ The main title is now **Cognitive Fatigue Modeling for Human-Guided Multi-Domain
 - All four previous archives are byte-identical on both machines; the four current manuscript/source bundle files also match. This completion checkpoint is outside the immutable fifth archive.
 - The new eight-word title includes orchestration, multi-domain intelligence and cognitive fatigue; public ICAISC/Springer instructions provided no numerical title-word cap to verify. The title explicitly identifies modeling rather than measured human fatigue reduction.
 - All scientific work is complete. No fresh generations, policy rollouts or participants were added, and the original study deadline was not reset. Compact results and figures stay on main; tensors, input records, PDFs and archives remain ignored. Nothing was pushed or submitted; the Pod service remains running.
+
+## Checkpoint 36 — manual-push size and source completeness audited
+
+- Audited all 92 unpushed commits at 720220d against the confirmed GitHub main tip a5d5329. Their uncompressed file contents total 8,947,183 bytes; the locally packed incremental transfer is 1,638,890 bytes before this small audit update. The largest historical unpushed file is 418,706 bytes, and no reachable repository file exceeds 931,630 bytes.
+- Built both projects from a fresh tracked-files-only Git archive. Anonymous/named/supplement human-guided PDFs and the autonomous-project main PDF reproduce the local text exactly. All scientific code, LaTeX sources/templates, 26 publication PDFs and six GEXF exports are tracked.
+- Added shared log/cache/model/archive ignore rules and a specific exception for the 133,380-byte fatigue README preview. Large local evidence archives, logs, weights and trajectories remain excluded. No history rewrite, source deletion or remote push was required. See docs/git_push_audit.md.
