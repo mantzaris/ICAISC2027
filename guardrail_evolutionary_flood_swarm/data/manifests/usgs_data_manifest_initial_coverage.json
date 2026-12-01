@@ -1,0 +1,1051 @@
+{
+  "api_version": "v1",
+  "confirmatory_outcomes_accessed": false,
+  "controller_evaluations": 0,
+  "development_available_events": 2,
+  "events": [
+    {
+      "basin_huc8": "03030004",
+      "coordinates": [
+        -78.8133333333333,
+        35.4061111111111
+      ],
+      "coverage_status": "available",
+      "end": "2018-09-20",
+      "event_group": "florence-2018",
+      "hydrologic_unit_code": "03030004",
+      "id": "dev-florence-2018",
+      "monitoring_location_id": "USGS-02102500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 667979,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/dev-florence-2018-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:56:47.246179+00:00",
+          "sha256": "724e92caf0d83f9202242e2dbe3b716ce331bd5551c8d7a4102829568fb70c48",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-02102500&datetime=2018-09-13T00%3A00%3A00Z%2F2018-09-20T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "aac0568e059a47d1ae6b83f747f9c167",
+        "00065": "047334d6ae774267b7dd12059970cd05"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "e5a01f4869e2ae846df6745ee90fcf82f041ff8b1727ab6d0a577d31fded0921",
+          "first_time": "2018-09-13T00:00:00+00:00",
+          "last_time": "2018-09-20T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/dev-florence-2018-00060-aac0568e059a47d1ae6b83f747f9c167.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "e20f1eaa004953832bb3e0268375f3c1edc3a393b6cb14f13156b8d23c6a495c",
+          "time_series_id": "aac0568e059a47d1ae6b83f747f9c167",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "50a4de7eb28a3a40f8a53a1e5bfda9a385d6c34e18461ac60f69d67bc725933c",
+          "first_time": "2018-09-13T00:00:00+00:00",
+          "last_time": "2018-09-20T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/dev-florence-2018-00065-047334d6ae774267b7dd12059970cd05.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "cc01d910ef0bd8ff62e3e204a7a76a786efe9c61cab8ac249251efd35265ac23",
+          "time_series_id": "047334d6ae774267b7dd12059970cd05",
+          "unit": "ft"
+        }
+      ],
+      "site": "02102500",
+      "split": "development",
+      "start": "2018-09-13",
+      "station_name": "CAPE FEAR RIVER AT LILLINGTON, NC"
+    },
+    {
+      "basin_huc8": "02040203",
+      "coordinates": [
+        -75.18850066725597,
+        39.96779083088484
+      ],
+      "coverage_status": "available",
+      "end": "2021-09-06",
+      "event_group": "ida-2021",
+      "hydrologic_unit_code": "020402031008",
+      "id": "dev-ida-2021",
+      "monitoring_location_id": "USGS-01474500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 336592,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/dev-ida-2021-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:25.575861+00:00",
+          "sha256": "e7351be8835068c0c72c081f2ed71aeb833d5eb0add72036c1669c270583b72c",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-01474500&datetime=2021-08-30T00%3A00%3A00Z%2F2021-09-06T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "205a395beb3541259f5961e76c92374b",
+        "00065": "5bd57f9362804861a885373813e2e9b8"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 337
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "23172344dfa4f358058be8e4bec208fa5c19daa46c1f044145fffd3d42ad28f9",
+          "first_time": "2021-08-30T00:00:00+00:00",
+          "last_time": "2021-09-06T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 337,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/dev-ida-2021-00060-205a395beb3541259f5961e76c92374b.jsonl.gz",
+          "points": 337,
+          "qualifier_counts": {
+            "null": 337
+          },
+          "sha256": "da1101bcc1f30684676869dbba9516c78df5bc6c46baf8d7396352a2b71b8b0d",
+          "time_series_id": "205a395beb3541259f5961e76c92374b",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 337
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "e651af1d13a092b6c7838937652d5edd144295e9fd8522d9a51127f171ebe60b",
+          "first_time": "2021-08-30T00:00:00+00:00",
+          "last_time": "2021-09-06T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 337,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/dev-ida-2021-00065-5bd57f9362804861a885373813e2e9b8.jsonl.gz",
+          "points": 337,
+          "qualifier_counts": {
+            "null": 337
+          },
+          "sha256": "f79fd4e34c55cc933411672451549fbf9912ac62e79a4bb224cf31b57f680a78",
+          "time_series_id": "5bd57f9362804861a885373813e2e9b8",
+          "unit": "ft"
+        }
+      ],
+      "site": "01474500",
+      "split": "development",
+      "start": "2021-08-30",
+      "station_name": "Schuylkill River at Philadelphia, PA"
+    },
+    {
+      "basin_huc8": "09020104",
+      "coordinates": [
+        -96.783333,
+        46.861111
+      ],
+      "coverage_status": "available",
+      "end": "2009-04-01",
+      "event_group": "red-river-2009",
+      "hydrologic_unit_code": "090201040504",
+      "id": "ext-red-river-2009",
+      "monitoring_location_id": "USGS-05054000",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 647777,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-red-river-2009-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:27.154532+00:00",
+          "sha256": "d074d69fc5379d3595c022bf059447c4f71c7eb32901af18454c2a349a535fac",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-05054000&datetime=2009-03-25T00%3A00%3A00Z%2F2009-04-01T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "7395276de82e41f48668cde475bb8d7f",
+        "00065": "bce15b2fc3914424b1897e53aa0797c1"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "1295b8183f6bca1070723e56632a830dc9e79aefc58dc80693442b521bbce2c1",
+          "first_time": "2009-03-25T00:00:00+00:00",
+          "last_time": "2009-04-01T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-red-river-2009-00060-7395276de82e41f48668cde475bb8d7f.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "9f98cba53bf96f304d0793034870a061f06a2de630af51e192499e8aecfaea92",
+          "time_series_id": "7395276de82e41f48668cde475bb8d7f",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "874da90deeb19dee49500ddd5ca0ddc2202ac4caf5e88ec891f043fba5db973f",
+          "first_time": "2009-03-25T00:00:00+00:00",
+          "last_time": "2009-04-01T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-red-river-2009-00065-bce15b2fc3914424b1897e53aa0797c1.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "8f830c77c953d9b0feb9db456f13f3ee526a4d7208b59de33926a0b8cb6c3da7",
+          "time_series_id": "bce15b2fc3914424b1897e53aa0797c1",
+          "unit": "ft"
+        }
+      ],
+      "site": "05054000",
+      "split": "heldout_external",
+      "start": "2009-03-25",
+      "station_name": "RED RIVER OF THE NORTH AT FARGO, ND"
+    },
+    {
+      "basin_huc8": "05130202",
+      "coordinates": [
+        -86.7726763971817,
+        36.1614984058058
+      ],
+      "coverage_status": "unavailable_retained_without_substitution",
+      "end": "2010-05-06",
+      "event_group": "tennessee-2010",
+      "hydrologic_unit_code": "051302020305",
+      "id": "ext-cumberland-2010",
+      "monitoring_location_id": "USGS-03431500",
+      "replay_parameter": null,
+      "retrievals": [
+        {
+          "bytes": 1695,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-cumberland-2010-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:27.723162+00:00",
+          "sha256": "f15e6ad09670f52db45aabc30c670bf1820cb0cec0be3e7cbdf912e055c80296",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-03431500&datetime=2010-04-29T00%3A00%3A00Z%2F2010-05-06T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {},
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [],
+      "site": "03431500",
+      "split": "heldout_external",
+      "start": "2010-04-29",
+      "station_name": "CUMBERLAND RIVER AT NASHVILLE, TN"
+    },
+    {
+      "basin_huc8": "09010008",
+      "coordinates": [
+        -101.370833,
+        48.245833
+      ],
+      "coverage_status": "available",
+      "end": "2011-06-29",
+      "event_group": "souris-2011",
+      "hydrologic_unit_code": "090100081204",
+      "id": "ext-souris-2011",
+      "monitoring_location_id": "USGS-05117500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 648998,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-souris-2011-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:29.411719+00:00",
+          "sha256": "03eb65dfaa2a3896d9d58b0886d272565461e4909a7b02997fb47f835bb9076b",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-05117500&datetime=2011-06-22T00%3A00%3A00Z%2F2011-06-29T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "e94cc3ebbf354a5aa9691386070f9554",
+        "00065": "09656f76fa93486ea190ac6ec5f10e6d"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "65ad75aaf640c9a6280e458cbacc239e424fe513939cffb9e5d01063d5c7d7c1",
+          "first_time": "2011-06-22T00:00:00+00:00",
+          "last_time": "2011-06-29T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-souris-2011-00060-e94cc3ebbf354a5aa9691386070f9554.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "f6b7d6d18a6dcb31f9cba0bfdd25007a23c898a2843c2256a59e0b5cc9125ba3",
+          "time_series_id": "e94cc3ebbf354a5aa9691386070f9554",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "122b1342b25790612f92a7ef1155f1530d692ddea217017944c3bad8244aa51c",
+          "first_time": "2011-06-22T00:00:00+00:00",
+          "last_time": "2011-06-29T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-souris-2011-00065-09656f76fa93486ea190ac6ec5f10e6d.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "2c0ebeb0f5488a0e46f395b579c141620e962e897e51164ace8026fea5577698",
+          "time_series_id": "09656f76fa93486ea190ac6ec5f10e6d",
+          "unit": "ft"
+        }
+      ],
+      "site": "05117500",
+      "split": "heldout_external",
+      "start": "2011-06-22",
+      "station_name": "SOURIS RIVER ABOVE MINOT, ND"
+    },
+    {
+      "basin_huc8": "10190005",
+      "coordinates": [
+        -105.020222222222,
+        40.1387777777778
+      ],
+      "coverage_status": "available",
+      "end": "2013-09-17",
+      "event_group": "colorado-2013",
+      "hydrologic_unit_code": "101900050705",
+      "id": "ext-colorado-2013",
+      "monitoring_location_id": "USGS-06730500",
+      "replay_parameter": "00060",
+      "retrievals": [
+        {
+          "bytes": 155971,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-colorado-2013-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:30.379821+00:00",
+          "sha256": "9363bad3fc17efdda4bcce8832e17c4f74dbb39f9154659d26bab293217f7891",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-06730500&datetime=2013-09-10T00%3A00%3A00Z%2F2013-09-17T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "3746616186894bd8a3fc87e7fde15809"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 312
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "bfe0dee4094508813aeb9960572077a1448bb7cf1d07725573c6efd31e8de182",
+          "first_time": "2013-09-10T00:00:00+00:00",
+          "last_time": "2013-09-13T05:45:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 312,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-colorado-2013-00060-3746616186894bd8a3fc87e7fde15809.jsonl.gz",
+          "points": 312,
+          "qualifier_counts": {
+            "null": 312
+          },
+          "sha256": "4d1b7a9804630d6ce40de66f023a7281cfafde23a97d7ec31a622c3508cd8bfc",
+          "time_series_id": "3746616186894bd8a3fc87e7fde15809",
+          "unit": "ft^3/s"
+        }
+      ],
+      "site": "06730500",
+      "split": "heldout_external",
+      "start": "2013-09-10",
+      "station_name": "BOULDER CREEK AT MOUTH NEAR LONGMONT, CO"
+    },
+    {
+      "basin_huc8": "03050110",
+      "coordinates": [
+        -81.049815011957,
+        33.9932098458759
+      ],
+      "coverage_status": "available",
+      "end": "2015-10-09",
+      "event_group": "south-carolina-2015",
+      "hydrologic_unit_code": "03050110",
+      "id": "ext-carolina-2015",
+      "monitoring_location_id": "USGS-02169500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 567487,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-carolina-2015-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:31.822086+00:00",
+          "sha256": "b8f9d2c219242aa8148a96c61ab75a2b4eaddb74e8e50d152c0c69974df62685",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-02169500&datetime=2015-10-02T00%3A00%3A00Z%2F2015-10-09T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "e3818143382246bab2dedf8f61acd0ee",
+        "00065": "dc99143595d04d5c987840ee720c38af"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 574
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "1bbd4bfcea95a7733486f5a9515ca3b7426dada35e3126426dfdb85063518491",
+          "first_time": "2015-10-02T00:00:00+00:00",
+          "last_time": "2015-10-09T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 87300.0,
+          "missing_points": 0,
+          "nonmissing_points": 574,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-carolina-2015-00060-e3818143382246bab2dedf8f61acd0ee.jsonl.gz",
+          "points": 574,
+          "qualifier_counts": {
+            "null": 574
+          },
+          "sha256": "fe5c797486017d29987df634edc275a31f16d7ab7f080a236bbb80e262731463",
+          "time_series_id": "e3818143382246bab2dedf8f61acd0ee",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 574
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "6e10931b6108d2bc597a2f36554e2e025e5868223ed2f513f8bac2c6f85ba165",
+          "first_time": "2015-10-02T00:00:00+00:00",
+          "last_time": "2015-10-09T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 87300.0,
+          "missing_points": 0,
+          "nonmissing_points": 574,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-carolina-2015-00065-dc99143595d04d5c987840ee720c38af.jsonl.gz",
+          "points": 574,
+          "qualifier_counts": {
+            "null": 574
+          },
+          "sha256": "c9aaecb1cb7ddc3044bb40b19b97ef980474102037da2d2748d9c3031da5c65b",
+          "time_series_id": "dc99143595d04d5c987840ee720c38af",
+          "unit": "ft"
+        }
+      ],
+      "site": "02169500",
+      "split": "heldout_external",
+      "start": "2015-10-02",
+      "station_name": "CONGAREE RIVER AT COLUMBIA, SC"
+    },
+    {
+      "basin_huc8": "08070202",
+      "coordinates": [
+        -90.9903800009209,
+        30.4640790201828
+      ],
+      "coverage_status": "available",
+      "end": "2016-08-18",
+      "event_group": "louisiana-2016",
+      "hydrologic_unit_code": "080702020904",
+      "id": "ext-amite-2016",
+      "monitoring_location_id": "USGS-07378500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 335419,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-amite-2016-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:33.247419+00:00",
+          "sha256": "e92273ad2c9e97abfd131ecad7073c383de6257222dcb2b2b6a96d457125ec94",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-07378500&datetime=2016-08-11T00%3A00%3A00Z%2F2016-08-18T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "7efd1708f89a40c89f833838464196ff",
+        "00065": "f43173288af2436390ee20349e5fc12a"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 337
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "a973b220ff2716f6ba37ca203c3c86208c842bc4fc127e82bc3b17ccbbc96ed9",
+          "first_time": "2016-08-11T00:00:00+00:00",
+          "last_time": "2016-08-18T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 337,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-amite-2016-00060-7efd1708f89a40c89f833838464196ff.jsonl.gz",
+          "points": 337,
+          "qualifier_counts": {
+            "[\"REVISED\"]": 105,
+            "null": 232
+          },
+          "sha256": "86f7c2e2ca5db8858354229633067affe8df3a9d5bf1e12c9f6a83958668aaea",
+          "time_series_id": "7efd1708f89a40c89f833838464196ff",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 337
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "cb22277ed569447d27cd3afb6cd85d4df70d34f590796693dff7f355d5a07b44",
+          "first_time": "2016-08-11T00:00:00+00:00",
+          "last_time": "2016-08-18T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 337,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-amite-2016-00065-f43173288af2436390ee20349e5fc12a.jsonl.gz",
+          "points": 337,
+          "qualifier_counts": {
+            "null": 337
+          },
+          "sha256": "65e1c4345cd2841b67aa1dbb9b8b5ddac9ee064bfe191f6764e20532854a03d7",
+          "time_series_id": "f43173288af2436390ee20349e5fc12a",
+          "unit": "ft"
+        }
+      ],
+      "site": "07378500",
+      "split": "heldout_external",
+      "start": "2016-08-11",
+      "station_name": "Amite River near Denham Springs, LA"
+    },
+    {
+      "basin_huc8": "12040104",
+      "coordinates": [
+        -95.4085504835729,
+        29.760228293141
+      ],
+      "coverage_status": "available",
+      "end": "2017-09-01",
+      "event_group": "harvey-2017",
+      "hydrologic_unit_code": "120401040305",
+      "id": "ext-harvey-2017",
+      "monitoring_location_id": "USGS-08074000",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 275067,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-harvey-2017-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:34.570623+00:00",
+          "sha256": "249082845fdf2f0615c081dd5981874c4c0d4e73295468c474021cb7c9ddc895",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-08074000&datetime=2017-08-25T00%3A00%3A00Z%2F2017-09-01T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00065": "603f1e8d83d34afca4b4d282457913a1"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 557
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "a165bf853aa12dd5bcfc7fc9c53417eb09a62e1883d9edcfce3678683bb545a0",
+          "first_time": "2017-08-25T00:00:00+00:00",
+          "last_time": "2017-09-01T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 46800.0,
+          "missing_points": 0,
+          "nonmissing_points": 557,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-harvey-2017-00065-603f1e8d83d34afca4b4d282457913a1.jsonl.gz",
+          "points": 557,
+          "qualifier_counts": {
+            "[\"REVISED\"]": 1,
+            "null": 556
+          },
+          "sha256": "fb34fb9b6a2a6728b6b00fbed63af71a963781f938838a89b142e819c3ccf548",
+          "time_series_id": "603f1e8d83d34afca4b4d282457913a1",
+          "unit": "ft"
+        }
+      ],
+      "site": "08074000",
+      "split": "heldout_external",
+      "start": "2017-08-25",
+      "station_name": "Buffalo Bayou at Houston, TX"
+    },
+    {
+      "basin_huc8": "10220003",
+      "coordinates": [
+        -96.283889,
+        41.293333
+      ],
+      "coverage_status": "available",
+      "end": "2019-03-19",
+      "event_group": "nebraska-2019",
+      "hydrologic_unit_code": "102200031006",
+      "id": "ext-elkhorn-2019",
+      "monitoring_location_id": "USGS-06800500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 492487,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-elkhorn-2019-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:35.976663+00:00",
+          "sha256": "baa2b64ca2b8f236f9c2bc34d7a6403f009c9239b2b0cde66c002f99ae9b9e0c",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-06800500&datetime=2019-03-12T00%3A00%3A00Z%2F2019-03-19T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "3b003c9462914a2cad7836eed4953b55",
+        "00065": "197a7d9f695c40a9aa0538732167e673"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 382
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "c0ec815fbac6e198d852a5f1beb875bb75948f801c917f8e53a056b58ff15beb",
+          "first_time": "2019-03-12T00:15:00+00:00",
+          "last_time": "2019-03-19T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 56700.0,
+          "missing_points": 0,
+          "nonmissing_points": 382,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-elkhorn-2019-00060-3b003c9462914a2cad7836eed4953b55.jsonl.gz",
+          "points": 382,
+          "qualifier_counts": {
+            "[\"ESTIMATED\"]": 37,
+            "null": 345
+          },
+          "sha256": "91a5543fd6d779d216d6755167b7813ca523645d1754f6624abb8155e0dbb5aa",
+          "time_series_id": "3b003c9462914a2cad7836eed4953b55",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 637
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "8c9eb5cc8ce55757539d0cb2cedd1bab1aae173d3525aa667c03be449d10df19",
+          "first_time": "2019-03-12T00:00:00+00:00",
+          "last_time": "2019-03-19T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 29700.0,
+          "missing_points": 0,
+          "nonmissing_points": 637,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-elkhorn-2019-00065-197a7d9f695c40a9aa0538732167e673.jsonl.gz",
+          "points": 637,
+          "qualifier_counts": {
+            "null": 637
+          },
+          "sha256": "34e3c091fcacde63459ada9157df588999cb721a603a07d48aa664903a0ce776",
+          "time_series_id": "197a7d9f695c40a9aa0538732167e673",
+          "unit": "ft"
+        }
+      ],
+      "site": "06800500",
+      "split": "heldout_external",
+      "start": "2019-03-12",
+      "station_name": "Elkhorn River at Waterloo, Nebr."
+    },
+    {
+      "basin_huc8": "10070002",
+      "coordinates": [
+        -110.793666666667,
+        45.1121194444444
+      ],
+      "coverage_status": "available",
+      "end": "2022-06-17",
+      "event_group": "yellowstone-june-2022",
+      "hydrologic_unit_code": "100700020103",
+      "id": "ext-yellowstone-2022",
+      "monitoring_location_id": "USGS-06191500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 665123,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-yellowstone-2022-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:37.859515+00:00",
+          "sha256": "9968f63b76038154cfc4c5bd3decbe474ee0ed4dbdae93db6801a5920ff0e2e6",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-06191500&datetime=2022-06-10T00%3A00%3A00Z%2F2022-06-17T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "45365e571dcf4bd487942d5eee4edfec",
+        "00065": "8e5465b6bfe84434affc8f08c160ad73"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 672
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "629f4fb444ffc014b19ae0109a1ad24455ff16768375b483ae1a3b999af7f749",
+          "first_time": "2022-06-10T00:00:00+00:00",
+          "last_time": "2022-06-17T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 672,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-yellowstone-2022-00060-45365e571dcf4bd487942d5eee4edfec.jsonl.gz",
+          "points": 672,
+          "qualifier_counts": {
+            "null": 672
+          },
+          "sha256": "e9180306f8c71d77dadb784aed024b71783abcf6a8bf6627482e226643978408",
+          "time_series_id": "45365e571dcf4bd487942d5eee4edfec",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 672
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "dd26e8fba041334ea0171cb1eee237072c9c4453859174c59b4ab1dd4b1c4682",
+          "first_time": "2022-06-10T00:00:00+00:00",
+          "last_time": "2022-06-17T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 672,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-yellowstone-2022-00065-8e5465b6bfe84434affc8f08c160ad73.jsonl.gz",
+          "points": 672,
+          "qualifier_counts": {
+            "null": 672
+          },
+          "sha256": "29a4f3fc2756cbacbc9f88b6fb8160bcdcf83bbcec08ddc50943e9b76e228705",
+          "time_series_id": "8e5465b6bfe84434affc8f08c160ad73",
+          "unit": "ft"
+        }
+      ],
+      "site": "06191500",
+      "split": "heldout_external",
+      "start": "2022-06-10",
+      "station_name": "Yellowstone River at Corwin Springs MT"
+    },
+    {
+      "basin_huc8": "05100201",
+      "coordinates": [
+        -83.3857358036437,
+        37.552312282227
+      ],
+      "coverage_status": "available",
+      "end": "2022-08-01",
+      "event_group": "kentucky-july-2022",
+      "hydrologic_unit_code": "05100201",
+      "id": "ext-kentucky-2022",
+      "monitoring_location_id": "USGS-03280000",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 664353,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-kentucky-2022-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:40.091503+00:00",
+          "sha256": "702f314b53941a7f32dfa7925e638488d12d70af953c36e362ab6970627e55a3",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-03280000&datetime=2022-07-25T00%3A00%3A00Z%2F2022-08-01T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "b32ac81550e448f3a63ebee82e083034",
+        "00065": "aeec7ccf0dfd418a8180011c8f127f97"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "727b5239040b62500c4c8cdc22fb5cbf02338b5dcc41e7d8f887b3d367fb9093",
+          "first_time": "2022-07-25T00:00:00+00:00",
+          "last_time": "2022-08-01T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-kentucky-2022-00060-b32ac81550e448f3a63ebee82e083034.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "6a1d9b18029adb508fc0fcb5a62c33f68629b21e3a66c507d3cf2d507c51e3c2",
+          "time_series_id": "b32ac81550e448f3a63ebee82e083034",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "398627e4fc47fdd8f96a71df7a7bef6ddd6ec8579482775a4ae5ff16cf4650de",
+          "first_time": "2022-07-25T00:00:00+00:00",
+          "last_time": "2022-08-01T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 900.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-kentucky-2022-00065-aeec7ccf0dfd418a8180011c8f127f97.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "12d4ba04d749b4d54477ce4cf8a5ead81a1921c824ad39528d6f072084a7b599",
+          "time_series_id": "aeec7ccf0dfd418a8180011c8f127f97",
+          "unit": "ft"
+        }
+      ],
+      "site": "03280000",
+      "split": "heldout_external",
+      "start": "2022-07-25",
+      "station_name": "NORTH FORK KENTUCKY RIVER AT JACKSON, KY"
+    },
+    {
+      "basin_huc8": "04300103",
+      "coordinates": [
+        -73.138738113964,
+        44.4789386704014
+      ],
+      "coverage_status": "available",
+      "end": "2023-07-15",
+      "event_group": "vermont-2023",
+      "hydrologic_unit_code": "043001030704",
+      "id": "ext-vermont-2023",
+      "monitoring_location_id": "USGS-04290500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 537059,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-vermont-2023-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:41.442608+00:00",
+          "sha256": "e9da8e9395bfa28437ff26fee0a66eeae9e91926fc4f13ff7abe970ac1ca4e57",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-04290500&datetime=2023-07-08T00%3A00%3A00Z%2F2023-07-15T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "f7a8fcacb89d4247992d4f2032443a04",
+        "00065": "1a274790b8904b73acf7c0fdcf3c6f86"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 550
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "297c8b2414cc25a32395fd0dc3f661fac37b3a9b44d0d0979e36b970766510b7",
+          "first_time": "2023-07-08T00:00:00+00:00",
+          "last_time": "2023-07-15T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 7200.0,
+          "missing_points": 0,
+          "nonmissing_points": 550,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-vermont-2023-00060-f7a8fcacb89d4247992d4f2032443a04.jsonl.gz",
+          "points": 550,
+          "qualifier_counts": {
+            "[\"ESTIMATED\"]": 16,
+            "null": 534
+          },
+          "sha256": "66fef45ac4e6e836ded24d7d1c77653145f004ed3565900c1c8eaacf840169da",
+          "time_series_id": "f7a8fcacb89d4247992d4f2032443a04",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 537
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "c416fa87ec03ca11fbcadb0014b3ed1214a1d4ecd60f3b1eb902801d9734b5f9",
+          "first_time": "2023-07-08T00:00:00+00:00",
+          "last_time": "2023-07-15T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 74700.0,
+          "missing_points": 0,
+          "nonmissing_points": 537,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-vermont-2023-00065-1a274790b8904b73acf7c0fdcf3c6f86.jsonl.gz",
+          "points": 537,
+          "qualifier_counts": {
+            "null": 537
+          },
+          "sha256": "c9c72b1e094378f04b2db12b5a174d2454aa87d772f18ed3020b29b5e388cd2c",
+          "time_series_id": "1a274790b8904b73acf7c0fdcf3c6f86",
+          "unit": "ft"
+        }
+      ],
+      "site": "04290500",
+      "split": "heldout_external",
+      "start": "2023-07-08",
+      "station_name": "WINOOSKI RIVER NEAR ESSEX JUNCTION, VT"
+    },
+    {
+      "basin_huc8": "06010105",
+      "coordinates": [
+        -82.5780555555556,
+        35.6088888888889
+      ],
+      "coverage_status": "available",
+      "end": "2024-10-02",
+      "event_group": "helene-2024",
+      "hydrologic_unit_code": "06010105",
+      "id": "ext-helene-2024",
+      "monitoring_location_id": "USGS-03451500",
+      "replay_parameter": "00065",
+      "retrievals": [
+        {
+          "bytes": 666198,
+          "headers": {
+            "content-type": "application/json; charset=utf-8"
+          },
+          "path": "work/usgs/raw/ext-helene-2024-page000.json",
+          "retrieved_at_utc": "2026-12-01T09:58:42.864761+00:00",
+          "sha256": "b885651b6d6538b3d339174fc9edc932071b9e39d352b6fa9be57ae32e71a52a",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-03451500&datetime=2024-09-25T00%3A00%3A00Z%2F2024-10-02T00%3A00%3A00Z&filter=parameter_code+IN+%28%2700060%27%2C%2700065%27%29&filter-lang=cql2-text"
+        }
+      ],
+      "selected_series": {
+        "00060": "0391631f76db445d95ea1e148f085ee2",
+        "00065": "ace6cac9d0464163b5acecbda4979855"
+      },
+      "selection_rule": "Most nonmissing coverage per parameter; lexical series ID tie; no value magnitude or service outcome used.",
+      "series": [
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft3/s",
+          "decoded_sha256": "745264d3569ddada288d17850ef748a019d94412d1579365021ac3514b3435f3",
+          "first_time": "2024-09-25T00:00:00+00:00",
+          "last_time": "2024-10-02T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00060",
+          "path": "work/usgs/normalized/ext-helene-2024-00060-0391631f76db445d95ea1e148f085ee2.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "b2597e433feb2108f8240d708ba1b4b7f54bb6b27cd04852261aeea135b950b3",
+          "time_series_id": "0391631f76db445d95ea1e148f085ee2",
+          "unit": "ft^3/s"
+        },
+        {
+          "approval_counts": {
+            "Approved": 673
+          },
+          "canonical_unit": "ft",
+          "decoded_sha256": "c4ad96c9bb0921082e0613ac451cdded193c28bbe6c634118cf365987cd591f9",
+          "first_time": "2024-09-25T00:00:00+00:00",
+          "last_time": "2024-10-02T00:00:00+00:00",
+          "maximum_sampling_gap_seconds": 1800.0,
+          "missing_points": 0,
+          "nonmissing_points": 673,
+          "parameter_code": "00065",
+          "path": "work/usgs/normalized/ext-helene-2024-00065-ace6cac9d0464163b5acecbda4979855.jsonl.gz",
+          "points": 673,
+          "qualifier_counts": {
+            "null": 673
+          },
+          "sha256": "6f77cf3e4dcac590dc97b989137c10d6903e44676c44d8cd9e756c5fe23eff78",
+          "time_series_id": "ace6cac9d0464163b5acecbda4979855",
+          "unit": "ft"
+        }
+      ],
+      "site": "03451500",
+      "split": "heldout_external",
+      "start": "2024-09-25",
+      "station_name": "FRENCH BROAD RIVER AT ASHEVILLE, NC"
+    }
+  ],
+  "heldout_available_events": 11,
+  "independent_event_groups": 14,
+  "limits": [
+    "Historical observed values may include later USGS revisions; publication/delivery times are unavailable.",
+    "Replay assumes availability at recorded observation time; it does not reproduce USGS telemetry latency.",
+    "One station stream per basin/event drives a synthetic spatial world; not validated hydrodynamics.",
+    "Two stochastic realizations of an event are nested replicates, never additional independent events.",
+    "Only coverage metadata is displayed for held-out events. No controller outcomes are evaluated."
+  ],
+  "location_retrieval": {
+    "bytes": 26094,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "path": "work/usgs/raw/locations.json",
+    "retrieved_at_utc": "2026-12-01T09:56:45.356920+00:00",
+    "sha256": "01d086b1c041ea3d82d5dd590f2f64d4355ef55f2737f9debf2709ccb708bd33",
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&limit=100&filter=monitoring_location_number+IN+%28%2702102500%27%2C%2701474500%27%2C%2705054000%27%2C%2703431500%27%2C%2705117500%27%2C%2706730500%27%2C%2702169500%27%2C%2707378500%27%2C%2708074000%27%2C%2706800500%27%2C%2706191500%27%2C%2703280000%27%2C%2704290500%27%2C%2703451500%27%29&filter-lang=cql2-text"
+  },
+  "schema": 1,
+  "selection_path": "configs/usgs_event_selection.json",
+  "selection_sha256": "4a987699d01bd87a067e862525d3a5dc4b7e61e55d50ad64e6961f4483719d34",
+  "status": "frozen_event_split_data_acquired_coverage_only"
+}

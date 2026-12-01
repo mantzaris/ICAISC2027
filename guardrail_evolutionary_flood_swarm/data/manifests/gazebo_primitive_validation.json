@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "status": "executed_native_gazebo_dart_development_primitives",
+  "confirmatory": false,
+  "gpu_work": false,
+  "model_calls": 0,
+  "wall_seconds": 15.683382582996273,
+  "engine": "Gazebo Harmonic8.15.0/DART",
+  "contract_sha256": "756a14cfce0b63b4e77f1d844146d000fd1aed0681ff97674d19e6291a5a762a",
+  "script_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+  "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+  "rows": [
+    {
+      "case": "straight_5s",
+      "native_steps": 500,
+      "endpoint": {
+        "position": [
+          2.484538773017582,
+          6.867476652211071e-14
+        ],
+        "height": 0.1999952424048336,
+        "heading": 3.843655648823076e-14
+      },
+      "expected_analytic_endpoint": [
+        2.5,
+        0,
+        0
+      ],
+      "wall_seconds": 1.8816657120041782,
+      "endpoint_error_m": 0.01546122698241792,
+      "heading_error_rad": 3.863576125695545e-14,
+      "passed": true,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/straight_5s-trace.json",
+      "trace_sha256": "80d1fa9950a6d015be0c10a7aa0987d355e81f920979ee7f97ef83decdc90dec",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/straight_5s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "in_place_turn_2s",
+      "native_steps": 200,
+      "endpoint": {
+        "position": [
+          -1.2260432278923026e-07,
+          1.7083295565492045e-07
+        ],
+        "height": 0.19999959893636676,
+        "heading": 1.0943210011729447
+      },
+      "expected_analytic_endpoint": [
+        0,
+        0,
+        1.0
+      ],
+      "wall_seconds": 1.8329235510027502,
+      "endpoint_error_m": 2.1027534021944129e-07,
+      "heading_error_rad": 0.09432100117294473,
+      "passed": false,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/in_place_turn_2s-trace.json",
+      "trace_sha256": "8581bc675eda699e3f989c6111a7e18c97e3ed60240670ee2aac67f8139f23ea",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/in_place_turn_2s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "curved_drive_4s",
+      "native_steps": 400,
+      "endpoint": {
+        "position": [
+          0.7721882601376878,
+          1.4162799548399312
+        ],
+        "height": 0.19998810743420115,
+        "heading": 2.165027792230613
+      },
+      "expected_analytic_endpoint": [
+        0.9092974268256817,
+        1.4161468365471424,
+        2.0
+      ],
+      "wall_seconds": 1.856528132004314,
+      "endpoint_error_m": 0.13710923130976982,
+      "heading_error_rad": 0.16502779223061292,
+      "passed": false,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/curved_drive_4s-trace.json",
+      "trace_sha256": "eb80dd5379c7528c00a4d5d00ecff8cd7b2f000f26968568e909552f0dbeb671",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/curved_drive_4s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "bounded_acceleration_braking_6s",
+      "native_steps": 600,
+      "endpoint": {
+        "position": [
+          2.0000000248923078,
+          -1.4746416113975092e-12
+        ],
+        "height": 0.19999953800267636,
+        "heading": -2.959137764462103e-12
+      },
+      "expected_analytic_endpoint": [
+        2.0,
+        0,
+        0
+      ],
+      "wall_seconds": 1.8945882709958823,
+      "endpoint_error_m": 2.489230781426489e-08,
+      "heading_error_rad": 2.9589664052309672e-12,
+      "passed": true,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/bounded_acceleration_braking_6s-trace.json",
+      "trace_sha256": "5c774c9de413fd4ff8f44427c6ce0876709a3a82b9a978e09edf777ab909c2e3",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/bounded_acceleration_braking_6s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "decision_delay_2s_then_drive_2s",
+      "native_steps": 400,
+      "endpoint": {
+        "position": [
+          0.9832808737627506,
+          -5.6299485585606906e-14
+        ],
+        "height": 0.19999954780653664,
+        "heading": 1.012675676522543e-12
+      },
+      "expected_analytic_endpoint": [
+        1.0,
+        0,
+        0
+      ],
+      "wall_seconds": 1.86328807999962,
+      "endpoint_error_m": 0.01671912623724936,
+      "heading_error_rad": 1.0125233984581428e-12,
+      "passed": true,
+      "maximum_pre_release_displacement_m": 1.6020471199585645e-19,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/decision_delay_2s_then_drive_2s-trace.json",
+      "trace_sha256": "e87d16c70ba6b8d03c9086be5a215b87b85f68efc3f528089c4e2970a546cca5",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/decision_delay_2s_then_drive_2s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "wall_contact_6s",
+      "native_steps": 600,
+      "endpoint": {
+        "position": [
+          1.7519290704495838,
+          9.603033156719622e-11
+        ],
+        "height": 0.19997592481779008,
+        "heading": -1.3175116798822707e-11
+      },
+      "expected_analytic_endpoint": null,
+      "wall_seconds": 1.8990904400052386,
+      "maximum_contact_penetration_m": 0.0044497577050996995,
+      "passed": true,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/wall_contact_6s-trace.json",
+      "trace_sha256": "c6a40bc32652ad2abe34c3aa01dd05195ca5dc190cb9e84872ec2828997e151c",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/wall_contact_6s.sdf",
+      "sdf_sha256": "e72fdf7487d7716ce088d0e978a974f324b53b2dc58ad28e5397cf27bf5dde2c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "two_body_contact_5s",
+      "native_steps": 500,
+      "endpoint": {
+        "position": [
+          -0.245680149916572,
+          1.2129668240253396e-14
+        ],
+        "height": 0.19999597165445362,
+        "heading": 3.490231644745755e-14
+      },
+      "expected_analytic_endpoint": null,
+      "wall_seconds": 1.9382973719984875,
+      "maximum_contact_penetration_m": 0.011249850588105403,
+      "passed": true,
+      "trace_path": "work/fidelity/gazebo-756a14cfce0b/two_body_contact_5s-trace.json",
+      "trace_sha256": "59be30e3d30fbebb5349bd5793b701979fea5be73f7a2c64eb188e3cb192ce7d",
+      "sdf_path": "work/fidelity/gazebo-756a14cfce0b/two_body_contact_5s.sdf",
+      "sdf_sha256": "581221f25933877c610b949352abd7980d66cefec43e5f604e2be183a38e35a1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_cases_passed": false,
+  "limits": [
+    "Real native DART contact and joint dynamics with procedural differential-drive wheel robot.",
+    "Robot contact embodiment differs from VMAS planar disks and CPU exceptional collision projection.",
+    "Open-loop primitives are not full unchanged-policy transfer or sim-to-real validation.",
+    "All frozen-tolerance failures are retained; no result-based tuning performed."
+  ]
+}

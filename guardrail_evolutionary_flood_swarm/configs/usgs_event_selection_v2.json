@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "status": "coverage_only_prospective_amendment_before_controller_outcomes",
+  "selected_at_utc": "2026-12-01T09:53:17.285573+00:00",
+  "selection_rule": "Named historic floods in distinct event periods and basins, one station per event; no controller outcomes exist. Coverage failures remain recorded, never replaced based on service.",
+  "parameter_codes": [
+    "00060",
+    "00065"
+  ],
+  "timezone": "UTC",
+  "api_base": "https://api.waterdata.usgs.gov/ogcapi/v1/collections",
+  "coverage_policy": {
+    "minimum_nonmissing_points_per_parameter": 24,
+    "maximum_replay_hold_seconds": 1800,
+    "heldout_values_not_displayed": true,
+    "metadata_checks_only_before_protocol_freeze": true
+  },
+  "normalization": {
+    "formula": "0.5 + atan(value / scale) / pi",
+    "scale_by_parameter": {
+      "00060": 10000.0,
+      "00065": 10.0
+    },
+    "units_by_parameter": {
+      "00060": "ft3/s",
+      "00065": "ft"
+    },
+    "fit_on_data": false
+  },
+  "events": [
+    {
+      "id": "dev-florence-2018",
+      "split": "development",
+      "event_group": "florence-2018",
+      "site": "02102500",
+      "start": "2018-09-13",
+      "end": "2018-09-20"
+    },
+    {
+      "id": "dev-ida-2021",
+      "split": "development",
+      "event_group": "ida-2021",
+      "site": "01474500",
+      "start": "2021-08-30",
+      "end": "2021-09-06"
+    },
+    {
+      "id": "ext-red-river-2009",
+      "split": "heldout_external",
+      "event_group": "red-river-2009",
+      "site": "05054000",
+      "start": "2009-03-25",
+      "end": "2009-04-01"
+    },
+    {
+      "id": "ext-cumberland-2010",
+      "split": "heldout_external",
+      "event_group": "tennessee-2010",
+      "site": "03431500",
+      "start": "2010-04-29",
+      "end": "2010-05-06"
+    },
+    {
+      "id": "ext-souris-2011",
+      "split": "heldout_external",
+      "event_group": "souris-2011",
+      "site": "05117500",
+      "start": "2011-06-22",
+      "end": "2011-06-29"
+    },
+    {
+      "id": "ext-colorado-2013",
+      "split": "heldout_external",
+      "event_group": "colorado-2013",
+      "site": "06730500",
+      "start": "2013-09-10",
+      "end": "2013-09-17"
+    },
+    {
+      "id": "ext-carolina-2015",
+      "split": "heldout_external",
+      "event_group": "south-carolina-2015",
+      "site": "02169500",
+      "start": "2015-10-02",
+      "end": "2015-10-09"
+    },
+    {
+      "id": "ext-amite-2016",
+      "split": "heldout_external",
+      "event_group": "louisiana-2016",
+      "site": "07378500",
+      "start": "2016-08-11",
+      "end": "2016-08-18"
+    },
+    {
+      "id": "ext-harvey-2017",
+      "split": "heldout_external",
+      "event_group": "harvey-2017",
+      "site": "08074000",
+      "start": "2017-08-25",
+      "end": "2017-09-01"
+    },
+    {
+      "id": "ext-elkhorn-2019",
+      "split": "heldout_external",
+      "event_group": "nebraska-2019",
+      "site": "06800500",
+      "start": "2019-03-12",
+      "end": "2019-03-19"
+    },
+    {
+      "id": "ext-yellowstone-2022",
+      "split": "heldout_external",
+      "event_group": "yellowstone-june-2022",
+      "site": "06191500",
+      "start": "2022-06-10",
+      "end": "2022-06-17"
+    },
+    {
+      "id": "ext-kentucky-2022",
+      "split": "heldout_external",
+      "event_group": "kentucky-july-2022",
+      "site": "03280000",
+      "start": "2022-07-25",
+      "end": "2022-08-01"
+    },
+    {
+      "id": "ext-vermont-2023",
+      "split": "heldout_external",
+      "event_group": "vermont-2023",
+      "site": "04290500",
+      "start": "2023-07-08",
+      "end": "2023-07-15"
+    },
+    {
+      "id": "ext-helene-2024",
+      "split": "heldout_external",
+      "event_group": "helene-2024",
+      "site": "03451500",
+      "start": "2024-09-25",
+      "end": "2024-10-02"
+    },
+    {
+      "id": "ext-midland-2020",
+      "split": "heldout_external",
+      "event_group": "midland-dam-flood-2020",
+      "site": "04156000",
+      "start": "2020-05-16",
+      "end": "2020-05-23"
+    }
+  ],
+  "amendment": {
+    "at_utc": "2026-12-01T10:01:49.743766+00:00",
+    "prior_selection_sha256": "4a987699d01bd87a067e862525d3a5dc4b7e61e55d50ad64e6961f4483719d34",
+    "prior_coverage_manifest_sha256": "aef8cef87fed8b3ae52fa4a71894039f4ea26f90325990387e10bf82d334afe5",
+    "reason": "Preselected Nashville May2010 has no continuous observations. Preserve that unavailable row and add one separate independently documented event; no controller outcomes have been loaded.",
+    "sources": [
+      "https://water.usgs.gov/alerts/2020/item_2020-05-20_13%3A18%3A02.html",
+      "https://www.usgs.gov/centers/eros/dam-breaks-michigan?qt-science_support_page_related_con=0"
+    ],
+    "outcomes_accessed": false
+  }
+}

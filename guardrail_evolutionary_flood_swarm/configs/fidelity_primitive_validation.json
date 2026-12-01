@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "development_validation_contract_before_cases",
+  "created_utc": "2026-12-01T10:04:21.914768+00:00",
+  "scope": "Independent native engine primitive checks; not selected-policy transfer or hydrodynamic validation. One one-second compatibility smoke preceded this contract.",
+  "engines": [
+    "VMAS1.5.2 CPU DiffDrive RK4",
+    "Gazebo Harmonic8.15 local CPU when available"
+  ],
+  "dt_seconds": 0.1,
+  "vmax_m_per_s": 0.5,
+  "yaw_rate_rad_per_s": 1.0,
+  "body_radius_m": 0.25,
+  "tolerances": {
+    "unobstructed_endpoint_error_m": 0.02,
+    "heading_error_rad": 0.02,
+    "contact_penetration_m": 0.05,
+    "delay_position_before_release_m": 0.0001
+  },
+  "cases": [
+    "straight_5s",
+    "in_place_turn_2s",
+    "curved_drive_4s",
+    "bounded_acceleration_braking_6s",
+    "decision_delay_2s_then_drive_2s",
+    "wall_contact_6s",
+    "two_body_contact_5s"
+  ],
+  "rule": "Retain every failure/discrepancy; do not adjust tolerances after these case outcomes. Figures cannot establish policy rank transfer."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "coverage_and_provenance_verified_no_heldout_outcomes",
+  "manifest_sha256": "89616acd7780becd50fa6030efbc1eec578244a0777ceba39d44a87d35a5caa5",
+  "independent_event_groups_selected": 15,
+  "unique_basin_huc8": 15,
+  "development_available_events": 2,
+  "heldout_available_events": 12,
+  "unavailable_events": [
+    "ext-cumberland-2010"
+  ],
+  "raw_observation_values_displayed_for_heldout": false,
+  "controller_outcomes_accessed": false,
+  "interpretation": "Distinct event periods and HUC8 basins; not an assertion of perfect hydrologic independence. Nested realizations remain within event, and external effects remain descriptive."
+}

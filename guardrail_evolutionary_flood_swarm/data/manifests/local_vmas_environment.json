@@ -1,0 +1,24 @@
+{
+  "status": "pinned_project_target_vmas_cpu_runtime",
+  "python": "3.10.13 (main, Feb 26 2026, 22:30:03) [GCC 13.3.0]",
+  "packages": {
+    "vmas": "1.5.2",
+    "gym": "0.26.2",
+    "gym-notices": "0.0.8",
+    "pyglet": "1.5.27",
+    "numpy": "2.2.6",
+    "torch": "2.8.0",
+    "six": "1.17.0"
+  },
+  "package_target": "cache/fidelity_packages",
+  "shared_python_environment": ".venv",
+  "gpu_work": false,
+  "source_sha256": {
+    "cache/fidelity_packages/vmas/simulator/core.py": "39dcb2fdec5e8aaa3e7db9741314130c383d4757b40db027f011c65fabd7cbe9",
+    "cache/fidelity_packages/vmas/simulator/dynamics/diff_drive.py": "673ac7fde3c15698a322b4d390f0071e183c1a4c8c296392d13205e1dd302ccd"
+  },
+  "archive_sha256": {
+    "cache/fidelity_wheels/vmas-1.5.2.tar.gz": "b75f07023dc28904290a31ff927a7137ed461e34f855595fcdb86bc1f5930873"
+  },
+  "scope": "VMAS dependencies installed into isolated project target; existing Torch environment unchanged. CPU-only native checks."
+}

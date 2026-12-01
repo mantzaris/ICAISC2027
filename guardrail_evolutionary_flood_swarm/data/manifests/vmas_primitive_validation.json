@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "status": "executed_independent_native_vmas_development_primitives",
+  "confirmatory": false,
+  "gpu_work": false,
+  "model_calls": 0,
+  "wall_seconds": 0.26924304000567645,
+  "engine": "VMAS",
+  "version": "1.5.2",
+  "torch_version": "2.8.0+cu128",
+  "device": "cpu",
+  "contract_sha256": "756a14cfce0b63b4e77f1d844146d000fd1aed0681ff97674d19e6291a5a762a",
+  "script_sha256": "32839323a2254da7b3b8eee5fb478b5397621f3dfa2b8cbaac639ee870368f8e",
+  "source_sha256": {
+    "cache/fidelity_packages/vmas/simulator/core.py": "39dcb2fdec5e8aaa3e7db9741314130c383d4757b40db027f011c65fabd7cbe9",
+    "cache/fidelity_packages/vmas/simulator/dynamics/diff_drive.py": "673ac7fde3c15698a322b4d390f0071e183c1a4c8c296392d13205e1dd302ccd"
+  },
+  "rows": [
+    {
+      "case": "straight_5s",
+      "native_steps": 50,
+      "endpoint": {
+        "position": [
+          2.4999988079071045,
+          0.0
+        ],
+        "heading": 0.0,
+        "velocity": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected_analytic_endpoint": [
+        2.5,
+        0,
+        0
+      ],
+      "endpoint_error_m": 1.1920928955078125e-06,
+      "heading_error_rad": 0.0,
+      "passed": true,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/straight_5s.json",
+      "trace_sha256": "4f6be2814929e5c869b6f9a00611151a6c79761ad2c9649471e21497836e6ab4"
+    },
+    {
+      "case": "in_place_turn_2s",
+      "native_steps": 20,
+      "endpoint": {
+        "position": [
+          0.0,
+          0.0
+        ],
+        "heading": 1.0000001192092896,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "expected_analytic_endpoint": [
+        0,
+        0,
+        1.0
+      ],
+      "endpoint_error_m": 0.0,
+      "heading_error_rad": 1.1920928955078125e-07,
+      "passed": true,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/in_place_turn_2s.json",
+      "trace_sha256": "ffeaa96bfc20ac631fa6f30a9c832a356bece43456a3a14fe2c70ad1506feea7"
+    },
+    {
+      "case": "curved_drive_4s",
+      "native_steps": 40,
+      "endpoint": {
+        "position": [
+          0.9092976450920105,
+          1.416146993637085
+        ],
+        "heading": 1.9999991655349731,
+        "velocity": [
+          -0.19662252068519592,
+          0.45966023206710815
+        ]
+      },
+      "expected_analytic_endpoint": [
+        0.9092974268256817,
+        1.4161468365471424,
+        2.0
+      ],
+      "endpoint_error_m": 2.689190219228392e-07,
+      "heading_error_rad": 8.344650268554688e-07,
+      "passed": true,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/curved_drive_4s.json",
+      "trace_sha256": "e94571d1e05fd73e12fddc7fc1f25a4f42551be3738f4baf69f62591170c04e6"
+    },
+    {
+      "case": "bounded_acceleration_braking_6s",
+      "native_steps": 60,
+      "endpoint": {
+        "position": [
+          1.999999761581421,
+          0.0
+        ],
+        "heading": 0.0,
+        "velocity": [
+          0.01250000111758709,
+          0.0
+        ]
+      },
+      "expected_analytic_endpoint": [
+        2.0,
+        0,
+        0
+      ],
+      "endpoint_error_m": 2.384185791015625e-07,
+      "heading_error_rad": 0.0,
+      "passed": true,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/bounded_acceleration_braking_6s.json",
+      "trace_sha256": "64294ffa1e8082bc08471ff63991e84e4cdd380241b8a2548d946b40e1958d7d"
+    },
+    {
+      "case": "decision_delay_2s_then_drive_2s",
+      "native_steps": 40,
+      "endpoint": {
+        "position": [
+          1.0000001192092896,
+          0.0
+        ],
+        "heading": 0.0,
+        "velocity": [
+          0.5,
+          0.0
+        ]
+      },
+      "expected_analytic_endpoint": [
+        1.0,
+        0,
+        0
+      ],
+      "endpoint_error_m": 1.1920928955078125e-07,
+      "heading_error_rad": 0.0,
+      "passed": true,
+      "maximum_pre_release_displacement_m": 0.0,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/decision_delay_2s_then_drive_2s.json",
+      "trace_sha256": "119c6f1ec446b948c1aaa3a0a7377df215394f2cc56c0a16ccf56813c2e13d17"
+    },
+    {
+      "case": "wall_contact_6s",
+      "native_steps": 60,
+      "endpoint": {
+        "position": [
+          1.7933331727981567,
+          -5.2744987044661684e-08
+        ],
+        "heading": 0.0,
+        "velocity": [
+          5.066394805908203e-07,
+          -2.1855667498016373e-08
+        ]
+      },
+      "expected_analytic_endpoint": null,
+      "maximum_contact_penetration_m": 0.04333317279815674,
+      "passed": true,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/wall_contact_6s.json",
+      "trace_sha256": "999c66aeaa7b4d67d32df76657d1663f7610c43758da01630dbbf75b12a534a4"
+    },
+    {
+      "case": "two_body_contact_5s",
+      "native_steps": 50,
+      "endpoint": {
+        "position": [
+          -0.2018343210220337,
+          4.292427911423147e-05
+        ],
+        "heading": 0.0,
+        "velocity": [
+          0.46357885003089905,
+          6.223373929969966e-06
+        ]
+      },
+      "expected_analytic_endpoint": null,
+      "maximum_contact_penetration_m": 0.09861370921134338,
+      "passed": false,
+      "trace_path": "work/fidelity/vmas-756a14cfce0b/two_body_contact_5s.json",
+      "trace_sha256": "00b88f23d231799c94c99222463fab4470f203da9030c2738241862121af6443"
+    }
+  ],
+  "all_cases_passed": false,
+  "limits": [
+    "Native VMAS forces and integration run independently of gprme.World.physics.",
+    "Open-loop differential-drive commands isolate primitives; this is not a common-controller full-episode transfer or Gazebo comparison.",
+    "Soft contact forces differ from the CPU reference exceptional collision projection; every discrepancy is retained.",
+    "These development tolerances do not establish real robot or flood-physics validity."
+  ]
+}
