@@ -85,7 +85,7 @@ def main():
     source_hashes['scripts/run_local_pilot.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     for relative in source_hashes:
         target=args.out/'source_snapshot'/relative; target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(PROJECT/relative,target)
+        shutil.copy2(Path(__file__) if relative=='scripts/run_local_pilot.py' else PROJECT/relative,target)
     manifest={'status':'running','namespace':config['namespace'],'config':config,'count':args.count,
               'source_sha256':source_hashes,'installation_sha256':hashlib.sha256(installation_path.read_bytes()).hexdigest(),
               'source_episode':str(args.episode),'source_episode_manifest_sha256':hashlib.sha256((args.episode/'manifest.json').read_bytes()).hexdigest(),
