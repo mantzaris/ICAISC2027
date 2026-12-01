@@ -154,7 +154,8 @@ class Search:
             cell(0.0, edges[axis])
         from .mutation_policy import LEGACY_REVISION, REVISION, EXPLORATION_REVISION
         from .mutation_delta import REVISION as DELTA_REVISION
-        if mutation_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION, EXPLORATION_REVISION):
+        from .mutation_emitter import REVISION as TARGET_REVISION
+        if mutation_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION):
             raise ValueError("unsupported mutation operator revision")
         self.mutation_revision = mutation_revision
         self.mutation_backend_contract = None
@@ -215,11 +216,15 @@ class Search:
                      "panel_hash": self.panel_hash, "method": self.method,
                      "metadata": deepcopy(proposal.get("metadata", {}))}
             try:
-                if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4"):
+                if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4", "training_feedback_target_v5"):
                     from .mutation_delta import apply_delta
                     from .mutation_policy import family_for
                     from .schema import DEFAULT_GENOME
-                    applied = apply_delta(proposal["raw"], parent if parent is not None else DEFAULT_GENOME, family_for(index))
+                    if self.mutation_revision=="training_feedback_target_v5":
+                        from .mutation_emitter import apply_target_delta
+                        if self.mutation_backend_contract is None:raise ValueError("target mutation requires bound backend contract")
+                        applied=apply_target_delta(proposal["raw"],parent if parent is not None else DEFAULT_GENOME,index,self.mutation_backend_contract["target_emitter"]["seed"])
+                    else:applied = apply_delta(proposal["raw"], parent if parent is not None else DEFAULT_GENOME, family_for(index))
                     genome = compile_genome(applied)
                 else:
                     genome = compile_genome(proposal["raw"])
@@ -228,7 +233,7 @@ class Search:
                     genome = compile_runtime_genome(genome)
                 digest = canonical_hash(genome)
             except (ValueError, TypeError) as error:
-                event.update(status="invalid_delta" if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4") else "invalid_genome", error=str(error))
+                event.update(status="invalid_delta" if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4", "training_feedback_target_v5") else "invalid_genome", error=str(error))
                 self.history.append(event)
                 continue
             if self.mutation_revision != "legacy_v1":
@@ -243,17 +248,23 @@ class Search:
                             contract.get("family") != family_for(index) or
                             contract.get("parent_sha256") != canonical_hash(selected_parent)):
                         raise ValueError("proposal mutation contract differs from selected parent/family/revision")
-                    if self.mutation_revision == "training_feedback_delta_v4":
+                    if self.mutation_revision in ("training_feedback_delta_v4","training_feedback_target_v5"):
                         snapshot = metadata["operator_snapshot_contract"]
                         if (contract.get("sampling") != sampling_for(self.mutation_revision) or
                                 snapshot["sampling"] != sampling_for(self.mutation_revision) or
                                 canonical_hash(snapshot) != contract.get("operator_snapshot_sha256")):
                             raise ValueError("prospective mutation exploration sampling differs")
+                    if self.mutation_revision=="training_feedback_target_v5":
+                        from .mutation_emitter import emitter_contract,target_for
+                        expected=emitter_contract(self.mutation_backend_contract["target_emitter"]["seed"])
+                        if (snapshot != self.mutation_backend_contract or contract.get("target_emitter")!=expected
+                                or contract.get("emitter_target")!=target_for(index,expected["seed"])):
+                            raise ValueError("disclosed mutation target differs from checkpoint")
                     feedback = metadata["training_feedback"]
                     validate_feedback(feedback, canonical_hash(selected_parent), contract["runtime_contract_revision"])
                     if canonical_hash(feedback) != contract.get("feedback_sha256"):
                         raise ValueError("proposal feedback digest mismatch")
-                    if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4") and (
+                    if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4", "training_feedback_target_v5") and (
                             metadata.get("compiled_genome") != genome or
                             metadata.get("compiled_genome_sha256") != digest):
                         raise ValueError("recorded delta application differs from independent selected-parent decoding")

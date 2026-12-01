@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "status": "mutation_target_v5_cpu_preflight_passed",
+  "actual_model_requests": 0,
+  "actual_http_requests": 0,
+  "synthetic_production_interceptions": 6,
+  "operator_revision": "training_feedback_target_v5",
+  "operator_snapshot_contract": {
+    "operator_revision": "training_feedback_target_v5",
+    "runtime_contract_revision": "private_plan_v4",
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "endpoint": "http://127.0.0.1:8000",
+    "seed": 47000,
+    "prompt_token_cap": 3072,
+    "output_token_cap": 1024,
+    "total_context_tokens": 4096,
+    "enable_thinking": false,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": -1
+    },
+    "installation_manifest_sha256": null,
+    "target_emitter": {
+      "revision": "balanced_target_cycles_v1",
+      "seed": 57001,
+      "targets": [
+        "memory:observations",
+        "memory:tasks",
+        "memory:assertions",
+        "triggers",
+        "message_priorities"
+      ],
+      "rule": "typed indices only; independent seeded shuffle of each complete five-target cycle; parent values remain admissible"
+    }
+  },
+  "cases": [
+    {
+      "proposal_index": 0,
+      "emitter_target": "memory:tasks",
+      "prompt_tokens": 1071,
+      "request_body_sha256": "e007acd69a5b487c0ff85a971e9bfcdb2847e937cb27b5356ce12f30a7be69d0",
+      "synthetic_valid_edit_string_and_tokens_accepted": true,
+      "numeric_grammar_admission_differences": []
+    },
+    {
+      "proposal_index": 2,
+      "emitter_target": "memory:observations",
+      "prompt_tokens": 1071,
+      "request_body_sha256": "7d1daca8714f3e5314fd36e6f62d1d2aacb8ade8bb8e3584bb656f0c547f38ab",
+      "synthetic_valid_edit_string_and_tokens_accepted": true,
+      "numeric_grammar_admission_differences": []
+    },
+    {
+      "proposal_index": 4,
+      "emitter_target": "memory:assertions",
+      "prompt_tokens": 1073,
+      "request_body_sha256": "0609011cb016d2ec167ce7245ccf60ef78dff4b24456b49d3c13784ba0cb40ea",
+      "synthetic_valid_edit_string_and_tokens_accepted": true,
+      "numeric_grammar_admission_differences": []
+    },
+    {
+      "proposal_index": 6,
+      "emitter_target": "triggers",
+      "prompt_tokens": 1068,
+      "request_body_sha256": "c0472b485fa14dc327ac8f48c9463625d83d2e598e71e99fd629089cc5c3101e",
+      "synthetic_valid_edit_string_and_tokens_accepted": true,
+      "numeric_grammar_admission_differences": []
+    },
+    {
+      "proposal_index": 8,
+      "emitter_target": "message_priorities",
+      "prompt_tokens": 1071,
+      "request_body_sha256": "a07db35145547452654014eea684a0e1e85c3e35741c70cbc8d5cfc1568db460",
+      "synthetic_valid_edit_string_and_tokens_accepted": true,
+      "numeric_grammar_admission_differences": []
+    },
+    {
+      "proposal_index": 1,
+      "emitter_target": null,
+      "prompt_tokens": 1038,
+      "request_body_sha256": "ff7e45bc3e519910375f0a75019abe21be8f062b3425ab73debc38398363cf81",
+      "synthetic_valid_edit_string_and_tokens_accepted": true,
+      "numeric_grammar_admission_differences": []
+    }
+  ],
+  "near_maximum_genome": [
+    {
+      "emitter_target": "memory:tasks",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2659
+    },
+    {
+      "emitter_target": "memory:observations",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2659
+    },
+    {
+      "emitter_target": "memory:assertions",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2661
+    },
+    {
+      "emitter_target": "triggers",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2656
+    },
+    {
+      "emitter_target": "message_priorities",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2659
+    },
+    {
+      "emitter_target": null,
+      "genome_tokens": 1024,
+      "prompt_tokens": 2626
+    }
+  ],
+  "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "source_sha256": {
+    "src/gprme/mutation.py": "f965915ddde4fda79bf4bf04d63ac7266345406f2b76ead1a0908ff85be70c6e",
+    "src/gprme/mutation_policy.py": "a2babfd852cc402b2776dc69533248315296a748550b1ab86f92628e5001c636",
+    "src/gprme/mutation_delta.py": "f79ff0ef09846097d40cc24e0b2fffa36169af05f931a7cbc4bb61af7a2fa332",
+    "src/gprme/mutation_emitter.py": "e47e28242135751c172bd55a44ad635f718a87d706b739e58b0e9e5444ccaae0",
+    "src/gprme/search.py": "446a21960f95d5ce96caf08085bb2c8eceda166753d6868ece6d4c859eb059fc",
+    "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+    "configs/mutation_target_v5_development.json": "057321ead9f5ad0dd39b145b05a9e6bd2c2f3b532b7b676225d4243ecf6c2c26",
+    "scripts/run_mutation_target.py": "dcae77432460d1ecfa8f6940ee406dbecc43974b612e6cb8a3e862a70aa2b5c7",
+    "tests/test_mutation_emitter.py": "8e3d0954d8a6f916517555378f48b6e12b562c4e6f440d97888960e73bf93c04",
+    "analysis/preflight_mutation_target.py": "c2a2196087f07c09e9050dd9cd79fed3d699ec477e6e487dd7f1d267802c51c4"
+  },
+  "synthetic_records": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation-target-v5-preflight-reviewed-raw.json",
+    "sha256": "f105ccb930c819f6bc0d6b4f3b3149a85c0f2409562a4db4cbaa65b3164ffa0f"
+  },
+  "limitations": [
+    "Synthetic CPU fixtures establish executable scope and format, not model diversity.",
+    "Typed target coverage is emitter-controlled; all replacement values remain model-selected. Parent identity values remain admissible.",
+    "Numeric/length/uniqueness decoder limitations do not weaken independent compiler checks."
+  ]
+}

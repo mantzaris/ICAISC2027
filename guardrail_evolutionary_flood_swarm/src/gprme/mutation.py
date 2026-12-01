@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical, generation_schema, compile_runtime_genome
 from .mutation_policy import (LEGACY_REVISION, REVISION, EXPLORATION_REVISION, sampling_for, family_for, assess_edit, mutation_messages)
 from .mutation_delta import REVISION as DELTA_REVISION, apply_delta, delta_schema, delta_messages
+from .mutation_emitter import REVISION as TARGET_REVISION, emitter_contract, target_for, target_schema, target_messages, apply_target_delta
 from .search import canonical_hash
 from .evidence import DurableRecords, recover
 
@@ -29,17 +30,20 @@ class ModelMutation:
     """
     def __init__(self, endpoint, model, model_revision, tokenizer, tokenizer_revision,
                  cost_allocator, *, run_id, journal_dir, seed=0, installation_manifest_sha256=None,
-                 operator_revision=LEGACY_REVISION, feedback_provider=None, runtime_contract_revision=None):
+                 operator_revision=LEGACY_REVISION, feedback_provider=None, runtime_contract_revision=None, emitter_seed=None):
         if urlparse(endpoint).hostname not in ('localhost', '127.0.0.1', '::1'):
             raise ValueError('use a loopback local model endpoint')
         if not all((model, model_revision, tokenizer_revision, run_id)):
             raise ValueError('model/tokenizer revision and run identity required')
-        if operator_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION, EXPLORATION_REVISION):
+        if operator_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION):
             raise ValueError('unsupported mutation operator revision')
-        if operator_revision in (REVISION, DELTA_REVISION, EXPLORATION_REVISION) and (feedback_provider is None or not runtime_contract_revision
+        if operator_revision in (REVISION, DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION) and (feedback_provider is None or not runtime_contract_revision
                 or not callable(getattr(tokenizer, 'encode', None))
                 or feedback_provider.contract_revision != runtime_contract_revision):
             raise ValueError('versioned mutation requires matching TRAIN feedback provider and exact tokenizer')
+        self.emitter_seed = emitter_seed
+        if operator_revision == TARGET_REVISION:emitter_contract(emitter_seed)
+        elif emitter_seed is not None:raise ValueError("emitter seed requires target revision")
         self.operator_revision = operator_revision
         self.sampling = sampling_for(operator_revision)
         self.feedback_provider, self.runtime_contract_revision = feedback_provider, runtime_contract_revision
@@ -59,6 +63,7 @@ class ModelMutation:
                 'operator_revision':operator_revision,'runtime_contract_revision':runtime_contract_revision,
                 'sampling':dict(self.sampling),'operator_snapshot_contract':self.snapshot_contract(),
                 'mutation_policy_source_sha256':hashlib.sha256(Path(__file__).with_name('mutation_policy.py').read_bytes()).hexdigest(),
+                'mutation_emitter_source_sha256':hashlib.sha256(Path(__file__).with_name('mutation_emitter.py').read_bytes()).hexdigest(),
                 'mutation_delta_source_sha256':hashlib.sha256(Path(__file__).with_name('mutation_delta.py').read_bytes()).hexdigest(),
                 'tokenizer_revision':tokenizer_revision,'seed':seed,'endpoint':self.endpoint,
                 'installation_manifest_sha256':installation_manifest_sha256,
@@ -78,7 +83,9 @@ class ModelMutation:
         return {'operator_revision':self.operator_revision,'runtime_contract_revision':self.runtime_contract_revision,
                 'model':self.model,'model_revision':self.model_revision,'tokenizer_revision':self.tokenizer_revision,
                 'endpoint':self.endpoint,'seed':self.seed,'prompt_token_cap':3072,'output_token_cap':1024,
-                'total_context_tokens':4096,'enable_thinking':False,'sampling':dict(self.sampling)}
+                'total_context_tokens':4096,'enable_thinking':False,'sampling':dict(self.sampling),
+                'installation_manifest_sha256':self.installation_manifest_sha256,
+                **({'target_emitter':emitter_contract(self.emitter_seed)} if self.operator_revision==TARGET_REVISION else {})}
 
     def __call__(self, parent, index, rng):
         parent = parent if parent is not None else DEFAULT_GENOME
@@ -91,16 +98,18 @@ class ModelMutation:
             {'role': 'user', 'content': canonical({'parent': parent, 'proposal_index': index})}
         ]
         metadata = {'operator_revision': self.operator_revision}
-        if self.operator_revision in (REVISION, DELTA_REVISION, EXPLORATION_REVISION):
+        if self.operator_revision in (REVISION, DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION):
             try:
                 parent = compile_runtime_genome(parent, token_count=lambda value: len(self.tokenizer.encode(value, add_special_tokens=False)))
                 feedback = self.feedback_provider.for_parent(parent)
-                builder = delta_messages if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION) else mutation_messages
-                messages = builder(parent, index, feedback, self.runtime_contract_revision)
+                builder = delta_messages if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION) else mutation_messages
+                messages = (target_messages(parent,index,feedback,self.runtime_contract_revision,self.emitter_seed) if self.operator_revision==TARGET_REVISION
+                            else builder(parent, index, feedback, self.runtime_contract_revision))
                 metadata.update(mutation_contract={'revision': self.operator_revision, 'family': family_for(index),
                     'parent_sha256': canonical_hash(parent), 'feedback_sha256': canonical_hash(feedback),
                     'runtime_contract_revision': self.runtime_contract_revision, 'sampling':dict(self.sampling),
-                    'operator_snapshot_sha256':canonical_hash(self.snapshot_contract())}, training_feedback=feedback,
+                    'operator_snapshot_sha256':canonical_hash(self.snapshot_contract()),
+                    **({'emitter_target':target_for(index,self.emitter_seed),'target_emitter':emitter_contract(self.emitter_seed)} if self.operator_revision==TARGET_REVISION else {})}, training_feedback=feedback,
                     operator_snapshot_contract=self.snapshot_contract())
             except Exception as error:
                 record = {'request_id':request_id,'attempt_id':attempt_id,'kind':'mutation','server_request':False,
@@ -122,8 +131,8 @@ class ModelMutation:
         payload = {'model': self.model, 'messages': messages, 'max_tokens': 1024,
                    **self.sampling, 'seed': self.seed + index,
                    'chat_template_kwargs': {'enable_thinking': False},
-                   'response_format': {'type': 'json_schema', 'json_schema': {'name': 'genome_delta' if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION) else 'protocol_genome',
-                       'schema': delta_schema(family_for(index)) if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION) else generation_schema(GENOME_SCHEMA)}}}
+                   'response_format': {'type': 'json_schema', 'json_schema': {'name': 'genome_delta' if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION) else 'protocol_genome',
+                       'schema': target_schema(index,self.emitter_seed) if self.operator_revision==TARGET_REVISION else delta_schema(family_for(index)) if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION) else generation_schema(GENOME_SCHEMA)}}}
         record = {'request_id': request_id, 'attempt_id':attempt_id, 'kind': 'mutation', 'request': payload,
                   'parent_hash': canonical_hash(parent), 'server_request': False,
                   'model_revision_requested': self.model_revision,
@@ -163,17 +172,17 @@ class ModelMutation:
             invalid = choice['finish_reason'] != 'stop' or usage['prompt_tokens'] > 3072 or usage['completion_tokens'] > 1024
             if invalid:
                 raw = {'invalid_mutation': 'truncated or token-budget violation', 'request_id': request_id}
-            if self.operator_revision in (REVISION, DELTA_REVISION, EXPLORATION_REVISION):
+            if self.operator_revision in (REVISION, DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION):
                 try:
                     counter=lambda value: len(self.tokenizer.encode(value, add_special_tokens=False))
-                    child = (apply_delta(raw,parent,family_for(index),counter) if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION)
+                    child = (apply_target_delta(raw,parent,index,self.emitter_seed,counter) if self.operator_revision==TARGET_REVISION else apply_delta(raw,parent,family_for(index),counter) if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION)
                              else compile_runtime_genome(raw, token_count=counter))
-                    if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION):
+                    if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION):
                         record['compiled_genome']=child
                         record['compiled_genome_sha256']=canonical_hash(child)
                     record['proposal_disposition'] = assess_edit(parent, child, family_for(index))
                 except (ValueError, TypeError) as error:
-                    record['proposal_disposition'] = {'status':'invalid_delta' if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION) else 'invalid_genome','family':family_for(index),'error':str(error)}
+                    record['proposal_disposition'] = {'status':'invalid_delta' if self.operator_revision in (DELTA_REVISION, EXPLORATION_REVISION, TARGET_REVISION) else 'invalid_genome','family':family_for(index),'error':str(error)}
             record['status'] = 'completed'
             return {'raw': raw, 'gpu_seconds': gpu_seconds, 'request_id': request_id, 'metadata': record}
         except Exception as error:
