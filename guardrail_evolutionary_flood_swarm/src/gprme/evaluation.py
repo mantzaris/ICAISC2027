@@ -1,0 +1,164 @@
+"""Real four-world/four-fork evaluator with source-bound evidence and costs.
+
+No scores are synthesized. Completed candidate results are checksum-verified by
+JobStore. An interrupted candidate stays unresolved; this adapter never reruns
+unknown inference or quietly replaces a failed episode.
+"""
+from dataclasses import asdict
+import hashlib
+import json
+import os
+from pathlib import Path
+import time
+from .engine import Engine
+from .evidence import DurableRecords
+from .inference_journal import CompletionJournal, JournaledBackend
+from .jobs import JobSpec,JobStore
+from .probes import ProbeSpec,fork_probe,probe_score
+from .schema import Task,digest
+from .search import Evaluation,EpisodeScore,ProbeScore
+from .telemetry import GPUTelemetry
+from .world import development_world
+
+
+def write_new(path,value):
+    with Path(path).open('x') as stream:
+        json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+
+def checksum(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def capture_files(directory):
+    return {str(p.relative_to(directory)):{'sha256':checksum(p),'bytes':p.stat().st_size}
+            for p in sorted(Path(directory).rglob('*')) if p.is_file()}
+
+
+class PanelEvaluator:
+    def __init__(self,root,configuration,backend_factory,*,method,policy_seed,source_commit,gpu_uuid=None):
+        self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)
+        self.config=configuration;self.backend_factory=backend_factory
+        self.method,self.policy_seed,self.source_commit=method,policy_seed,source_commit
+        self.gpu_uuid=gpu_uuid;self.index=0;self.calls=[]
+        self.store=JobStore(self.root/'jobs')
+        if set(configuration['panel'])!={'healthy','partition','fault','mixed'}:
+            raise ValueError('registered four-world panel required')
+        worlds=configuration['worlds']
+        if len(set(configuration['panel'].values()))!=4 or set(worlds)!=set(configuration['panel'].values()):
+            raise ValueError('exact four-world definitions required')
+        for role,expected in [('healthy','healthy'),('partition','partition'),('fault','host'),('mixed','mixed')]:
+            if worlds[configuration['panel'][role]]['regime']!=expected:
+                raise ValueError('panel role/fault mapping differs from declared mapping')
+        self.probes={}
+        for role,at in (('partition',60),('mixed',120)):
+            entries=configuration['probes'][role]
+            if len(entries)!=2:raise ValueError('exactly two fixed cuts per selected snapshot')
+            self.probes[role]=tuple(ProbeSpec(x['id'],at,tuple(Task(**t) for t in x['tasks']),x['cut_x']) for x in entries)
+
+    def _record_backend(self,raw,directory):
+        sinks=[]
+        for field,name in (('raw_records','model_raw.jsonl'),('lifecycle_records','model_lifecycle.jsonl')):
+            if hasattr(raw,field):
+                if getattr(raw,field):raise ValueError('fresh unshared backend required')
+                sink=DurableRecords(directory/name);setattr(raw,field,sink);sinks.append(sink)
+        return sinks
+
+    def _measure(self,engine,directory,snapshot_at=None):
+        telemetry=None;snapshot=None;start=time.monotonic();cpu=time.process_time();error=None
+        if engine.backend.generative:
+            if not self.gpu_uuid:raise ValueError('real model evaluator requires selected UUID telemetry')
+            telemetry=GPUTelemetry(self.gpu_uuid,directory/'telemetry.jsonl',extra_sample=lambda:{'sim_time':engine.now,'sim_steps':engine.tick_index})
+            telemetry.start()
+        try:
+            if snapshot_at is not None:
+                engine.advance_until(snapshot_at);snapshot=engine.snapshot();snapshot.write(directory/'snapshot.json')
+            metrics=engine.run()
+            probe=probe_score(engine) if hasattr(engine,'_probe_spec') else None
+        except BaseException as caught:
+            error=caught;raise
+        finally:
+            try:engine.close()
+            finally:
+                if telemetry:telemetry.stop()
+                rows=list(getattr(engine.backend,'raw_records',[]))
+                costs={'gpu_seconds':(telemetry.summary()['allocated_gpu_seconds'] if telemetry else 0.),
+                       'requests':sum(bool(r.get('server_request')) for r in rows),
+                       'input_tokens':sum(r.get('prompt_tokens',0) for r in rows),
+                       'output_tokens':sum(r.get('completion_tokens',0) for r in rows),
+                       'cpu_seconds':time.process_time()-cpu,'wall_seconds':time.monotonic()-start}
+                value={'costs':costs,'telemetry':telemetry.summary() if telemetry else None,
+                       'pending_inference':engine.backend.fork_evidence(),
+                       'error':None if error is None else {'type':type(error).__name__,'message':str(error)}}
+                write_new(directory/'settlement.json',value)
+                self._charged.append(costs)
+        if metrics['status'] in ('correctness_failed','execution_failed','infrastructure_failed'):
+            raise RuntimeError('evaluation failed; retained '+metrics['status'])
+        write_new(directory/'metrics.json',{'ordinary_metrics':metrics,'probe_metrics':probe})
+        return metrics,probe,costs,snapshot
+
+    def __call__(self,genome,panel):
+        if panel!=self.config['panel']:raise ValueError('search/evaluator panel mismatch')
+        index=self.index;self.index+=1
+        spec=JobSpec(self.method,'TRAIN',f'candidate-{index}',0,self.policy_seed,self.policy_seed,
+            'cpu_reference_v1','measured_wall_clock' if self.gpu_uuid else 'non_generative_fixture',digest(genome),
+            digest(self.config),self.config['model_revision'],self.config['tokenizer_revision'],self.source_commit)
+        attempt=self.store.begin(spec)
+        if attempt is None:
+            saved=self.store.result(spec)['metrics']
+            return Evaluation(tuple(EpisodeScore(**x) for x in saved['episodes']),tuple(ProbeScore(**x) for x in saved['probes']))
+        out=self.root/f'candidate-{index}-{spec.key[:12]}';out.mkdir()
+        write_new(out/'candidate.json',{'genome':genome,'configuration':self.config,'job':asdict(spec),'attempt':attempt})
+        episodes=[];probes=[];evidence=[];self._charged=[]
+        try:
+            for role in ('healthy','partition','fault','mixed'):
+                world_id=panel[role];scenario=self.config['worlds'][world_id]
+                d=out/role;d.mkdir();journal=CompletionJournal(d/'inference_journal.jsonl')
+                raw=self.backend_factory(genome,scenario['generation_seed'])
+                sinks=self._record_backend(raw,d)
+                wrapped=JournaledBackend(raw,journal,role)
+                counter=getattr(raw,'context_token_counter',None)
+                engine=Engine(development_world(scenario['seed'],8,scenario['regime']),wrapped,
+                    genome=genome,wall_clock=raw.generative,journal=d/'ledger.jsonl',context_token_counter=counter)
+                for attr in ('events','requests_log','trajectory'):
+                    sink=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,sink);sinks.append(sink)
+                sink=DurableRecords(d/'network_events.jsonl');engine.network.events=sink;sinks.append(sink)
+                try:
+                    metrics,_,costs,snapshot=self._measure(engine,d,60 if role=='partition' else 120 if role=='mixed' else None)
+                    episodes.append(EpisodeScore(world_id,metrics['completion'],engine.charged_integral,
+                        engine.ledger.credits,180,engine.role_changes,engine.live_seconds,costs['gpu_seconds']))
+                    evidence.append({'kind':'ordinary','world':world_id,'directory':str(d),
+                                     'snapshot_sha256':snapshot.sha256 if snapshot else None})
+                    if snapshot:
+                        for cut_id,probe_spec in enumerate(self.probes[role]):
+                            bd=d/f'probe-{cut_id}';bd.mkdir()
+                            braw=self.backend_factory(genome,scenario['generation_seed'])
+                            bsinks=self._record_backend(braw,bd)
+                            branch_backend=JournaledBackend(braw,journal,f'{role}:probe-{cut_id}')
+                            branch=fork_probe(snapshot,branch_backend,probe_spec,journal=bd/'ledger.jsonl',expected_genome=genome,
+                                context_token_counter=getattr(braw,'context_token_counter',None),
+                                record_paths={key:bd/(key+'.jsonl') for key in ('events','requests_log','trajectory','network_events')})
+                            try:
+                                bm,bp,bc,_=self._measure(branch,bd)
+                                probes.append(ProbeScore(world_id,int(probe_spec.snapshot_time),cut_id,bp['completion'],
+                                    bp['probe_weight'],snapshot.sha256,bc['gpu_seconds']))
+                                evidence.append({'kind':'probe','world':world_id,'cut_id':cut_id,'directory':str(bd),
+                                    'snapshot_sha256':snapshot.sha256,'specification_sha256':probe_spec.sha256,
+                                    'completed_probe_ids':bp['completed_probe_ids'],'probe_weight':bp['probe_weight']})
+                            finally:
+                                for sink in bsinks:sink.close()
+                finally:
+                    for sink in sinks:sink.close()
+                    journal.close()
+            result=Evaluation(tuple(episodes),tuple(probes));descriptors=result.descriptors(panel)
+            totals={key:sum(c[key] for c in self._charged) for key in ('gpu_seconds','requests','input_tokens','output_tokens','cpu_seconds','wall_seconds')}
+            payload={'episodes':[asdict(e) for e in episodes],'probes':[asdict(p) for p in probes],
+                     'descriptors':descriptors,'evidence':evidence,'artifacts':capture_files(out)}
+            write_new(out/'evaluation.json',payload)
+            self.store.finish(spec,attempt,payload,totals)
+            self.calls.append({'job_key':spec.key,'directory':str(out),'costs':totals,'evaluation_sha256':checksum(out/'evaluation.json')})
+            return result
+        except BaseException as error:
+            totals={key:sum(c[key] for c in self._charged) for key in ('gpu_seconds','requests','input_tokens','output_tokens','cpu_seconds','wall_seconds')}
+            write_new(out/'failure.json',{'type':type(error).__name__,'error':str(error),'costs':totals,'attempt':attempt})
+            # Never translate programming/correctness errors into retryable infra.
+            if isinstance(error,(OSError,TimeoutError,ConnectionError)):
+                self.store.infrastructure_failure(spec,attempt,str(error),totals)
+            raise

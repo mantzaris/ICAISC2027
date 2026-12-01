@@ -39,6 +39,7 @@ class World:
     gateways: dict = field(default_factory=lambda: {'g0': (5., 20.), 'g1': (35., 20.)})
     obstacles: tuple = ((18., 8., 22., 14.), (18., 26., 22., 32.))
     partition: tuple | None = None  # start, end, x cut
+    additional_cuts: list = field(default_factory=list)  # registered probe overlays; preserve ordinary fault
     loss: float = .03
     delay: tuple = (.1, 2.0)
     bias: dict = field(default_factory=dict)  # sensor -> (start,end,bias)
@@ -135,9 +136,8 @@ class World:
     def linked(self, a, b, now):
         if math.dist(a,b) > 12 or not self.line_of_sight(a,b):
             return False
-        if self.partition and self.partition[0] <= now < self.partition[1]:
-            cut = self.partition[2]
-            if (a[0] < cut) != (b[0] < cut):
+        for start, end, cut in ([self.partition] if self.partition else []) + self.additional_cuts:
+            if start <= now < end and (a[0] < cut) != (b[0] < cut):
                 return False
         return True
 

@@ -1,0 +1,264 @@
+{
+  "status": "prospective_development_integration_not_confirmatory",
+  "purpose": "One real mutated genome, four ordinary180s worlds and four genuine30s recovery continuations; pipeline/evidence gate, no performance requirement",
+  "panel": {
+    "healthy": "development:2400:healthy",
+    "partition": "development:2401:partition",
+    "fault": "development:2402:fault",
+    "mixed": "development:2403:mixed"
+  },
+  "worlds": {
+    "development:2400:healthy": {
+      "seed": 2400,
+      "regime": "healthy",
+      "generation_seed": 3400
+    },
+    "development:2401:partition": {
+      "seed": 2401,
+      "regime": "partition",
+      "generation_seed": 3401
+    },
+    "development:2402:fault": {
+      "seed": 2402,
+      "regime": "host",
+      "generation_seed": 3402
+    },
+    "development:2403:mixed": {
+      "seed": 2403,
+      "regime": "mixed",
+      "generation_seed": 3403
+    }
+  },
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "probes": {
+    "partition": [
+      {
+        "id": "partition-cut-0",
+        "cut_x": 12,
+        "tasks": [
+          {
+            "id": "probe-partition-0-0",
+            "release": 60,
+            "deadline": 90,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-partition-0-1",
+            "release": 60,
+            "deadline": 90,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-partition-0-2",
+            "release": 60,
+            "deadline": 90,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "probe-partition-0-3",
+            "release": 60,
+            "deadline": 90,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      },
+      {
+        "id": "partition-cut-1",
+        "cut_x": 28,
+        "tasks": [
+          {
+            "id": "probe-partition-1-0",
+            "release": 60,
+            "deadline": 90,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-partition-1-1",
+            "release": 60,
+            "deadline": 90,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-partition-1-2",
+            "release": 60,
+            "deadline": 90,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "probe-partition-1-3",
+            "release": 60,
+            "deadline": 90,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "id": "mixed-cut-0",
+        "cut_x": 12,
+        "tasks": [
+          {
+            "id": "probe-mixed-0-0",
+            "release": 120,
+            "deadline": 150,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-mixed-0-1",
+            "release": 120,
+            "deadline": 150,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-mixed-0-2",
+            "release": 120,
+            "deadline": 150,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "probe-mixed-0-3",
+            "release": 120,
+            "deadline": 150,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      },
+      {
+        "id": "mixed-cut-1",
+        "cut_x": 28,
+        "tasks": [
+          {
+            "id": "probe-mixed-1-0",
+            "release": 120,
+            "deadline": 150,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-mixed-1-1",
+            "release": 120,
+            "deadline": 150,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "probe-mixed-1-2",
+            "release": 120,
+            "deadline": 150,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "probe-mixed-1-3",
+            "release": 120,
+            "deadline": 150,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      }
+    ]
+  },
+  "mutation_proposals": 1,
+  "invalid_mutation_rule": "Retain proposal failure; no unbudgeted replacement. Declare a separate next development batch if compiler gate fails.",
+  "candidate_outcome_rule": "Zero service and collapsed descriptors remain recorded outcomes; no confirmatory tests are accessed.",
+  "archive_rule": "Report raw descriptors only; six-bin archive edges must be learned from disjoint pilot and cannot be fabricated from this one candidate.",
+  "pending_rule": "Parent ordinary run finishes first; each fork inherits recorded context/result/original simulation availability, never resubmits inherited requests. Physical cost once to owner, simulated budget once per branch.",
+  "cost_rule": "Serial one-GPU telemetry windows for each stage; count actual newly-issued HTTP calls separately from inherited simulated resource debits; mutations independently metered.",
+  "source_rule": "Run against immutable source copy with exact hashes and retained main commit; append-only stage/job artifacts.",
+  "retries": "No automatic retries; any unsealed dispatch remains unknown and blocked; policy failures do not qualify."
+}

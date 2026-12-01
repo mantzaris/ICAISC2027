@@ -52,9 +52,9 @@
   "gpu_total_mib": 32760.0,
   "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
   "immutable_snapshot": {
-    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T064109242155Z-b5feeadf3638343c.json",
-    "recorded_utc": "20261201T064109242155Z",
-    "sha256": "b5feeadf3638343cc2b2cdce6c7513949483ff175c7ef5fc04fe5bae9c494813",
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T100911129519Z-d3ae4dc2dce193c2.json",
+    "recorded_utc": "20261201T100911129519Z",
+    "sha256": "d3ae4dc2dce193c20903fe5c9b5131fc4e5167c1190eef6bec019fea413712d5",
     "status": "local_server_ready"
   },
   "launch": {
@@ -87,8 +87,8 @@
       "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
     ],
     "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
-    "log_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/server-20261201T064022775691Z.log",
-    "pid": 566875,
+    "log_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/server-20261201T100823800879Z.log",
+    "pid": 877759,
     "process_identity": {
       "cmdline": [
         "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/bin/python",
@@ -118,9 +118,9 @@
         "--structured-outputs-config",
         "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
       ],
-      "start_ticks": "2277012"
+      "start_ticks": "3525115"
     },
-    "started_utc": "20261201T064022775691Z",
+    "started_utc": "20261201T100823800879Z",
     "status": "ready"
   },
   "model": "Qwen/Qwen3-8B",
@@ -129,7 +129,7 @@
     "files": 15,
     "manifest_sha256": "f1eda5f834aed6ba4b01d0eb1ffb360f795e6ba7a3f080e2bb659a0a24d28be5",
     "status": "all_files_rehashed_before_launch",
-    "verified_utc": "2026-12-01T06:40:19.887330+00:00"
+    "verified_utc": "2026-12-01T10:08:20.978301+00:00"
   },
   "model_manifest_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_model.json",
   "model_manifest_sha256": "f1eda5f834aed6ba4b01d0eb1ffb360f795e6ba7a3f080e2bb659a0a24d28be5",
@@ -141,7 +141,7 @@
   "server_models": {
     "data": [
       {
-        "created": 1796107269,
+        "created": 1796119751,
         "id": "Qwen/Qwen3-8B",
         "max_model_len": 4096,
         "object": "model",
@@ -155,9 +155,9 @@
             "allow_sampling": true,
             "allow_search_indices": false,
             "allow_view": true,
-            "created": 1796107269,
+            "created": 1796119751,
             "group": null,
-            "id": "modelperm-a44f1278816247bd89494c3caedd0105",
+            "id": "modelperm-a29eb4e3e2af43da898483bf2d554b48",
             "is_blocking": false,
             "object": "model_permission",
             "organization": "*"

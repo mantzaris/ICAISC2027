@@ -164,6 +164,142 @@ def compile_plan(raw):
         raise InvalidPlan(str(e)) from e
 
 
+
+STRICT_PLAN_CONTRACT = 'private_plan_v3'
+
+
+def context_references(context, genome):
+    """Only submitted private records/public map contribute reference IDs."""
+    compile_runtime_genome(genome)
+    def valid(values):
+        result=set(values)
+        if any(not isinstance(v,str) or not 1<=len(v)<=128 for v in result):
+            raise InvalidPlan('context contains an unrepresentable reference ID')
+        return result
+    observations=valid(o['id'] for o in context.get('observations',[]))
+    tasks=valid(t['id'] for t in context.get('tasks',[]))
+    gateways=valid(context.get('map',{}).get('gateways',{}))
+    hosts=valid([context['host']['id']]+[n['id'] for n in context.get('neighbors',[]) if n['id'] not in gateways]
+                +[o['host'] for o in context.get('observations',[])])
+    # Delivered assertion senders and private send receipts are causal knowledge
+    # of an ID, not evidence that a peer is currently reachable.
+    remembered=[a['sender'] for a in context.get('assertions',[]) if isinstance(a,dict) and isinstance(a.get('sender'),str)]
+    remembered += [r.split(':',1)[0] for r in context.get('sent',[]) if isinstance(r,str) and ':' in r]
+    hosts |= valid(p for p in remembered if p not in gateways)
+    if PLAN_SAMPLE_HANDLE in observations: raise InvalidPlan('reserved observation handle in context')
+    peers=(hosts|gateways)-{context['host']['id']}
+    roles=valid(genome['roles'])
+    return {'observations':sorted(observations),'tasks':sorted(tasks),'gateways':sorted(gateways),
+            'hosts':sorted(hosts),'peers':sorted(peers),'roles':sorted(roles)}
+
+
+def expiry_choices(context, min_validity=30, max_validity=90):
+    now=context['time']
+    if (type(now) not in (int,float) or not math.isfinite(now) or now<0
+            or type(min_validity) not in (int,float) or type(max_validity) not in (int,float)
+            or not math.isfinite(min_validity) or not math.isfinite(max_validity)
+            or not 0<min_validity<=max_validity<=90):
+        raise InvalidPlan('invalid request-time expiry contract')
+    choices=list(range(math.ceil(now+min_validity),math.floor(now+max_validity)+1))
+    if not choices:raise InvalidPlan('empty expiry contract')
+    return choices
+
+
+def compile_private_plan(raw):
+    """New-contract syntax including an optional untrusted reflection."""
+    try:
+        value=json.loads(raw) if isinstance(raw,str) else json.loads(canonical(raw))
+        present=isinstance(value,dict) and 'reflection' in value
+        reflection=value.pop('reflection') if present else None
+        result=compile_plan(value)
+        if present:
+            from .reflection import compile_reflection
+            result['reflection']=compile_reflection(reflection)
+        return result
+    except (ValueError,TypeError,KeyError) as error:
+        if isinstance(error,InvalidPlan):raise
+        raise InvalidPlan(str(error)) from error
+
+
+def compile_plan_for_context(raw, context, genome, min_validity=30, max_validity=90):
+    """Independently check model-selected values; never repair or choose a step.
+
+    This is request-time admissibility. Actual reachability, task/evidence time,
+    physical sensing and response-arrival expiry remain executor checks.
+    """
+    value=compile_private_plan(raw);refs=context_references(context,genome)
+    if 'reflection' in value:
+        from .reflection import compile_reflection
+        try:compile_reflection(value['reflection'],context)
+        except ValueError as error:raise InvalidPlan(str(error)) from error
+    if value['expires'] != int(value['expires']) or value['expires'] not in expiry_choices(context,min_validity,max_validity):
+        raise InvalidPlan('expiry outside integer request-relative validity contract')
+    if any(i not in refs['observations'] for i in value['requires']):
+        raise InvalidPlan('precondition absent from submitted private observations')
+    sampled=False
+    def observations(ids):
+        if any(i not in refs['observations'] and not (i==PLAN_SAMPLE_HANDLE and sampled) for i in ids):
+            raise InvalidPlan('observation absent from context or unresolved plan-local sample')
+    for step in value['steps']:
+        op,args=step['op'],step['args']
+        if op=='sample':sampled=True
+        elif op=='inspect':observations(args)
+        elif op=='transmit':
+            if args[0] not in refs['peers']:raise InvalidPlan('unknown peer/gateway reference')
+            observations(args[1:])
+        elif op=='request':
+            if args[0] not in refs['peers'] or args[1] not in refs['tasks']:
+                raise InvalidPlan('request reference absent from submitted context')
+        elif op=='spawn':
+            if args[0] not in refs['hosts'] or args[1] not in refs['roles']:
+                raise InvalidPlan('unknown spawn host/role reference')
+            observations(args[2:])
+        elif op=='role' and args[0] not in refs['roles']:raise InvalidPlan('unknown role reference')
+    return value
+
+
+def private_plan_schema(context, genome, min_validity=30, max_validity=90):
+    """Finite context references and integer expiry; chronological sample handle.
+
+    Covers every 1..4-step plan satisfying the reference contract. The union is
+    indexed by the first sample position (or no sample), not a chosen policy.
+    Gateway IDs remain eligible outside current neighbors for move-then-send.
+    """
+    refs=context_references(context,genome)
+    def enum(values):return {'type':'string','enum':values}
+    def steps(sampled,allow_sample=True):
+        observations=refs['observations']+([PLAN_SAMPLE_HANDLE] if sampled else [])
+        result=[]
+        for op in OPS:
+            if op=='sample' and not allow_sample:continue
+            if op=='inspect' and not observations:continue
+            if op=='transmit' and (not observations or not refs['peers']):continue
+            if op=='request' and (not refs['tasks'] or not refs['peers']):continue
+            row=_step_schema(op);args=row['properties']['args']
+            if op=='inspect':args['items']=enum(observations)
+            elif op=='transmit':args.update(prefixItems=[enum(refs['peers'])],items=enum(observations))
+            elif op=='request':args.update(prefixItems=[enum(refs['peers']),enum(refs['tasks'])],items=False)
+            elif op=='role':args['items']=enum(refs['roles'])
+            elif op=='spawn':
+                args.update(prefixItems=[enum(refs['hosts']),enum(refs['roles'])],items=enum(observations) if observations else False)
+                if not observations:args['maxItems']=2
+            result.append(row)
+        return {'anyOf':result}
+    before=steps(False,False);after=steps(True)
+    sample=_step_schema('sample')
+    choices=[{'type':'array','minItems':1,'maxItems':4,'items':before}]
+    for first in range(4):
+        choices.append({'type':'array','minItems':first+1,'maxItems':4,
+                        'prefixItems':[before]*first+[sample],'items':after})
+    result=json.loads(json.dumps(PLAN_SCHEMA))
+    result['properties']['expires']={'type':'integer','enum':expiry_choices(context,min_validity,max_validity)}
+    result['properties']['requires']={'type':'array','maxItems':8 if refs['observations'] else 0,
+        'items':enum(refs['observations']) if refs['observations'] else {'type':'string'}}
+    result['properties']['steps']={'anyOf':choices}
+    from .reflection import reflection_schema
+    result['properties']['reflection']=reflection_schema(context)
+    return generation_schema(result)
+
 def plan(now, *steps, requires=(), ttl=25):
     return compile_plan({'expires': now + ttl, 'requires': list(requires),
                          'steps': [{'op': op, 'args': [str(a) for a in args]} for op, args in steps],
@@ -267,3 +403,15 @@ def migrate_legacy_genome(value):
     g['version'] = 2
     g['memory'] = json.loads(canonical(DEFAULT_GENOME['memory']))
     return compile_genome(g)
+
+
+def compile_runtime_genome(value, token_count=None):
+    """Prospective serving compatibility atop historical genome-v2 structure.
+
+    A role must fit the existing128-character primitive argument envelope.
+    This is a pre-evaluation feasibility rejection, not a silent genome edit.
+    """
+    genome=compile_genome(value,token_count)
+    if any(len(role)>128 for role in genome['roles']):
+        raise ValueError('runtime role exceeds128-character primitive argument limit')
+    return genome

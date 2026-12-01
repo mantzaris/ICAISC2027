@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "prospectively_declared_before_live_validation",
+  "namespace": "PRIVATE_PLAN_V3_QUALIFICATION",
+  "previous_diagnostic_remains_closed": true,
+  "contract_revision": "private_plan_v3",
+  "fixed": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "precision": "bfloat16",
+    "concurrency": 2,
+    "total_context_tokens": 4096,
+    "runtime_prompt_cap": 3904,
+    "runtime_output_cap": 192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "enable_thinking": false,
+    "genome_file": "configs/pilot_genome.json",
+    "schema_expiry_integer_offsets": [30, 90],
+    "task_deadline_freshness_and_primitive_physics": "unchanged"
+  },
+  "episodes": [
+    {"bodies": 8, "regime": "healthy", "seed": 100, "horizon_seconds": 180, "purpose": "retained development benchmark"},
+    {"bodies": 8, "regime": "healthy", "seed": 2001, "horizon_seconds": 180, "purpose": "disjoint development replication"}
+  ],
+  "maximum_qualification_episodes": 2,
+  "changes": [
+    "context-bound task/observation/role/known-host/gateway reference grammar",
+    "chronological plan-local sample handle grammar and independent validation",
+    "integer-valued absolute expiry finite enum and independent request-relative validation",
+    "shared deterministic whole-record token-budget projection before every method receives its context",
+    "optional independently validated untrusted inline reflection stored only in private assertion memory"
+  ],
+  "required_runtime_checks": [
+    "no context reference, sample chronology or expiry escape admitted by the independent compiler",
+    "no structural or correctness violations",
+    "1800 physics steps and all issued HTTP/model usage retained through terminal settlement",
+    "every submitted prompt at most3904 tokens with explicit projection receipts and no string truncation",
+    "raw generated plans retained without repair or scripted action choice"
+  ],
+  "primary_metrics": [
+    "generated and independently rejected reference/expiry violations",
+    "admitted plans, late plans and semantic primitive rejections",
+    "valid task completion with full original denominator"
+  ],
+  "secondary_metrics": [
+    "queue and generation latency",
+    "physical displacement separate from move-command counts",
+    "host/team request-budget depletion",
+    "reflection admission, cited-record validity and later-context visibility",
+    "projection record losses and CPU tokenizer wall time",
+    "tokens, allocated GPU time and board-energy counter"
+  ],
+  "decision_rules": {
+    "engineering_qualification": "All required runtime checks must pass; retain rejected proposals and every poor outcome.",
+    "service_feasibility": "At least one valid task across the two episodes is required before calling this fixed policy service-capable. Zero tasks does not erase engineering evidence and does not qualify the policy for a positive service claim.",
+    "further_search": "A separately labeled one-candidate panel integration smoke may validate adapters even if service is zero, but large performance searches or confirmatory claims remain gated.",
+    "stop": "Complete the two predeclared episodes unless an infrastructure/correctness failure requires explicit repair. Do not select a better-looking seed, silently rerun, or tune within this qualification batch. Future changes require a new prospective revision and preserved prior data."
+  },
+  "reflection": {
+    "optional": true,
+    "authority": "untrusted same-actor assertion only",
+    "summary_admission_max_ascii_characters": 64,
+    "maximum_evidence_citations": 2,
+    "maximum_task_citations": 2,
+    "output_tokens_share_runtime_192": true,
+    "generation_summary_length_bound_omitted_after_cpu_mask_diagnostic": true,
+    "forged_or_overlong_reflection": "reject complete proposal explicitly and retain attempted usage"
+  }
+}

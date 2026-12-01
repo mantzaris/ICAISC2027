@@ -33,6 +33,8 @@ class Agent:
     ready: float = 0.
     request_id: str | None = None
     completion_clock_set: bool = False
+    pending_context: dict | None = None
+    last_projection_receipt_hash: str | None = None
     last_request: float = -2.
     role_since: float = 0.
     alive: bool = True
@@ -50,13 +52,18 @@ class Agent:
 
 
 class Engine:
-    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001):
+    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001,context_token_counter=None):
         if backend.generative and not wall_clock:
             raise ValueError('live inference requires wall-clock mode until latency pilot is calibrated')
         if not world.tasks or len({t.id for t in world.tasks}) != len(world.tasks):
             raise ValueError('episode requires nonempty uniquely identified tasks')
         if not math.isfinite(inference_energy_per_token) or inference_energy_per_token<0:
             raise ValueError('inference energy coefficient must be finite and nonnegative')
+        self.context_token_counter=context_token_counter
+        self.context_counter_id=getattr(context_token_counter,"contract_id",None)
+        self._token_counter_start={k:getattr(context_token_counter,k,None) for k in ("calls","tokens_counted","cpu_wall_seconds")}
+        if context_token_counter is not None and not self.context_counter_id:
+            raise ValueError("context token counter requires immutable contract_id")
         self.inference_energy_per_token=inference_energy_per_token
         self.inference_energy=0.
         self.world=world; self.backend=backend; self.wall_clock=wall_clock
@@ -77,6 +84,8 @@ class Engine:
         self.actuator_owners={}; self.role_changes=0; self.live_seconds=0.; self.charged_integral=0.
         self.rejections=0; self.late_plans=0; self.infrastructure_errors=[]; self.policy_errors=[]; self.execution_errors=[]; self.structural_violations=0
         self.wall_start=None; self.closed=False
+        self._allocation_start=None
+        if hasattr(backend,"attach_engine"): backend.attach_engine(self)
         for i,h in enumerate(self.hosts):
             if i>=initial: break
             aid=f'a{i}'; op=f'initial:{aid}'
@@ -91,7 +100,7 @@ class Engine:
     def positions(self):
         return {**self.world.gateways,**{h:(b.x,b.y) for h,b in self.hosts.items() if b.alive and b.energy>0}}
 
-    def actor_context(self,agent):
+    def actor_context(self,agent,*,apply_budget=True):
         b=self.hosts[agent.host]; positions=self.positions()
         neighbors=[{'id':h,'position':list(pos)} for h,pos in sorted(positions.items())
                    if h!=agent.host and self.world.linked((b.x,b.y),pos,self.now)]
@@ -107,7 +116,14 @@ class Engine:
               # history is retained; this is not hidden tokenizer truncation.
               'sent':[k for k,t in sorted(agent.sent.items(),key=lambda item:(-item[1],item[0]))
                       if 0<=self.now-t<5][:32]}
-        return __import__('json').loads(canonical(view))
+        view=__import__('json').loads(canonical(view))
+        if apply_budget and self.context_token_counter is not None:
+            view,receipt=self.runtime_policy.project_context(view,self.context_token_counter,prompt_cap=3904)
+            receipt_hash=digest(receipt)
+            if receipt_hash!=agent.last_projection_receipt_hash:
+                self.emit('context_projected',agent=agent.id,receipt=receipt,contract_id=self.context_counter_id)
+                agent.last_projection_receipt_hash=receipt_hash
+        return view
 
     def _receive(self,packet):
         payload=packet.payload; target=packet.receiver
@@ -291,6 +307,9 @@ class Engine:
         if op=='sample':
             if self.now-b.last_sample<1-1e-9: raise InvalidPlan('physical sensor period shared by descendants')
             b.last_sample=self.now
+            if callable(getattr(self.world,'measurement_available',None)) and not self.world.measurement_available(b.x,b.y,self.now):
+                self.emit('sample_unavailable',agent=a.id,host=a.host)
+                return True
             sid='s'+a.host[1:]; opportunity=round(self.now,8)
             rng=keyed_rng(self.world.seed,'sensor',sid,opportunity)
             bias=0.; fault=self.world.bias.get(sid)
@@ -302,7 +321,9 @@ class Engine:
             if a.plan is not None and a.plan_generation>0:
                 a.plan_sample={'agent':a.id,'generation':a.plan_generation,'observation':oid}
             b.energy=max(0.,b.energy-.01)
-            self.emit('observation',agent=a.id,**asdict(o))
+            metadata=(self.world.measurement_metadata(b.x,b.y,self.now)
+                      if callable(getattr(self.world,'measurement_metadata',None)) else None)
+            self.emit('observation',agent=a.id,**asdict(o),measurement_metadata=metadata)
             if a.plan is not None and a.plan_generation>0:
                 self.emit('plan_sample_bound',agent=a.id,generation=a.plan_generation,
                           handle=PLAN_SAMPLE_HANDLE,observation=oid,sensor=o.sensor)
@@ -353,6 +374,14 @@ class Engine:
         raise InvalidPlan('unsupported operation')
 
     def step(self):
+        if self.closed or getattr(self,'_backend_drained',False):
+            raise ValueError('cannot step a closed or drained engine')
+        if getattr(self,'_stepping',False): raise ValueError('reentrant engine step')
+        self._stepping=True
+        try: return self._step()
+        finally: self._stepping=False
+
+    def _step(self):
         self.tick_index+=1; self.now=round(self.tick_index*self.world.dt,8)
         if self.world.host_failure and self.now>=self.world.host_failure[0]:
             h=self.world.host_failure[1]; b=self.hosts[h]
@@ -378,12 +407,15 @@ class Engine:
             if a.pending is not None and a.pending.done() and self.wall_clock and not a.completion_clock_set:
                 # After a CPU/host stall, done() alone must not inject a response
                 # into simulation time before its measured wall-clock completion.
+                if hasattr(a.pending,'available_sim_time'):
+                    a.ready=max(a.ready,a.pending.available_sim_time)
+                    a.completion_clock_set=True
                 try:
                     completed=a.pending.result().completed_monotonic
                 except Exception:
                     completed=None
                 completed=time.monotonic() if completed is None else completed
-                if self.wall_start is not None:
+                if self.wall_start is not None and not hasattr(a.pending,"available_sim_time"):
                     a.ready=max(a.ready,completed-self.wall_start)
                 a.completion_clock_set=True
             if a.pending is not None and a.pending.done() and self.now>=a.ready:
@@ -396,7 +428,18 @@ class Engine:
                     if response.prompt_tokens>3904 or response.completion_tokens>192:
                         raise InvalidPlan('model token cap exceeded; attempted usage retained')
                     if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
-                    p=compile_plan(response.raw)
+                    if getattr(response,'request_contract',None) is not None:
+                        from .schema import compile_plan_for_context
+                        contract=response.request_contract
+                        if (contract.get('revision')!='private_plan_v3' or
+                                contract.get('context_sha256')!=digest(a.pending_context) or
+                                contract.get('context')!=a.pending_context or
+                                contract.get('genome_sha256')!=digest(self.genome) or
+                                contract.get('min_validity')!=30 or contract.get('max_validity')!=90):
+                            raise InvalidPlan('completion request contract mismatch')
+                        p=compile_plan_for_context(response.raw,a.pending_context,self.genome)
+                    else:
+                        p=compile_plan(response.raw)
                     if p['expires']<self.now:
                         self.late_plans+=1; raise InvalidPlan('late plan')
                     if any(i not in a.observations for i in p['requires']): raise InvalidPlan('unavailable precondition')
@@ -405,6 +448,17 @@ class Engine:
                     if self.actuator_owners.get(a.host)==a.id:
                         self.hosts[a.host].target=None
                         self.actuator_owners.pop(a.host,None)
+                    reflection=p.get('reflection')
+                    if reflection is not None:
+                        updated=bool(reflection['summary'])
+                        if updated:
+                            a.assertions.append({'type':'model_reflection','trusted':False,
+                                'actor':a.id,'request':a.request_id,'time':self.now,
+                                'content':reflection['summary'],
+                                'evidence_ids':list(reflection['evidence_ids']),
+                                'task_ids':list(reflection['task_ids'])})
+                        self.emit('model_reflection',agent=a.id,request_id=a.request_id,
+                                  reflection=reflection,memory_updated=updated,trusted=False)
                     a.plan_generation+=1; a.plan_sample=None
                     a.plan=p; self.emit('plan_admitted',agent=a.id,request_id=a.request_id,generation=a.plan_generation,plan=p)
                 except InvalidPlan as error: self._reject(a,str(error))
@@ -427,13 +481,15 @@ class Engine:
                 if a.plan and not a.plan['steps']:
                     a.plan=None; a.plan_sample=None; self._trigger(a,'plan_done')
             if not a.alive or self.hosts[a.host].energy<=0: continue
-            context=self.actor_context(a)
+            context=self.actor_context(a,apply_budget=False)
             self._observe_triggers(a,context)
             if self._trigger_ready(a):
+                context=self.actor_context(a)
                 causes=dict(a.pending_triggers); a.pending_triggers.clear()
                 self.requests+=1; self.host_requests[a.host]+=1
                 rid=f'r-{self.requests}'; a.request_id=rid; a.last_request=self.now
                 a.completion_clock_set=False
+                a.pending_context=copy.deepcopy(context)
                 a.last_context_signature=digest(context); a.ready=self.now+getattr(self.backend,'delay',0.)
                 self.emit('request_attempted',agent=a.id,request_id=rid,context_hash=digest(context),triggers=causes)
                 try:
@@ -455,18 +511,44 @@ class Engine:
         if self.tick_index%10==0:
             self.trajectory.append({'time':self.now,'bodies':{h:[b.x,b.y,b.heading,b.energy,b.alive] for h,b in self.hosts.items()},'credits':self.ledger.counts()})
 
-    def run(self):
-        self.wall_start=time.monotonic()
-        while self.now+self.world.dt<=self.world.horizon+1e-8:
+    def advance_until(self, target):
+        """Advance through an exact completed-tick boundary without draining.
+
+        Wall pacing keeps the original origin across ordinary partial advances.
+        Restored branches start a fresh wall allocation at inherited sim time.
+        """
+        if not math.isfinite(target) or target<self.now-1e-8 or target>self.world.horizon+1e-8:
+            raise ValueError('invalid continuation boundary')
+        tick=round(target/self.world.dt)
+        if abs(tick*self.world.dt-target)>1e-7:
+            raise ValueError('continuation boundary must align with physics tick')
+        if self.closed or getattr(self,'_backend_drained',False):
+            raise ValueError('cannot continue closed/drained engine')
+        if self.wall_start is None:
+            current=time.monotonic(); self.wall_start=current-self.now
+            self._allocation_start=current
+        while self.tick_index<tick:
             if self.wall_clock:
                 remaining=self.wall_start+(self.tick_index+1)*self.world.dt-time.monotonic()
                 if remaining>0: time.sleep(remaining)
             self.step()
-        # Work submitted before the horizon still incurs cost. Drain after the
-        # final physics tick, meter every terminal result, and execute none of it.
+        return self
+
+    def snapshot(self):
+        from .snapshot import capture
+        return capture(self)
+
+    @classmethod
+    def restore(cls,snapshot,backend,**kwargs):
+        from .snapshot import restore
+        return restore(snapshot,backend,**kwargs)
+
+    def run(self):
+        self.advance_until(self.world.horizon)
+        # All physically issued work is metered through terminal drain; none of
+        # these post-horizon results execute in the simulation.
         self._drain_terminal_requests()
-        wall=time.monotonic()-self.wall_start
-        return self.metrics(wall)
+        return self.metrics(time.monotonic()-self._allocation_start)
 
     def metrics(self,wall_seconds=None):
         weight=sum(t.weight for t in self.world.tasks)
@@ -486,6 +568,8 @@ class Engine:
                 'radio_bytes':self.network.bytes_sent,'radio_kib_per_valid_task':self.network.bytes_sent/1024/len(self.completed) if self.completed else None,
                 'decision_requests':self.requests,'model_requests':(sum(bool(r.get('server_request')) for r in self.backend.raw_records) if hasattr(self.backend,'raw_records') else self.requests) if self.backend.generative else 0,
                 'prompt_tokens':self.prompt_tokens,'completion_tokens':self.completion_tokens,
+                'inherited_decision_requests':getattr(self,'_inherited_decision_requests',0),
+                'model_requests_scope':'physical calls owned by this backend; inherited dispatches excluded',
                 'charged_fraction':self.charged_integral/(max(self.now,1e-9)*self.ledger.credits),
                 'role_switch_descriptor':10*self.role_changes/self.live_seconds if self.live_seconds else 0,
                 'plan_rejections':self.rejections,'late_plans':self.late_plans,'structural_violations':self.structural_violations,
@@ -498,7 +582,12 @@ class Engine:
                 'gpu_seconds':None,'rental_usd':None,'latency_calibrated':False,
                 'inference_energy_normalized':self.inference_energy,
                 'inference_energy_per_token':self.inference_energy_per_token,
-                'energy_calibrated':False}
+                'energy_calibrated':False,
+                'shared_projection_tokenization':{
+                    'scope':'CPU tokenization wall time since engine creation/restore; not model/GPU work',
+                    'contract_id':self.context_counter_id,
+                    **{k:(getattr(self.context_token_counter,k)-v if v is not None else None)
+                       for k,v in self._token_counter_start.items()}}}
 
     def _meter_response(self,agent,response):
         self.prompt_tokens+=response.prompt_tokens
@@ -547,4 +636,6 @@ class Engine:
             try: self._drain_terminal_requests()
             finally:
                 for agent in self.agents.values(): agent.plan_sample=None
-                self.ledger.close(); self.closed=True
+                self.ledger.close()
+                for sink in getattr(self,"_owned_snapshot_sinks",[]): sink.close()
+                self.closed=True

@@ -81,7 +81,8 @@ def main(argv=None):
             write_json(args.out/'manifest.json',manifest)
             backend=VLLMBackend(args.endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed,genome=genome)
         engine=Engine(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
-                      fixed_total=args.fixed_total,journal=args.out/'credits.jsonl',genome=genome)
+                      fixed_total=args.fixed_total,journal=args.out/'credits.jsonl',genome=genome,
+                      context_token_counter=getattr(backend,'context_token_counter',None))
         for owner, attribute, name in [(engine, 'events', 'events'), (engine.network, 'events', 'network'),
                                        (engine, 'trajectory', 'trajectories'), (engine, 'requests_log', 'completions'),
                                        (backend, 'raw_records', 'model_raw'),

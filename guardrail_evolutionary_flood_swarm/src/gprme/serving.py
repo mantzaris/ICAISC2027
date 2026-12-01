@@ -6,7 +6,8 @@ import hashlib
 import time
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
-from .schema import canonical, PLAN_SCHEMA, DEFAULT_GENOME, compile_genome, compile_plan, InvalidPlan, plan_schema_for_context
+from .schema import canonical, DEFAULT_GENOME, compile_genome, compile_plan, compile_private_plan, InvalidPlan, private_plan_schema, compile_plan_for_context, digest
+from .prompting import runtime_messages, RuntimePromptCounter, RUNTIME_CONTRACT_REVISION
 
 
 class LocalPromptLimit(ValueError):
@@ -23,6 +24,7 @@ class Completion:
     finish_reason: str = 'stop'
     generated: bool = False
     completed_monotonic: float | None = None
+    request_contract: dict | None = None
 
 
 class FixtureBackend:
@@ -56,14 +58,25 @@ class VLLMBackend:
         from transformers import AutoTokenizer
         self.tokenizer=AutoTokenizer.from_pretrained(tokenizer_path,revision=tokenizer_revision,local_files_only=True)
         self.genome=compile_genome(genome or DEFAULT_GENOME, lambda s:len(self.tokenizer.encode(s)))
+        self.context_token_counter=RuntimePromptCounter(self.tokenizer,self.genome,tokenizer_revision)
         self.endpoint=endpoint.rstrip('/')
         self.model=model
         self.model_revision=model_revision
         self.tokenizer_revision=tokenizer_revision
         self.seed=seed
+        self.concurrency=concurrency
         self.pool=ThreadPoolExecutor(max_workers=concurrency,thread_name_prefix='private-inference')
         self.raw_records=[]
         self.lifecycle_records=[]
+
+    def snapshot_contract(self):
+        return {'revision':RUNTIME_CONTRACT_REVISION,'model':self.model,
+                'model_revision':self.model_revision,'tokenizer_revision':self.tokenizer_revision,
+                'tokenizer_identity':str(self.tokenizer.name_or_path),'genome_sha256':digest(self.genome),
+                'seed':self.seed,'concurrency':self.concurrency,'endpoint':self.endpoint,
+                'endpoint_policy':'loopback_only','context_tokens':4096,'output_cap':192,
+                'temperature':.7,'top_p':.8,'top_k':20,'enable_thinking':False,
+                'context_counter_id':self.context_token_counter.contract_id}
 
     def submit(self, context, request_id):
         # JSON serialization copies exactly the actor projection; workers never
@@ -79,8 +92,7 @@ class VLLMBackend:
         record={'request_id':request_id,'kind':'runtime','origin':'vllm','context':context,
                 'start_wall':submitted,'dispatch_wall':time.monotonic(),'server_request':False}
         try:
-            messages=[{'role':'system','content': 'You control one civilian monitoring software agent using only its private records below. Produce one short executable plan, at most four steps and 192 output tokens. The goal is fresh evidence delivered to the requested gateway before each known task deadline. If tasks is empty, choose wait; never invent tasks. Choose task IDs only from tasks. When farther than 2 m from a chosen task, move there before sampling. Samples must follow its release; corroboration needs distinct physical sensors. Tools are not evidence IDs. Move takes exactly two numeric coordinate strings copied or computed from local map/task positions, never host or gateway names. Sample and wait take no arguments. Inspect takes existing observation IDs. Request takes a reachable peer ID then a known task ID. Transmit takes a reachable peer ID followed by existing observation IDs. Role takes one allowed role. Spawn takes a host ID, role, and optional existing observation IDs; children add no physical sensor. Retire takes no arguments. Sample binds the trusted plan-local observation handle $sample. Later observation arguments in this same plan may use $sample, only after sample executes; never put it in requires or carry it from an earlier plan. Other observation references must be existing local IDs. The requires list is empty unless citing existing local observation IDs. Choose absolute expiry between current time plus 30 and current time plus 90 seconds, allowing about 17 seconds for inference and queueing plus travel at 0.5 m/s. Plan expiry never extends task deadlines or evidence freshness. Fallback is wait. Use actual values from the records, never symbolic placeholders. When nothing useful can be done, wait. Coordination protocol: '+canonical(self.genome)},
-                      {'role':'user','content':canonical(context)}]
+            messages=runtime_messages(self.genome,context)
             prompt=self.tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,enable_thinking=False)
             record['local_prompt_tokens']=len(prompt)
             if len(prompt)>3904:
@@ -88,7 +100,7 @@ class VLLMBackend:
             payload={'model':self.model,'messages':messages,'max_tokens':192,'temperature':.7,
                      'top_p':.8,'top_k':20,'seed':self.seed+int(request_id.rsplit('-',1)[-1]),
                      'chat_template_kwargs':{'enable_thinking':False},
-                     'response_format':{'type':'json_schema','json_schema':{'name':'local_plan','schema':plan_schema_for_context(context['time'])}}}
+                     'response_format':{'type':'json_schema','json_schema':{'name':'local_plan','schema':private_plan_schema(context,self.genome)}}}
             body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
             record.update(request=payload,server_request=True,request_body_sha256=hashlib.sha256(body).hexdigest(),request_serialization='compact JSON preserving schema insertion order',request_body=body.decode())
             self.lifecycle_records.append({'event':'dispatch_intent','request_id':request_id,
@@ -100,14 +112,20 @@ class VLLMBackend:
             choice=result['choices'][0]; usage=result['usage']
             raw=choice['message']['content']
             malformed=False
-            try: compile_plan(raw)
+            try: compile_private_plan(raw)
             except InvalidPlan: malformed=True
+            contract_error=None
+            try: compile_plan_for_context(raw,context,self.genome)
+            except InvalidPlan as error: contract_error=str(error)
+            contract={'revision':RUNTIME_CONTRACT_REVISION,'context':context,'context_sha256':digest(context),
+                      'genome_sha256':digest(self.genome),'min_validity':30,'max_validity':90}
             completed=time.monotonic(); elapsed=completed-submitted
             record.update(status='completed',end_wall=completed,queue_inclusive_seconds=elapsed,
                           prompt_tokens=usage['prompt_tokens'],completion_tokens=usage['completion_tokens'],
-                          malformed=malformed,truncated=choice['finish_reason']!='stop')
+                          malformed=malformed,truncated=choice['finish_reason']!='stop',
+                          request_contract=contract,contract_valid=contract_error is None,contract_error=contract_error)
             self.raw_records.append(record)
-            return Completion(raw,usage['prompt_tokens'],usage['completion_tokens'],elapsed,choice['finish_reason'],True,completed)
+            return Completion(raw,usage['prompt_tokens'],usage['completion_tokens'],elapsed,choice['finish_reason'],True,completed,contract)
         except Exception as error:
             record.update(status='request_failed',end_wall=time.monotonic(),
                           failure_type=type(error).__name__,error=str(error))

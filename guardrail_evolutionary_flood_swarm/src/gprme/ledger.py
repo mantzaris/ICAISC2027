@@ -58,7 +58,7 @@ class Ledger:
             return
         payload = {"sequence": self._sequence, "previous_hash": self._previous_hash,
                    "action": action, "credits": self.credits, "host_capacity": self.host_capacity,
-                   "data": self._data}
+                   "data": self._data, "ancestry": getattr(self, "_ancestry", None)}
         canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
         digest = hashlib.sha256(canonical.encode()).hexdigest()
         self._file.write(json.dumps({"payload": payload, "sha256": digest}, sort_keys=True) + "\n")
@@ -88,6 +88,7 @@ class Ledger:
                 raise LedgerError("empty journal")
             ledger = cls(last["credits"], last["host_capacity"])
             ledger._data, ledger._sequence, ledger._previous_hash = last["data"], count, previous
+            ledger._ancestry = last.get("ancestry")
             ledger.assert_invariants()
             ledger._file = stream
             stream.seek(0, 2)
@@ -235,6 +236,43 @@ class Ledger:
 
     def snapshot(self):
         return deepcopy(self._data)
+
+    def export_state(self):
+        """Domain state plus journal ancestry, excluding lock/file ownership."""
+        with self._lock:
+            if self._closed or self._unavailable:
+                raise LedgerError("cannot snapshot a closed or uncertain ledger")
+            return {"credits": self.credits, "host_capacity": self.host_capacity,
+                    "data": deepcopy(self._data), "journal_sequence": self._sequence,
+                    "journal_sha256": self._previous_hash,
+                    "ancestry": deepcopy(getattr(self, "_ancestry", None))}
+
+    @classmethod
+    def branch_from(cls, state, journal=None, parent_snapshot_sha256=None):
+        """Restore once into an independent journal; never reserve agents again."""
+        ledger = cls(state['credits'], state['host_capacity'])
+        ledger._data = deepcopy(state['data'])
+        ledger.assert_invariants()
+        ledger._ancestry = {"parent_snapshot_sha256": parent_snapshot_sha256,
+                            "parent_journal_sequence": state['journal_sequence'],
+                            "parent_journal_sha256": state['journal_sha256'],
+                            "parent_ancestry": deepcopy(state.get('ancestry'))}
+        if journal is not None:
+            path = Path(journal)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            ledger._file = path.open('a+', encoding='utf-8')
+            try:
+                fcntl.flock(ledger._file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if path.stat().st_size:
+                    raise LedgerError('branch journal must be new and empty')
+                ledger._persist('branch_restore')
+                directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+                try: os.fsync(directory)
+                finally: os.close(directory)
+            except BaseException:
+                ledger.close()
+                raise
+        return ledger
 
     def assert_invariants(self):
         counts = self.counts()
