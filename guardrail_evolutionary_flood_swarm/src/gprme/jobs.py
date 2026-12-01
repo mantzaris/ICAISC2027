@@ -99,10 +99,10 @@ class JobStore:
     def begin(self, spec, *, protocol=None, retry_infrastructure=False):
         """Claim once; return None for a verified completed job.
 
-        Only PILOT/TRAIN/VALIDATION/FIXTURE suites bypass confirmatory freeze.
+        Only PILOT/TRAIN/DEVELOPMENT_TUNING/VALIDATION/FIXTURE suites bypass confirmatory freeze.
         Explicit infra-failure status is required before any retry.
         """
-        if spec.suite not in {"PILOT", "TRAIN", "VALIDATION", "FIXTURE"}:
+        if spec.suite not in {"PILOT", "TRAIN", "DEVELOPMENT_TUNING", "VALIDATION", "FIXTURE"}:
             if protocol is None or require_frozen(protocol) != spec.protocol_hash:
                 raise ValueError("confirmatory job must bind the frozen protocol")
         with self._locked(spec.key) as directory:
@@ -165,6 +165,22 @@ class JobStore:
                 raise RuntimeError("result already persisted; recover rather than retry")
             self._append(directory, {"event": "infrastructure_failure", "attempt": attempt,
                                      "reason": reason, "costs": costs})
+
+    def execution_failure(self, spec, attempt, reason, costs, *, classification):
+        """Retain nonretryable correctness/implementation failure and its costs.
+
+        This is neither a numeric policy result nor infrastructure retry access.
+        A new scientific attempt requires a new prospective job/source identity.
+        """
+        if classification not in {"correctness_failed", "execution_failed"} or not reason:
+            raise ValueError("explicit nonretryable execution classification required")
+        self._validate_costs(costs)
+        with self._locked(spec.key) as directory:
+            self._active(directory, attempt)
+            if (directory / "result.json").exists():
+                raise RuntimeError("result already persisted; recover rather than fail")
+            self._append(directory, {"event": "execution_failure", "attempt": attempt,
+                                     "classification": classification, "reason": reason, "costs": costs})
 
     @staticmethod
     def _validate_costs(costs):

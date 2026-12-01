@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "all_six_genomes_compile_with_pinned_tokenizer",
+  "actual_model_requests": 0,
+  "gpu_allocation": false,
+  "configuration_file_sha256": "2a6e0a78fe1a99919ab3972fadcf9e4fac638be92dafab066410988d89999fe2",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "candidates": [
+    {
+      "id": "memory-8-8-4-plan-0",
+      "genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "tokenizer_tokens": 167,
+      "limit": 1024
+    },
+    {
+      "id": "memory-8-8-4-plan-1",
+      "genome_sha256": "cdc595dea1181bff76d646151646e87cc611356769edcc6cff24ab74dff7572d",
+      "tokenizer_tokens": 209,
+      "limit": 1024
+    },
+    {
+      "id": "memory-8-8-4-plan-2",
+      "genome_sha256": "d17bb1865dd783371cdb6c1a1a0697e45fde057600e5da4af9c23c52c93adddf",
+      "tokenizer_tokens": 220,
+      "limit": 1024
+    },
+    {
+      "id": "memory-24-24-8-plan-0",
+      "genome_sha256": "f44c1afb997976c19932e27b1aaf36febdab238bf033071f1541daa3d441cd25",
+      "tokenizer_tokens": 169,
+      "limit": 1024
+    },
+    {
+      "id": "memory-24-24-8-plan-1",
+      "genome_sha256": "6c8e3bc169ed88a2ca19be25e5d311800be0f5006d8426dd821b96785a80a566",
+      "tokenizer_tokens": 211,
+      "limit": 1024
+    },
+    {
+      "id": "memory-24-24-8-plan-2",
+      "genome_sha256": "a94362bbce9537cca0cc68b2c24421201fcf65da30948b6aa67cc41f3563ccc0",
+      "tokenizer_tokens": 222,
+      "limit": 1024
+    }
+  ],
+  "cpu_seconds": 0.4234005909999996,
+  "wall_seconds": 0.4234746069996618,
+  "scope": "genome token limit only; no generation, task performance or baseline adequacy result"
+}

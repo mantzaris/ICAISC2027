@@ -39,6 +39,19 @@ class JobTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 store.finish(job, first, {}, COST)
 
+    def test_explicit_tuning_namespace_and_nonretryable_execution_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store=JobStore(directory);job=replace(spec(),suite='DEVELOPMENT_TUNING')
+            attempt=store.begin(job)
+            store.execution_failure(job,attempt,'fixture implementation defect',COST,classification='execution_failed')
+            self.assertEqual(store.cost_totals(job),COST)
+            for retry in (False,True):
+                with self.assertRaisesRegex(RuntimeError,'unresolved'):store.begin(job,retry_infrastructure=retry)
+            with self.assertRaises(RuntimeError):store.finish(job,attempt,{'completion':0},COST)
+            self.assertFalse((Path(directory)/job.key/'complete.json').exists())
+        with tempfile.TemporaryDirectory() as directory:
+            store=JobStore(directory);job=spec();attempt=store.begin(job)
+            with self.assertRaises(ValueError):store.execution_failure(job,attempt,'wrong classification',COST,classification='policy_failure')
     def test_result_checksum(self):
         with tempfile.TemporaryDirectory() as directory:
             store, job = JobStore(directory), spec()

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "reviewed_prepared_no_live_tuning",
+  "utc": "2026-12-01T13:39:48.562886+00:00",
+  "source_and_artifact_sha256": {
+    "src/gprme/fixed_llm_tuning.py": "01508e19a40cb693a24773c886c85e707d4811c1b237b43dca785c22e409c7c6",
+    "src/gprme/jobs.py": "cbac60223c272d499a403972b10a2b677e748645b70a67104b0f7166212c91f0",
+    "scripts/run_fixed_llm_tuning.py": "1590c5b1a1453a76daaf71a392bb6c071280d6ebf7e32c8b2fc89256cc4147bf",
+    "tests/test_fixed_llm_tuning.py": "12bc0e46f3f37f0f3c7432c5ffe969c22283649fe553334debd9bc3ccf63ceb3",
+    "tests/test_jobs.py": "62ac03cce370ea5dc4ffb5f901fd1e4a5aea3f0d418f9eb62fa602cc3bb9d455",
+    "configs/fixed_llm_tuning_v1.json": "2a6e0a78fe1a99919ab3972fadcf9e4fac638be92dafab066410988d89999fe2",
+    "docs/fixed_llm_tuning_v1.md": "b1da66bcf4b11dec27952358dd92e75ba78e6594d8f4153c534105b2c0b5da74",
+    "data/manifests/fixed_llm_tuning_tokenizer_preflight_v1.json": "9c5dd2862831bd32ef7f360544b7c80a6c97a8805ecbda31d6c5ecf520bec540"
+  },
+  "actual_model_requests": 0,
+  "actual_tuning_episodes": 0,
+  "validation_outcomes_read": 0,
+  "grid": {
+    "candidates": 6,
+    "memory_limits": [
+      [
+        8,
+        8,
+        4
+      ],
+      [
+        24,
+        24,
+        8
+      ]
+    ],
+    "plan_texts": 3,
+    "unchanged_v4_anchor": true,
+    "tuning_worlds": 12,
+    "generation_seeds": [
+      4100,
+      4101
+    ],
+    "ordinary_episodes": 144,
+    "maximum_runtime_calls": 13824,
+    "episode_wall_hours_lower_bound": 7.2,
+    "request_reserve_allocation": null,
+    "gpu_admission_budget_seconds": null
+  },
+  "launch_status": "blocked_pending_explicit_existing_request_reserve_allocation_and_GPU_budget_and_root_schedule",
+  "tests": {
+    "final_focused_tests": 27,
+    "seconds": 1.181,
+    "log": "work/tuning_final_focused_v1.log",
+    "sha256": "7806440c1fb3700b277247b197200a8d98bfb922e1c3461d6cdce4753a088082",
+    "shared_pre_join_regressions": {
+      "count": 94,
+      "seconds": 21.26,
+      "scope": "immutable source capture before final new-runner evidence joins; final focused27cover the joins",
+      "log": "work/tuning_regressions_frozen_v1/tests.log",
+      "sha256": "ad667b055a6cec69a96a5f7af433e27db565b12b12991f199f8615f4a49d4fda"
+    }
+  },
+  "independent_review": {
+    "reviewer": "dynamics agent",
+    "status": "no actual-launch blocker in candidate isolation, measured-wall restriction, source-bundle re-exec, ordinary-only causal bank access, sealed-only resume, retry/cost paths; current allocation gate closed",
+    "implemented_hardening": [
+      "result outcome/policy_failure/status agreement",
+      "sealed metric and cost cross-joins with retained artifacts",
+      "explicit add_special_tokens=False for launcher preflight"
+    ]
+  },
+  "retained_test_attempts": [
+    "work/fixed_llm_tuning_tests_v1.log",
+    "work/fixed_llm_and_mechanism_followup_tests_v1.log",
+    "work/tuning_mechanism_shared_regressions_v1.log"
+  ],
+  "scope": "CPU correctness/tokenizer checks only; no baseline adequacy/convergence/comparator outcome claim",
+  "later_selection_requirement": "Complete registered validation method/policy-generation-seed/realization matrix; this runner never accesses it."
+}
