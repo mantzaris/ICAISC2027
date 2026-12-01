@@ -1,0 +1,12 @@
+A closed synthetic sensitivity check generated 200 datasets in each of eight
+hypothetical variance scenarios (1,600 total), using 60 paired blocks, two nested
+realizations and five policies per stochastic method. Some nominal 95\% intervals
+covered only 88--89\%; Monte Carlo precision is coarse at 200 datasets per scenario.
+Margin translations reused those datasets, not additional replicates. These are
+not empirical variance, power or joint-hypothesis results. Four constant-score
+boundary cases exposed floating-point misclassification. A separate 12-case
+regression preserves all original interval bits while treating differences within
+$8\,\mathrm{ulp}(1)=1.78\times10^{-15}$ as equality; the scientific margins stay fixed.
+This arithmetic repair does not fix undercoverage. The percentile estimator remains
+unqualified for confirmatory freeze; original failures and exact source revisions
+are retained.

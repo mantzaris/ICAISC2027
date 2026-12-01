@@ -24,10 +24,10 @@
     "path": "data/manifests/fig_dev_continuation_panels.json",
     "sha256": "1ba7108ad6881c0c31de6fa16a6a13141d99a5ae1dab20d6ba1e37da56da7881"
   },
-  "writer_sha256": "9c851f1f8324830f4869ef398efe2bb1b99e49d53e036f37cf99a82bba0c3a3a",
+  "writer_sha256": "c3d9702e07d91d6ac9bd3674961653493af14dea9fc7a174f25c3610a14a0d47",
   "outputs": {
-    "manuscript/continuation_checks.tex": "b5eb928e47de668b7cc833c7fa3bebc6355652b25ef5cacfa69d2f42e9990d9a",
-    "manuscript/continuation_table.tex": "ecaccac00ecfa4267488f224400a53808be900f1bb55cc0e2daff344e7e07c40"
+    "manuscript/continuation_checks.tex": "aaec96a1351bdab7abf73573bb8180924a1113527c06ff1f638f763f013b9c56",
+    "manuscript/continuation_table.tex": "9d4da0d02e1d310ce71f5bc178d5e1df8a628a90063747a535bbb1ff7c7429e4"
   },
   "limitations": [
     "No confirmatory outcomes or active learning-curve performance used.",

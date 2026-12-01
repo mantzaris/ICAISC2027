@@ -164,7 +164,7 @@
     },
     {
       "source": "data/manifests/timing_validation_v1_independent_audit.json",
-      "scope": "All24cases/2147calls retained; calibrated-minus-wall completion mean−0.005952, approximate90%CI[-0.053571,0.047619] exceeds±0.02 equivalence margin. Other gates pass. Equivalence not demonstrated, not proof of nonzero bias. Subsequent policy runs measured-wall."
+      "scope": "All24cases/2147calls retained; calibrated-minus-wall completion mean\u22120.005952, approximate90%CI[-0.053571,0.047619] exceeds\u00b10.02 equivalence margin. Other gates pass. Equivalence not demonstrated, not proof of nonzero bias. Subsequent policy runs measured-wall."
     },
     {
       "source": "data/manifests/mutation_target_v5_independent_audit.json",
@@ -176,7 +176,27 @@
     },
     {
       "source": "data/manifests/fixed_llm_tuning_prepared_v1_audit.json",
-      "scope": "Six-candidate144-episode tuning factorial prepared, unlaunched;13,824maximumcalls require explicit request-reserve allocation. No validation outcomes or chosen comparator."
+      "scope": "Historical six-candidate144-episode factorial prepared and unlaunched; scientific grid preserved. Separate allocated config reserves13,824calls; supplemental WAL correction requires fresh source capture. No selected comparator or validation outcome."
+    },
+    {
+      "source": "data/manifests/bootstrap_synthetic_calibration_v1.json",
+      "scope": "Eight hypothetical variance scenarios;1,600independent synthetic datasets; some nominal95%coverage88\u201389%. Margins reuse datasets. No empirical or conjunction power; statistical freeze unqualified."
+    },
+    {
+      "source": "data/manifests/bootstrap_margin_boundary_revision_v1.json",
+      "scope": "Separate12deterministic checks repair four retained arithmetic boundary failures using8ULP equality. Original intervals bitwise unchanged; practical margins and estimator unchanged; undercoverage unresolved."
+    },
+    {
+      "source": "data/manifests/bootstrap_calibration_validation_v1.json",
+      "scope": "28focused software regressions and archived-source import verification; no full-study statistical qualification or current-main test claim."
+    },
+    {
+      "source": "data/manifests/fixed_llm_tuning_wal_revision_v2.json",
+      "scope": "Unlaunched runner correction reconciles submission/dispatch WAL with raw records; unknown attempts/partial tokens block seals and automatic retries.20CPUfixtures; original prepared source archived; fresh source capture required."
+    },
+    {
+      "source": "data/manifests/gazebo_host_removal_v4_independent_audit.json",
+      "scope": "Three declared CPU native-removal API cases;5nativeworlds/2,150microsteps, exact survivor-control equality and zero-time deletion verified. Not selected-policy transfer, force compliance, snapshot support or full fidelity."
     }
   ],
   "conference_requirements_source": "docs/conference_requirements.md",
@@ -220,7 +240,7 @@
   ],
   "completed_build_gates": [
     "Closed-evidence writers verify source-bound audit inputs and preserve historical failed attempts.",
-    "Four figures and two tables rebuilt with the final independent timing and v5 audit receipts.",
+    "Four figures and two tables retained with supplemental closed synthetic calibration, arithmetic tie, unlaunched WAL and native API evidence.",
     "Every PDF page inspected at110dpi across the correction sequence; unchanged final renders are byte-identical to inspected pages.",
     "All fonts embedded, subset and Unicode mapped; no overfull/underfull boxes or undefined references.",
     "No confirmatory performance claim or submission."
@@ -228,10 +248,12 @@
   "final_build_status": "reviewed_15_page_development_draft_with_four_figures_two_tables",
   "build_audit": "manuscript/build_audit.json",
   "remaining_submission_gates": [
+    "Resolve finite-five-policy interval undercoverage and empirical power/sample-size qualification before statistical freeze.",
     "Complete descriptor/bin/search and comparator adequacy gates after the bounded v5 operator gate.",
     "Complete MAPPO and fixed-LLM tuning, final selection, and selected-method wall-clock/native fidelity validation; the fixed-policy timing-equivalence screen did not pass.",
     "Freeze exact protocol, data, comparators, source and analysis before confirmatory access.",
     "Run registered hypotheses, causal interventions, scaling, controller-bound and selected-method fidelity matrices.",
     "Populate confirmatory figures/table; shorten toward preferred approximately 12 pages; final authors/anonymity/portal check."
-  ]
+  ],
+  "statistical_qualification": "unqualified_for_confirmatory_freeze"
 }

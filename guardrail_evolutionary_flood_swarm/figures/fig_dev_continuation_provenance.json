@@ -24,12 +24,12 @@
     "data/manifests/native_adapter_validation_v3_audit.json": "1bce6c59ba70cc06c02701b665d484b3de5dbed5192f4cf318a3dccd228e5238",
     "data/manifests/timing_validation_v1_independent_audit.json": "4cd888e38abd97a02799f7b669b40caf2de8a861632c21e44b2ff72320102a7f",
     "work/timing_validation_v1/20261201T122920012562Z/analysis.json": "fd21b99fe9a033fa8b9053892e0af3c125e241208582a3df91d343415272ec8d",
-    "manuscript/continuation_evidence_provenance.json": "ac567686e7f6aa2ee18f7e3f174ffbd345b4daef5f9e1dc0fad0531a5545a3fa"
+    "manuscript/continuation_evidence_provenance.json": "883b2ab23ecdfcd4bf3a0d315b56c223bf4eef1c649374660cc9b0262505dc28"
   },
   "outputs": {
     "figures/fig_dev_continuation.pdf": "4b1319ee8f76cd21fd3c3c52f1bbbdc79bf1f45b9ef9329b8bbdea90815b01ff",
     "figures/fig_dev_continuation.png": "89c775e2559b843fce9f53122e0459c569f313b458f062e13d7950dffb8a6b10",
-    "figures/fig_dev_continuation.svg": "70ceff96c49c6579899154f8c1044f50db929319060d26647671f46bf315dbd0"
+    "figures/fig_dev_continuation.svg": "e8c557d3b84aca2136fa20aaeaf41f37593eb09c9d6198057718d3004a88face"
   },
   "plot_source_sha256": "8c84e26e620710e375c6e7db6d930c07274f3d04d4e9b047bbc80cbd8f97bac1",
   "plot_path": "analysis/plot_continuation_evidence.py",

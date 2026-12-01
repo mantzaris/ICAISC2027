@@ -34,84 +34,73 @@ if sha(Path(classical['directory'])/'result.json')!=classical['result_sha256']:r
 panels={'qualification':[{'revision':revision,'seed':e['seed'],'completion':e['metrics']['completion'],'valid_tasks':e['metrics']['valid_tasks'],'requests':e['metrics']['model_requests']} for revision,doc in [('v3',v3),('v4',v4)] for e in doc['episodes']],
  'classical':classical['scores'],'typed_mutation':[{'revision':name,'attempts':a['families']['typed']['attempts'],'eligible':a['families']['typed']['dispositions'].get('eligible',0),'unique':a['families']['typed']['unique_typed_execution_signatures']} for name,a in zip(['v2','v3','v4','v5'],mutations)],'process':cases}
 panelpath=ROOT/'data/manifests/fig_dev_continuation_panels.json';panelpath.write_text(json.dumps(panels,indent=2)+'\n')
-text=r'''The two closed v4 qualification episodes completed 4/16 and 1/16 tasks
-(weighted completion 6/28 and 3/28), using 92 and 88 actual model requests.
-Both ran all 1,800 ticks with no structural violation, late plan, or infrastructure
-error. V3 had completed no tasks on these same development seeds. V4 uses
-symbolic validity labels mapped by the trusted compiler to 30/60/90 seconds;
-it also changes prompting and shares a numerical stopped-speed correction.
-This sequence is engineering development, not a controlled treatment estimate.
-Six and eight accepted private reflections were later visible only to their
-own agents; citation checks do not establish semantic entailment.
+text=r'''V4 qualification completed 4/16 and 1/16 tasks (weighted 6/28 and 3/28),
+using 92 and 88 model requests. Both episodes ran 1,800 ticks without structural
+violations, late plans or infrastructure errors; v3 completed none on the same
+seeds. V4 changes prompting, compiles symbolic validity to 30/60/90 seconds,
+and shares a stopped-speed correction. This is development, not a controlled
+treatment estimate. Six and eight accepted reflections reached only their owners;
+citation checks do not establish semantic entailment.
 
-A real mutation--rollout--probe integration completed four ordinary episodes
-and four 30-second continuations, with 394 physical calls including an identity
-mutation. All eight task scores were zero. Thirty-two inherited pending entries
-were reused without physical resubmission or double charging. Counterfactual
-branches use physical or assigned causal availability; exact observed-parent
-replay is a separate clock mode. One original N8 replay correctly failed a
-context check after a one-tick polling discrepancy; a separately declared
-observed-time bank reproduced the recorded continuation. Observational timing
-must not suppress a response that a counterfactual surviving agent could use.
+Mutation--rollout--probe integration completed four ordinary episodes and four
+30-second continuations: all eight scores were zero, with 394 physical calls
+including an identity mutation. Thirty-two inherited pending entries were reused
+without resubmission or double charging. Counterfactual causal availability differs
+from exact observed-parent replay. An N8 replay failed a context check after a
+one-tick polling discrepancy; a separately declared observed-time bank reproduced
+the continuation. Observational timing must not suppress responses available to
+a counterfactually surviving agent.
 
-The four fresh direct/process cases in Fig.~\ref{fig:execution} have no
-structural violations, but one realization per mode cannot establish
-real-time equivalence. The controlled outage retained 64 injected HTTP503
-responses and 32 real model forwards. It completed no tasks and exhausted
-request budgets before the outage ended; post-outage recovery was not tested.
+The four direct/process cases in Fig.~\ref{fig:execution} have no structural
+violations; one realization per mode cannot establish equivalence. The outage
+retained 64 injected HTTP503 responses and 32 real forwards, completed no tasks,
+and exhausted request budgets before the outage ended. Post-outage recovery
+was not tested.
 
-Six conventional configurations each ran all 48 common training worlds with
-the exact shared token projection. The selected distance/priority controller
-with neighbor-allocation spread 10 averaged 0.84747 weighted completion.
-All 288 episodes consumed 3,007.771 CPU seconds (2,381.269 elapsed seconds),
-plus separately metered setup. This training-panel selection is not the final
-validation comparison. Full five-seed MAPPO training has started from one
-immutable source bundle; its 10,008,000 joint-physics-transition target, learning-curve and
-validation requirements are not yet complete. A six-candidate fixed-LLM tuning
-factorial (two retrieval limits by three plan texts) is prepared but unlaunched:
-144 disjoint development episodes need an explicit reserve of up to 13,824 calls.
+Six conventional configurations ran all 48 training worlds with shared token
+projection. Distance/priority allocation with neighbor spread 10 averaged 0.84747
+weighted completion. The 288 episodes consumed 3,007.771 CPU seconds
+(2,381.269 elapsed), plus metered setup. This is training-panel selection, not
+final validation. Five-seed MAPPO training is active; its 10,008,000-transition
+target, learning curves and validation remain incomplete. Fixed-LLM tuning is
+unlaunched: two retrieval limits by three plan texts, 144 development episodes,
+and a reserved maximum of 13,824 calls. Fresh resource/source checks precede launch.
 
-Three closed 24-call mutation pilots failed the unchanged typed-diversity gate:
-respectively 5, 4 and 4 of 12 typed attempts were eligible, with one distinct
-executable typed change in each pilot. Text edits reached 7, 9 and 11 eligible
-attempts, with 5, 7 and 10 unique children. Identities, cosmetic edits and invalid
-proposals remain charged. Higher mutation sampling temperature did not remove
-typed collapse. The fourth pilot, v5, passed with 10/12 eligible typed edits and
-four executable variants; text edits yielded 9/12 eligible and nine unique children.
-Its balanced target emitter controls which typed field is edited; each of four
-nonidentity targets still produced only one distinct replacement, and both trigger
-edits were identities. Target coverage is not model-discovered diversity. V5 also
-corrects the public feedback digest to include only ordinary training summaries,
-excluding provenance/probe hashes. The 19 eligible outputs represent 13 distinct
-genomes; none has a runtime outcome yet. No descriptor edges, search performance
-or service improvement is inferred; the three earlier failures remain closed.
+Three 24-call mutation pilots failed the unchanged typed-diversity gate:
+5, 4 and 4 of 12 typed attempts were eligible, each with one executable variant.
+Text edits yielded 7, 9 and 11 eligible attempts and 5, 7 and 10 unique children.
+Identities, cosmetic and invalid outputs remain charged; higher temperature did
+not remove typed collapse. V5 passed: typed 10/12 eligible with four variants;
+text 9/12 with nine. Its balanced emitter chooses the edited field: each of four
+nonidentity targets produced one replacement, while both trigger edits were
+identities. This is not model-discovered target diversity. V5 also excludes
+provenance/probe hashes from ordinary-only feedback. Its 19 eligible outputs
+represent 13 genomes. Candidate runtime/descriptor screening remains pending
+here; no search or service gain is inferred, and all earlier failures remain.
 
-A service-only supplement contributed 160 responses. The fixed empirical
-latency fit contains all 340 compatible responses, with 57/203/40/40 samples
-in four prompt-length buckets; the last 80 are synthetic saturation contexts.
-Every body, dispatch intent, token total and source hash reconciles. Reused
-contexts, caching and schema complexity limit transfer. The closed 12-world,
-24-episode paired timing screen did not demonstrate completion equivalence:
-calibrated minus measured-wall mean was $-0.00595$, with approximate 90\%
-stratified paired-bootstrap interval $[-0.05357,0.04762]$, not contained in the required
-$\pm0.02$ band. Request-count and late-plan gates passed. Only three worlds per
-regime limit precision; failure to establish equivalence does not establish a
-nonzero bias. All 2,147 calls remain charged, without automatic retesting.
-Subsequent policy experiments use measured wall-clock timing; global calibration
-remains false.
+A service supplement added 160 responses. The empirical latency fit uses all
+340 compatible responses (57/203/40/40 across prompt-length buckets), including
+80 synthetic saturation contexts. Bodies, dispatches, tokens and source hashes
+reconcile; context reuse, caching and schema complexity limit transfer. The closed
+12-world, 24-episode timing screen did not establish completion equivalence:
+calibrated minus measured-wall mean $-0.00595$, approximate 90\% stratified
+paired-bootstrap interval $[-0.05357,0.04762]$, not contained in the required $\pm0.02$
+band. Request-count and late-plan gates passed. Three worlds per regime limit
+precision; inconclusive equivalence does not prove bias. All 2,147 calls remain
+charged, without automatic retesting. Subsequent policy experiments use measured
+wall-clock timing; global calibration remains false.
 
-Revisioned native adapters passed all nine separately declared goal/turn/obstacle
-checks. On two additional healthy development worlds, the same untuned
-conventional controller completed 11/16 and 12/16 tasks in the reference,
-12/16 and 14/16 in VMAS, and 12/16 and 9/16 in Gazebo. The VMAS commanded
-motor force is bounded separately from native contact forces; Gazebo motor-force
-compliance remains unmeasured. These two worlds do not establish method rankings
-or the full fidelity gate. The acquired USGS replay blocks retain causal
-missingness and event separation, but no held-out policy outcomes were inspected.
+Revisioned native adapters passed nine declared goal/turn/obstacle checks.
+On two healthy development worlds, the same untuned conventional controller
+completed 11/16 and 12/16 tasks in the reference, 12/16 and 14/16 in VMAS,
+and 12/16 and 9/16 in Gazebo. VMAS commanded motor force is bounded separately
+from contact forces; Gazebo motor-force compliance remains unmeasured.
+These worlds establish neither rankings nor full fidelity. USGS replay retains
+causal missingness and event separation; no held-out policy outcome was inspected.
 '''
 (ROOT/'manuscript/continuation_checks.tex').write_text(text)
 rows=[('V4 qualification',180,sum(e['metrics']['gpu_seconds'] for e in v4['episodes']),sum(e['metrics']['gpu_energy_joules'] for e in v4['episodes'])/1000,'4/16; 1/16'),('Four-world / four-probe',panel['total_model_requests_including_mutation'],panel['total_allocated_gpu_seconds'],panel['total_gpu_energy_joules']/1000,'all eight scores 0'),('Direct / process cases',sum(c['requests'] for c in cases),sum(c['gpu_seconds'] for c in cases),sum(c['gpu_energy_joules'] for c in cases)/1000,'4; 2; 4; 5 of 16'),('Controlled HTTP503',gateway['physical_model_requests'],gateway['gpu_seconds'],gateway['board_energy_joules']/1000,'0/16'),('Four mutation pilots',sum(a['model_requests'] for a in mutations),sum(a['allocated_gpu_seconds'] for a in mutations),sum(a['gpu_energy_joules'] for a in mutations)/1000,'3 fail; v5 passes'),('Paired timing screen',timing['actual_physical_calls'],timing['actual_gpu_seconds'],timing['actual_gpu_energy_joules']/1000,'equiv. not shown'),('Service supplement',160,latency['sources'][2]['allocated_gpu_seconds'],latency['sources'][2]['gpu_energy_joules']/1000,'no task execution')]
-lines=[r'\begin{table}[t]',r'\caption{Selected closed development stages. Costs include rejected and identity outputs within each stage. The outage row has 96 HTTP attempts: 32 model forwards and 64 injected failures. Task entries are descriptive, use different stage definitions, and are not method-effect estimates. Earlier seven failed episodes, mixed 1,000 serving workload, v3 qualification and expiry diagnostics remain in the reproducibility archive. CPU conventional tuning and active MAPPO training are reported separately.}\label{tab:results}',r'\small',r'\setlength{\tabcolsep}{3pt}',r'\begin{tabularx}{\textwidth}{@{}X r r r l@{}}',r'\toprule',r'Stage & Model calls & GPU s & kJ & Task / gate result \\',r'\midrule']
+lines=[r'\begin{table}[!tb]',r'\caption{Selected closed development stages. Costs include rejected and identity outputs within each stage. The outage row has 96 HTTP attempts: 32 model forwards and 64 injected failures. Task entries are descriptive, use different stage definitions, and are not method-effect estimates. Earlier seven failed episodes, mixed 1,000 serving workload, v3 qualification and expiry diagnostics remain in the reproducibility archive. CPU conventional tuning and active MAPPO training are reported separately.}\label{tab:results}',r'\small',r'\setlength{\tabcolsep}{3pt}',r'\begin{tabularx}{\textwidth}{@{}X r r r l@{}}',r'\toprule',r'Stage & Model calls & GPU s & kJ & Task / gate result \\',r'\midrule']
 for label,calls,gpu,kj,outcome in rows:lines.append(f'{label} & {calls} & {gpu:.1f} & {kj:.2f} & {outcome} '+r'\\')
 lines += [r'\bottomrule',r'\end{tabularx}',r'\end{table}'];(ROOT/'manuscript/continuation_table.tex').write_text('\n'.join(lines)+'\n')
 provenance={'status':'closed_development_evidence_only','confirmatory':False,'input_sha256':inputs,'panel_data':{'path':str(panelpath.relative_to(ROOT)),'sha256':sha(panelpath)},'writer_sha256':sha(__file__),'outputs':{str(p.relative_to(ROOT)):sha(p) for p in [ROOT/'manuscript/continuation_checks.tex',ROOT/'manuscript/continuation_table.tex']},'limitations':['No confirmatory outcomes or active learning-curve performance used.','Training selection, repeated qualification worlds and single process realizations are explicitly distinct.','Historical all-zero integration and three typed-pilot failures remain; later work never rewrites old outcomes.','V5 target coverage is emitter-controlled and does not measure service improvement.','Completion equivalence was not demonstrated; subsequent policy experiments use measured wall-clock.']}
