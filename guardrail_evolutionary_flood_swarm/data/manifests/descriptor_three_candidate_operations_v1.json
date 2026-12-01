@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "operational_integrity_only_active_batch_not_analyzed",
+  "recorded_utc": "2026-12-01T15:11:05.804229+00:00",
+  "run_directory": "work/descriptor_pilot_v1/20261201T141000Z",
+  "sealed_candidates": [
+    {
+      "job_key": "a0a0524264a22505efb3ad0ca1381e588011a51ef2df51dd35d6bcff923ec269",
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-2-a0a0524264a2",
+      "result_sha256": "9df0562bb0bd2ba45c00bb398bf65619645900863a7368c9bc0165b360e014f7",
+      "verified_artifacts": 95,
+      "primary_files": 96,
+      "primary_bytes": 12278020,
+      "costs": {
+        "cpu_seconds": 64.253209003,
+        "gpu_seconds": 871.4640170779894,
+        "input_tokens": 565175,
+        "output_tokens": 41314,
+        "requests": 417,
+        "wall_seconds": 871.6607043160111
+      }
+    },
+    {
+      "job_key": "fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec",
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-0-fb7323820b8d",
+      "result_sha256": "f4d90de7565b9c877cdfed8b277d15f55987cd53f12accb12e4bd0f1c142b1f2",
+      "verified_artifacts": 95,
+      "primary_files": 96,
+      "primary_bytes": 11999366,
+      "costs": {
+        "cpu_seconds": 62.70265840000001,
+        "gpu_seconds": 874.1555541039997,
+        "input_tokens": 546866,
+        "output_tokens": 40074,
+        "requests": 409,
+        "wall_seconds": 874.355890573017
+      }
+    },
+    {
+      "job_key": "fba933ee34bcf8f584d8f14c11952c15ab1fd3d9901afa66b7944720f2b7b95a",
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-3-fba933ee34bc",
+      "result_sha256": "a12fc85bae05a574a5265d7c950ddbc6fda742888f6fedc70c6c874fb5d849a8",
+      "verified_artifacts": 95,
+      "primary_files": 96,
+      "primary_bytes": 12192027,
+      "costs": {
+        "cpu_seconds": 64.54597811299999,
+        "gpu_seconds": 885.0183569519868,
+        "input_tokens": 562623,
+        "output_tokens": 42806,
+        "requests": 419,
+        "wall_seconds": 885.2156934570012
+      }
+    }
+  ],
+  "observed_sealed_costs": {
+    "requests": 1245,
+    "input_tokens": 1674664,
+    "output_tokens": 124194,
+    "gpu_seconds": 2630.637928133976,
+    "cpu_seconds": 191.501845516,
+    "wall_seconds": 2631.2322883460292
+  },
+  "quality_or_descriptor_decisions": false,
+  "whole_batch_complete": false,
+  "required_candidates": 19,
+  "limits": [
+    "Operational hash/cost checks only; no early descriptor edge or candidate-quality analysis.",
+    "Partial active candidate work is excluded from these settled totals; full cohort inventory remains open."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "additional_persistent_local_data_drive_found": false,
+  "capacity_scenario": "data/manifests/core_storage_scenario_five_panels_v1.json",
+  "existing_project_reserve_bytes": 21474836480,
+  "full_study_storage_admitted": false,
+  "future_sizes_are_scenarios_not_bounds": true,
+  "historical_listed_scenario_required_with_reserve_and_backups_bytes": 102780449772.62672,
+  "latest_available_bytes": 106902929408,
+  "latest_headroom_against_historical_scenario_bytes": 4122479635.3732758,
+  "listed_scenario_now_fits": true,
+  "physical_disks": [
+    {
+      "children": [
+        {
+          "fstype": "vfat",
+          "mountpoints": [
+            "/boot/efi"
+          ],
+          "name": "nvme0n1p1",
+          "size": 1127219200,
+          "type": "part"
+        },
+        {
+          "fstype": "ext4",
+          "mountpoints": [
+            "/"
+          ],
+          "name": "nvme0n1p2",
+          "size": 510980521984,
+          "type": "part"
+        }
+      ],
+      "fstype": null,
+      "mountpoints": [
+        null
+      ],
+      "name": "nvme0n1",
+      "size": 512110190592,
+      "type": "disk"
+    }
+  ],
+  "project_filesystem": {
+    "available_bytes": 106913685504,
+    "free_including_filesystem_reserved_bytes": 132479488000,
+    "total_bytes": 501809635328,
+    "used_bytes": 369330147328
+  },
+  "raw_inventory": {
+    "path": "work/local_disk_capacity_v1/lsblk.json",
+    "sha256": "80ea44b842ec620b36bcae313f45ca12e0be852c27f38c62b61d54174b06dc22"
+  },
+  "recorded_utc": "2026-12-01T15:57:03.277156+00:00",
+  "scenario_sha256": "06bb4a8f07511ac642598d5630d8ddfcd9b49d8c3f413cf8aaf9b2a7344fb7ba",
+  "schema": 1,
+  "scope": "Read-only inventory; no formatting, partition changes, reserved-block tuning, cleanup, deletion, mount changes or workload signals.",
+  "status": "read_only_local_capacity_inventory",
+  "tmpfs_is_not_persistent_evidence_storage": true,
+  "user_authorization": "Local disk may be used as needed without disrupting the current operating system.",
+  "user_freed_space_recheck_utc": "2026-12-01T16:00:19.465940+00:00"
+}

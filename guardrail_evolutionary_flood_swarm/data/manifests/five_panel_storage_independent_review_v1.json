@@ -1,0 +1,45 @@
+{
+  "actual_model_calls": 0,
+  "additional_exclusions": [
+    "Validation snapshot/administration overhead beyond ordinary-stage log proxy."
+  ],
+  "complete_markers": [
+    {
+      "completion_marker": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec/complete.json",
+      "job_key": "fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec",
+      "sha256": "1f8873f830f1f3430969f371818bf9482dab71f1e10d713372d72a29ef7a792f"
+    },
+    {
+      "completion_marker": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/a0a0524264a22505efb3ad0ca1381e588011a51ef2df51dd35d6bcff923ec269/complete.json",
+      "job_key": "a0a0524264a22505efb3ad0ca1381e588011a51ef2df51dd35d6bcff923ec269",
+      "sha256": "03f329b9bcebe6b64403ad59d04ab02dfea434668f7296fe4f2178ff8b8ce99f"
+    },
+    {
+      "completion_marker": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/fba933ee34bcf8f584d8f14c11952c15ab1fd3d9901afa66b7944720f2b7b95a/complete.json",
+      "job_key": "fba933ee34bcf8f584d8f14c11952c15ab1fd3d9901afa66b7944720f2b7b95a",
+      "sha256": "7c3c04cd9a337145651889fe0a651b39eab3c5715ec7beaf0ac1714eb109ddb3"
+    },
+    {
+      "completion_marker": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/8c8c2c54e283bcc0b410f58a8f8b06f10d5e3ca1e6d772c4c98eb87c14d1f57d/complete.json",
+      "job_key": "8c8c2c54e283bcc0b410f58a8f8b06f10d5e3ca1e6d772c4c98eb87c14d1f57d",
+      "sha256": "ca0ffb4e4a05394e6e2e497f60221c4c692fdc064f450ecd45c3fde9f37c258f"
+    },
+    {
+      "completion_marker": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/4a52848146dbcfcba8529fd69f902a88d387336f8f1d2503dbe0c8b5b822134c/complete.json",
+      "job_key": "4a52848146dbcfcba8529fd69f902a88d387336f8f1d2503dbe0c8b5b822134c",
+      "sha256": "9f3d4e5383f2dd97436c79c69adb8f5c149df59de377ad47600b572021dfd867"
+    }
+  ],
+  "descriptor_or_quality_decisions": false,
+  "independent_review": "dynamics reviewed all475 artifact hashes, counts, units and arithmetic; root separately reconciled five complete markers.",
+  "limits": [
+    "Independent review of this historical size/cost observation does not make the extrapolated scenario a bound.",
+    "No future storage allocation or scientific scope revision is authorized."
+  ],
+  "operations_sha256": "f921c05ae14ccda84838871dc3ebdc29a04edda43ee9865f98e21119eb166ca1",
+  "recorded_utc": "2026-12-01T15:38:57.254121+00:00",
+  "scenario_sha256": "06bb4a8f07511ac642598d5630d8ddfcd9b49d8c3f413cf8aaf9b2a7344fb7ba",
+  "schema": 1,
+  "status": "independently_verified_five_seals_sizes_and_arithmetic",
+  "verified_artifacts": 475
+}

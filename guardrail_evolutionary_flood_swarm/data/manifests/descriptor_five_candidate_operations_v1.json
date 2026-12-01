@@ -1,0 +1,170 @@
+{
+  "analysis_sha256": "ff872adf1c7340edc29af7643d2d5234b034f663157cf8c11e6cc7c12023e474",
+  "limits": [
+    "Fixed first five completed candidates only. Repeated genomes are not independent policy replicates.",
+    "No scores, descriptor values or edge analysis influence this inventory or subsequent scientific choices.",
+    "Active partial work and later closed candidates are excluded from these settled cost totals."
+  ],
+  "observed_sealed_costs": {
+    "cpu_seconds": 316.78269499999993,
+    "gpu_seconds": 4368.792036942978,
+    "input_tokens": 2809054,
+    "output_tokens": 197851,
+    "requests": 2088,
+    "wall_seconds": 4369.77291656303
+  },
+  "quality_or_descriptor_decisions": false,
+  "recorded_utc": "2026-12-01T15:33:05.618968+00:00",
+  "required_candidates": 19,
+  "run_directory": "work/descriptor_pilot_v1/20261201T141000Z",
+  "schema": 1,
+  "sealed_candidates": [
+    {
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-0-fb7323820b8d",
+      "costs": {
+        "cpu_seconds": 62.70265840000001,
+        "gpu_seconds": 874.1555541039997,
+        "input_tokens": 546866,
+        "output_tokens": 40074,
+        "requests": 409,
+        "wall_seconds": 874.355890573017
+      },
+      "job_key": "fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec",
+      "ordinary_stage_bytes_excluding_snapshots": [
+        2268506,
+        2364060,
+        2258394,
+        2138973
+      ],
+      "primary_bytes": 11999366,
+      "primary_files": 96,
+      "probe_stage_bytes": [
+        562989,
+        572550,
+        499916,
+        510212
+      ],
+      "result_path": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec/result.json",
+      "result_sha256": "f4d90de7565b9c877cdfed8b277d15f55987cd53f12accb12e4bd0f1c142b1f2",
+      "verified_artifacts": 95
+    },
+    {
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-2-a0a0524264a2",
+      "costs": {
+        "cpu_seconds": 64.253209003,
+        "gpu_seconds": 871.4640170779894,
+        "input_tokens": 565175,
+        "output_tokens": 41314,
+        "requests": 417,
+        "wall_seconds": 871.6607043160111
+      },
+      "job_key": "a0a0524264a22505efb3ad0ca1381e588011a51ef2df51dd35d6bcff923ec269",
+      "ordinary_stage_bytes_excluding_snapshots": [
+        2178735,
+        2435604,
+        2146141,
+        2258128
+      ],
+      "primary_bytes": 12278020,
+      "primary_files": 96,
+      "probe_stage_bytes": [
+        610956,
+        615913,
+        615856,
+        607519
+      ],
+      "result_path": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/a0a0524264a22505efb3ad0ca1381e588011a51ef2df51dd35d6bcff923ec269/result.json",
+      "result_sha256": "9df0562bb0bd2ba45c00bb398bf65619645900863a7368c9bc0165b360e014f7",
+      "verified_artifacts": 95
+    },
+    {
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-3-fba933ee34bc",
+      "costs": {
+        "cpu_seconds": 64.54597811299999,
+        "gpu_seconds": 885.0183569519868,
+        "input_tokens": 562623,
+        "output_tokens": 42806,
+        "requests": 419,
+        "wall_seconds": 885.2156934570012
+      },
+      "job_key": "fba933ee34bcf8f584d8f14c11952c15ab1fd3d9901afa66b7944720f2b7b95a",
+      "ordinary_stage_bytes_excluding_snapshots": [
+        2216588,
+        2398036,
+        2212621,
+        2204543
+      ],
+      "primary_bytes": 12192027,
+      "primary_files": 96,
+      "probe_stage_bytes": [
+        598807,
+        614751,
+        558705,
+        570582
+      ],
+      "result_path": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/fba933ee34bcf8f584d8f14c11952c15ab1fd3d9901afa66b7944720f2b7b95a/result.json",
+      "result_sha256": "a12fc85bae05a574a5265d7c950ddbc6fda742888f6fedc70c6c874fb5d849a8",
+      "verified_artifacts": 95
+    },
+    {
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-4-8c8c2c54e283",
+      "costs": {
+        "cpu_seconds": 63.53307564000005,
+        "gpu_seconds": 871.5484199300045,
+        "input_tokens": 562030,
+        "output_tokens": 39471,
+        "requests": 420,
+        "wall_seconds": 871.7419594179955
+      },
+      "job_key": "8c8c2c54e283bcc0b410f58a8f8b06f10d5e3ca1e6d772c4c98eb87c14d1f57d",
+      "ordinary_stage_bytes_excluding_snapshots": [
+        2259371,
+        2432548,
+        2201426,
+        2211330
+      ],
+      "primary_bytes": 12216293,
+      "primary_files": 96,
+      "probe_stage_bytes": [
+        590715,
+        614024,
+        540784,
+        537209
+      ],
+      "result_path": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/8c8c2c54e283bcc0b410f58a8f8b06f10d5e3ca1e6d772c4c98eb87c14d1f57d/result.json",
+      "result_sha256": "734c3bf056b128b9088ef6a3e5813af5d102df6a60a567aeb0adbfed6d53513e",
+      "verified_artifacts": 95
+    },
+    {
+      "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-7-4a52848146db",
+      "costs": {
+        "cpu_seconds": 61.74777384399988,
+        "gpu_seconds": 866.6056888789972,
+        "input_tokens": 572360,
+        "output_tokens": 34186,
+        "requests": 423,
+        "wall_seconds": 866.7986687990051
+      },
+      "job_key": "4a52848146dbcfcba8529fd69f902a88d387336f8f1d2503dbe0c8b5b822134c",
+      "ordinary_stage_bytes_excluding_snapshots": [
+        2253836,
+        2459277,
+        2217183,
+        2206426
+      ],
+      "primary_bytes": 12298748,
+      "primary_files": 96,
+      "probe_stage_bytes": [
+        655250,
+        697865,
+        487141,
+        482094
+      ],
+      "result_path": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/4a52848146dbcfcba8529fd69f902a88d387336f8f1d2503dbe0c8b5b822134c/result.json",
+      "result_sha256": "bb2218ceb3291c868cf2762391998d7e243032f6926eb8c771384f9e5a8787e3",
+      "verified_artifacts": 95
+    }
+  ],
+  "status": "operational_integrity_only_active_batch_not_analyzed",
+  "whole_batch_complete": false
+}

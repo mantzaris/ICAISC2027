@@ -1,0 +1,80 @@
+{
+  "actual_model_calls_by_analysis": 0,
+  "analysis_sha256": "ff872adf1c7340edc29af7643d2d5234b034f663157cf8c11e6cc7c12023e474",
+  "headroom_after_reserve_and_listed_primary_bytes": -24515494457.4757,
+  "headroom_with_mappo_compressed_backup_and_other_full_byte_copy_scenario_bytes": -63427761132.626724,
+  "held_out_policy_outcomes_accessed": false,
+  "limits": [
+    "Five fixed pilot candidates do not estimate future learned-policy variation or storage tails; this is a same-size sensitivity, not a lower/upper bound.",
+    "Every planned search candidate is assumed eligible; actual identity/invalid proposals can skip evaluation. Four forks are included once per search candidate.",
+    "Selected-validation ordinary logs are proxied by ordinary pilot stages, without pilot snapshots; confirmatory instrumentation and future policies can differ.",
+    "Fresh-probe sizes proxy the four pilot forks; declared fresh validation probes are not yet constructed or executed.",
+    "MAPPO primary/backup forecasts retain the earlier measured scenario; current run-size snapshot is not atomic. Partial existing archives are conservatively not credited against its future full backup.",
+    "Second scenario uses a full byte-copy allowance for listed future non-MAPPO evidence; it does not claim that such backups exist or that gzip savings are known.",
+    "Excludes MAPPO/CLASSICAL deployment validation and confirmatory storage, lambda tuning, equal-time extensions, diagnostic matrices, new shared bundles, new failures, source inventories and other users filesystem growth.",
+    "No data are deleted, no reserve is lowered, and no current scientific or resource rule is changed by this arithmetic."
+  ],
+  "listed_future_primary_bytes": 42393346617.4757,
+  "mappo_current_primary_bytes_nonatomic_snapshot": 739716144,
+  "mappo_full_compressed_backup_scenario_bytes": 5490489084.751023,
+  "mappo_full_primary_scenario_bytes": 9711285171.075697,
+  "mappo_remaining_primary_scenario_bytes": 8971569027.075697,
+  "means": {
+    "candidate_bytes": 12196890.8,
+    "fresh_probe_proxy_bytes": 577191.9,
+    "ordinary_episode_bytes_without_snapshots": 2266086.3
+  },
+  "observed_free_bytes": 39352688640,
+  "operations": "data/manifests/descriptor_five_candidate_operations_v1.json",
+  "operations_sha256": "f921c05ae14ccda84838871dc3ebdc29a04edda43ee9865f98e21119eb166ca1",
+  "prior_mappo_resource_receipt_sha256": "b805fdb7ef88549de8bdafb06fafb907242734b34dee7c846e24035da5ddde2b",
+  "protocol_sha256": "8f2ebe94778c47115949433300ae308328a16c399b2d579b34abff1b3df88584",
+  "recorded_utc": "2026-12-01T15:33:05.618968+00:00",
+  "reserve_bytes": 21474836480,
+  "rows": [
+    {
+      "primary_bytes": 170756471.20000002,
+      "proxy_bytes_per_unit": 12196890.8,
+      "stage": "remaining_descriptor",
+      "units": 14
+    },
+    {
+      "primary_bytes": 11709015168.0,
+      "proxy_bytes_per_unit": 12196890.8,
+      "stage": "base_search_with_four_probes",
+      "units": 960
+    },
+    {
+      "primary_bytes": 3263164271.9999995,
+      "proxy_bytes_per_unit": 2266086.3,
+      "stage": "searched_finalist_validation",
+      "units": 1440
+    },
+    {
+      "primary_bytes": 271930356.0,
+      "proxy_bytes_per_unit": 2266086.3,
+      "stage": "fixed_baseline_validation",
+      "units": 120
+    },
+    {
+      "primary_bytes": 277052112.0,
+      "proxy_bytes_per_unit": 577191.9,
+      "stage": "fresh_finalist_probes",
+      "units": 480
+    },
+    {
+      "primary_bytes": 17403542784.0,
+      "proxy_bytes_per_unit": 2266086.3,
+      "stage": "llm_confirmatory",
+      "units": 7680
+    },
+    {
+      "primary_bytes": 326316427.2,
+      "proxy_bytes_per_unit": 2266086.3,
+      "stage": "fixed_llm_tuning",
+      "units": 144
+    }
+  ],
+  "schema": 1,
+  "status": "partial_observed_size_sensitivity_not_launch_admission_or_full_study_bound"
+}

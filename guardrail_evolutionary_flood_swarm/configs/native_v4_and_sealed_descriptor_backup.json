@@ -1,0 +1,30 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "declared_utc": "2026-12-01T15:11:05.804229+00:00",
+  "closed_inputs": [
+    "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-2-a0a0524264a2",
+    "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/a0a0524264a22505efb3ad0ca1381e588011a51ef2df51dd35d6bcff923ec269",
+    "work/descriptor_pilot_v1/20261201T141000Z/pilot/observation-002.json",
+    "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-3-fba933ee34bc",
+    "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/fba933ee34bcf8f584d8f14c11952c15ab1fd3d9901afa66b7944720f2b7b95a",
+    "work/descriptor_pilot_v1/20261201T141000Z/pilot/observation-003.json",
+    "data/manifests/gazebo_host_removal_development_v4.json",
+    "work/fidelity/gazebo-host-removal-v4-20261201T145854201537Z",
+    "work/fidelity/gazebo-native-v4/8959c5a070634f47b206f652aef9a883",
+    "work/fidelity/gazebo-native-v4/012e20e11dab43b7b821d4869487ee03",
+    "work/fidelity/gazebo-native-v4/2639fa8c224b4b0bb2eea78852adefd8",
+    "work/fidelity/gazebo-native-v4/f636755919984d609fbd5f5004e33632",
+    "work/fidelity/gazebo-native-v4/8633ebcd7c544e0389ed066393c01cbd",
+    "data/manifests/native_host_lifecycle_validation_v4.json",
+    "work/fidelity/native-host-lifecycle-v4-20261201T150652656183Z",
+    "work/fidelity/gazebo-native-v4/87c34c1bdb7f4263a12690aec9d53b26",
+    "configs/gazebo_host_removal_development_v4.json",
+    "configs/native_host_lifecycle_validation_v4.json",
+    "data/manifests/gazebo_host_removal_v4_independent_audit.json",
+    "work/fidelity/gazebo-host-removal-v4-independent-inventory.json",
+    "data/manifests/descriptor_three_candidate_operations_v1.json"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "same_filesystem_only": true,
+  "closure_basis": "Only newly sealed descriptor candidates2/3 and their immutable observations/jobs, plus closed native-v4 API/lifecycle correctness raw evidence and all referenced closed native worker directories. Active descriptor candidate4/cohortledger, MAPPO/serverlogs and mutable manuscript/code excluded."
+}

@@ -1,5 +1,14 @@
 # Scientific implementation audit
 
+## Current implementation continuation — December 1, 2026
+
+This paragraph supersedes the old missing-implementation lists below, without changing their historical evidence. Full causal snapshots, completion journals, 4+4 panel evaluation, durable mutation/request accounting and sealed search orchestration are implemented. A real target-emitter pilot passed the unchanged mutation diversity gates; all19eligible observations/13distinct genomes are now in a running descriptor pilot. Actual Search and final policy performance are still absent. Timing equivalence was not demonstrated, so current model experiments use measured wall time.
+
+Native-v4 physical host removal and the three-engine scripted lifecycle checks are independently audited. Selected-native v2 capability routing and full deployment-policy identity are implemented; full selected-method fidelity, native snapshots and Gazebo force certification remain open. The final selection coordinator now requires complete six-method ordinary matrices, exact task-weight ties, separate eight-probe diagnostics, source-bound environmental realizations and explicit cohort/random-stream registries. The12×2environment records are constructed without policy execution; final inputs and resource allocation are still missing.
+
+Five matched TRAIN-panel draws are sealed and independently reproduced, conditional on fixed development banks. Explicit matched-factor statistics and exact comparator ranking are implemented, but separate synthetic calibration exposes finite-five-policy interval undercoverage. Empirical variance/power, a qualified confirmatory estimator and all selected-method outcomes remain unresolved. Native fixture passes, synthetic interval checks and source audits are development evidence, never confirmatory results. See the newest `progress.md`, `data/manifests/search_panel_assignment_v2_independent_audit.json`, `data/manifests/bootstrap_matched_calibration_v1.json` and `data/manifests/validation_realizations_v1/independent_audit.json` for exact scope/source bindings.
+
+
 ## December 1, 2026 continuation delta
 
 The November 30 review below is retained as a historical audit, with its original source digests. Several of its blockers have since been addressed in development:

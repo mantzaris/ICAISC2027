@@ -1,0 +1,80 @@
+{
+  "confirmatory_outcomes_accessed": false,
+  "current_free_bytes": 106854285312,
+  "descriptor": {
+    "automatic_retry": false,
+    "directory": "work/descriptor_pilot_v1/20261201T141000Z",
+    "latest_audited_cost_prefix": "data/manifests/descriptor_five_candidate_operations_v1.json",
+    "required_candidates": 19,
+    "sealed_candidates_operational_only": 7,
+    "session_id": 59066,
+    "whole_result_exists": false
+  },
+  "integrated_regression": {
+    "aborted_harness_cpu": "unknown",
+    "aborted_harness_evidence_retained": true,
+    "captured_files": 505,
+    "commit": "7b38446",
+    "core_and_auxiliary_hashes_unchanged": true,
+    "errors": 0,
+    "failures": 0,
+    "guarded_recheck_commit": "631ec59",
+    "receipt": "data/manifests/integrated_cpu_regression_v1.json",
+    "skips": 0,
+    "tests": 522,
+    "unique": 522
+  },
+  "latest_verified_backup": "data/manifests/closed_evidence_backup_20261201T160019562032Z.json",
+  "mappo": {
+    "gpu_work": false,
+    "queued": [
+      3103,
+      3104
+    ],
+    "required_episodes_per_seed": 1112,
+    "seeds": [
+      {
+        "completed_episodes": 157,
+        "joint_transitions": 282600,
+        "log": "work/mappo_full_bundles/20261201T120329351154Z/queue/seed-3100.log",
+        "pid": 1080914,
+        "seed": 3100,
+        "status": "running"
+      },
+      {
+        "completed_episodes": 160,
+        "joint_transitions": 288000,
+        "log": "work/mappo_full_bundles/20261201T120329351154Z/queue/seed-3101.log",
+        "pid": 1080915,
+        "seed": 3101,
+        "status": "running"
+      },
+      {
+        "completed_episodes": 167,
+        "joint_transitions": 300600,
+        "log": "work/mappo_full_bundles/20261201T120329351154Z/queue/seed-3102.log",
+        "pid": 1080916,
+        "seed": 3102,
+        "status": "running"
+      }
+    ],
+    "session_id": 12968
+  },
+  "protocol_frozen": false,
+  "recorded_utc": "2026-12-01T16:02:15.389451+00:00",
+  "registered_margins_unchanged": true,
+  "schema": 1,
+  "scientific_gates_remaining": [
+    "Complete all19descriptor candidates and independent audit; derive empirical six-bin axes, retaining any collapse.",
+    "Justify lambda tuning/search adequacy and source-bound full-study request/time/storage allocation; all15actual searches remain unexecuted.",
+    "Complete all5MAPPO seeds, fixed-LLM tuning and complete final-selection/fresh-diagnostic matrices.",
+    "Resolve finite-five-policy interval undercoverage and empirical between-policy power before any confirmatory freeze.",
+    "Execute selected-method fidelity, exact frozen protocol, confirmatory/mechanism/scaling/controller-bound/transfer matrices.",
+    "Regenerate all scientific figures/tables/manuscript from measured final evidence and complete final length/anonymity review."
+  ],
+  "server_identity_required_before_signaling": true,
+  "storage_inventory": "data/manifests/local_disk_capacity_after_user_cleanup_v1.json",
+  "study_complete": false,
+  "validation_policy_episodes": 0,
+  "whole_study_storage_admitted": false
+}

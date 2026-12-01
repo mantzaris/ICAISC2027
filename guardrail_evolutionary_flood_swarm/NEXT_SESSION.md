@@ -1,3 +1,34 @@
+# Current continuation — 2026-12-01T15:41:28.372853+00:00
+
+Latest verified implementation checkpoint:522unique CPU tests passed (7b38446); all505captured inputs unchanged. Retain four aborted harness bundles and unknown abortedCPU. At 2026-12-01T16:02:15.389451+00:00, descriptor7/19sealed; MAPPO completed episodes 3100: 157, 3101: 160, 3102: 167. Latest verified backup receipt `data/manifests/closed_evidence_backup_20261201T160019562032Z.json`. The complete study is still unexecuted; all original next-stage gates remain.
+
+Storage update at 2026-12-01T15:58:43.275050+00:00: after the user's cleanup, approximately99.59GiB is available on the existing local drive (about63GiB more). The historical listed-core primary/backup scenario plus20GiB reserve requires95.722GiB and now fits with about3.87GiB headroom. Its additional diagnostic/lambda/uncertainty exclusions remain; this is not full-study admission. Existing jobs continue unchanged. The earlier shortfall figures below describe the earlier disk snapshot.
+
+
+Study incomplete; protocol DRAFT; no validation policy or confirmatory outcome access. Read the newest `progress.md` and `work/active_continuation_checkpoint.json`. All older status sections below are historical.
+
+1. Continue existing descriptor session59066 and CPU MAPPO session12968. Never duplicate them, restart unknown/partial work, or start another GPU stage. Five descriptor candidates are sealed at this checkpoint; all19/152stages must close. MAPPO completed episodes: 3100: 146, 3101: 148, 3102: 154;3103/3104 queued. Source bundles and prior commands are already retained.
+2. Check `.venv/bin/python scripts/local_server.py status` before any signal; API877759/EngineCore878054 are historical identity hints only. Same RTX UUID/BF16/concurrency2/context4096. Keep20GiB floor and current admission gates. The full-study storage scenario is not admitted; the user permits local disk use as needed while protecting the OS, but inspection found only one512GB drive with39.3GB available and no second data drive. Additional free space is still needed for the full scenario. Current jobs may continue under their existing guards.
+3. After `work/descriptor_pilot_v1/20261201T141000Z/pilot/result.json` exists and the original process closes, run the closed-only CPU audit exactly once to a new output:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python analysis/audit_descriptor_pilot.py --run work/descriptor_pilot_v1/20261201T141000Z --out data/manifests/descriptor_pilot_v1/independent_audit.json
+```
+
+If the audit passes, prepare the separate source-bound edge declaration:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/prepare_descriptor_pilot.py --edge-launch data/manifests/descriptor_pilot_v1/execution.json --out data/manifests/descriptor_pilot_v1/post_completion
+```
+
+Execute the exact captured `command` from `post_completion/edge_preparation.json`; never use a changed launch declaration. A collapsed axis is retained as failure: no jitter, extra candidates or fewer bins. No automatic Search follows.
+
+4. **Never redraw the search panels.** The actual assignment at `work/search_panel_assignment_v2/draw0/assignment.json` SHA`e691ad46ad99d4366b4ef2be205b4f9a6241cb840c829af302992338d547e8be` is independently audited. Use it for future source-bound searches only after all remaining gates. The two-realization validation registry is constructed and audited, not evaluated; do not reconstruct worlds or substitute model-generation seeds for environmental keys.
+5. Finish lambda/search adequacy, actual searches/baselines, empirical power and qualified interval design before freeze. Matched-factor calibration confirms finite-five-policy undercoverage; more bootstrap draws do not resolve it. Final selection and selected-native v2 are implemented but blocked on measured inputs. Fixed tuning requires descriptor closure/audit, new corrected-WAL source capture and fresh32GiB admission plus backup accounting. No partial winner, automatic retry, empirical result invented from a fixture, or silent scope/margin change.
+6. Current reviewed paper is33c45a8,15pages/241hashes, fourfigures/twotables. Verify with `python3 manuscript/verify_reviewed_build.py`. Later implementation/calibration does not make it a completed study. Preserve all raw failures/source snapshots and verified same-filesystem backups. Commit explicit reviewed paths on main; no push/branch/worktree/submission.
+
+---
+
 # Active descriptor continuation — 2026-12-01T14:15:17.350419+00:00
 
 Read the newest `progress.md` and `work/active_continuation_checkpoint.json`. Descriptor session59066 is running from `work/descriptor_pilot_v1/20261201T141000Z`; MAPPO session12968 continues CPU-only. **Do not duplicate either run or launch fixed-LLM tuning concurrently.** Descriptor requires all19 proposals before edge construction; no outcome stopping and no automatic retries. Its exact post-completion commands are in `docs/descriptor_pilot_v1.md`. Fixed tuning now has a separate allocated config but requires descriptor closure/audit and a fresh32GiB disk gate. The manuscript is reviewed at15pages/92file hashes, evidence through closed timing/v5 only. Original study scope remains; all confirmatory hypotheses remain unevaluated.
