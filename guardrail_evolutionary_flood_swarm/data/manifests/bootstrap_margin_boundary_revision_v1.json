@@ -1,0 +1,198 @@
+{
+  "actual_model_requests": 0,
+  "bootstrap": {
+    "quantile": "R_type7",
+    "resamples": 10000,
+    "seed": 7719
+  },
+  "checks": [
+    {
+      "ci95": [
+        -0.020000000000000018,
+        -0.020000000000000018
+      ],
+      "expected": "inconclusive",
+      "interval_bitwise_unchanged": true,
+      "margin": -0.02,
+      "observed": "inconclusive",
+      "original_ci95": [
+        -0.020000000000000018,
+        -0.020000000000000018
+      ],
+      "original_classification": "target_ruled_out",
+      "passed": true,
+      "score_offset": 0.0
+    },
+    {
+      "ci95": [
+        -0.01999999999900004,
+        -0.01999999999900004
+      ],
+      "expected": "supported",
+      "margin": -0.02,
+      "observed": "supported",
+      "passed": true,
+      "score_offset": 1e-12
+    },
+    {
+      "ci95": [
+        -0.020000000000999996,
+        -0.020000000000999996
+      ],
+      "expected": "target_ruled_out",
+      "margin": -0.02,
+      "observed": "target_ruled_out",
+      "passed": true,
+      "score_offset": -1e-12
+    },
+    {
+      "ci95": [
+        0.050000000000000044,
+        0.050000000000000044
+      ],
+      "expected": "inconclusive",
+      "interval_bitwise_unchanged": true,
+      "margin": 0.05,
+      "observed": "inconclusive",
+      "original_ci95": [
+        0.050000000000000044,
+        0.050000000000000044
+      ],
+      "original_classification": "supported",
+      "passed": true,
+      "score_offset": 0.0
+    },
+    {
+      "ci95": [
+        0.05000000000100002,
+        0.05000000000100002
+      ],
+      "expected": "supported",
+      "margin": 0.05,
+      "observed": "supported",
+      "passed": true,
+      "score_offset": 1e-12
+    },
+    {
+      "ci95": [
+        0.04999999999900007,
+        0.04999999999900007
+      ],
+      "expected": "target_ruled_out",
+      "margin": 0.05,
+      "observed": "target_ruled_out",
+      "passed": true,
+      "score_offset": -1e-12
+    },
+    {
+      "ci95": [
+        0.020000000000000018,
+        0.020000000000000018
+      ],
+      "expected": "inconclusive",
+      "interval_bitwise_unchanged": true,
+      "margin": 0.02,
+      "observed": "inconclusive",
+      "original_ci95": [
+        0.020000000000000018,
+        0.020000000000000018
+      ],
+      "original_classification": "supported",
+      "passed": true,
+      "score_offset": 0.0
+    },
+    {
+      "ci95": [
+        0.020000000000999996,
+        0.020000000000999996
+      ],
+      "expected": "supported",
+      "margin": 0.02,
+      "observed": "supported",
+      "passed": true,
+      "score_offset": 1e-12
+    },
+    {
+      "ci95": [
+        0.01999999999900004,
+        0.01999999999900004
+      ],
+      "expected": "target_ruled_out",
+      "margin": 0.02,
+      "observed": "target_ruled_out",
+      "passed": true,
+      "score_offset": -1e-12
+    },
+    {
+      "ci95": [
+        0.030000000000000027,
+        0.030000000000000027
+      ],
+      "expected": "inconclusive",
+      "interval_bitwise_unchanged": true,
+      "margin": 0.03,
+      "observed": "inconclusive",
+      "original_ci95": [
+        0.030000000000000027,
+        0.030000000000000027
+      ],
+      "original_classification": "supported",
+      "passed": true,
+      "score_offset": 0.0
+    },
+    {
+      "ci95": [
+        0.030000000001000005,
+        0.030000000001000005
+      ],
+      "expected": "supported",
+      "margin": 0.03,
+      "observed": "supported",
+      "passed": true,
+      "score_offset": 1e-12
+    },
+    {
+      "ci95": [
+        0.02999999999900005,
+        0.02999999999900005
+      ],
+      "expected": "target_ruled_out",
+      "margin": 0.03,
+      "observed": "target_ruled_out",
+      "passed": true,
+      "score_offset": -1e-12
+    }
+  ],
+  "elapsed_wall_seconds": 11.707625732000452,
+  "empirical_power_gate_satisfied": false,
+  "failures": [],
+  "held_out_outcomes_accessed": false,
+  "interval_method_changed": false,
+  "margin_tie_atol": 1.7763568394002505e-15,
+  "margins": {
+    "G1": -0.02,
+    "H1": 0.05,
+    "H2": 0.02,
+    "H3": 0.03
+  },
+  "new_random_datasets": 0,
+  "original_calibration": {
+    "path": "data/manifests/bootstrap_synthetic_calibration_v1.json",
+    "sha256": "130ff7850dc35b9f843b05d049c76b408afba93619be81e4b3f4399e94d3c9fd"
+  },
+  "qualification_reason": "finite-five-policy synthetic coverage failures remain; empirical power is not established",
+  "registered_estimator_qualification": "unqualified_for_confirmatory_freeze",
+  "registered_margins_changed": false,
+  "schema": 1,
+  "scope": "prospective arithmetic-tie correction only; original random calibration unchanged",
+  "source_hashes_unchanged": true,
+  "source_sha256": {
+    "analysis/calibrate_crossed_bootstrap.py": "c67103c31f290e419059ad78ae058b2af7cbe0605e3d46b470422bee0576b916",
+    "analysis/check_margin_boundaries.py": "cef612f115a2b2ab4642ebbad4cf0c41e0ff0abefb90c620ad96d49b55455f3f",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
+    "src/gprme/statistics.py": "e741cdbe013acfb4d48d0e1645aec1c73d665b029a75cb7b04c8bbe996712f0e",
+    "tests/test_statistics.py": "8b48dd98f3b1860d0026eb8de3640bd5a0ab4fc36aa008a878d2a7bcfecdb3ea"
+  },
+  "status": "passed_scoped_arithmetic_regression",
+  "tolerance_basis": "8 * math.ulp(1.0); binary64 fraction-effect arithmetic equality convention"
+}

@@ -1,0 +1,68 @@
+{
+  "actual_model_requests": 0,
+  "deterministic_boundary_regression": {
+    "checks": 12,
+    "failures": 0,
+    "receipt": "data/manifests/bootstrap_margin_boundary_revision_v1.json"
+  },
+  "held_out_outcomes_accessed": false,
+  "historical_import_verification": {
+    "explicit_temporary_regular_package_anchor": true,
+    "imported_paths_match_temporary_copy": true,
+    "isolated_interpreter": true,
+    "search_sha256": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
+    "statistics_sha256": "1b9c19daf89fba7074a1e05a0bcc166b70f19a7b4c7fc297c3e58ea39a6d6cc6",
+    "status": "passed_verify_only_no_new_random_draws"
+  },
+  "interval_method_changed": false,
+  "original_calibration_preserved": true,
+  "raw_directory": "analysis/bootstrap_calibration_v1_results",
+  "raw_directory_narrowly_git_ignored": true,
+  "registered_estimator_qualification": "unqualified_for_confirmatory_freeze",
+  "remaining_limitations": [
+    "Finite-five-policy synthetic coverage failures remain despite arithmetic-tie correction.",
+    "No empirical between-search/policy variance or power assessment is available.",
+    "More bootstrap resamples do not add independent policy-seed information.",
+    "Original398-test immutable suite did not include this prospective numerical correction; only the listed28focused regressions cover it."
+  ],
+  "schema": 1,
+  "scientific_margins_changed": false,
+  "source_and_compact_artifact_sha256": {
+    ".gitignore": "2abd920d7818eac74fd7d4b4939a8a5d0a94b30fc9a08b62d16f605be4311f04",
+    "analysis/bootstrap_calibration_v1.json": "ecf828f6decdf40812d02b1b6892de2647905078169bde2a74b011f5341cf086",
+    "analysis/calibrate_crossed_bootstrap.py": "c67103c31f290e419059ad78ae058b2af7cbe0605e3d46b470422bee0576b916",
+    "analysis/check_margin_boundaries.py": "cef612f115a2b2ab4642ebbad4cf0c41e0ff0abefb90c620ad96d49b55455f3f",
+    "analysis/replay_bootstrap_calibration.py": "16b6062654d9180eda97e396b4accf22cef5e570ad59bdf6d94c2b14f1f89732",
+    "data/manifests/bootstrap_margin_boundary_revision_v1.json": "07f85b4bc520c87a374454639edcf94ef794c00c3616e429ce688b3d01aeb5bf",
+    "data/manifests/bootstrap_synthetic_calibration_v1.json": "130ff7850dc35b9f843b05d049c76b408afba93619be81e4b3f4399e94d3c9fd",
+    "docs/registered_aggregate_analysis.md": "b3dfa83198bb3da6941a919a2a425385b6ae87869c976560df98a6c989258f06",
+    "docs/synthetic_bootstrap_calibration.md": "0b48658e4139f3d0478f5915f1adf78a47e952b28371d31a0fe6e607bfc62436",
+    "src/gprme/statistics.py": "e741cdbe013acfb4d48d0e1645aec1c73d665b029a75cb7b04c8bbe996712f0e",
+    "tests/test_bootstrap_calibration.py": "5aefa9c067df4fa59d02a650a2f7baff8a9881a84aeb52356533c3109024a1dc",
+    "tests/test_statistics.py": "8b48dd98f3b1860d0026eb8de3640bd5a0ab4fc36aa008a878d2a7bcfecdb3ea"
+  },
+  "status": "passed_software_regression_statistical_qualification_still_open",
+  "tests": [
+    {
+      "count": 12,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.071,
+      "suite": "test_statistics.py"
+    },
+    {
+      "count": 6,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.087,
+      "suite": "test_bootstrap_calibration.py"
+    },
+    {
+      "count": 10,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 20.664,
+      "suite": "test_aggregate.py"
+    }
+  ]
+}

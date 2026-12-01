@@ -22,3 +22,6 @@ cache/
 *.synctex.gz
 build/
 dist/
+
+# Raw declared synthetic draws/results remain local, at their original path.
+/analysis/bootstrap_calibration_v1_results/

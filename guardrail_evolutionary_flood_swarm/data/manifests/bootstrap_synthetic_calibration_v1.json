@@ -1,0 +1,813 @@
+{
+  "actual_model_requests": 0,
+  "all_source_hashes_unchanged_during_run": true,
+  "arithmetic_verification": [
+    {
+      "comparator_policy_seeds": 5,
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "optimized_ci95": [
+        0.06279974999999997,
+        0.10217012500000014
+      ],
+      "optimized_effect": 0.08234999999999992,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.06279974999999997,
+          0.10217012500000004
+        ],
+        "comparator": "ORDINARY_QD",
+        "effect": 0.08235000000000003,
+        "method": "FULL",
+        "method_means": {
+          "FULL": 0.49900000000000005,
+          "ORDINARY_QD": 0.41665
+        },
+        "one_sided_97_5_lower": 0.06279974999999997,
+        "policy_seeds": {
+          "FULL": 5,
+          "ORDINARY_QD": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "independent_between_methods",
+        "suite": "SYNTHETIC_CALIBRATION"
+      }
+    },
+    {
+      "comparator_policy_seeds": 1,
+      "maximum_absolute_difference": 1.6653345369377348e-16,
+      "optimized_ci95": [
+        0.08421000000000001,
+        0.11599000000000004
+      ],
+      "optimized_effect": 0.10034999999999988,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.08421000000000001,
+          0.11599000000000009
+        ],
+        "comparator": "CLASSICAL",
+        "effect": 0.10035000000000005,
+        "method": "FULL",
+        "method_means": {
+          "CLASSICAL": 0.39865,
+          "FULL": 0.49900000000000005
+        },
+        "one_sided_97_5_lower": 0.08421000000000001,
+        "policy_seeds": {
+          "CLASSICAL": 1,
+          "FULL": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "independent_between_methods",
+        "suite": "SYNTHETIC_CALIBRATION"
+      }
+    }
+  ],
+  "bootstrap": {
+    "quantile": "R_type7",
+    "resamples": 10000,
+    "seed": 7719
+  },
+  "declaration": {
+    "path": "analysis/bootstrap_calibration_v1.json",
+    "sha256": "ecf828f6decdf40812d02b1b6892de2647905078169bde2a74b011f5341cf086"
+  },
+  "deterministic_boundary_cases": 4,
+  "deterministic_boundary_checks": [
+    {
+      "arithmetic_boundary_passed": false,
+      "decision": "target_ruled_out",
+      "expected_exact_arithmetic_decision": "inconclusive",
+      "margin": -0.02,
+      "mathematical_true_effect": -0.02,
+      "population_random_draws": 0,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          -0.020000000000000018,
+          -0.020000000000000018
+        ],
+        "comparator": "CLASSICAL",
+        "effect": -0.020000000000000018,
+        "method": "FULL",
+        "method_means": {
+          "CLASSICAL": 0.5,
+          "FULL": 0.48
+        },
+        "one_sided_97_5_lower": -0.020000000000000018,
+        "policy_seeds": {
+          "CLASSICAL": 1,
+          "FULL": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "independent_between_methods",
+        "suite": "SYNTHETIC_CALIBRATION"
+      }
+    },
+    {
+      "arithmetic_boundary_passed": false,
+      "decision": "supported",
+      "expected_exact_arithmetic_decision": "inconclusive",
+      "margin": 0.05,
+      "mathematical_true_effect": 0.05,
+      "population_random_draws": 0,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.050000000000000044,
+          0.050000000000000044
+        ],
+        "comparator": "CLASSICAL",
+        "effect": 0.050000000000000044,
+        "method": "FULL",
+        "method_means": {
+          "CLASSICAL": 0.5,
+          "FULL": 0.55
+        },
+        "one_sided_97_5_lower": 0.050000000000000044,
+        "policy_seeds": {
+          "CLASSICAL": 1,
+          "FULL": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "independent_between_methods",
+        "suite": "SYNTHETIC_CALIBRATION"
+      }
+    },
+    {
+      "arithmetic_boundary_passed": false,
+      "decision": "supported",
+      "expected_exact_arithmetic_decision": "inconclusive",
+      "margin": 0.02,
+      "mathematical_true_effect": 0.02,
+      "population_random_draws": 0,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.020000000000000018,
+          0.020000000000000018
+        ],
+        "comparator": "CLASSICAL",
+        "effect": 0.020000000000000018,
+        "method": "FULL",
+        "method_means": {
+          "CLASSICAL": 0.5,
+          "FULL": 0.52
+        },
+        "one_sided_97_5_lower": 0.020000000000000018,
+        "policy_seeds": {
+          "CLASSICAL": 1,
+          "FULL": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "independent_between_methods",
+        "suite": "SYNTHETIC_CALIBRATION"
+      }
+    },
+    {
+      "arithmetic_boundary_passed": false,
+      "decision": "supported",
+      "expected_exact_arithmetic_decision": "inconclusive",
+      "margin": 0.03,
+      "mathematical_true_effect": 0.03,
+      "population_random_draws": 0,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.030000000000000027,
+          0.030000000000000027
+        ],
+        "comparator": "CLASSICAL",
+        "effect": 0.030000000000000027,
+        "method": "FULL",
+        "method_means": {
+          "CLASSICAL": 0.5,
+          "FULL": 0.53
+        },
+        "one_sided_97_5_lower": 0.030000000000000027,
+        "policy_seeds": {
+          "CLASSICAL": 1,
+          "FULL": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "independent_between_methods",
+        "suite": "SYNTHETIC_CALIBRATION"
+      }
+    }
+  ],
+  "elapsed_wall_seconds": 8.19042002200149,
+  "empirical_power_gate_satisfied": false,
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "cpu_threads": 1,
+    "numpy": "2.2.6",
+    "python": "3.10.13"
+  },
+  "evidence_class": "synthetic_statistical_calibration_not_empirical_power",
+  "failures": [],
+  "held_out_outcomes_accessed": false,
+  "increments_above_margin": [
+    0.0,
+    0.03
+  ],
+  "limitations": [
+    "No empirical outcomes, policies, held-out banks or model calls are used. This cannot close empirical power/sample-size gates.",
+    "Two hundred independent datasets per variance scenario give coarse Monte Carlo precision (maximum standard error3.54percentage points; at nominal2.5percent,1.10points). Wilson bounds describe simulation uncertainty only.",
+    "All four margins and alternative shifts reuse each scenario dataset and its bootstrap weights; their rows are perfectly related translation checks, not additional Monte Carlo sample size.",
+    "The fixed bootstrap seed is the registered production seed; sensitivity across independent bootstrap RNG seeds is not estimated.",
+    "Each interval is marginal. No full H1/H2/H3/G1 conjunction power is inferred without a declared joint cross-hypothesis model; G2 is not simulated.",
+    "Bounded synthetic additive scenarios are chosen for sensitivity, not fitted estimates of project policy-seed/world variance.",
+    "The nominal97.5percent one-sided lower bound corresponds to2.5percent boundary-null support, not high power at the margin.",
+    "No automatic scenario selection, retuning, retries or additional datasets follow outcomes. Completed scenarios and all failures/unrun cases remain in the output."
+  ],
+  "margins": {
+    "G1": -0.02,
+    "H1": 0.05,
+    "H2": 0.02,
+    "H3": 0.03
+  },
+  "mc_precision": {
+    "bootstrap_weights_reused_as_registered_seed_fixed": true,
+    "datasets_per_unique_variance_scenario": 200,
+    "interval": "95% Wilson interval per binomial Monte Carlo rate; no simultaneous coverage claim",
+    "maximum_standard_error": 0.035355339059327376,
+    "standard_error_at_nominal_0_025": 0.011039701082909808,
+    "standard_error_at_nominal_0_95": 0.015411035007422441,
+    "translations_are_not_independent_mc_replicates": true
+  },
+  "process_cpu_seconds": 8.177180087,
+  "production_source_changed": false,
+  "raw_result": {
+    "git_ignored": true,
+    "path": "analysis/bootstrap_calibration_v1_results/result.json",
+    "sha256": "a6af2701c3aa4afb8a7bcdf6d2313ea6962fc735ab4c97e0c01cceac3349c5e1"
+  },
+  "scenarios": [
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.025,
+          "policy": 0.005,
+          "policy_block": 0.015,
+          "residual": 0.02,
+          "shared_block": 0.2,
+          "shared_nested": 0.08
+        },
+        "id": "paired_world_dominant",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561000
+      },
+      "id": "paired_world_dominant",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/paired_world_dominant.json",
+      "raw_sha256": "f19ef728d8f38ecc3a8036071e8e7fe00f7e86da2dfca41f094d449d0811b605",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.95,
+          "coverage_rate_mc95_wilson": [
+            0.9104218518612239,
+            0.972617354399236
+          ],
+          "covered": 190,
+          "datasets": 200,
+          "inconclusive": 190,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": -0.00020013138166537353,
+          "mean_interval_width": 0.013366635956485578,
+          "support_rate": 0.015,
+          "support_rate_mc95_wilson": [
+            0.00511423779325831,
+            0.04316572879269026
+          ],
+          "supported": 3,
+          "target_ruled_out": 7,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.95,
+          "coverage_rate_mc95_wilson": [
+            0.9104218518612239,
+            0.972617354399236
+          ],
+          "covered": 190,
+          "datasets": 200,
+          "inconclusive": 0,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": -0.00020013138166537353,
+          "mean_interval_width": 0.013366635956485578,
+          "support_rate": 1.0,
+          "support_rate_mc95_wilson": [
+            0.9811546736227335,
+            1.0
+          ],
+          "supported": 200,
+          "target_ruled_out": 0,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.04,
+          "policy": 0.02,
+          "policy_block": 0.03,
+          "residual": 0.02,
+          "shared_block": 0.1,
+          "shared_nested": 0.04
+        },
+        "id": "low_policy_variance",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561001
+      },
+      "id": "low_policy_variance",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/low_policy_variance.json",
+      "raw_sha256": "2ce57b04a2fff6a55660112a1c524953063fccedc813e28f80b88476561a4edc",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.915,
+          "coverage_rate_mc95_wilson": [
+            0.8681041292843443,
+            0.9462542498225244
+          ],
+          "covered": 183,
+          "datasets": 200,
+          "inconclusive": 183,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": 0.0009761638033279735,
+          "mean_interval_width": 0.03187713434427859,
+          "support_rate": 0.045,
+          "support_rate_mc95_wilson": [
+            0.023852543001492997,
+            0.0832967040018196
+          ],
+          "supported": 9,
+          "target_ruled_out": 8,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.915,
+          "coverage_rate_mc95_wilson": [
+            0.8681041292843443,
+            0.9462542498225244
+          ],
+          "covered": 183,
+          "datasets": 200,
+          "inconclusive": 7,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": 0.0009761638033279735,
+          "mean_interval_width": 0.03187713434427859,
+          "support_rate": 0.965,
+          "support_rate_mc95_wilson": [
+            0.9295293884777092,
+            0.9829444579914328
+          ],
+          "supported": 193,
+          "target_ruled_out": 0,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.04,
+          "policy": 0.08,
+          "policy_block": 0.03,
+          "residual": 0.02,
+          "shared_block": 0.1,
+          "shared_nested": 0.04
+        },
+        "id": "moderate_policy_variance",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561002
+      },
+      "id": "moderate_policy_variance",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/moderate_policy_variance.json",
+      "raw_sha256": "6c6fa8546b03902923af0a2f1252819850942850ecf70a6c26a2b2e76f3e718a",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.92,
+          "coverage_rate_mc95_wilson": [
+            0.874010511732856,
+            0.9501594141102401
+          ],
+          "covered": 184,
+          "datasets": 200,
+          "inconclusive": 184,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": -0.0006642614971834563,
+          "mean_interval_width": 0.10432699793243223,
+          "support_rate": 0.035,
+          "support_rate_mc95_wilson": [
+            0.017055542008567192,
+            0.07047061152229073
+          ],
+          "supported": 7,
+          "target_ruled_out": 9,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.92,
+          "coverage_rate_mc95_wilson": [
+            0.874010511732856,
+            0.9501594141102401
+          ],
+          "covered": 184,
+          "datasets": 200,
+          "inconclusive": 155,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": -0.0006642614971834556,
+          "mean_interval_width": 0.10432699793243223,
+          "support_rate": 0.22,
+          "support_rate_mc95_wilson": [
+            0.16816538358833258,
+            0.28238799918293667
+          ],
+          "supported": 44,
+          "target_ruled_out": 1,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.025,
+          "policy": 0.18,
+          "policy_block": 0.025,
+          "residual": 0.02,
+          "shared_block": 0.08,
+          "shared_nested": 0.03
+        },
+        "id": "high_policy_variance",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561003
+      },
+      "id": "high_policy_variance",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/high_policy_variance.json",
+      "raw_sha256": "42b978e4fc90489d412ddfa3dd5b05491347b07909054786cc8cd810d7850a6e",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.885,
+          "coverage_rate_mc95_wilson": [
+            0.8333528310151243,
+            0.9221362676743804
+          ],
+          "covered": 177,
+          "datasets": 200,
+          "inconclusive": 177,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": 7.496202539443762e-05,
+          "mean_interval_width": 0.2275611262780119,
+          "support_rate": 0.045,
+          "support_rate_mc95_wilson": [
+            0.023852543001492997,
+            0.0832967040018196
+          ],
+          "supported": 9,
+          "target_ruled_out": 14,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.885,
+          "coverage_rate_mc95_wilson": [
+            0.8333528310151243,
+            0.9221362676743804
+          ],
+          "covered": 177,
+          "datasets": 200,
+          "inconclusive": 176,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": 7.496202539443747e-05,
+          "mean_interval_width": 0.22756112627801195,
+          "support_rate": 0.105,
+          "support_rate_mc95_wilson": [
+            0.06970748792681017,
+            0.1551803199112304
+          ],
+          "supported": 21,
+          "target_ruled_out": 3,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.03,
+          "policy": 0.04,
+          "policy_block": 0.14,
+          "residual": 0.04,
+          "shared_block": 0.08,
+          "shared_nested": 0.03
+        },
+        "id": "policy_block_dominant",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561004
+      },
+      "id": "policy_block_dominant",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/policy_block_dominant.json",
+      "raw_sha256": "3ae13e5e54d371fd4613dc961af46ed0418ad15b1a4de25174bda45442448c7a",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.94,
+          "coverage_rate_mc95_wilson": [
+            0.8980683070423372,
+            0.9653478057456681
+          ],
+          "covered": 188,
+          "datasets": 200,
+          "inconclusive": 188,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": -0.0003043988095183049,
+          "mean_interval_width": 0.06700528710220187,
+          "support_rate": 0.025,
+          "support_rate_mc95_wilson": [
+            0.010724719651761264,
+            0.05717834040664198
+          ],
+          "supported": 5,
+          "target_ruled_out": 7,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.94,
+          "coverage_rate_mc95_wilson": [
+            0.8980683070423372,
+            0.9653478057456681
+          ],
+          "covered": 188,
+          "datasets": 200,
+          "inconclusive": 123,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": -0.0003043988095183045,
+          "mean_interval_width": 0.06700528710220187,
+          "support_rate": 0.385,
+          "support_rate_mc95_wilson": [
+            0.32033309726923215,
+            0.45400132779753916
+          ],
+          "supported": 77,
+          "target_ruled_out": 0,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.03,
+          "policy": 0.14,
+          "policy_block": 0.03,
+          "residual": 0.025,
+          "shared_block": 0.08,
+          "shared_nested": 0.03
+        },
+        "id": "rare_high_policy",
+        "policy_distribution": "centered_bernoulli_p0.2",
+        "simulation_seed": 561005
+      },
+      "id": "rare_high_policy",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/rare_high_policy.json",
+      "raw_sha256": "3cf51681d89535e4f04b65b097ce08d340e3977bab6757b7cbee142968f587d7",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.93,
+          "coverage_rate_mc95_wilson": [
+            0.8859451911438936,
+            0.9578478281716571
+          ],
+          "covered": 186,
+          "datasets": 200,
+          "inconclusive": 186,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": 0.0025683066631177697,
+          "mean_interval_width": 0.1435568868575192,
+          "support_rate": 0.035,
+          "support_rate_mc95_wilson": [
+            0.017055542008567192,
+            0.07047061152229073
+          ],
+          "supported": 7,
+          "target_ruled_out": 7,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.93,
+          "coverage_rate_mc95_wilson": [
+            0.8859451911438936,
+            0.9578478281716571
+          ],
+          "covered": 186,
+          "datasets": 200,
+          "inconclusive": 132,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": 0.0025683066631177697,
+          "mean_interval_width": 0.1435568868575192,
+          "support_rate": 0.33,
+          "support_rate_mc95_wilson": [
+            0.26857425870603957,
+            0.39783315226223115
+          ],
+          "supported": 66,
+          "target_ruled_out": 2,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 1,
+        "halfwidths": {
+          "method_block": 0.04,
+          "policy": 0.08,
+          "policy_block": 0.04,
+          "residual": 0.03,
+          "shared_block": 0.12,
+          "shared_nested": 0.04
+        },
+        "id": "classical_singleton",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561006
+      },
+      "id": "classical_singleton",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/classical_singleton.json",
+      "raw_sha256": "5cf3257368e42f41e20e2f88b28c8144c0479d6f9fca03f688f22c3120873aa7",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.89,
+          "coverage_rate_mc95_wilson": [
+            0.839073090026985,
+            0.926227555398747
+          ],
+          "covered": 178,
+          "datasets": 200,
+          "inconclusive": 178,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": -0.00026419293842834643,
+          "mean_interval_width": 0.0723621828093413,
+          "support_rate": 0.05,
+          "support_rate_mc95_wilson": [
+            0.02738264560076393,
+            0.08957814813877599
+          ],
+          "supported": 10,
+          "target_ruled_out": 12,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.89,
+          "coverage_rate_mc95_wilson": [
+            0.839073090026985,
+            0.926227555398747
+          ],
+          "covered": 178,
+          "datasets": 200,
+          "inconclusive": 127,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": -0.00026419293842834605,
+          "mean_interval_width": 0.0723621828093413,
+          "support_rate": 0.365,
+          "support_rate_mc95_wilson": [
+            0.301405264649268,
+            0.433682973472594
+          ],
+          "supported": 73,
+          "target_ruled_out": 0,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    },
+    {
+      "definition": {
+        "comparator_seeds": 5,
+        "halfwidths": {
+          "method_block": 0.0,
+          "policy": 0.18,
+          "policy_block": 0.0,
+          "residual": 0.0,
+          "shared_block": 0.0,
+          "shared_nested": 0.0
+        },
+        "id": "policy_only_uniform",
+        "policy_distribution": "uniform",
+        "simulation_seed": 561007
+      },
+      "id": "policy_only_uniform",
+      "raw_path": "analysis/bootstrap_calibration_v1_results/policy_only_uniform.json",
+      "raw_sha256": "da78cec9102b5caaa64715c52ba1399ffbb7a755edb3f4935c004bc72b031dca",
+      "status": "completed",
+      "summaries": [
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.88,
+          "coverage_rate_mc95_wilson": [
+            0.8276574790170326,
+            0.9180200729362449
+          ],
+          "covered": 176,
+          "datasets": 200,
+          "inconclusive": 176,
+          "increment_above_margin": 0.0,
+          "mean_effect_bias": -0.0029545853683849693,
+          "mean_interval_width": 0.22704767837734838,
+          "support_rate": 0.055,
+          "support_rate_mc95_wilson": [
+            0.03098534170345884,
+            0.0957869987723084
+          ],
+          "supported": 11,
+          "target_ruled_out": 13,
+          "within_1e_minus_12_of_support_boundary": 0
+        },
+        {
+          "applies_to_all_declared_margin_translations": true,
+          "coverage_rate": 0.88,
+          "coverage_rate_mc95_wilson": [
+            0.8276574790170326,
+            0.9180200729362449
+          ],
+          "covered": 176,
+          "datasets": 200,
+          "inconclusive": 172,
+          "increment_above_margin": 0.03,
+          "mean_effect_bias": -0.0029545853683849693,
+          "mean_interval_width": 0.22704767837734838,
+          "support_rate": 0.105,
+          "support_rate_mc95_wilson": [
+            0.06970748792681017,
+            0.1551803199112304
+          ],
+          "supported": 21,
+          "target_ruled_out": 7,
+          "within_1e_minus_12_of_support_boundary": 0
+        }
+      ],
+      "unique_datasets": 200
+    }
+  ],
+  "schema": 1,
+  "scope": "Prospectively bounded synthetic statistical sensitivity only; no empirical power or confirmatory study completion.",
+  "source_sha256": {
+    "analysis/calibrate_crossed_bootstrap.py": "c67103c31f290e419059ad78ae058b2af7cbe0605e3d46b470422bee0576b916",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
+    "src/gprme/statistics.py": "1b9c19daf89fba7074a1e05a0bcc166b70f19a7b4c7fc297c3e58ea39a6d6cc6"
+  },
+  "status": "completed_with_arithmetic_boundary_failures",
+  "unique_random_datasets": 1600,
+  "validation": {
+    "errors": 0,
+    "failures": 0,
+    "focused_tests": 5,
+    "scope": "new numerical fixture tests only; not part of prior398-test immutable production suite",
+    "seconds": 0.049
+  }
+}

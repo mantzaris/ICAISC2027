@@ -65,6 +65,30 @@ class StatisticsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             conjunction({}, 0, 5, 10)
 
+    def test_margin_binary_representation_ties_are_inconclusive(self):
+        from gprme.statistics import MARGIN_TIE_ATOL
+        import math
+        self.assertEqual(MARGIN_TIE_ATOL,8*math.ulp(1.0))
+        for margin in (.05,.02,.03,-.02):
+            represented=(.5+margin)-.5
+            self.assertEqual(margin_decision({'ci95':[represented,represented]},margin),'inconclusive')
+            for shift in (-MARGIN_TIE_ATOL/2,MARGIN_TIE_ATOL/2):
+                endpoint=margin+shift
+                self.assertEqual(margin_decision({'ci95':[endpoint,endpoint]},margin),'inconclusive')
+
+    def test_margin_meaningful_offsets_keep_registered_direction(self):
+        for margin in (.05,.02,.03,-.02):
+            self.assertEqual(margin_decision({'ci95':[margin+1e-12,margin+.01]},margin),'supported')
+            self.assertEqual(margin_decision({'ci95':[margin-.01,margin-1e-12]},margin),'target_ruled_out')
+            self.assertEqual(margin_decision({'ci95':[margin-1e-12,margin+1e-12]},margin),'inconclusive')
+
+    def test_margin_tie_cannot_support_conjunction(self):
+        effects={name:{'ci95':[(.5+value)-.5,(.5+value)-.5]} for name,value in
+                 {'H1':.05,'H2':.02,'H3':.03,'G1':-.02}.items()}
+        result=conjunction(effects,0,1,1)
+        self.assertFalse(result['conjunction_supported'])
+        self.assertTrue(all(result['decisions'][name]=='inconclusive' for name in effects))
+
     def test_undefined_latency_is_not_zero(self):
         row = dict(issued_tasks=12, valid_tasks=0, issued_weight=24, valid_weight=0,
                    valid_latencies=[], radio_bytes=100, runtime_gpu_seconds=3, structural_violations=0)

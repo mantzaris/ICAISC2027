@@ -66,14 +66,24 @@ def crossed_effect(records, method, comparator, suite, expected_blocks,
             "method_means": means}
 
 
+# Numerical equality only: eight binary64 ULPs at the unit fraction scale.
+# This changes neither registered margins nor the percentile interval method.
+MARGIN_TIE_ATOL = 8 * math.ulp(1.0)
+
+
 def margin_decision(effect, margin):
+    """Treat sub-roundoff endpoint/margin differences as arithmetic ties.
+
+    The fixed 8-ULP band is an explicit comparison convention for fraction
+    effects, not a statistical uncertainty allowance or practical margin.
+    """
     low, high = effect["ci95"]
     if (any(type(v) not in (int,float) or not math.isfinite(v) for v in (low,high,margin))
             or not -1 <= low <= high <= 1):
         raise ValueError("finite ordered fraction-effect interval and margin required")
-    if low > margin:
+    if low - margin > MARGIN_TIE_ATOL:
         return "supported"
-    if high < margin:
+    if margin - high > MARGIN_TIE_ATOL:
         return "target_ruled_out"
     return "inconclusive"
 

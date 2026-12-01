@@ -1,0 +1,166 @@
+{
+  "arithmetic_tolerance": 1e-12,
+  "bootstrap": {
+    "quantile": "R_type7",
+    "resamples": 10000,
+    "seed": 7719
+  },
+  "datasets_per_scenario": 200,
+  "declaration_date": "2026-12-01",
+  "deterministic_checks": "Four mathematical margin-boundary constant-score cases use production directly and contain no random datasets. Any binary-floating comparison failure is retained; production unchanged.",
+  "generator": "NumPy PCG64; bounded additive zero-mean independent random effects. Shared block and nested effects identical across methods/policies. Method-block, independent method policy, policy-block and residual terms independent. CLASSICAL has one configuration and zero policy/policy-block effects. No clipping.",
+  "increments_above_margin": [
+    0.0,
+    0.03
+  ],
+  "limitations": [
+    "No empirical outcomes, policies, held-out banks or model calls are used. This cannot close empirical power/sample-size gates.",
+    "Two hundred independent datasets per variance scenario give coarse Monte Carlo precision (maximum standard error3.54percentage points; at nominal2.5percent,1.10points). Wilson bounds describe simulation uncertainty only.",
+    "All four margins and alternative shifts reuse each scenario dataset and its bootstrap weights; their rows are perfectly related translation checks, not additional Monte Carlo sample size.",
+    "The fixed bootstrap seed is the registered production seed; sensitivity across independent bootstrap RNG seeds is not estimated.",
+    "Each interval is marginal. No full H1/H2/H3/G1 conjunction power is inferred without a declared joint cross-hypothesis model; G2 is not simulated.",
+    "Bounded synthetic additive scenarios are chosen for sensitivity, not fitted estimates of project policy-seed/world variance.",
+    "The nominal97.5percent one-sided lower bound corresponds to2.5percent boundary-null support, not high power at the margin.",
+    "No automatic scenario selection, retuning, retries or additional datasets follow outcomes. Completed scenarios and all failures/unrun cases remain in the output."
+  ],
+  "margins": {
+    "G1": -0.02,
+    "H1": 0.05,
+    "H2": 0.02,
+    "H3": 0.03
+  },
+  "maximum_wall_seconds": 180,
+  "mc_precision": {
+    "bootstrap_weights_reused_as_registered_seed_fixed": true,
+    "datasets_per_unique_variance_scenario": 200,
+    "interval": "95% Wilson interval per binomial Monte Carlo rate; no simultaneous coverage claim",
+    "maximum_standard_error": 0.035355339059327376,
+    "standard_error_at_nominal_0_025": 0.011039701082909808,
+    "standard_error_at_nominal_0_95": 0.015411035007422441,
+    "translations_are_not_independent_mc_replicates": true
+  },
+  "method_policy_seeds": 5,
+  "nested_realizations": 2,
+  "paired_blocks": 60,
+  "scenarios": [
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.025,
+        "policy": 0.005,
+        "policy_block": 0.015,
+        "residual": 0.02,
+        "shared_block": 0.2,
+        "shared_nested": 0.08
+      },
+      "id": "paired_world_dominant",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561000
+    },
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.04,
+        "policy": 0.02,
+        "policy_block": 0.03,
+        "residual": 0.02,
+        "shared_block": 0.1,
+        "shared_nested": 0.04
+      },
+      "id": "low_policy_variance",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561001
+    },
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.04,
+        "policy": 0.08,
+        "policy_block": 0.03,
+        "residual": 0.02,
+        "shared_block": 0.1,
+        "shared_nested": 0.04
+      },
+      "id": "moderate_policy_variance",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561002
+    },
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.025,
+        "policy": 0.18,
+        "policy_block": 0.025,
+        "residual": 0.02,
+        "shared_block": 0.08,
+        "shared_nested": 0.03
+      },
+      "id": "high_policy_variance",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561003
+    },
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.03,
+        "policy": 0.04,
+        "policy_block": 0.14,
+        "residual": 0.04,
+        "shared_block": 0.08,
+        "shared_nested": 0.03
+      },
+      "id": "policy_block_dominant",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561004
+    },
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.03,
+        "policy": 0.14,
+        "policy_block": 0.03,
+        "residual": 0.025,
+        "shared_block": 0.08,
+        "shared_nested": 0.03
+      },
+      "id": "rare_high_policy",
+      "policy_distribution": "centered_bernoulli_p0.2",
+      "simulation_seed": 561005
+    },
+    {
+      "comparator_seeds": 1,
+      "halfwidths": {
+        "method_block": 0.04,
+        "policy": 0.08,
+        "policy_block": 0.04,
+        "residual": 0.03,
+        "shared_block": 0.12,
+        "shared_nested": 0.04
+      },
+      "id": "classical_singleton",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561006
+    },
+    {
+      "comparator_seeds": 5,
+      "halfwidths": {
+        "method_block": 0.0,
+        "policy": 0.18,
+        "policy_block": 0.0,
+        "residual": 0.0,
+        "shared_block": 0.0,
+        "shared_nested": 0.0
+      },
+      "id": "policy_only_uniform",
+      "policy_distribution": "uniform",
+      "simulation_seed": 561007
+    }
+  ],
+  "schema": 1,
+  "source_sha256": {
+    "analysis/calibrate_crossed_bootstrap.py": "c67103c31f290e419059ad78ae058b2af7cbe0605e3d46b470422bee0576b916",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
+    "src/gprme/statistics.py": "1b9c19daf89fba7074a1e05a0bcc166b70f19a7b4c7fc297c3e58ea39a6d6cc6"
+  },
+  "status": "prospectively_declared_synthetic_only"
+}
