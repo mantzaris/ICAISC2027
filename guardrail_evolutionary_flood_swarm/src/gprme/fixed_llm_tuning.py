@@ -14,6 +14,7 @@ from .engine import Engine
 from .inference_journal import CompletionJournal,JournaledBackend
 from .compressed_evidence import CompressedDurableRecords
 from .telemetry import GPUTelemetry
+from .request_evidence import reconcile_request_evidence
 
 
 def require(value,message):
@@ -185,11 +186,11 @@ class OrdinaryTuningRunner:
                 except BaseException as caught:
                     cleanup.append({'stage':'telemetry_stop','type':type(caught).__name__,'message':str(caught)});error=error or caught
                 allocation_end=time.monotonic()
-            physical=list(getattr(raw,'raw_records',[]));unknown=[r.get('request_id') for r in physical if r.get('server_request') and ('prompt_tokens' not in r or 'completion_tokens' not in r)]
+            physical=list(getattr(raw,'raw_records',[]));usage=reconcile_request_evidence(physical,list(getattr(raw,'lifecycle_records',[])));unknown=usage['unresolved_request_ids']
             costs={'gpu_seconds':summary['allocated_gpu_seconds'] if summary else (allocation_end-allocation_start if allocation_start is not None and allocation_end is not None else 0.),
-                   'requests':sum(bool(r.get('server_request')) for r in physical),'input_tokens':sum(r.get('prompt_tokens',0) for r in physical),'output_tokens':sum(r.get('completion_tokens',0) for r in physical),
+                   'requests':usage['requests'],'input_tokens':usage['input_tokens'],'output_tokens':usage['output_tokens'],
                    'cpu_seconds':time.process_time()-cpu,'wall_seconds':time.monotonic()-start}
-            if unknown and error is None:error=RuntimeError('unknown dispatched usage; requires inspection')
+            if not usage['complete'] and error is None:error=AssertionError('request WAL integrity mismatch') if usage['anomalies'] else RuntimeError('unknown dispatched usage; requires inspection')
             for sink in reversed(sinks):
                 try:sink.close()
                 except BaseException as caught:cleanup.append({'stage':'sink_close','type':type(caught).__name__,'message':str(caught)});error=error or caught
@@ -197,7 +198,7 @@ class OrdinaryTuningRunner:
                 try:journal.close()
                 except BaseException as caught:cleanup.append({'stage':'journal_close','type':type(caught).__name__,'message':str(caught)});error=error or caught
             settlement={'costs':costs,'telemetry':summary,'allocation_basis':'collector interval' if summary else 'exclusive measured request-stage wall interval; telemetry unavailable' if allocation_start is not None else 'no request-stage allocation began',
-                        'unknown_usage_request_ids':unknown,'cleanup_errors':cleanup,'error':None if error is None else {'type':type(error).__name__,'message':str(error)},
+                        'unknown_usage_request_ids':unknown,'request_evidence_reconciliation':usage,'cleanup_errors':cleanup,'error':None if error is None else {'type':type(error).__name__,'message':str(error)},
                         'no_model_calls':self.fixture,'cpu_energy_joules':None,'server_idle_and_setup_gpu_cost':'not included in per-episode interval; retain separate batch/server counters'}
             write_new(directory/'settlement.json',settlement)
         if metrics is not None:write_new(directory/'metrics.json',metrics)

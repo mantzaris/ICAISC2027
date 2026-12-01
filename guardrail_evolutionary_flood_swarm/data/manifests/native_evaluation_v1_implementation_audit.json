@@ -1,0 +1,101 @@
+{
+  "recorded_utc": "2026-12-01T14:48:30.272712+00:00",
+  "actual_model_calls": 0,
+  "actual_native_steps": 0,
+  "scientific_outcomes_produced": false,
+  "confirmatory": false,
+  "schema": 1,
+  "status": "implementation_reviewed_cpu_fixtures_passed_no_native_or_model_experiments",
+  "files_sha256": {
+    "src/gprme/native_evaluation.py": "1f1cff4e8a4961023910550d7dc6906fdb85dbf46cff0c4079b22617639e1020",
+    "src/gprme/request_evidence.py": "7ddb36282bd85e9c0e941342fccd831df29ed6fdb7de9106f6fe35eb6da2e174",
+    "scripts/run_native_fidelity.py": "19c80ee8e23fdbde3334dfce0e1ac92d57af62a46cde2c31d80c33b1f7b26ab6",
+    "configs/selected_native_fidelity_v1.json": "c24dd7c964fadc3e264bbb1b455a60e5f3bf714bd7082a56da456d95a2dddb30",
+    "tests/test_native_evaluation.py": "52a2782f9af4db20ff1e8b96aa7c710d46802bd625e70e88d1692631f119e7f3",
+    "docs/selected_native_fidelity_v1.md": "f231a6fca2c8b6fb8545310d37c0440eb76143b16d42b32ef757d4b1d81312dc"
+  },
+  "dependency_sha256": {
+    "src/gprme/fixed_llm_tuning.py": "937ba20c382a89a1c9fdfc54a4aa9c40eec69d81795b62cbd98f9264afb00cf8",
+    "src/gprme/jobs.py": "cbac60223c272d499a403972b10a2b677e748645b70a67104b0f7166212c91f0",
+    "src/gprme/protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+    "src/gprme/engine.py": "818cd958626c58f22f6c7ce27db7adb2acd89a2a258032d1fb9c22a097d0065a",
+    "src/gprme/world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af",
+    "src/gprme/serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+    "src/gprme/inference_journal.py": "68555996a8bdd5fde8bf695b4cc10f5f51bd61bc4b9160e2ed4369c14833d83f",
+    "src/gprme/compressed_evidence.py": "18db1d537b93425fbb43de8dbb99adae507787385e15585e4ff1b9cb6f97a56a",
+    "src/gprme/fidelity_vmas_v3.py": "f526312aae8809e14f9df5899654abbc09fbf59ce052ae6ab2846e56c36f9ac4",
+    "src/gprme/fidelity_gazebo_v3.py": "87bf7d77e131a7f2734dfba0ee64278c520674c0557fd16c5f6872666413db5a",
+    "scripts/gazebo_world_worker_v3.py": "676a6594f5d128c69e29b3316c332bc74239c78f086fba5de9acc6df897f8229",
+    "src/gprme/mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2"
+  },
+  "matrix": {
+    "generative_methods": [
+      "FULL",
+      "ORDINARY_QD"
+    ],
+    "first_registered_policy_seeds_each": 2,
+    "independent_worlds": 12,
+    "four_body_worlds": 6,
+    "eight_body_worlds": 6,
+    "native_engines": 2,
+    "generative_episodes": 96,
+    "original_request_estimate": 2304,
+    "current_request_ceiling": 6912,
+    "classical_comparator_episodes": 24,
+    "mappo_comparator_episodes": 48
+  },
+  "file_backed_current_source_tests": [
+    {
+      "path": "work/native_evaluation_fixture_tests_v6.log",
+      "sha256": "9e0011f926edf62811f3da9b0aa91c188d6c267727d2948303a4decc8d0b0baf",
+      "count": 17,
+      "seconds": 9.145,
+      "status": "passed",
+      "scope": "CPU World orchestration plus synthetic CPU actor;no native backend or actual model"
+    },
+    {
+      "path": "work/fixed_llm_wal_revision_v2/focused_tests.log",
+      "sha256": "7ec0ddb273a747306a5577b3b096aa7c0124bc208ee05dd50d8252ee6d626f6b",
+      "count": 20,
+      "seconds": 1.405,
+      "status": "passed",
+      "scope": "13fixedtuning+7JobStore;CPU fixtures;CUDA hidden"
+    }
+  ],
+  "independent_review": {
+    "agent": "dynamics",
+    "status": "cleared_after_four_fixes",
+    "transcript_only_tests": {
+      "count": 17,
+      "seconds": 8.706,
+      "separate_final_matrix_case_seconds": 0.046,
+      "scope": "before helper extraction; no retained file log claimed"
+    },
+    "reviewed_fixes": [
+      "full frozen protocol retained; global JobStore unchanged",
+      "exact installation/GPU pin",
+      "WAL unknown-work accounting and no success seal",
+      "native artifact discovery/hash failure preserves settlement",
+      "finite resource guards",
+      "explicit post-physics/pre-network/controller trace phase",
+      "MAPPO training/genome/counter/source and two-seed multiplicity"
+    ]
+  },
+  "global_jobstore_unchanged": true,
+  "launch_ready": false,
+  "full_fidelity_gate_passed": false,
+  "missing_or_unsupported": [
+    "full frozen protocol and genuine selected policy/comparator receipts",
+    "twelve explicit independent worlds and audited exclusion inventory",
+    "frozen native installed-file inventory/backend/installation identities",
+    "prospective resource allocation",
+    "Gazebo physical host/relay removal; full original suite is blocked",
+    "no native snapshots or probes; no USGS truth/native composition",
+    "independent comparative discrepancy/rank audit after any eventual actual matrix"
+  ],
+  "historical_failed_fixture_log": {
+    "path": "work/native_evaluation_fixture_tests_v1.log",
+    "sha256": "b6f5b840f6c73eeccf3f2bda5db18ef9c4fc29eb5cf50a824762bf92c09e7355",
+    "cause": "test-only exclusion filename collided with selection.json; hash check correctly failed; fixed separate paths, earlier log retained"
+  }
+}

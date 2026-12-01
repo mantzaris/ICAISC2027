@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-01T14:48:30.272712+00:00",
+  "actual_model_calls": 0,
+  "actual_native_steps": 0,
+  "scientific_outcomes_produced": false,
+  "confirmatory": false,
+  "schema": 2,
+  "status": "supplemental_unlaunched_tuning_accounting_correction_cpu_tests_passed",
+  "original_source_archive": "work/fixed_llm_wal_revision_v2/before/manifest.json",
+  "original_source_archive_sha256": "ad28894728754bcd812fb1552f825a89b32599369c66a4633e2c3e1a5995839a",
+  "original_tuning_source_sha256": "01508e19a40cb693a24773c886c85e707d4811c1b237b43dca785c22e409c7c6",
+  "source_sha256": {
+    "src/gprme/request_evidence.py": "7ddb36282bd85e9c0e941342fccd831df29ed6fdb7de9106f6fe35eb6da2e174",
+    "src/gprme/fixed_llm_tuning.py": "937ba20c382a89a1c9fdfc54a4aa9c40eec69d81795b62cbd98f9264afb00cf8",
+    "tests/test_fixed_llm_tuning.py": "20a1c0d2227859f6894610358dbb44a8ee6aa1596afc819b655bbe0a7bb5b19e",
+    "docs/fixed_llm_tuning_wal_revision_v2.md": "3597cff8ecd0b73264fa5e10cd386743c6ff6750ba5be16bdb01af6d6e0970d4"
+  },
+  "unchanged_historical_inputs": {
+    "configs/fixed_llm_tuning_v1.json": "2a6e0a78fe1a99919ab3972fadcf9e4fac638be92dafab066410988d89999fe2",
+    "configs/fixed_llm_tuning_allocated_v1.json": "0837f52eb673ccdeb88e85a7a66243dd7afcda09738d33339004d9fac6ecfdc8",
+    "data/manifests/fixed_llm_tuning_prepared_v1_audit.json": "fed903c751801e636bd219fd618b35e063c4b91b23e8f93d679cbdb486457cfa",
+    "data/manifests/fixed_llm_tuning_allocated_v1_preflight.json": "e697e8d9a76a441524244dfb28ffc60eee4746ec902e0b9d3af8d07a44c9b4c5",
+    "data/manifests/fixed_llm_tuning_resource_audit_v1.json": "b805fdb7ef88549de8bdafb06fafb907242734b34dee7c846e24035da5ddde2b"
+  },
+  "tests": {
+    "path": "work/fixed_llm_wal_revision_v2/focused_tests.log",
+    "sha256": "7ec0ddb273a747306a5577b3b096aa7c0124bc208ee05dd50d8252ee6d626f6b",
+    "count": 20,
+    "seconds": 1.405,
+    "status": "passed",
+    "scope": "13fixedtuning+7JobStore;CPU fixtures;CUDA hidden"
+  },
+  "helper_extracted_unchanged_from_reviewed_native_source": true,
+  "new_capture_required": true,
+  "automatic_retry": false,
+  "limits": [
+    "Unknown physical usage remains unresolved; conservative attempted-call counts are not verified HTTP completions.",
+    "No tuning run or selected fixed prompt exists.",
+    "Original prepared paper/config/resource receipts retained; source-map reconciliation belongs to the next manuscript review."
+  ]
+}

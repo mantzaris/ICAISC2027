@@ -77,6 +77,25 @@ class TuningTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):runner.run()
         spec=runner.specification(runner.rows[0]);self.assertEqual(runner.store._events(runner.store.root/spec.key)[-1]['event'],'infrastructure_failure')
         with self.assertRaisesRegex(RuntimeError,'inspection'):self.runner().run(resume_sealed=True)
+    def test_wal_without_raw_completion_or_tokens_blocks_success_and_retry(self):
+        for variant in ('missing_raw','missing_usage'):
+            class BrokenReceipt(FixtureBackend):
+                def close(self):
+                    for rid in ('synthetic-1','synthetic-2'):
+                        self.lifecycle_records.append({'event':'submitted','request_id':rid})
+                        self.lifecycle_records.append({'event':'dispatch_intent','request_id':rid})
+                    self.raw_records.append({'request_id':'synthetic-1','server_request':True,'prompt_tokens':10,'completion_tokens':2})
+                    if variant=='missing_usage':self.raw_records.append({'request_id':'synthetic-2','server_request':True,'completion_tokens':3})
+            runner=self.runner(root=self.root/variant,factory=lambda g,s:BrokenReceipt(lambda c:plan(c['time'],('wait',[]))))
+            with self.assertRaisesRegex(RuntimeError,'retained'):runner.run()
+            spec=runner.specification(runner.rows[0]);job=runner.store.root/spec.key;event=runner.store._events(job)[-1]
+            self.assertEqual(event['event'],'infrastructure_failure');self.assertEqual(event['costs']['requests'],2);self.assertEqual(event['costs']['input_tokens'],10)
+            self.assertFalse((job/'complete.json').exists());self.assertFalse((job/'result.json').exists())
+            settlement=json.loads(next((runner.root/'episodes'/spec.key).glob('*/settlement.json')).read_text())
+            self.assertEqual(settlement['unknown_usage_request_ids'],['synthetic-2']);self.assertFalse(settlement['request_evidence_reconciliation']['complete'])
+            with self.assertRaisesRegex(RuntimeError,'inspection'):runner.run(resume_sealed=True)
+            with self.assertRaisesRegex(RuntimeError,'explicit'):runner.store.begin(spec)
+
     def test_source_bundle_identity_blocks_resume(self):
         runner=self.runner(source_bundle_sha256='a'*64);runner.run()
         with self.assertRaisesRegex(ValueError,'configuration changed'):self.runner(source_bundle_sha256='b'*64).run(resume_sealed=True)

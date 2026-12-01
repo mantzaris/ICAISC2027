@@ -1,0 +1,75 @@
+{
+  "schema": "selected_native_fidelity_v1",
+  "status": "prospective_implementation_unselected_unlaunched",
+  "selection_manifest": null,
+  "world_manifest": null,
+  "native_environment_manifest": null,
+  "backend_identities": null,
+  "engines": [
+    "motor_bounded_vmas_v3",
+    "calibrated_gazebo_v3"
+  ],
+  "timing_mode": "measured_wall_clock",
+  "execution": {
+    "engine": "cpu_reference_v1",
+    "timing_mode": "measured_wall_clock",
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "concurrency": 2,
+    "context_tokens": 4096,
+    "runtime_prompt_cap": 3904,
+    "runtime_output_cap": 192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "enable_thinking": false,
+    "runtime_contract_revision": "private_plan_v4",
+    "common_drive_contract": "configs/common_drive_stop_v2.json",
+    "endpoint": "http://127.0.0.1:8000"
+  },
+  "snapshots": false,
+  "probes": false,
+  "automatic_retry": false,
+  "automatic_launch": false,
+  "request_allocation": null,
+  "gpu_admission_seconds": null,
+  "episode_reservation_seconds": 360.0,
+  "minimum_free_bytes": 21474836480,
+  "original_matrix": {
+    "llm_methods": [
+      "FULL",
+      "ORDINARY_QD"
+    ],
+    "registered_policy_seeds_per_method": 2,
+    "worlds": 12,
+    "four_body_worlds": 6,
+    "eight_body_worlds": 6,
+    "engines": 2,
+    "generative_episodes": 96,
+    "original_estimated_requests": 2304,
+    "current_maximum_requests": 6912,
+    "deterministic_comparator_episodes": 24,
+    "learned_comparator_episodes": 48,
+    "additional_realizations": false
+  },
+  "requirements": [
+    "Full require_frozen protocol required for selected native performance jobs; bind native design excluding only self protocol-file reference, exact row matrix, package source inventory and runner hash.",
+    "First two registered policy seeds, never performance-chosen diagnostic seeds.",
+    "Frozen development-selected genomes/comparator and selection receipts before native outcomes.",
+    "Explicit world geometry/tasks/faults and exclusion-bank provenance; no guessed seeds or implicit generator.",
+    "All twelve independent worlds; no silent removal of relay-removal case.",
+    "Current Gazebo physical host removal unsupported; original full suite therefore remains blocked.",
+    "Exact native installed-file inventory plus adapter/backend and captured worker contracts.",
+    "Actual measured-wall private-model transport, complete terminal drain, sealed-only resume; no native snapshots/probes.",
+    "Exact ready-installation manifest SHA and GPU UUID must be frozen in native design and match live attestation/collector."
+  ],
+  "plan_sources": {
+    "simulation_compute_plan.md": "24b284e4ec84f630466c8929d1f1820b683cdca174951b1617e8b7ee94c467e6",
+    "research_plan.md": "475255f82bf2909a4a2f4601c0ff1c8e28a95faeb022ad6a55c53bd7c9ca18ef",
+    "protocol_draft.json": "8f2ebe94778c47115949433300ae308328a16c399b2d579b34abff1b3df88584"
+  },
+  "frozen_protocol": null,
+  "installation": null,
+  "gpu_uuid": null
+}
