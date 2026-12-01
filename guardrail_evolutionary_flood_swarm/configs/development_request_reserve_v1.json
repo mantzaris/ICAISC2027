@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "prospective_development_request_allocations",
+  "declared_utc": "2026-12-01T13:57:06.722166+00:00",
+  "confirmatory": false,
+  "automatic_launch": false,
+  "authority": "User-authorized local completion of the original study; routine allocation within the existing provisional reserve. This does not authorize a scope reduction or change a scientific margin.",
+  "planning_envelope_requests": 650000,
+  "original_planned_subtotal_requests": 507936,
+  "original_reserve_requests": 142064,
+  "original_pilot_and_tuning_allowance_requests": 12000,
+  "prior_closed_development": {
+    "physical_model_calls": 5157,
+    "charged_to": "original_pilot_and_tuning_allowance",
+    "receipt_path": "data/manifests/closed_development_costs_through_v5.json",
+    "receipt_sha256": "026f62b7362de7bcd80a825ae5260c186470a9972065394e0f6916677c9f2fb5",
+    "failures_and_invalid_outputs_included": true,
+    "qualification_reuse_counted_once": true
+  },
+  "original_development_allowance_remaining_requests": 6843,
+  "allocations": [
+    {
+      "id": "descriptor_pilot_v1",
+      "status": "reserved_unlaunched",
+      "requests": 14592,
+      "derivation": "19 eligible proposals x (4 ordinary episodes + 4 recovery forks) x 96 maximal newly issued requests. Fork inheritance normally lowers the actual number; this is a conservative admission allocation.",
+      "eligibility_audit_path": "data/manifests/mutation_target_v5_independent_audit.json",
+      "eligibility_audit_sha256": "41a5ad6ea3fbef53b26626cb2131fa748fae2789656cb649ae4e00d77010fe06",
+      "eligible_indices": [
+        0,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23
+      ],
+      "prior_mutation_calls_reissued": false,
+      "automatic_retry_requests": 0
+    },
+    {
+      "id": "fixed_llm_tuning_v1",
+      "status": "reserved_unlaunched",
+      "requests": 13824,
+      "derivation": "6 declared fixed-genome configurations x 12 DEVELOPMENT_TUNING worlds x 2 paired generation seeds x 96 runtime requests. All144 episodes are required; no winner from a partial grid.",
+      "automatic_retry_requests": 0
+    }
+  ],
+  "total_newly_reserved_requests": 28416,
+  "unallocated_reserve_requests": 113648,
+  "accounting_rules": [
+    "Reservations are not measured work or evidence of spending. Exact physical dispatches, including failed calls, settle each allocation after closure.",
+    "Prior shared mutation and serving qualification costs remain in the earlier closed inventory; reusing their records never incurs another physical model charge.",
+    "Unused allocation remains reserved until an explicit closed-stage settlement; no automatic recycling or silent extension.",
+    "The original650000 envelope is provisional, not a measured guarantee that the full matrix fits. Earlier602\u2013794GPU-hour scenarios remain scenarios, not lower bounds or updated every-row forecasts.",
+    "This request ledger does not replace exact source/runtime/data declarations, measured GPU admission reservations, storage checks, or stage exclusivity.",
+    "Any infrastructure failure or unknown physical work blocks automatic continuation; it does not create free replacement calls.",
+    "Only the local RTX5000Ada UUID may serve either stage. No cloud or Quadro computation."
+  ]
+}
