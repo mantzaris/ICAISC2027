@@ -127,7 +127,10 @@ def _pending(agent):
         raise ValueError('failed pending inference requires immutable journal') from error
     if response.generated:
         raise ValueError('live pending inference requires immutable journal')
-    return {'kind': 'completed_fixture', 'response': encode(response)}
+    result={'kind':'completed_fixture','response':encode(response)}
+    for name in ('available_sim_time','logical_available_sim_time'):
+        if hasattr(future,name):result[name]=getattr(future,name)
+    return result
 
 
 @dataclass(frozen=True)
@@ -181,6 +184,7 @@ def capture(engine):
            'source_sha256': source_hashes(), 'genome_sha256': digest(engine.genome),
            'backend': {'name': engine.backend.name, 'generative': engine.backend.generative},
            'backend_contract':backend_contract(engine.backend),
+           'mechanism_contract':engine.mechanisms.spec.contract(),
            'world_backend_contract':(engine.world.backend_identity()
                if callable(getattr(engine.world,'backend_identity',None)) else None),
            'pending_rule': 'immutable dispatch reference; pinned backend causal or owner-observation inheritance clock; no resubmission',
@@ -190,7 +194,7 @@ def capture(engine):
     return EngineSnapshot(canonical(doc).encode())
 
 
-def restore(snapshot, backend, *, journal=None, expected_genome=None, context_token_counter=None, record_paths=None):
+def restore(snapshot, backend, *, journal=None, expected_genome=None, context_token_counter=None, record_paths=None, expected_mechanism=None):
     from .engine import Engine, Agent
     if not isinstance(snapshot, EngineSnapshot): raise TypeError('EngineSnapshot required')
     doc = snapshot.validate(); state = decode(doc['state'])
@@ -198,6 +202,13 @@ def restore(snapshot, backend, *, journal=None, expected_genome=None, context_to
         raise ValueError('snapshot backend contract mismatch')
     if doc['backend_contract']!=backend_contract(backend):
         raise ValueError('snapshot backend configuration mismatch')
+    from .mechanisms import MechanismSpec
+    restored_mechanism=state['engine']['mechanisms'].spec
+    if restored_mechanism.contract()!=doc['mechanism_contract']:
+        raise ValueError('snapshot mechanism contract mismatch')
+    if expected_mechanism is not None:
+        expected=expected_mechanism if isinstance(expected_mechanism,MechanismSpec) else MechanismSpec(**expected_mechanism)
+        if restored_mechanism!=expected:raise ValueError('restore requested a different mechanism')
     if state['backend_state'] is not None:
         if not callable(getattr(backend,'restore_state',None)):
             raise ValueError('stateful backend requires restore_state')
@@ -233,6 +244,8 @@ def restore(snapshot, backend, *, journal=None, expected_genome=None, context_to
                 agent.pending = backend.inherit(pending['reference'])
             elif pending['kind'] == 'completed_fixture':
                 agent.pending = Future(); agent.pending.set_result(decode(pending['response']))
+                for name in ('available_sim_time','logical_available_sim_time'):
+                    if name in pending:setattr(agent.pending,name,pending[name])
             else: raise ValueError('unknown pending inference codec')
         engine.agents[aid] = agent
     engine.ledger = Ledger.branch_from(state['ledger'], journal, snapshot.sha256)

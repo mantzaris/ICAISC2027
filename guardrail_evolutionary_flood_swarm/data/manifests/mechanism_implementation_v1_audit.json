@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "implemented_cpu_correctness_only_no_mechanism_experiments",
+  "utc": "2026-12-01T13:18:53.642546+00:00",
+  "mechanism_experiments_run": 0,
+  "model_calls": 0,
+  "selected_genome_chosen": false,
+  "source_and_document_sha256": {
+    "src/gprme/mechanisms.py": "6be4fb8ad9d1bf9fa62612d1a445ce5529fff94bcb05cc9f0c35fdc6de9808fd",
+    "src/gprme/deterministic_replacement.py": "f45af11845b04cc66474bf3e5e9856573e8ff0b91b05bd2ccd3ea0c21646c4c1",
+    "src/gprme/engine.py": "818cd958626c58f22f6c7ce27db7adb2acd89a2a258032d1fb9c22a097d0065a",
+    "src/gprme/snapshot.py": "b58491a53b54d4cccdea24689ee72f9e0379fe61b5b4523793c95b62be771744",
+    "tests/test_mechanisms.py": "69b1eb30d0271ce83127dc457b6be9c05eb478bc38e2d652701268ba2adcba25",
+    "tests/test_deterministic_replacement.py": "52787e9e6666c2bcf8f06a64b363258a75a84c5bc854e8d5565b3b80d753a57c",
+    "configs/mechanism_amendment_v1.json": "2cf79c9d09a020f6eb9355cba9dc454119ae5eb4d8f31e1dbe2f89ffd11268e6",
+    "docs/mechanism_intervention_design_v1.md": "9de2de4d2da66741f1d56769cb61f587157d29d7c30754b3791aaae3637eb443",
+    "docs/mechanism_contract_v1.md": "9867d018184f2d6760539a36f32f18bedb05cbd64cf5f395cb13db5550ed7d67",
+    "data/manifests/mechanism_design_review_v1.json": "78f7798b1c835e023a398ff31d4f920176e1d6ed8ab06d9d65e97b73d17af33c"
+  },
+  "tests": {
+    "count": 102,
+    "elapsed_seconds": 20.905,
+    "result": "passed",
+    "log": "work/mechanism_shared_regressions_release_v1.log",
+    "log_sha256": "bcfdbcd2592edddc27a19141002e62378b2ab16acd39b382c59c2a013a8fd7da",
+    "scope": "mechanisms, replacement, runtime review/policy, snapshots, timing/validation/panels, baselines, private reflections; synthetic fixtures only"
+  },
+  "retained_previous_test_attempts": [
+    "work/mechanism_tests_v1.log",
+    "work/deterministic_replacement_tests_v1.log",
+    "work/mechanism_focused_final_v1.log",
+    "work/mechanism_shared_regressions_v1.log",
+    "work/mechanism_shared_regressions_final_v1.log"
+  ],
+  "earlier_final_suite_failure": "one test regex expected backend contract instead of actual backend configuration mismatch; behavior correctly rejected different output counter; corrected assertion and retained failed log",
+  "independent_review": {
+    "reviewer": "dynamics agent",
+    "mode": "read-only",
+    "boundaries": "causal receipt epochs, authentic equal-byte/source shuffle, pre-credit replication guard, peer/gateway separation, nongenerative accounting reviewed",
+    "fixed_findings": [
+      "output-token counter contract pinned and mismatch regression",
+      "synthetic kernel metrics label",
+      "explicit deterministic timing scope metrics"
+    ],
+    "final_verification": "Both review fixes verified; seven replacement tests independently passed in0.027seconds; no remaining release blocker, correctness-only scope."
+  },
+  "historical_proposal": {
+    "annotated_path": "docs/mechanism_intervention_design_v1.md",
+    "original_path": "work/mechanism_initial_design_v1.md",
+    "original_sha256": "8dd8b7802744e0f28e81a3c66fbfa584c092c91584bf79c0f8900f0b71dc46d0",
+    "superseded_by": "docs/mechanism_contract_v1.md",
+    "rejected_scopes": [
+      "erasing live task queue",
+      "remote startup credit reservation in no-peer arms"
+    ]
+  },
+  "remaining_gates": [
+    "selected executable genomes and paired world/realization matrix",
+    "development selection of deterministic composer configuration",
+    "durable raw backend sink and source-bound runner integration",
+    "shuffle eligibility and altered-content coverage",
+    "measured timing gate and broader confirmatory protocol",
+    "additional compensation/replacement rows and actual cost forecasts"
+  ]
+}

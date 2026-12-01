@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "read_only_prospective_design_no_mechanism_experiments",
+  "utc": "2026-12-01T12:52:08.126916+00:00",
+  "runtime_source_changed": false,
+  "mechanism_experiments_run": 0,
+  "reviewed_sha256": {
+    "methodological_plan.md": "d56f595f7d5ec56c5beb92b885f7c49093ee1833b232756251d2bcd772d0f177",
+    "protocol_draft.json": "8f2ebe94778c47115949433300ae308328a16c399b2d579b34abff1b3df88584",
+    "src/gprme/baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+    "src/gprme/runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+    "src/gprme/engine.py": "01658dda0eaea32129e77e0e959ed8b2eba5c1cd98390619255e410543a198c5",
+    "src/gprme/network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+    "src/gprme/serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+    "src/gprme/timing.py": "cf7d2e984fd0adeefb9f2483ac560ab13fe6705bf627e119eb5c7af3fb8061b6",
+    "src/gprme/reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+    "docs/mechanism_intervention_design_v1.md": "8dd8b7802744e0f28e81a3c66fbfa584c092c91584bf79c0f8900f0b71dc46d0"
+  },
+  "decisions_required_before_freeze": [
+    "Operationalno-persistent-episodic-memory inbox/pin definition.",
+    "Peer-onlycommunication scope preservingfixedexternaltask/report interface.",
+    "Validwhole-recordequal-lengthpayloadselectionpermutation versus strictfixed-IDintegritycorruption; do not conflate estimands.",
+    "Explicitnon-generativetiming/cost channel; nevergenerativeflagspoofing.",
+    "Additionalradio-cost-retainedanddeterministicreplacementcompute-matrixrows."
+  ]
+}

@@ -17,6 +17,7 @@ from .serving import LocalPromptLimit
 from .ledger import Ledger, LedgerError
 from .network import Network
 from .world import keyed_rng
+from .mechanisms import MechanismSpec,MechanismState,InterventionInvalid,wire_bytes
 
 
 @dataclass
@@ -53,14 +54,18 @@ class Agent:
 
 
 class Engine:
-    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001,context_token_counter=None,timing_mode=None):
+    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001,context_token_counter=None,timing_mode=None,mechanism=None):
         mode=timing_mode or ('wall_clock' if wall_clock else 'reference')
-        virtual=mode in ('calibrated','zero_latency_diagnostic')
-        if mode not in ('wall_clock','reference','calibrated','zero_latency_diagnostic'):
+        diagnostic=mode in ('deterministic_actual_latency','deterministic_matched_latency')
+        virtual=diagnostic or mode in ('calibrated','zero_latency_diagnostic')
+        if mode not in ('wall_clock','reference','calibrated','zero_latency_diagnostic','deterministic_actual_latency','deterministic_matched_latency'):
             raise ValueError('unknown inference timing mode')
         if wall_clock!=(mode=='wall_clock'):
             raise ValueError('wall_clock flag differs from explicit timing mode')
-        if virtual and (not backend.generative or getattr(backend,'timing_mode',None)!=mode):
+        if diagnostic:
+            if backend.generative or getattr(backend,'diagnostic_timing_capability',None)!='deterministic_composition_v1':
+                raise ValueError('deterministic timing requires explicit non-generative capability')
+        if virtual and ((not backend.generative and not diagnostic) or getattr(backend,'timing_mode',None)!=mode):
             raise ValueError('virtual timing requires matching explicit backend adapter')
         if getattr(backend,'timing_mode',None) is not None and not virtual:
             raise ValueError('virtual backend cannot be silently used as wall/reference timing')
@@ -70,6 +75,13 @@ class Engine:
         if backend.generative and mode=='reference':
             raise ValueError('live inference requires wall-clock or explicit virtual timing mode')
         self.timing_mode=mode
+        spec=mechanism if isinstance(mechanism,MechanismSpec) else MechanismSpec(**(mechanism or {}))
+        self.mechanisms=MechanismState(spec)
+        if diagnostic and spec.arm!=mode:raise ValueError('deterministic timing must name its mechanism arm')
+        if spec.arm.startswith('deterministic_') and (not diagnostic or spec.arm!=mode):
+            raise ValueError('replacement arm requires matching non-generative timing adapter')
+        if spec.arm=='zero_modeled_latency' and mode!='zero_latency_diagnostic':
+            raise ValueError('zero-latency mechanism requires actual-model explicit zero clock')
         if not world.tasks or len({t.id for t in world.tasks}) != len(world.tasks):
             raise ValueError('episode requires nonempty uniquely identified tasks')
         if not math.isfinite(inference_energy_per_token) or inference_energy_per_token<0:
@@ -107,12 +119,15 @@ class Engine:
             self.ledger.reserve(op,h,aid); self.ledger.launch(op); self.ledger.acknowledge(op)
             self.agents[aid]=Agent(aid,h,op,role=self.genome["roles"][0])
         self.emit('initialize',bodies=len(self.hosts),agents=initial,credits=self.ledger.credits,
-                  backend=backend.name,engine=getattr(world,'native_engine','cpu_reference_v1'),wall_clock=wall_clock)
+                  backend=backend.name,engine=getattr(world,'native_engine','cpu_reference_v1'),wall_clock=wall_clock,
+                  mechanism=self.mechanisms.spec.contract(),mechanism_sha256=self.mechanisms.spec.sha256)
         if virtual:
             self.emit('virtual_clock_initialized',timing_mode=mode,
                       kernel_sha256=getattr(backend,'latency_kernel_sha256',None),
-                      scope='simulated inference availability; actual model work and wall cost retained',
-                      validation='independent 12-world calibrated-versus-wall validation required')
+                      scope=('simulated composition availability; actual local CPU work retained; no model calls' if diagnostic else
+                             'simulated inference availability; actual model work and wall cost retained'),
+                      validation=('non-generative diagnostic; matched kernel fit is not timing validation' if diagnostic else
+                                  'independent 12-world calibrated-versus-wall validation required'))
 
     def emit(self,kind,**values):
         self.events.append(copy.deepcopy({'time':self.now,'kind':kind,**values}))
@@ -125,7 +140,8 @@ class Engine:
         neighbors=[{'id':h,'position':list(pos)} for h,pos in sorted(positions.items())
                    if h!=agent.host and self.world.linked((b.x,b.y),pos,self.now)]
         # The same compiled private-store interface applies to every backend.
-        memory=self.runtime_policy.select(agent,(b.x,b.y),self.now)
+        retrieval_agent=self.mechanisms.retrieval_agent(agent)
+        memory=self.runtime_policy.select(retrieval_agent,(b.x,b.y),self.now)
         view={'time':self.now,'agent':{'id':agent.id,'role':agent.role,'parent':agent.parent},
               'host':{'id':b.id,'position':[b.x,b.y],'heading':b.heading,'energy':b.energy,
                       'requests_remaining':max(0,12-self.host_requests[b.id]),
@@ -134,7 +150,7 @@ class Engine:
               'neighbors':neighbors,**memory,
               # Shared receipt projection is explicit and bounded. Raw private
               # history is retained; this is not hidden tokenizer truncation.
-              'sent':[k for k,t in sorted(agent.sent.items(),key=lambda item:(-item[1],item[0]))
+              'sent':[k for k,t in sorted(retrieval_agent.sent.items(),key=lambda item:(-item[1],item[0]))
                       if 0<=self.now-t<5][:32]}
         view=__import__('json').loads(canonical(view))
         if apply_budget and self.context_token_counter is not None:
@@ -146,6 +162,10 @@ class Engine:
         return view
 
     def _receive(self,packet):
+        if self.mechanisms.suppress_receive(packet,self.hosts):
+            self.emit('mechanism_peer_delivery_suppressed',message=packet.message,sender=packet.sender,receiver=packet.receiver,
+                      original_wire=wire_bytes(packet.sender,packet.receiver,packet.payload).decode('utf-8'),cost_retained=True)
+            return
         payload=packet.payload; target=packet.receiver
         if payload['kind']=='spawn':
             # Remote launch pays the same one-second startup after its request
@@ -168,7 +188,8 @@ class Engine:
             for o in payload['observations']:
                 if self.observation_registry.get(o.id)!=o:
                     raise AssertionError('network altered trusted evidence')
-                for a in recipients: a.observations[o.id]=o
+                for a in recipients:
+                    a.observations[o.id]=o;self.mechanisms.note_observation(a,o)
                 if target in self.gateway_observations:
                     self.gateway_observations[target][o.id]=o
             if target in self.gateway_observations: self._score(target)
@@ -176,13 +197,23 @@ class Engine:
             for a in recipients:
                 t=payload['task']; a.tasks[t.id]=t
                 a.assertions.append({'type':'peer_assertion','sender':packet.sender,'time':self.now,'task':t.id,'content':'corroboration requested'})
+                self.mechanisms.note_assertion(a,a.assertions[-1])
 
-    def _queue(self,sender,receiver,payload,expiry):
+    def _queue(self,sender,receiver,payload,expiry,*,actor=None):
+        suppressed=self.mechanisms.suppress_send(sender,receiver,payload,self.hosts)
+        if suppressed is not None:
+            self.emit('mechanism_peer_send_suppressed',sender=sender,receiver=receiver,**suppressed)
+            return suppressed['message']
+        try:payload,alteration=self.mechanisms.shuffle(sender,receiver,payload,actor,self.observation_registry,self.hosts,now=self.now)
+        except InterventionInvalid as error:
+            self.emit('mechanism_shuffle',**error.record);raise
         # Network serialization needs primitive dictionaries for byte accounting,
         # while delivered dataclasses are immutable values. Convert only for size
         # using network's JSON default? Explicit wire record wrapper below.
-        return self.network.send(sender,receiver,payload,self.now,expiry,
-                                 priority=self.runtime_policy.message_priority(payload['kind']))
+        message=self.network.send(sender,receiver,payload,self.now,expiry,
+                                  priority=self.runtime_policy.message_priority(payload['kind']))
+        if alteration is not None:self.emit('mechanism_shuffle',message=message,**alteration)
+        return message
 
     def _score(self,gateway):
         for task in self.world.tasks:
@@ -217,6 +248,7 @@ class Engine:
                     tasks={t.id:t for t in payload['tasks']},role_since=self.now,parent=payload['parent'],
                     pending_triggers={'startup':self.now})
         self.agents[aid]=child
+        self.mechanisms.note_child(child)
         self.emit('child_started',agent=aid,host=host,parent=payload['parent'],operation=op)
         if host==payload['origin']:
             self.ledger.acknowledge(op); self.spawns.pop(op,None)
@@ -338,6 +370,7 @@ class Engine:
             oid='o'+digest([self.world.seed,sid,opportunity])[:16]
             o=Observation(oid,sid,a.host,self.now,b.x,b.y,value)
             self.observation_registry[oid]=o; a.observations[oid]=o
+            self.mechanisms.note_observation(a,o)
             if a.plan is not None and a.plan_generation>0:
                 a.plan_sample={'agent':a.id,'generation':a.plan_generation,'observation':oid}
             b.energy=max(0.,b.energy-.01)
@@ -355,9 +388,10 @@ class Engine:
             peer,*ids=args
             if peer not in self.positions() or any(i not in a.observations for i in ids): raise InvalidPlan('unavailable recipient/evidence')
             if not self.world.linked((b.x,b.y),self.positions()[peer],self.now): raise InvalidPlan('recipient not currently reachable')
-            mid=self._queue(a.host,peer,{'kind':'evidence','observations':[a.observations[i] for i in ids]},a.plan['expires'])
+            mid=self._queue(a.host,peer,{'kind':'evidence','observations':[a.observations[i] for i in ids]},a.plan['expires'],actor=a)
             if mid is None: raise InvalidPlan('radio queue full')
-            for i in ids: a.sent[f'{peer}:{i}']=self.now
+            for i in ids:
+                key=f'{peer}:{i}';a.sent[key]=self.now;self.mechanisms.note_sent(a,key)
             return True
         if op=='request':
             peer,tid=args
@@ -373,6 +407,10 @@ class Engine:
             self.emit('role_changed',agent=a.id,previous=old,role=a.role); return True
         if op=='spawn':
             host,role,*ids=args
+            if self.mechanisms.deny_spawn(a.host,host):
+                self.mechanisms.count('spawn_disabled')
+                self.emit('mechanism_spawn_disabled',agent=a.id,host=host,arm=self.mechanisms.spec.arm)
+                raise InvalidPlan('spawn disabled by prospective mechanism')
             if role not in (self.genome or {}).get('roles',['sampler','verifier','relay','analyst']): raise InvalidPlan('unknown child role')
             if host not in self.hosts or not self.hosts[host].alive or self.hosts[host].energy<=0 or any(i not in a.observations for i in ids): raise InvalidPlan('invalid child host/memory')
             if host!=a.host and not self.world.linked((b.x,b.y),self.positions()[host],self.now): raise InvalidPlan('remote host unavailable')
@@ -440,6 +478,7 @@ class Engine:
                 a.pending_context=copy.deepcopy(context)
                 a.last_context_signature=digest(context); a.ready=self.now+getattr(self.backend,'delay',0.)
                 self.emit('request_attempted',agent=a.id,request_id=rid,context_hash=digest(context),triggers=causes)
+                self.mechanisms.submitted(a)
                 try:
                     a.pending=self.backend.submit(context,rid)
                 except Exception as error:
@@ -466,7 +505,7 @@ class Engine:
             self.trajectory.append({'time':self.now,'bodies':{h:[b.x,b.y,b.heading,b.energy,b.alive] for h,b in self.hosts.items()},'credits':self.ledger.counts()})
 
     def _await_virtual_due(self,a):
-        if self.timing_mode not in ('calibrated','zero_latency_diagnostic') or a.pending is None:
+        if self.timing_mode not in ('calibrated','zero_latency_diagnostic','deterministic_actual_latency','deterministic_matched_latency') or a.pending is None:
             return
         due=getattr(a.pending,'logical_available_sim_time',None)
         if due is None:raise ValueError('virtual pending request lacks immutable due time')
@@ -643,6 +682,9 @@ class Engine:
                 else 'infrastructure_failed' if self.infrastructure_errors
                 else 'policy_failed' if self.policy_errors else 'completed')
         return {'status':status,
+                'mechanism':self.mechanisms.spec.contract(),'mechanism_sha256':self.mechanisms.spec.sha256,
+                'mechanism_counts':copy.deepcopy(self.mechanisms.counters),
+                'deterministic_composition_accounting':(self.backend.accounting() if getattr(self.backend,'diagnostic_timing_capability',None)=='deterministic_composition_v1' else None),
                 'evidence_class':('synthetic_timing_test_fixture' if getattr(self.backend,'timing_fixture',False) else
                                   'live_development' if self.backend.generative else 'non_generative_development'),
                 'engine':getattr(self.world,'native_engine','cpu_reference_v1'),'method':self.backend.name,'world_seed':self.world.seed,
@@ -671,7 +713,9 @@ class Engine:
                 'latency_kernel_fitted':getattr(self.backend,'latency_kernel_measured',False),
                 'timing_scope':('virtual availability model; actual query wall costs retained; independent validation pending'
                     if self.timing_mode=='calibrated' else 'zero generation delay diagnostic; actuation ticks retained'
-                    if self.timing_mode=='zero_latency_diagnostic' else 'measured wall availability'
+                    if self.timing_mode=='zero_latency_diagnostic' else 'measured local CPU composition duration mapped to simulated availability; no model work'
+                    if self.timing_mode=='deterministic_actual_latency' else 'imposed empirical virtual latency for non-generative composition; actual local CPU cost separate; validation pending'
+                    if self.timing_mode=='deterministic_matched_latency' else 'measured wall availability'
                     if self.wall_clock else 'non-generative reference timing'),
                 'inference_energy_normalized':self.inference_energy,
                 'inference_energy_per_token':self.inference_energy_per_token,

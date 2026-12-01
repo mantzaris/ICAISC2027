@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "prospective_scope_clarification_implementation_only_no_experiments",
+  "declared_utc": "2026-12-01T12:58:04.094442+00:00",
+  "approved_scopes": {
+    "no_memory": "no_episodic_retrieval: current task work queue and executor/raw provenance remain; only observations/peer assertions/receipts newly received or acquired since prior submission appear once; model reflections excluded to prevent historical compression loop",
+    "no_communication": "no_peer_coordination: fixed gateway task/report interface retained; host-host messages and remote startups disabled; local startup unchanged",
+    "compensation": "separate no_peer_coordination_cost_retained arm queues exact original peer frames and consumes radio service/energy but suppresses semantic receipt; remote startup rejected in both arms",
+    "shuffle": "evidence_content_shuffle: whole authentic sender-known equal-byte same-source records; selected IDs may change, each record provenance remains intact; coverage and no-ops reported; no free-text meaning claim",
+    "replacement": "generative=False; explicit diagnostic timing capability; production v4 proposal contract and caps; actual/equivalent accounting separated"
+  },
+  "memory_epoch": "actual submission attempt; retain raw stores and current plan/pending-context independently of retrieval",
+  "old_labels_reinterpreted": false,
+  "amendment_required_before_confirmatory_freeze": true,
+  "mechanism_experiments_authorized_by_config": false,
+  "additional_workload": {
+    "cost_retained_llm_episodes": 96,
+    "provisional_calls_at_32_per_episode": 3072,
+    "deterministic_replacement_episodes": 192
+  },
+  "constraints": [
+    "No selected-genome or mechanism study result is fabricated.",
+    "No source or physical observation is edited by shuffle.",
+    "No generative flag spoofing in replacement timing.",
+    "Snapshot identity includes mechanism spec and state."
+  ]
+}
