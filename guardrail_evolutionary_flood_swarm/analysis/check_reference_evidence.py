@@ -5,7 +5,35 @@ import hashlib
 import json
 import math
 import subprocess
-from gprme.world import development_world
+import argparse
+import importlib
+import importlib.util
+import sys
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output',type=Path,default=Path('guardrail_evolutionary_flood_swarm/data/manifests/reference_evidence_reaudit.json'))
+args=parser.parse_args()
+
+def recorded_world(project, commit, expected, names):
+    """Load the exact verified historical package without replacing current code."""
+    key=hashlib.sha256(json.dumps({n:expected[n] for n in names},sort_keys=True).encode()).hexdigest()[:16]
+    root=project/'work/historical_source'/key/'gprme'
+    root.mkdir(parents=True,exist_ok=True)
+    for name in names:
+        content=subprocess.check_output(['git','show',f'{commit}:guardrail_evolutionary_flood_swarm/src/gprme/{name}'])
+        assert hashlib.sha256(content).hexdigest()==expected[name]
+        destination=root/name
+        if destination.exists():
+            assert destination.read_bytes()==content, 'Retained historical source differs from matched Git bytes'
+        else:
+            with destination.open('xb') as stream: stream.write(content)
+    package='historical_gprme_'+key
+    if package not in sys.modules:
+        spec=importlib.util.spec_from_file_location(package,root/'__init__.py',submodule_search_locations=[str(root.resolve())])
+        module=importlib.util.module_from_spec(spec); sys.modules[package]=module; spec.loader.exec_module(module)
+    module=importlib.import_module(package+'.world')
+    assert hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()==expected['world.py']
+    return module.development_world
 
 project=Path('guardrail_evolutionary_flood_swarm')
 path=project/'data/manifests/reference_checks.json'
@@ -31,7 +59,7 @@ for row in report['rows']:
         if matches:
             matched_commit=candidate; break
     assert matched_commit is not None, 'No retained commit matches runtime source'
-    assert hashlib.sha256((project/'src/gprme/world.py').read_bytes()).hexdigest()==manifest['source_file_sha256']['world.py'], 'Use the recorded world generator for this audit'
+    development_world=recorded_world(project,matched_commit,manifest['source_file_sha256'],runtime_names)
     with gzip.open(raw/'events.jsonl.gz','rt') as stream: events=[json.loads(line) for line in stream]
     world=development_world(row['seed'],row['bodies'],row['regime'])
     tasks={t.id:t for t in world.tasks}
@@ -60,5 +88,7 @@ for row in report['rows']:
                    'runtime_matches_commit':matched_commit,'matched_runtime_files':runtime_names})
 result={'status':'passed','episodes':len(checks),'scope':'raw task/evidence arithmetic and runtime source provenance; no independent transport-path reconstruction',
         'source_report_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'checks':checks}
-(project/'data/manifests/reference_evidence_audit.json').write_text(json.dumps(result,indent=2)+'\n')
+result.update(reaudit_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), historical_generator_policy='Loaded exact hash-matched historical runtime package from retained Git; current source and original audit manifest unchanged.')
+args.output.parent.mkdir(parents=True,exist_ok=True)
+args.output.write_text(json.dumps(result,indent=2)+'\n')
 print('Verified raw completion arithmetic and source provenance for',len(checks),'development episodes')

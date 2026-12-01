@@ -1,0 +1,8 @@
+run_id,body_count,regime,status,issued_requests,model_requests,admitted_plans,plans_with_completed_primitive,valid_tasks,issued_tasks,weighted_completion,prompt_tokens,completion_tokens,physics_steps,complete_180s_physics,source_version,behavior_outcome,display_id
+episode-n8-healthy-seed100-attempt0,8,healthy,completed,96,96,0,0,0,16,0.0,65081,5355,1800,True,b3799e8494,no_primitive_completed,E8-0
+episode-n8-healthy-seed100-attempt1,8,healthy,completed,42,42,6,6,0,16,0.0,35109,3395,1800,True,46eb5fd985,generated_primitives_completed,E8-1
+episode-n8-healthy-seed100-attempt2,8,healthy,completed,91,91,20,20,0,16,0.0,89992,11542,1800,True,ecd38bb68c,generated_primitives_completed,E8-2
+episode-n8-healthy-seed100-attempt3,8,healthy,completed,96,96,22,22,0,16,0.0,97179,10304,1800,True,7fdbddaee0,generated_primitives_completed,E8-3
+episode-n8-healthy-seed100-attempt4,8,healthy,completed,96,96,38,36,0,16,0.0,109880,10454,1800,True,ccbf32867d,generated_primitives_completed,E8-4
+episode-n16-mixed-seed101-attempt0,16,mixed,completed,126,126,17,17,0,16,0.0,126531,11951,1800,True,7fdbddaee0,generated_primitives_completed,E16-0
+episode-n24-mixed-seed102-attempt0,24,mixed,completed,140,140,15,15,0,16,0.0,147160,12388,1800,True,7fdbddaee0,generated_primitives_completed,E24-0

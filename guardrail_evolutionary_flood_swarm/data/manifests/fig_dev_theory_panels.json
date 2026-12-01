@@ -1,0 +1,456 @@
+{
+  "counterexample": [
+    {
+      "action": "credit0:reserve",
+      "state": [
+        [
+          "P",
+          0,
+          false
+        ]
+      ]
+    },
+    {
+      "action": "credit0:launch_intent",
+      "state": [
+        [
+          "P",
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "action": "credit0:timeout",
+      "state": [
+        [
+          "F",
+          -1,
+          true
+        ]
+      ]
+    }
+  ],
+  "credit_states": [
+    {
+      "complete_reachable_state_space": true,
+      "counterexample": [],
+      "credits": 1,
+      "hosts": 2,
+      "states": 11,
+      "transitions": {
+        "acknowledge": 6,
+        "acknowledged_termination": 6,
+        "duplicate_launch": 6,
+        "duplicate_transfer": 2,
+        "fenced_release": 10,
+        "launch_intent": 2,
+        "lost_ack": 10,
+        "reserve": 2,
+        "restart": 10,
+        "timeout": 10,
+        "transfer": 2
+      },
+      "violations": 0
+    },
+    {
+      "complete_reachable_state_space": true,
+      "counterexample": [],
+      "credits": 2,
+      "hosts": 2,
+      "states": 121,
+      "transitions": {
+        "acknowledge": 132,
+        "acknowledged_termination": 132,
+        "duplicate_launch": 132,
+        "duplicate_transfer": 44,
+        "fenced_release": 220,
+        "launch_intent": 44,
+        "lost_ack": 220,
+        "reserve": 44,
+        "restart": 220,
+        "timeout": 220,
+        "transfer": 44
+      },
+      "violations": 0
+    },
+    {
+      "complete_reachable_state_space": true,
+      "counterexample": [],
+      "credits": 3,
+      "hosts": 2,
+      "states": 1331,
+      "transitions": {
+        "acknowledge": 2178,
+        "acknowledged_termination": 2178,
+        "duplicate_launch": 2178,
+        "duplicate_transfer": 726,
+        "fenced_release": 3630,
+        "launch_intent": 726,
+        "lost_ack": 3630,
+        "reserve": 726,
+        "restart": 3630,
+        "timeout": 3630,
+        "transfer": 726
+      },
+      "violations": 0
+    },
+    {
+      "complete_reachable_state_space": true,
+      "counterexample": [],
+      "credits": 4,
+      "hosts": 2,
+      "states": 14641,
+      "transitions": {
+        "acknowledge": 31944,
+        "acknowledged_termination": 31944,
+        "duplicate_launch": 31944,
+        "duplicate_transfer": 10648,
+        "fenced_release": 53240,
+        "launch_intent": 10648,
+        "lost_ack": 53240,
+        "reserve": 10648,
+        "restart": 53240,
+        "timeout": 53240,
+        "transfer": 10648
+      },
+      "violations": 0
+    }
+  ],
+  "larger_bounds": [
+    {
+      "contact_count": 2291,
+      "input_sha256": "7488ecea07dfb204d03bde33706d9a0175306ee8da2714b85b5a7cfd00ec7edc",
+      "layout": 0,
+      "physical_sensors": 8,
+      "realization": 0,
+      "regime": "healthy",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 2242,
+      "input_sha256": "c2af5529ad244066e2837b24d0490a988eb24bc436474f3adc2d863087bd29b9",
+      "layout": 0,
+      "physical_sensors": 8,
+      "realization": 1,
+      "regime": "healthy",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 9191,
+      "input_sha256": "2a74605216e228bdad74de34c63419b1fe1f270d209e46e1bcf93bd34c472942",
+      "layout": 1,
+      "physical_sensors": 16,
+      "realization": 0,
+      "regime": "healthy",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 9242,
+      "input_sha256": "a38c8a2ea9b551c2d2faa677d6a1bd674100950f92e99bbb407170c7269917d0",
+      "layout": 1,
+      "physical_sensors": 16,
+      "realization": 1,
+      "regime": "healthy",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 16740,
+      "input_sha256": "3c7e5b4b912dbe385da38a30b2652ded6269c467d223b32d60eb8495333011e7",
+      "layout": 2,
+      "physical_sensors": 24,
+      "realization": 0,
+      "regime": "healthy",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 16687,
+      "input_sha256": "2cd3b52a04a6bd929e23e602bce881c2d1f16a3f87bd93656436233dd31f8aac",
+      "layout": 2,
+      "physical_sensors": 24,
+      "realization": 1,
+      "regime": "healthy",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 2190,
+      "input_sha256": "f31026812ef9e3fa198c7ef3339764b93c34331dba941c8022736dc52c13cdb0",
+      "layout": 3,
+      "physical_sensors": 8,
+      "realization": 0,
+      "regime": "early_reconnection",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 2182,
+      "input_sha256": "c837998b6073d764f72f5441ebac6bbecb0185c8c5946905c57cea143e8855ff",
+      "layout": 3,
+      "physical_sensors": 8,
+      "realization": 1,
+      "regime": "early_reconnection",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 8757,
+      "input_sha256": "236f4f55d7f7b3127f3758c64c85b430fad10a8bf9adaa3bc5ad758fd3d113d6",
+      "layout": 4,
+      "physical_sensors": 16,
+      "realization": 0,
+      "regime": "early_reconnection",
+      "upper_bound": 1.0
+    },
+    {
+      "contact_count": 8769,
+      "input_sha256": "cb34e34e22ea5ad0e0b954712affd8d01739bb51b6a82eee1269b1fc53c260e0",
+      "layout": 4,
+      "physical_sensors": 16,
+      "realization": 1,
+      "regime": "early_reconnection",
+      "upper_bound": 1.0
+    },
+    {
+      "contact_count": 15894,
+      "input_sha256": "30d5453be311e7961bd09dadb077b65e1cf2e942f4fbadff95a6e342b5226871",
+      "layout": 5,
+      "physical_sensors": 24,
+      "realization": 0,
+      "regime": "early_reconnection",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 15907,
+      "input_sha256": "a29f77d39a3b96582933992412b241fc98e990e4ff52a877352dcfca17668f4e",
+      "layout": 5,
+      "physical_sensors": 24,
+      "realization": 1,
+      "regime": "early_reconnection",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 2008,
+      "input_sha256": "908f340d4ddb6cd9ce43ce0d691cdb42fb47bd30f0be98145585270859cbf2b1",
+      "layout": 6,
+      "physical_sensors": 8,
+      "realization": 0,
+      "regime": "late_reconnection",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 1994,
+      "input_sha256": "5a2c7df98f97d12a7b72d3fc86098fda1caa3c708bf7af1a63b2983f1721e4a4",
+      "layout": 6,
+      "physical_sensors": 8,
+      "realization": 1,
+      "regime": "late_reconnection",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 7870,
+      "input_sha256": "5486a431c0807bc13ef54d579a5d588873e21c7ad7a9c3a8f29e992262c74ff3",
+      "layout": 7,
+      "physical_sensors": 16,
+      "realization": 0,
+      "regime": "late_reconnection",
+      "upper_bound": 1.0
+    },
+    {
+      "contact_count": 7887,
+      "input_sha256": "be507ac0cae6c1b1fded7ee9b4076a747baebc0fd655353e39f798bfd95b5b6d",
+      "layout": 7,
+      "physical_sensors": 16,
+      "realization": 1,
+      "regime": "late_reconnection",
+      "upper_bound": 1.0
+    },
+    {
+      "contact_count": 14680,
+      "input_sha256": "5aed8bb628164feb7fb439d68b35f52bab361a7d626def6421a8e24f1ec4f870",
+      "layout": 8,
+      "physical_sensors": 24,
+      "realization": 0,
+      "regime": "late_reconnection",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 14646,
+      "input_sha256": "627ef58c3ee7f17fb84f3b908d23257e3c9d11800b7df54373ce992b64164c6c",
+      "layout": 8,
+      "physical_sensors": 24,
+      "realization": 1,
+      "regime": "late_reconnection",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 1982,
+      "input_sha256": "57184cb4336699e5b8a5eef50854fc285fb1d71faa6e4d400386ec063ee53ca0",
+      "layout": 9,
+      "physical_sensors": 8,
+      "realization": 0,
+      "regime": "permanent_cut",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 1980,
+      "input_sha256": "858be6f476f9de3b5800d1cfce03492f0d45a7f94c4437e1adc3ae505748b8e6",
+      "layout": 9,
+      "physical_sensors": 8,
+      "realization": 1,
+      "regime": "permanent_cut",
+      "upper_bound": 0.25
+    },
+    {
+      "contact_count": 7815,
+      "input_sha256": "2dcbbbc3cabc1a787ad3ec0cf9aa7f3323de3de494a13d1ea437d003b8b2dbba",
+      "layout": 10,
+      "physical_sensors": 16,
+      "realization": 0,
+      "regime": "permanent_cut",
+      "upper_bound": 1.0
+    },
+    {
+      "contact_count": 7789,
+      "input_sha256": "9556acaccd9ca6dff24ef1386f6b475595a2240f92ce1647faaf54bf6f12831b",
+      "layout": 10,
+      "physical_sensors": 16,
+      "realization": 1,
+      "regime": "permanent_cut",
+      "upper_bound": 1.0
+    },
+    {
+      "contact_count": 14145,
+      "input_sha256": "5aaadae0718ff503ffdbc8eee6b209f0235b0d940f8982dfe46689ed399b31b0",
+      "layout": 11,
+      "physical_sensors": 24,
+      "realization": 0,
+      "regime": "permanent_cut",
+      "upper_bound": 0.625
+    },
+    {
+      "contact_count": 14173,
+      "input_sha256": "b1cee637778809cafdc39fe0f67052658affe6a6a7f009a6c39062a2089d35ee",
+      "layout": 11,
+      "physical_sensors": 24,
+      "realization": 1,
+      "regime": "permanent_cut",
+      "upper_bound": 0.625
+    }
+  ],
+  "tiny_cases": [
+    {
+      "case": "permanent_cut",
+      "index": 1,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [],
+      "required_sources": 2
+    },
+    {
+      "case": "early_reconnection",
+      "index": 2,
+      "oracle_matches": true,
+      "possible": true,
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2
+    },
+    {
+      "case": "wrong_temporal_order",
+      "index": 3,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [
+        "s1"
+      ],
+      "required_sources": 2
+    },
+    {
+      "case": "one_source_only",
+      "index": 4,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [
+        "s0"
+      ],
+      "required_sources": 2
+    },
+    {
+      "case": "bandwidth_relaxed",
+      "index": 5,
+      "oracle_matches": true,
+      "possible": true,
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2
+    },
+    {
+      "case": "deadline_inclusive",
+      "index": 6,
+      "oracle_matches": true,
+      "possible": true,
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2
+    },
+    {
+      "case": "late_arrival",
+      "index": 7,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [],
+      "required_sources": 2
+    },
+    {
+      "case": "duplicate_sensor",
+      "index": 8,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [
+        "s0"
+      ],
+      "required_sources": 2
+    },
+    {
+      "case": "before_release",
+      "index": 9,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [],
+      "required_sources": 1
+    },
+    {
+      "case": "invalid_measurement",
+      "index": 10,
+      "oracle_matches": true,
+      "possible": false,
+      "reachable_sensors": [],
+      "required_sources": 1
+    },
+    {
+      "case": "freshness_optimistic",
+      "index": 11,
+      "oracle_matches": true,
+      "possible": true,
+      "reachable_sensors": [
+        "s0"
+      ],
+      "required_sources": 1
+    },
+    {
+      "case": "cycle_and_ties",
+      "index": 12,
+      "oracle_matches": true,
+      "possible": true,
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2
+    }
+  ]
+}

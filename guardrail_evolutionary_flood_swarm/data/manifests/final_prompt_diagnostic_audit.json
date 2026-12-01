@@ -1,0 +1,551 @@
+{
+  "after": {
+    "admitted_plans": 38,
+    "end_to_end_seconds": {
+      "max": 16.922925554001267,
+      "min": 2.974598888999026,
+      "n": 96,
+      "p50": 14.894017401000383,
+      "p95_type7": 16.32589241400001
+    },
+    "episode": "work/local_pilot/episode-n8-healthy-seed100-attempt4",
+    "evidence_sha256": {
+      "completions.jsonl.gz": "fe167dafbe6ef0c062953602270adbd6f7051ba2178c75a8b2abdf046be660bd",
+      "completions.stream.jsonl": "e5788cd8d85e891b091e75056cb586395611a28662a884cb05fdf6cbd7bd1194",
+      "credits.jsonl": "8d9eaa485617c89d19c014bcc5815c7d17ce98d0c25e4c3d2d38720a927a2819",
+      "events.jsonl.gz": "f67cc38ebaaa4ac1fe35f17c4983c49b97650d33284b3a75234d0a99e2f582b4",
+      "events.stream.jsonl": "3472a110ae34ed4433374aad86d734760f93f6749980b6b642ecf2c98636e24c",
+      "genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "installation.json": "dbb2492efd7f4721697467c7ae9a5203fa88267cb9cf668ef622292606fffd09",
+      "installation_verification.json": "c2eeb8e5fe35bfb703a0cf124b6f70d246faa8fa2944f30cafd24598b8001123",
+      "manifest.json": "ce79292b740df1af2b1c038719d8ee33cfe41095c4c9f8a0d48b0790d39e9604",
+      "metrics.json": "f67831ddfd067724f266258ef63987bf0c8114798cae9de175d5603fd40c66fc",
+      "model_lifecycle.stream.jsonl": "44fa5b1264082cc59b3d7dd364d4a379765ee3324fb0530decf5346efef2f161",
+      "model_raw.jsonl.gz": "22e0ec11d50b4abd598b06aeba31a140dff1415922a5d8155c640676439b8680",
+      "model_raw.stream.jsonl": "fb84eac976aff3f424eacb52671d3e0ded839da9db7a4676cbde7d8f4975e4af",
+      "network.jsonl.gz": "d186976e1b881298ad8d2ead9346449b09beb4bbe5d9911f44bf8307ddb5a294",
+      "network.stream.jsonl": "a885387a6948a0957216d3c293c1d0f759410e3e4045d6d30c6be7e0164b3b58",
+      "telemetry.json": "54247b06396d837336a4d673b831612516ab504301ac1fb3ad90f8a1897ca19c",
+      "telemetry.stream.jsonl": "4ba407cf0c0ce00d1314dd36df9bfd927dc874813aba2345aeee2147e32d9154",
+      "trajectories.jsonl.gz": "413c19c3bc44c392959522362fc0d4c642dbb7e42137b0f197cb1bb9157cc614",
+      "trajectories.stream.jsonl": "a0f1a1174a65613061a075857bd0db05a91bd32036142d9a95625d5b0a8854db"
+    },
+    "executed_primitives": {
+      "move": 28,
+      "request": 16,
+      "sample": 36,
+      "transmit": 28,
+      "wait": 9
+    },
+    "generated_primitives": {
+      "move": 87,
+      "request": 78,
+      "sample": 96,
+      "transmit": 99,
+      "wait": 24
+    },
+    "generation_settings": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 192,
+      "model": "Qwen/Qwen3-8B",
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "guidance_example": [
+      {
+        "context_time": 0.1,
+        "expires": 18.1,
+        "maximum": 90.1,
+        "minimum": 10.1,
+        "request_body_sha256": "6c5eb7a1fb9e8287e058a04856966ed017aadaab3f311f84eae172214ff58346",
+        "request_id": "r-1"
+      }
+    ],
+    "host_worker_queue_seconds": {
+      "max": 13.185770030999265,
+      "min": 0.0019597499995143153,
+      "n": 96,
+      "p50": 11.148154147500463,
+      "p95_type7": 12.431289447499694
+    },
+    "installation_sha256": "dbb2492efd7f4721697467c7ae9a5203fa88267cb9cf668ef622292606fffd09",
+    "issued_tasks": 16,
+    "late_plan_rate": 0.6041666666666666,
+    "late_plans": 58,
+    "maximum_prompt_tokens": 1831,
+    "output_tokens": 10454,
+    "outside_30_to_90_guidance": 74,
+    "physics_steps": 1800,
+    "plan_rejection_reasons": {
+      "late plan": 58,
+      "plan expired during execution": 3,
+      "unknown task/peer": 11
+    },
+    "position_measurement": {
+      "first_sample_seconds": 1.0,
+      "interval_seconds": 1,
+      "last_sample_seconds": 180.0,
+      "net_displacement_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 0.9500000000000194,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 0.0,
+        "h6": 0.0,
+        "h7": 0.0
+      },
+      "path_scope": "1 Hz chord sum is a lower bound on path length, not exact tick-integrated travel.",
+      "sampled_path_chord_sum_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 3.6500000000000044,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 0.0,
+        "h6": 0.0,
+        "h7": 0.0
+      }
+    },
+    "prompt_tokens": 109880,
+    "request_primitives": 78,
+    "requests_by_host": {
+      "h0": {
+        "budget_exhausted_at_last_submission": 150.8,
+        "count": 12,
+        "first_budget_suppression": 165.3
+      },
+      "h1": {
+        "budget_exhausted_at_last_submission": 153.5,
+        "count": 12,
+        "first_budget_suppression": 169.0
+      },
+      "h2": {
+        "budget_exhausted_at_last_submission": 154.7,
+        "count": 12,
+        "first_budget_suppression": 175.2
+      },
+      "h3": {
+        "budget_exhausted_at_last_submission": 157.1,
+        "count": 12,
+        "first_budget_suppression": 172.7
+      },
+      "h4": {
+        "budget_exhausted_at_last_submission": 158.0,
+        "count": 12,
+        "first_budget_suppression": 172.4
+      },
+      "h5": {
+        "budget_exhausted_at_last_submission": 160.9,
+        "count": 12,
+        "first_budget_suppression": 176.6
+      },
+      "h6": {
+        "budget_exhausted_at_last_submission": 165.5,
+        "count": 12,
+        "first_budget_suppression": 179.8
+      },
+      "h7": {
+        "budget_exhausted_at_last_submission": 161.8,
+        "count": 12,
+        "first_budget_suppression": 176.6
+      }
+    },
+    "requests_pending_at_horizon": 0,
+    "schema_counterexamples": [],
+    "schema_numeric_bounds_violations": 0,
+    "settled_http_responses": 96,
+    "source_commit": "2d050b2011c759b8f8dbd97ff884d285c774216f",
+    "taskless_contexts": 49,
+    "taskless_step_patterns": {
+      "move,sample,request,transmit": 1,
+      "move,sample,transmit,request": 12,
+      "move,sample,transmit,wait": 9,
+      "sample,request,transmit,move": 16,
+      "sample,request,transmit,wait": 8,
+      "sample,transmit,move,request": 2,
+      "sample,transmit,request,transmit": 1
+    },
+    "taskless_wait_only": 0,
+    "taskless_with_request": 40,
+    "trusted_sample_bindings": 36,
+    "unfinished_requests": 0,
+    "unknown_task_reference_rate": 0.6025641025641025,
+    "unknown_task_request_primitives": 47,
+    "valid_tasks": 0,
+    "validated_same_plan_handle_resolutions": 7,
+    "validity_seconds": {
+      "max": 90.0,
+      "min": 10.0,
+      "n": 96,
+      "p50": 13.0,
+      "p95_type7": 54.0
+    },
+    "weighted_denominator": 28,
+    "weighted_numerator": 0,
+    "worker_seconds": {
+      "max": 5.81252290500197,
+      "min": 2.800895087999379,
+      "n": 96,
+      "p50": 3.679969684499156,
+      "p95_type7": 4.564573145998111
+    }
+  },
+  "before": {
+    "admitted_plans": 22,
+    "end_to_end_seconds": {
+      "max": 16.65563205899889,
+      "min": 2.8833848249996663,
+      "n": 96,
+      "p50": 14.735471920499549,
+      "p95_type7": 15.651100175249667
+    },
+    "episode": "work/local_pilot/episode-n8-healthy-seed100-attempt3",
+    "evidence_sha256": {
+      "completions.jsonl.gz": "ee6130c99449d67c5fcd1e52b758407dafe53ccf0241eddf57438ffd03e55b4d",
+      "completions.stream.jsonl": "53142d6670483af9ac4f05867af07be93c1a8a8fc877b57e8a5c250012e8f9d6",
+      "credits.jsonl": "8d9eaa485617c89d19c014bcc5815c7d17ce98d0c25e4c3d2d38720a927a2819",
+      "events.jsonl.gz": "533f072f5d8ba4fa003ea3af438277a4cc5acf7776f25bdec8c4cb345b924722",
+      "events.stream.jsonl": "115b53b6181ca9de9dbde1f9d5ecfe4b9871bcc273c6463f865105ba456a0a6d",
+      "genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "installation.json": "dbb2492efd7f4721697467c7ae9a5203fa88267cb9cf668ef622292606fffd09",
+      "installation_verification.json": "1061bcfa3962f87beabac77b28a1ca17d4b42021db023b83649678b047c4ef12",
+      "manifest.json": "55aba2fd16127e56998c456864f11e801de085e8378005436169d2e0f906572d",
+      "metrics.json": "7d34c313de3092920c3a715b409d50b7f1f711a721802cf20e06b8cda995daa5",
+      "model_lifecycle.stream.jsonl": "9b816ea4adf1e051181797c41a3edfc8a4f09fa9667aaa6a67c080fc9bca4d88",
+      "model_raw.jsonl.gz": "0d75161822c942c06ff56eab6aa3329916b31ce77cabbc558f23e31bc1970b15",
+      "model_raw.stream.jsonl": "c4e763f2647725b5f214314122f362d77df7329b60b90bb483c7d6062b745b6d",
+      "network.jsonl.gz": "7543a70f62e02430bf65de40b2315470d0e8562271a4a82ed555a089807dffb9",
+      "network.stream.jsonl": "e526e0628f71d30d9a11bb33a9cdb3010826e0add01f3be56f5888cde6b25622",
+      "telemetry.json": "86d6e512c76a94069bfd22a163f9ab7144678bde1aceb8735a995897b97cdd8b",
+      "telemetry.stream.jsonl": "46c1b4884944a6af56adaf6b0d5b171f636d811f9c78e87553216379994bf10c",
+      "trajectories.jsonl.gz": "3aa6ba5e800694df7a21b84e7d4a98939dfc3e92a615074352101d4f9686abdf",
+      "trajectories.stream.jsonl": "03a932ce327d84094c77e896eba6ba1187525f9d3709e430b4fdc95efdee26d0"
+    },
+    "executed_primitives": {
+      "move": 5,
+      "request": 5,
+      "sample": 22,
+      "transmit": 5,
+      "wait": 2
+    },
+    "generated_primitives": {
+      "move": 66,
+      "request": 94,
+      "sample": 96,
+      "transmit": 94,
+      "wait": 28
+    },
+    "generation_settings": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 192,
+      "model": "Qwen/Qwen3-8B",
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "guidance_example": [
+      {
+        "context_time": 0.1,
+        "expires": 15.1,
+        "maximum": 90.1,
+        "minimum": 10.1,
+        "request_body_sha256": "4596501d58261d1346bdbe4b0123aaa10455030025df18270960e1d19168989c",
+        "request_id": "r-1"
+      }
+    ],
+    "host_worker_queue_seconds": {
+      "max": 12.960081991997868,
+      "min": 0.002724482001212891,
+      "n": 96,
+      "p50": 10.974081434000254,
+      "p95_type7": 12.104689149997284
+    },
+    "installation_sha256": "dbb2492efd7f4721697467c7ae9a5203fa88267cb9cf668ef622292606fffd09",
+    "issued_tasks": 16,
+    "late_plan_rate": 0.7708333333333334,
+    "late_plans": 74,
+    "maximum_prompt_tokens": 1484,
+    "output_tokens": 10304,
+    "outside_30_to_90_guidance": 88,
+    "physics_steps": 1800,
+    "plan_rejection_reasons": {
+      "late plan": 74,
+      "plan expired during execution": 1,
+      "unknown task/peer": 16
+    },
+    "position_measurement": {
+      "first_sample_seconds": 1.0,
+      "interval_seconds": 1,
+      "last_sample_seconds": 180.0,
+      "net_displacement_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 3.990000000000002,
+        "h6": 0.0,
+        "h7": 0.0
+      },
+      "path_scope": "1 Hz chord sum is a lower bound on path length, not exact tick-integrated travel.",
+      "sampled_path_chord_sum_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 3.990000000000002,
+        "h6": 0.0,
+        "h7": 0.0
+      }
+    },
+    "prompt_tokens": 97179,
+    "request_primitives": 94,
+    "requests_by_host": {
+      "h0": {
+        "budget_exhausted_at_last_submission": 147.0,
+        "count": 12,
+        "first_budget_suppression": 161.7
+      },
+      "h1": {
+        "budget_exhausted_at_last_submission": 150.8,
+        "count": 12,
+        "first_budget_suppression": 165.3
+      },
+      "h2": {
+        "budget_exhausted_at_last_submission": 151.3,
+        "count": 12,
+        "first_budget_suppression": 165.2
+      },
+      "h3": {
+        "budget_exhausted_at_last_submission": 155.3,
+        "count": 12,
+        "first_budget_suppression": 169.1
+      },
+      "h4": {
+        "budget_exhausted_at_last_submission": 154.2,
+        "count": 12,
+        "first_budget_suppression": 168.6
+      },
+      "h5": {
+        "budget_exhausted_at_last_submission": 158.2,
+        "count": 12,
+        "first_budget_suppression": 173.3
+      },
+      "h6": {
+        "budget_exhausted_at_last_submission": 159.1,
+        "count": 12,
+        "first_budget_suppression": 174.0
+      },
+      "h7": {
+        "budget_exhausted_at_last_submission": 162.0,
+        "count": 12,
+        "first_budget_suppression": 176.1
+      }
+    },
+    "requests_pending_at_horizon": 0,
+    "schema_counterexamples": [
+      {
+        "context_time": 97.2,
+        "expires": 105.2,
+        "maximum": 187.2,
+        "minimum": 107.2,
+        "request_body_sha256": "d041c36b649e344ce4be2c12ce86f900b9ac9aca713eaa63d61c3c2e0eaadfc5",
+        "request_id": "r-62"
+      }
+    ],
+    "schema_numeric_bounds_violations": 1,
+    "settled_http_responses": 96,
+    "source_commit": "b3d4a0139273359f7b4294ca1f5d4fc971e9e5a3",
+    "taskless_contexts": 51,
+    "taskless_step_patterns": {
+      "move,sample,request,transmit": 3,
+      "sample,request,transmit,move": 38,
+      "sample,request,transmit,wait": 10
+    },
+    "taskless_wait_only": 0,
+    "taskless_with_request": 51,
+    "trusted_sample_bindings": 22,
+    "unfinished_requests": 0,
+    "unknown_task_reference_rate": 0.5957446808510638,
+    "unknown_task_request_primitives": 56,
+    "valid_tasks": 0,
+    "validated_same_plan_handle_resolutions": 0,
+    "validity_seconds": {
+      "max": 88.0,
+      "min": 8.0,
+      "n": 96,
+      "p50": 10.0,
+      "p95_type7": 39.75
+    },
+    "weighted_denominator": 28,
+    "weighted_numerator": 0,
+    "worker_seconds": {
+      "max": 4.823828335000144,
+      "min": 1.3396351569972467,
+      "n": 96,
+      "p50": 3.6539529054989544,
+      "p95_type7": 4.604968072751035
+    }
+  },
+  "confirmatory": false,
+  "grammar_check": {
+    "any_whitespace": false,
+    "artifacts_sha256": {
+      "episode_manifest": "ce79292b740df1af2b1c038719d8ee33cfe41095c4c9f8a0d48b0790d39e9604",
+      "episode_raw": "22e0ec11d50b4abd598b06aeba31a140dff1415922a5d8155c640676439b8680",
+      "script": "dc603979cc298bcaadb6b64964b1d47893548829c35a2bf5fbb990aff02966ea",
+      "tokenizer_json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "cases": [
+      {
+        "accepted_all_tokens_and_terminated": true,
+        "case": "wait_only_empty_tasks",
+        "context_time": 0.1,
+        "failure_token_index": null,
+        "independent_plan_compiler_accepted": true,
+        "ordered_schema_sha256": "3433518b440c05f11002f7e3e5f19e09a2b23e983e087658140b684bf91ecfb2",
+        "request_body_sha256": "6c5eb7a1fb9e8287e058a04856966ed017aadaab3f311f84eae172214ff58346",
+        "request_id": "r-1",
+        "synthetic_plan": {
+          "expires": 30.1,
+          "fallback": "wait",
+          "requires": [],
+          "steps": [
+            {
+              "args": [],
+              "op": "wait"
+            }
+          ]
+        },
+        "synthetic_token_count": 33,
+        "task_count": 0
+      },
+      {
+        "accepted_all_tokens_and_terminated": true,
+        "case": "move_sample_transmit_return_reference",
+        "context_time": 18.6,
+        "failure_token_index": null,
+        "host_position": [
+          31.0,
+          17.0
+        ],
+        "independent_plan_compiler_accepted": true,
+        "ordered_schema_sha256": "8ce81567696743fc262c1f7bf0f966f2814adda42fa80b7dfc0e556bf0762bc8",
+        "peer_id": "g1",
+        "request_body_sha256": "f1cc8282ee67834a2722e3eaf86e527a2189b642a17222ddc7406b8b941b2d1a",
+        "request_id": "r-19",
+        "scope": "format/admissibility fixture; no trajectory or task service executed",
+        "straight_line_distance_m": 5.0990195135927845,
+        "synthetic_plan": {
+          "expires": 66.0,
+          "fallback": "wait",
+          "requires": [],
+          "steps": [
+            {
+              "args": [
+                "32.0",
+                "22.0"
+              ],
+              "op": "move"
+            },
+            {
+              "args": [],
+              "op": "sample"
+            },
+            {
+              "args": [
+                "g1",
+                "$sample"
+              ],
+              "op": "transmit"
+            }
+          ]
+        },
+        "synthetic_token_count": 73,
+        "task_deadline": 66.0,
+        "task_id": "t5",
+        "task_position": [
+          32.0,
+          22.0
+        ]
+      },
+      {
+        "accepted_all_tokens_and_terminated": false,
+        "case": "invalid_sample_argument",
+        "context_time": 0.1,
+        "failure_token_index": 25,
+        "independent_plan_compiler_accepted": false,
+        "ordered_schema_sha256": "3433518b440c05f11002f7e3e5f19e09a2b23e983e087658140b684bf91ecfb2",
+        "request_body_sha256": "6c5eb7a1fb9e8287e058a04856966ed017aadaab3f311f84eae172214ff58346",
+        "request_id": "r-1",
+        "synthetic_plan": {
+          "expires": 30.1,
+          "fallback": "wait",
+          "requires": [],
+          "steps": [
+            {
+              "args": [
+                "extra"
+              ],
+              "op": "sample"
+            }
+          ]
+        },
+        "synthetic_token_count": 35
+      }
+    ],
+    "conclusion": "The retained grammars permit a single wait and the tested compound return-value plan; they do not force request primitives or four-step plans. Acceptance does not establish why the model chose its outputs or that a synthetic plan completes a task.",
+    "episode": "work/local_pilot/episode-n8-healthy-seed100-attempt4",
+    "gpu_inference": false,
+    "schema": 1,
+    "server_requests": 0,
+    "status": "synthetic_retained_schema_acceptance_checks_passed",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "versions": {
+      "tokenizers": "0.22.2",
+      "transformers": "4.57.1",
+      "xgrammar": "0.1.25"
+    },
+    "vocab_size": 151936
+  },
+  "interpretation": [
+    "Late-plan fraction decreased in this one selected development run; unknown-task-reference fraction did not improve.",
+    "Both runs completed zero tasks. More primitive completions and valid sample-handle resolution did not establish useful task service.",
+    "The revised run ignored the 30-second prompt guidance in 74 proposals but violated none of its unchanged numeric schema bounds. The earlier actual schema counterexample remains preserved.",
+    "Body movement is measured separately from completed move commands; 1 Hz path chords are lower bounds.",
+    "A single before/after development case is not an independent replication, causal ablation or confirmatory comparison. No further policy tuning or runs follow this diagnostic."
+  ],
+  "model_requests_by_this_audit": 0,
+  "primary_change": {
+    "late_plan_percentage_points": -16.666666666666675,
+    "unknown_task_reference_percentage_points": 0.6819421713038731
+  },
+  "provenance": {
+    "commit_utc": "2026-12-01T07:31:56+00:00",
+    "episode_started_utc": "2026-12-01T07:33:44.172522+00:00",
+    "one_revised_prompt_episode_observed": [
+      "work/local_pilot/episode-n8-healthy-seed100-attempt4"
+    ],
+    "physical_engine_sources_unchanged": true,
+    "predeclaration_config_sha256": "9c1e6480deb63cf4c68f01ad105f9e3f992e7d06c376983e636a8dbc93d1beb1",
+    "preflight_manifest_sha256": "8a532a40aa7c4e3d95933cd7a682ee51a095e17096b2929d143bad7ca303f773",
+    "same_genome_and_verified_installation": true,
+    "schema_behavior_unchanged": true,
+    "script_sha256": "13965ce9562357143293e0874826b5e20a2b5c669e211bf4d6422fc54299083f",
+    "seconds_commit_precedes_episode": 108.17252206802368,
+    "serving_exact_two_replacements": true,
+    "source_commit": "2d050b2011c759b8f8dbd97ff884d285c774216f",
+    "source_matches_pinned_tokenizer_preflight": true
+  },
+  "schema": 1,
+  "status": "independent_predeclared_development_diagnostic_audit_passed"
+}

@@ -443,7 +443,9 @@ def main():
     parser.add_argument('--mixed', type=Path, action='append', required=True)
     parser.add_argument('--episode', type=Path, action='append', required=True)
     parser.add_argument('--primary-mixed', type=Path, help='serving figure input; required when several mixed attempts are retained')
-    parser.add_argument('--output', type=Path, default=PROJECT/'data/manifests/local_pilot_analysis.json')
+    parser.add_argument('--output', type=Path, default=PROJECT/'work/local_pilot/final_analysis.json')
+    parser.add_argument('--panel-prefix', type=Path, help='optional stable prefix for tracked compact panel CSVs')
+    parser.add_argument('--compact-output', type=Path, help='optional tracked summary with full-analysis checksum and practical table')
     args = parser.parse_args()
     mixed, episodes, rows, trace = [], [], [], []
     if len(args.mixed) > 1 and args.primary_mixed is None:
@@ -492,7 +494,8 @@ def main():
                     'physics_steps', 'complete_180s_physics', 'source_version', 'behavior_outcome', 'display_id')} for e in episodes]
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    prefix = output.with_suffix('')
+    prefix = args.panel_prefix.resolve() if args.panel_prefix else output.with_suffix('')
+    prefix.parent.mkdir(parents=True, exist_ok=True)
     panels = {'requests': Path(str(prefix)+'_requests.csv'),
               'telemetry': Path(str(prefix)+'_telemetry.csv'), 'episodes': Path(str(prefix)+'_episodes.csv'),
               'table': Path(str(prefix)+'_table.csv')}
@@ -533,8 +536,26 @@ def main():
                          'No global forecast: search/probe/training/fidelity workload rows remain unmeasured'],
               'resume_command': 'PYTHONPATH=guardrail_evolutionary_flood_swarm/src guardrail_evolutionary_flood_swarm/.venv/bin/python guardrail_evolutionary_flood_swarm/analysis/analyze_local_pilot.py '+
                   ' '.join('--mixed '+str(p.resolve()) for p in args.mixed)+' '+
-                  ' '.join('--episode '+str(p.resolve()) for p in args.episode)+' --primary-mixed '+str(primary)}
+                  ' '.join('--episode '+str(p.resolve()) for p in args.episode)+' --primary-mixed '+str(primary)+
+                  ' --output '+str(output)+((' --panel-prefix '+str(prefix)) if args.panel_prefix else '')+
+                  ((' --compact-output '+str(args.compact_output.resolve())) if args.compact_output else '')}
     output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+'\n')
+    if args.compact_output:
+        compact = {'status': 'audited_actual_local_development_summary', 'confirmatory': False,
+                   'full_analysis_path': str(output), 'full_analysis_sha256': sha256(output),
+                   'practical_table': table, 'primary_mixed_run_id': result['primary_mixed_run_id'],
+                   'input_runs': [{
+                       'display_id': run['display_id'], 'run_id': run['run_id'],
+                       'source_version': run['source_version'],
+                       'runtime_source_manifest_sha256': run['runtime_source_manifest_sha256'],
+                       'directory': run['provenance']['directory'],
+                       'manifest_sha256': run['provenance']['manifest_sha256'],
+                       'genome_sha256': run.get('genome_sha256')} for run in episodes+mixed],
+                   'observed_cost_all_included_attempts': result['observed_cost_all_included_attempts'],
+                   'panel_data': result['panel_data'], 'source_sha256': result['source_sha256'],
+                   'limits': result['limits'], 'resume_command': result['resume_command']}
+        args.compact_output.parent.mkdir(parents=True, exist_ok=True)
+        args.compact_output.write_text(json.dumps(compact, indent=2, sort_keys=True, allow_nan=False)+'\n')
     print(json.dumps({'analysis': str(output), 'mixed_requests': sum(r['actual_attempts'] for r in mixed),
                       'episodes': len(episodes), 'all_input_checksums_verified': True}))
 

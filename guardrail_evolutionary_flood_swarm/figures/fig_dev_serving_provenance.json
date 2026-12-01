@@ -1,0 +1,138 @@
+{
+  "analysis_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/final_analysis.json",
+  "analysis_sha256": "7c3c4a193ff8a9b24327936b35fb005ad1adf0ee92084433e29b3d41d43c2fb0",
+  "caption": "Development serving measurements for mixed-1000-attempt0. A: completed runtime (Run), reflection (Refl), and mutation (Mut) request latencies; boxes show median/IQR, whiskers the 5th/95th percentiles, and all outliers. Request distributions describe one workload, not independent episode replicates. B: mean server-reported tokens. C\u2013D: time-bin means of selected-device memory and power; raw sampling and peak/counter summaries are retained. The 91-context pool is cycled from a preceding episode, allowing possible prefix-cache optimism for novel prompts. Reflection validator failures can be length or reference failures, not merely JSON syntax. No engine admission, GPR-ME comparison, or workload-wide forecast follows from the mixed requests. Device measurements include any unrelated work on that GPU.",
+  "confirmatory": false,
+  "context_pool_size": 91,
+  "figure_size_inches": [
+    4.8,
+    4.4
+  ],
+  "matplotlib_version": "3.10.7",
+  "minimum_font_points": 8,
+  "outputs": {
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_serving.pdf": "ce0f9ad4251542c5ebed80ab03f23d24ecaf46437dcba534e50b17e72ea04ddc",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_serving.png": "e9a7dc7017bd27334a458a2ffbbf5aade40af5bf5655cf0aa70a6e15f10595a7",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_serving.svg": "16d5abaeddb5e92d4f8e2144b1fdb8d9ba9388bf5de13d7aede3eefb31288fe8"
+  },
+  "panel_data": {
+    "episodes": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_episodes.csv",
+      "sha256": "1c586f4213903497205e87891dc1a58ba80ab49660eeb93186bcf3fc41175ee5"
+    },
+    "requests": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_requests.csv",
+      "sha256": "6f53094785a654df76ab9e1019e890ed6aa39617a363cb14e6c4ada2a4cdf368"
+    },
+    "table": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_table.csv",
+      "sha256": "a035e1d2362740a7c48737a42572db352cf0e4808688b3ef288e1f5a866b6226"
+    },
+    "telemetry": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_telemetry.csv",
+      "sha256": "b00afee04eeb21162e274ff015ecb9a4ceaf01dc3e7073c787a73265f2fa0e32"
+    }
+  },
+  "plot_source_sha256": "ca1e07a6d545d0b6cf8877df7875211c97d61a11d265130a9e2b6bf7d95caa03",
+  "primary_mixed_run_id": "mixed-1000-attempt0",
+  "request_counts": {
+    "mutation": 100,
+    "reflection": 100,
+    "runtime": 800
+  },
+  "serving_configuration": {
+    "concurrent_http_requests": 2,
+    "concurrent_physics": "repeated CPU-reference conventional development worlds, independent of inference prompts; full live-model episodes measured separately",
+    "confirmatory": false,
+    "context_source": "deterministic cycling through retained actual private actor projections from preceding development episode",
+    "context_tokens": 4096,
+    "dtype": "bfloat16",
+    "forecast_rule": "no substitution of mixed aggregate throughput for unmeasured search/probe/training/fidelity rows",
+    "mixture_per_ten": [
+      "runtime",
+      "runtime",
+      "runtime",
+      "runtime",
+      "runtime",
+      "runtime",
+      "runtime",
+      "runtime",
+      "reflection",
+      "mutation"
+    ],
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "mutation_output_tokens": 1024,
+    "namespace": "LOCAL_SERVING_PILOT_V2",
+    "reflection_output_tokens": 192,
+    "reflection_scope": "serving workload with reference validation only; does not establish implemented behavioral reflection or commitments",
+    "representative_episodes": [
+      {
+        "bodies": 8,
+        "regime": "healthy",
+        "seed": 100
+      },
+      {
+        "bodies": 16,
+        "regime": "mixed",
+        "seed": 101
+      },
+      {
+        "bodies": 24,
+        "regime": "mixed",
+        "seed": 102
+      }
+    ],
+    "requests": 1000,
+    "runtime_output_tokens": 192,
+    "status": "development_only_prospective"
+  },
+  "source_mapping": [
+    {
+      "display_id": "E8-0",
+      "run_id": "episode-n8-healthy-seed100-attempt0",
+      "source_version": "b3799e8494"
+    },
+    {
+      "display_id": "E8-1",
+      "run_id": "episode-n8-healthy-seed100-attempt1",
+      "source_version": "46eb5fd985"
+    },
+    {
+      "display_id": "E8-2",
+      "run_id": "episode-n8-healthy-seed100-attempt2",
+      "source_version": "ecd38bb68c"
+    },
+    {
+      "display_id": "E8-3",
+      "run_id": "episode-n8-healthy-seed100-attempt3",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "display_id": "E8-4",
+      "run_id": "episode-n8-healthy-seed100-attempt4",
+      "source_version": "ccbf32867d"
+    },
+    {
+      "display_id": "E16-0",
+      "run_id": "episode-n16-mixed-seed101-attempt0",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "display_id": "E24-0",
+      "run_id": "episode-n24-mixed-seed102-attempt0",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "display_id": "M10-0",
+      "run_id": "mixed-10-attempt0",
+      "source_version": "86c552942a"
+    },
+    {
+      "display_id": "M1000-0",
+      "run_id": "mixed-1000-attempt0",
+      "source_version": "86c552942a"
+    }
+  ],
+  "status": "actual_development_figure"
+}

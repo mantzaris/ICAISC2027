@@ -1,0 +1,13 @@
+{
+  "archive": "work/verified_backups/local-evidence-20261201T074848749821Z.tar.gz",
+  "archive_bytes": 7102576,
+  "archive_sha256": "acfd8542a89dcc8cc82ce9b5d6aeb05dda85298c8a7996c9e48a2a0b29961215",
+  "created_utc": "20261201T074848749821Z",
+  "detailed_manifest": "work/verified_backups/local-evidence-20261201T074848749821Z.json",
+  "detailed_manifest_sha256": "a7965b15eecd60e56ada62374d0731cb43550e6cf8e70d69423233f1659ea516",
+  "file_count": 679,
+  "schema": 1,
+  "scope": "Same filesystem second copy only; no off-device/disaster-recovery backup. Model weights, environment and caches excluded.",
+  "source_bytes": 73149072,
+  "status": "every_archive_member_verified"
+}

@@ -1,0 +1,9 @@
+{
+  "compute_processes_csv": "",
+  "gpu_inventory_csv": "GPU-3f5529e2-cb0a-d0ae-42ef-900bb3b35e04, Quadro T2000, 79\nGPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf, NVIDIA RTX 5000 Ada Generation, 11\n",
+  "matching_server_process_live": false,
+  "project_server_pid": 566875,
+  "recorded_utc": "2026-12-01T07:38:22.922669+00:00",
+  "scope": "Only the identity-verified project server received SIGTERM. No driver, reboot, or unrelated process action.",
+  "stop_requested_utc": "2026-12-01T07:37:41.659037+00:00"
+}

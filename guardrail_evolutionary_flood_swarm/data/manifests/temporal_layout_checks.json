@@ -1225,12 +1225,12 @@
       ]
     }
   ],
-  "runtime_cpu_wall_seconds": 12.612581143999705,
+  "runtime_cpu_wall_seconds": 12.34519265599738,
   "source_sha256": {
     "analysis/temporal_layout_checks.py": "e25628396177144bae3b361632a7e606bb46c14a3bf4e0b513e8b66e976465ea",
     "src/gprme/temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
     "src/gprme/world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04",
-    "src/gprme/schema.py": "ac2364bbc8af369e63053befe6f7067d611ba9c442b2c2b456fb24da22d886e8"
+    "src/gprme/schema.py": "036ec93606e61ea800b0ca8a06416657b577dce60ad3e1d1d7d83355f8ddd3aa"
   },
   "limits": [
     "No method rollout, selected protocol, model request, or completion score C",

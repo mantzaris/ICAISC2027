@@ -1,0 +1,320 @@
+{
+  "batch_key": "defa59a183936d35",
+  "batch_wall_seconds_this_invocation": 61.81853614599822,
+  "compiled_genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+  "confirmatory": false,
+  "genome": {
+    "delegation": "Request another physical sensor for two-source tasks.",
+    "memory": [
+      {
+        "limit": 8,
+        "order": "recent",
+        "store": "observations"
+      },
+      {
+        "limit": 8,
+        "order": "deadline",
+        "store": "tasks"
+      },
+      {
+        "limit": 4,
+        "order": "recent",
+        "store": "assertions"
+      }
+    ],
+    "message_priorities": [
+      "fresh_evidence",
+      "corroboration",
+      "task"
+    ],
+    "plan": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+    "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+    "roles": [
+      "sampler",
+      "verifier",
+      "relay",
+      "analyst"
+    ],
+    "triggers": [
+      "new_task",
+      "new_evidence",
+      "contact_change",
+      "plan_done",
+      "plan_expired",
+      "plan_rejected"
+    ],
+    "version": 2
+  },
+  "genome_config_file_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+  "genome_config_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/pilot_genome.json",
+  "gpu_work_launched": false,
+  "limits": [
+    "Untuned classical development feasibility; not a fair generative-method comparison",
+    "Uses the three actual pilot world seeds; no training or held-out test performance was inspected",
+    "Successful tasks establish those realized task opportunities, not universal or all-task feasibility",
+    "Private-memory selection, trigger policy and message priority constraints use the same explicit pilot genome as live LLM episodes",
+    "Classical controller retains actual cheap inference timing and is not charged model-request caps; decision/model budget equivalence is not claimed",
+    "Historical reference_checks.json and reference_evidence_audit.json remain untouched"
+  ],
+  "matched_protocol_constraints": {
+    "memory": [
+      {
+        "limit": 8,
+        "order": "recent",
+        "store": "observations"
+      },
+      {
+        "limit": 8,
+        "order": "deadline",
+        "store": "tasks"
+      },
+      {
+        "limit": 4,
+        "order": "recent",
+        "store": "assertions"
+      }
+    ],
+    "message_priorities": [
+      "fresh_evidence",
+      "corroboration",
+      "task"
+    ],
+    "triggers": [
+      "new_task",
+      "new_evidence",
+      "contact_change",
+      "plan_done",
+      "plan_expired",
+      "plan_rejected"
+    ]
+  },
+  "method": "CLASSICAL_DEVELOPMENT_UNTUNED",
+  "model_requests": 0,
+  "python": "3.10.13",
+  "raw_evidence_location": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35",
+  "rows": [
+    {
+      "bodies": 8,
+      "manifest_sha256": "495e4485b4e9ef37e3ae0c42e381850359c6339f1d84ea670083626f8d70c071",
+      "metrics": {
+        "bodies": 8,
+        "charged_fraction": 0.4999999999999835,
+        "completion": 0.9285714285714286,
+        "completion_tokens": 0,
+        "credits": {
+          "A": 8,
+          "F": 8,
+          "P": 0,
+          "Q": 0
+        },
+        "decision_requests": 521,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "non_generative_development",
+        "execution_errors": [],
+        "gpu_seconds": null,
+        "inference_energy_normalized": 0.0,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "CLASSICAL_DEVELOPMENT",
+        "model_requests": 0,
+        "p95_valid_latency_seconds": 68.0,
+        "physics_steps": 1800,
+        "plan_rejections": 10,
+        "policy_errors": [],
+        "prompt_tokens": 0,
+        "radio_bytes": 140550,
+        "radio_kib_per_valid_task": 9.803989955357142,
+        "raw_per_100": 87.5,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 0,
+        "role_switch_descriptor": 0.0,
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 14,
+        "wall_seconds": 9.19037908700193,
+        "weighted_denominator": 28,
+        "weighted_numerator": 26,
+        "world_seed": 100
+      },
+      "metrics_sha256": "4999deab8e2d737205349ee0ded86272f84a2b42abecb1ceea4a699b907a31cf",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n8-healthy-seed100-attempt0",
+      "regime": "healthy",
+      "returncode": 0,
+      "reused_prior_complete_attempt": false,
+      "seed": 100,
+      "status": "completed"
+    },
+    {
+      "bodies": 16,
+      "manifest_sha256": "f28c44dc4a46ea3cba291d3ede52c9a4b4d398d8da169ef4f9a3c41f097b3a46",
+      "metrics": {
+        "bodies": 16,
+        "charged_fraction": 0.4999999999999835,
+        "completion": 0.8571428571428571,
+        "completion_tokens": 0,
+        "credits": {
+          "A": 15,
+          "F": 16,
+          "P": 0,
+          "Q": 1
+        },
+        "decision_requests": 978,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "non_generative_development",
+        "execution_errors": [],
+        "gpu_seconds": null,
+        "inference_energy_normalized": 0.0,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "CLASSICAL_DEVELOPMENT",
+        "model_requests": 0,
+        "p95_valid_latency_seconds": 54.099999999999994,
+        "physics_steps": 1800,
+        "plan_rejections": 25,
+        "policy_errors": [],
+        "prompt_tokens": 0,
+        "radio_bytes": 328168,
+        "radio_kib_per_valid_task": 22.891183035714285,
+        "raw_per_100": 87.5,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 2,
+        "role_switch_descriptor": 0.0,
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 14,
+        "wall_seconds": 21.043554154999583,
+        "weighted_denominator": 28,
+        "weighted_numerator": 24,
+        "world_seed": 101
+      },
+      "metrics_sha256": "d14139eb1ed66af2b33ef5711efbcf9a94f9e3643c81aa727cb3f7b54f5d27f4",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n16-mixed-seed101-attempt0",
+      "regime": "mixed",
+      "returncode": 0,
+      "reused_prior_complete_attempt": false,
+      "seed": 101,
+      "status": "completed"
+    },
+    {
+      "bodies": 24,
+      "manifest_sha256": "74638958f2da479a351a686adddcde589ae1bd497da58c00041ee0791cfca25e",
+      "metrics": {
+        "bodies": 24,
+        "charged_fraction": 0.5000000000000088,
+        "completion": 0.8928571428571429,
+        "completion_tokens": 0,
+        "credits": {
+          "A": 23,
+          "F": 24,
+          "P": 0,
+          "Q": 1
+        },
+        "decision_requests": 1384,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "non_generative_development",
+        "execution_errors": [],
+        "gpu_seconds": null,
+        "inference_energy_normalized": 0.0,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "CLASSICAL_DEVELOPMENT",
+        "model_requests": 0,
+        "p95_valid_latency_seconds": 26.299999999999997,
+        "physics_steps": 1800,
+        "plan_rejections": 38,
+        "policy_errors": [],
+        "prompt_tokens": 0,
+        "radio_bytes": 388868,
+        "radio_kib_per_valid_task": 25.316927083333333,
+        "raw_per_100": 93.75,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 2,
+        "role_switch_descriptor": 0.0,
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 15,
+        "wall_seconds": 30.056096135998814,
+        "weighted_denominator": 28,
+        "weighted_numerator": 25,
+        "world_seed": 102
+      },
+      "metrics_sha256": "53a044a1a775bb6459db4f0012701f7cf1de3fc61dd4ef47f255a2770d46905d",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n24-mixed-seed102-attempt0",
+      "regime": "mixed",
+      "returncode": 0,
+      "reused_prior_complete_attempt": false,
+      "seed": 102,
+      "status": "completed"
+    }
+  ],
+  "runner_log_sha256": {
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n16-mixed-seed101-attempt0.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n16-mixed-seed101-attempt0.stdout.txt": "6a2c0d55dfb26d0f1cab51685a6c17d5fb03ae771b0b81f082ee23b2e740f4a5",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n24-mixed-seed102-attempt0.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n24-mixed-seed102-attempt0.stdout.txt": "5e5162dc12e59fe884481b66192594dfa5381f42c3112033ef0fae05e2cc130b",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n8-healthy-seed100-attempt0.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n8-healthy-seed100-attempt0.stdout.txt": "55b0310fa2c4bd899bcdb6a133fb53a400978b25ce16f42a82bd0f22350df745"
+  },
+  "runner_sha256": "7879166c5c9615cd4988f6629cccccb335379f5e98fd1c023a0233e817780630",
+  "source_files": {
+    "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+    "cli.py": "a4ed0988a4794fab855e190edd24eed3ae232044018b9a562eebcb5e16af3853",
+    "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+    "engine.py": "12cc7fa2ded1ac54c04ea88bddede5daf47abe6cd7666b4db56eaedcf108b5e0",
+    "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+    "installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+    "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+    "ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+    "mutation.py": "45ff252627bbef2d1597df53122b0fb177d65e298018e1c83ae401b8dae6547f",
+    "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+    "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+    "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+    "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+    "runtime_policy.py": "92498db9b971b26fd852b3ac71e985373ad7f9b87f4bff6084467502137c5925",
+    "schema.py": "036ec93606e61ea800b0ca8a06416657b577dce60ad3e1d1d7d83355f8ddd3aa",
+    "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+    "serving.py": "a6c230ac942417f818c4ca113d84f8b3c8b390cf03a596d7aec58c3229a85d2a",
+    "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+    "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+    "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+    "world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04"
+  },
+  "source_sha256": "ccbf32867d4f247385d3b2d0fb217dc27439b87576d1d092e4d18ebfe7447b13",
+  "status": "executed_development_feasibility",
+  "summed_episode_wall_seconds": 60.29002937800033,
+  "worlds": [
+    [
+      8,
+      "healthy",
+      100
+    ],
+    [
+      16,
+      "mixed",
+      101
+    ],
+    [
+      24,
+      "mixed",
+      102
+    ]
+  ]
+}

@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import statistics
 
@@ -26,7 +27,7 @@ def read_panel(analysis, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--analysis', type=Path, default=PROJECT/'data/manifests/local_pilot_analysis.json')
+    parser.add_argument('--analysis', type=Path, default=PROJECT/'work/local_pilot/final_analysis.json')
     parser.add_argument('--prefix', type=Path, default=PROJECT/'figures/fig_dev_local_pilot')
     args = parser.parse_args()
     analysis = json.loads(args.analysis.read_text())
@@ -37,6 +38,7 @@ def main():
     grouped = [[r for r in requests if r['kind'] == kind] for kind in KINDS]
     if any(not values for values in grouped) or not telemetry or not episodes:
         raise ValueError('actual three-kind mixed workload, telemetry and episode evidence required; no placeholders')
+    os.environ['MPLCONFIGDIR'] = str(PROJECT/'cache/matplotlib')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -48,7 +50,7 @@ def main():
                          'axes.titleweight': 'bold', 'axes.grid': True,
                          'grid.alpha': .16, 'axes.axisbelow': True})
     fig, axes = plt.subplots(2, 2, figsize=(13, 9.3))
-    fig.subplots_adjust(left=.075, right=.92, bottom=.14, top=.88, hspace=.42, wspace=.28)
+    fig.subplots_adjust(left=.075, right=.92, bottom=.20, top=.88, hspace=.42, wspace=.28)
     fig.suptitle('Local Qwen3-8B pilot', fontsize=21, fontweight='bold', x=.075, ha='left', y=.975)
     settings = analysis['mixed_runs'][0]['serving_configuration']
     for run in analysis['mixed_runs'][1:]:
@@ -116,13 +118,18 @@ def main():
         bars = ax.bar([i+offset for i in range(len(episodes))], values, .23, color=color, label=label)
         ax.bar_label(bars, padding=2, fontsize=8)
     ax.set_xticks(range(len(episodes)), [f"N={r['body_count']} · {r['regime']}\nsource {r['source_version'][:6]}\nvalid tasks {r['valid_tasks']}/{r['issued_tasks']}" for r in episodes])
-    ax.set_title('D   Generative episode outcomes', loc='left', pad=12)
+    ax.set_title('D   Admissions by revision and fleet size', loc='left', pad=12)
     ax.set_ylabel('Requests / admitted plans (counts)')
     ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     ax.set_ylim(0, max(int(r['issued_requests']) for r in episodes)*1.3+1)
     ax.legend(frameon=False, fontsize=8, loc='upper left')
     failed = [f"N={r['body_count']}: {r['status']} ({r['physics_steps']} ticks)" for r in episodes if r['status'] != 'completed' or r['complete_180s_physics'] != 'True']
     statuses = '; '.join(failed) if failed else 'All shown episodes completed their development execution.'
+    costs = analysis['observed_cost_all_included_attempts']
+    energy = costs['device_energy_joules']
+    energy_label = f'{energy/1000:.2f} kJ' if energy is not None else 'unavailable'
+    travel = sum(sum(e['sampled_travel_distance_m'].values()) for e in analysis['episodes'])
+    fig.text(.075, .11, f"All included attempts: {costs['allocated_gpu_seconds']/3600:.3f} observed allocation GPU h; device energy {energy_label}; sampled body travel {travel:.2f} m.", fontsize=8.8, color='#444444')
     fig.text(.075, .075, 'Mixed requests receive grammar/reference checks; only episode plans are admitted and executed. '+statuses,
              fontsize=8.8, color='#444444')
     fig.text(.075, .047, 'No confirmatory comparisons or performance margins. Episode source hashes separate prospective development revisions.\n'

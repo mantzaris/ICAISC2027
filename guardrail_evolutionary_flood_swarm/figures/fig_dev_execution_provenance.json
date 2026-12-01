@@ -1,0 +1,192 @@
+{
+  "analysis_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/final_analysis.json",
+  "analysis_sha256": "7c3c4a193ff8a9b24327936b35fb005ad1adf0ee92084433e29b3d41d43c2fb0",
+  "caption": "Actual development execution, with source revisions and episode IDs mapped in the practical table. A: issued decisions, admitted plans, and admitted plans completing at least one primitive; these are nested counts, not independent replicates. B: completed primitive counts; a move command to the current position can complete without travel. C: rejection events during simulation; total request-level truncations additionally include outputs collected during terminal drain, retained separately in the audit. D: raw valid-task fractions and aggregate polyline travel from recorded trajectory samples. All zero outcomes are retained. Fleet sizes use different development scenarios and do not establish a scaling effect. These episodes do not evaluate searched GPR-ME or registered margins.",
+  "confirmatory": false,
+  "figure_size_inches": [
+    4.8,
+    4.4
+  ],
+  "matplotlib_version": "3.10.7",
+  "minimum_font_points": 8,
+  "outputs": {
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_execution.pdf": "5a12ca313f581a4933d6513a5d1efc04d307f0a9f25ecb1714bbf2b58fbfb814",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_execution.png": "016b22849e5e4b295e168963ec09d626b4a22398aac811ab89bc96293a3a8190",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_execution.svg": "01f673eba599dce074ae2b35810b9eb3a51f8814cf49f55a3c481618f82f3e46"
+  },
+  "panel_data": {
+    "episodes": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_episodes.csv",
+      "sha256": "1c586f4213903497205e87891dc1a58ba80ab49660eeb93186bcf3fc41175ee5"
+    },
+    "requests": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_requests.csv",
+      "sha256": "6f53094785a654df76ab9e1019e890ed6aa39617a363cb14e6c4ada2a4cdf368"
+    },
+    "table": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_table.csv",
+      "sha256": "a035e1d2362740a7c48737a42572db352cf0e4808688b3ef288e1f5a866b6226"
+    },
+    "telemetry": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_telemetry.csv",
+      "sha256": "b00afee04eeb21162e274ff015ecb9a4ceaf01dc3e7073c787a73265f2fa0e32"
+    }
+  },
+  "plot_source_sha256": "ca1e07a6d545d0b6cf8877df7875211c97d61a11d265130a9e2b6bf7d95caa03",
+  "primitive_counts": {
+    "E16-0": {
+      "move": 3,
+      "request": 2,
+      "sample": 17,
+      "transmit": 2
+    },
+    "E24-0": {
+      "sample": 15,
+      "transmit": 1
+    },
+    "E8-0": {},
+    "E8-1": {
+      "move": 6,
+      "request": 2,
+      "sample": 6
+    },
+    "E8-2": {
+      "move": 6,
+      "request": 5,
+      "sample": 20,
+      "transmit": 5,
+      "wait": 4
+    },
+    "E8-3": {
+      "move": 5,
+      "request": 5,
+      "sample": 22,
+      "transmit": 5,
+      "wait": 2
+    },
+    "E8-4": {
+      "move": 28,
+      "request": 16,
+      "sample": 36,
+      "transmit": 28,
+      "wait": 9
+    }
+  },
+  "rejection_classification": {
+    "E16-0": {
+      "Expiry": 93,
+      "Grammar": 0,
+      "Other": 0,
+      "Refs": 13,
+      "Trunc.": 0
+    },
+    "E24-0": {
+      "Expiry": 102,
+      "Grammar": 0,
+      "Other": 0,
+      "Refs": 14,
+      "Trunc.": 0
+    },
+    "E8-0": {
+      "Expiry": 1,
+      "Grammar": 89,
+      "Other": 0,
+      "Refs": 6,
+      "Trunc.": 0
+    },
+    "E8-1": {
+      "Expiry": 27,
+      "Grammar": 0,
+      "Other": 0,
+      "Refs": 6,
+      "Trunc.": 1
+    },
+    "E8-2": {
+      "Expiry": 53,
+      "Grammar": 0,
+      "Other": 0,
+      "Refs": 15,
+      "Trunc.": 10
+    },
+    "E8-3": {
+      "Expiry": 75,
+      "Grammar": 0,
+      "Other": 0,
+      "Refs": 16,
+      "Trunc.": 0
+    },
+    "E8-4": {
+      "Expiry": 61,
+      "Grammar": 0,
+      "Other": 0,
+      "Refs": 11,
+      "Trunc.": 0
+    }
+  },
+  "source_mapping": [
+    {
+      "display_id": "E8-0",
+      "run_id": "episode-n8-healthy-seed100-attempt0",
+      "source_version": "b3799e8494"
+    },
+    {
+      "display_id": "E8-1",
+      "run_id": "episode-n8-healthy-seed100-attempt1",
+      "source_version": "46eb5fd985"
+    },
+    {
+      "display_id": "E8-2",
+      "run_id": "episode-n8-healthy-seed100-attempt2",
+      "source_version": "ecd38bb68c"
+    },
+    {
+      "display_id": "E8-3",
+      "run_id": "episode-n8-healthy-seed100-attempt3",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "display_id": "E8-4",
+      "run_id": "episode-n8-healthy-seed100-attempt4",
+      "source_version": "ccbf32867d"
+    },
+    {
+      "display_id": "E16-0",
+      "run_id": "episode-n16-mixed-seed101-attempt0",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "display_id": "E24-0",
+      "run_id": "episode-n24-mixed-seed102-attempt0",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "display_id": "M10-0",
+      "run_id": "mixed-10-attempt0",
+      "source_version": "86c552942a"
+    },
+    {
+      "display_id": "M1000-0",
+      "run_id": "mixed-1000-attempt0",
+      "source_version": "86c552942a"
+    }
+  ],
+  "status": "actual_development_figure",
+  "terminal_drain_truncations": {
+    "E16-0": 0,
+    "E24-0": 0,
+    "E8-0": 0,
+    "E8-1": 0,
+    "E8-2": 3,
+    "E8-3": 0,
+    "E8-4": 0
+  },
+  "total_request_truncations": {
+    "E16-0": 0,
+    "E24-0": 0,
+    "E8-0": 0,
+    "E8-1": 1,
+    "E8-2": 13,
+    "E8-3": 0,
+    "E8-4": 0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "confirmatory": false,
+  "figures": [
+    {
+      "embedded_subset_unicode_fonts": true,
+      "figure": "fig_dev_theory",
+      "minimum_font_points": 8,
+      "native_inches": [
+        4.8,
+        3.75
+      ],
+      "pdf_sha256": "30bfa180e34083f672cc702d682524a945b902c2604dceacade233a10f850291",
+      "png_sha256": "e830ce99ec0e3f933e8f8df8543f7cada56498851db4599a36df69162bf3cbb3",
+      "provenance_sha256": "6014096eea8627bda0812c605031f3430040b349b6ac0d8574bf144b094e52cb",
+      "visual_review": "Final PNG export inspected: labels legible, no clipped text or overlapping data/legends; explicit development title; zero outcomes retained where applicable."
+    },
+    {
+      "embedded_subset_unicode_fonts": true,
+      "figure": "fig_dev_serving",
+      "minimum_font_points": 8,
+      "native_inches": [
+        4.8,
+        4.4
+      ],
+      "pdf_sha256": "ce0f9ad4251542c5ebed80ab03f23d24ecaf46437dcba534e50b17e72ea04ddc",
+      "png_sha256": "e9a7dc7017bd27334a458a2ffbbf5aade40af5bf5655cf0aa70a6e15f10595a7",
+      "provenance_sha256": "32f94d9e4329481cccf02f1fca6bf9b9a23418d5a6200a6f2ffc386579adfeba",
+      "visual_review": "Final PNG export inspected: labels legible, no clipped text or overlapping data/legends; explicit development title; zero outcomes retained where applicable."
+    },
+    {
+      "embedded_subset_unicode_fonts": true,
+      "figure": "fig_dev_execution",
+      "minimum_font_points": 8,
+      "native_inches": [
+        4.8,
+        4.4
+      ],
+      "pdf_sha256": "5a12ca313f581a4933d6513a5d1efc04d307f0a9f25ecb1714bbf2b58fbfb814",
+      "png_sha256": "016b22849e5e4b295e168963ec09d626b4a22398aac811ab89bc96293a3a8190",
+      "provenance_sha256": "b97176d552cd213339b046cabea027921ab2f0c322f21371254a62b7dbf291ca",
+      "visual_review": "Final PNG export inspected: labels legible, no clipped text or overlapping data/legends; explicit development title; zero outcomes retained where applicable."
+    }
+  ],
+  "review_scope": "Visual inspection of final PNG exports from the same Matplotlib figures as the vector PDFs; PDF single-page dimensions and embedded fonts checked with Poppler. Manuscript placement is checked separately.",
+  "status": "reviewed_development_figure_exports"
+}

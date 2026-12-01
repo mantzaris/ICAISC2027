@@ -1,0 +1,25 @@
+{
+  "caption": "Bounded development verification, not a performance comparison. A: complete finite centralized credit-model state counts for B=1\u20134, with zero invariant violations. B: retained counterexample for the deliberately faulty timeout-refund variant. C: distinct-source reachability and task requirements for the twelve named tiny fixtures; the chronological solver matches the exhaustive-path oracle in all twelve. D: actual optimistic evidence bounds for twelve prescribed layouts and two delay realizations each, with 8/16/24 sensors indicated by markers; all 96 task-level checks match an independent time-expanded graph oracle. Layouts have different prescribed geometry and are not paired causal cut interventions. No controller completion C, distributed-system proof, or field-validation claim is represented.",
+  "confirmatory": false,
+  "figure_size_inches": [
+    4.8,
+    3.75
+  ],
+  "input_sha256": {
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/temporal_layout_checks.json": "885835ec5a7918297c66c8fa5a406673462888da17bf02ca5b0f3a6d2c9969dd",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/theory_checks.json": "443f99f0dde02ebad9ea7bd45e0de5786bf1afea5a40be0189d29a9cd54457bc"
+  },
+  "matplotlib_version": "3.10.7",
+  "minimum_font_points": 8,
+  "outputs": {
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_theory.pdf": "30bfa180e34083f672cc702d682524a945b902c2604dceacade233a10f850291",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_theory.png": "e830ce99ec0e3f933e8f8df8543f7cada56498851db4599a36df69162bf3cbb3",
+    "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/fig_dev_theory.svg": "2e447b2c9097421a670c1d69ae545205eda9c9396860e6fc2f19a809c2157617"
+  },
+  "panel_data": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/fig_dev_theory_panels.json",
+    "sha256": "eb3afe7352f9f0958ef5eae6af78e2b6c4aee96253ec473c70985ba8077fc218"
+  },
+  "plot_source_sha256": "c22456d55c8e55eb76871c2e568bed07dae53aaea9c8146ddfa6f3c9cdd7766b",
+  "status": "actual_development_figure"
+}

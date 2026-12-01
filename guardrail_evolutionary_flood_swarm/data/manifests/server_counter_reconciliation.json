@@ -1,0 +1,35 @@
+{
+  "analysis_sha256": "1eb347358165fa50f5bb33bf5dda299d4f11ee5ee897fef01f5267ebcbd95451",
+  "analysis_source_sha256": "25298d9d1942970f7e4498bca22d60313ba1ef25d62f4f55e6ae4c1118404d74",
+  "confirmatory": false,
+  "panel": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_requests.csv",
+    "sha256": "6f53094785a654df76ab9e1019e890ed6aa39617a363cb14e6c4ada2a4cdf368"
+  },
+  "scope": "Counters for both ready local server launches match audited requests/tokens/truncations. This does not add unmetered setup/idle GPU time or whole-system energy.",
+  "server_snapshots": [
+    {
+      "completion_tokens": 20292,
+      "path": "work/local_gpu_setup/metrics-after-attempt2.txt",
+      "prompt_tokens": 190182,
+      "requests": 229,
+      "sha256": "b3663b2e36292f1fb4d940ddd10e8197380c8d9993aaab6ab6600aea6c925e09",
+      "truncated": 14
+    },
+    {
+      "completion_tokens": 163104,
+      "path": "work/local_gpu_setup/metrics-final.txt",
+      "prompt_tokens": 1361961,
+      "requests": 1468,
+      "sha256": "a81d2cd1390c3cad83c491efc88d33c8ed169a939b5e765d4bbdad80eb29f501",
+      "truncated": 1
+    }
+  ],
+  "status": "all_server_counters_reconciled",
+  "totals": {
+    "completion_tokens": 183396,
+    "prompt_tokens": 1552143,
+    "requests": 1697,
+    "truncated": 15
+  }
+}

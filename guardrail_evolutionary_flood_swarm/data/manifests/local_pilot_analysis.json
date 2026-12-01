@@ -1,0 +1,247 @@
+{
+  "confirmatory": false,
+  "full_analysis_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/final_analysis.json",
+  "full_analysis_sha256": "7c3c4a193ff8a9b24327936b35fb005ad1adf0ee92084433e29b3d41d43c2fb0",
+  "input_runs": [
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt0",
+      "display_id": "E8-0",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "72333620478c063f39cc3fb5712a1f5a9dbbae632eeb902cd851341c6df54f78",
+      "run_id": "episode-n8-healthy-seed100-attempt0",
+      "runtime_source_manifest_sha256": "b3799e84941e2252f6eb3282e385a67352c282c087ac93168adda223ddf70b49",
+      "source_version": "b3799e8494"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt1",
+      "display_id": "E8-1",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "f56c5e62a46f298124eccb2da67f0d91d1bfadba2966800b33ca02777dbfd6d6",
+      "run_id": "episode-n8-healthy-seed100-attempt1",
+      "runtime_source_manifest_sha256": "46eb5fd98583266ee09c790ce59f6d51924cbed6281cd2a0ac9bde96a1e7b873",
+      "source_version": "46eb5fd985"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt2",
+      "display_id": "E8-2",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "1fb1cb02e56a8dc3a626375e113eea8383e72cafd56f2149166fb28c412c5018",
+      "run_id": "episode-n8-healthy-seed100-attempt2",
+      "runtime_source_manifest_sha256": "ecd38bb68cda0f3adaa231df534d9da98c14b2162fd2f4ad5f49fbd018b81b25",
+      "source_version": "ecd38bb68c"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt3",
+      "display_id": "E8-3",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "55aba2fd16127e56998c456864f11e801de085e8378005436169d2e0f906572d",
+      "run_id": "episode-n8-healthy-seed100-attempt3",
+      "runtime_source_manifest_sha256": "7fdbddaee07cd3e485f21768850d2f38b995edfcb07b3c3450619c74b0f5fca4",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt4",
+      "display_id": "E8-4",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "ce79292b740df1af2b1c038719d8ee33cfe41095c4c9f8a0d48b0790d39e9604",
+      "run_id": "episode-n8-healthy-seed100-attempt4",
+      "runtime_source_manifest_sha256": "ccbf32867d4f247385d3b2d0fb217dc27439b87576d1d092e4d18ebfe7447b13",
+      "source_version": "ccbf32867d"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n16-mixed-seed101-attempt0",
+      "display_id": "E16-0",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "d737732fe2e10a44a65b954600d0dc11f00f50b674074306cef727baf8f63b05",
+      "run_id": "episode-n16-mixed-seed101-attempt0",
+      "runtime_source_manifest_sha256": "7fdbddaee07cd3e485f21768850d2f38b995edfcb07b3c3450619c74b0f5fca4",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n24-mixed-seed102-attempt0",
+      "display_id": "E24-0",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "manifest_sha256": "c81fc45e2b2ae052238390df67c304a939bbb0ddab94b56318a3bb4b17851ff1",
+      "run_id": "episode-n24-mixed-seed102-attempt0",
+      "runtime_source_manifest_sha256": "7fdbddaee07cd3e485f21768850d2f38b995edfcb07b3c3450619c74b0f5fca4",
+      "source_version": "7fdbddaee0"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-10-attempt0",
+      "display_id": "M10-0",
+      "genome_sha256": null,
+      "manifest_sha256": "f3b39406292d7e2919e6f489971e35b6e2833b0d02dc9910f70766a28919bc25",
+      "run_id": "mixed-10-attempt0",
+      "runtime_source_manifest_sha256": "86c552942a04fd95ebe97325d1589e376230df2fc57255525df9bb5de0298a2e",
+      "source_version": "86c552942a"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-1000-attempt0",
+      "display_id": "M1000-0",
+      "genome_sha256": null,
+      "manifest_sha256": "2f02abcab2acff480da177b959acf46bdce954e74fb599b85192acdf8997141d",
+      "run_id": "mixed-1000-attempt0",
+      "runtime_source_manifest_sha256": "86c552942a04fd95ebe97325d1589e376230df2fc57255525df9bb5de0298a2e",
+      "source_version": "86c552942a"
+    }
+  ],
+  "limits": [
+    "Development serving/behavior evidence only; no searched GPR-ME or comparator performance estimate",
+    "No confirmatory tests or registered performance margins evaluated",
+    "Mixed validator rejection includes structure, length and reference failures; it is not a JSON-syntax-only metric",
+    "Mixed request validation is not engine admission; successful generation need not execute",
+    "Mixed serving reuses a finite prior-episode context pool, allowing possible prefix-cache optimism for novel workloads",
+    "Represented episodes are single development observations, not independent policy-seed estimates",
+    "Sampled GPU memory can miss shorter peaks; board energy includes unrelated device workloads",
+    "Server-internal queue latency is unmeasured",
+    "No global forecast: search/probe/training/fidelity workload rows remain unmeasured"
+  ],
+  "observed_cost_all_included_attempts": {
+    "allocated_gpu_seconds": 3364.435133593004,
+    "allocation_scope": "sum of disjoint measured run intervals, including failed behavior; excludes unsampled server idle/setup time",
+    "device_energy_joules": 616054.0629999998,
+    "energy_methods": [
+      "nvml_counter_delta"
+    ],
+    "raw_directory_bytes": 59273131
+  },
+  "panel_data": {
+    "episodes": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_episodes.csv",
+      "sha256": "1c586f4213903497205e87891dc1a58ba80ab49660eeb93186bcf3fc41175ee5"
+    },
+    "requests": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_requests.csv",
+      "sha256": "6f53094785a654df76ab9e1019e890ed6aa39617a363cb14e6c4ada2a4cdf368"
+    },
+    "table": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_table.csv",
+      "sha256": "a035e1d2362740a7c48737a42572db352cf0e4808688b3ef288e1f5a866b6226"
+    },
+    "telemetry": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis_telemetry.csv",
+      "sha256": "b00afee04eeb21162e274ff015ecb9a4ceaf01dc3e7073c787a73265f2fa0e32"
+    }
+  },
+  "practical_table": [
+    {
+      "admitted_plans": 0,
+      "board_counter_kj": 19.303013,
+      "display_id": "E8-0",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 180.10013520499706,
+      "request_end_to_end_p95_seconds": 9.217583446498793,
+      "requests": 96,
+      "run_id": "episode-n8-healthy-seed100-attempt0",
+      "source_version": "b3799e8494",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": 6,
+      "board_counter_kj": 18.448407,
+      "display_id": "E8-1",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 225.72818032100258,
+      "request_end_to_end_p95_seconds": 49.486157600448315,
+      "requests": 42,
+      "run_id": "episode-n8-healthy-seed100-attempt1",
+      "source_version": "46eb5fd985",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": 20,
+      "board_counter_kj": 37.02599,
+      "display_id": "E8-2",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 196.1803300370011,
+      "request_end_to_end_p95_seconds": 20.450382372500826,
+      "requests": 91,
+      "run_id": "episode-n8-healthy-seed100-attempt2",
+      "source_version": "ecd38bb68c",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": 22,
+      "board_counter_kj": 34.266175000000004,
+      "display_id": "E8-3",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 180.27844485099922,
+      "request_end_to_end_p95_seconds": 15.651100175249667,
+      "requests": 96,
+      "run_id": "episode-n8-healthy-seed100-attempt3",
+      "source_version": "7fdbddaee0",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": 38,
+      "board_counter_kj": 34.283758,
+      "display_id": "E8-4",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 180.1727852560034,
+      "request_end_to_end_p95_seconds": 16.32589241400001,
+      "requests": 96,
+      "run_id": "episode-n8-healthy-seed100-attempt4",
+      "source_version": "ccbf32867d",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": 17,
+      "board_counter_kj": 40.248791,
+      "display_id": "E16-0",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 204.43007003599996,
+      "request_end_to_end_p95_seconds": 28.326505236998855,
+      "requests": 126,
+      "run_id": "episode-n16-mixed-seed101-attempt0",
+      "source_version": "7fdbddaee0",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": 15,
+      "board_counter_kj": 42.281693,
+      "display_id": "E24-0",
+      "issued_tasks": 16,
+      "observed_allocation_seconds": 213.88213097300104,
+      "request_end_to_end_p95_seconds": 38.48118060689958,
+      "requests": 140,
+      "run_id": "episode-n24-mixed-seed102-attempt0",
+      "source_version": "7fdbddaee0",
+      "valid_tasks": 0
+    },
+    {
+      "admitted_plans": null,
+      "board_counter_kj": 3.3158119999999998,
+      "display_id": "M10-0",
+      "issued_tasks": null,
+      "observed_allocation_seconds": 19.924725057000614,
+      "request_end_to_end_p95_seconds": 5.652445085050928,
+      "requests": 10,
+      "run_id": "mixed-10-attempt0",
+      "source_version": "86c552942a",
+      "valid_tasks": null
+    },
+    {
+      "admitted_plans": null,
+      "board_counter_kj": 386.880424,
+      "display_id": "M1000-0",
+      "issued_tasks": null,
+      "observed_allocation_seconds": 1963.7383318569991,
+      "request_end_to_end_p95_seconds": 6.837780601249324,
+      "requests": 1000,
+      "run_id": "mixed-1000-attempt0",
+      "source_version": "86c552942a",
+      "valid_tasks": null
+    }
+  ],
+  "primary_mixed_run_id": "mixed-1000-attempt0",
+  "resume_command": "PYTHONPATH=guardrail_evolutionary_flood_swarm/src guardrail_evolutionary_flood_swarm/.venv/bin/python guardrail_evolutionary_flood_swarm/analysis/analyze_local_pilot.py --mixed /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-10-attempt0 --mixed /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-1000-attempt0 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt0 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt1 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt2 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt3 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt4 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n16-mixed-seed101-attempt0 --episode /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n24-mixed-seed102-attempt0 --primary-mixed /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-1000-attempt0 --output /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/final_analysis.json --panel-prefix /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis --compact-output /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_pilot_analysis.json",
+  "source_sha256": {
+    "analysis/analyze_local_pilot.py": "41b9349d54a74d97a11fe85280270292f7330d2e59f8819dde6ecb3a87353761",
+    "analysis/plot_development_results.py": "ca1e07a6d545d0b6cf8877df7875211c97d61a11d265130a9e2b6bf7d95caa03",
+    "analysis/plot_development_theory.py": "c22456d55c8e55eb76871c2e568bed07dae53aaea9c8146ddfa6f3c9cdd7766b",
+    "analysis/plot_local_pilot.py": "ae827291d73b1198ea1d32e07343e3368bb11943dd4316037bdda950972fac89",
+    "src/gprme/schema.py": "036ec93606e61ea800b0ca8a06416657b577dce60ad3e1d1d7d83355f8ddd3aa",
+    "src/gprme/telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7"
+  },
+  "status": "audited_actual_local_development_summary"
+}

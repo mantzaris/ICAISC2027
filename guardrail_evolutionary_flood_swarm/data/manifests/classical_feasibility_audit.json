@@ -1,0 +1,562 @@
+{
+  "audit_source_sha256": "d22e07bf2bf7c0bb05a4f16d23c2015bdbb3082756a6877f22f4e2ed219243c8",
+  "compiled_genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+  "confirmatory": false,
+  "each_world_has_demonstrated_valid_task": true,
+  "input_report_sha256": "8a33d13b81ebb7ede97247047d8df7b95172c33ab22e17339eecce3acd6ffd55",
+  "limits": [
+    "Untuned classical development feasibility; not a fair generative-method comparison",
+    "Uses the three actual pilot world seeds; no training or held-out test performance was inspected",
+    "Successful tasks establish those realized task opportunities, not universal or all-task feasibility",
+    "Private-memory selection, trigger policy and message priority constraints use the same explicit pilot genome as live LLM episodes",
+    "Classical controller retains actual cheap inference timing and is not charged model-request caps; decision/model budget equivalence is not claimed",
+    "Historical reference_checks.json and reference_evidence_audit.json remain untouched"
+  ],
+  "matched_protocol_constraints": {
+    "memory": [
+      {
+        "limit": 8,
+        "order": "recent",
+        "store": "observations"
+      },
+      {
+        "limit": 8,
+        "order": "deadline",
+        "store": "tasks"
+      },
+      {
+        "limit": 4,
+        "order": "recent",
+        "store": "assertions"
+      }
+    ],
+    "message_priorities": [
+      "fresh_evidence",
+      "corroboration",
+      "task"
+    ],
+    "triggers": [
+      "new_task",
+      "new_evidence",
+      "contact_change",
+      "plan_done",
+      "plan_expired",
+      "plan_rejected"
+    ]
+  },
+  "rows": [
+    {
+      "bodies": 8,
+      "completion": 0.9285714285714286,
+      "issued_tasks": 16,
+      "manifest_sha256": "495e4485b4e9ef37e3ae0c42e381850359c6339f1d84ea670083626f8d70c071",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n8-healthy-seed100-attempt0",
+      "regime": "healthy",
+      "sampled_travel_distance_m": {
+        "h0": 8.147708931041276,
+        "h1": 5.625000000000008,
+        "h2": 0.0,
+        "h3": 20.88751195009436,
+        "h4": 8.545,
+        "h5": 5.070532623509738,
+        "h6": 0.0,
+        "h7": 21.43685319237439
+      },
+      "seed": 100,
+      "task_evidence": [
+        {
+          "deadline": 76.0,
+          "delivered_time": 32.2,
+          "evidence_ids": [
+            "ob69188750de3331a"
+          ],
+          "required_sources": 1,
+          "task_id": "t6"
+        },
+        {
+          "deadline": 66.0,
+          "delivered_time": 33.6,
+          "evidence_ids": [
+            "o7c7692eaec32d1f0",
+            "ob30a47444dec58ff"
+          ],
+          "required_sources": 2,
+          "task_id": "t5"
+        },
+        {
+          "deadline": 93.0,
+          "delivered_time": 33.6,
+          "evidence_ids": [
+            "o7c7692eaec32d1f0",
+            "ob30a47444dec58ff"
+          ],
+          "required_sources": 2,
+          "task_id": "t15"
+        },
+        {
+          "deadline": 67.0,
+          "delivered_time": 34.5,
+          "evidence_ids": [
+            "o23eef845adaa2d5c"
+          ],
+          "required_sources": 1,
+          "task_id": "t0"
+        },
+        {
+          "deadline": 90.0,
+          "delivered_time": 40.6,
+          "evidence_ids": [
+            "o4dddfa1a67e3f35b",
+            "of6b386f5b54d7ada"
+          ],
+          "required_sources": 2,
+          "task_id": "t9"
+        },
+        {
+          "deadline": 106.0,
+          "delivered_time": 50.6,
+          "evidence_ids": [
+            "o4a122206c18c7ce6",
+            "o86911f105ad493c4"
+          ],
+          "required_sources": 2,
+          "task_id": "t13"
+        },
+        {
+          "deadline": 133.0,
+          "delivered_time": 63.3,
+          "evidence_ids": [
+            "o8d2bc7ef5c73a333",
+            "o24bb02113445736e"
+          ],
+          "required_sources": 1,
+          "task_id": "t2"
+        },
+        {
+          "deadline": 133.0,
+          "delivered_time": 63.3,
+          "evidence_ids": [
+            "o8d2bc7ef5c73a333",
+            "o24bb02113445736e"
+          ],
+          "required_sources": 1,
+          "task_id": "t12"
+        },
+        {
+          "deadline": 111.0,
+          "delivered_time": 64.0,
+          "evidence_ids": [
+            "o4a8afcdc42abe233"
+          ],
+          "required_sources": 1,
+          "task_id": "t8"
+        },
+        {
+          "deadline": 114.0,
+          "delivered_time": 89.1,
+          "evidence_ids": [
+            "oa7e870856a88800b",
+            "o065798b6ee23ba8b"
+          ],
+          "required_sources": 2,
+          "task_id": "t3"
+        },
+        {
+          "deadline": 109.0,
+          "delivered_time": 89.1,
+          "evidence_ids": [
+            "oa7e870856a88800b",
+            "o065798b6ee23ba8b"
+          ],
+          "required_sources": 2,
+          "task_id": "t11"
+        },
+        {
+          "deadline": 143.0,
+          "delivered_time": 108.7,
+          "evidence_ids": [
+            "o6656f87ad358eee6"
+          ],
+          "required_sources": 1,
+          "task_id": "t4"
+        },
+        {
+          "deadline": 162.0,
+          "delivered_time": 108.7,
+          "evidence_ids": [
+            "o6656f87ad358eee6"
+          ],
+          "required_sources": 1,
+          "task_id": "t10"
+        },
+        {
+          "deadline": 144.0,
+          "delivered_time": 138.0,
+          "evidence_ids": [
+            "oef6e05d7b9775e8a",
+            "o4a4efebdb2f79300",
+            "o060d5203596c405e"
+          ],
+          "required_sources": 2,
+          "task_id": "t1"
+        }
+      ],
+      "valid_tasks": 14,
+      "wall_seconds": 9.19037908700193,
+      "weighted_denominator": 28,
+      "weighted_numerator": 26
+    },
+    {
+      "bodies": 16,
+      "completion": 0.8571428571428571,
+      "issued_tasks": 16,
+      "manifest_sha256": "f28c44dc4a46ea3cba291d3ede52c9a4b4d398d8da169ef4f9a3c41f097b3a46",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n16-mixed-seed101-attempt0",
+      "regime": "mixed",
+      "sampled_travel_distance_m": {
+        "h0": 7.588196322562371,
+        "h1": 5.486996580027178,
+        "h10": 0.0,
+        "h11": 8.8353515589178,
+        "h12": 13.361234833152515,
+        "h13": 5.244640907774832,
+        "h14": 0.0,
+        "h15": 9.114625167525446,
+        "h2": 0.0,
+        "h3": 9.474889510114318,
+        "h4": 6.492458259996702,
+        "h5": 4.719693109241328,
+        "h6": 0.0,
+        "h7": 8.44250326173656,
+        "h8": 7.757748875543224,
+        "h9": 5.103022138057773
+      },
+      "seed": 101,
+      "task_evidence": [
+        {
+          "deadline": 76.0,
+          "delivered_time": 25.1,
+          "evidence_ids": [
+            "o81f0e066d6c77bfd"
+          ],
+          "required_sources": 1,
+          "task_id": "t8"
+        },
+        {
+          "deadline": 85.0,
+          "delivered_time": 25.1,
+          "evidence_ids": [
+            "o81f0e066d6c77bfd"
+          ],
+          "required_sources": 1,
+          "task_id": "t12"
+        },
+        {
+          "deadline": 102.0,
+          "delivered_time": 26.3,
+          "evidence_ids": [
+            "o81f0e066d6c77bfd",
+            "o47e204fb64db81e2"
+          ],
+          "required_sources": 2,
+          "task_id": "t11"
+        },
+        {
+          "deadline": 111.0,
+          "delivered_time": 27.9,
+          "evidence_ids": [
+            "o492f5101c635191b",
+            "ofaf83216799edd95"
+          ],
+          "required_sources": 2,
+          "task_id": "t1"
+        },
+        {
+          "deadline": 92.0,
+          "delivered_time": 27.9,
+          "evidence_ids": [
+            "o492f5101c635191b",
+            "ofaf83216799edd95"
+          ],
+          "required_sources": 2,
+          "task_id": "t13"
+        },
+        {
+          "deadline": 94.0,
+          "delivered_time": 32.7,
+          "evidence_ids": [
+            "o8a57625d4d145e17"
+          ],
+          "required_sources": 1,
+          "task_id": "t2"
+        },
+        {
+          "deadline": 106.0,
+          "delivered_time": 38.2,
+          "evidence_ids": [
+            "o2f78bffd4138bb86"
+          ],
+          "required_sources": 1,
+          "task_id": "t4"
+        },
+        {
+          "deadline": 99.0,
+          "delivered_time": 44.2,
+          "evidence_ids": [
+            "o9d3d28c108135205",
+            "o691d4ae1b9c5c77f"
+          ],
+          "required_sources": 2,
+          "task_id": "t7"
+        },
+        {
+          "deadline": 109.0,
+          "delivered_time": 46.8,
+          "evidence_ids": [
+            "o58d839c432c0ca1e"
+          ],
+          "required_sources": 1,
+          "task_id": "t0"
+        },
+        {
+          "deadline": 127.0,
+          "delivered_time": 49.4,
+          "evidence_ids": [
+            "o9123fe9774f43ecd"
+          ],
+          "required_sources": 1,
+          "task_id": "t6"
+        },
+        {
+          "deadline": 110.0,
+          "delivered_time": 50.5,
+          "evidence_ids": [
+            "o48624e3da7d92aa2",
+            "of19e6f215258e757"
+          ],
+          "required_sources": 2,
+          "task_id": "t5"
+        },
+        {
+          "deadline": 132.0,
+          "delivered_time": 59.5,
+          "evidence_ids": [
+            "o55779d1e7e7adf34"
+          ],
+          "required_sources": 1,
+          "task_id": "t14"
+        },
+        {
+          "deadline": 158.0,
+          "delivered_time": 122.1,
+          "evidence_ids": [
+            "o4f67b9c14137fe1a",
+            "oaa4c5f99bdbf273a"
+          ],
+          "required_sources": 2,
+          "task_id": "t9"
+        },
+        {
+          "deadline": 132.0,
+          "delivered_time": 122.1,
+          "evidence_ids": [
+            "o4f67b9c14137fe1a",
+            "oaa4c5f99bdbf273a"
+          ],
+          "required_sources": 2,
+          "task_id": "t15"
+        }
+      ],
+      "valid_tasks": 14,
+      "wall_seconds": 21.043554154999583,
+      "weighted_denominator": 28,
+      "weighted_numerator": 24
+    },
+    {
+      "bodies": 24,
+      "completion": 0.8928571428571429,
+      "issued_tasks": 16,
+      "manifest_sha256": "74638958f2da479a351a686adddcde589ae1bd497da58c00041ee0791cfca25e",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_feasibility/defa59a183936d35/n24-mixed-seed102-attempt0",
+      "regime": "mixed",
+      "sampled_travel_distance_m": {
+        "h0": 15.4775434878993,
+        "h1": 8.514342906513656,
+        "h10": 0.0,
+        "h11": 5.107424087451942,
+        "h12": 4.2390649058035015,
+        "h13": 0.509432244336044,
+        "h14": 0.0,
+        "h15": 4.195801300354382,
+        "h16": 4.024043361168259,
+        "h17": 0.0460775664949654,
+        "h18": 0.0,
+        "h19": 10.82921885804512,
+        "h2": 0.0,
+        "h20": 3.8059531382336815,
+        "h21": 14.437147247006482,
+        "h22": 0.0,
+        "h23": 10.293309531324038,
+        "h3": 7.069125814868326,
+        "h4": 3.6500000000000137,
+        "h5": 7.877625246208267,
+        "h6": 0.0,
+        "h7": 5.912093723006426,
+        "h8": 4.130428563944227,
+        "h9": 0.9600000000000044
+      },
+      "seed": 102,
+      "task_evidence": [
+        {
+          "deadline": 80.0,
+          "delivered_time": 11.5,
+          "evidence_ids": [
+            "o399fb3894d82e32c",
+            "o8ba4d6d17fed3f76"
+          ],
+          "required_sources": 2,
+          "task_id": "t11"
+        },
+        {
+          "deadline": 120.0,
+          "delivered_time": 41.3,
+          "evidence_ids": [
+            "o8b859a1ea9be9558"
+          ],
+          "required_sources": 1,
+          "task_id": "t2"
+        },
+        {
+          "deadline": 118.0,
+          "delivered_time": 51.9,
+          "evidence_ids": [
+            "o7fa20d8af6bcb1ab",
+            "o166bccf5b1e42774"
+          ],
+          "required_sources": 2,
+          "task_id": "t5"
+        },
+        {
+          "deadline": 127.0,
+          "delivered_time": 51.9,
+          "evidence_ids": [
+            "o166bccf5b1e42774"
+          ],
+          "required_sources": 1,
+          "task_id": "t10"
+        },
+        {
+          "deadline": 116.0,
+          "delivered_time": 60.6,
+          "evidence_ids": [
+            "o850eedf42d8b6d6f",
+            "of38e9d4a7b05d28e"
+          ],
+          "required_sources": 2,
+          "task_id": "t9"
+        },
+        {
+          "deadline": 113.0,
+          "delivered_time": 62.7,
+          "evidence_ids": [
+            "o6349114e47427562"
+          ],
+          "required_sources": 1,
+          "task_id": "t8"
+        },
+        {
+          "deadline": 108.0,
+          "delivered_time": 64.1,
+          "evidence_ids": [
+            "oae020e01910c1bdc"
+          ],
+          "required_sources": 1,
+          "task_id": "t14"
+        },
+        {
+          "deadline": 118.0,
+          "delivered_time": 65.7,
+          "evidence_ids": [
+            "o61477faa77a1c26d",
+            "o7323eb214366603d"
+          ],
+          "required_sources": 2,
+          "task_id": "t7"
+        },
+        {
+          "deadline": 148.0,
+          "delivered_time": 66.7,
+          "evidence_ids": [
+            "o2629d47b1c02fce5",
+            "o3e46fb68ab4fce31"
+          ],
+          "required_sources": 2,
+          "task_id": "t13"
+        },
+        {
+          "deadline": 134.0,
+          "delivered_time": 72.2,
+          "evidence_ids": [
+            "o23225045bfdaa751"
+          ],
+          "required_sources": 1,
+          "task_id": "t4"
+        },
+        {
+          "deadline": 157.0,
+          "delivered_time": 85.1,
+          "evidence_ids": [
+            "oac2d355f97431811"
+          ],
+          "required_sources": 1,
+          "task_id": "t0"
+        },
+        {
+          "deadline": 133.0,
+          "delivered_time": 91.1,
+          "evidence_ids": [
+            "o5524dc618541a18b",
+            "o7b5b2860aab3ac29"
+          ],
+          "required_sources": 2,
+          "task_id": "t1"
+        },
+        {
+          "deadline": 145.0,
+          "delivered_time": 100.3,
+          "evidence_ids": [
+            "of8878e79fbffb079"
+          ],
+          "required_sources": 1,
+          "task_id": "t6"
+        },
+        {
+          "deadline": 127.0,
+          "delivered_time": 100.3,
+          "evidence_ids": [
+            "of8878e79fbffb079"
+          ],
+          "required_sources": 1,
+          "task_id": "t12"
+        },
+        {
+          "deadline": 149.0,
+          "delivered_time": 101.1,
+          "evidence_ids": [
+            "obae5dcc10081c5d8",
+            "oaec841d070484127"
+          ],
+          "required_sources": 2,
+          "task_id": "t15"
+        }
+      ],
+      "valid_tasks": 15,
+      "wall_seconds": 30.056096135998814,
+      "weighted_denominator": 28,
+      "weighted_numerator": 25
+    }
+  ],
+  "runtime_source_sha256": "ccbf32867d4f247385d3b2d0fb217dc27439b87576d1d092e4d18ebfe7447b13",
+  "scope": "Independent task/evidence arithmetic and artifact checksums; no independent transport-path or contact-physics reconstruction",
+  "status": "passed_development_feasibility_evidence_audit"
+}
