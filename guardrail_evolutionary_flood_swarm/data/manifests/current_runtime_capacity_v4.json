@@ -1,0 +1,220 @@
+{
+  "status": "development_capacity_scenarios_not_full_row_qualified_forecast",
+  "confirmatory": false,
+  "analysis_sha256": "e4bae9082a6e2bafe5464840e50c8f20e3242c54e607932b7afa831f4d603e3e",
+  "protocol_sha256": "8f2ebe94778c47115949433300ae308328a16c399b2d579b34abff1b3df88584",
+  "sources": {
+    "work/private_plan_v4/qualification-seed100-attempt0/manifest.json": "689bbf8f3ee8e6286f47d4a342f0d5eb7b791b23ae5fd0b2a9e2f6578512de2c",
+    "work/private_plan_v4/qualification-seed2001-attempt0/manifest.json": "00ebb30dd1a5b502e833b2147162b79b7ddd742ed7cf38c73732e163f5f40c1c",
+    "work/process_fidelity_v4/direct-n4-attempt0/manifest.json": "f9d7060b861a84d1e8dd004b9c0f11978158afe35e0315da985159a4fbd9863e",
+    "data/manifests/panel_integration_independent_audit.json": "bc343f397b5cf5352dc0a881229b9e847b390351db6abfdbb1aa7b15a50838a0"
+  },
+  "observed_v4_n8_episodes": 2,
+  "observed_v4_n8_requests": 180,
+  "observed_mean_calls_n8": 90,
+  "observed_v4_n4_episodes": 1,
+  "observed_mean_calls_n4": 48,
+  "mean_v4_worker_service_seconds": 3.039668165577799,
+  "mean_v4_allocation_seconds_per_request": 2.0038951620333036,
+  "rows": [
+    {
+      "stage": "pilot_tuning",
+      "old_requests": 12000,
+      "current_policy_scenario_requests": 12000,
+      "basis": "unchanged planning allowance; new mutation revision/tuning demand not measured",
+      "real_time_episode_horizon_hours": 0.0
+    },
+    {
+      "stage": "base_search",
+      "episodes_or_forks": 3840,
+      "old_requests": 122880,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 345600.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 192.0
+    },
+    {
+      "stage": "search_probes",
+      "episodes_or_forks": 3840,
+      "old_requests": 15360,
+      "scenario_mean_calls": 16.25,
+      "current_policy_scenario_requests": 62400.0,
+      "basis": "historical v3 four-probe proxy; v4 probe mean unmeasured",
+      "real_time_episode_horizon_hours": 32.0
+    },
+    {
+      "stage": "mutations",
+      "old_requests": 960,
+      "current_policy_scenario_requests": 960,
+      "basis": "unchanged planning allowance; new mutation revision/tuning demand not measured",
+      "real_time_episode_horizon_hours": 0.0
+    },
+    {
+      "stage": "finalist_validation",
+      "episodes_or_forks": 1440,
+      "old_requests": 46080,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 129600.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 72.0
+    },
+    {
+      "stage": "finalist_probes",
+      "episodes_or_forks": 480,
+      "old_requests": 1920,
+      "scenario_mean_calls": 16.25,
+      "current_policy_scenario_requests": 7800.0,
+      "basis": "historical v3 four-probe proxy; v4 probe mean unmeasured",
+      "real_time_episode_horizon_hours": 4.0
+    },
+    {
+      "stage": "confirmatory",
+      "episodes_or_forks": 7680,
+      "old_requests": 245760,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 691200.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 384.0
+    },
+    {
+      "stage": "mechanisms",
+      "episodes_or_forks": 576,
+      "old_requests": 18432,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 51840.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 28.8
+    },
+    {
+      "stage": "scale_8_reference",
+      "episodes_or_forks": 96,
+      "old_requests": 3072,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 8640.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 4.8
+    },
+    {
+      "stage": "scale_16_per_body",
+      "episodes_or_forks": 96,
+      "old_requests": 6144,
+      "scenario_mean_calls": 180,
+      "current_policy_scenario_requests": 17280.0,
+      "basis": "linear body-count scenario; current v4 N16 unmeasured",
+      "real_time_episode_horizon_hours": 4.8
+    },
+    {
+      "stage": "scale_24_per_body",
+      "episodes_or_forks": 96,
+      "old_requests": 9216,
+      "scenario_mean_calls": 270,
+      "current_policy_scenario_requests": 25920.0,
+      "basis": "linear body-count scenario; current v4 N24 unmeasured",
+      "real_time_episode_horizon_hours": 4.8
+    },
+    {
+      "stage": "scale_16_fixed_total",
+      "episodes_or_forks": 96,
+      "old_requests": 3072,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 8640.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 4.8
+    },
+    {
+      "stage": "scale_24_fixed_total",
+      "episodes_or_forks": 96,
+      "old_requests": 3072,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 8640.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 4.8
+    },
+    {
+      "stage": "process_4",
+      "episodes_or_forks": 48,
+      "old_requests": 768,
+      "scenario_mean_calls": 48,
+      "current_policy_scenario_requests": 2304.0,
+      "basis": "one current v4 four-body direct episode; engine/method transfer unmeasured",
+      "real_time_episode_horizon_hours": 2.4
+    },
+    {
+      "stage": "gazebo_4",
+      "episodes_or_forks": 48,
+      "old_requests": 768,
+      "scenario_mean_calls": 48,
+      "current_policy_scenario_requests": 2304.0,
+      "basis": "one current v4 four-body direct episode; engine/method transfer unmeasured",
+      "real_time_episode_horizon_hours": 2.4
+    },
+    {
+      "stage": "process_8",
+      "episodes_or_forks": 48,
+      "old_requests": 1536,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 4320.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 2.4
+    },
+    {
+      "stage": "gazebo_8",
+      "episodes_or_forks": 48,
+      "old_requests": 1536,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 4320.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 2.4
+    },
+    {
+      "stage": "wall_clock",
+      "episodes_or_forks": 192,
+      "old_requests": 6144,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 17280.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 9.6
+    },
+    {
+      "stage": "operating_conditions",
+      "episodes_or_forks": 144,
+      "old_requests": 4608,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 12960.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 7.2
+    },
+    {
+      "stage": "theory_fixed_mobility",
+      "episodes_or_forks": 144,
+      "old_requests": 4608,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 12960.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 7.2
+    }
+  ],
+  "old_planned_subtotal": 507936,
+  "current_policy_scenario_requests": 1426968.0,
+  "real_time_episode_horizon_hours": 770.3999999999997,
+  "optimistic_perfect_two_worker_packing_service_hours": 602.431833735864,
+  "observed_n8_allocation_per_request_extrapolation_hours": 794.3039643267609,
+  "not_a_lower_bound_or_confidence_interval": true,
+  "interpretation": "At current policy request rates, the original matrix exceeds three weeks of continuous single-GPU capacity under both stated scenarios. Later policies can change counts and service lengths; this is a development scheduling risk, not proof that every implementation or reduced design is infeasible.",
+  "unknowns": [
+    "Current v4 evolutionary/probe/evolved-schema performance",
+    "Current v4 N16/N24 and fixed-total scaling",
+    "Long-prompt service and native/process costs",
+    "Paired calibrated-versus-wall validation",
+    "Post-optimization request count changes",
+    "Full raw storage and verified-backup growth",
+    "Additional development, failures, reserve extensions and analysis/manuscript time"
+  ],
+  "scope_rule": "Do not treat these proxies as completed row-specific measurements or silently reduce scientific samples. Preserve heldout banks and margins. No rental prices or GPU-active-time claims.",
+  "conference_deadline": {
+    "date": "2026-12-22",
+    "official_url": "https://icaisc.eu/",
+    "rechecked_utc_date": "2026-12-01",
+    "timezone_or_cutoff": "not stated on checked page"
+  }
+}
