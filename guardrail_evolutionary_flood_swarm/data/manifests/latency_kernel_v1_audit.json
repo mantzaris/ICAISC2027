@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "independently_audited_measured_fit_not_validated",
+  "confirmatory": false,
+  "analysis_sha256": "8057cae0bf5372c3644330148ead5ee2d2711152e5690d20ecafba7b7007ea35",
+  "kernel_sha256": "804e548314acc25ca917f917bbf0778ad162cf36507b2379d8597a9b2456ec8a",
+  "kernel_file_sha256": "e2e887e89f64e825a48e11dcde37d61b7276b2800c0fa8c16b9448261cf2a06e",
+  "physical_calls_during_audit": 0,
+  "sources": [
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/private_plan_v4/qualification-seed100-attempt0",
+      "manifest_sha256": "689bbf8f3ee8e6286f47d4a342f0d5eb7b791b23ae5fd0b2a9e2f6578512de2c",
+      "physical_calls": 92,
+      "prompt_tokens": 119336,
+      "completion_tokens": 8098,
+      "peak_physical_concurrency": 2,
+      "allocated_gpu_seconds": 180.4033687419942,
+      "gpu_energy_joules": 30302.35
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/private_plan_v4/qualification-seed2001-attempt0",
+      "manifest_sha256": "00ebb30dd1a5b502e833b2147162b79b7ddd742ed7cf38c73732e163f5f40c1c",
+      "physical_calls": 88,
+      "prompt_tokens": 116240,
+      "completion_tokens": 7457,
+      "peak_physical_concurrency": 2,
+      "allocated_gpu_seconds": 180.29776042400044,
+      "gpu_energy_joules": 27319.275
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/latency_supplement_v1/live-attempt0",
+      "manifest_sha256": "6732df8aeef2c20f541404634ec8f468e0f8f7e0d4a1c8d9c6ceb938b8f46870",
+      "physical_calls": 160,
+      "prompt_tokens": 333389,
+      "completion_tokens": 12354,
+      "peak_physical_concurrency": 2,
+      "allocated_gpu_seconds": 234.88380142300593,
+      "gpu_energy_joules": 46021.11
+    }
+  ],
+  "buckets": [
+    {
+      "id": "prompt_0_1023",
+      "count": 57,
+      "context_classes": {
+        "recorded_private": 57
+      },
+      "mean_service_seconds": 2.5066703271225204
+    },
+    {
+      "id": "prompt_1024_2047",
+      "count": 203,
+      "context_classes": {
+        "recorded_private": 203
+      },
+      "mean_service_seconds": 3.1478250560688634
+    },
+    {
+      "id": "prompt_2048_3071",
+      "count": 40,
+      "context_classes": {
+        "synthetic_saturation": 40
+      },
+      "mean_service_seconds": 3.0920728692248303
+    },
+    {
+      "id": "prompt_3072_3904",
+      "count": 40,
+      "context_classes": {
+        "synthetic_saturation": 40
+      },
+      "mean_service_seconds": 2.7265079209997567
+    }
+  ],
+  "supplement_distinct_contexts": 129,
+  "limitations": [
+    "80 supplementary high-prompt contexts contain artificial service-only padding; no reachable-memory or task evidence.",
+    "Repeated low-bucket contexts, server caching and schema complexity may affect measured service.",
+    "Two qualification worlds plus service workload fit no independent timing equivalence claim.",
+    "Observed GPU intervals are allocated wall time, energy is whole selected board, not host-system electricity."
+  ]
+}

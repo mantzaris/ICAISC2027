@@ -1,3 +1,19 @@
+# Active study continuation — December1,2026
+
+This is an active-job handoff, not study completion. Read the latest top checkpoint in `progress.md` first; historical states below are superseded.
+
+1. Inspect `work/active_continuation_checkpoint.json` and `work/mappo_full_bundles/20261201T120329351154Z/queue/queue.json`. Full five-seed MAPPO is running from immutable source; do not launch a duplicate. Tail `queue/seed-3100.log`,3101,3102 andcheck `.venv` ownedprocessidentities/diskreserve. Toolsession12968. No automaticretry; controlledstop uses ownedqueue SIGUSR1 only afteridentitycheck andwaitsforcheckpointboundaries.
+2. Inspect `work/mutation-delta-v3-launch.log` (closed failedtypedgate), latest mutation-exploration declaration andlatesttiming-panel manifest to determine whether subsequent rootlaunch occurred. `configs/timing_validation_v1.json` defines exactly24paireddevelopmentepisodes; launching requires the frozencommittedanalysis and an exclusive claim. Never rerun a partialclaimedconfiguration. SameQwen/RTX only; oneGPUclientstageatonce.
+3. The server remainsactive,lastknownAPI877759/EngineCore878054. Run `.venv/bin/python scripts/local_server.py status` from thisproject to verify. Do nottrustold `local_shutdown.json` or signal byname. CPU MAPPO doesnotuseCUDA.
+4. Continue actualwork ratherthan anotherplan: complete typedmutationdiversity, descriptorpilot/allsealedcandidates, noncollapsedbins/lambda, replay-safe searchorchestration, nativeandtiminggates, finalcomparators, thenprotocolfreeze andregistered matrices. Allmarginsunchanged. Finalselection2200..2211 andconfirmatorybanksremainuntouched.
+5. Commit meaningfulverifiedmilestones with explicitpaths only onmain. Otheragentsmayeditdisjointfiles;coordinateGitindex. Keeprawfailures, checkpoints andallsourcebundles; monitor20GiBreserve. Updatecostcensus fromexactclosedreceipts, makeverifiedclosed-evidencebackups, andlaterupdateallpaperclaims/figuresandvisuallyrevieweveryrebuiltPDFpage.
+
+Current immutable launchcommand, **reference only—already running**:
+`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/launch_mappo_full.py --help`
+Use runnerhelp andretainedqueue commands for a deliberate checkpointresume; do notguessflags or rerun the launch command.
+
+---
+
 # Continue from the measured local pilot
 
 Read [progress.md](progress.md) first. The local Qwen3-8B BF16 setup and 1,000-request mixed workload are complete, with 170 passing core tests and independently audited evidence. **The research remains incomplete; protocol is DRAFT and no confirmatory results were inspected.**

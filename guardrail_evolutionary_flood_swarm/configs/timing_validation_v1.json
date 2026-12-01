@@ -1,0 +1,126 @@
+{
+  "schema": "fixed_policy_timing_validation_v1",
+  "status": "prospectively_declared_before_validation_outcomes",
+  "confirmatory": false,
+  "declared_utc": "2026-12-01T12:17:38.161527+00:00",
+  "worlds": [
+    {
+      "seed": 2400,
+      "regime": "healthy",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2401,
+      "regime": "partition",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2402,
+      "regime": "host",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2403,
+      "regime": "mixed",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2404,
+      "regime": "healthy",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2405,
+      "regime": "partition",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2406,
+      "regime": "host",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2407,
+      "regime": "mixed",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2408,
+      "regime": "healthy",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2409,
+      "regime": "partition",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2410,
+      "regime": "host",
+      "bodies": 8,
+      "horizon": 180
+    },
+    {
+      "seed": 2411,
+      "regime": "mixed",
+      "bodies": 8,
+      "horizon": 180
+    }
+  ],
+  "timing_seed_start": 60000,
+  "modes": [
+    "wall_clock",
+    "calibrated"
+  ],
+  "order": "Ascendingworldindex;wallthen calibrated when((i//4)+(i%4))%2==0,otherwise reverse. Bothorderswithin eachregime;6firstcasespermode overall.",
+  "kernel_path": "data/manifests/latency_kernel_v1.json",
+  "kernel_sha256": "804e548314acc25ca917f917bbf0778ad162cf36507b2379d8597a9b2456ec8a",
+  "kernel_file_sha256": "e2e887e89f64e825a48e11dcde37d61b7276b2800c0fa8c16b9448261cf2a06e",
+  "genome_path": "work/private_plan_v4/qualification-seed100-attempt0/genome.json",
+  "genome_file_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+  "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+  "analysis_path": "analysis/analyze_timing_validation.py",
+  "analysis_sha256": "f845ef8850ccb92294a7c9e732f8c6aa5162bd1bb40207cf52b6afa3f10b96f4",
+  "max_physical_calls": 2304,
+  "minimum_free_bytes": 21474836480,
+  "acceptance": {
+    "estimand": "Equal-regime mean of12paired world differences, calibrated minuswall. Fixedpolicyonly.",
+    "symmetric_margins": {
+      "completion_bias": 0.02,
+      "request_relative_bias": 0.1,
+      "late_fraction_bias": 0.02
+    },
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261201,
+    "resampling": "Wholepairedworlds independently withinfourregimes,3drawswithreplacement perregime;type7percentiles .05/.95;allthreeintervalsmustbecontainedinbands",
+    "request_denominator": "Per-worldwallcount, max(1,count)predeclared forzero; no droppingzeroepisodes",
+    "late_denominator": "All issueddecisionrequests includingterminal-only,invalidandlate; numeratorEngine late_plans;terminalpendingcountsseparatelyreported",
+    "interpretation": "Approximateconservativefixedpolicydevelopmentscreen,n12,notconfirmatoryequivalence andnotmethod-effectvalidation",
+    "engineering_requirements": "All24casescompletewith1800ticks,noinfrastructure/policy/executionerrors,zerostructuralviolations,settledWAL/usage, max2physicalrequests,exactkernelandsource",
+    "failure": "Leavefitunvalidated;retainallresults;noautomaticsampleexpansion,rerun,retuningorthresholdrelaxation"
+  },
+  "diagnostics": [
+    "pairedcompletionandvalidtasks",
+    "requestcounts",
+    "latefraction",
+    "physicalservice/queuep50/p95",
+    "modeledqueuep50/p95",
+    "pendingathorizon",
+    "contextbucketcoverage",
+    "actualtokens/allocation/boardenergy"
+  ],
+  "scope": "One fixed v4genome,N8,12developmentworlds. Evena passdoesnotvalidateevolvedlarger-reference schemas,othergenomes,process/IPC/nativeengines,otherbodyscales,orsmallmethod-effectmargins;plannedselected-methodwall-clockmatrixremainsrequired. Global latency_calibrated staysfalse. Worlds2400..2411are distinctfromfit100/2001,TRAIN2300..2347,finalselection2200..2211;noheldouttests.",
+  "concurrent_host_workloads": "Up to3one-threadfullMAPPOCPUworkers and bounded native CPUdiagnostics/codeaudits; nootherGPUclient. Recordactualduringpanel.",
+  "service_auditor_path": "analysis/audit_panel_integration.py",
+  "service_auditor_sha256": "c64b95c5dd9603961aa9f9a154035e619e27b95e797d4698edee7d9f9c0bc4c2"
+}

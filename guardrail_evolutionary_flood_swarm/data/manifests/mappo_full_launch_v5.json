@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "launched_not_training_complete",
+  "recorded_utc": "2026-12-01T12:23:20.708813+00:00",
+  "confirmatory": false,
+  "session_id": 12968,
+  "bundle": "work/mappo_full_bundles/20261201T120329351154Z",
+  "bundle_sha256": "d173e63b3623aa6b80c6ae9c0666eaf41a7c46d746fd78820fdd49f1652a9901",
+  "source_digest": "48bb1686b38fa20871401670194e920511aa28024312e0ff595d7cc39f844c9e",
+  "seeds": [
+    {
+      "seed": 3100,
+      "pid": 1080914,
+      "status": "running",
+      "completed_episodes": 14,
+      "joint_transitions": 25200,
+      "log": "work/mappo_full_bundles/20261201T120329351154Z/queue/seed-3100.log"
+    },
+    {
+      "seed": 3101,
+      "pid": 1080915,
+      "status": "running",
+      "completed_episodes": 13,
+      "joint_transitions": 23400,
+      "log": "work/mappo_full_bundles/20261201T120329351154Z/queue/seed-3101.log"
+    },
+    {
+      "seed": 3102,
+      "pid": 1080916,
+      "status": "running",
+      "completed_episodes": 13,
+      "joint_transitions": 23400,
+      "log": "work/mappo_full_bundles/20261201T120329351154Z/queue/seed-3102.log"
+    }
+  ],
+  "queued": [
+    3103,
+    3104
+  ],
+  "required_episodes_per_seed": 1112,
+  "minimum_free_bytes": 21474836480,
+  "automatic_retry": false,
+  "expected_total_joint_transitions": 10008000,
+  "scope": "Live checkpoint only; no adequate-comparator claim. Existingv5configstatus was prospective and is not rewritten afterlaunch."
+}

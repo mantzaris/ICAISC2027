@@ -36,6 +36,10 @@ def main(argv=None):
     episode.add_argument('--regime',choices=['healthy','partition','sensor','host','mixed'],default='healthy')
     episode.add_argument('--fixed-total',action='store_true')
     episode.add_argument('--out',type=Path,required=True)
+    episode.add_argument('--timing-mode',choices=['wall_clock','calibrated','zero_latency_diagnostic'],default='wall_clock')
+    episode.add_argument('--latency-kernel',type=Path)
+    episode.add_argument('--latency-kernel-sha256')
+    episode.add_argument('--timing-seed',type=int,default=0)
     episode.add_argument('--gateway-fault',action='store_true',help='owned local HTTP503 gateway at50..80s; upstream verified at8000')
     episode.add_argument('--endpoint',default='http://127.0.0.1:8000')
     episode.add_argument('--model',default='Qwen/Qwen3-8B')
@@ -49,6 +53,12 @@ def main(argv=None):
         parser.error('live model requires --model-revision, --tokenizer-path and --tokenizer-revision')
     if args.gateway_fault and args.backend!='vllm':
         parser.error('--gateway-fault requires verified live vllm backend')
+    if args.timing_mode!='wall_clock' and (args.backend!='vllm' or args.gateway_fault):
+        parser.error('virtual timing requires direct verified live vllm; gateway unsupported')
+    if (args.latency_kernel is not None or args.latency_kernel_sha256 is not None) and args.timing_mode!='calibrated':
+        parser.error('kernel arguments require calibrated timing')
+    if args.timing_mode=='calibrated' and not all([args.latency_kernel,args.latency_kernel_sha256]):
+        parser.error('calibrated timing requires immutable kernel path and checksum')
     # No destructive output replacement and no silent rerun of completed attempts.
     args.out.mkdir(parents=True,exist_ok=False)
     source=Path(__file__).parent
@@ -92,15 +102,23 @@ def main(argv=None):
                     'endpoint':endpoint,'after_seconds':50,'duration_seconds':30,'gpu_or_server_crash':False}
                 write_json(args.out/'manifest.json',manifest)
             backend=VLLMBackend(endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed,genome=genome)
+        transport=backend
+        if args.timing_mode!='wall_clock':
+            from .timing import CalibratedBackend,EmpiricalLatencyKernel
+            kernel=EmpiricalLatencyKernel.read(args.latency_kernel,args.latency_kernel_sha256) if args.timing_mode=='calibrated' else None
+            if kernel is not None:
+                shutil.copy2(args.latency_kernel,args.out/'latency_kernel.json')
+            backend=CalibratedBackend(transport,mode=args.timing_mode,kernel=kernel,seed=args.timing_seed,verified_installation=verification)
         engine_type=gateway_engine_class() if gateway else Engine
-        engine=engine_type(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
+        engine=engine_type(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm' and args.timing_mode=='wall_clock',
+                      timing_mode=args.timing_mode if args.backend=='vllm' else 'reference',
                       fixed_total=args.fixed_total,journal=args.out/'credits.jsonl',genome=genome,
                       context_token_counter=getattr(backend,'context_token_counter',None),
                       **({'gateway_fixture':gateway} if gateway else {}))
         for owner, attribute, name in [(engine, 'events', 'events'), (engine.network, 'events', 'network'),
                                        (engine, 'trajectory', 'trajectories'), (engine, 'requests_log', 'completions'),
-                                       (backend, 'raw_records', 'model_raw'),
-                                       (backend, 'lifecycle_records', 'model_lifecycle')]:
+                                       (transport, 'raw_records', 'model_raw'),
+                                       (transport, 'lifecycle_records', 'model_lifecycle')]:
             if hasattr(owner, attribute):
                 sink=DurableRecords(args.out/(name+'.stream.jsonl'), getattr(owner, attribute))
                 setattr(owner, attribute, sink); durable.append(sink)
