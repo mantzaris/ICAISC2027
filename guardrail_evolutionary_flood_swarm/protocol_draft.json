@@ -1,0 +1,496 @@
+{
+  "schema_version": "1.0",
+  "status": "draft_not_preregistered_not_executed",
+  "prepared_date": "2026-11-30",
+  "project": "Generative Partition-Recoverability MAP-Elites for civilian flood monitoring",
+  "documents": {
+    "method": "methodological_plan.md",
+    "compute": "simulation_compute_plan.md",
+    "paper": "paper_figures_submission_plan.md",
+    "handoff": "NEXT_SESSION.md"
+  },
+  "precedence": "After a disjoint pilot, freeze a separate hashed protocol. Detailed method/compute plans supersede older rough counts.",
+  "simulation": {
+    "primary_bodies": 8,
+    "scale_bodies": [
+      16,
+      24
+    ],
+    "arena_m": [
+      40,
+      40
+    ],
+    "episode_seconds": 180,
+    "dt_seconds": 0.1,
+    "body_radius_m": 0.25,
+    "max_speed_m_s": 0.5,
+    "max_acceleration_m_s2": 0.25,
+    "max_turn_rad_s": 1.0,
+    "sensor_radius_m": 2.0,
+    "sensor_period_seconds": 1.0,
+    "normalized_sensor_noise_sigma": 0.02,
+    "radio_range_m": 12,
+    "tx_bytes_per_second_per_body": 2048,
+    "packet_bytes": 512,
+    "delay_seconds": [
+      0.1,
+      2.0
+    ],
+    "packet_loss_fraction": [
+      0.0,
+      0.1
+    ],
+    "tasks_per_episode": [
+      12,
+      24
+    ],
+    "task_release_range_seconds": [
+      0,
+      90
+    ],
+    "task_deadline_after_release_seconds": [
+      45,
+      90
+    ],
+    "task_weights": [
+      1,
+      3
+    ],
+    "distinct_sensor_requirements": [
+      1,
+      2
+    ],
+    "observation_max_age_seconds": 15,
+    "credits_per_body": 2,
+    "max_agents_per_body": 4,
+    "requests_per_body": 12,
+    "min_trigger_interval_seconds": 2,
+    "pending_requests_per_agent": 1,
+    "fixed_total_scaling": {
+      "initial_agents": 8,
+      "credits": 16,
+      "team_request_cap": 96
+    },
+    "minimum_role_hold_seconds": 10,
+    "acquisition_must_follow_task_release": true
+  },
+  "genome": {
+    "max_roles": 4,
+    "max_trigger_clauses": 8,
+    "max_memory_clauses": 8,
+    "max_plan_steps": 4,
+    "max_tokens": 1024,
+    "archive_shape": [
+      6,
+      6
+    ],
+    "descriptor_axes": [
+      "charged_credit_fraction_including_quarantine",
+      "partition_recoverability_q10"
+    ],
+    "quantile_method": "type7_linear",
+    "probe_snapshot_pairs": [
+      {
+        "panel_role": "partition",
+        "time_seconds": 60
+      },
+      {
+        "panel_role": "mixed",
+        "time_seconds": 120
+      }
+    ],
+    "cuts_per_snapshot": 2,
+    "probe_horizon_seconds": 30,
+    "fresh_finalist_probes": 8,
+    "archive_bin_strategy": "Six-bin empirical quantiles on disjoint common pilot genome panel; freeze edges and report collapsed bins",
+    "archive_bin_edges": null,
+    "ordinary_descriptor": "10 seconds times committed role changes divided by total live-agent seconds; exclude birth assignments, rejected changes, unchanged roles; reset role-hold timer on restart and accumulate only while live"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": null,
+    "tokenizer_revision": null,
+    "serving_version": null,
+    "dtype": "bfloat16",
+    "thinking": false,
+    "context_tokens": 4096,
+    "runtime_output_tokens": 192,
+    "mutation_output_tokens": 1024,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "initial_concurrent_requests": 8,
+    "private_contexts_required": true,
+    "context_tokens_meaning": "Total prompt plus generated output",
+    "max_runtime_prompt_tokens": 3904,
+    "max_mutation_prompt_tokens": 3072
+  },
+  "methods": [
+    "FULL",
+    "ORDINARY_QD",
+    "SCALAR_EVOLUTION",
+    "FIXED_LLM",
+    "MAPPO",
+    "CLASSICAL"
+  ],
+  "splits": {
+    "training_worlds": 48,
+    "validation_worlds": 12,
+    "test_blocks": {
+      "stress": 60,
+      "composition": 60,
+      "healthy": 60,
+      "external": 12
+    },
+    "nested_realizations": 2,
+    "search_seeds": 5,
+    "fixed_llm_generation_seeds": 5,
+    "deterministic_classical_configs": 1,
+    "diagnostic_seed_selection": "First registered seed IDs, never selected on test performance",
+    "fixed_training_worlds_per_search_seed": 4,
+    "training_panel_rule": "Balanced healthy, partition, host/process fault, and mixed cases; fixed per seed across all candidate/incumbent evaluations, matched panels across methods"
+  },
+  "hypotheses": {
+    "H1": {
+      "suite": "stress",
+      "comparison": "FULL minus development-selected strongest practical comparator",
+      "minimum_difference": 0.05
+    },
+    "H2": {
+      "suite": "stress",
+      "comparison": "FULL minus ORDINARY_QD",
+      "minimum_difference": 0.02
+    },
+    "H3": {
+      "suite": "composition",
+      "comparison": "FULL minus development-selected strongest non-generative comparator",
+      "minimum_difference": 0.03
+    },
+    "G1": {
+      "suite": "healthy",
+      "comparison": "FULL minus H1 comparator",
+      "minimum_difference": -0.02
+    },
+    "G2": {
+      "max_executed_structural_violations": 0
+    }
+  },
+  "analysis": {
+    "primary_outcome": "Priority-weighted valid evidence completion",
+    "resampling": "Joint scenario-block resampling across methods; policy/generation seeds independently resampled per method unless actual matched searches were preregistered",
+    "bootstrap_resamples": 10000,
+    "display_interval": "two-sided95percent",
+    "claim_lower_bound": "one-sided97.5percent",
+    "conjunction_required": [
+      "H1",
+      "H2",
+      "H3",
+      "G1",
+      "G2"
+    ],
+    "external_inference": "Descriptive if independent event count is insufficient",
+    "power": "Reassess only on disjoint pilot before test access"
+  },
+  "llm_workload_rows": [
+    {
+      "id": "pilot_tuning",
+      "factors": {
+        "request_allowance": 12000
+      },
+      "estimated_requests": 12000,
+      "purpose": "Mixed serving pilot and disjoint method tuning"
+    },
+    {
+      "id": "base_search",
+      "factors": {
+        "methods": 3,
+        "search_seeds": 5,
+        "proposals": 64,
+        "episodes_per_proposal": 4,
+        "mean_calls": 32
+      },
+      "estimated_requests": 122880,
+      "purpose": "Fixed balanced four-world panel per search seed, common across candidates and incumbents"
+    },
+    {
+      "id": "search_probes",
+      "factors": {
+        "candidates": 960,
+        "forks": 4,
+        "mean_calls": 4
+      },
+      "estimated_requests": 15360,
+      "purpose": "Recovery diagnostics"
+    },
+    {
+      "id": "mutations",
+      "factors": {
+        "proposals": 960
+      },
+      "estimated_requests": 960,
+      "purpose": "Longer outputs separately metered"
+    },
+    {
+      "id": "finalist_validation",
+      "factors": {
+        "methods": 3,
+        "search_seeds": 5,
+        "finalists": 4,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 46080,
+      "purpose": "Untouched development selection"
+    },
+    {
+      "id": "finalist_probes",
+      "factors": {
+        "finalists": 60,
+        "fresh_forks": 8,
+        "mean_calls": 4
+      },
+      "estimated_requests": 1920,
+      "purpose": "Descriptor reassessment"
+    },
+    {
+      "id": "confirmatory",
+      "factors": {
+        "llm_methods": 4,
+        "policy_or_generation_seeds": 5,
+        "blocks": 192,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 245760,
+      "purpose": "Separate stress/composition/healthy/external banks"
+    },
+    {
+      "id": "mechanisms",
+      "factors": {
+        "llm_arms": 6,
+        "policy_seeds": 2,
+        "worlds": 24,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 18432,
+      "purpose": "Full, no memory, no replication, no communication, shuffled communication, zero latency"
+    },
+    {
+      "id": "scale_8_reference",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 3072,
+      "purpose": "Matched eight-body reference on scaling worlds, shared by both resource regimes"
+    },
+    {
+      "id": "scale_16_per_body",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 64
+      },
+      "estimated_requests": 6144,
+      "purpose": "One initial agent per body, B=2N, request cap=12N"
+    },
+    {
+      "id": "scale_24_per_body",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 96
+      },
+      "estimated_requests": 9216,
+      "purpose": "One initial agent per body, B=2N, request cap=12N"
+    },
+    {
+      "id": "scale_16_fixed_total",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 3072,
+      "purpose": "Eight initial agents, B=16, team request cap96"
+    },
+    {
+      "id": "scale_24_fixed_total",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 3072,
+      "purpose": "Eight initial agents, B=16, team request cap96"
+    },
+    {
+      "id": "process_4",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 6,
+        "execution_modes": 2,
+        "mean_calls": 16
+      },
+      "estimated_requests": 768,
+      "purpose": "Simulator versus separate processes"
+    },
+    {
+      "id": "gazebo_4",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 6,
+        "engines": 2,
+        "mean_calls": 16
+      },
+      "estimated_requests": 768,
+      "purpose": "VMAS versus Gazebo with unchanged protocols"
+    },
+    {
+      "id": "process_8",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 6,
+        "execution_modes": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 1536,
+      "purpose": "Simulator versus separate processes"
+    },
+    {
+      "id": "gazebo_8",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 2,
+        "worlds": 6,
+        "engines": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 1536,
+      "purpose": "VMAS versus Gazebo with unchanged protocols"
+    },
+    {
+      "id": "wall_clock",
+      "factors": {
+        "llm_methods": 4,
+        "policy_seeds": 2,
+        "worlds": 12,
+        "timing_modes": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 6144,
+      "purpose": "Calibrated versus measured inference timing"
+    },
+    {
+      "id": "operating_conditions",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 3,
+        "worlds": 8,
+        "conditions": 3,
+        "mean_calls": 32
+      },
+      "estimated_requests": 4608,
+      "purpose": "Baseline, doubled latency, halved bandwidth"
+    },
+    {
+      "id": "theory_fixed_mobility",
+      "factors": {
+        "llm_methods": 2,
+        "policy_seeds": 3,
+        "layouts": 12,
+        "realizations": 2,
+        "mean_calls": 32
+      },
+      "estimated_requests": 4608,
+      "purpose": "Common temporal evidence bound"
+    }
+  ],
+  "estimated_request_subtotal": 507936,
+  "planning_request_envelope": 650000,
+  "reserve_requests": 142064,
+  "non_llm_work": {
+    "mappo_confirmatory_episodes": 1920,
+    "classical_confirmatory_episodes": 384,
+    "initial_mappo_joint_transitions_per_seed": 2000000,
+    "mappo_search_seeds": 5,
+    "tiny_graph_cases": 12,
+    "credit_explorer_hosts": 2,
+    "credit_explorer_max_credits": 4,
+    "additional_diagnostics": "Meter conventional and deterministic replacement runs; zero LLM calls does not mean zero compute"
+  },
+  "compute": {
+    "initial_gpu": "NVIDIA RTX 6000 Ada (user reported; inspection pending)",
+    "initial_gpu_count": 1,
+    "gpu_hours_estimate": [
+      250,
+      700
+    ],
+    "mixed_requests_per_second_assumption": [
+      0.5,
+      2.0
+    ],
+    "illustrative_l40s_usd_hour": 1.09,
+    "illustrative_rental_usd": [
+      272.5,
+      763.0
+    ],
+    "spend_authorized": true,
+    "actual_quote": null,
+    "approved_spend_limit": null,
+    "concurrency_rule": "ceil(remaining_gpu_hours/(scheduling_utilization*remaining_wall_hours))",
+    "six_day_workers_at_85percent_utilization": [
+      3,
+      6
+    ],
+    "worker_selection": "Use only existing Pod; benchmark actual mixture before concurrency decisions",
+    "hardware_verified": false,
+    "existing_pod_use_authorized": true,
+    "additional_paid_resources_authorized": false,
+    "pod_termination_authorized": false,
+    "historical_l40s_quote_not_applicable": true,
+    "authorization_scope": "Existing user-provided Pod only; no resource provisioning or Pod termination"
+  },
+  "figures": {
+    "default_count": 4,
+    "optional_fifth": "Independent-engine fidelity if substantive",
+    "default_tables": 2,
+    "specification": "paper_figures_submission_plan.md",
+    "data_rule": "Measured runs only; no fabricated result plots"
+  },
+  "before_freeze": [
+    "Implementation correctness gates",
+    "Model and container revisions",
+    "Dataset hashes and actual external event count",
+    "Pilot latency and throughput distributions",
+    "Schema/output-cap validation",
+    "Power and sample-size assessment",
+    "Primary equal-candidate versus additional equal-time comparison registry",
+    "Selected comparator rule and tie handling",
+    "Cost and concurrency decision",
+    "Exact analysis and figure selection code",
+    "All seed and scenario manifests"
+  ],
+  "sources": {
+    "conference": "https://icaisc.eu/",
+    "runpod_pricing": "https://www.runpod.io/pricing",
+    "vmas": "https://arxiv.org/abs/2207.03530",
+    "temporal_networks": "https://arxiv.org/abs/1108.1780"
+  }
+}

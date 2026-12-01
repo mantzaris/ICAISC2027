@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gprme-flood-swarm"
+version = "0.1.0"
+description = "Causal generative flood-sensing swarm research"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8,<4"]
+gpu = ["torch>=2.6", "vmas>=1.5", "transformers>=4.51", "vllm>=0.8.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

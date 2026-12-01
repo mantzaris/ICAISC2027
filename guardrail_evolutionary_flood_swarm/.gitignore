@@ -1,0 +1,22 @@
+# Persistent raw evidence belongs on verified Pod storage. Local development only.
+work/
+runs/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+models/
+checkpoints/
+cache/
+*.jsonl
+*.jsonl.gz
+*.parquet
+*.mp4
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
