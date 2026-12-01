@@ -1,0 +1,46 @@
+{
+  "schema": "gprme.compact_search_inspected_resume.v1",
+  "recorded_utc": "2026-12-01T18:59:46.137726+00:00",
+  "current_supervisor": {
+    "pid": 1790493,
+    "start_ticks": 6705225,
+    "argv_hex": "2f686f6d652f6d656f772f446f63756d656e74732f7265706f732f494341495343323032372f67756172647261696c5f65766f6c7574696f6e6172795f666c6f6f645f737761726d2f2e76656e762f62696e2f707974686f6e002f686f6d652f6d656f772f446f63756d656e74732f7265706f732f494341495343323032372f67756172647261696c5f65766f6c7574696f6e6172795f666c6f6f645f737761726d2f776f726b2f636f6d706163745f7365617263685f76312f72756e302f72756e5f636f6d706163745f7365617263685f71756575652e7079002d2d7175657565002f686f6d652f6d656f772f446f63756d656e74732f7265706f732f494341495343323032372f67756172647261696c5f65766f6c7574696f6e6172795f666c6f6f645f737761726d2f776f726b2f636f6d706163745f7365617263685f76312f72756e302f71756575652e6a736f6e002d2d65786563757465002d2d776169742d666f722d70696c6f74002d2d726573756d652d7365616c656400",
+    "argv_display": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/bin/python /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/run_compact_search_queue.py --queue /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/queue.json --execute --wait-for-pilot --resume-sealed "
+  },
+  "session": 85113,
+  "preserved_state_pid_is_original_start": 1684285,
+  "queue": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/queue.json",
+    "sha256": "edde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442"
+  },
+  "prior_state": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_study_v1/search-queue-before-inspected-resume-1.json",
+    "sha256": "bfdb2f452c24ce693e2f3a58e0af2a9781621d457cc418dc8936184fc4b508e2"
+  },
+  "audit": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/independent_audit.json",
+    "sha256": "9c456ffbd35c0d4b2d86b1ca4e1f585da4be797a0e9a3e6b72680be45a87fef4"
+  },
+  "original_edges": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/post_completion/empirical_edges.json",
+    "sha256": "9919a053030a3f6d39e4153011e363ee60ba65f1c2454c198d8e71521d7e6570"
+  },
+  "edge_outcome_independently_reconciled": true,
+  "unchanged_compact_grid": {
+    "rho": [
+      0.5
+    ],
+    "recovery": [
+      0.5
+    ],
+    "switch": [
+      0.5
+    ]
+  },
+  "automatic_retry": false,
+  "repeated_experiment_calls": 0,
+  "reporting_restart_configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run1/configuration.json",
+    "sha256": "602c304c03d58d0dacfa5c8c0293644caab436160e982e75ff6244b5e4cb648b"
+  }
+}

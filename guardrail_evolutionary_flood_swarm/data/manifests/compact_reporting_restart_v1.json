@@ -1,0 +1,22 @@
+{
+  "schema": "gprme.compact_reporting_inspected_restart.v1",
+  "recorded_utc": "2026-12-01T19:03:23.359630+00:00",
+  "status": "waiting_for_closed_audited_experiments",
+  "configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run1/configuration.json",
+    "sha256": "602c304c03d58d0dacfa5c8c0293644caab436160e982e75ff6244b5e4cb648b"
+  },
+  "started": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run1/started.json",
+    "sha256": "7c62fdfaf9418c0b064b5445d91c593393bcc5ca30d8e93b24303fa1cd3da5bf"
+  },
+  "pid": 1792840,
+  "session": 17863,
+  "prior_failure": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run0/requires_inspection.json",
+    "sha256": "9e168e5d264a9679269e773957cb9e298251391325bfc23279b512c9f4e65a11"
+  },
+  "automatic_retry": false,
+  "model_or_training_work_repeated": false,
+  "final_visual_review_required": true
+}

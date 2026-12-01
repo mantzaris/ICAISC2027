@@ -1,0 +1,20 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "closed_inputs": [
+    "work/descriptor_pilot_v1/20261201T141000Z",
+    "data/manifests/descriptor_pilot_v1",
+    "work/compact_reporting_v1/run0",
+    "work/compact_search_v1/run0/original_descriptor_audit.log",
+    "work/compact_search_v1/run0/original_edge_analysis.log",
+    "work/compact_search_v1/run0/original_pilot_prerequisite.json",
+    "work/compact_study_v1/descriptor-audit-loader-tests.log",
+    "work/compact_study_v1/descriptor-closed-audit-attempt2.log",
+    "work/compact_study_v1/descriptor-audit-loader-repair.json",
+    "work/compact_study_v1/search-queue-before-inspected-resume-1.json",
+    "work/compact_study_v1/search-queue-launch.log",
+    "work/compact_study_v1/reporting-pipeline-launch.log",
+    "data/manifests/descriptor_audit_loader_repair_v1.json"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "scope": "Whole closed original19-candidate pilot and sealed CPU audit/edge records; failed pre-search and reporting attempts retained. Active compact search/evaluation/reporting run1 and server excluded."
+}

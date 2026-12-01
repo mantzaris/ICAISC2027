@@ -1,3 +1,11 @@
+# Compact searches active after inspected prerequisite repair — 2026-12-01T19:03:23.359630+00:00
+
+The first compact search P0-FULL is running (worker1790496). The resumed captured supervisor isPID1790493, tool session85113; wrapper1790492. Its frozen queue SHA remainsedde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442. The queue state's `pid` field preserves the original1684285 start and is historical; use `data/manifests/compact_search_resume_v1.json` for the current exact process/start/argv identity. Resume log `work/compact_study_v1/search-queue-resume-1.log`. No original policy experiment was repeated. The original edge artifact independently agrees with the complete pilot audit: all axes collapsed.
+
+Evaluation PID1734970 remains the same waiting process and will run after all six searches close. Reporting-only **run1/PID1792840/session17863** is now waiting on the correct resumed identities; configuration SHA`602c304c03d58d0dacfa5c8c0293644caab436160e982e75ff6244b5e4cb648b`, log `work/compact_study_v1/reporting-pipeline-resume-1.log`. Run0 and its watchdog failure remain untouched. No automatic retry is enabled. Final four figures, two tables, manuscript, PDF page review, complete compact results and final reporting backup are still pending actual experiments.
+
+The whole original pilot and failed prerequisite/reporting attempt are backed up:2,033files/233,285,721source bytes/142,875,053archive bytes, SHA`c32c5ba2f4467318a7b47faf5bd062a7dedddfec82e4f1585ce187c6904cada6`; receipt `data/manifests/closed_evidence_backup_20261201T190015832140Z.json`. Every member verified, sources stable, same filesystem only. About100.43GiB free at19:01UTC;20GiB floor remains. No training restart, cloud use, deletion, push or submission.
+
 # Original descriptor pilot closed and independently audited — 2026-12-01T18:58:24.696279+00:00
 
 All19proposal observations/13distinct genomes and152stages are sealed and independently audited. Actual physical costs:7,964model calls,10,709,463input/768,422output tokens,16,599.902931GPU allocation seconds,1,188.858889reported CPU seconds,2,922,820.661J GPU-board energy. All three original six-bin axes collapsed: rho quantiles all0.5; recovery and switch all0. No edges are invented. The original gate fails. The already-prospective compact fixed grid is unchanged.
