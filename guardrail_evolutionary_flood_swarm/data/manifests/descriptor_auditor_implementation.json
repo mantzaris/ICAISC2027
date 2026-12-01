@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "closed_only_auditor_implementation_tests_passed_not_pilot_evidence",
+  "actual_model_requests": 0,
+  "active_pilot_outcomes_read": false,
+  "test_count": 11,
+  "test_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/descriptor_audit_unit_tests.log",
+    "sha256": "123e63e08b905bc9086e6d1e12e50eed301aa880e37dff7b74a19afbb21ecf9c"
+  },
+  "source_sha256": {
+    "analysis/audit_descriptor_pilot.py": "be3de784eb0ffd05b070086847082decc30783827966a462f5ff4d8dc7987c47",
+    "analysis/audit_panel_integration.py": "b630ad3ff3c09515fed2892d354ec969fa5b5a037d1de9d2c1138e42008c73bf",
+    "tests/test_descriptor_audit.py": "5b07019e51f1e09d6a7d801f570f2f9025296e90fe6746e990fe1a9b45461a9d",
+    "docs/descriptor_pilot_audit.md": "70c475a74f9191ff506191eab6d60873fde8cacbcd810952d808c7675269c000"
+  },
+  "scope": [
+    "actual conserved-ledger birth/retirement/host-failure and snapshot-prefix reconstruction",
+    "frozen source namespace isolation with identical initializers",
+    "real serving/journal code with intercepted synthetic HTTP; exact body tamper detection",
+    "zero-HTTP local prompt rejection remains owned but has no physical usage",
+    "replicated same-host/tick/size transmissions join FIFO and one sensor stays one source",
+    "active worker concurrency and sampled counter/power/unavailable telemetry provenance",
+    "closed-only gate before outcome access; complete-order type7/collapse and duplicate weighting"
+  ],
+  "limits": [
+    "All transport tests use explicitly intercepted synthetic HTTP; no actual model request was made.",
+    "Full19-candidate152-stage audit has not run and cannot run until the whole fixed pilot closes.",
+    "These tests establish implementation behavior only, not empirical edges, service efficacy or scientific adequacy."
+  ]
+}
