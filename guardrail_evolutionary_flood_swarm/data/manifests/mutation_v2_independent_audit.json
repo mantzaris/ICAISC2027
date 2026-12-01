@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "status": "closed_mutation_v2_independently_audited",
+  "confirmatory": false,
+  "actual_new_model_requests": 0,
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation_diversity_v2/20261201T114642473855Z",
+  "analysis_sha256": "8786312f0bd285a38ad3e6e65c538b3ab2a6c686e80f7a35217687115ca1a10e",
+  "manifest_sha256": "c525641cb357806108ad3e540e12ac1ba46a6536597535d6f06194c15a01b453",
+  "result_sha256": "ac3450740a5d0b64cf19e71c19def9b350dc484c5570692a3360d8362407bcb4",
+  "source_digest": "45085aaa6909ffc6f9b6b0629d7f3630578c8efd4f309c729ce4eb8a0470758b",
+  "configuration_sha256": "09b86cb76fb017c6288cad5bc6086c04a58a11e0b4b73a729ff164219059fd24",
+  "families": {
+    "typed": {
+      "attempts": 12,
+      "dispositions": {
+        "identity_proposal": 7,
+        "eligible": 5
+      },
+      "unique_eligible_genomes": 1,
+      "unique_typed_execution_signatures": 1,
+      "gate_passed": false
+    },
+    "text": {
+      "attempts": 12,
+      "dispositions": {
+        "eligible": 7,
+        "identity_proposal": 5
+      },
+      "unique_eligible_genomes": 5,
+      "unique_typed_execution_signatures": null,
+      "gate_passed": false
+    }
+  },
+  "diversity_gate_passed": false,
+  "unique_canonical_outputs_including_parent": 7,
+  "variants": {
+    "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e": {
+      "count": 12,
+      "changes": {},
+      "request_ids": [
+        "20261201T114642473855Z-mutation-0",
+        "20261201T114642473855Z-mutation-8",
+        "20261201T114642473855Z-mutation-10",
+        "20261201T114642473855Z-mutation-11",
+        "20261201T114642473855Z-mutation-12",
+        "20261201T114642473855Z-mutation-14",
+        "20261201T114642473855Z-mutation-15",
+        "20261201T114642473855Z-mutation-16",
+        "20261201T114642473855Z-mutation-18",
+        "20261201T114642473855Z-mutation-19",
+        "20261201T114642473855Z-mutation-21",
+        "20261201T114642473855Z-mutation-23"
+      ]
+    },
+    "2f56792464607eb454872ce20b47ff36e05006710fe1d261ed0d79f08dbaa8bd": {
+      "count": 1,
+      "changes": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "child": "Request an additional sensor for two-source tasks and prioritize local analysis."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize local analysis when multiple sensors are available to reduce network load and improve reliability."
+        },
+        "replication": {
+          "parent": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+          "child": "Spawn for useful concurrent local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "20261201T114642473855Z-mutation-1"
+      ]
+    },
+    "a769ec82b89573a67a825ced84c36bfbee49edf0f7155f82cf5950c5bf5288d1": {
+      "count": 5,
+      "changes": {
+        "message_priorities": {
+          "parent": [
+            "fresh_evidence",
+            "corroboration",
+            "task"
+          ],
+          "child": [
+            "corroboration",
+            "fresh_evidence",
+            "task"
+          ]
+        }
+      },
+      "request_ids": [
+        "20261201T114642473855Z-mutation-2",
+        "20261201T114642473855Z-mutation-4",
+        "20261201T114642473855Z-mutation-6",
+        "20261201T114642473855Z-mutation-20",
+        "20261201T114642473855Z-mutation-22"
+      ]
+    },
+    "97f20218b7306c049db0fc7fda5df0afb8769ebfcd25582776fd42f15b3c5025": {
+      "count": 3,
+      "changes": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "child": "Request an additional sensor for multi-source analysis."
+        }
+      },
+      "request_ids": [
+        "20261201T114642473855Z-mutation-3",
+        "20261201T114642473855Z-mutation-5",
+        "20261201T114642473855Z-mutation-7"
+      ]
+    },
+    "49ddd057a2d31412d5c23adfb2713de914b683fcd0b5acf4f9710d9289652d9e": {
+      "count": 1,
+      "changes": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "child": "Request an additional sensor for two-source tasks and delegate verification to the verifier role."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize verification tasks for the verifier role when possible to improve reliability and reduce redundant work."
+        }
+      },
+      "request_ids": [
+        "20261201T114642473855Z-mutation-9"
+      ]
+    },
+    "ef71f25c336068afa9d439fc743b02a3d38008a0d191a93f374de152db30b4a9": {
+      "count": 1,
+      "changes": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "child": "Request additional sensors for multi-source task coordination."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize tasks with higher evidence value and lower rejection rates based on historical performance data."
+        }
+      },
+      "request_ids": [
+        "20261201T114642473855Z-mutation-13"
+      ]
+    },
+    "84b474f47e120c831411c00b590c98ac7ecd29e7864fd50f2f3d05f429e5206d": {
+      "count": 1,
+      "changes": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "child": "Request an additional physical sensor for multi-source tasks."
+        }
+      },
+      "request_ids": [
+        "20261201T114642473855Z-mutation-17"
+      ]
+    }
+  },
+  "model_requests": 24,
+  "input_tokens": 24158,
+  "output_tokens": 5103,
+  "allocated_gpu_seconds": 161.15853219099517,
+  "summed_request_allocation_seconds": 160.75655184099014,
+  "gpu_energy_joules": 33269.587,
+  "limitations": [
+    "All24 charged proposals retained; gate remains failed and closed.",
+    "No runtime candidate was evaluated by this operator pilot; no usefulness claim.",
+    "Historical v3 ordinary TRAIN feedback remains attributed; no held-out/probe outcomes.",
+    "Allocated GPU wall intervals and board energy; not kernel-active time."
+  ]
+}

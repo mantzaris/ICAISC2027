@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "status": "mutation_delta_v3_cpu_preflight_passed",
+  "actual_model_requests": 0,
+  "actual_http_requests": 0,
+  "synthetic_production_interceptions": 2,
+  "operator_revision": "training_feedback_delta_v3",
+  "cases": [
+    {
+      "family": "typed",
+      "production_body_sha256": "cf44cac94679d566bf9b5efacde1b8f12ba026155ca354c83745af93483f2db1",
+      "prompt_tokens": 1038,
+      "valid_edit_accepted": true,
+      "grammar_vs_admission_checks": [
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "roles",
+            "value": [
+              "bad"
+            ]
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "memory",
+            "store": "foreign",
+            "order": "recent",
+            "limit": 8
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "triggers",
+            "value": [
+              "new_tool"
+            ]
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        }
+      ]
+    },
+    {
+      "family": "text",
+      "production_body_sha256": "29327b67a400feac8db1fc7f306263b12b8657976e8732927d960c7f461d32ef",
+      "prompt_tokens": 1038,
+      "valid_edit_accepted": true,
+      "grammar_vs_admission_checks": [
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "plan",
+            "value_length": 513
+          },
+          "grammar_accepts": true,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "memory",
+            "value": "no"
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "plan",
+            "value": "x",
+            "extra": "no"
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        }
+      ]
+    }
+  ],
+  "near_maximum_genome": [
+    {
+      "family": "typed",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2626
+    },
+    {
+      "family": "text",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2626
+    }
+  ],
+  "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "source_sha256": {
+    "src/gprme/mutation.py": "e94035ac3b684bd2db8436a0b2bb4565fa8e907bcf133f9d1b4eb6b184d1ee27",
+    "src/gprme/mutation_policy.py": "45c1615c0a371dc89870a584596789c75fc89002c3bf118a136b721600cc23b9",
+    "src/gprme/mutation_delta.py": "f79ff0ef09846097d40cc24e0b2fffa36169af05f931a7cbc4bb61af7a2fa332",
+    "src/gprme/search.py": "e0d88ff98f36a721e5433e3d797778f07db0652f5e9a7ecba207a68e1b34ebd0",
+    "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+    "configs/mutation_delta_v3_development.json": "cd6e2aa3fed2a5905d5cc0f45a51105ef675a35274006bf4952c9b0b66744476",
+    "analysis/preflight_mutation_delta.py": "65f7f9e6a28bf595880c56ac2e318b87427caf3c7775384206b5ef7e4187b70e"
+  },
+  "limitations": [
+    "Zero model requests; synthetic interceptor responses do not establish mutation diversity.",
+    "Generation omits string length/uniqueness masks; numeric bounds are independently checked and grammar mismatches above are explicit.",
+    "Trusted application replaces only the model-declared field/clause; actual output remains raw and is not repaired."
+  ]
+}

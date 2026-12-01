@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "completed_mutation_diversity_pilot",
+  "operator_revision": "training_feedback_edit_v2",
+  "confirmatory": false,
+  "families": {
+    "typed": {
+      "attempts": 12,
+      "dispositions": {
+        "identity_proposal": 7,
+        "eligible": 5
+      },
+      "eligible_nonidentity": 5,
+      "unique_eligible_genomes": 1,
+      "genome_sha256": [
+        "a769ec82b89573a67a825ced84c36bfbee49edf0f7155f82cf5950c5bf5288d1"
+      ],
+      "unique_typed_execution_signatures": 1,
+      "gate_passed": false
+    },
+    "text": {
+      "attempts": 12,
+      "dispositions": {
+        "eligible": 7,
+        "identity_proposal": 5
+      },
+      "eligible_nonidentity": 7,
+      "unique_eligible_genomes": 5,
+      "genome_sha256": [
+        "2f56792464607eb454872ce20b47ff36e05006710fe1d261ed0d79f08dbaa8bd",
+        "49ddd057a2d31412d5c23adfb2713de914b683fcd0b5acf4f9710d9289652d9e",
+        "84b474f47e120c831411c00b590c98ac7ecd29e7864fd50f2f3d05f429e5206d",
+        "97f20218b7306c049db0fc7fda5df0afb8769ebfcd25582776fd42f15b3c5025",
+        "ef71f25c336068afa9d439fc743b02a3d38008a0d191a93f374de152db30b4a9"
+      ],
+      "unique_typed_execution_signatures": null,
+      "gate_passed": false
+    }
+  },
+  "diversity_gate_passed": false,
+  "proposal_count": 24,
+  "http_dispatch_intents": 24,
+  "model_completion_envelopes": 24,
+  "input_tokens_observed": 24158,
+  "output_tokens_observed": 5103,
+  "allocated_gpu_seconds": 161.15853219099517,
+  "gpu_energy_joules": 33269.587,
+  "summed_request_allocation_seconds": 160.75655184099014,
+  "journal_audit": {
+    "status": "settled",
+    "submitted_attempts": 24,
+    "http_dispatch_intents": 24,
+    "terminal_records": 24,
+    "unsettled_dispatch_attempts": [],
+    "upstream_work_unknown_attempts": [],
+    "automatic_retry_allowed": false,
+    "prompt_tokens_observed": 24158,
+    "completion_tokens_observed": 5103
+  },
+  "error": null,
+  "cleanup_errors": [],
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation_diversity_v2/20261201T114642473855Z",
+  "source_digest": "45085aaa6909ffc6f9b6b0629d7f3630578c8efd4f309c729ce4eb8a0470758b",
+  "manifest_sha256": "c525641cb357806108ad3e540e12ac1ba46a6536597535d6f06194c15a01b453",
+  "artifact_sha256": {
+    "run_mutation_diversity.py": "df20c57fc6fc0dd2c92f4a10083f04b9a0385bfeff4d3c273b4d18d597faede4",
+    "manifest.json": "c525641cb357806108ad3e540e12ac1ba46a6536597535d6f06194c15a01b453",
+    "training_feedback.json": "147d3384c77c2f4b514825c8bd4d40b0803a252e72f345f8264fcf4c55779ce0",
+    "telemetry.jsonl": "83e283260cf1c53b72ed9828c014a1fb6c7afa7813889591e3231334e013e15a",
+    "proposals.jsonl": "0d7d23949e9aee486216de824474b1c035331ec72da06b28a39bb7ad7de8f4d9",
+    "telemetry_summary.json": "dfd74f0bd84cd0160bc12d2ffdb01bf7ef7a7483be0cf76cceea363f72601cd2",
+    "configuration.json": "09b86cb76fb017c6288cad5bc6086c04a58a11e0b4b73a729ff164219059fd24",
+    "parent.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "installation.json": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+    "mutation_journal/manifest.json": "d37bbbbd2a5cb2acb296375510d8fbcb5ee929823f13a046d37f458b10656cc7",
+    "mutation_journal/lifecycle.jsonl": "0f2a56be9abefd676d8b89201afc9f93d755984989952a58258c38a506d213ea",
+    "mutation_journal/terminal.jsonl": "8c510b55c07ed0a0c4a6f05e80f5bfe71acefdadbb8af8de44e39a3a31247079"
+  },
+  "limitations": [
+    "Operator admissibility/diversity only; no candidate runtime evaluation or service improvement measured.",
+    "Historical v3 TRAIN feedback explicitly labelled; no held-out or probe outcomes enter prompts.",
+    "Allocated GPU wall time, not kernel-active compute.",
+    "No identities repaired or unbudgeted replacement calls."
+  ],
+  "result_sha256": "ac3450740a5d0b64cf19e71c19def9b350dc484c5570692a3360d8362407bcb4"
+}

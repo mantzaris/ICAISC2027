@@ -1,0 +1,7 @@
+# Closed mutation v2 outcome
+
+The fixed 24-call `training_feedback_edit_v2` pilot completed and failed its predeclared diversity gate. The independent audit includes every request and reproduces the same result: typed proposals yielded five admissible edits out of twelve, all with one canonical child and one executable signature; text proposals yielded seven admissible edits out of twelve and five unique children. Twelve outputs exactly copied the parent. Neither family met the required eight admissible edits; typed diversity also fell below four signatures.
+
+All 24 HTTP/model responses and their durable submitted/dispatch/terminal records reconcile with exact bodies, parent, historical TRAIN feedback and model usage. They used 24,158 input tokens and 5,103 output tokens. The complete allocated GPU interval was 161.158532191 seconds and board energy was 33,269.587 J; summed serial request intervals were 160.756551841 seconds. No candidate runtime episode was executed. No rejected or duplicate proposal was discarded, repaired or replaced.
+
+Evidence: `work/mutation_diversity_v2/20261201T114642473855Z`, `data/manifests/mutation_v2_independent_audit.json`, and `analysis/audit_mutation_v2.py`. The audit verifies frozen source and artifact hashes, reconstructs TRAIN feedback from its sealed original job, independently classifies edits and executable signatures, checks the fixed seeds/order and reconciles telemetry. The v2 batch and gate are closed and unchanged.

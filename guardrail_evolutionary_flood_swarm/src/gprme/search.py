@@ -153,7 +153,8 @@ class Search:
                 raise ValueError("pilot-derived six-bin edges required for every descriptor")
             cell(0.0, edges[axis])
         from .mutation_policy import LEGACY_REVISION, REVISION
-        if mutation_revision not in (LEGACY_REVISION, REVISION):
+        from .mutation_delta import REVISION as DELTA_REVISION
+        if mutation_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION):
             raise ValueError("unsupported mutation operator revision")
         self.mutation_revision = mutation_revision
         self.method, self.panel = method, dict(fixed_panel)
@@ -207,13 +208,20 @@ class Search:
                      "panel_hash": self.panel_hash, "method": self.method,
                      "metadata": deepcopy(proposal.get("metadata", {}))}
             try:
-                genome = compile_genome(proposal["raw"])
+                if self.mutation_revision == "training_feedback_delta_v3":
+                    from .mutation_delta import apply_delta
+                    from .mutation_policy import family_for
+                    from .schema import DEFAULT_GENOME
+                    applied = apply_delta(proposal["raw"], parent if parent is not None else DEFAULT_GENOME, family_for(index))
+                    genome = compile_genome(applied)
+                else:
+                    genome = compile_genome(proposal["raw"])
                 if self.mutation_revision != "legacy_v1":
                     from .schema import compile_runtime_genome
                     genome = compile_runtime_genome(genome)
                 digest = canonical_hash(genome)
             except (ValueError, TypeError) as error:
-                event.update(status="invalid_genome", error=str(error))
+                event.update(status="invalid_delta" if self.mutation_revision == "training_feedback_delta_v3" else "invalid_genome", error=str(error))
                 self.history.append(event)
                 continue
             if self.mutation_revision != "legacy_v1":
@@ -232,6 +240,10 @@ class Search:
                     validate_feedback(feedback, canonical_hash(selected_parent), contract["runtime_contract_revision"])
                     if canonical_hash(feedback) != contract.get("feedback_sha256"):
                         raise ValueError("proposal feedback digest mismatch")
+                    if self.mutation_revision == "training_feedback_delta_v3" and (
+                            metadata.get("compiled_genome") != genome or
+                            metadata.get("compiled_genome_sha256") != digest):
+                        raise ValueError("recorded delta application differs from independent selected-parent decoding")
                 except (ValueError, KeyError) as error:
                     event.update(status="invalid_mutation_contract", error=str(error))
                     self.history.append(event)
