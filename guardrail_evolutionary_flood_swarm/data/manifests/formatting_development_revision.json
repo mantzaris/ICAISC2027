@@ -1,0 +1,70 @@
+{
+  "attestation": "New launch manifest and live argv must both match the shared configuration; prior immutable launch records are retained.",
+  "effective_server_configuration": {
+    "backend": "xgrammar",
+    "disable_any_whitespace": true
+  },
+  "episode_evidence": {
+    "admitted_plans": 20,
+    "e2e_seconds": {
+      "max": 21.91377576800005,
+      "p50": 17.05885748199944,
+      "p95": 20.450382372500826
+    },
+    "formatting_whitespace_characters_outside_strings": {
+      "max": 2112,
+      "p50": 131.0,
+      "p95": 780.0,
+      "total": 16721
+    },
+    "handle_resolutions": 0,
+    "issued_tasks": 16,
+    "late_plans": 53,
+    "physics_steps": 1800,
+    "primitive_counts": {
+      "move": 6,
+      "request": 5,
+      "sample": 20,
+      "transmit": 5,
+      "wait": 4
+    },
+    "proposed_validity_seconds": {
+      "n": 78,
+      "p50": 10.0,
+      "p95": 31.649999999999906
+    },
+    "requests": 91,
+    "sample_bindings": 20,
+    "truncated_requests": 13,
+    "valid_tasks": 0,
+    "worker_elapsed_seconds": {
+      "p50": 4.565188721000595,
+      "p95": 6.393153650500608
+    }
+  },
+  "expiry_bounds_seconds_after_context": [
+    10,
+    90
+  ],
+  "expiry_change_applied": false,
+  "expiry_guidance_candidate": "For eight-body development only, allow roughly25s for queue/inference before planned travel/actions, derived by rounding prior20.45s p95 upward. Reassess after formatting change; do not extrapolate to16/24 bodies.",
+  "formatting_semantics": "Restrict optional JSON spacing; fixed JSON separators may retain spaces. Never strip generated string contents.",
+  "installed_source_conclusion": "StructuredOutputsParams accepts the field, but V1 backend construction reads only engine configuration and request grammar compilation receives only type/specification.",
+  "new_model_requests": 0,
+  "per_request_flag_effective_in_installed_v1": false,
+  "recorded_utc": "2026-12-01T06:42:41.684047+00:00",
+  "schema": 1,
+  "source_episode": "work/local_pilot/episode-n8-healthy-seed100-attempt2",
+  "source_sha256": {
+    ".venv/lib/python3.10/site-packages/vllm/config/structured_outputs.py": "9f45c67dc2774e72cc46e2ac7e8a77953df64f67c90f83af42c10edb6b830bf3",
+    ".venv/lib/python3.10/site-packages/vllm/sampling_params.py": "8219442773ae7cca6d3b63507438e8b0654fbcf024bf7f037dd80ed9f860bf01",
+    ".venv/lib/python3.10/site-packages/vllm/v1/structured_output/__init__.py": "a57949bcad40fcc3b00f8a2c504b279085f1e6af53b1bc1b4c7f9c655b0452ef",
+    ".venv/lib/python3.10/site-packages/vllm/v1/structured_output/backend_xgrammar.py": "760c3a488027464ff530c39cd1c57840a62f9ef9b5156c82995f40a25f3a013f",
+    "work/local_pilot/episode-n8-healthy-seed100-attempt2/events.stream.jsonl": "b04463f4276b297879f4f6198c3f7e09898aa320b129196eefa67714f88a6520",
+    "work/local_pilot/episode-n8-healthy-seed100-attempt2/manifest.json": "1fb1cb02e56a8dc3a626375e113eea8383e72cafd56f2149166fb28c412c5018",
+    "work/local_pilot/episode-n8-healthy-seed100-attempt2/metrics.json": "2e153ef98cd4542ab5243d1ad5c8f2ff966e616f3c245b06c54cc0a0769a31e6",
+    "work/local_pilot/episode-n8-healthy-seed100-attempt2/model_raw.stream.jsonl": "7f25ad92b7f144410b1bcee8985b14f5533dcfdaeb8b8c79dfd6f0a64d4fbf2a"
+  },
+  "status": "prospective_server_formatting_revision_after_development_attempt2",
+  "string_contents_preserved": true
+}

@@ -2,9 +2,11 @@
 
 ## Current state
 
-**Research incomplete. Executable genome/dynamics/durability implemented; pinned local model installed, live serving verification underway. Protocol remains DRAFT.** Updated December 1, 2026 (America/New_York).
+**Research incomplete. The pinned local BF16 server and required 1,000-request mixed workload have run; protocol remains DRAFT.** Updated December 1, 2026.
 
-The continuation adds compiled genome v2 rules, shared obstacle routing and integrated braking, durable event/request streams, strict failure classification, model provenance verification, measured GPU telemetry and a prospective mixed-pilot runner. All **128 current automated tests pass**. Pinned Qwen3-8B files have been downloaded and verified against upstream; vLLM 0.11.0 / PyTorch 2.8.0 / Transformers 4.57.1 are installed in the ignored local environment. The launcher is rehashing the snapshot and testing BF16 before live serving. No confirmatory comparison, MAPPO training, external replay or VMAS/Gazebo validation has run. Historical development results below remain historical and are not rerelabeled as current-source results.
+The 1,000-request workload completed 800 runtime, 100 reflection and 100 mutation calls in 1,963.738331857 seconds, with CPU physics advancing during all 1,000 calls. No HTTP request failed. The reflection validator rejected 38 outputs, including one truncation; all runtime/mutation outputs passed their respective compilers, which does not establish useful execution. Sampled peak VRAM was 24,455,020,544 bytes and selected-board NVML counter energy was 386,880.424 J. These values are one repeated-context development workload, not a study-wide forecast or independent policy comparison. The compact audit is being finalized; raw evidence is in `work/local_pilot/mixed-1000-attempt0`.
+
+The three earlier eight-body generative attempts remain retained, including their zero-task/zero-displacement outcomes. Representative episodes under the final serving configuration are next. The current environment passes 163 tests. Full-state recovery probes/search integration, tuned baselines/MAPPO, inference failure bursts, external replay, independent physics validation, row-specific forecasts and confirmatory runs remain incomplete. No test-bank performance has been accessed.
 
 ## December 1 continuation milestone
 
@@ -87,7 +89,7 @@ Use the local project filesystem; no remote project path is needed. Local ignore
 
 All source, selected figures/PDF, compact summaries and provenance stay in this project. Raw logs are ignored, preserved, and need a verified backup where available; do not assume ignored files are backed up by Git. No background local or remote jobs remain at handoff. Initial smoke tests exposed syntax/timing/provenance bugs; these were corrected before the recorded batch. The scientific implementation audit records resolved and remaining issues.
 
-## Local GPU migration and usage
+## Historical local GPU migration (before live serving)
 
 On December 1, 2026 the user replaced remote execution with their local **NVIDIA RTX 5000 Ada Generation 32 GB**. Host-level `nvidia-smi` verified **32,760 MiB**, driver **590.48.01**, and 11 MiB used at inspection. A **Quadro T2000 4,096 MiB** was also visible; do not use it for this study. Device indexes can change: discover the RTX 5000 UUID before setting `CUDA_VISIBLE_DEVICES` for each model/training process.
 
@@ -133,6 +135,6 @@ The common executor now supports a plan-local `$sample` return-value reference. 
 
 ## Compact JSON serving milestone (before mixed workload)
 
-Third 8-body development attempt `episode-n8-healthy-seed100-attempt2` completed 91 actual HTTP requests / 1,800 physics steps, 89,992 prompt / 11,542 output tokens. Twenty admitted plans executed primitives, but all bodies still had zero displacement and zero task completions. There were 53 late plans and 10 truncated outputs. The three retained attempts sum to 229 requests, 602.008645563 measured GPU allocation seconds and 74,777.410 J of selected-board counter energy. See the independently hash-checked `local_episode_preliminary_audit.json`; these are revisions of the same development world, not independent replicates.
+Third 8-body development attempt `episode-n8-healthy-seed100-attempt2` completed 91 actual HTTP requests / 1,800 physics steps, 89,992 prompt / 11,542 output tokens. Twenty admitted plans executed primitives, but all bodies still had zero displacement and zero task completions. There were 53 late plans and 13 truncated model outputs: 10 triggered in-simulation rejection events and 3 arrived during terminal drain. The three retained attempts sum to 229 requests, 602.008645563 measured GPU allocation seconds and 74,777.410 J of selected-board counter energy. See the independently hash-checked `local_episode_preliminary_audit.json`; these are revisions of the same development world, not independent replicates.
 
 Repeated optional JSON whitespace consumed output caps in the third attempt. Installed vLLM 0.11 V1 reads this option only from engine configuration, so the launcher now sets `--structured-outputs-config '{"backend":"xgrammar","disable_any_whitespace":true}'`; the live process and immutable installation attestation must agree. No ineffective request flag is used. Meaningful whitespace inside JSON strings remains permitted (verified against installed xgrammar). BF16, two requests, 4,096 context and 0.70 memory utilization are unchanged; runtime admission, expiry bounds and task freshness rules are unchanged. The old owned server was identity-stopped and a fresh model-rehashed launch is retained at `work/local_gpu_setup/launch-attempt4.log`. The full project-environment suite passes **163 tests** before mixed-pilot execution. The refreshed larger-layout manifest still records all 96 oracle comparisons matching.

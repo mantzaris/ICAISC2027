@@ -6,7 +6,7 @@
     "observed_allocated_gpu_seconds": 602.0086455630008,
     "prompt_tokens": 190182
   },
-  "analysis_source_sha256": "74e687ea661a99048060a470b038de51c80767a3164f8e0e134f2009e844d17e",
+  "analysis_source_sha256": "d64aa8793148fe387ea8fb3db6e5aa176290a40323c9b88526d0ef21c3d4cabb",
   "confirmatory": false,
   "episodes": [
     {
@@ -32,6 +32,8 @@
         "transmit": 3,
         "wait": 1
       },
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "in_simulation_truncation_rejections": 0,
       "infrastructure_errors": [],
       "issued_requests": 96,
       "issued_tasks": 16,
@@ -99,6 +101,7 @@
         "late plan": 1,
         "unavailable precondition": 6
       },
+      "request_level_truncated_outputs": 0,
       "requests": {
         "mutation": {
           "attempts": 0,
@@ -364,6 +367,9 @@
         "wall_end": 20126.133134595,
         "wall_start": 19946.03299939
       },
+      "terminal_collection_truncated_outputs": 0,
+      "terminal_collection_truncated_request_ids": [],
+      "terminal_collection_unexecuted_requests": 0,
       "valid_tasks": 0,
       "wall_seconds": 180.01189258199884,
       "weighted_completion": 0.0,
@@ -405,6 +411,8 @@
         "transmit": 41,
         "wait": 10
       },
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "in_simulation_truncation_rejections": 1,
       "infrastructure_errors": [],
       "issued_requests": 42,
       "issued_tasks": 16,
@@ -471,6 +479,7 @@
         "unavailable recipient/evidence": 3,
         "unknown task/peer": 3
       },
+      "request_level_truncated_outputs": 1,
       "requests": {
         "mutation": {
           "attempts": 0,
@@ -736,6 +745,9 @@
         "wall_end": 20801.701156095,
         "wall_start": 20575.972975774
       },
+      "terminal_collection_truncated_outputs": 0,
+      "terminal_collection_truncated_request_ids": [],
+      "terminal_collection_unexecuted_requests": 8,
       "valid_tasks": 0,
       "wall_seconds": 225.6753924529985,
       "weighted_completion": 0.0,
@@ -780,6 +792,8 @@
         "transmit": 78,
         "wait": 21
       },
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "in_simulation_truncation_rejections": 10,
       "infrastructure_errors": [],
       "issued_requests": 91,
       "issued_tasks": 16,
@@ -845,6 +859,7 @@
         "truncated/nonstop model output": 10,
         "unknown task/peer": 15
       },
+      "request_level_truncated_outputs": 13,
       "requests": {
         "mutation": {
           "attempts": 0,
@@ -1110,6 +1125,13 @@
         "wall_end": 22267.591197048,
         "wall_start": 22071.410867011
       },
+      "terminal_collection_truncated_outputs": 3,
+      "terminal_collection_truncated_request_ids": [
+        "r-84",
+        "r-90",
+        "r-91"
+      ],
+      "terminal_collection_unexecuted_requests": 8,
       "valid_tasks": 0,
       "wall_seconds": 196.08612972000265,
       "weighted_completion": 0.0,

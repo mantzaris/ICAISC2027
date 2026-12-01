@@ -1,5 +1,21 @@
 # Scientific implementation audit
 
+## December 1, 2026 continuation delta
+
+The November 30 review below is retained as a historical audit, with its original source digests. Several of its blockers have since been addressed in development:
+
+- Genome version 2 compiles allowlisted triggers, private-memory selection rules and radio priorities into executable behavior (`runtime_policy.py`, `engine.py`, `network.py`). Legacy version 1 requires explicit migration. Evolutionary selection and reflection/commitment behavior remain unfinished.
+- A real, pinned Qwen3-8B BF16 model now serves locally through vLLM 0.11.0 / PyTorch 2.8.0+cu128 on the RTX 5000 UUID alone. Files were checked against upstream checksums and rehashed before each launch. Exact source patches, launch arguments, process identity, model root and environment lock are attested. The provenance checks are local process/file evidence, not hardware-backed attestation.
+- Three completed 8-body actual-model development attempts exist. Generated primitives execute, but none of those attempts moved any body or completed a task. They are successive policy/interface revisions of the same development world, not independent performance replicates. A compact-JSON serving revision and the prospective 1,000-request mixed workload follow; consult the current progress and aggregate manifests for terminal results.
+- Raw private contexts, dispatch intents, responses, events, trajectories and communication records stream to fsynced files. Complete records survive interrupted tails; original failures remain retained. Assertions/programming errors are separated from transport failures. This does not implement automatic episode recovery or a distributed durable credit service.
+- Common routing follows obstacle-aware visibility paths with swept body clearance, integrated acceleration/braking and coasting. Stop-turn-go corners and emergency collision projections are explicit approximations; multi-body deadlocks and independent physical fidelity remain open.
+- RTX device memory, allocation wall intervals, power and NVML energy-counter deltas are measured during live stages, including terminal request draining. Allocation time is not GPU kernel-active time. Device-board energy excludes host electricity; simulated robot/token coefficients remain uncalibrated.
+- The temporal reachability oracle now agrees on 24 development contact graphs, 207,061 directed contacts and 96 source/task comparisons. This closes a larger-layout implementation check, not the registered controller-completion versus bound comparison.
+
+Still required before protocol freeze: real full-state recovery forks and end-to-end GPR-ME search; disjoint baseline tuning and MAPPO; runtime reflection/resource accounting; inference-failure bursts; row-specific cost profiles; independent VMAS/Gazebo/process validation; acquired event-based USGS replay and split manifests; feasibility/power and the exact frozen matrix. No H1/H2/H3/G1/G2 conclusion has been evaluated. See `data/manifests/local_episode_preliminary_audit.json` for independently reconciled initial attempts, and `progress.md` for current serving/pilot evidence.
+
+## Historical November 30 review
+
 Reviewed November 30, 2026 (America/New_York). Scope: the current standard-library CPU reference, live-serving client source, proposed manuscript, dependency metadata, and development runner. This was a read-only runtime review; fixes were performed by the runtime owner. The source digests below identify the reviewed state. Passing fixtures do not establish a completed generative study.
 
 ## What the reference currently supports

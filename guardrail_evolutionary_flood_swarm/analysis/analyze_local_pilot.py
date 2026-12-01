@@ -13,7 +13,7 @@ import math
 from pathlib import Path
 import statistics
 
-from gprme.schema import compile_genome, compile_plan
+from gprme.schema import compile_genome, compile_plan, canonical
 from gprme.telemetry import summarize_samples
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -146,7 +146,7 @@ def audit_requests(records, lifecycle, *, runtime_terminal=None, run_id='', scop
                'pre_http_seconds': dispatched-start if dispatched is not None else None,
                'http_elapsed_seconds': end-dispatched if dispatched is not None else None,
                'prompt_tokens': None, 'completion_tokens': None, 'usage_known': False, 'truncated': None,
-               'grammar_invalid': None, 'reported_rejected': record.get('rejected'),
+               'validator_rejected': None, 'independent_validation_rejected': None, 'reported_rejected': record.get('rejected'),
                'output_cap_violated': None, 'prompt_cap_violated': None,
                'outstanding_requests': record.get('queue_depth')}
         if record['status'] == 'completed':
@@ -183,7 +183,7 @@ def audit_requests(records, lifecycle, *, runtime_terminal=None, run_id='', scop
             if kind != 'mutation' and invalid != bool(record.get('malformed')):
                 raise AuditError('recorded grammar/reference audit disagrees with independent parser')
             output_cap = 1024 if kind == 'mutation' else 192
-            row.update(usage_known=True, truncated=truncated, grammar_invalid=invalid,
+            row.update(usage_known=True, truncated=truncated, validator_rejected=bool(record.get('malformed')), independent_validation_rejected=invalid,
                        output_cap_violated=row['completion_tokens'] > output_cap,
                        prompt_cap_violated=row['prompt_tokens'] > 4096-output_cap)
         elif isinstance(terminal.get('response'), dict):
@@ -211,7 +211,8 @@ def summarize_requests(rows):
                         'known_prompt_tokens_all_attempts': sum(r['prompt_tokens'] or 0 for r in selected),
                         'known_completion_tokens_all_attempts': sum(r['completion_tokens'] or 0 for r in selected),
                         'truncated': sum(bool(r['truncated']) for r in completed),
-                        'grammar_invalid': sum(bool(r['grammar_invalid']) for r in completed),
+                        'validator_rejected': sum(bool(r['validator_rejected']) for r in completed),
+                        'independent_validation_rejected': sum(bool(r['independent_validation_rejected']) for r in completed),
                         'reported_rejected': sum(bool(r['reported_rejected']) for r in completed),
                         'output_cap_violations': sum(bool(r['output_cap_violated']) for r in completed),
                         'prompt_cap_violations': sum(bool(r['prompt_cap_violated']) for r in completed)}
@@ -281,7 +282,7 @@ def analyze_episode(directory):
     manifest, provenance = verify_directory(directory)
     names = ['metrics.json', 'events.stream.jsonl', 'model_raw.stream.jsonl',
              'model_lifecycle.stream.jsonl', 'telemetry.stream.jsonl', 'telemetry.json',
-             'trajectories.stream.jsonl']
+             'trajectories.stream.jsonl', 'completions.stream.jsonl']
     _require_artifacts(manifest, names)
     if not manifest.get('model_revision_verified') or manifest['arguments']['backend'] != 'vllm':
         raise AuditError('episode lacks verified model provenance')
@@ -297,6 +298,17 @@ def analyze_episode(directory):
         if sum(r[key] or 0 for r in rows) != metrics[key]:
             raise AuditError('raw response/episode metric token mismatch: '+key)
     behavior = audit_events(read_records(directory/'events.stream.jsonl'), metrics)
+    completions = _unique(read_records(directory/'completions.stream.jsonl'), 'engine completion')
+    raw_completed = {r['request_id'] for r in rows if r['status'] == 'completed'}
+    if set(completions) != raw_completed:
+        raise AuditError('raw HTTP completions and engine metered-completion IDs differ')
+    truncated_ids = {r['request_id'] for r in rows if r['truncated']}
+    terminal_ids = {rid for rid, c in completions.items() if c.get('executed') is False and c.get('terminal_or_inactive_agent')}
+    behavior.update(request_level_truncated_outputs=len(truncated_ids),
+                    in_simulation_truncation_rejections=behavior['rejection_reasons'].get('truncated/nonstop model output', 0),
+                    terminal_collection_truncated_outputs=len(truncated_ids & terminal_ids),
+                    terminal_collection_truncated_request_ids=sorted(truncated_ids & terminal_ids),
+                    terminal_collection_unexecuted_requests=len(terminal_ids))
     samples = read_records(directory/'telemetry.stream.jsonl')
     telemetry = audit_telemetry(samples, read_json(directory/'telemetry.json'))
     trajectories = read_records(directory/'trajectories.stream.jsonl')
@@ -307,7 +319,7 @@ def analyze_episode(directory):
     source_digest = hashlib.sha256(json.dumps(manifest['source_file_sha256'], sort_keys=True).encode()).hexdigest()
     result = {'run_id': directory.name, 'body_count': metrics['bodies'],
               'source_version': source_digest[:10], 'runtime_source_manifest_sha256': source_digest,
-              'source_commit': manifest.get('source_commit'),
+              'source_commit': manifest.get('source_commit'), 'genome_sha256': manifest.get('genome_sha256'),
               'behavior_outcome': 'no_primitive_completed' if not behavior['plans_with_completed_primitive'] else 'generated_primitives_completed', 'regime': manifest['arguments']['regime'],
               'world_seed': metrics['world_seed'], 'status': metrics['status'],
               'complete_180s_physics': metrics['physics_steps'] == 1800,
@@ -338,8 +350,22 @@ def analyze_mixed(directory):
     if sha256(source_episode/'manifest.json') != manifest['source_episode_manifest_sha256']:
         raise AuditError('source episode manifest checksum mismatch')
     provenance['source_episode_manifest_sha256'] = manifest['source_episode_manifest_sha256']
-    rows, generated = audit_requests(read_records(directory/'requests.jsonl'),
-        read_records(directory/'lifecycle.jsonl'), runtime_terminal=read_records(directory/'runtime_terminal.jsonl'),
+    source_manifest = read_json(source_episode/'manifest.json')
+    source_raw_path = source_episode/'model_raw.stream.jsonl'
+    if sha256(source_raw_path) != source_manifest['artifact_sha256'][source_raw_path.name]:
+        raise AuditError('source context-pool raw checksum mismatch')
+    contexts = [r['context'] for r in read_records(source_raw_path) if r.get('status') == 'completed']
+    records = read_records(directory/'requests.jsonl'); lifecycle = read_records(directory/'lifecycle.jsonl')
+    submitted = _unique([r for r in lifecycle if r['event'] == 'submitted'], 'submitted')
+    pool_counts = Counter()
+    for record in records:
+        index = record['context_index']
+        if type(index) is not int or not 0 <= index < len(contexts):
+            raise AuditError('invalid source context-pool index')
+        if canonical(submitted[record['request_id']]['context']) != canonical(contexts[index]):
+            raise AuditError('mixed request context differs from recorded source pool')
+        pool_counts[index] += 1
+    rows, generated = audit_requests(records, lifecycle, runtime_terminal=read_records(directory/'runtime_terminal.jsonl'),
         run_id=directory.name)
     samples = read_records(directory/'telemetry.jsonl')
     telemetry = audit_telemetry(samples, read_json(directory/'telemetry_summary.json'))
@@ -363,11 +389,18 @@ def analyze_mixed(directory):
             overlap += len(steps) > 1 and steps[-1] > steps[0]
     if overlap != reported['requests_with_measured_concurrent_physics']:
         raise AuditError('raw/mixed summary concurrent-physics overlap mismatch')
+    source_digest = hashlib.sha256(json.dumps(manifest['source_sha256'], sort_keys=True).encode()).hexdigest()
     result = {'run_id': directory.name, 'status': manifest['status'], 'requested_attempts': manifest['count'],
+              'source_version': source_digest[:10], 'runtime_source_manifest_sha256': source_digest,
               'serving_configuration': manifest['config'],
               'actual_attempts': len(rows), 'completed_actual_requests': completed,
               'requests': summaries, 'generated_primitive_counts': generated,
-              'validation_scope': 'mixed workload structural and reference checks only; no engine admission or behavior execution',
+              'validation_scope': 'mixed workload validator outcomes only; no engine admission or behavior execution',
+              'validation_definitions': {'runtime': 'compile_plan structure, arguments and primitive constraints',
+                    'reflection': 'field set, summary length and evidence/task reference membership',
+                    'mutation': 'compile_genome structure and runner canonical-token cap'},
+              'context_pool_size': len(contexts), 'context_pool_use_counts': dict(sorted(pool_counts.items())),
+              'context_reuse_limit': 'deterministic cycling through prior episode contexts; possible prefix-cache reuse is optimistic for novel search/probe prompts',
               'mutation_reaudit_limit': 'structural genome reparse plus server output cap; runner owns canonical-tokenizer genome cap audit',
               'telemetry': telemetry, 'physics_advancing_intervals': advancing,
               'requests_with_measured_concurrent_physics': overlap,
@@ -409,9 +442,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mixed', type=Path, action='append', required=True)
     parser.add_argument('--episode', type=Path, action='append', required=True)
+    parser.add_argument('--primary-mixed', type=Path, help='serving figure input; required when several mixed attempts are retained')
     parser.add_argument('--output', type=Path, default=PROJECT/'data/manifests/local_pilot_analysis.json')
     args = parser.parse_args()
     mixed, episodes, rows, trace = [], [], [], []
+    if len(args.mixed) > 1 and args.primary_mixed is None:
+        parser.error('--primary-mixed is required to keep distinct mixed revisions separate in the serving figure')
+    primary = (args.primary_mixed or args.mixed[0]).resolve()
+    if primary not in {p.resolve() for p in args.mixed}:
+        parser.error('--primary-mixed must be one of the supplied --mixed directories')
     all_paths = args.mixed+args.episode
     if len({p.resolve() for p in all_paths}) != len(all_paths):
         raise AuditError('duplicate input directories')
@@ -422,23 +461,53 @@ def main():
     for path in args.episode:
         result, requests = analyze_episode(path)
         episodes.append(result); rows.extend(requests)
+    labels = Counter()
+    for episode in episodes:
+        body = episode['body_count']; episode['display_id'] = f'E{body}-{labels[body]}'
+        labels[body] += 1
+    labels = Counter()
+    for run in mixed:
+        count = run['requested_attempts']; run['display_id'] = f'M{count}-{labels[count]}'
+        labels[count] += 1
+    table = []
+    for episode in episodes:
+        table.append({'display_id': episode['display_id'], 'run_id': episode['run_id'],
+                      'source_version': episode['source_version'], 'requests': episode['model_requests'],
+                      'admitted_plans': episode['admitted_plans'], 'valid_tasks': episode['valid_tasks'],
+                      'issued_tasks': episode['issued_tasks'],
+                      'request_end_to_end_p95_seconds': episode['requests']['runtime']['end_to_end_seconds']['p95'],
+                      'observed_allocation_seconds': episode['telemetry']['allocated_gpu_seconds'],
+                      'board_counter_kj': episode['telemetry']['counter_energy_joules']/1000 if episode['telemetry']['counter_energy_joules'] is not None else None})
+    for run in mixed:
+        latency = describe([r['end_to_end_seconds'] for r in rows if r['run_id'] == run['run_id'] and r['scope'] == 'mixed' and r['status'] == 'completed'])
+        table.append({'display_id': run['display_id'], 'run_id': run['run_id'], 'source_version': run['source_version'],
+                      'requests': sum(v['server_requests'] for v in run['requests'].values()),
+                      'admitted_plans': None, 'valid_tasks': None, 'issued_tasks': None,
+                      'request_end_to_end_p95_seconds': latency['p95'],
+                      'observed_allocation_seconds': run['telemetry']['allocated_gpu_seconds'],
+                      'board_counter_kj': run['telemetry']['counter_energy_joules']/1000 if run['telemetry']['counter_energy_joules'] is not None else None})
     episode_rows = [{key: e[key] for key in ('run_id', 'body_count', 'regime', 'status', 'issued_requests',
                     'model_requests', 'admitted_plans', 'plans_with_completed_primitive', 'valid_tasks',
                     'issued_tasks', 'weighted_completion', 'prompt_tokens', 'completion_tokens',
-                    'physics_steps', 'complete_180s_physics', 'source_version', 'behavior_outcome')} for e in episodes]
+                    'physics_steps', 'complete_180s_physics', 'source_version', 'behavior_outcome', 'display_id')} for e in episodes]
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     prefix = output.with_suffix('')
     panels = {'requests': Path(str(prefix)+'_requests.csv'),
-              'telemetry': Path(str(prefix)+'_telemetry.csv'), 'episodes': Path(str(prefix)+'_episodes.csv')}
-    write_csv(panels['requests'], rows); write_csv(panels['telemetry'], trace); write_csv(panels['episodes'], episode_rows)
-    sources = [Path(__file__), PROJECT/'analysis/plot_local_pilot.py', PROJECT/'src/gprme/schema.py', PROJECT/'src/gprme/telemetry.py']
+              'telemetry': Path(str(prefix)+'_telemetry.csv'), 'episodes': Path(str(prefix)+'_episodes.csv'),
+              'table': Path(str(prefix)+'_table.csv')}
+    write_csv(panels['requests'], rows); write_csv(panels['telemetry'], trace); write_csv(panels['episodes'], episode_rows); write_csv(panels['table'], table)
+    sources = [Path(__file__), PROJECT/'analysis/plot_local_pilot.py',
+               PROJECT/'analysis/plot_development_theory.py', PROJECT/'analysis/plot_development_results.py',
+               PROJECT/'src/gprme/schema.py', PROJECT/'src/gprme/telemetry.py']
     measured = [r['telemetry'] for r in mixed+episodes]
     spans = sorted((r['wall_start'], r['wall_end']) for r in measured)
     if any(right[0] < left[1] for left, right in zip(spans, spans[1:])):
         raise AuditError('overlapping allocation intervals require explicit cost reconciliation')
     result = {'status': 'audited_actual_local_development_evidence', 'confirmatory': False,
-              'mixed_runs': mixed, 'episodes': episodes,
+              'mixed_runs': mixed, 'episodes': episodes, 'practical_table': table,
+              'primary_mixed_run_id': next(r['run_id'] for r in mixed if Path(r['provenance']['directory']) == primary),
+              'primary_mixed_selection': 'operator declared source before figure creation; other attempts retained separately in costs and table',
               'observed_cost_all_included_attempts': {
                   'allocated_gpu_seconds': sum(r['allocated_gpu_seconds'] for r in measured),
                   'allocation_scope': 'sum of disjoint measured run intervals, including failed behavior; excludes unsampled server idle/setup time',
@@ -455,14 +524,16 @@ def main():
               'source_sha256': {str(p.relative_to(PROJECT)): sha256(p) for p in sources},
               'limits': ['Development serving/behavior evidence only; no searched GPR-ME or comparator performance estimate',
                          'No confirmatory tests or registered performance margins evaluated',
+                         'Mixed validator rejection includes structure, length and reference failures; it is not a JSON-syntax-only metric',
                          'Mixed request validation is not engine admission; successful generation need not execute',
+                         'Mixed serving reuses a finite prior-episode context pool, allowing possible prefix-cache optimism for novel workloads',
                          'Represented episodes are single development observations, not independent policy-seed estimates',
                          'Sampled GPU memory can miss shorter peaks; board energy includes unrelated device workloads',
                          'Server-internal queue latency is unmeasured',
                          'No global forecast: search/probe/training/fidelity workload rows remain unmeasured'],
               'resume_command': 'PYTHONPATH=guardrail_evolutionary_flood_swarm/src guardrail_evolutionary_flood_swarm/.venv/bin/python guardrail_evolutionary_flood_swarm/analysis/analyze_local_pilot.py '+
                   ' '.join('--mixed '+str(p.resolve()) for p in args.mixed)+' '+
-                  ' '.join('--episode '+str(p.resolve()) for p in args.episode)}
+                  ' '.join('--episode '+str(p.resolve()) for p in args.episode)+' --primary-mixed '+str(primary)}
     output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+'\n')
     print(json.dumps({'analysis': str(output), 'mixed_requests': sum(r['actual_attempts'] for r in mixed),
                       'episodes': len(episodes), 'all_input_checksums_verified': True}))
