@@ -1,3 +1,9 @@
+# Latest continuation — 2026-12-01T13:49:28.657529+00:00
+
+Read the newest `progress.md` checkpoint and `work/active_continuation_checkpoint.json`. Timing panel and mutation v5 are closed; do not rerun either. Timing equivalence was not demonstrated, so subsequent policy experiments use measured wall-clock. V5 passes both diversity gates; its19eligible proposals/13distinct genomes await a declared complete descriptor pilot with duplicates retained. No bins/search results exist. Full MAPPO session12968 continues CPU-only. Fixed-LLM144episode tuning is prepared, unlaunched and awaiting explicit reserve allocation. Check live status before starting any GPU client. Current paper update needs final review. All confirmatory results remain unaccessed.
+
+---
+
 # Latest active handoff — 2026-12-01T13:12:42.791349+00:00
 
 Read the top of `progress.md` and `work/active_continuation_checkpoint.json`; earlier states below are historical. Full MAPPO session12968 and paired timing session27213 are running. **Do not duplicate either queue or launch another GPU stage.** The 15-page development manuscript is now rebuilt and reviewed; use `python3 manuscript/verify_reviewed_build.py` to check its 83 bound file hashes. The study and all confirmatory claims remain incomplete.

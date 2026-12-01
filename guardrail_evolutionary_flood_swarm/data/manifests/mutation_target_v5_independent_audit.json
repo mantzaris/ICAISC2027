@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "status": "closed_mutation_target_v5_independently_audited",
+  "confirmatory": false,
+  "actual_new_model_requests": 0,
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation_target_v5/20261201T134017328440Z",
+  "analysis_sha256": "dcbcd8b9e16e76576e7d94506525bafa1cd0b6d6d19d5e21ceb572b4c3604710",
+  "manifest_sha256": "bde2211b3f00de9aef9383c46c3871bb27820b5385bf64c8675380106f818f03",
+  "result_sha256": "92e37e406544b09f42ea069d38a8fbffd05bdc154fe9d92b7adb746810675999",
+  "source_digest": "63a0040c3761c93856b67c930cb7a2376de83673c02be90e96ad64f0694ca766",
+  "configuration_sha256": "74c17c37d04dc702a689ff29d057fb950cb11e4dbd038dce933d69981cdf1003",
+  "families": {
+    "typed": {
+      "attempts": 12,
+      "dispositions": {
+        "eligible": 10,
+        "identity_proposal": 2
+      },
+      "unique_eligible_genomes": 4,
+      "unique_typed_execution_signatures": 4,
+      "gate_passed": true
+    },
+    "text": {
+      "attempts": 12,
+      "dispositions": {
+        "identity_proposal": 3,
+        "eligible": 9
+      },
+      "unique_eligible_genomes": 9,
+      "unique_typed_execution_signatures": null,
+      "gate_passed": true
+    }
+  },
+  "diversity_gate_passed": true,
+  "unique_compiled_canonical_outputs_including_parent": 14,
+  "variants": {
+    "1989fa52d0e577eb9eaf7455dc2a493f4fec18641c645f4506fad0e126c5c25f": {
+      "count": 2,
+      "changes": {
+        "memory": {
+          "parent": [
+            {
+              "limit": 8,
+              "order": "recent",
+              "store": "observations"
+            },
+            {
+              "limit": 8,
+              "order": "deadline",
+              "store": "tasks"
+            },
+            {
+              "limit": 4,
+              "order": "recent",
+              "store": "assertions"
+            }
+          ],
+          "child": [
+            {
+              "limit": 8,
+              "order": "recent",
+              "store": "observations"
+            },
+            {
+              "limit": 12,
+              "order": "deadline",
+              "store": "tasks"
+            },
+            {
+              "limit": 4,
+              "order": "recent",
+              "store": "assertions"
+            }
+          ]
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-0",
+        "20261201T134017328440Z-mutation-18"
+      ]
+    },
+    "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e": {
+      "count": 5,
+      "changes": {},
+      "request_ids": [
+        "20261201T134017328440Z-mutation-1",
+        "20261201T134017328440Z-mutation-5",
+        "20261201T134017328440Z-mutation-6",
+        "20261201T134017328440Z-mutation-16",
+        "20261201T134017328440Z-mutation-19"
+      ]
+    },
+    "8c45de997cd561c9b808ed68801d88833c9ed0a2c4a8d5eea1fd7cbe2d549332": {
+      "count": 3,
+      "changes": {
+        "memory": {
+          "parent": [
+            {
+              "limit": 8,
+              "order": "recent",
+              "store": "observations"
+            },
+            {
+              "limit": 8,
+              "order": "deadline",
+              "store": "tasks"
+            },
+            {
+              "limit": 4,
+              "order": "recent",
+              "store": "assertions"
+            }
+          ],
+          "child": [
+            {
+              "limit": 24,
+              "order": "recent",
+              "store": "observations"
+            },
+            {
+              "limit": 8,
+              "order": "deadline",
+              "store": "tasks"
+            },
+            {
+              "limit": 4,
+              "order": "recent",
+              "store": "assertions"
+            }
+          ]
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-2",
+        "20261201T134017328440Z-mutation-10",
+        "20261201T134017328440Z-mutation-20"
+      ]
+    },
+    "10d4302c39629d30157b30cd48b1c79b58ed1552af16546a1663b52f8e264d5a": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize tasks with recent deadlines and high corroboration potential."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-3"
+      ]
+    },
+    "eefe286b16b31c246ce677d5d90f7306694dc6eac4b40aecc7ca14ea029d2da2": {
+      "count": 3,
+      "changes": {
+        "memory": {
+          "parent": [
+            {
+              "limit": 8,
+              "order": "recent",
+              "store": "observations"
+            },
+            {
+              "limit": 8,
+              "order": "deadline",
+              "store": "tasks"
+            },
+            {
+              "limit": 4,
+              "order": "recent",
+              "store": "assertions"
+            }
+          ],
+          "child": [
+            {
+              "limit": 8,
+              "order": "recent",
+              "store": "observations"
+            },
+            {
+              "limit": 8,
+              "order": "deadline",
+              "store": "tasks"
+            },
+            {
+              "limit": 8,
+              "order": "recent",
+              "store": "assertions"
+            }
+          ]
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-4",
+        "20261201T134017328440Z-mutation-12",
+        "20261201T134017328440Z-mutation-22"
+      ]
+    },
+    "7ced348385b775188351e6a385cfb0ee813b399810b8d677e8eed2cf497405ec": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Prioritize nearby tasks and transmit immutable observation IDs through reachable peers. Move toward sensing sites or gateways, inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-7"
+      ]
+    },
+    "19e681c5e2b1bb82fd59b7cdacd64b969781292e2a20dc80e6a9cd2fb82c81da": {
+      "count": 2,
+      "changes": {
+        "message_priorities": {
+          "parent": [
+            "fresh_evidence",
+            "corroboration",
+            "task"
+          ],
+          "child": [
+            "task",
+            "corroboration",
+            "fresh_evidence"
+          ]
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-8",
+        "20261201T134017328440Z-mutation-14"
+      ]
+    },
+    "30bd5a12056217c46becfce9c5fd640dcf03a2a4f2aae0127f9fa9fc3d3f5c90": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Prioritize sampling near active tasks, transmit immutable observation IDs through reachable peers, and navigate toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-9"
+      ]
+    },
+    "d7809e26b7edc784910263fbafcaf475a777e830520bdea5a57a4783c3caf6e6": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize tasks with higher deadlines and ensure all evidence is corroborated before transmission."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-11"
+      ]
+    },
+    "99145d72a41b29577f72d2c43c6b2ee285718386b8fd96d1f73a7cc1a2ec37a8": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize tasks with deadlines approaching to maximize evidence relevance."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-13"
+      ]
+    },
+    "a8589cbb38b7bd8ffd06703554d76cb3ee8652deae31871645621dd1fd62a92c": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Prioritize tasks with higher evidence value and ensure redundant reporting paths are established for critical observations."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-15"
+      ]
+    },
+    "6f93557207807a61fcb5ac32b01eff6931713f70786462637ed4e622d97a7d8d": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Prioritize sampling near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-17"
+      ]
+    },
+    "6f1253f2a6554e128536fb8aa73b17b41e475b9a179743f6c3c05845311ccdb8": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Prioritize nearby tasks, transmit immutable observation IDs through reachable peers, and navigate toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-21"
+      ]
+    },
+    "fee5270ee70d73d5af50a06ddcc06607a56f870f50d9b1d25deee81d88f20c1e": {
+      "count": 1,
+      "changes": {
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "child": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Prioritize tasks with highest evidence urgency, inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "20261201T134017328440Z-mutation-23"
+      ]
+    }
+  },
+  "raw_delta_fields_by_family": {
+    "typed": {
+      "memory": 8,
+      "triggers": 2,
+      "message_priorities": 2
+    },
+    "text": {
+      "plan": 12
+    }
+  },
+  "model_requests": 24,
+  "input_tokens": 25298,
+  "output_tokens": 1035,
+  "allocated_gpu_seconds": 34.814812296994205,
+  "summed_request_allocation_seconds": 34.152741213023546,
+  "gpu_energy_joules": 6604.605,
+  "limitations": [
+    "All24 charged proposals retained; fixed gate evaluated without optional retries.",
+    "No runtime candidate was evaluated by this operator pilot; no usefulness claim. Target coverage is emitter-controlled; the model chooses replacements.",
+    "Historical v3 ordinary TRAIN feedback remains attributed; no held-out/probe outcomes.",
+    "Allocated GPU wall intervals and board energy; not kernel-active time."
+  ],
+  "emitter_controlled_target_coverage": {
+    "memory:observations": {
+      "emitter_assigned_attempts": 3,
+      "eligible_nonidentity": 3,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    },
+    "memory:tasks": {
+      "emitter_assigned_attempts": 2,
+      "eligible_nonidentity": 2,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    },
+    "memory:assertions": {
+      "emitter_assigned_attempts": 3,
+      "eligible_nonidentity": 3,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    },
+    "triggers": {
+      "emitter_assigned_attempts": 2,
+      "eligible_nonidentity": 0,
+      "unique_eligible_replacements": 0,
+      "raw_serializations": 0,
+      "unique_eligible_children": 0
+    },
+    "message_priorities": {
+      "emitter_assigned_attempts": 2,
+      "eligible_nonidentity": 2,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    }
+  },
+  "eligible_proposal_indices": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23
+  ],
+  "eligible_sequence_rule": "Every eligible proposal in original index order; duplicates remain separate charged proposal observations, not independent genomes."
+}

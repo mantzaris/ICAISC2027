@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "closed_fixed_policy_timing_panel_independently_reconciled",
+  "confirmatory": false,
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/timing_validation_v1/20261201T122920012562Z",
+  "analysis_sha256": "fd21b99fe9a033fa8b9053892e0af3c125e241208582a3df91d343415272ec8d",
+  "frozen_analysis_code_sha256": "f845ef8850ccb92294a7c9e732f8c6aa5162bd1bb40207cf52b6afa3f10b96f4",
+  "configuration_sha256": "d5ebdba2b36b37ae581b7fc4031823cc8e7dc6dd1005fb3abd0010b8fc90e813",
+  "panel_manifest_sha256": "d84f41a937c6d96bda5e5eff0b36abb5717ded8dd410616bdb64bb0dbbc5690a",
+  "kernel_sha256": "804e548314acc25ca917f917bbf0778ad162cf36507b2379d8597a9b2456ec8a",
+  "audit_code_sha256": "ecf7f80c460f5e4b841559654dc4e4ebabd547e68e2f8d1b0212f6ab3884f0fe",
+  "case_manifest_sha256": {
+    "work/timing_validation_v1/20261201T122920012562Z/00-seed2400-wall_clock/manifest.json": "cb18de8d63024e7bfa86211ad3823b5edb6d7d2380de91ff1495610e5a294bef",
+    "work/timing_validation_v1/20261201T122920012562Z/00-seed2400-calibrated/manifest.json": "31358d1255ff10a3a1675b59074dfea0e4b9313e01b86955b7faafef70879093",
+    "work/timing_validation_v1/20261201T122920012562Z/01-seed2401-calibrated/manifest.json": "3eb32b243e0825f7f4d75b0ec11f9cc51673623725ac1533f95344da0d01c625",
+    "work/timing_validation_v1/20261201T122920012562Z/01-seed2401-wall_clock/manifest.json": "301197d5c68a496cff0b94dc3dff6c169a0676bd24ac5e1ecf4f7f617e7bd203",
+    "work/timing_validation_v1/20261201T122920012562Z/02-seed2402-wall_clock/manifest.json": "ba1f4ee3072b9d54c6ef1f589a6f087c1ab52e69410f772bad75563a7056f331",
+    "work/timing_validation_v1/20261201T122920012562Z/02-seed2402-calibrated/manifest.json": "5763385635b7b856be45a13f284ffb3b43ce5578ead03baf1893ff3dd7d3aadb",
+    "work/timing_validation_v1/20261201T122920012562Z/03-seed2403-calibrated/manifest.json": "5ab5f88111975a7bba8e961a03128b4cd34722ec84dcc7f9582f2b6d1ab35f7e",
+    "work/timing_validation_v1/20261201T122920012562Z/03-seed2403-wall_clock/manifest.json": "77f29cc8e0aba94aadf70417a1284a35f42a09796894519ebd7c8239e6285b5f",
+    "work/timing_validation_v1/20261201T122920012562Z/04-seed2404-calibrated/manifest.json": "1aebf6fe358883b1cdee30cd07ce9ff22c17aa1b3fb5394a1cd0c9827e913a79",
+    "work/timing_validation_v1/20261201T122920012562Z/04-seed2404-wall_clock/manifest.json": "a9f14a2997b2f5d99758cbef019dddc9ab2136b8c01f11fa07c58bbfc090f6ac",
+    "work/timing_validation_v1/20261201T122920012562Z/05-seed2405-wall_clock/manifest.json": "4032fc459e2239698e38c8be95b86b900d96686db213afaed2e32d7df277333d",
+    "work/timing_validation_v1/20261201T122920012562Z/05-seed2405-calibrated/manifest.json": "c20438bbd251a35c2d4e2df900dcd1ca3e64635170b3fbaada7eced06031e706",
+    "work/timing_validation_v1/20261201T122920012562Z/06-seed2406-calibrated/manifest.json": "e038d268e1180a89da96f340a2f7f193175e6d8479064ee13a2818462aeb23b7",
+    "work/timing_validation_v1/20261201T122920012562Z/06-seed2406-wall_clock/manifest.json": "a8b990d6cfc7deae871882691e7a56bcad8eafdef925643b63a70cc9f264b876",
+    "work/timing_validation_v1/20261201T122920012562Z/07-seed2407-wall_clock/manifest.json": "4b6eb5eddac5da34bd90cf85068c8c303bb6b0b4777c2e43b9370f6bd8190add",
+    "work/timing_validation_v1/20261201T122920012562Z/07-seed2407-calibrated/manifest.json": "f6c9813959011049b9f3d6abe867ce8da7ea43dd7e33c310dcaa307e2f3dcc4c",
+    "work/timing_validation_v1/20261201T122920012562Z/08-seed2408-wall_clock/manifest.json": "45a00ba62bfa95d18e056491459c5fd9a4394d240ae3a452b90e5e5e143d7c71",
+    "work/timing_validation_v1/20261201T122920012562Z/08-seed2408-calibrated/manifest.json": "d8b6c0208fe58bde55c56ebe29871c429f6116449b42c6cc9abf4a6ec51bc0fc",
+    "work/timing_validation_v1/20261201T122920012562Z/09-seed2409-calibrated/manifest.json": "612e8708c3a34f7961dbe57197962f1f267a59e8b4059c924c63fbafb146ed01",
+    "work/timing_validation_v1/20261201T122920012562Z/09-seed2409-wall_clock/manifest.json": "fc47050569358990917b9c124d24df96bd7269d4862dc946bbe750865d89a98c",
+    "work/timing_validation_v1/20261201T122920012562Z/10-seed2410-wall_clock/manifest.json": "7631e6be2c5084d69db84ea5f3ed3caa8582a3e6142282df9135cbc6a7ae6ec7",
+    "work/timing_validation_v1/20261201T122920012562Z/10-seed2410-calibrated/manifest.json": "1b2cd1aa0a99f9bd85d911c000403573ac43b1cc320c3ca318a0d4e33e3218fa",
+    "work/timing_validation_v1/20261201T122920012562Z/11-seed2411-calibrated/manifest.json": "2209e905703916b76469f535f16a9c886c69e4feb859363d2e81081a55d71c49",
+    "work/timing_validation_v1/20261201T122920012562Z/11-seed2411-wall_clock/manifest.json": "5c7339818f012b58a87aa411485f11da31462f20be801ae0d3e702795e58d3bf"
+  },
+  "gates": {
+    "completion_bias": {
+      "mean": -0.0059523809523809494,
+      "approximate_90_percent_ci": [
+        -0.05357142857142856,
+        0.047619047619047616
+      ],
+      "margin": 0.02,
+      "passed": false
+    },
+    "request_relative_bias": {
+      "mean": 0.006840104584182434,
+      "approximate_90_percent_ci": [
+        -0.004224008526328588,
+        0.016945417277350733
+      ],
+      "margin": 0.1,
+      "passed": true
+    },
+    "late_fraction_bias": {
+      "mean": 0.0,
+      "approximate_90_percent_ci": [
+        0.0,
+        0.0
+      ],
+      "margin": 0.02,
+      "passed": true
+    }
+  },
+  "screen_passed": false,
+  "latency_calibrated_global": false,
+  "actual_physical_calls": 2147,
+  "actual_gpu_seconds": 3970.190987150978,
+  "actual_gpu_energy_joules": 723114.0599999999,
+  "limitations": [
+    "Approximate 90% stratified paired-world bootstrap screen with only three worlds per regime; not a high-precision equivalence proof.",
+    "Fixed policy, eight bodies and development worlds only; not search-genome/schema/scale/process/native effect validation.",
+    "All 24 cases and physical calls included; no post-outcome tuning, optional extra worlds or automatic retest.",
+    "Frozen primary analysis additionally reconstructs task evidence, exact request/WAL/context/usage, virtual queues and device telemetry. This receipt independently checks joins and statistical/cost arithmetic."
+  ]
+}

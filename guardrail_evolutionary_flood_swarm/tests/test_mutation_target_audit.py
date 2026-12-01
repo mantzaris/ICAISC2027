@@ -15,6 +15,9 @@ class TargetAuditTests(unittest.TestCase):
             with self.subTest(raw=str(raw)[:40]),self.assertRaises((ValueError,TypeError,KeyError)):
                 audit.reconstruct(schema.DEFAULT_GENOME,raw,'typed','memory:observations',schema,None)
         self.assertEqual(audit.delta_field('{'), 'invalid')
+    def test_text_family_rejects_valid_typed_delta(self):
+        with self.assertRaisesRegex(ValueError,'family'):
+            audit.reconstruct(schema.DEFAULT_GENOME,{'field':'memory','store':'observations','order':'recent','limit':3},'text',None,schema,None)
     def test_text_bound_and_parent_identity_are_not_repaired(self):
         p=schema.DEFAULT_GENOME
         with self.assertRaises(ValueError):audit.reconstruct(p,{'field':'plan','value':'x'*513},'text',None,schema,None)

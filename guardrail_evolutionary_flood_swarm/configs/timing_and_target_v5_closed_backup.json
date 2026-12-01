@@ -1,0 +1,10 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "declared_utc": "2026-12-01T13:47:56.638522+00:00",
+  "closed_inputs": [
+    "work/timing_validation_v1/20261201T122920012562Z",
+    "work/mutation_target_v5/20261201T134017328440Z"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "closure_basis": "Both fixed prospective stages closed, independently audited, no automatic retry. Whole source inventories and every archived member verified. Active MAPPO, current code, server logs and manuscript edits excluded."
+}

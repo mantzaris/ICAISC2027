@@ -1,0 +1,131 @@
+{
+  "emitter_controlled_target_coverage": {
+    "memory:observations": {
+      "emitter_assigned_attempts": 3,
+      "eligible_nonidentity": 3,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    },
+    "memory:tasks": {
+      "emitter_assigned_attempts": 2,
+      "eligible_nonidentity": 2,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    },
+    "memory:assertions": {
+      "emitter_assigned_attempts": 3,
+      "eligible_nonidentity": 3,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    },
+    "triggers": {
+      "emitter_assigned_attempts": 2,
+      "eligible_nonidentity": 0,
+      "unique_eligible_replacements": 0,
+      "raw_serializations": 0,
+      "unique_eligible_children": 0
+    },
+    "message_priorities": {
+      "emitter_assigned_attempts": 2,
+      "eligible_nonidentity": 2,
+      "unique_eligible_replacements": 1,
+      "raw_serializations": 1,
+      "unique_eligible_children": 1
+    }
+  },
+  "schema": 1,
+  "status": "completed_mutation_diversity_pilot",
+  "operator_revision": "training_feedback_target_v5",
+  "confirmatory": false,
+  "families": {
+    "typed": {
+      "attempts": 12,
+      "dispositions": {
+        "eligible": 10,
+        "identity_proposal": 2
+      },
+      "eligible_nonidentity": 10,
+      "unique_eligible_genomes": 4,
+      "genome_sha256": [
+        "1989fa52d0e577eb9eaf7455dc2a493f4fec18641c645f4506fad0e126c5c25f",
+        "19e681c5e2b1bb82fd59b7cdacd64b969781292e2a20dc80e6a9cd2fb82c81da",
+        "8c45de997cd561c9b808ed68801d88833c9ed0a2c4a8d5eea1fd7cbe2d549332",
+        "eefe286b16b31c246ce677d5d90f7306694dc6eac4b40aecc7ca14ea029d2da2"
+      ],
+      "unique_typed_execution_signatures": 4,
+      "gate_passed": true
+    },
+    "text": {
+      "attempts": 12,
+      "dispositions": {
+        "identity_proposal": 3,
+        "eligible": 9
+      },
+      "eligible_nonidentity": 9,
+      "unique_eligible_genomes": 9,
+      "genome_sha256": [
+        "10d4302c39629d30157b30cd48b1c79b58ed1552af16546a1663b52f8e264d5a",
+        "30bd5a12056217c46becfce9c5fd640dcf03a2a4f2aae0127f9fa9fc3d3f5c90",
+        "6f1253f2a6554e128536fb8aa73b17b41e475b9a179743f6c3c05845311ccdb8",
+        "6f93557207807a61fcb5ac32b01eff6931713f70786462637ed4e622d97a7d8d",
+        "7ced348385b775188351e6a385cfb0ee813b399810b8d677e8eed2cf497405ec",
+        "99145d72a41b29577f72d2c43c6b2ee285718386b8fd96d1f73a7cc1a2ec37a8",
+        "a8589cbb38b7bd8ffd06703554d76cb3ee8652deae31871645621dd1fd62a92c",
+        "d7809e26b7edc784910263fbafcaf475a777e830520bdea5a57a4783c3caf6e6",
+        "fee5270ee70d73d5af50a06ddcc06607a56f870f50d9b1d25deee81d88f20c1e"
+      ],
+      "unique_typed_execution_signatures": null,
+      "gate_passed": true
+    }
+  },
+  "diversity_gate_passed": true,
+  "proposal_count": 24,
+  "http_dispatch_intents": 24,
+  "model_completion_envelopes": 24,
+  "input_tokens_observed": 25298,
+  "output_tokens_observed": 1035,
+  "allocated_gpu_seconds": 34.814812296994205,
+  "gpu_energy_joules": 6604.605,
+  "summed_request_allocation_seconds": 34.152741213023546,
+  "journal_audit": {
+    "status": "settled",
+    "submitted_attempts": 24,
+    "http_dispatch_intents": 24,
+    "terminal_records": 24,
+    "unsettled_dispatch_attempts": [],
+    "upstream_work_unknown_attempts": [],
+    "automatic_retry_allowed": false,
+    "prompt_tokens_observed": 25298,
+    "completion_tokens_observed": 1035
+  },
+  "error": null,
+  "cleanup_errors": [],
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation_target_v5/20261201T134017328440Z",
+  "source_digest": "63a0040c3761c93856b67c930cb7a2376de83673c02be90e96ad64f0694ca766",
+  "manifest_sha256": "bde2211b3f00de9aef9383c46c3871bb27820b5385bf64c8675380106f818f03",
+  "artifact_sha256": {
+    "manifest.json": "bde2211b3f00de9aef9383c46c3871bb27820b5385bf64c8675380106f818f03",
+    "training_feedback.json": "147d3384c77c2f4b514825c8bd4d40b0803a252e72f345f8264fcf4c55779ce0",
+    "operator_snapshot_contract.json": "8b2d3d1e3bf35ba48362cf44a46c06d589ad110d03ccb2d79a1fd10d0e877b48",
+    "run_mutation_target.py": "dcae77432460d1ecfa8f6940ee406dbecc43974b612e6cb8a3e862a70aa2b5c7",
+    "telemetry.jsonl": "48b3c4bd87b63cbb022fa92755c207a4e47dcefff896c055974dbbc0c171d89b",
+    "proposals.jsonl": "3cc11dda797d5326e03596b8a9fee2fa7b7e38d98f3c056d55c4d4ad10eac749",
+    "telemetry_summary.json": "76d9c5170150df03d01eb6cc4af1a055459e1c56116842b4ef5a64e24195fb98",
+    "configuration.json": "74c17c37d04dc702a689ff29d057fb950cb11e4dbd038dce933d69981cdf1003",
+    "parent.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "installation.json": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+    "mutation_journal/manifest.json": "8bc18639d4d11ada54b85230e4ec3d2002e73dc81ff5fc7a6a522ae8e3ed5432",
+    "mutation_journal/lifecycle.jsonl": "ba4ec48c136012db291031221785a432d56b79800596a6341b616e0b3e1b9bbf",
+    "mutation_journal/terminal.jsonl": "018015105f49af1d6255fee546d03ad9d340fd4d496f2188f35336a74ffd725c"
+  },
+  "limitations": [
+    "Operator admissibility/diversity only; no candidate runtime evaluation or service improvement measured.",
+    "Historical v3 TRAIN feedback explicitly labelled; no held-out or probe outcomes enter prompts.",
+    "Allocated GPU wall time, not kernel-active compute.",
+    "No identities repaired or unbudgeted replacement calls."
+  ],
+  "result_sha256": "92e37e406544b09f42ea069d38a8fbffd05bdc154fe9d92b7adb746810675999"
+}

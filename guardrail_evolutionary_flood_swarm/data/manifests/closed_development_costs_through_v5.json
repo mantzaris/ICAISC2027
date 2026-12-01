@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "closed_inventory_through_target_v5",
+  "confirmatory": false,
+  "actual_model_calls_by_analysis": 0,
+  "cohorts": [
+    {
+      "stage": "all_closed_development_through_sampling_v4",
+      "physical_model_calls": 2986,
+      "allocated_gpu_seconds": 6495.066682510995,
+      "board_energy_joules": 1150198.308
+    },
+    {
+      "stage": "fixed_policy_paired_timing_24_cases",
+      "physical_model_calls": 2147,
+      "allocated_gpu_seconds": 3970.190987150978,
+      "board_energy_joules": 723114.0599999999
+    },
+    {
+      "stage": "target_emitter_v5_24_calls",
+      "physical_model_calls": 24,
+      "allocated_gpu_seconds": 34.814812296994205,
+      "board_energy_joules": 6604.605
+    }
+  ],
+  "totals": {
+    "physical_model_calls": 5157,
+    "allocated_gpu_seconds": 10500.072481958967,
+    "board_energy_joules": 1879916.9729999998
+  },
+  "input_sha256": {
+    "data/manifests/closed_development_costs_through_v4.json": "4d369eec77beaf578d06666dcdde873c9e502074f27351962c96b6e2f4ffd6f3",
+    "data/manifests/timing_validation_v1_independent_audit.json": "4cd888e38abd97a02799f7b669b40caf2de8a861632c21e44b2ff72320102a7f",
+    "data/manifests/mutation_target_v5_independent_audit.json": "41a5ad6ea3fbef53b26626cb2131fa748fae2789656cb649ae4e00d77010fe06"
+  },
+  "analysis_sha256": "ed6acc729e1ce4d01d696aa5c4f40ce204f45be8370d9479b74c1b17b9ba84bb",
+  "new_collector_windows_nonoverlapping": true,
+  "interpretation": "Allocated wall intervals on one selected RTX GPU, not kernel-active time. Failed/identity/invalid outputs retained. Timing equivalence was not demonstrated; mutation operator gate passed, with no candidate runtime evaluated.",
+  "exclusions": [
+    "All later descriptor/search/fixed-LLM runs.",
+    "CPU training, native validation, audits and plotting: zero model calls, separately reported CPU costs.",
+    "Unobserved server setup/idle, GPU work outside explicit inventories, and host electricity: unknown, not zero."
+  ]
+}
