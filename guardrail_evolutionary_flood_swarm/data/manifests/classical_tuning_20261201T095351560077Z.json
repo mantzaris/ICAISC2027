@@ -1,0 +1,90 @@
+{
+  "status": "completed_development_tuning",
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/classical_tuning/20261201T095351560077Z-8875ae0f65c4",
+  "scores": [
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 1.0,
+        "assignment_spread": 10.0
+      },
+      "config_sha256": "6d076d8895820701721987cce46b3ebfaa9454a9e79fbc3808dd7f46679afdb3",
+      "episodes": 12,
+      "mean_completion": 0.8482142857142857,
+      "mean_cpu_seconds": 6.343271447583331
+    },
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 1.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "ea7be72eeab1c53d059a507469c285c0e28b4881b9639b0eaaf782aaeefe6469",
+      "episodes": 12,
+      "mean_completion": 0.7767857142857143,
+      "mean_cpu_seconds": 6.623325220666666
+    },
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 2.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "59087fbb72575fb71b4b03069b1e8ef058fb3ddfdf9143b1162f5439dc5a3c31",
+      "episodes": 12,
+      "mean_completion": 0.7559523809523808,
+      "mean_cpu_seconds": 6.536826677833332
+    },
+    {
+      "config": {
+        "allocation": "deadline",
+        "priority_power": 1.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "732caba06cf7a1ffb2033396728b5784008c239d8f8cf7ab8052dc668f1624ab",
+      "episodes": 12,
+      "mean_completion": 0.7053571428571429,
+      "mean_cpu_seconds": 6.26792987475
+    },
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 0.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "89ba54794774e8a04838b3ff3dae6bcd90cad4cc69f21834b49c5b641efaf713",
+      "episodes": 12,
+      "mean_completion": 0.6785714285714285,
+      "mean_cpu_seconds": 6.3563267155
+    },
+    {
+      "config": {
+        "allocation": "slack",
+        "priority_power": 1.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "14265ab1a4e448676ac1ee45b3bad467f2ab94fbe376a9e10e16d289e0f4a981",
+      "episodes": 12,
+      "mean_completion": 0.6666666666666666,
+      "mean_cpu_seconds": 5.945712109666668
+    }
+  ],
+  "selected": {
+    "config": {
+      "allocation": "distance_priority",
+      "priority_power": 1.0,
+      "assignment_spread": 10.0
+    },
+    "config_sha256": "6d076d8895820701721987cce46b3ebfaa9454a9e79fbc3808dd7f46679afdb3",
+    "episodes": 12,
+    "mean_completion": 0.8482142857142857,
+    "mean_cpu_seconds": 6.343271447583331
+  },
+  "episodes": 72,
+  "wall_seconds": 309.3624626840028,
+  "cpu_seconds": 456.88070455200017,
+  "model_requests": 0,
+  "source_digest": "8875ae0f65c497d95e2ab1b2b6c4987691206402e97173abc898b4accd8e1d42",
+  "result_sha256": "20d025e829d3b9f4f3e1f8754c3df33e65664c96ee1dd90e56229a60d31c7493",
+  "manifest_sha256": "7f452d6befc0a31bf6090466d03b9717ed99d12d5cb09c20702e2415f16d0332"
+}
