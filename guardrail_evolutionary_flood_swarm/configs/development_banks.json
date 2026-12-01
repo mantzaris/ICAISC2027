@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "status": "prospective_common_development_banks_not_confirmatory_freeze",
+  "purpose": "Unify final comparator training/tuning and searched-method panels before any confirmatory bank access",
+  "suites": {
+    "TRAIN": [
+      {
+        "id": "train-2300",
+        "seed": 2300,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2301",
+        "seed": 2301,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2302",
+        "seed": 2302,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2303",
+        "seed": 2303,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2304",
+        "seed": 2304,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2305",
+        "seed": 2305,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2306",
+        "seed": 2306,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2307",
+        "seed": 2307,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2308",
+        "seed": 2308,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2309",
+        "seed": 2309,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2310",
+        "seed": 2310,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2311",
+        "seed": 2311,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2312",
+        "seed": 2312,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2313",
+        "seed": 2313,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2314",
+        "seed": 2314,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2315",
+        "seed": 2315,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2316",
+        "seed": 2316,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2317",
+        "seed": 2317,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2318",
+        "seed": 2318,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2319",
+        "seed": 2319,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2320",
+        "seed": 2320,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2321",
+        "seed": 2321,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2322",
+        "seed": 2322,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2323",
+        "seed": 2323,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2324",
+        "seed": 2324,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2325",
+        "seed": 2325,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2326",
+        "seed": 2326,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2327",
+        "seed": 2327,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2328",
+        "seed": 2328,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2329",
+        "seed": 2329,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2330",
+        "seed": 2330,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2331",
+        "seed": 2331,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2332",
+        "seed": 2332,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2333",
+        "seed": 2333,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2334",
+        "seed": 2334,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2335",
+        "seed": 2335,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2336",
+        "seed": 2336,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2337",
+        "seed": 2337,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2338",
+        "seed": 2338,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2339",
+        "seed": 2339,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2340",
+        "seed": 2340,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2341",
+        "seed": 2341,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2342",
+        "seed": 2342,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2343",
+        "seed": 2343,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2344",
+        "seed": 2344,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2345",
+        "seed": 2345,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2346",
+        "seed": 2346,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "train-2347",
+        "seed": 2347,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      }
+    ],
+    "VALIDATION": [
+      {
+        "id": "validation-2200",
+        "seed": 2200,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2201",
+        "seed": 2201,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2202",
+        "seed": 2202,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2203",
+        "seed": 2203,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2204",
+        "seed": 2204,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2205",
+        "seed": 2205,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2206",
+        "seed": 2206,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2207",
+        "seed": 2207,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2208",
+        "seed": 2208,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2209",
+        "seed": 2209,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2210",
+        "seed": 2210,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "validation-2211",
+        "seed": 2211,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      }
+    ],
+    "DEVELOPMENT_TUNING": [
+      {
+        "id": "development_tuning-2100",
+        "seed": 2100,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2101",
+        "seed": 2101,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2102",
+        "seed": 2102,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2103",
+        "seed": 2103,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2104",
+        "seed": 2104,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2105",
+        "seed": 2105,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2106",
+        "seed": 2106,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2107",
+        "seed": 2107,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2108",
+        "seed": 2108,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2109",
+        "seed": 2109,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2110",
+        "seed": 2110,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "development_tuning-2111",
+        "seed": 2111,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      }
+    ]
+  },
+  "policy_seeds": [
+    3100,
+    3101,
+    3102,
+    3103,
+    3104
+  ],
+  "training_panels": {
+    "3100": {
+      "healthy": "train-2328",
+      "partition": "train-2341",
+      "fault": "train-2314",
+      "mixed": "train-2311"
+    },
+    "3101": {
+      "healthy": "train-2324",
+      "partition": "train-2301",
+      "fault": "train-2334",
+      "mixed": "train-2323"
+    },
+    "3102": {
+      "healthy": "train-2328",
+      "partition": "train-2337",
+      "fault": "train-2322",
+      "mixed": "train-2311"
+    },
+    "3103": {
+      "healthy": "train-2324",
+      "partition": "train-2321",
+      "fault": "train-2302",
+      "mixed": "train-2335"
+    },
+    "3104": {
+      "healthy": "train-2304",
+      "partition": "train-2345",
+      "fault": "train-2330",
+      "mixed": "train-2347"
+    }
+  },
+  "panel_rule": "Exactly four fixed training worlds persearchseed, balanced healthy/partition/host/mixed; identical acrossFULL,ORDINARY_QD,SCALAR_EVOLUTION and alltheir candidate/incumbent evaluations",
+  "comparators": "MAPPO trains onall48; conventional andfixedLLM tuning canuse the same48 with allcosts charged; finalist andcomparator selection usesonlythe12validation worlds",
+  "prior_development": "Earlier72conventional tuning episodes andqualification seeds100/2001 remain initialengineering evidence, not finalcomparator selection",
+  "validation_rule": "Mean valid weighted completion, thenlowermeasured developmentcost, thencanonicalpolicyhash; apply onlyafter tuning configs arefinalized",
+  "confirmatory_banks": "Not constructed here. Exactstress/composition/healthy/external blocks, realizations, sourceandanalysis stillrequireprospective registration andpassed measuredgates.",
+  "source_generator": "gprme.world.development_world; exactfrozen sourcehashto bebound byexecutionconfiguration",
+  "manifest_hash": "38d568b82e3dcd1bec5b5b05167e4ba468238bb458883b7147cd460f0ef6ec92"
+}
