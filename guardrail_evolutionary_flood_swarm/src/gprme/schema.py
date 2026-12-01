@@ -42,6 +42,9 @@ class Observation:
     quality: str = 'unverified'
 
 
+# Return-value reference, resolved only to this actor's current-plan sample.
+PLAN_SAMPLE_HANDLE = '$sample'
+
 OPS = ('move', 'sample', 'inspect', 'request', 'transmit', 'role', 'spawn', 'retire', 'wait')
 ARGUMENT_LIMITS = {'move': (2, 2), 'sample': (0, 0), 'inspect': (1, 8),
                    'request': (2, 2), 'transmit': (2, 8), 'role': (1, 1),
@@ -78,6 +81,40 @@ PLAN_SCHEMA = {
         'fallback': {'type': 'string', 'enum': ['wait']}}}
 
 
+def generation_schema(schema):
+    """Copy a schema omitting costly string masks and unsupported uniqueness.
+
+    Independent plan/genome/reflection validators retain their exact bounds.
+    Literal enum/const/default/example data is copied without interpretation.
+    """
+    if not isinstance(schema, dict):
+        raise ValueError('generation schema must be an object')
+    # Preserve property insertion order: it affects decoder behavior.
+    copied=json.loads(json.dumps(schema,allow_nan=False))
+    mappings=('properties','patternProperties','$defs','definitions','dependentSchemas')
+    singles=('items','additionalProperties','additionalItems','contains','propertyNames',
+             'not','if','then','else','unevaluatedProperties','unevaluatedItems','contentSchema')
+    arrays=('allOf','anyOf','oneOf','prefixItems')
+    def visit(node):
+        if not isinstance(node,dict): return
+        if node.get('type')=='string':
+            node.pop('minLength',None); node.pop('maxLength',None)
+        if node.get('type')=='array':
+            # vLLM0.11/xgrammar cannot enforce this keyword; validators still do.
+            node.pop('uniqueItems',None)
+        for key in mappings:
+            value=node.get(key)
+            if isinstance(value,dict):
+                for child in value.values(): visit(child)
+        for key in singles+arrays:
+            value=node.get(key)
+            if isinstance(value,list):
+                for child in value: visit(child)
+            else: visit(value)
+    visit(copied)
+    return copied
+
+
 def plan_schema_for_context(now):
     """Set the common prospective 10–90 second validity window at request time.
 
@@ -89,7 +126,7 @@ def plan_schema_for_context(now):
         raise ValueError('finite nonnegative local context time required')
     result = json.loads(json.dumps(PLAN_SCHEMA))
     result['properties']['expires'].update(minimum=now + 10., maximum=now + 90.)
-    return result
+    return generation_schema(result)
 
 class InvalidPlan(ValueError):
     pass

@@ -1,0 +1,15 @@
+{
+  "status": "sanitized_genome_schema_accepted",
+  "unsanitized_unsupported": true,
+  "sanitized_unsupported": false,
+  "detector_source_sha256": "760c3a488027464ff530c39cd1c57840a62f9ef9b5156c82995f40a25f3a013f",
+  "detector_execution": "Exact installed pure function AST executed without loading GPU/backend setup.",
+  "grammar_sha256": "c91fb206464896a6b244b48556c5aaa7115e390213827a240e475961efa9316b",
+  "compiled_memory_bytes": 554570,
+  "generation_omissions": [
+    "string minLength/maxLength",
+    "array uniqueItems"
+  ],
+  "validator_bounds_unchanged": true,
+  "server_requests": 0
+}

@@ -1,0 +1,751 @@
+{
+  "all_attempt_totals": {
+    "actual_requests": 138,
+    "completion_tokens": 8750,
+    "gpu_counter_energy_joules": 37751.42,
+    "observed_allocated_gpu_seconds": 405.82831552599964,
+    "prompt_tokens": 100190
+  },
+  "analysis_source_sha256": "74e687ea661a99048060a470b038de51c80767a3164f8e0e134f2009e844d17e",
+  "confirmatory": false,
+  "episodes": [
+    {
+      "admitted_plans": 0,
+      "admitted_primitive_counts": {},
+      "behavior_outcome": "no_primitive_completed",
+      "body_count": 8,
+      "complete_180s_physics": true,
+      "completed_primitive_counts": {},
+      "completion_tokens": 5355,
+      "event_counts": {
+        "initialize": 1,
+        "plan_rejected": 96,
+        "request_attempted": 96,
+        "request_submitted": 96,
+        "trigger_detected": 136,
+        "trigger_suppressed": 36
+      },
+      "generated_primitive_counts": {
+        "inspect": 4,
+        "move": 6,
+        "sample": 5,
+        "transmit": 3,
+        "wait": 1
+      },
+      "infrastructure_errors": [],
+      "issued_requests": 96,
+      "issued_tasks": 16,
+      "late_plans": 1,
+      "model_requests": 96,
+      "motion_measurement": "polyline length between recorded trajectory snapshots; lower bound on full integrated path length",
+      "physics_steps": 1800,
+      "plans_with_completed_primitive": 0,
+      "policy_errors": [],
+      "prompt_tokens": 65081,
+      "provenance": {
+        "artifact_sha256": {
+          "completions.jsonl.gz": "36442206812b73fb40cf92fdd2cf123943cac250c54911320dc1f20859093d3b",
+          "completions.stream.jsonl": "9c95f47766fa7ec9aa309739012e0882742f4551bf95e24156c3b87b72b9abb3",
+          "credits.jsonl": "8d9eaa485617c89d19c014bcc5815c7d17ce98d0c25e4c3d2d38720a927a2819",
+          "events.jsonl.gz": "06e7db5f49320a44b42f11542a4d6ae13126a2fa6aa413941addcb9ec514f7f8",
+          "events.stream.jsonl": "ffe48e2354074ca7d007490d6e9ce7f86f0be7f45555686c69a557e12b2d1142",
+          "genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+          "installation.json": "1d075dc83aa4db1d3f1354f0c561eefa7358547aab9de20af130deea53726cf9",
+          "installation_verification.json": "cd735a8fe3108053ee26c3c9be197cf37fa0145e9406237f4d31c556d1d68e0b",
+          "metrics.json": "66b68be7bf4f25cd53a16b451a3fdf647720704c36b9f270bd637df4e95de20f",
+          "model_lifecycle.stream.jsonl": "ba8c2481f69fd6abdd36a5aca5f28d15d940ea876df58de619017d969d4f5e09",
+          "model_raw.jsonl.gz": "32dd18c82be65b55679cc89b1a9d9bf498e319f8f0087cb6bd4355194011d078",
+          "model_raw.stream.jsonl": "483d113077406565187965a24afa580591eef608d7b110e1b4c6a3ff2b4054a6",
+          "network.jsonl.gz": "b537b9a652ac74d03bf2ba0c4acd7279be9a0095206963c6eeda20ebe0d98c42",
+          "network.stream.jsonl": "65d8d2f12d5ad065199d200e71e64c4d3cbc758c37f3a79b0f02c2bfd4ab8ddd",
+          "telemetry.json": "96df6976736a1901e0ac82050222e51a66e8a9dba61af3f9bcca371f148f550b",
+          "telemetry.stream.jsonl": "51fdf385e624e4306aa959eaf5a609b0bc64a874ece7648f3129f157d5ed48d3",
+          "trajectories.jsonl.gz": "5369f390a2256c313c203d0d07fc342b9449a9eb4018102c1069d131f74aba0c",
+          "trajectories.stream.jsonl": "d21e1bcf89a65e428fc8afaae2f594afb20ddfea7805e878617a12209b44f529"
+        },
+        "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt0",
+        "manifest_sha256": "72333620478c063f39cc3fb5712a1f5a9dbbae632eeb902cd851341c6df54f78",
+        "source_sha256": {
+          "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+          "cli.py": "88758e6f0fc22a1435d6be69e7a18b961577ca41adb47b05fb28c6ad69c4bf38",
+          "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+          "engine.py": "8a0a4310f9edf6f6e699af3838d49a37da3645e38175e564542989aae9aad1c5",
+          "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+          "installation.py": "7d2d47a12d0bfb6d47e01f223e44dc1c210ab964fef4fd162a1c30945c4b5415",
+          "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+          "ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+          "mutation.py": "e042e77e873e1a79ce0b7479bfacb9b5a206f3e54870dc894f07091af82055ef",
+          "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+          "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+          "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+          "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+          "runtime_policy.py": "92498db9b971b26fd852b3ac71e985373ad7f9b87f4bff6084467502137c5925",
+          "schema.py": "171be2850db9471d34e169cf076e93c86aa4260229dada860d10ab973ebb539e",
+          "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+          "serving.py": "26209a936d6eb3a6ab141605eb479a1d51e1c02d129a15dd5df933806f408be2",
+          "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+          "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+          "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+          "world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04"
+        },
+        "status": "completed"
+      },
+      "raw_directory_bytes": 1693055,
+      "regime": "healthy",
+      "rejection_reasons": {
+        "argument count": 56,
+        "could not convert string to float: 'h1'": 1,
+        "could not convert string to float: 'x'": 32,
+        "late plan": 1,
+        "unavailable precondition": 6
+      },
+      "requests": {
+        "mutation": {
+          "attempts": 0,
+          "completed": 0,
+          "completion_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "end_to_end_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "failed": 0,
+          "grammar_invalid": 0,
+          "http_elapsed_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "known_completion_tokens_all_attempts": 0,
+          "known_prompt_tokens_all_attempts": 0,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "reported_rejected": 0,
+          "server_requests": 0,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          }
+        },
+        "reflection": {
+          "attempts": 0,
+          "completed": 0,
+          "completion_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "end_to_end_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "failed": 0,
+          "grammar_invalid": 0,
+          "http_elapsed_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "known_completion_tokens_all_attempts": 0,
+          "known_prompt_tokens_all_attempts": 0,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "reported_rejected": 0,
+          "server_requests": 0,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          }
+        },
+        "runtime": {
+          "attempts": 96,
+          "completed": 96,
+          "completion_tokens": {
+            "max": 111,
+            "mean": 55.78125,
+            "n": 96,
+            "p50": 56.0,
+            "p95": 89.5,
+            "sum": 5355
+          },
+          "end_to_end_seconds": {
+            "max": 9.967424856000434,
+            "mean": 7.490237621729231,
+            "n": 96,
+            "p50": 7.66364445850013,
+            "p95": 9.217583446498793,
+            "sum": 719.0628116860062
+          },
+          "failed": 0,
+          "grammar_invalid": 89,
+          "http_elapsed_seconds": {
+            "max": 3.662077003999002,
+            "mean": 1.921638230989667,
+            "n": 96,
+            "p50": 1.9110667255008593,
+            "p95": 3.1064929340009257,
+            "sum": 184.47727017500802
+          },
+          "known_completion_tokens_all_attempts": 5355,
+          "known_prompt_tokens_all_attempts": 65081,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": 7.867882418999216,
+            "mean": 5.568599390739564,
+            "n": 96,
+            "p50": 5.706529303499337,
+            "p95": 7.085256121748898,
+            "sum": 534.5855415109982
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": 1032,
+            "mean": 677.9270833333334,
+            "n": 96,
+            "p50": 608.0,
+            "p95": 1032.0,
+            "sum": 65081
+          },
+          "reported_rejected": 0,
+          "server_requests": 96,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": 7.866081060998113,
+            "mean": 5.563478422614632,
+            "n": 96,
+            "p50": 5.704588494001655,
+            "p95": 7.083291330998691,
+            "sum": 534.0939285710047
+          }
+        }
+      },
+      "run_id": "episode-n8-healthy-seed100-attempt0",
+      "runtime_source_manifest_sha256": "b3799e84941e2252f6eb3282e385a67352c282c087ac93168adda223ddf70b49",
+      "sampled_travel_distance_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 0.0,
+        "h6": 0.0,
+        "h7": 0.0
+      },
+      "source_commit": "a5291442671f27f0f3c17d017675d6a14d99a84e",
+      "source_version": "b3799e8494",
+      "status": "completed",
+      "structural_violations": 0,
+      "telemetry": {
+        "allocated_gpu_seconds": 180.10013520499706,
+        "allocation_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "callback_error_samples": 0,
+        "counter_energy_joules": 19303.013,
+        "counter_reset_detected": false,
+        "counter_samples": 612,
+        "counter_wall_interval": [
+          19946.03799545,
+          20126.132129869
+        ],
+        "energy_method": "nvml_counter_delta",
+        "energy_scope": "selected physical GPU including unrelated workloads; excludes host-system electricity",
+        "energy_wall_interval": [
+          19946.03799545,
+          20126.132129869
+        ],
+        "gpu_energy_joules": 19303.013,
+        "gpu_name": "NVIDIA RTX 5000 Ada Generation",
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "measurement_error_samples": 0,
+        "measurement_origins": [
+          "nvml"
+        ],
+        "memory_samples": 612,
+        "memory_total_bytes": 34351349760,
+        "peak_vram_bytes": 24398397440,
+        "peak_vram_definition": "sampled maximum device-wide used memory; shorter peaks may be missed",
+        "power_estimate_complete_sample_span": true,
+        "power_estimate_covered_seconds": 180.09413441900324,
+        "power_estimate_interval_count": 611,
+        "power_estimate_joules_observed_intervals": 20282.194702253473,
+        "sampled_wall_seconds": 180.09413441900324,
+        "samples": 612,
+        "wall_end": 20126.133134595,
+        "wall_start": 19946.03299939
+      },
+      "valid_tasks": 0,
+      "wall_seconds": 180.01189258199884,
+      "weighted_completion": 0.0,
+      "world_seed": 100
+    },
+    {
+      "admitted_plans": 6,
+      "admitted_primitive_counts": {
+        "move": 6,
+        "request": 5,
+        "sample": 6,
+        "transmit": 6,
+        "wait": 1
+      },
+      "behavior_outcome": "generated_primitives_completed",
+      "body_count": 8,
+      "complete_180s_physics": true,
+      "completed_primitive_counts": {
+        "move": 6,
+        "request": 2,
+        "sample": 6
+      },
+      "completion_tokens": 3395,
+      "event_counts": {
+        "initialize": 1,
+        "observation": 6,
+        "plan_admitted": 6,
+        "plan_rejected": 34,
+        "primitive_executed": 14,
+        "request_attempted": 42,
+        "request_submitted": 42,
+        "trigger_detected": 82,
+        "trigger_suppressed": 25
+      },
+      "generated_primitive_counts": {
+        "move": 41,
+        "request": 31,
+        "sample": 41,
+        "transmit": 41,
+        "wait": 10
+      },
+      "infrastructure_errors": [],
+      "issued_requests": 42,
+      "issued_tasks": 16,
+      "late_plans": 27,
+      "model_requests": 42,
+      "motion_measurement": "polyline length between recorded trajectory snapshots; lower bound on full integrated path length",
+      "physics_steps": 1800,
+      "plans_with_completed_primitive": 6,
+      "policy_errors": [],
+      "prompt_tokens": 35109,
+      "provenance": {
+        "artifact_sha256": {
+          "completions.jsonl.gz": "96db05ca8bf6fccccc2c660271b8dd5e3b28f45d757bb9faca3020ecf7791356",
+          "completions.stream.jsonl": "66eb8c099c86729db9d3bd6dea98cbb733422318da0c41ba110dbb1760ccfcf0",
+          "credits.jsonl": "8d9eaa485617c89d19c014bcc5815c7d17ce98d0c25e4c3d2d38720a927a2819",
+          "events.jsonl.gz": "26f704156a8cf2531deba341cbe4299884920f4b04757435cdb8b9836a7774b6",
+          "events.stream.jsonl": "997d44a748a53810f55f01d25bb3394d49324b8c6495606b817106c72aa59276",
+          "genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+          "installation.json": "1d075dc83aa4db1d3f1354f0c561eefa7358547aab9de20af130deea53726cf9",
+          "installation_verification.json": "7da05089bfedc523d96007fa4c84303c0b179da2839be484c7d41a55d439e68d",
+          "metrics.json": "9b5bc748fa551c6e2a0236e123d2db3d4b0b8330c4074ef27c3e8ef2cf67304d",
+          "model_lifecycle.stream.jsonl": "1c2ddf5e8e07855e87e506fec7b54d9fa9187858f00e4a85a7118f3a73941cef",
+          "model_raw.jsonl.gz": "2c9844ffdefd1c67c14536019df33d4ced40049dd863cfad2528dc06143a63e8",
+          "model_raw.stream.jsonl": "6d53de1cc84f685993a00146eb6dfad80e79eef74ec67e4a7256fdf6081af271",
+          "network.jsonl.gz": "2de7447467892c02834df61d9727260b39138889930ed2e2fd3c3ce8e580017a",
+          "network.stream.jsonl": "dd64914add9eec6dcd15d873864b51c86f3872296d03f13832dd3c806036d627",
+          "telemetry.json": "0252dd57472ee11d481b316a2e7c62b1d4138e89a538732ffe90f5a6e590d967",
+          "telemetry.stream.jsonl": "4aabbde1a00c2f52500866621684a3bd8e55cef336dca7f823d518cc57bbb952",
+          "trajectories.jsonl.gz": "048a4984366afa2d860ac2602eb9fd9364454cc0bd2f6daf1f9a8acf4be6be69",
+          "trajectories.stream.jsonl": "563c76b18606f55a70aea8e3672b259319690e88d234a3db4352ba5d15d9769a"
+        },
+        "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt1",
+        "manifest_sha256": "f56c5e62a46f298124eccb2da67f0d91d1bfadba2966800b33ca02777dbfd6d6",
+        "source_sha256": {
+          "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+          "cli.py": "a4ed0988a4794fab855e190edd24eed3ae232044018b9a562eebcb5e16af3853",
+          "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+          "engine.py": "8a0a4310f9edf6f6e699af3838d49a37da3645e38175e564542989aae9aad1c5",
+          "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+          "installation.py": "7d2d47a12d0bfb6d47e01f223e44dc1c210ab964fef4fd162a1c30945c4b5415",
+          "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+          "ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+          "mutation.py": "7aeb93f4f262f26973269e370a2518d46c3b3fa95ef73aa4ad96437e3212a8b4",
+          "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+          "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+          "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+          "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+          "runtime_policy.py": "92498db9b971b26fd852b3ac71e985373ad7f9b87f4bff6084467502137c5925",
+          "schema.py": "dcab712446b6eef2a2e7b593f63f784729779ca395c40e8bca380a0c1f0c2cac",
+          "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+          "serving.py": "284a162fe8abe7bf79b3f8214a94e745e0997395ae5be1fe2f9af43b775ccef9",
+          "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+          "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+          "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+          "world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04"
+        },
+        "status": "completed"
+      },
+      "raw_directory_bytes": 1404998,
+      "regime": "healthy",
+      "rejection_reasons": {
+        "late plan": 27,
+        "truncated/nonstop model output": 1,
+        "unavailable recipient/evidence": 3,
+        "unknown task/peer": 3
+      },
+      "requests": {
+        "mutation": {
+          "attempts": 0,
+          "completed": 0,
+          "completion_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "end_to_end_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "failed": 0,
+          "grammar_invalid": 0,
+          "http_elapsed_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "known_completion_tokens_all_attempts": 0,
+          "known_prompt_tokens_all_attempts": 0,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "reported_rejected": 0,
+          "server_requests": 0,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          }
+        },
+        "reflection": {
+          "attempts": 0,
+          "completed": 0,
+          "completion_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "end_to_end_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "failed": 0,
+          "grammar_invalid": 0,
+          "http_elapsed_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "known_completion_tokens_all_attempts": 0,
+          "known_prompt_tokens_all_attempts": 0,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "reported_rejected": 0,
+          "server_requests": 0,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          }
+        },
+        "runtime": {
+          "attempts": 42,
+          "completed": 42,
+          "completion_tokens": {
+            "max": 192,
+            "mean": 80.83333333333333,
+            "n": 42,
+            "p50": 80.5,
+            "p95": 87.94999999999999,
+            "sum": 3395
+          },
+          "end_to_end_seconds": {
+            "max": 53.96831599500001,
+            "mean": 38.99172177583343,
+            "n": 42,
+            "p50": 42.73184969899921,
+            "p95": 49.486157600448315,
+            "sum": 1637.6523145850042
+          },
+          "failed": 0,
+          "grammar_invalid": 1,
+          "http_elapsed_seconds": {
+            "max": 16.965949372999603,
+            "mean": 10.552288241523932,
+            "n": 42,
+            "p50": 10.352551320502243,
+            "p95": 15.214407623199257,
+            "sum": 443.19610614400517
+          },
+          "known_completion_tokens_all_attempts": 3395,
+          "known_prompt_tokens_all_attempts": 35109,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": 40.993492767000134,
+            "mean": 28.4394335343095,
+            "n": 42,
+            "p50": 31.527841008000905,
+            "p95": 39.74005016719802,
+            "sum": 1194.456208440999
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": 1259,
+            "mean": 835.9285714285714,
+            "n": 42,
+            "p50": 797.0,
+            "p95": 1133.8499999999997,
+            "sum": 35109
+          },
+          "reported_rejected": 0,
+          "server_requests": 42,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 1,
+          "worker_queue_seconds": {
+            "max": 40.991115946999344,
+            "mean": 28.433961398571444,
+            "n": 42,
+            "p50": 31.52439200399931,
+            "p95": 39.73691872174895,
+            "sum": 1194.2263787400007
+          }
+        }
+      },
+      "run_id": "episode-n8-healthy-seed100-attempt1",
+      "runtime_source_manifest_sha256": "46eb5fd98583266ee09c790ce59f6d51924cbed6281cd2a0ac9bde96a1e7b873",
+      "sampled_travel_distance_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 0.0,
+        "h6": 0.0,
+        "h7": 0.0
+      },
+      "source_commit": "b418736acb8e81fd5caa4a923f2e2322c2890b45",
+      "source_version": "46eb5fd985",
+      "status": "completed",
+      "structural_violations": 0,
+      "telemetry": {
+        "allocated_gpu_seconds": 225.72818032100258,
+        "allocation_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "callback_error_samples": 0,
+        "counter_energy_joules": 18448.407,
+        "counter_reset_detected": false,
+        "counter_samples": 748,
+        "counter_wall_interval": [
+          20575.976893434,
+          20801.699993467
+        ],
+        "energy_method": "nvml_counter_delta",
+        "energy_scope": "selected physical GPU including unrelated workloads; excludes host-system electricity",
+        "energy_wall_interval": [
+          20575.976893434,
+          20801.699993467
+        ],
+        "gpu_energy_joules": 18448.407,
+        "gpu_name": "NVIDIA RTX 5000 Ada Generation",
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "measurement_error_samples": 0,
+        "measurement_origins": [
+          "nvml"
+        ],
+        "memory_samples": 748,
+        "memory_total_bytes": 34351349760,
+        "peak_vram_bytes": 24446631936,
+        "peak_vram_definition": "sampled maximum device-wide used memory; shorter peaks may be missed",
+        "power_estimate_complete_sample_span": true,
+        "power_estimate_covered_seconds": 225.72310003299935,
+        "power_estimate_interval_count": 747,
+        "power_estimate_joules_observed_intervals": 18961.01171509152,
+        "sampled_wall_seconds": 225.72310003299935,
+        "samples": 748,
+        "wall_end": 20801.701156095,
+        "wall_start": 20575.972975774
+      },
+      "valid_tasks": 0,
+      "wall_seconds": 225.6753924529985,
+      "weighted_completion": 0.0,
+      "world_seed": 100
+    }
+  ],
+  "limits": [
+    "Two sequential development revisions on the same eight-body seed; not independent replicates or a performance comparison.",
+    "All observed attempt costs included; unsampled server/setup time is outside these measurement intervals.",
+    "No mixed 1000-request pilot or 16/24-body evidence yet included."
+  ],
+  "status": "audited_actual_development_episodes_preliminary"
+}

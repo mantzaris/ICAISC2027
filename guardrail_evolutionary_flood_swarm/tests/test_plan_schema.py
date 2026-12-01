@@ -5,7 +5,7 @@ try:
     import jsonschema
 except ImportError:
     jsonschema = None
-from gprme.schema import PLAN_SCHEMA, plan_schema_for_context, ARGUMENT_LIMITS, compile_plan, InvalidPlan
+from gprme.schema import PLAN_SCHEMA, plan_schema_for_context, ARGUMENT_LIMITS, compile_plan, InvalidPlan, generation_schema, GENOME_SCHEMA, DEFAULT_GENOME, compile_genome
 
 
 def proposal(op,args,expires=30.):
@@ -85,6 +85,52 @@ class PlanCompilerBoundaryTests(unittest.TestCase):
         # Primitive compiler has no global clock or hidden engine state. Actual
         # arrival-time rejection remains in Engine, independently of generation.
         self.assertEqual(compile_plan(proposal('wait',[],2.))['expires'],2.)
+
+
+class DecoderSchemaCopyTests(unittest.TestCase):
+    def test_only_schema_string_lengths_are_removed_with_order_and_literals_preserved(self):
+        original={'type':'object','properties':{
+            'first':{'type':'string','minLength':1,'maxLength':128,'pattern':'x+'},
+            'second':{'type':'number','minimum':1,'maximum':128},
+            'third':{'type':'array','minItems':1,'maxItems':8,'prefixItems':[{'type':'string','maxLength':5}]}},
+            'enum':[{'type':'string','maxLength':7}],
+            'default':{'type':'string','maxLength':9}}
+        before=deepcopy(original);result=generation_schema(original)
+        self.assertEqual(original,before)
+        self.assertEqual(list(result['properties']),['first','second','third'])
+        self.assertEqual(result['properties']['first'],{'type':'string','pattern':'x+'})
+        self.assertEqual(result['properties']['second'],original['properties']['second'])
+        self.assertEqual(result['properties']['third']['maxItems'],8)
+        self.assertEqual(result['properties']['third']['prefixItems'],[{'type':'string'}])
+        self.assertEqual(result['enum'],original['enum']);self.assertEqual(result['default'],original['default'])
+
+    def test_runtime_decoder_omission_does_not_weaken_compiler_admission(self):
+        generated=plan_schema_for_context(0)
+        inspect=next(branch for branch in generated['properties']['steps']['items']['anyOf']
+                     if branch['properties']['op']['enum']==['inspect'])
+        self.assertEqual(inspect['properties']['args']['items'],{'type':'string'})
+        for value in ['', 'x'*129]:
+            with self.assertRaises(InvalidPlan):compile_plan(proposal('inspect',[value]))
+        strict=next(branch for branch in PLAN_SCHEMA['properties']['steps']['items']['anyOf']
+                    if branch['properties']['op']['enum']==['inspect'])
+        self.assertEqual(strict['properties']['args']['items']['maxLength'],128)
+        self.assertEqual(generated['properties']['expires']['minimum'],10.)
+
+
+class DecoderUniqueItemsCompatibilityTests(unittest.TestCase):
+    def test_generation_only_uniqueness_omission_keeps_compiler_duplicate_checks(self):
+        before=deepcopy(GENOME_SCHEMA);generated=generation_schema(GENOME_SCHEMA)
+        self.assertNotIn('uniqueItems',generated['properties']['triggers'])
+        self.assertTrue(GENOME_SCHEMA['properties']['triggers']['uniqueItems'])
+        self.assertEqual(GENOME_SCHEMA,before)
+        duplicate=deepcopy(DEFAULT_GENOME);duplicate['triggers']=['new_task','new_task']
+        with self.assertRaisesRegex(ValueError,'duplicate'):compile_genome(duplicate)
+        duplicate=deepcopy(DEFAULT_GENOME);duplicate['roles']=['sampler','sampler']
+        with self.assertRaisesRegex(ValueError,'duplicate'):compile_genome(duplicate)
+        literal={'type':'array','uniqueItems':True,'const':{'type':'array','uniqueItems':True}}
+        converted=generation_schema(literal)
+        self.assertNotIn('uniqueItems',converted)
+        self.assertTrue(converted['const']['uniqueItems'])
 
 
 if __name__=='__main__': unittest.main()

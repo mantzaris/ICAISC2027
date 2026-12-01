@@ -1,0 +1,75 @@
+{
+  "artifacts_sha256": {
+    "analysis/decoder_mask_diagnostic.py": "8484e5ae31c3844b0ecb17910e08bd9c5afec0142d35b328af5d0e2b4318cfef",
+    "work/local_pilot/episode-n8-healthy-seed100-attempt1/manifest.json": "f56c5e62a46f298124eccb2da67f0d91d1bfadba2966800b33ca02777dbfd6d6",
+    "work/local_pilot/episode-n8-healthy-seed100-attempt1/model_raw.stream.jsonl": "6d53de1cc84f685993a00146eb6dfad80e79eef74ec67e4a7256fdf6081af271",
+    "work/strict_plan_schema/compile_timing.json": "c39d3bb3248a09d0b7dec24b2508661c5ccdea0cc57d2b8c6e68b44676102eb8",
+    "work/strict_plan_schema/mask_feature_diagnostic.json": "bf5fcc19d52269943b597217be4ee9506774268cc4aabe33ee24852d900c659c",
+    "work/strict_plan_schema/mask_feature_reproduced.json": "6283e4134c4c8f4b4b27181e44617c29950a69c324039d197db8b5df3aabb1bc",
+    "work/strict_plan_schema/mask_timing_ordered.json": "8f0b91346a10a9a6328d4fc362be7c238ce2e5d2f83824251a328f95e5dc3843"
+  },
+  "comparison": [
+    {
+      "accepted_complete_text": true,
+      "compile_seconds": 0.06132537499797763,
+      "mask_seconds": 4.047992530999181,
+      "variant": "archived"
+    },
+    {
+      "accepted_complete_text": true,
+      "compile_seconds": 0.04302334000021801,
+      "mask_seconds": 3.7100346320039534,
+      "variant": "static_expiry"
+    },
+    {
+      "accepted_complete_text": true,
+      "compile_seconds": 0.03553112300141947,
+      "mask_seconds": 0.003509401976771187,
+      "variant": "no_generic_string_lengths"
+    },
+    {
+      "accepted_complete_text": true,
+      "compile_seconds": 0.048898264998570085,
+      "mask_seconds": 4.020421657001862,
+      "variant": "generic_strings_max32"
+    },
+    {
+      "accepted_complete_text": true,
+      "compile_seconds": 0.04633730799832847,
+      "mask_seconds": 4.094534614003351,
+      "variant": "oneOf"
+    }
+  ],
+  "episode": "work/local_pilot/episode-n8-healthy-seed100-attempt1",
+  "gpu_inference": false,
+  "limitations": [
+    "One fixed-output feature comparison, with three-output repeated traces retained separately.",
+    "CPU diagnostic is not a measured improvement in actual episode latency.",
+    "Reconstructed tokenization may differ from the original decode sequence."
+  ],
+  "model": "Qwen/Qwen3-8B",
+  "ordered_schema_json": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"expires\",\"requires\",\"steps\",\"fallback\"],\"properties\":{\"expires\":{\"type\":\"number\",\"minimum\":70.1,\"maximum\":150.1},\"requires\":{\"type\":\"array\",\"maxItems\":8,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}},\"steps\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":4,\"items\":{\"anyOf\":[{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"move\"]},\"args\":{\"type\":\"array\",\"minItems\":2,\"maxItems\":2,\"items\":{\"type\":\"string\",\"pattern\":\"^([0-9](\\\\.[0-9]{1,126})?|[1-3][0-9](\\\\.[0-9]{1,125})?|40(\\\\.0{1,125})?)$\"}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"sample\"]},\"args\":{\"type\":\"array\",\"minItems\":0,\"maxItems\":0,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"inspect\"]},\"args\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":8,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"request\"]},\"args\":{\"type\":\"array\",\"minItems\":2,\"maxItems\":2,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"transmit\"]},\"args\":{\"type\":\"array\",\"minItems\":2,\"maxItems\":8,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"role\"]},\"args\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":1,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"spawn\"]},\"args\":{\"type\":\"array\",\"minItems\":2,\"maxItems\":8,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"retire\"]},\"args\":{\"type\":\"array\",\"minItems\":0,\"maxItems\":0,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"op\",\"args\"],\"properties\":{\"op\":{\"type\":\"string\",\"enum\":[\"wait\"]},\"args\":{\"type\":\"array\",\"minItems\":0,\"maxItems\":0,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}}}}]}},\"fallback\":{\"type\":\"string\",\"enum\":[\"wait\"]}}}",
+  "reconstructed_output_tokens": 75,
+  "recorded_utc": "2026-12-01T06:22:37.117362+00:00",
+  "reproduction_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python analysis/decoder_mask_diagnostic.py --out work/strict_plan_schema/mask_feature_reproduction_new.json",
+  "request_body_sha256": "3be44a5f1c5e8541b0e1e681628ba428115cd302b470456aca07fa173af1d3dc",
+  "request_id": "r-22",
+  "schema": 1,
+  "schema_order_basis": "Reconstructed original HTTP payload insertion order and matched retained body checksum.",
+  "selected_decoder_change": "Remove generic string minLength/maxLength from generation-only schemas; retain all independent validators.",
+  "server_completion_tokens": 79,
+  "server_requests": 0,
+  "status": "development_cpu_decoder_diagnostic",
+  "token_basis": "Retained completion text re-tokenized; original server token IDs unavailable.",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "unchanged": [
+    "model",
+    "BF16 precision",
+    "4096 total context",
+    "192 runtime output cap",
+    "coordinate precision",
+    "numeric expiry ranges",
+    "per-operation argument counts",
+    "trusted runtime string limits"
+  ]
+}

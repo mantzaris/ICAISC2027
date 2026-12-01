@@ -10,7 +10,7 @@ from dataclasses import dataclass, field, asdict
 import copy
 import math
 import time
-from .schema import Observation, compile_plan, compile_genome, DEFAULT_GENOME, canonical, digest, InvalidPlan
+from .schema import Observation, compile_plan, compile_genome, DEFAULT_GENOME, PLAN_SAMPLE_HANDLE, canonical, digest, InvalidPlan
 from .runtime_policy import RuntimePolicy
 from .serving import LocalPromptLimit
 from .ledger import Ledger, LedgerError
@@ -38,6 +38,8 @@ class Agent:
     alive: bool = True
     last_context_signature: str = ''
     parent: str | None = None
+    plan_generation: int = 0
+    plan_sample: dict | None = None
     pending_triggers: dict = field(default_factory=lambda: {'startup': 0.})
     observed_task_ids: set = field(default_factory=set)
     observed_evidence_ids: set = field(default_factory=set)
@@ -187,7 +189,7 @@ class Engine:
 
     def _reject(self,agent,reason):
         self.rejections+=1; self.emit('plan_rejected',agent=agent.id,reason=reason)
-        agent.plan=None
+        agent.plan=None; agent.plan_sample=None
         self._trigger(agent,'plan_expired' if 'expired' in reason or reason=='late plan' else 'plan_rejected')
         if self.actuator_owners.get(agent.host)==agent.id:
             self.hosts[agent.host].target=None; self.actuator_owners.pop(agent.host,None)
@@ -257,8 +259,25 @@ class Engine:
             return error
         return None
 
+    def _resolve_sample_references(self,a,references):
+        if PLAN_SAMPLE_HANDLE not in references: return list(references)
+        binding=a.plan_sample
+        if (a.plan is None or binding is None or binding['agent']!=a.id
+                or binding['generation']!=a.plan_generation):
+            raise InvalidPlan('unresolved or foreign plan-local sample handle')
+        observation=a.observations.get(binding['observation'])
+        if (observation is None or self.observation_registry.get(observation.id)!=observation
+                or observation.host!=a.host):
+            raise InvalidPlan('plan-local sample is not trusted local physical evidence')
+        self.emit('plan_reference_resolved',agent=a.id,generation=a.plan_generation,
+                  handle=PLAN_SAMPLE_HANDLE,observation=observation.id,sensor=observation.sensor)
+        return [observation.id if reference==PLAN_SAMPLE_HANDLE else reference for reference in references]
+
     def _primitive(self,a,step):
-        b=self.hosts[a.host]; op=step['op']; args=step['args']
+        b=self.hosts[a.host]; op=step['op']; args=list(step['args'])
+        if op=='inspect': args=self._resolve_sample_references(a,args)
+        elif op=='transmit': args=args[:1]+self._resolve_sample_references(a,args[1:])
+        elif op=='spawn': args=args[:2]+self._resolve_sample_references(a,args[2:])
         if b.energy<=0 and op not in ('retire','wait'):
             raise InvalidPlan('host energy exhausted')
         if op=='move':
@@ -280,8 +299,14 @@ class Engine:
             oid='o'+digest([self.world.seed,sid,opportunity])[:16]
             o=Observation(oid,sid,a.host,self.now,b.x,b.y,value)
             self.observation_registry[oid]=o; a.observations[oid]=o
+            if a.plan is not None and a.plan_generation>0:
+                a.plan_sample={'agent':a.id,'generation':a.plan_generation,'observation':oid}
             b.energy=max(0.,b.energy-.01)
-            self.emit('observation',agent=a.id,**asdict(o)); return True
+            self.emit('observation',agent=a.id,**asdict(o))
+            if a.plan is not None and a.plan_generation>0:
+                self.emit('plan_sample_bound',agent=a.id,generation=a.plan_generation,
+                          handle=PLAN_SAMPLE_HANDLE,observation=oid,sensor=o.sensor)
+            return True
         if op=='inspect':
             if any(i not in a.observations for i in args): raise InvalidPlan('unknown evidence')
             self.emit('inspection',agent=a.id,observations=args); return True
@@ -320,7 +345,7 @@ class Engine:
             else: self._queue(a.host,host,payload,self.now+5)
             self.emit('child_reserved',agent=aid,host=host,parent=a.id,operation=operation); return True
         if op=='retire':
-            a.alive=False; self.ledger.terminate(a.operation,acknowledged=True)
+            a.alive=False; a.plan_sample=None; self.ledger.terminate(a.operation,acknowledged=True)
             if self.actuator_owners.get(a.host)==a.id:
                 b.target=None; self.actuator_owners.pop(a.host,None)
             self.emit('agent_retired',agent=a.id); return True
@@ -335,7 +360,7 @@ class Engine:
                 b.alive=False; b.target=None
                 for a in self.agents.values():
                     if a.host==h and a.alive:
-                        a.alive=False; self.ledger.quarantine(a.operation)
+                        a.alive=False; a.plan_sample=None; self.ledger.quarantine(a.operation)
                 self.emit('host_failed',host=h)
         for event in self.world.physics(): self.emit(**event)
         self._announcements()
@@ -380,7 +405,8 @@ class Engine:
                     if self.actuator_owners.get(a.host)==a.id:
                         self.hosts[a.host].target=None
                         self.actuator_owners.pop(a.host,None)
-                    a.plan=p; self.emit('plan_admitted',agent=a.id,request_id=a.request_id,plan=p)
+                    a.plan_generation+=1; a.plan_sample=None
+                    a.plan=p; self.emit('plan_admitted',agent=a.id,request_id=a.request_id,generation=a.plan_generation,plan=p)
                 except InvalidPlan as error: self._reject(a,str(error))
                 except Exception as error:
                     # This completed future is now accounted as a failure. Clear
@@ -399,7 +425,7 @@ class Engine:
                             a.plan['steps'].pop(0); self.emit('primitive_executed',agent=a.id,op=step['op'],args=step['args'])
                     except (InvalidPlan,LedgerError) as error: self._reject(a,str(error))
                 if a.plan and not a.plan['steps']:
-                    a.plan=None; self._trigger(a,'plan_done')
+                    a.plan=None; a.plan_sample=None; self._trigger(a,'plan_done')
             if not a.alive or self.hosts[a.host].energy<=0: continue
             context=self.actor_context(a)
             self._observe_triggers(a,context)
@@ -520,4 +546,5 @@ class Engine:
         if not self.closed:
             try: self._drain_terminal_requests()
             finally:
+                for agent in self.agents.values(): agent.plan_sample=None
                 self.ledger.close(); self.closed=True

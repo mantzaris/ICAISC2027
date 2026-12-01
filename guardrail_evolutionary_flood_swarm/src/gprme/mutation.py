@@ -7,7 +7,7 @@ import time
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical
+from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical, generation_schema
 from .search import canonical_hash
 
 
@@ -51,17 +51,19 @@ class ModelMutation:
         payload = {'model': self.model, 'messages': messages, 'max_tokens': 1024,
                    'temperature': .7, 'top_p': .8, 'top_k': 20, 'seed': self.seed + index,
                    'chat_template_kwargs': {'enable_thinking': False},
-                   'response_format': {'type': 'json_schema', 'json_schema': {'name': 'protocol_genome', 'schema': GENOME_SCHEMA}}}
+                   'response_format': {'type': 'json_schema', 'json_schema': {'name': 'protocol_genome', 'schema': generation_schema(GENOME_SCHEMA)}}}
         record = {'request_id': request_id, 'kind': 'mutation', 'request': payload,
                   'parent_hash': canonical_hash(parent), 'server_request': True,
                   'model_revision_requested': self.model_revision,
                   'tokenizer_revision_requested': self.tokenizer_revision,
                   'installation_manifest_sha256': self.installation_manifest_sha256,
                   'revision_verified_by_adapter': False}
+        body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
+        record['request_body']=body.decode()
         started = time.monotonic()
         record.update(origin='vllm', start_wall=started)
         try:
-            request = Request(self.endpoint + '/v1/chat/completions', data=json.dumps(payload,separators=(',',':'),allow_nan=False).encode(), headers={'Content-Type': 'application/json'})
+            request = Request(self.endpoint + '/v1/chat/completions', data=body, headers={'Content-Type': 'application/json'})
             with urlopen(request, timeout=180) as response:
                 output = json.load(response)
             record['response'] = output

@@ -16,7 +16,7 @@ from gprme.controllers import ClassicalController
 from gprme.engine import Engine
 from gprme.evidence import DurableRecords
 from gprme.pilot import summarize_pilot
-from gprme.schema import DEFAULT_GENOME, GENOME_SCHEMA, PLAN_SCHEMA, canonical, compile_genome, compile_plan
+from gprme.schema import DEFAULT_GENOME, GENOME_SCHEMA, PLAN_SCHEMA, canonical, compile_genome, compile_plan, generation_schema
 from gprme.serving import FixtureBackend, VLLMBackend, LocalPromptLimit
 from gprme.telemetry import GPUTelemetry
 from gprme.world import development_world
@@ -144,12 +144,12 @@ def main():
                 except ValueError: record.update(malformed=True,rejected=True)
             else:
                 if kind=='mutation':
-                    schema=GENOME_SCHEMA; cap=1024
+                    schema=generation_schema(GENOME_SCHEMA); cap=1024
                     system='Mutate this civilian sensing protocol. Return a compact valid complete version 2 genome under 1024 tokens. Typed rules and tool permissions must remain within the schema. Do not add physical sensors. Use only allowlisted triggers/memory orders/message classes. Keep instruction strings short.'
                     content=canonical({'parent':genome,'proposal_index':index})
                 else:
-                    schema=REFLECTION_SCHEMA; cap=192
-                    system='Summarize only this civilian sensing agent local evidence and pending tasks. Return compact JSON under 192 tokens. Cite only provided evidence/task IDs, preserve uncertainty, and invent no measurement. This is a reflection serving workload, not an action plan.'
+                    schema=generation_schema(REFLECTION_SCHEMA); cap=192
+                    system='Summarize only this civilian sensing agent local evidence and pending tasks. Return compact JSON under 192 tokens, with summary at most 320 characters. Cite only provided evidence/task IDs, preserve uncertainty, and invent no measurement. This is a reflection serving workload, not an action plan.'
                     content=canonical(context)
                 messages=[{'role':'system','content':system},{'role':'user','content':content}]
                 prompt=tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,enable_thinking=False)
@@ -157,9 +157,10 @@ def main():
                 payload={'model':installation['model'],'messages':messages,'max_tokens':cap,'temperature':.7,'top_p':.8,'top_k':20,'seed':10000+index,
                          'chat_template_kwargs':{'enable_thinking':False},
                          'response_format':{'type':'json_schema','json_schema':{'name':kind,'schema':schema}}}
-                record['request']=payload; record['server_request']=True
-                lifecycle.append({'event':'dispatch_intent','request_id':rid,'monotonic':time.monotonic(),'request':payload})
-                request=Request('http://127.0.0.1:8000/v1/chat/completions',data=json.dumps(payload,separators=(',',':'),allow_nan=False).encode(),headers={'Content-Type':'application/json'})
+                body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
+                record['request']=payload; record['server_request']=True; record['request_body']=body.decode()
+                lifecycle.append({'event':'dispatch_intent','request_id':rid,'monotonic':time.monotonic(),'request':payload,'request_body':body.decode()})
+                request=Request('http://127.0.0.1:8000/v1/chat/completions',data=body,headers={'Content-Type':'application/json'})
                 with urlopen(request,timeout=180) as response: result=json.load(response)
                 record['response']=result
                 choice=result['choices'][0]; usage=result['usage']; raw=choice['message']['content']
