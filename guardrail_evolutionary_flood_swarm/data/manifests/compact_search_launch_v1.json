@@ -1,0 +1,37 @@
+{
+  "schema": "gprme.compact_search_launch.v1",
+  "created_utc": "2026-12-01T17:54:08.020424+00:00",
+  "source_commit": "e4b21c4",
+  "queue": {
+    "path": "work/compact_search_v1/run0/queue.json",
+    "sha256": "edde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442"
+  },
+  "queue_state_at_launch": {
+    "automatic_retry": false,
+    "items": [],
+    "pid": 1684285,
+    "queue_sha256": "edde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442",
+    "schema": "gprme.compact_search_queue_state.v1",
+    "started_time_ns": 1796147585626595872,
+    "status": "waiting_for_original_pilot"
+  },
+  "session_id": 29744,
+  "log": "work/compact_study_v1/search-queue-launch.log",
+  "descriptor_sealed_candidates_at_check": 15,
+  "descriptor_whole_batch_closed": false,
+  "free_bytes": 108716027904,
+  "actual_new_compact_model_calls_at_this_snapshot": 0,
+  "no_additional_training": true,
+  "protocol": {
+    "path": "configs/compact_study_v1.json",
+    "sha256": "64027e7e55a66ecfbf86b0b2b3ae91717b82760540fed6f784bc295b03f5b946"
+  },
+  "regression": {
+    "path": "data/manifests/compact_cpu_regression_v1.json",
+    "sha256": "d71d19abb9e0d3675a10f6e2dc4ebe4c72351911370c93ff7b414fe8772eed55"
+  },
+  "native_capability": {
+    "path": "data/manifests/compact_native_capability_v1.json",
+    "sha256": "a7e1031db44f280da6c1f62c749d29203cef9d57f93c5d35240bef873c541ffd"
+  }
+}
