@@ -33,10 +33,14 @@ def capture_files(directory):
 
 
 class PanelEvaluator:
-    def __init__(self,root,configuration,backend_factory,*,method,policy_seed,source_commit,gpu_uuid=None):
+    def __init__(self,root,configuration,backend_factory,*,method,policy_seed,source_commit,gpu_uuid=None,job_suite="TRAIN",timing_mode=None):
         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)
         self.config=configuration;self.backend_factory=backend_factory
         self.method,self.policy_seed,self.source_commit=method,policy_seed,source_commit
+        if job_suite not in ("TRAIN","PILOT"):raise ValueError("evaluation suite must be TRAIN or PILOT")
+        self.job_suite=job_suite
+        self.timing_mode=timing_mode or ("measured_wall_clock" if gpu_uuid else "non_generative_fixture")
+        if self.timing_mode not in ("measured_wall_clock","non_generative_fixture","calibrated"):raise ValueError("unsupported panel timing mode")
         self.gpu_uuid=gpu_uuid;self.index=0;self.calls=[]
         self.store=JobStore(self.root/'jobs')
         if set(configuration['panel'])!={'healthy','partition','fault','mixed'}:
@@ -59,11 +63,54 @@ class PanelEvaluator:
             for field,name in (('raw_records','model_raw.jsonl'),('lifecycle_records','model_lifecycle.jsonl')):
                 if hasattr(raw,field):
                     if getattr(raw,field):raise ValueError('fresh unshared backend required')
-                    sink=DurableRecords(directory/name);sinks.append(sink);setattr(raw,field,sink)
+                    owner=raw
+                    while isinstance(getattr(type(owner),field,None),property) and getattr(type(owner),field).fset is None:
+                        if not hasattr(owner,'backend'):raise ValueError('read-only record view has no transport owner')
+                        owner=owner.backend
+                    sink=DurableRecords(directory/name);sinks.append(sink);setattr(owner,field,sink)
+                    if getattr(raw,field) is not sink:raise ValueError('backend record view does not reach transport sink')
         except BaseException:
             for sink in sinks:sink.close()
             raise
         return sinks
+
+    def _validate_backend(self,backend,genome,seed):
+        """Bind the actual scheduler/transport to configuration before dispatch."""
+        expected=self.config.get('execution_contract')
+        if expected is None:
+            if self.timing_mode=='calibrated' and not getattr(backend,'timing_fixture',False):
+                raise ValueError('live calibrated panel requires execution contract in configuration')
+            return
+        if expected['timing_mode']!=self.timing_mode:raise ValueError('configured panel timing differs')
+        if expected.get('gpu_uuid')!=self.gpu_uuid:raise ValueError('telemetry GPU differs from execution contract')
+        actual=backend.snapshot_contract()
+        if self.timing_mode=='calibrated':
+            if (actual.get('adapter')!='virtual_inference_v1' or actual.get('timing_mode')!='calibrated'
+                    or actual.get('kernel_sha256')!=expected['kernel_sha256']
+                    or actual.get('installation_sha256')!=expected['installation_sha256']
+                    or actual.get('seed')!=seed or actual.get('dt')!=.1):
+                raise ValueError('actual calibrated scheduler differs from declared execution contract')
+            transport=actual['transport']
+        else:transport=actual
+        required={'revision','model','model_revision','tokenizer_revision','endpoint','concurrency','context_tokens','output_cap','temperature','top_p','top_k','enable_thinking'}
+        if not required<=set(expected['transport']):raise ValueError('incomplete declared transport contract')
+        if any(transport.get(key)!=value for key,value in expected['transport'].items()):
+            raise ValueError('actual model transport differs from declared execution contract')
+        if transport.get('seed')!=seed or transport.get('genome_sha256')!=digest(genome):
+            raise ValueError('actual backend differs from candidate or declared generation seed')
+
+    def _engine_timing(self,backend):
+        """Explicit timing lane; virtual adapters never fall back to wall clock."""
+        mode=getattr(backend,"timing_mode",None)
+        if self.timing_mode=="calibrated":
+            if mode!="calibrated" or not backend.generative:raise ValueError("calibrated panel requires matching backend")
+            return {"wall_clock":False,"timing_mode":"calibrated"}
+        if mode is not None:raise ValueError("virtual backend requires explicit calibrated panel timing")
+        if self.timing_mode=="measured_wall_clock":
+            if not backend.generative:raise ValueError("wall-clock model panel requires generative backend")
+            return {"wall_clock":True,"timing_mode":"wall_clock"}
+        if backend.generative:raise ValueError("generative backend cannot use non-generative fixture timing")
+        return {"wall_clock":False,"timing_mode":"reference"}
 
     def _measure(self,engine,directory,snapshot_at=None):
         telemetry=None;snapshot=None;start=time.monotonic();cpu=time.process_time();error=None;cleanup=[]
@@ -110,12 +157,17 @@ class PanelEvaluator:
         write_new(directory/'metrics.json',{'ordinary_metrics':metrics,'probe_metrics':probe})
         return metrics,probe,costs,snapshot
 
+    def specification(self,genome,index):
+        """Exact historical TRAIN key; PILOT is an explicit disjoint namespace."""
+        if type(index) is not int or index<0:raise ValueError('nonnegative evaluation index required')
+        return JobSpec(self.method,self.job_suite,f'candidate-{index}',0,self.policy_seed,self.policy_seed,
+            'cpu_reference_v1',self.timing_mode,digest(genome),
+            digest(self.config),self.config['model_revision'],self.config['tokenizer_revision'],self.source_commit)
+
     def __call__(self,genome,panel):
         if panel!=self.config['panel']:raise ValueError('search/evaluator panel mismatch')
         index=self.index;self.index+=1
-        spec=JobSpec(self.method,'TRAIN',f'candidate-{index}',0,self.policy_seed,self.policy_seed,
-            'cpu_reference_v1','measured_wall_clock' if self.gpu_uuid else 'non_generative_fixture',digest(genome),
-            digest(self.config),self.config['model_revision'],self.config['tokenizer_revision'],self.source_commit)
+        spec=self.specification(genome,index)
         attempt=self.store.begin(spec)
         if attempt is None:
             saved=self.store.result(spec)['metrics']
@@ -130,11 +182,12 @@ class PanelEvaluator:
                 raw=None;engine=None;sinks=[]
                 try:
                     raw=self.backend_factory(genome,scenario['generation_seed'])
+                    self._validate_backend(raw,genome,scenario['generation_seed'])
                     sinks=self._record_backend(raw,d)
-                    wrapped=JournaledBackend(raw,journal,role)
+                    wrapped=JournaledBackend(raw,journal,role,inherited_clock='causal_availability')
                     counter=getattr(raw,'context_token_counter',None)
                     engine=Engine(development_world(scenario['seed'],8,scenario['regime']),wrapped,
-                        genome=genome,wall_clock=raw.generative,journal=d/'ledger.jsonl',context_token_counter=counter)
+                        genome=genome,**self._engine_timing(raw),journal=d/'ledger.jsonl',context_token_counter=counter)
                     for attr in ('events','requests_log','trajectory'):
                         sink=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,sink);sinks.append(sink)
                     sink=DurableRecords(d/'network_events.jsonl');engine.network.events=sink;sinks.append(sink)
@@ -149,8 +202,10 @@ class PanelEvaluator:
                             braw=None;branch=None;bsinks=[]
                             try:
                                 braw=self.backend_factory(genome,scenario['generation_seed'])
+                                self._validate_backend(braw,genome,scenario['generation_seed'])
                                 bsinks=self._record_backend(braw,bd)
-                                branch_backend=JournaledBackend(braw,journal,f'{role}:probe-{cut_id}')
+                                self._engine_timing(braw)
+                                branch_backend=JournaledBackend(braw,journal,f'{role}:probe-{cut_id}',inherited_clock='causal_availability')
                                 branch=fork_probe(snapshot,branch_backend,probe_spec,journal=bd/'ledger.jsonl',expected_genome=genome,
                                     context_token_counter=getattr(braw,'context_token_counter',None),
                                     record_paths={key:bd/(key+'.jsonl') for key in ('events','requests_log','trajectory','network_events')})
