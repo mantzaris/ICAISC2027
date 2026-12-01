@@ -1,0 +1,18 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "declared_utc": "2026-12-01T13:16:16.996370+00:00",
+  "closed_inputs": [
+    "work/fidelity",
+    "work/mutation_exploration_v4",
+    "work/paper/review-continuation-amendment-20261201",
+    "work/paper/historical-build-before-continuation"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "closure_basis": "All selected native calibration/validation stages and mutation v4 are terminal; no new native experiment is active. PDF renders correspond to reviewed commit d01e32b. Active timing/MAPPO queues and live code edits excluded. Complete inventory is rehashed after archive verification.",
+  "exclusions": [
+    "Active paired timing panel",
+    "Active full MAPPO training beyond earlier verified checkpoint copy",
+    "Server logs and environment/model caches",
+    "Active implementation edits"
+  ]
+}

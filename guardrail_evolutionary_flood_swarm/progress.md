@@ -1,5 +1,7 @@
 # Active checkpoint — 2026-12-01T13:12:42.791349+00:00
 
+Additional closed-evidence backup at 13:16 UTC verified all 923 members: 217,576,458 source bytes, 40,614,299 archive bytes; archive SHA256 `ee98dd86d9a7534d6b2ae66c1cf3e0a142eadbb3f4ae92da38fef2b78a83fab1`. Receipt `data/manifests/closed_evidence_backup_20261201T131617080863Z.json` covers native calibration/validation, mutation v4 and reviewed page renders. Same filesystem only. The corrected eight-episode MAPPO pilot manifest was independently checksum-joined to its result, learning curve and final checkpoint; it remains implementation evidence, not baseline adequacy.
+
 This entry supersedes older running-job and paper statements below. The study is **incomplete**, protocol DRAFT, and all confirmatory hypotheses remain unevaluated. No held-out policy outcomes have been accessed.
 
 - Full five-seed MAPPO remains active, session **12968**, immutable bundle `work/mappo_full_bundles/20261201T120329351154Z`; three CPU-only workers, seeds 3103/3104 queued. Completed episode counts at this checkpoint: 3100: 48, 3101: 46, 3102: 47, of 1112 per seed. First three full-training checkpoints were independently restored and their first 60 episode records backed up with member-by-member verification. Receipts: `mappo_first_full_checkpoints_audit.json` and `closed_evidence_backup_20261201T124845513324Z.json` under `data/manifests/`. No adequate-baseline claim yet.
