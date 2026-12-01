@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "completed_mutation_diversity_pilot",
+  "operator_revision": "training_feedback_delta_v3",
+  "confirmatory": false,
+  "families": {
+    "typed": {
+      "attempts": 12,
+      "dispositions": {
+        "identity_proposal": 8,
+        "eligible": 4
+      },
+      "eligible_nonidentity": 4,
+      "unique_eligible_genomes": 1,
+      "genome_sha256": [
+        "5918bef0d6a516f0e07b5dd97d99236824fe0bdf568149073fc610176e7afbef"
+      ],
+      "unique_typed_execution_signatures": 1,
+      "gate_passed": false
+    },
+    "text": {
+      "attempts": 12,
+      "dispositions": {
+        "eligible": 9,
+        "identity_proposal": 3
+      },
+      "eligible_nonidentity": 9,
+      "unique_eligible_genomes": 7,
+      "genome_sha256": [
+        "0994347cc81c1220e45e700e2dfe3fd3ce1d15c481c49f27924ec1265f9941d1",
+        "1cece818ee1f9d6cab4b44509f3c311c82a5b7c1ba30e67f874518e517542746",
+        "3f89e7417417e51725dd9a4bb77fad35175bbe908d28544adc676285421226c8",
+        "48ce7eca361e73c1cd4979adad653bcbdc171b9ee9dc7a9b8482c0515de1e3d8",
+        "77ad5223005cb146fcb031edc7654068808af45aea2036a8edf8270779748014",
+        "d44b7e75ebeeed5782f756b6f897cc631b799e858436044fc328e2a02715a556",
+        "f96cf67ab9a662c040b8d202d857dbaf923c87ce17849499053e7a8b87d468ec"
+      ],
+      "unique_typed_execution_signatures": null,
+      "gate_passed": true
+    }
+  },
+  "diversity_gate_passed": false,
+  "proposal_count": 24,
+  "http_dispatch_intents": 24,
+  "model_completion_envelopes": 24,
+  "input_tokens_observed": 24926,
+  "output_tokens_observed": 980,
+  "allocated_gpu_seconds": 33.2323819939993,
+  "gpu_energy_joules": 6248.037,
+  "summed_request_allocation_seconds": 32.40945775801083,
+  "journal_audit": {
+    "status": "settled",
+    "submitted_attempts": 24,
+    "http_dispatch_intents": 24,
+    "terminal_records": 24,
+    "unsettled_dispatch_attempts": [],
+    "upstream_work_unknown_attempts": [],
+    "automatic_retry_allowed": false,
+    "prompt_tokens_observed": 24926,
+    "completion_tokens_observed": 980
+  },
+  "error": null,
+  "cleanup_errors": [],
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation_delta_v3/20261201T120643730724Z",
+  "source_digest": "05dd5f1d4c4b1f7d0cb3b816a481935e217e31427901d5f100c4a32cd47e4bc1",
+  "manifest_sha256": "c6fc3da6dcac1af648d79606727888542cc8062fd8500656f7b1d2935729001a",
+  "artifact_sha256": {
+    "manifest.json": "c6fc3da6dcac1af648d79606727888542cc8062fd8500656f7b1d2935729001a",
+    "training_feedback.json": "147d3384c77c2f4b514825c8bd4d40b0803a252e72f345f8264fcf4c55779ce0",
+    "run_mutation_delta.py": "cbb79cfabc829d74299ce4d03234b5b4b72c3eb6b18568f509c2be1c527cd15b",
+    "telemetry.jsonl": "d812ead137ea42f9adc847f173185012d5ae343c971d497cfe532ca3a602a5f9",
+    "proposals.jsonl": "4af500b1762121257e48d9b7e5de842586b79548429e4fe04544ee0a77f38757",
+    "telemetry_summary.json": "6571575fad39d3a2c6145c5ef3f4d87dcbc5416cffeb12813a1f74df6281f013",
+    "configuration.json": "cd6e2aa3fed2a5905d5cc0f45a51105ef675a35274006bf4952c9b0b66744476",
+    "parent.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "installation.json": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+    "mutation_journal/manifest.json": "f7da9d177e61658d0315839c85915ad72162cb672750856b3204c1a688655911",
+    "mutation_journal/lifecycle.jsonl": "1eaf535312c454e4b7ee84aedc764d5e69acab8ea4e78008ba4031abf2b4366d",
+    "mutation_journal/terminal.jsonl": "6a852767e504e742ac4d1d7abfe1522917fdf622c1c8b6c25b66725a4c63aecd"
+  },
+  "limitations": [
+    "Operator admissibility/diversity only; no candidate runtime evaluation or service improvement measured.",
+    "Historical v3 TRAIN feedback explicitly labelled; no held-out or probe outcomes enter prompts.",
+    "Allocated GPU wall time, not kernel-active compute.",
+    "No identities repaired or unbudgeted replacement calls."
+  ],
+  "result_sha256": "f12799293b49ce8f7ba29bbe1b75cc00158fbc836a90ba14e271847f4b2f19ef"
+}

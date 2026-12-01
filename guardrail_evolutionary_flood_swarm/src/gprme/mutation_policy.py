@@ -8,6 +8,12 @@ from .schema import canonical,compile_genome
 
 LEGACY_REVISION='legacy_v1'
 REVISION='training_feedback_edit_v2'
+EXPLORATION_REVISION='training_feedback_delta_v4'
+def sampling_for(revision):
+    if revision==EXPLORATION_REVISION:return {'temperature':1.0,'top_p':1.0,'top_k':-1}
+    if revision in (LEGACY_REVISION,REVISION,'training_feedback_delta_v3'):
+        return {'temperature':.7,'top_p':.8,'top_k':20}
+    raise ValueError('unsupported mutation sampling revision')
 FAMILIES={'typed':frozenset(('triggers','memory','message_priorities')),
           'text':frozenset(('delegation','replication','plan'))}
 ROLES=('healthy','partition','fault','mixed')

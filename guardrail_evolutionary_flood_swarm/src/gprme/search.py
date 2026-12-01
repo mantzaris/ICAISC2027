@@ -152,11 +152,12 @@ class Search:
             if axis not in edges or len(edges[axis]) != 5:
                 raise ValueError("pilot-derived six-bin edges required for every descriptor")
             cell(0.0, edges[axis])
-        from .mutation_policy import LEGACY_REVISION, REVISION
+        from .mutation_policy import LEGACY_REVISION, REVISION, EXPLORATION_REVISION
         from .mutation_delta import REVISION as DELTA_REVISION
-        if mutation_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION):
+        if mutation_revision not in (LEGACY_REVISION, REVISION, DELTA_REVISION, EXPLORATION_REVISION):
             raise ValueError("unsupported mutation operator revision")
         self.mutation_revision = mutation_revision
+        self.mutation_backend_contract = None
         self.method, self.panel = method, dict(fixed_panel)
         self.panel_hash = canonical_hash(self.panel)
         self.edges = {k: tuple(v) for k, v in edges.items()}
@@ -182,6 +183,12 @@ class Search:
         declared_revision = getattr(propose, "operator_revision", self.mutation_revision)
         if declared_revision != self.mutation_revision:
             raise ValueError("Search and mutation adapter require the same explicit operator revision")
+        contract_factory = getattr(propose, "snapshot_contract", None)
+        if callable(contract_factory):
+            observed = contract_factory()
+            if self.mutation_backend_contract is not None and self.mutation_backend_contract != observed:
+                raise ValueError("mutation backend/sampling contract differs from search checkpoint")
+            self.mutation_backend_contract = deepcopy(observed)
         if candidates < 0 or not isinstance(candidates, int):
             raise ValueError("nonnegative candidate budget required")
         if self.pending is not None:
@@ -208,7 +215,7 @@ class Search:
                      "panel_hash": self.panel_hash, "method": self.method,
                      "metadata": deepcopy(proposal.get("metadata", {}))}
             try:
-                if self.mutation_revision == "training_feedback_delta_v3":
+                if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4"):
                     from .mutation_delta import apply_delta
                     from .mutation_policy import family_for
                     from .schema import DEFAULT_GENOME
@@ -221,11 +228,11 @@ class Search:
                     genome = compile_runtime_genome(genome)
                 digest = canonical_hash(genome)
             except (ValueError, TypeError) as error:
-                event.update(status="invalid_delta" if self.mutation_revision == "training_feedback_delta_v3" else "invalid_genome", error=str(error))
+                event.update(status="invalid_delta" if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4") else "invalid_genome", error=str(error))
                 self.history.append(event)
                 continue
             if self.mutation_revision != "legacy_v1":
-                from .mutation_policy import assess_edit, family_for, validate_feedback
+                from .mutation_policy import assess_edit, family_for, validate_feedback, sampling_for
                 from .schema import DEFAULT_GENOME
                 selected_parent = parent if parent is not None else DEFAULT_GENOME
                 metadata = proposal.get("metadata", {})
@@ -236,11 +243,17 @@ class Search:
                             contract.get("family") != family_for(index) or
                             contract.get("parent_sha256") != canonical_hash(selected_parent)):
                         raise ValueError("proposal mutation contract differs from selected parent/family/revision")
+                    if self.mutation_revision == "training_feedback_delta_v4":
+                        snapshot = metadata["operator_snapshot_contract"]
+                        if (contract.get("sampling") != sampling_for(self.mutation_revision) or
+                                snapshot["sampling"] != sampling_for(self.mutation_revision) or
+                                canonical_hash(snapshot) != contract.get("operator_snapshot_sha256")):
+                            raise ValueError("prospective mutation exploration sampling differs")
                     feedback = metadata["training_feedback"]
                     validate_feedback(feedback, canonical_hash(selected_parent), contract["runtime_contract_revision"])
                     if canonical_hash(feedback) != contract.get("feedback_sha256"):
                         raise ValueError("proposal feedback digest mismatch")
-                    if self.mutation_revision == "training_feedback_delta_v3" and (
+                    if self.mutation_revision in ("training_feedback_delta_v3", "training_feedback_delta_v4") and (
                             metadata.get("compiled_genome") != genome or
                             metadata.get("compiled_genome_sha256") != digest):
                         raise ValueError("recorded delta application differs from independent selected-parent decoding")
@@ -313,6 +326,7 @@ class Search:
                 "panel_hash": self.panel_hash, "edges": self.edges,
                 "scalar_lambda": self.scalar_lambda, "population_size": self.population_size,
                 "mutation_revision": self.mutation_revision,
+                "mutation_backend_contract": deepcopy(self.mutation_backend_contract),
                 "rng_state": self.rng.getstate(), "history": deepcopy(self.history),
                 "total_gpu_seconds": self.total_gpu_seconds, "pending": deepcopy(self.pending),
                 "archive": [{"cell": list(key), "candidate": asdict(c)} for key, c in self.archive.items()],
@@ -327,6 +341,7 @@ class Search:
         def tuples(value):
             return tuple(tuples(v) for v in value) if isinstance(value, (list, tuple)) else value
         result.rng.setstate(tuples(state["rng_state"]))
+        result.mutation_backend_contract = deepcopy(state.get("mutation_backend_contract"))
         result.history = deepcopy(state["history"])
         result.total_gpu_seconds = state["total_gpu_seconds"]
         result.pending = deepcopy(state["pending"])

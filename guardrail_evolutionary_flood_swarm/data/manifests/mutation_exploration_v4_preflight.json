@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "status": "mutation_exploration_v4_cpu_preflight_passed",
+  "actual_model_requests": 0,
+  "actual_http_requests": 0,
+  "synthetic_production_interceptions": 2,
+  "operator_revision": "training_feedback_delta_v4",
+  "cases": [
+    {
+      "family": "typed",
+      "production_body_sha256": "dfea7222d5c67085de5077e2162df58569fc23c0266f8c6f3dca799caf9f00d0",
+      "prompt_tokens": 1038,
+      "valid_edit_accepted": true,
+      "grammar_vs_admission_checks": [
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "roles",
+            "value": [
+              "bad"
+            ]
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "memory",
+            "store": "foreign",
+            "order": "recent",
+            "limit": 8
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "triggers",
+            "value": [
+              "new_tool"
+            ]
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        }
+      ]
+    },
+    {
+      "family": "text",
+      "production_body_sha256": "21e90ac9a7ec8b1997e253942178d4be25cb957d2cacb82c52b9e633667e6197",
+      "prompt_tokens": 1038,
+      "valid_edit_accepted": true,
+      "grammar_vs_admission_checks": [
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "plan",
+            "value_length": 513
+          },
+          "grammar_accepts": true,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "memory",
+            "value": "no"
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        },
+        {
+          "case": "invalid_edit",
+          "delta": {
+            "field": "plan",
+            "value": "x",
+            "extra": "no"
+          },
+          "grammar_accepts": false,
+          "independent_admission": false
+        }
+      ]
+    }
+  ],
+  "near_maximum_genome": [
+    {
+      "family": "typed",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2626
+    },
+    {
+      "family": "text",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2626
+    }
+  ],
+  "operator_snapshot_contract": {
+    "operator_revision": "training_feedback_delta_v4",
+    "runtime_contract_revision": "private_plan_v4",
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "endpoint": "http://127.0.0.1:8000",
+    "seed": 46000,
+    "prompt_token_cap": 3072,
+    "output_token_cap": 1024,
+    "total_context_tokens": 4096,
+    "enable_thinking": false,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": -1
+    }
+  },
+  "retained_v3_schema_alternative_checks": [
+    {
+      "delta": {
+        "field": "memory",
+        "store": "observations",
+        "order": "source_diverse",
+        "limit": 8
+      },
+      "whole_string_accepted": true,
+      "all_token_ids_accepted": true
+    },
+    {
+      "delta": {
+        "field": "message_priorities",
+        "value": [
+          "task",
+          "corroboration",
+          "fresh_evidence"
+        ]
+      },
+      "whole_string_accepted": true,
+      "all_token_ids_accepted": true
+    }
+  ],
+  "http_differences_vs_v3": [
+    {
+      "family": "typed",
+      "changed_fields_vs_v3": [
+        "seed",
+        "temperature",
+        "top_k",
+        "top_p"
+      ]
+    },
+    {
+      "family": "text",
+      "changed_fields_vs_v3": [
+        "seed",
+        "temperature",
+        "top_k",
+        "top_p"
+      ]
+    }
+  ],
+  "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "source_sha256": {
+    "src/gprme/mutation.py": "b58a79d52330c687ee25a5c8c1b7990c6f1c402679a88b3543c1306d66a3ccbe",
+    "src/gprme/mutation_policy.py": "d81da36c39c456ba12b4fc02550a4194a9415678bc1947ae45d0f97db9ebc04f",
+    "src/gprme/mutation_delta.py": "f79ff0ef09846097d40cc24e0b2fffa36169af05f931a7cbc4bb61af7a2fa332",
+    "src/gprme/search.py": "98bbe22d3ad076b791694224c591bbf88da2a2a30d08453cbe2bbd1d3b024848",
+    "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+    "configs/mutation_exploration_v4_development.json": "2f4240ff7584fd49bd00214aeadde4d9d753f0be4d5e2bf3c6b92ae23c8ba1a5",
+    "analysis/preflight_mutation_exploration.py": "49b694aadf70c9806795f0fcb4d9f3eac9dfea6866a3eaa19026e027410f8287"
+  },
+  "limitations": [
+    "Zero model requests; synthetic interceptor responses do not establish mutation diversity.",
+    "Generation omits string length/uniqueness masks; numeric bounds are independently checked and grammar mismatches above are explicit.",
+    "Trusted application replaces only the model-declared field/clause; actual output remains raw and is not repaired."
+  ]
+}

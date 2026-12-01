@@ -1,6 +1,6 @@
 # Mutation diversity audit and prospective revision proposal
 
-Implementation update: the original proposal below led to the explicit, not-yet-run operator in `docs/mutation_v2_contract.md` and `configs/mutation_diversity_v2_development.json`. The latter fixes the final pre-call gate and documents the fixed role vocabulary. Historical audit results below are unchanged.
+Implementation update: the original proposal below led to the explicit versioned operator in `docs/mutation_v2_contract.md` and `configs/mutation_diversity_v2_development.json`. Its closed24-call batch subsequently failed the gate; see `docs/mutation_v2_outcome.md`. The config fixes the pre-call gate and documents the fixed role vocabulary. Historical audit results below are unchanged.
 
 The closed 1,000-request mixed serving pilot contained 100 mutation calls. Independent reanalysis includes all 100, binds each parent to its exact submitted HTTP body, and compiles the raw response with the retained pilot compiler. All 100 compiled; 33 exactly copied the parent, 67 differed, and there were 19 distinct canonical genomes including the parent. None changed the typed fields: version, roles, triggers, memory or message priorities. Changes were confined to delegation (67 calls), plan instructions (45) and replication instructions (3). These counts overlap. One nonidentity variant occurred 42 times; the unchanged parent occurred 33 times.
 
