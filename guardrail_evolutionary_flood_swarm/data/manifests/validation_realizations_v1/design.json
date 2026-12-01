@@ -1,0 +1,35 @@
+{
+  "block_order": [
+    "validation-2200",
+    "validation-2201",
+    "validation-2202",
+    "validation-2203",
+    "validation-2204",
+    "validation-2205",
+    "validation-2206",
+    "validation-2207",
+    "validation-2208",
+    "validation-2209",
+    "validation-2210",
+    "validation-2211"
+  ],
+  "common_bank": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/development_banks.json",
+    "sha256": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a"
+  },
+  "construction_source": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/validation_realizations_v1/design_source.json",
+    "sha256": "8d871337784cee386bd26e7c90d80aca9e9ec8d37a8b5dae97bece2429fb9322"
+  },
+  "coordinator_review": "docs/validation_realization_design_v1.md",
+  "domain": "gprme.validation.environment.v1",
+  "policy_dispatch_authorized": false,
+  "realization_ids": [
+    0,
+    1
+  ],
+  "rule": "fixed_registered_block_distinct_exogenous_seed_v1",
+  "schema": "gprme.validation_environment_design.v1",
+  "seed_rule": "SHA256 canonical derivation object; first8bytes unsigned big-endian AND (2**63-1); abort every collision; no retry/salt",
+  "status": "reviewed_before_validation_outcomes"
+}
