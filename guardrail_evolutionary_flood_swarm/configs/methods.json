@@ -38,8 +38,9 @@
     },
     "MAPPO": {
       "selection": "parameter-sharing actors; centralized training critic",
-      "status": "not_implemented_here",
-      "initial_joint_transitions_per_seed": 2000000
+      "status": "implemented_full_five_seed_training_running_not_yet_adequate",
+      "initial_joint_transitions_per_seed": 2000000,
+      "launch_receipt": "data/manifests/mappo_full_launch_v5.json"
     },
     "CLASSICAL": {
       "selection": "one deterministic development-selected configuration"

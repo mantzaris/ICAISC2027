@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "status": "first_three_full_training_checkpoints_independently_loaded",
+  "training_complete": false,
+  "confirmatory": false,
+  "analysis_sha256": "71b7b4bf4781cf020d79b90450e57bfd1eb380bab888a845c5cd9e27de3365e6",
+  "actual_model_calls": 0,
+  "actual_gpu_work": false,
+  "checkpoints": [
+    {
+      "seed": 3100,
+      "checkpoint": "work/mappo/20261201T120428686642Z-seed3100-48bb1686b38f/segments/segment-0000/checkpoint-000036000.pt.gz",
+      "sha256": "dd462ee244911af61b797c13ec029d97afcb7b0d1b97cd649eaa3db8520580f3",
+      "bytes": 1038569,
+      "episodes": 20,
+      "joint_transitions": 36000,
+      "updates": 10,
+      "finite_model_and_optimizer": true,
+      "RNG_restore_in_isolated_audit_process": true,
+      "completed_episode_receipts": [
+        {
+          "episode": 0,
+          "metrics_sha256": "5e3388962c602f41cd2b57c0310ca378681c9bf99fdc0aede4e67007752e406f"
+        },
+        {
+          "episode": 1,
+          "metrics_sha256": "00315b55838bf6ec6f70382d271a8002df2764fc0a0ea34f2ec08e1a35765abd"
+        },
+        {
+          "episode": 2,
+          "metrics_sha256": "6cde9f849ea4958c0247e3792a0e01cf744469c541b21f6e8a63d8c24daef55f"
+        },
+        {
+          "episode": 3,
+          "metrics_sha256": "3acfa4920c0404879a682cf9133d2f193780fe8b736157676cb6146ddeea4788"
+        },
+        {
+          "episode": 4,
+          "metrics_sha256": "f4fb7c9089b661d9750950a2080f74d9ecd2626fe2eb144ac88128c21da306d6"
+        },
+        {
+          "episode": 5,
+          "metrics_sha256": "eb46785196060ebd607de1b2d080c1c8a1c1c73f2706b86f42fa596ea182a463"
+        },
+        {
+          "episode": 6,
+          "metrics_sha256": "8570bb8b24039e73fec626a82df28045499c54c206966011a2ed829652898865"
+        },
+        {
+          "episode": 7,
+          "metrics_sha256": "bb33eda42149c14411c9b83bada54dfba93ae654259dacd53879b0ac468a8e5b"
+        },
+        {
+          "episode": 8,
+          "metrics_sha256": "34d7c05f4c5913bf10cb03b6a03cfa564ce59366c01b5c2dd934cd414f27805d"
+        },
+        {
+          "episode": 9,
+          "metrics_sha256": "c696c1f2c1461a883de2064f2f9afbae901e5df0f2e0c84fa6f3293a51bbda08"
+        },
+        {
+          "episode": 10,
+          "metrics_sha256": "c738a86ca27feafbf8f1e650765fc5f8083afde7d4fdadcfe3aab66a2953fc34"
+        },
+        {
+          "episode": 11,
+          "metrics_sha256": "85e3df96b8b6aad0e6984909641ec1bb9f0f7024c9b4e6e7435a7985180f519e"
+        },
+        {
+          "episode": 12,
+          "metrics_sha256": "d74b3e5f33d7d903628a8e9f77f90eb4b4b2f2cba8908e81adee980c788f9cc1"
+        },
+        {
+          "episode": 13,
+          "metrics_sha256": "ecbdd9cb586dbab0b31b989c98f799fee3232486829666aee70d47169e0abc65"
+        },
+        {
+          "episode": 14,
+          "metrics_sha256": "50efa5737a444869a13d69ef55c8440608866e07239d73c3fc484e602e8ef078"
+        },
+        {
+          "episode": 15,
+          "metrics_sha256": "619663e933619f44089223674ca316b2525e57058224fe02af2cc170fb4c8c8f"
+        },
+        {
+          "episode": 16,
+          "metrics_sha256": "7614de64dd30db574f5369d3c91a6beef696c2a7f5768acaa746200173c7c3ae"
+        },
+        {
+          "episode": 17,
+          "metrics_sha256": "2694e9c55edfe12030be3cffa8a4a42459b584dd2c61723e65ccc4e38352dbb5"
+        },
+        {
+          "episode": 18,
+          "metrics_sha256": "39a69a5dc3a1c961a10bd39e7bde6febc72d64df3dc0c8db640b0b35e78e60ed"
+        },
+        {
+          "episode": 19,
+          "metrics_sha256": "4f602e475503491eb1f4b0e4a3b95bd02574fe428d49f517a3e5a4a20edb7b96"
+        }
+      ]
+    },
+    {
+      "seed": 3101,
+      "checkpoint": "work/mappo/20261201T120428690740Z-seed3101-48bb1686b38f/segments/segment-0000/checkpoint-000036000.pt.gz",
+      "sha256": "3fd5942904808f4eeeac630a88da04404807d764f7ab4a5b65861da982a33cb2",
+      "bytes": 1038103,
+      "episodes": 20,
+      "joint_transitions": 36000,
+      "updates": 10,
+      "finite_model_and_optimizer": true,
+      "RNG_restore_in_isolated_audit_process": true,
+      "completed_episode_receipts": [
+        {
+          "episode": 0,
+          "metrics_sha256": "a3f76d3e27f1ca0e5a87f2fb9894dad90f398e5047a48057f7e4d2aee1a5ad97"
+        },
+        {
+          "episode": 1,
+          "metrics_sha256": "8795d77578f87eed897706936dceceff3ef3cf4163bedc0a7492cbcd947677a2"
+        },
+        {
+          "episode": 2,
+          "metrics_sha256": "2939e98c6f598a517b47ae34585bc1c2986498d3d908c9f563250ca171962b64"
+        },
+        {
+          "episode": 3,
+          "metrics_sha256": "b6fa989c5e89d7713fb61645fb2a4d81ef619e9a3b06c6216202780b6f0ac110"
+        },
+        {
+          "episode": 4,
+          "metrics_sha256": "1051964832741d70fd3bfccc02cc0f997c0a30bb9bda051e13f532f433d25cdb"
+        },
+        {
+          "episode": 5,
+          "metrics_sha256": "1e97c2b2496e514694eba6ad776df57fe953ec85bb39278dd38f0d1415bada8e"
+        },
+        {
+          "episode": 6,
+          "metrics_sha256": "eef579a2f711f2b46863b7a86a8a8a6f4d987724823220f6b11b27182583113f"
+        },
+        {
+          "episode": 7,
+          "metrics_sha256": "fd50f50777728753d15e59c2783a2b4af7ab35157a55e1f6e31af967990a6ea8"
+        },
+        {
+          "episode": 8,
+          "metrics_sha256": "5fad8b663deb4494af8a40d89b1b9f8786a397fee2f1f310781bb0b4ecc90f92"
+        },
+        {
+          "episode": 9,
+          "metrics_sha256": "e2a3c774bcc609b47b6cd4827294b17503777309484c30f345836cb6252d8921"
+        },
+        {
+          "episode": 10,
+          "metrics_sha256": "771e4927e1a0001d5a8c3464d83122e9c6f3dab279b3d0c7dacffd5207cd6427"
+        },
+        {
+          "episode": 11,
+          "metrics_sha256": "00c3d484db633fb226b031b89a0f54e6fd58b80160c0a0c420777c9b62618cf7"
+        },
+        {
+          "episode": 12,
+          "metrics_sha256": "c160c16a872996e4120b7726281c2edf06b51ce40623209305d8d0f2fd36e39a"
+        },
+        {
+          "episode": 13,
+          "metrics_sha256": "92831db83811d51c575093129d6a1f4b87fd3b6b6a07040674c569e7c0fbad92"
+        },
+        {
+          "episode": 14,
+          "metrics_sha256": "701077a944ee0c9459b2179692d5b36e1083f3b0f40aaa40120e16fc80f9eab7"
+        },
+        {
+          "episode": 15,
+          "metrics_sha256": "5b6b7fce2b9dd2c48f22bbb4fc120dd0715b68760a9d1efa6f900084bb469d9a"
+        },
+        {
+          "episode": 16,
+          "metrics_sha256": "9ff4bfbe5ba6a80ad1a31dc91e28c209409402dea0a1ea0f156d756400157290"
+        },
+        {
+          "episode": 17,
+          "metrics_sha256": "330877b43e42e15a2793bd2c5faef3fcd103086cc3900e16a54e8a7056bfa05d"
+        },
+        {
+          "episode": 18,
+          "metrics_sha256": "ebd89fb9fc46118f0a231e04775f05471da68a1558fc546d339f51fd349bc75b"
+        },
+        {
+          "episode": 19,
+          "metrics_sha256": "2dd20b02d82ba7425892b27bbceeb7c8d334eb4e4d98d74ce13b0685face6d69"
+        }
+      ]
+    },
+    {
+      "seed": 3102,
+      "checkpoint": "work/mappo/20261201T120428698114Z-seed3102-48bb1686b38f/segments/segment-0000/checkpoint-000036000.pt.gz",
+      "sha256": "73658ed05f227f703cf4907ddc9b88fc8e3bd7a89c37083698845cbf3b5255ec",
+      "bytes": 1038299,
+      "episodes": 20,
+      "joint_transitions": 36000,
+      "updates": 10,
+      "finite_model_and_optimizer": true,
+      "RNG_restore_in_isolated_audit_process": true,
+      "completed_episode_receipts": [
+        {
+          "episode": 0,
+          "metrics_sha256": "43d12a01e84d533cb4f45893d2d3686f21a1e3f642404a170ace9954744d8d10"
+        },
+        {
+          "episode": 1,
+          "metrics_sha256": "509961ecce1417e777e1de9cc4d445337d6174bcac05f6627257ad104a633907"
+        },
+        {
+          "episode": 2,
+          "metrics_sha256": "3733b647a79bc5e4d2ec21cc76e98a1ff3a54f06400aeb56f1c5634c51e1b56a"
+        },
+        {
+          "episode": 3,
+          "metrics_sha256": "521c2cf3bdaf88f3fdc77c754d7460d42d20482e518528b60d2ececcf3c343b3"
+        },
+        {
+          "episode": 4,
+          "metrics_sha256": "fe392ddb52f9b24863b203a88134e10bb8e56af8cd08104ec1670ef202acb593"
+        },
+        {
+          "episode": 5,
+          "metrics_sha256": "fbd175a65f79b511055d958effe65cb4b4ccc71c5ce5cecdeed8439f5ffc83ab"
+        },
+        {
+          "episode": 6,
+          "metrics_sha256": "defbd82151f69b4a07fa5d2cc14efbd99add1e22be31a220e1e539de1e0880b0"
+        },
+        {
+          "episode": 7,
+          "metrics_sha256": "84ae30b3e5f18b343edc0d3b3ced14207c40c29bcf89cf837a551f1d1c2e1356"
+        },
+        {
+          "episode": 8,
+          "metrics_sha256": "61b050200942dbfeab4c4139e5461033f2df6a82bf41f34157836f85ab3a7dc4"
+        },
+        {
+          "episode": 9,
+          "metrics_sha256": "a87dce5977df565dc830c7b78f7095a71db7718067b82a33b6cc565f87b38316"
+        },
+        {
+          "episode": 10,
+          "metrics_sha256": "176455d470f5d686617099e9b69a9e360bd5141dc01f073e5429b7fec836b2d9"
+        },
+        {
+          "episode": 11,
+          "metrics_sha256": "ec5419e2bbc6ec070b50cfc87ed66b960acf783a7e9ab2f7ffff6576e39c8011"
+        },
+        {
+          "episode": 12,
+          "metrics_sha256": "a02431e7c7dfec60cdd2d8a90ac13a84af3e095d014a31282f999662699322ac"
+        },
+        {
+          "episode": 13,
+          "metrics_sha256": "1d5f1d9f08dcdd10509e9ce40bb9cc66db4c34d7ff9a34259190a9ba745a8ea3"
+        },
+        {
+          "episode": 14,
+          "metrics_sha256": "0bc292dc5b326d37c55a99006f6a5ebd4b097ddb37028b92dc6b04773b9dec9b"
+        },
+        {
+          "episode": 15,
+          "metrics_sha256": "e4f60c0fd02a807c8e4c4bbcca0d0457b013f485e698315b340f12c00ee1670d"
+        },
+        {
+          "episode": 16,
+          "metrics_sha256": "1ec6255bdca7048cbd45548d7c33a6edbceff882538cccfa600aa0c627ed04ac"
+        },
+        {
+          "episode": 17,
+          "metrics_sha256": "e3413823870167e58050d7b970f74974a0b5667fc9d30e9016d26c0484031d2e"
+        },
+        {
+          "episode": 18,
+          "metrics_sha256": "e15a32a61baf54d9925eb684c4ba764ecb13f6e4798aae5742d9a0f1a273b14a"
+        },
+        {
+          "episode": 19,
+          "metrics_sha256": "ef77802904b41c9d1848dc5a561f8e4da9ee3357e66e3f0d55a8a0c92944cd28"
+        }
+      ]
+    }
+  ],
+  "audit_cpu_seconds": 3.5403844880000004,
+  "audit_wall_seconds": 3.5485661460043048,
+  "limitations": [
+    "Audit loads existing immutable local checkpoints in a separate process; no live worker is signaled or resumed.",
+    "This checks finite checkpoint/optimizer state and completed-episode boundaries, not final baseline quality."
+  ]
+}
