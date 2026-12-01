@@ -1,3 +1,7 @@
+# Compact manuscript timing disclosure — 2026-12-01T20:39:43.204816+00:00
+
+The compact experiments remain active and performance outcomes have not been inspected. The repository compact manuscript now explicitly describes fixed method order, shared prefix caching/scheduling, hardware/host timing and the limits of matched request seeds. This is a reporting clarification, not a policy, selection or analysis change. The existing reporting run1 capture stays immutable; the final paper must be rebuilt from the updated repository source in a new directory. The clearly marked no-results preview `work/compact_paper/preview-v3` builds to11pages with no overfull boxes or undefined references; only the previously known unused math-accent warning remains. It is not the final manuscript and has not received final-page review.
+
 # Compact searches active after inspected prerequisite repair — 2026-12-01T19:03:23.359630+00:00
 
 The first compact search P0-FULL is running (worker1790496). The resumed captured supervisor isPID1790493, tool session85113; wrapper1790492. Its frozen queue SHA remainsedde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442. The queue state's `pid` field preserves the original1684285 start and is historical; use `data/manifests/compact_search_resume_v1.json` for the current exact process/start/argv identity. Resume log `work/compact_study_v1/search-queue-resume-1.log`. No original policy experiment was repeated. The original edge artifact independently agrees with the complete pilot audit: all axes collapsed.
