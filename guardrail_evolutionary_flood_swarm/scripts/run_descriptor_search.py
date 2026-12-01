@@ -5,6 +5,39 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path):return json.loads(Path(path).read_text())
+def validate_additional_receipts(cfg):
+    """Bind optional prospective documents without changing historical fixtures."""
+    from gprme.orchestration import checked,require
+    for name in ('protocol','serving_configuration','request_reserve'):
+        if name in cfg:checked(cfg[name])
+    if 'resources' not in cfg:return None
+    resources=checked(cfg['resources'])
+    for key in ('gpu_budget_seconds','candidate_reservation_seconds','minimum_free_bytes','maximum_new_runtime_requests'):
+        require(resources[key]==cfg[key],'resource declaration differs: '+key)
+    return resources
+
+def first_dispatch_storage_check(cfg,out):
+    """Retain fresh whole-batch admission evidence before any initial model call."""
+    from gprme.orchestration import once,require,reference
+    import shutil
+    from datetime import datetime,timezone
+    from uuid import uuid4
+    resources=validate_additional_receipts(cfg)
+    if resources is None:return
+    # A resumed started candidate is already accountable work; do not pretend
+    # to re-admit a complete batch. The coordinator still checks each new child.
+    if any((out/'evaluation').glob('candidate-*')):return
+    free=shutil.disk_usage(out).free
+    receipt={'schema':1,'status':'fresh_initial_batch_storage_admission',
+        'measured_utc':datetime.now(timezone.utc).isoformat(),
+        'resources':cfg['resources'],'free_bytes':free,
+        'required_free_bytes':resources['batch_required_free_bytes'],
+        'admitted':free>=resources['batch_required_free_bytes'],
+        'actual_model_requests_before_check':0,
+        'limits':'Forecast admission only; already admitted work drains and may overrun.'}
+    once(out/'verification_receipts'/('storage-'+uuid4().hex+'.json'),receipt)
+    require(receipt['admitted'],'fresh initial batch storage requirement blocks first dispatch')
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--config',type=Path,default=ROOT/'configs/descriptor_search_template.json');parser.add_argument('--stage',choices=('check','descriptor','freeze-edges','search'),default='check');parser.add_argument('--execute',action='store_true');parser.add_argument('--resume-sealed',action='store_true');args=parser.parse_args();os.chdir(ROOT)
     cfg=read(args.config)
@@ -25,7 +58,7 @@ def main():
     if expected.get('scripts/run_descriptor_search.py')!=sha(__file__):raise ValueError('launcher not source-bound')
     sys.path.insert(0,str(Path(os.environ['GPRME_FROZEN_LAUNCH'])/'source' if os.environ.get('GPRME_FROZEN_LAUNCH') else ROOT/'src'))
     from gprme.orchestration import validate_readiness,checked,qualified_proposals,validate_panel_bank,validate_edge_artifact,freeze_edges,once,canonical_hash,require
-    validate_readiness(cfg,expected);panel=checked(cfg['panel_configuration'])
+    validate_readiness(cfg,expected);validate_additional_receipts(cfg);panel=checked(cfg['panel_configuration'])
     require(canonical_hash(panel)==cfg['panel_configuration_sha256'],'panel configuration checksum differs')
     if selected_stage=='descriptor':
         selected,_=qualified_proposals(cfg['mutation_audit'],cfg['operator_revision'])
@@ -80,6 +113,7 @@ def main():
     else:once(initial,verification)
     from uuid import uuid4
     once(out/'verification_receipts'/(uuid4().hex+'.json'),verification)
+    first_dispatch_storage_check(cfg,out)
     tokenizer=AutoTokenizer.from_pretrained(local_model['local_path'],local_files_only=True,revision=transport['tokenizer_revision']);count=lambda text:len(tokenizer.encode(text,add_special_tokens=False))
     kernel=EmpiricalLatencyKernel.read(cfg['kernel']['path'],cfg['scoped_timing']['kernel_sha256']) if cfg['timing_mode']=='calibrated' else None
     def backend_factory(genome,seed):

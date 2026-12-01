@@ -1,0 +1,278 @@
+{
+  "status": "prospective_measured_wall_descriptor_panel",
+  "panel": {
+    "healthy": "descriptor-pilot-2500",
+    "partition": "descriptor-pilot-2501",
+    "fault": "descriptor-pilot-2502",
+    "mixed": "descriptor-pilot-2503"
+  },
+  "worlds": {
+    "descriptor-pilot-2500": {
+      "seed": 2500,
+      "regime": "healthy",
+      "generation_seed": 3500
+    },
+    "descriptor-pilot-2501": {
+      "seed": 2501,
+      "regime": "partition",
+      "generation_seed": 3501
+    },
+    "descriptor-pilot-2502": {
+      "seed": 2502,
+      "regime": "host",
+      "generation_seed": 3502
+    },
+    "descriptor-pilot-2503": {
+      "seed": 2503,
+      "regime": "mixed",
+      "generation_seed": 3503
+    }
+  },
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "record_format": "gzip_members_v1",
+  "probes": {
+    "partition": [
+      {
+        "id": "descriptor-partition-cut-0",
+        "cut_x": 12,
+        "tasks": [
+          {
+            "id": "descriptor-partition-0-task-0",
+            "release": 60,
+            "deadline": 90,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-partition-0-task-1",
+            "release": 60,
+            "deadline": 90,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-partition-0-task-2",
+            "release": 60,
+            "deadline": 90,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-partition-0-task-3",
+            "release": 60,
+            "deadline": 90,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      },
+      {
+        "id": "descriptor-partition-cut-1",
+        "cut_x": 28,
+        "tasks": [
+          {
+            "id": "descriptor-partition-1-task-0",
+            "release": 60,
+            "deadline": 90,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-partition-1-task-1",
+            "release": 60,
+            "deadline": 90,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-partition-1-task-2",
+            "release": 60,
+            "deadline": 90,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-partition-1-task-3",
+            "release": 60,
+            "deadline": 90,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "id": "descriptor-mixed-cut-0",
+        "cut_x": 12,
+        "tasks": [
+          {
+            "id": "descriptor-mixed-0-task-0",
+            "release": 120,
+            "deadline": 150,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-mixed-0-task-1",
+            "release": 120,
+            "deadline": 150,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-mixed-0-task-2",
+            "release": 120,
+            "deadline": 150,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-mixed-0-task-3",
+            "release": 120,
+            "deadline": 150,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      },
+      {
+        "id": "descriptor-mixed-cut-1",
+        "cut_x": 28,
+        "tasks": [
+          {
+            "id": "descriptor-mixed-1-task-0",
+            "release": 120,
+            "deadline": 150,
+            "x": 8,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-mixed-1-task-1",
+            "release": 120,
+            "deadline": 150,
+            "x": 13,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-mixed-1-task-2",
+            "release": 120,
+            "deadline": 150,
+            "x": 26,
+            "y": 18,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          {
+            "id": "descriptor-mixed-1-task-3",
+            "release": 120,
+            "deadline": 150,
+            "x": 32,
+            "y": 22,
+            "sources": 2,
+            "weight": 1,
+            "max_age": 15,
+            "gateway": "g1",
+            "modality": "level"
+          }
+        ]
+      }
+    ]
+  },
+  "execution_contract": {
+    "timing_mode": "measured_wall_clock",
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+    "transport": {
+      "revision": "private_plan_v4",
+      "model": "Qwen/Qwen3-8B",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "endpoint": "http://127.0.0.1:8000",
+      "concurrency": 2,
+      "context_tokens": 4096,
+      "output_cap": 192,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "enable_thinking": false
+    }
+  },
+  "pending_rule": "Parent ordinary run finishes first; each fork inherits recorded context/result/original simulation availability, never resubmits inherited requests. Physical cost once to owner, simulated budget once per branch.",
+  "cost_rule": "Serial one-GPU telemetry windows for each stage; count actual newly-issued HTTP calls separately from inherited simulated resource debits; mutations independently metered.",
+  "source_rule": "Run against immutable source copy with exact hashes and retained main commit; append-only stage/job artifacts."
+}

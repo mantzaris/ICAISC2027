@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "prospective_disjoint_descriptor_pilot_not_confirmatory",
+  "purpose": "Fixed common four-world panel for every eligible original v5 proposal including duplicates",
+  "suites": {
+    "PILOT": [
+      {
+        "id": "descriptor-pilot-2500",
+        "seed": 2500,
+        "regime": "healthy",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "descriptor-pilot-2501",
+        "seed": 2501,
+        "regime": "partition",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "descriptor-pilot-2502",
+        "seed": 2502,
+        "regime": "host",
+        "bodies": 8,
+        "horizon": 180
+      },
+      {
+        "id": "descriptor-pilot-2503",
+        "seed": 2503,
+        "regime": "mixed",
+        "bodies": 8,
+        "horizon": 180
+      }
+    ]
+  },
+  "policy_seeds": [
+    5100
+  ],
+  "training_panels": {},
+  "source_generator": "gprme.world.development_world, exact source pinned at execution",
+  "manifest_hash": "fb2a99bffea1f685a0a51545f27baed7bda507560a49c6563da0321aba2791d9"
+}

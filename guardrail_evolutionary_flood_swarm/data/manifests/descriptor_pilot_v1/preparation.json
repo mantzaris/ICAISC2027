@@ -1,0 +1,26 @@
+{
+  "actual_model_requests": 0,
+  "distinct_canonical_children": 13,
+  "edge_preparation_command": ".venv/bin/python scripts/prepare_descriptor_pilot.py --edge-launch /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/execution.json --out /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/post_completion",
+  "eligible_proposals": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/eligible_proposals.json",
+    "sha256": "eea62f684ec3fe1a56f003b9d1853c3144dfa45d3ef75b84a8b9a95e8e61cd4e"
+  },
+  "execution": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/execution.json",
+    "sha256": "e482b8c05174b105a4dbb0f99dd9f9d47267ec955a7a8dcf6f05c5fd0fb76e38"
+  },
+  "launch_command": ".venv/bin/python scripts/run_descriptor_search.py --config /home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/execution.json --stage descriptor --execute",
+  "preparer_sha256": "94c1544962fa8734bed6fc9f0868617c7ee0bb854952897a712822ee5b5ff9ae",
+  "prospective_observations": 19,
+  "readiness": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/readiness.json",
+    "sha256": "4cd20d36455ae83eee45c5a3a2afa13dcba477bea91d28bb1e8bcbc34c7e72cc"
+  },
+  "resources": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/resources.json",
+    "sha256": "31ea19a465ef5f53d5a34430d3eaf309b6d926da4d8d2eb14ed6e88825d756a3"
+  },
+  "schema": 1,
+  "status": "offline_descriptor_preparation_completed_no_launch"
+}

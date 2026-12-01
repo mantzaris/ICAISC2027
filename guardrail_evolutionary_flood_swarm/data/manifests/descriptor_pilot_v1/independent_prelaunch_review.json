@@ -1,0 +1,111 @@
+{
+  "actual_model_requests": 0,
+  "checks": {
+    "all_current_declared_source_hashes_match": true,
+    "all_original_eligible_indices_preserved": [
+      0,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23
+    ],
+    "all_reviewed_reference_hashes_match": true,
+    "complete_order_required_before_edges": true,
+    "disjoint_from_common_development_bank": true,
+    "distinct_canonical_children": 13,
+    "duplicate_index_groups": [
+      [
+        0,
+        18
+      ],
+      [
+        2,
+        10,
+        20
+      ],
+      [
+        4,
+        12,
+        22
+      ],
+      [
+        8,
+        14
+      ]
+    ],
+    "fork_horizon_seconds": 30,
+    "forks_per_proposal": 4,
+    "fresh_initial_storage_gate": true,
+    "generation_seeds": [
+      3500,
+      3501,
+      3502,
+      3503
+    ],
+    "gpu_allocation_admission_seconds": 36575,
+    "initial_batch_required_free_bytes": 35818481490,
+    "maximum_new_runtime_requests": 14592,
+    "measured_wall_clock_after_failed_equivalence": true,
+    "next_candidate_minimum_free_bytes": 26376529218,
+    "ordinary_episodes_per_proposal": 4,
+    "ordinary_horizon_seconds": 180,
+    "probe_cuts": "two partition cuts at60s; two mixed cuts at120s",
+    "protocol_serving_request_reserve_refs_hash_checked": true,
+    "sealed_only_resume_no_automatic_retry": true,
+    "six_bin_marginal_edge_collapse_fails_closed": true,
+    "world_seeds": [
+      2500,
+      2501,
+      2502,
+      2503
+    ]
+  },
+  "execution_sha256": "e482b8c05174b105a4dbb0f99dd9f9d47267ec955a7a8dcf6f05c5fd0fb76e38",
+  "limitations": [
+    "Nineteen proposals are correlated children of one parent, with thirteen distinct canonical genomes; repeated children and shared generation/world seeds are not independent search replicates.",
+    "The three marginal six-bin edge sets feed separate2D6x6 archives (FULL rho/recovery; ordinary rho/switch), not a6x6x6 archive. Distinct empirical quantiles establish operational edge feasibility only, not stable bins, archive coverage, generalization, search adequacy or statistical power.",
+    "Inherited pending requests use parent physical availability offsets with no additional HTTP cost; this is a causal counterfactual timing assumption, not owner-exact observation replay or independent branch timing measurement.",
+    "GPU and storage reservations are forecasts and admission limits, not guaranteed hard work bounds; already admitted work drains on overrun.",
+    "A fresh host installation/GPU verification and initial full-batch free-space receipt are still required by the actual launcher. No policy outcome or edge has been observed by this review."
+  ],
+  "production_source_changed_by_review": false,
+  "reviewed_file_sha256": {
+    "configs/descriptor_pilot_v1_bank.json": "e34b2d0bd1a9bcd550711199aeb799079c18bf0e19df9cdec13221fd06e0c61c",
+    "configs/descriptor_pilot_v1_panel.json": "df9ecc1cbbac3e4c82b13f47160830e6dc198092867d52bd637c6d99c0fccf1c",
+    "configs/descriptor_pilot_v1_protocol.json": "4d0e316fdfe5043dcb0a49114feece8646647fe986bd662718a7bd054abd92c2",
+    "data/manifests/descriptor_pilot_v1/eligible_proposals.json": "eea62f684ec3fe1a56f003b9d1853c3144dfa45d3ef75b84a8b9a95e8e61cd4e",
+    "data/manifests/descriptor_pilot_v1/execution.json": "e482b8c05174b105a4dbb0f99dd9f9d47267ec955a7a8dcf6f05c5fd0fb76e38",
+    "data/manifests/descriptor_pilot_v1/offline_validation.json": "e521fd79f516e4161f86dfbe99f1c610100a818f215ad02b90bb51ee3dbba07d",
+    "data/manifests/descriptor_pilot_v1/preparation.json": "bb39c820555be8192872d99535ce0c3a0c1f2a7c5ddfabadff78a066be4acf45",
+    "data/manifests/descriptor_pilot_v1/readiness.json": "4cd20d36455ae83eee45c5a3a2afa13dcba477bea91d28bb1e8bcbc34c7e72cc",
+    "data/manifests/descriptor_pilot_v1/resources.json": "31ea19a465ef5f53d5a34430d3eaf309b6d926da4d8d2eb14ed6e88825d756a3",
+    "scripts/prepare_descriptor_pilot.py": "94c1544962fa8734bed6fc9f0868617c7ee0bb854952897a712822ee5b5ff9ae",
+    "scripts/run_descriptor_search.py": "8a73c87311f291963f0f8f88d2beb6f49b8f51b0176a7459b36729ce9445953e",
+    "tests/test_descriptor_preparation.py": "0b46d7ea6dda0577721ed4d6d9ed607ef817eb0e9e853142effd02996f335bb7"
+  },
+  "reviewed_utc": "2026-12-01T14:11:34.573383+00:00",
+  "reviewer": "dynamics",
+  "schema": 1,
+  "status": "independent_prospective_review_passed",
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -p test_descriptor_preparation.py -v",
+    "errors": 0,
+    "failures": 0,
+    "seconds": 0.055,
+    "tests": 6
+  }
+}

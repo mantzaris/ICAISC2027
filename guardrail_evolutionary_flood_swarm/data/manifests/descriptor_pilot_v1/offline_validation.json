@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "offline_declaration_tests_and_production_gates_passed",
+  "actual_model_requests": 0,
+  "test_count": 6,
+  "tests_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/descriptor_pilot_v1_cpu_tests.log",
+    "sha256": "a7214b27cc0959f94c34966e165eb7b89cee2a16629e9797e5d3065c68b68ed0"
+  },
+  "offline_production_check": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/descriptor_pilot_v1_offline_check.json",
+    "sha256": "c6e6e4ec2269dd8b478011c54e45d3a4d114c0a2200f6d2db8e2e1a7cbfb980f"
+  },
+  "execution_sha256": "e482b8c05174b105a4dbb0f99dd9f9d47267ec955a7a8dcf6f05c5fd0fb76e38",
+  "source_sha256": {
+    "scripts/prepare_descriptor_pilot.py": "94c1544962fa8734bed6fc9f0868617c7ee0bb854952897a712822ee5b5ff9ae",
+    "tests/test_descriptor_preparation.py": "0b46d7ea6dda0577721ed4d6d9ed607ef817eb0e9e853142effd02996f335bb7",
+    "configs/descriptor_pilot_v1_bank.json": "e34b2d0bd1a9bcd550711199aeb799079c18bf0e19df9cdec13221fd06e0c61c",
+    "configs/descriptor_pilot_v1_panel.json": "df9ecc1cbbac3e4c82b13f47160830e6dc198092867d52bd637c6d99c0fccf1c",
+    "configs/descriptor_pilot_v1_protocol.json": "4d0e316fdfe5043dcb0a49114feece8646647fe986bd662718a7bd054abd92c2",
+    "docs/descriptor_pilot_v1.md": "e2f0f9f5d577652d392b02e26ec1510d46e09ce993348aafb9de3e506b777f27",
+    "scripts/run_descriptor_search.py": "8a73c87311f291963f0f8f88d2beb6f49b8f51b0176a7459b36729ce9445953e"
+  },
+  "limitations": "CPU declaration validation only; no experiment, descriptor or live installation outcome.",
+  "review_correction": "Before launch: exact partition60/mixed120 fork timing and inherited causal-offset qualification; original preparatory files retained in work/descriptor_preparation_review0.",
+  "launch_hardening": "Optional protocol/serving/reserve receipt joins and retained fresh whole-batch disk gate before first dispatch; no runtime module/scientific change. Prior preparation preserved in work/descriptor_preparation_review1."
+}

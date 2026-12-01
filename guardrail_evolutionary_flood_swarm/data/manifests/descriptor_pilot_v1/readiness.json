@@ -1,0 +1,235 @@
+{
+  "bank_sha256": "e34b2d0bd1a9bcd550711199aeb799079c18bf0e19df9cdec13221fd06e0c61c",
+  "checks": {
+    "mutation": {
+      "receipt": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mutation_target_v5_independent_audit.json",
+        "sha256": "41a5ad6ea3fbef53b26626cb2131fa748fae2789656cb649ae4e00d77010fe06"
+      },
+      "requirements": [
+        {
+          "equals": true,
+          "path": [
+            "diversity_gate_passed"
+          ]
+        },
+        {
+          "equals": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23
+          ],
+          "path": [
+            "eligible_proposal_indices"
+          ]
+        }
+      ]
+    },
+    "requests": {
+      "receipt": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/development_request_reserve_v1.json",
+        "sha256": "c84c48990caeb7c163c02a739df2040b6f0f5f915a875ae93d4b396e52b6266a"
+      },
+      "requirements": [
+        {
+          "equals": "descriptor_pilot_v1",
+          "path": [
+            "allocations",
+            0,
+            "id"
+          ]
+        },
+        {
+          "equals": 14592,
+          "path": [
+            "allocations",
+            0,
+            "requests"
+          ]
+        },
+        {
+          "equals": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23
+          ],
+          "path": [
+            "allocations",
+            0,
+            "eligible_indices"
+          ]
+        }
+      ]
+    },
+    "resources": {
+      "receipt": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/resources.json",
+        "sha256": "31ea19a465ef5f53d5a34430d3eaf309b6d926da4d8d2eb14ed6e88825d756a3"
+      },
+      "requirements": [
+        {
+          "equals": true,
+          "path": [
+            "storage_launch_admissible"
+          ]
+        },
+        {
+          "equals": 14592,
+          "path": [
+            "maximum_new_runtime_requests"
+          ]
+        }
+      ]
+    },
+    "runtime": {
+      "receipt": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/private_plan_v4_qualification_audit.json",
+        "sha256": "7cc77cbb7ab607186f16971d892ef67a1ca61c0bc28b54cff6fff9a0074794aa"
+      },
+      "requirements": [
+        {
+          "equals": "closed_v4_qualification_independently_audited",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "equals": true,
+          "path": [
+            "engineering_gate_passed"
+          ]
+        },
+        {
+          "equals": true,
+          "path": [
+            "service_feasibility_passed"
+          ]
+        }
+      ]
+    },
+    "timing": {
+      "receipt": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/timing_validation_v1_independent_audit.json",
+        "sha256": "4cd888e38abd97a02799f7b669b40caf2de8a861632c21e44b2ff72320102a7f"
+      },
+      "requirements": [
+        {
+          "equals": "closed_fixed_policy_timing_panel_independently_reconciled",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "equals": false,
+          "path": [
+            "screen_passed"
+          ]
+        },
+        {
+          "equals": false,
+          "path": [
+            "latency_calibrated_global"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Runtime feasibility is measured for the seed genome under earlier pinned sources; evolved children are unmeasured.",
+    "The failed timing-equivalence screen requires measured wall-clock; it is not a positive calibrated-timing receipt.",
+    "Source hashes bind this exact prospective implementation; CPU contract tests are not efficacy evidence.",
+    "No full study, descriptor adequacy, comparator superiority, or confirmatory readiness is asserted."
+  ],
+  "operator_revision": "training_feedback_target_v5",
+  "runtime_contract_revision": "private_plan_v4",
+  "schema": 1,
+  "scope": "Source-bound common-panel development measurement only; live installation is reverified before dispatch.",
+  "source_sha256": {
+    "scripts/run_descriptor_search.py": "8a73c87311f291963f0f8f88d2beb6f49b8f51b0176a7459b36729ce9445953e",
+    "src/gprme/__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+    "src/gprme/aggregate.py": "6a0b3544f880c39ed5319d4e3724b0655187e8ab94760fd851b25d2073dfaf1c",
+    "src/gprme/banks.py": "3c4ac487800bb892c7dd44f1fe298e6fe097b9c2aa35d58bb9566dbf85495fa2",
+    "src/gprme/baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+    "src/gprme/calibration.py": "07a7dc1eea95ad900f6cdb18784885a735668c2634964f10d4725aabf538f900",
+    "src/gprme/cli.py": "f7b6bee20ad6d54f8239874c12a899cfa69b744356af480253bdf141bdbc5ce8",
+    "src/gprme/compressed_evidence.py": "18db1d537b93425fbb43de8dbb99adae507787385e15585e4ff1b9cb6f97a56a",
+    "src/gprme/controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+    "src/gprme/deterministic_replacement.py": "b35b7a4e53b5aa94a0105e92927848e46d7f297782194295ca76dfc7ed8fcb24",
+    "src/gprme/dictionary_evidence.py": "7fe30dcd6db87d570100854b303b5a9962231af160e7ab32fbad222795bf34de",
+    "src/gprme/engine.py": "818cd958626c58f22f6c7ce27db7adb2acd89a2a258032d1fb9c22a097d0065a",
+    "src/gprme/evaluation.py": "7d948918cf5f30d5fee8b971ae76e111a25c1880fb6f8d57650f25f7a8204637",
+    "src/gprme/evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+    "src/gprme/fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+    "src/gprme/fidelity_gazebo_v3.py": "87bf7d77e131a7f2734dfba0ee64278c520674c0557fd16c5f6872666413db5a",
+    "src/gprme/fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+    "src/gprme/fidelity_vmas_v3.py": "f526312aae8809e14f9df5899654abbc09fbf59ce052ae6ab2846e56c36f9ac4",
+    "src/gprme/fixed_llm_tuning.py": "01508e19a40cb693a24773c886c85e707d4811c1b237b43dca785c22e409c7c6",
+    "src/gprme/gateway.py": "3563706157018bd8b4cd1ce77d218b0b4d5f78625c43074c6fd9e35fcde4cec2",
+    "src/gprme/inference_journal.py": "68555996a8bdd5fde8bf695b4cc10f5f51bd61bc4b9160e2ed4369c14833d83f",
+    "src/gprme/installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+    "src/gprme/jobs.py": "cbac60223c272d499a403972b10a2b677e748645b70a67104b0f7166212c91f0",
+    "src/gprme/ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
+    "src/gprme/mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2",
+    "src/gprme/mechanisms.py": "6be4fb8ad9d1bf9fa62612d1a445ce5529fff94bcb05cc9f0c35fdc6de9808fd",
+    "src/gprme/mutation.py": "07ea50a432240ac0ca96cb98cc950d9b80df181fab42d6a11c77d648999339e3",
+    "src/gprme/mutation_delta.py": "f79ff0ef09846097d40cc24e0b2fffa36169af05f931a7cbc4bb61af7a2fa332",
+    "src/gprme/mutation_emitter.py": "c16f1a31207f407d8262e78dad8497e5e05ffa8410de16e8d997598f6fec0440",
+    "src/gprme/mutation_policy.py": "8ec9d28bae32b7b79f82c24a37b24f59d5570ada8ec94e460acbb6c5b80c4c7c",
+    "src/gprme/network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+    "src/gprme/orchestration.py": "29570537ddfedc59dc882d13b6100abc6c5d874c2540194405fec3d61a09e61b",
+    "src/gprme/pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+    "src/gprme/probes.py": "d68b63248ba39268f1902e3ba4d62d22d5b40e0248d5e4f38d1466f976e38424",
+    "src/gprme/process_backend.py": "aea9536c08cf76f0bd88d9d658aa080395f4e09903f9862f9a9144d470da8e5e",
+    "src/gprme/process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+    "src/gprme/prompting.py": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+    "src/gprme/protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+    "src/gprme/record_io.py": "f5b734210680b12c2efcc2095334308d93e053e3b87eb72ebd6e3532619e9657",
+    "src/gprme/reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+    "src/gprme/replay.py": "12d195106aa8e30bb82307553c049eb41d8533ecd18c11572e1ea999bc932686",
+    "src/gprme/runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+    "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
+    "src/gprme/serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+    "src/gprme/snapshot.py": "b58491a53b54d4cccdea24689ee72f9e0379fe61b5b4523793c95b62be771744",
+    "src/gprme/source_bundle.py": "bb7b2f28cd6ab11bbe6b2c119bdc0ae08f45d075544bb4bf88ce2018c737080e",
+    "src/gprme/statistics.py": "1b9c19daf89fba7074a1e05a0bcc166b70f19a7b4c7fc297c3e58ea39a6d6cc6",
+    "src/gprme/telemetry.py": "678b36d33aeb6d6d7d503e84e7c8807b537491d67d4ea6d1d6c30dc73c0d0068",
+    "src/gprme/temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+    "src/gprme/timing.py": "cf7d2e984fd0adeefb9f2483ac560ab13fe6705bf627e119eb5c7af3fb8061b6",
+    "src/gprme/world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af"
+  },
+  "status": "checksum_joined_development_readiness_not_confirmatory",
+  "timing_mode": "measured_wall_clock"
+}

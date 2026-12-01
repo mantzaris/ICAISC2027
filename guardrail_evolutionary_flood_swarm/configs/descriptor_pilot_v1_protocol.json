@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "prospectively_declared_before_descriptor_outcomes",
+  "confirmatory": false,
+  "automatic_launch": false,
+  "operator_revision": "training_feedback_target_v5",
+  "runtime_contract_revision": "private_plan_v4",
+  "timing_mode": "measured_wall_clock",
+  "policy_seed": 5100,
+  "world_seeds": [
+    2500,
+    2501,
+    2502,
+    2503
+  ],
+  "generation_seeds": [
+    3500,
+    3501,
+    3502,
+    3503
+  ],
+  "eligible_proposal_indices": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23
+  ],
+  "distinct_canonical_children": 13,
+  "ordinary_episodes_per_proposal": 4,
+  "ordinary_seconds_each": 180,
+  "recovery_forks_per_proposal": 4,
+  "fork_seconds_each": 30,
+  "fork_source_roles": [
+    "partition",
+    "mixed"
+  ],
+  "fork_cut_seconds": [
+    60,
+    120
+  ],
+  "simulated_seconds_per_proposal": 840,
+  "max_new_runtime_requests_per_stage": 96,
+  "max_new_runtime_requests": 14592,
+  "record_format": "gzip_members_v1",
+  "bins_per_axis": 6,
+  "descriptors": [
+    "rho",
+    "recovery",
+    "switch"
+  ],
+  "archives": {
+    "FULL": [
+      "rho",
+      "recovery"
+    ],
+    "ordinary": [
+      "rho",
+      "switch"
+    ]
+  },
+  "completion_rule": "Execute all19 eligible original indices in order, including duplicate canonical children, on the same four worlds and generation seeds. No stop for completion score, descriptor spread or apparent edge collapse. Infrastructure, unknown costs, changed identity, GPU admission cap or disk admission failure stop safely and preserve partial work; incomplete pilots cannot provide edges.",
+  "duplicate_rule": "Repeated physical executions with the same per-world generation seeds are not independent seed replicates. Quantiles describe the19 weighted proposal observations, including emitter-produced duplicates; report13 unique canonical children separately.",
+  "edge_rule": "After all19 sealed candidates, derive three marginal type7 six-bin edge sets with existing pilot_edges. All five interior edges must be strictly distinct on every axis. Any collapse yields a retained failure artifact with no usable edges. No jitter, bin-count reduction, optional new candidates or silent alternate descriptors.",
+  "scope": "Exploratory operational edge construction from one-parent edits and a common disjoint panel; neither stable coverage, generalization, causal method superiority nor full study adequacy is established.",
+  "request_reserve": "configs/development_request_reserve_v1.json#descriptor_pilot_v1",
+  "prior_mutation_cost": "All24 v5 qualification calls remain charged once to earlier development; no mutation request is reissued or recharged to this runtime allocation.",
+  "budget_rule": "GPU admission is measured cost plus one declared next-candidate reservation, with one possible overrun. All issued work drains and is charged; no automatic retries. Storage checks reserve20GiB plus next candidate primary/full-copy backup and projected concurrent MAPPO growth; forecasts are not hard post-admission guarantees.",
+  "probe_rule": "Use the previously declared integration probe geometry, task weights/source counts/deadlines and max_age, changing only task/spec IDs. Preserve ordinary task denominator and inherited pending availability; no inherited HTTP resubmission or double physical charge.",
+  "runtime_rule": "Actual model-selected private v4 plans; pinned BF16 Qwen3-8B, concurrency2,4096 context and192 output tokens, common projection and trusted validators. No scripted action replacement or calibrated shortcut.",
+  "post_completion_rule": "Write a separate CPU-only edge declaration with the exact completed result SHA. Never edit the immutable launch configuration. Search remains a separately gated later experiment.",
+  "fork_snapshot_seconds_by_role": {
+    "partition": 60,
+    "mixed": 120
+  },
+  "fork_spatial_cut_x_per_snapshot": [
+    12,
+    28
+  ],
+  "inherited_timing_rule": "Only newly issued HTTP calls have directly measured branch latency. Pre-fork inherited results use their parent physical completion offsets under the registered causal counterfactual availability assumption; they are not independently measured branch completions or owner-exact observational replay. No inherited resubmission or second physical model charge."
+}
