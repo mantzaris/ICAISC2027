@@ -1,0 +1,23 @@
+{
+  "schema": "gprme.compact_reporting_launch.v1",
+  "recorded_utc": "2026-12-01T18:49:39.325680+00:00",
+  "source_commit": "c28d22bd4148991b62b4497eff5e6515fdba421c",
+  "configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run0/configuration.json",
+    "sha256": "307a895e009c5f62560f9476e5d9fc0b1f8fa47e34215b9f0795cc2792e87b05"
+  },
+  "pid": 1772255,
+  "tool_session": 78558,
+  "status_at_receipt": "waiting_for_closed_audited_experiments",
+  "source_sha256": {
+    "finish_compact_reporting.py": "7838d8f1017c4102f1de9b517615e6be7fd265f8406deb886acb459d332e7ae1",
+    "analysis/audit_compact_resources_v1.py": "7d8152fd891f507ca05b8d91b6df5d17e6e3040a7005a7938c4d91da8f5a881a",
+    "analysis/render_compact_publication_v1.py": "f4c9da667c5ae86ea2e318de0966f8daab2ca4c569018fe6080889213303b956",
+    "manuscript/build.py": "27c48ad808c41a7848c504be0539964d9b1c4f82e7174ff2f077595cca965efa",
+    "manuscript/main.tex": "54451a8a4d38eac9d7132cebb56eb64746bb3f59e40f8885d59b2917bf0560ea",
+    "manuscript/write_results.py": "2685fb98f6a3495e08d4eb9e0be97cba7d07b872f71ab6a080dea3a2fe55f35a"
+  },
+  "automatic_retry": false,
+  "adds_training_or_model_calls": false,
+  "visual_review_automatically_claimed": false
+}
