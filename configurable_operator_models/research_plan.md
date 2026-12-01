@@ -1,6 +1,6 @@
 # Configurable Operator Decision Models with Generative Distillation and Replayable Traces for Civilian Constructive Test and Evaluation
 
-Prepared December 1, 2026 for ICAISC 2027. **Status: prospective research plan; no experiments or results exist for this project yet.** Read this document first, then [the computational plan](computational_plan.md). Together they define a new study, independent of the completed studies elsewhere in this repository.
+Prepared December 1, 2026 for ICAISC 2027. **Status: prospective research plan; no experiments or results exist for this project yet.** Read this document first, then [the computational plan](computational_plan.md). The accompanying [bibliography](references.bib) contains the methodological, civilian-application, and data references cited below. Together they define a new study, independent of the completed studies elsewhere in this repository.
 
 **Proposed paper title:** Configurable Operator Decision Models for Constructive Test and Evaluation of Municipal Dispatch through Generative Distillation.
 
@@ -14,7 +14,7 @@ The proposed contribution is **paired response distillation**: train on matched 
 
 The intended improvement is more accurate and less expensive **simulation of configurable behavior**, including imperfect behavior. Maximizing completed jobs is not the training objective: a model that silently turns every profile into an expert would be a poor operator simulator. All experimental interpretation and qualitative assessment use generative AI evaluators, supported by executable measurements; there are no human subjects, human raters, or human adjudicators.
 
-**Keywords:** operator decision modeling; constructive simulation; test and evaluation; human behavior representation; configurable behavior profiles; generative AI; knowledge distillation; counterfactual interventions; decision traceability; uncertainty characterization; scenario ensembles; modular simulation integration.
+**Keywords:** operator decision modeling; constructive simulation; test and evaluation; human behavior representation; configurable behavior profiles; generative AI; knowledge distillation; counterfactual interventions; decision traceability; uncertainty characterization; scenario ensembles; real and synthetic data; municipal dispatch; modular simulation integration.
 
 ## Solicitation and conference grounding
 
@@ -44,6 +44,20 @@ The following is our proposed correspondence, rather than a claim that the solic
 
 Use two related public works environments, not two unrelated application domains. Environment A is a batched service queue. Environment B adds region-to-region travel and asynchronous crew events through a small event-driven adapter. This tests portability without building a city-scale traffic, hydraulic, or infrastructure simulator.
 
+### Civilian situations and supporting references
+
+Explore three situations within those same adapters. They share one operator interface and dataset; they are not three separate application projects.
+
+| Situation | Basis in civilian practice or research | What to test here |
+| --- | --- | --- |
+| Drainage and street-flooding request surge | [Agonafir et al. (2022)](https://repository.library.noaa.gov/view/noaa/57721) analyze NYC 311 flood complaints with machine learning. NYC's [catch-basin guidance](https://portal.311.nyc.gov/article/?kanumber=KA-01084) distinguishes obstructed basins, damaged infrastructure, and other street flooding. | Category-dependent crew eligibility, burst pressure, noisy urgency, and decisions made with stale reports. Use request records as demand observations, not a hydraulic ground truth. |
+| Fallen-tree clearance and later debris pickup | NYC's [fallen-tree guidance](https://portal.311.nyc.gov/article/?kanumber=KA-02138) distinguishes clearing an obstruction from subsequent debris pickup by a separate team and describes priority for blocked passage. | A small two-stage job representation, competing urgency and age priorities, and limited crew availability. Service times and numerical deadlines remain synthetic assumptions. |
+| Mixed backlog and uncertain crew service | [Stein et al. (2025)](https://pubsonline.informs.org/doi/10.1287/trsc.2024.0844) study dynamic technician routing with heterogeneous skills and uncertain service/rework, using learned state-dependent policy parameters. | Combine the two request families, vary load and crew-update delays, and measure configuration-induced changes in missed deadlines. This motivates uncertain resources and changing tradeoffs; the paper does not reproduce their routing optimizer or claim improved municipal routing. |
+
+Two further references constrain the methodology. [Boxer et al. (2025), *Estimating reporting bias in 311 complaint data*](https://cs.nyu.edu/~neill/papers/AOAS2003.pdf), show why complaint counts need not equal underlying need. Their heating/hot-water application supports a reporting-bias limitation and synthetic missing-information stress tests; its estimated rates must not be transferred to tree or flood complaints. [NOAA's GHCN-Daily documentation](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily) supplies an optional source of observed precipitation for retrospective stratification of arrival days. It does not supply real-time knowledge to the simulated operator.
+
+These sources support the setting, assumptions, and experimental design. They do not establish that the proposed method works. The advance to test is better preservation of configurable operator responses under realistic request timing and category mixtures, compared with strong inherited methods. Keep the task small: no physical flood model, city road network, emergency-response claim, or new reinforcement-learning campaign.
+
 ## Scientific position and novelty boundary
 
 Recent work makes a generic “LLM simulates people” paper insufficient. The following primary research directly shapes this study:
@@ -66,6 +80,7 @@ The narrow proposed contribution is a **joint action-and-delay application of re
 | Prior and dynamic controls from controllable user simulation | Profiles set before episodes; workload based on the observation prefix | Preserve the magnitude and direction of behavior changes when those controls vary | Ordinary conditional distillation `D` versus proposed `P`, with identical controls and observations |
 | Conventional and relational distillation | A compact student learns from a common frozen teacher dataset | Align configuration-specific changes in named action probabilities and delay CDFs | `P` versus ordinary `D` and relational `K`, with the same student, samples, and search budget |
 | Compact LLM supervision, exemplified by the 2026 tree work | Transfer expensive generative decisions to a cheap executable model | Represent distributions across configurations, including imperfect and slow decisions | A probabilistic tree control `BT` and the neural models on the same cases; do not call `BT` a reproduction of the robotics system |
+| Public-request analysis and stochastic service modeling | Observed arrival/category patterns; uncertain service resources | Combine historical arrival histories with controlled synthetic configurations and bursts | A sample-matched mixed-data versus synthetic-trajectory training ablation on future held-out request days |
 | Model explanations and counterfactual checks | Preserve decisions, observations, and intervention definitions | Ground generated trace statements in replayed action-and-time effects | Record-only versus ledger-conditioned explanations, including failure rates and coverage |
 
 The working hypothesis is that semantically aligned response vectors retain useful configuration effects that a generic relational loss may not retain as accurately. This is an empirical question: ordinary cross-entropy or relational distillation may already suffice. Keep causal controls, available information, and modern model versions equally strong in all applicable baselines.
@@ -90,7 +105,21 @@ The operator can assign a compatible free crew to a visible request, request a d
 
 Profile names such as “novice” are shorthand for these declared settings. No real personnel profiles or personal data are used. Do not impose a universal rule that higher proficiency or faster decisions must improve every outcome; the experiments measure interactions and tradeoffs.
 
-The main benchmark is freshly generated stochastic simulation. A small additional study uses arrival times, categories, and coarse borough labels from [NYC's public 311 service-request dataset](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data). This is **public-arrival replay with synthetic dispatch**, not observed human decision data. Do not use closed dates as operator-action labels or claim that synthetic service outcomes were observed in New York. The computational plan fixes a bounded extraction and temporal split.
+### Required mix of real and synthetic data
+
+Both data sources are required in training and evaluation. Use [NYC's public 311 service-request dataset](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data) for actual request creation times, categories, descriptors, and coarse borough labels. Use April–June 2026 for calibration and training histories, July for development, and August–September for held-out historical replay. The computational plan specifies a bounded extraction and day-level split.
+
+| Evidence track | Real component | Synthetic component | Permitted conclusion |
+| --- | --- | --- | --- |
+| Observed-data characterization | Request timing, recorded categories, and borough; optional quality-controlled daily rain | None in the raw descriptive panels | Describe recorded demand patterns and missingness; do not equate reports with all incidents |
+| Synthetic scenarios, source `S` | Generator parameters may be calibrated from training-period request aggregates | All realized arrivals, resources, observations, profiles, decisions, and outcomes | Controlled stress tests and paired response comparisons |
+| Historical-arrival scenarios, source `H` | Selected observed request times, categories, and borough, with documented time scaling/thinning | Urgency, crews, service requirements, deadlines, operator histories, decisions, and outcomes | Performance of a synthetic operator on real-arrival-driven scenarios |
+
+The main learned models use equal numbers of `S` and `H` training pairs. A matched control, `P_syn`, replaces historical-arrival training pairs with additional synthetic pairs while keeping the teacher-label count and training budget fixed. Both use the same training-derived aggregate calibration and common development set. Consequently, this ablation isolates the value of **historical arrival trajectories beyond aggregate calibration**, rather than claiming that the control has never used real information.
+
+Observed requests are not dispatcher action labels. Never treat closed dates as decision latency, impute human choices from completion status, or describe simulated outcomes as observed NYC performance. Mark field-level provenance and preserve original source IDs in the off-Git archive. Existing public records require no new human participation or rating; every generated label and evaluation remains automated.
+
+Synthetic scenarios provide interventions that the observational data cannot identify: controlled overload, proficiency, delayed information, and policy changes. Historical replay provides request combinations and timing not chosen by the model designer. Optional rainfall adds a civilian context check, not another predictive objective. If weather data are unavailable, omit that secondary analysis; if real request data are unavailable, resolve the source or revise the temporal window before freezing. A synthetic-only result does not fulfill this study's mixed-data requirement.
 
 ## Proposed method and equations
 
@@ -98,23 +127,30 @@ The main benchmark is freshly generated stochastic simulation. A small additiona
 
 Let \(x=(h,z,r,\mathcal A)\) contain the observation history available at the decision, current configuration, service policy, and candidate-action identifiers. The history contains only information delivered by that time. A frozen generative reference produces samples of \(y=(a,d)\), an action and one of four delay categories. From repeated independent generations, estimate its joint distribution \(q_T(y\mid x)\). A small conditional neural model learns \(p_\theta(y\mid x)\).
 
-Define \(f(p)\) as the concatenation of action marginal probabilities and the first three delay-CDF values. These coordinates describe both what the operator does and how promptly it acts. For a matched intervention \(x\rightarrow x'\), write \(\Delta f_\theta=f(p_\theta(\cdot\mid x'))-f(p_\theta(\cdot\mid x))\), and define \(\Delta f_T\) analogously. The proposed training objective is
+Define \(f(p)\) as the concatenation of action marginal probabilities and the first three delay-CDF values. These coordinates describe both what the operator does and how promptly it acts. For a matched intervention \(x\rightarrow x'\), write \(\Delta f_\theta=f(p_\theta(\cdot\mid x'))-f(p_\theta(\cdot\mid x))\), and define \(\Delta f_T\) analogously. Let \(\mathcal D_s\) be the decision-input distribution and \(\mathcal P_s\) its matched-pair distribution for source \(s\in\{S,H\}\). Both sources have synthetic reference decisions; `H` has observed arrival histories. The proposed mixed-data paired-response objective is
 
 \[
 \boxed{
-\mathcal L_{\mathrm{PRD}}(\theta)=
-\underbrace{\mathbb E_x\,\mathrm{CE}\!\left(q_T(\cdot\mid x),p_\theta(\cdot\mid x)\right)}_{\text{joint action and delay imitation}}
-+\lambda\underbrace{\mathbb E_{(x,x')}\!
-\left\|\Delta f_\theta-\Delta f_T\right\|_W^2}_{\text{preserve configuration response}}.
+\begin{aligned}
+\mathcal L_{\mathrm{mix\text{-}PRD}}(\theta)
+={}&\sum_{s\in\{S,H\}} w_s\Bigl[
+\mathbb E_{x\sim\mathcal D_s}\,
+\mathrm{CE}\!\left(q_T(\cdot\mid x),p_\theta(\cdot\mid x)\right)\\
+&\qquad+\lambda\,\mathbb E_{(x,x')\sim\mathcal P_s}
+\left\|\Delta f_\theta-\Delta f_T\right\|_W^2
+\Bigr].
+\end{aligned}
 }
 \tag{1}
 \]
 
-Use a fixed diagonal \(W\) that gives equal total weight to the action block and delay block; normalize each block by its number of coordinates. Pad unavailable action slots with zero probability and mask them identically. Include both members of every pair in the ordinary cross-entropy term. The main baseline sees those exact same samples, architecture, training steps, and tuning budget with \(\lambda=0\). Therefore, a benefit cannot be attributed simply to receiving more training data.
+Fix \(w_S=w_H=0.5\) before testing; these are experimental mixing weights, not estimates of deployment prevalence. Use a fixed diagonal \(W\) that gives equal total weight to the action block and delay block; normalize each block by its number of coordinates. Pad unavailable action slots with zero probability and mask them identically. Include both members of every pair in the ordinary cross-entropy term. The main baseline sees those exact same samples, architecture, training steps, and tuning budget with \(\lambda=0\). Therefore, a benefit cannot be attributed simply to receiving more training data. `P_syn` uses \(w_S=1, w_H=0\) and an equally sized replacement training pool; it tests the source mixture separately from the paired penalty.
 
 Intervene on one configuration value at a time for the primary local-response experiment. Keep the visible history and physical candidate set fixed. Test information masking and policy changes separately, with explicit slot alignment and any feasibility changes recorded. A current-step configuration intervention does not reconstruct the history of a different real person; it measures this model's response to a declared input change. Full episodes separately test consistently configured operators.
 
-**Why equation (1) might help:** a compact model may underfit contrasts that have small average probability mass but large consequences during bursts. The paired term directs capacity toward those contrasts. **Why it might fail:** finite reference samples can make differences noisy, or ordinary distillation may already preserve them. Both are testable; repeat reference draws and include a shuffled-pair control.
+**Why equation (1) might help:** a compact model may underfit contrasts that have small average probability mass but large consequences during bursts. The paired term directs capacity toward those contrasts; historical trajectories may expose combinations missed by a fitted synthetic generator. **Why it might fail:** finite reference samples can make differences noisy, ordinary distillation may already preserve them, or historical examples may reduce coverage of useful synthetic stresses. Test these separately with `P` versus `D`, a shuffled-pair control, and `P` versus `P_syn`.
+
+Equations (1) and (2) are the study's two proposed application-specific formulations. Source-weighted imitation, finite-difference matching, and evidence occlusion all have prior foundations. The manuscript must attribute those ideas and demonstrate the added value of their operator-specific construction; it must not assert that writing a new equation proves mathematical originality or practical benefit.
 
 ### Executable information-intervention traces
 
@@ -153,6 +189,7 @@ For a held-out pair, define response error \(E=\|\Delta f_\theta-\Delta f_T\|_W^
 | Hprev, improvement over prior approaches | At least 10% lower response error, with less than 0.05 nats predictive-loss degradation | `P` versus the strongest eligible development-selected comparator among `R`, `C`, `D`, `K`, and `BT`; select before test access |
 | H2, trace benefit | At least 10 percentage points lower explanation-failure rate, with at least 80% eligible-case coverage | Ledger-conditioned versus record-only rendering; unsupported claims and missing or abstaining explanations count as failures |
 | H3, practical efficiency | At least 10 times as many complete simulated episodes per wall-clock second in a matched workload | Compact model versus direct generative operator; include trace construction and report offline costs separately |
+| Hmix, mixed-data benefit | At least 10% lower response error on historical-arrival probes, with less than 0.05 nats predictive-loss degradation | `P` versus sample-matched `P_syn`, on 80 fixed pairs from 20 held-out days in A |
 | Application check | More accurate estimates of profile-induced service deadline misses | Compare each compact model's profile contrasts with fresh direct-reference rollouts in each environment; report magnitude and uncertainty without assuming improvement |
 | Integration guard | All recorded executed actions and event order reproduce under saved-output replay; no unreported feasibility repairs | Both adapters, with declared numeric tolerances |
 
@@ -160,7 +197,7 @@ For H1, calculate a paired cluster-bootstrap interval for \(\bar E_{\rm full}-0.
 
 The stronger paper claim of improvement over the selected prior-approach comparator additionally requires Hprev: an upper bound below zero for `mean(E_P) - 0.90 * mean(E_Bstar)` and below 0.05 for `CE_P - CE_Bstar`. The computational plan defines the development-only selection rule. Publish every comparator's result; a win over the selected comparator does not establish superiority over every method or over the source papers' original tasks. If H1 passes but Hprev fails, describe an improvement over ordinary distillation only.
 
-Treat H2 and H3 as secondary hypotheses with their own intervals and a prespecified multiplicity adjustment if making confirmatory claims about both. H2 uses all scheduled eligible decisions, counts malformed or missing explanations as failed coverage, and reports both auditors separately. Efficiency has a dedicated repeated timing protocol. A polished anecdote, a favorable average service outcome, or agreement among judges cannot rescue a failed primary comparison.
+Treat H2, H3, and Hmix as a prespecified secondary family and use Holm adjustment for confirmatory secondary claims. Hmix requires both its response-error target and predictive-loss guard; bootstrap by the 20 original request days. H2 uses all scheduled eligible decisions, counts malformed or missing explanations as failed coverage, and reports both auditors separately. Efficiency has a dedicated repeated timing protocol. A polished anecdote, a favorable average service outcome, or agreement among judges cannot rescue a failed primary comparison. Hmix can fail even if H1 succeeds; retain both data tracks and report that the added historical training examples did not establish the proposed benefit.
 
 ## Evaluation without humans
 
@@ -179,7 +216,7 @@ Produce **four substantial empirical figures**. A schematic does not replace any
 | Figure | Panels and axes | Scientific role |
 | --- | --- | --- |
 | 1. Configuration response fidelity | Action-probability curves versus proficiency/workload; delay CDFs; paired-response-error heatmap across unseen settings; full/ordinary/relational/tree/shuffled-pair contrasts | Tests equation (1) and improvement over prior approaches, including negative and near-zero effects |
-| 2. Consequences for constructive evaluation | Deadline-miss fraction versus profile in each adapter; predicted versus reference profile effects; burst-load sensitivity; public-arrival replay with separate uncertainty bands | Shows whether improved local fidelity matters to civilian scenario analysis |
+| 2. Civilian data and consequences for constructive evaluation | Observed versus generated arrival/category distributions; deadline-miss profile effects in A/B; historical-replay contrasts; `P` versus `P_syn` response error with day-level intervals | Tests Hmix and application value; label observed demand separately from simulated service outcomes |
 | 3. Trace support and audit reliability | Unsupported-claim rate versus coverage; numeric intervention-replay agreement; corruption-detection confusion matrices for both judges; disagreement by evidence condition | Tests equation (2) and the limitations of automated assessment |
 | 4. Efficiency and portability | Episodes/second versus reference error; offline-plus-online cost versus ensemble size; cross-adapter degradation; per-component time and trace overhead | Establishes the useful operating region instead of reporting an isolated speedup |
 
@@ -191,12 +228,12 @@ Do not fabricate expected curves or present schematic numbers as results. Plot f
 
 The introduction should move from the strongest relevant prior approaches to the unresolved configuration-response question, then describe the specific extension and its measured effect. Use explicit attribution: retain the prior control framework, adapt established distillation ideas, and test the added operator-specific representation and trace mechanism.
 
-Include a compact contribution table separating inherited components, changes made here, and supporting experiments. In the methods section, place the cited baseline objective immediately before equation (1) and identify the changed term and representation. In the results section, lead with `D`, `K`, and `BT` comparisons and confidence intervals; follow with the ablation, application consequences, trace evaluation, and cost. Figure captions must name the comparator and whether the improvement target passed. In the abstract and conclusion, report only observed improvements, with their conditions and costs. Reserve claims of a new objective or broad superiority for evidence that actually supports them.
+Include a compact contribution table separating inherited components, changes made here, and supporting experiments. In the methods section, place the cited baseline objective immediately before equation (1) and identify the changed term and representation. In the results section, lead with `D`, `K`, and `BT` comparisons and confidence intervals; follow with the ablations, mixed-data evidence, application consequences, trace evaluation, and cost. Cite the civilian studies when explaining request families and reporting limitations, rather than appending them as an unrelated reference list. Figure captions must name the comparator and whether the improvement target passed, and distinguish observed fields from simulated outcomes. In the abstract and conclusion, report only observed improvements, with their conditions and costs. Reserve claims of a new objective or broad superiority for evidence that actually supports them.
 
 ## Scope, handoff, and completion
 
-The conference-sized deliverable is one application-specific loss formulation, one executable trace mechanism, two lightweight adapters for the same domain, seven core comparison conditions, a small public-arrival replay, and four empirical figures. The added relational and tree comparisons reuse existing teacher data. No full-city simulation, foundation-model pretraining, large reinforcement-learning campaign, or human evaluation is needed.
+The conference-sized deliverable is one application-specific mixed-data loss formulation, one executable trace mechanism, two lightweight adapters for the same domain, seven core comparison conditions plus bounded ablations, mandatory public-arrival training and replay, and four empirical figures. The relational, tree, and source-mixture comparisons share a bounded teacher-label inventory. No full-city simulation, foundation-model pretraining, large reinforcement-learning campaign, or human evaluation is needed.
 
 The next session should follow [the computational plan](computational_plan.md), obtain the provided RunPod connection, run a bounded pilot, and freeze an executable protocol before collecting test results. All substantive computation—including CPU simulation, inference, training, statistical analysis, and plotting—belongs on RunPod. Local work is limited to source editing, documentation, Git, and small static checks.
 
-Keep all project source under `configurable_operator_models/`, commit on `main`, and leave pushing to the user. Store weights, datasets, trajectories, and raw model outputs outside Git, with a persistent evidence archive and hashes. Completion requires honest results, figures with source data, automated claim audits, and a reproducible manuscript package; this initial planning task creates only the two plans and a small artifact-exclusion file.
+Keep all project source under `configurable_operator_models/`, commit on `main`, and leave pushing to the user. Store weights, datasets, trajectories, and raw model outputs outside Git, with a persistent evidence archive and hashes. Completion requires honest results from both data sources, figures with source data, automated claim audits, and a reproducible manuscript package. The planning deliverable consists of these two plans, a small bibliography, and the artifact-exclusion file.
