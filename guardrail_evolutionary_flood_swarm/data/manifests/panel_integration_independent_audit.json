@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "status": "completed_independent_real_panel_audit",
+  "confirmatory": false,
+  "raw_directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z",
+  "analysis_sha256": "c53bb4247a7d6127c50f50e56b46724c2cb070db41b9cc5d67f5454655850200",
+  "manifest_sha256": "8fc91aaf8166bd7a6fa49b831c878452d235237b7de74ddbe8c8dd1d2d6e5713",
+  "result_sha256": "517aaf0d1587d9e98f7219de78a40af53a309503cf8964d830bd9d10fdb0b142",
+  "source_commit": "51ce2e1d2be87f64bf847f26761eb21c3a03f1d4",
+  "source_digest": "94c1a7d624e7514e27898d14007d249479940309aeb7fda6cf1f485f356f52d8",
+  "genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+  "mutation": {
+    "actual_model_requests": 1,
+    "identity_output": true,
+    "changed_fields": [],
+    "input_tokens": 290,
+    "output_tokens": 210,
+    "gpu_seconds": 6.580617799998436,
+    "gpu_energy_joules": 1209.377,
+    "request_body_sha256": "321a8d5d26cf71308eeab924dc0d14e92a2fc0becc0631e639fa76774366c49c"
+  },
+  "ordinary": [
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/healthy",
+      "horizon": 180,
+      "continuation_start": 0,
+      "physical_requests": 81,
+      "input_tokens": 103960,
+      "output_tokens": 11235,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 28,
+      "task_bank_sha256": "f10d30273f89b07e90a49d9c80bf562cc2afe551fe16358898721e59486d5933",
+      "activity": {
+        "charged_credit_seconds": 1440,
+        "credit_supply": 16,
+        "live_agent_seconds": 1440,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 37645.579193177,
+        "end": 37843.429068133,
+        "gpu_seconds": 197.84987495600217,
+        "gpu_energy_joules": 38167.933,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 668
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 15,
+        "joined_evidence_transmissions": 52,
+        "delivered_evidence_messages": 52
+      },
+      "inherited_pending": [],
+      "physical_owned_tickets": 81,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 9.956302445999999,
+      "role": "healthy"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/partition",
+      "horizon": 180,
+      "continuation_start": 0,
+      "physical_requests": 86,
+      "input_tokens": 105771,
+      "output_tokens": 11118,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 28,
+      "task_bank_sha256": "a4259cf73b6c70a5140b97f018214452742f9efb9a6faece839480cf6d96be60",
+      "activity": {
+        "charged_credit_seconds": 1440,
+        "credit_supply": 16,
+        "live_agent_seconds": 1440,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 37843.907347275,
+        "end": 38039.00593809,
+        "gpu_seconds": 195.098590814996,
+        "gpu_energy_joules": 38903.737,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 664
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 13,
+        "joined_evidence_transmissions": 48,
+        "delivered_evidence_messages": 48
+      },
+      "inherited_pending": [],
+      "physical_owned_tickets": 86,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 10.273240747,
+      "role": "partition"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/fault",
+      "horizon": 180,
+      "continuation_start": 0,
+      "physical_requests": 80,
+      "input_tokens": 103226,
+      "output_tokens": 11278,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 28,
+      "task_bank_sha256": "9d9aecdc47939ba65d5737a25430d6d238f248d86cedf3efa1e173f1b70f65ac",
+      "activity": {
+        "charged_credit_seconds": 1440,
+        "credit_supply": 16,
+        "live_agent_seconds": 1349.9,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 38139.7372645,
+        "end": 38337.798178699,
+        "gpu_seconds": 198.06091419899894,
+        "gpu_energy_joules": 39630.541,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 670
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 23,
+        "joined_evidence_transmissions": 54,
+        "delivered_evidence_messages": 52
+      },
+      "inherited_pending": [],
+      "physical_owned_tickets": 80,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 9.931124982999997,
+      "role": "fault"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/mixed",
+      "horizon": 180,
+      "continuation_start": 0,
+      "physical_requests": 81,
+      "input_tokens": 101727,
+      "output_tokens": 10954,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 28,
+      "task_bank_sha256": "83e1d43b8751b66df1c68b92cc989439a8b2c8762f8c942bff03766defe6be12",
+      "activity": {
+        "charged_credit_seconds": 1440,
+        "credit_supply": 16,
+        "live_agent_seconds": 1349.9,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 38338.36384855,
+        "end": 38529.173219103,
+        "gpu_seconds": 190.80937055300456,
+        "gpu_energy_joules": 38084.727,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 683
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 21,
+        "joined_evidence_transmissions": 41,
+        "delivered_evidence_messages": 40
+      },
+      "inherited_pending": [],
+      "physical_owned_tickets": 81,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 10.811271941000001,
+      "role": "mixed"
+    }
+  ],
+  "probes": [
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/partition/probe-0",
+      "horizon": 90.0,
+      "continuation_start": 60.0,
+      "physical_requests": 18,
+      "input_tokens": 25906,
+      "output_tokens": 2718,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 36,
+      "task_bank_sha256": "c8a0748d8b4e4c73cc304fc9738792731c9b578dcca99ca88a40825c0a702f40",
+      "activity": {
+        "charged_credit_seconds": 720.0,
+        "credit_supply": 16,
+        "live_agent_seconds": 720.0,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 38040.616719297,
+        "end": 38089.83184798,
+        "gpu_seconds": 49.2151286829976,
+        "gpu_energy_joules": 9496.757,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 170
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 13,
+        "joined_evidence_transmissions": 24,
+        "delivered_evidence_messages": 23
+      },
+      "inherited_pending": [
+        {
+          "ticket": "partition:r-33",
+          "available_sim_time": 67.79835450999963,
+          "branch_ready_time": 67.8,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-34",
+          "available_sim_time": 66.73552981100511,
+          "branch_ready_time": 66.8,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-35",
+          "available_sim_time": 71.41792201800126,
+          "branch_ready_time": 71.5,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-37",
+          "available_sim_time": 76.23357475700323,
+          "branch_ready_time": 76.3,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-36",
+          "available_sim_time": 73.35834022999916,
+          "branch_ready_time": 73.4,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-31",
+          "available_sim_time": 61.293420640002296,
+          "branch_ready_time": 61.3,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-38",
+          "available_sim_time": 78.37301973900321,
+          "branch_ready_time": 78.4,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-32",
+          "available_sim_time": 61.38840156800143,
+          "branch_ready_time": 61.4,
+          "terminal_only": false
+        }
+      ],
+      "physical_owned_tickets": 18,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 2.531293310999999,
+      "probe_completion": 0.0,
+      "probe_weight": 8,
+      "role": "partition",
+      "cut_id": 0,
+      "parent_snapshot_sha256": "5e1b55149a3781c9dbd0c93f2280a77fc42237520380148b432f76b03f95ad39"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/partition/probe-1",
+      "horizon": 90.0,
+      "continuation_start": 60.0,
+      "physical_requests": 18,
+      "input_tokens": 27753,
+      "output_tokens": 2651,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 36,
+      "task_bank_sha256": "772b0ed9be1897051cf6eb6101846c5e2e29097c0a19023431098cc3dc7c5685",
+      "activity": {
+        "charged_credit_seconds": 720.0,
+        "credit_supply": 16,
+        "live_agent_seconds": 720.0,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 38091.255261819,
+        "end": 38139.213273142,
+        "gpu_seconds": 47.958011322996754,
+        "gpu_energy_joules": 9311.271,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 167
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 13,
+        "joined_evidence_transmissions": 29,
+        "delivered_evidence_messages": 29
+      },
+      "inherited_pending": [
+        {
+          "ticket": "partition:r-33",
+          "available_sim_time": 67.79835450999963,
+          "branch_ready_time": 67.8,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-34",
+          "available_sim_time": 66.73552981100511,
+          "branch_ready_time": 66.8,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-35",
+          "available_sim_time": 71.41792201800126,
+          "branch_ready_time": 71.5,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-37",
+          "available_sim_time": 76.23357475700323,
+          "branch_ready_time": 76.3,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-36",
+          "available_sim_time": 73.35834022999916,
+          "branch_ready_time": 73.4,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-31",
+          "available_sim_time": 61.293420640002296,
+          "branch_ready_time": 61.3,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-38",
+          "available_sim_time": 78.37301973900321,
+          "branch_ready_time": 78.4,
+          "terminal_only": false
+        },
+        {
+          "ticket": "partition:r-32",
+          "available_sim_time": 61.38840156800143,
+          "branch_ready_time": 61.4,
+          "terminal_only": false
+        }
+      ],
+      "physical_owned_tickets": 18,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 2.8376522989999984,
+      "probe_completion": 0.0,
+      "probe_weight": 8,
+      "role": "partition",
+      "cut_id": 1,
+      "parent_snapshot_sha256": "5e1b55149a3781c9dbd0c93f2280a77fc42237520380148b432f76b03f95ad39"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/mixed/probe-0",
+      "horizon": 150.0,
+      "continuation_start": 120.0,
+      "physical_requests": 15,
+      "input_tokens": 22087,
+      "output_tokens": 2331,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 36,
+      "task_bank_sha256": "6b87e5dbeb50bb1f902d4089a92c9f2e340128d9e6154ada3c551370f4044f35",
+      "activity": {
+        "charged_credit_seconds": 1200.0,
+        "credit_supply": 16,
+        "live_agent_seconds": 1139.9,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 38531.594195879,
+        "end": 38576.018042854,
+        "gpu_seconds": 44.423846974998014,
+        "gpu_energy_joules": 8464.664,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 151
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 18,
+        "joined_evidence_transmissions": 30,
+        "delivered_evidence_messages": 30
+      },
+      "inherited_pending": [
+        {
+          "ticket": "mixed:r-57",
+          "available_sim_time": 128.03769247200398,
+          "branch_ready_time": 128.1,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-56",
+          "available_sim_time": 128.1969305310049,
+          "branch_ready_time": 128.2,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-43",
+          "available_sim_time": 93.74294459100201,
+          "branch_ready_time": null,
+          "terminal_only": true
+        },
+        {
+          "ticket": "mixed:r-58",
+          "available_sim_time": 132.7385558390015,
+          "branch_ready_time": 132.8,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-54",
+          "available_sim_time": 123.07432400000107,
+          "branch_ready_time": 123.1,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-60",
+          "available_sim_time": 138.51033356900007,
+          "branch_ready_time": 138.6,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-59",
+          "available_sim_time": 133.38061739499972,
+          "branch_ready_time": 133.4,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-55",
+          "available_sim_time": 122.27527081000153,
+          "branch_ready_time": 122.3,
+          "terminal_only": false
+        }
+      ],
+      "physical_owned_tickets": 15,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 1.9952014019999993,
+      "probe_completion": 0.0,
+      "probe_weight": 8,
+      "role": "mixed",
+      "cut_id": 0,
+      "parent_snapshot_sha256": "25c553dd6d787e6708ba17437a92545ebc0abfc3e6ff4a6536c2bc4b1d9b963f"
+    },
+    {
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426/mixed/probe-1",
+      "horizon": 150.0,
+      "continuation_start": 120.0,
+      "physical_requests": 14,
+      "input_tokens": 21631,
+      "output_tokens": 1987,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "task_weight": 36,
+      "task_bank_sha256": "db60cd6008a8e785cab820d35aad1028ff91a44e5ee74f83b0c6b2b145292274",
+      "activity": {
+        "charged_credit_seconds": 1200.0,
+        "credit_supply": 16,
+        "live_agent_seconds": 1139.9,
+        "role_changes": 0
+      },
+      "telemetry": {
+        "start": 38578.682824355,
+        "end": 38617.713872917,
+        "gpu_seconds": 39.03104856199934,
+        "gpu_energy_joules": 7413.521,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "samples": 135
+      },
+      "service_reconstruction": {
+        "trusted_acquisitions": 19,
+        "joined_evidence_transmissions": 36,
+        "delivered_evidence_messages": 35
+      },
+      "inherited_pending": [
+        {
+          "ticket": "mixed:r-57",
+          "available_sim_time": 128.03769247200398,
+          "branch_ready_time": 128.1,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-56",
+          "available_sim_time": 128.1969305310049,
+          "branch_ready_time": 128.2,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-43",
+          "available_sim_time": 93.74294459100201,
+          "branch_ready_time": null,
+          "terminal_only": true
+        },
+        {
+          "ticket": "mixed:r-58",
+          "available_sim_time": 132.7385558390015,
+          "branch_ready_time": 132.8,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-54",
+          "available_sim_time": 123.07432400000107,
+          "branch_ready_time": 123.1,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-60",
+          "available_sim_time": 138.51033356900007,
+          "branch_ready_time": 138.6,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-59",
+          "available_sim_time": 133.38061739499972,
+          "branch_ready_time": 133.4,
+          "terminal_only": false
+        },
+        {
+          "ticket": "mixed:r-55",
+          "available_sim_time": 122.27527081000153,
+          "branch_ready_time": 122.3,
+          "terminal_only": false
+        }
+      ],
+      "physical_owned_tickets": 14,
+      "completed_task_ids": [],
+      "reported_cpu_seconds": 2.3041434590000023,
+      "probe_completion": 0.0,
+      "probe_weight": 8,
+      "role": "mixed",
+      "cut_id": 1,
+      "parent_snapshot_sha256": "25c553dd6d787e6708ba17437a92545ebc0abfc3e6ff4a6536c2bc4b1d9b963f"
+    }
+  ],
+  "recomputed_descriptors": {
+    "quality": 0.0,
+    "rho": 0.5,
+    "recovery": 0.0,
+    "switch": 0.0,
+    "gpu_seconds": 962.4467860659934
+  },
+  "physical_rollout_costs": {
+    "requests": 393,
+    "input_tokens": 512061,
+    "output_tokens": 54272,
+    "gpu_seconds": 962.4467860659934
+  },
+  "total_model_requests_including_mutation": 394,
+  "total_allocated_gpu_seconds": 969.0274038659918,
+  "total_gpu_energy_joules": 190682.52800000002,
+  "telemetry_windows_nonoverlapping": true,
+  "limitations": [
+    "One charged real mutation was the identical parent; this is adapter integration, not demonstrated useful mutation or search.",
+    "No Search.run/archive update or empirical descriptor edges are established by this direct mutation-plus-evaluator driver.",
+    "Independent gateway scoring reconstructs exact evidence queue joins and recorded delivery events; it does not independently rerun continuous contact physics or packet loss.",
+    "The constant8-credit occupancy of this candidate is independently verified from every ledger state; nonconstant occupancy deliberately fails this auditor until event-time support is extended.",
+    "CPU process-time counters are retained reported measurements; they cannot be independently reconstructed from token/telemetry streams.",
+    "All scores remain zero, and no efficacy or confirmatory claim follows."
+  ]
+}

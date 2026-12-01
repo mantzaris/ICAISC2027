@@ -1,0 +1,174 @@
+{
+  "status": "completed_real_mutation_four_episode_four_fork_integration",
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z",
+  "source_digest": "94c1a7d624e7514e27898d14007d249479940309aeb7fda6cf1f485f356f52d8",
+  "source_commit": "51ce2e1d2be87f64bf847f26761eb21c3a03f1d4",
+  "genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+  "configuration_sha256": "f90c43da18e7a4b6fea53cb09c1db8ace25494b4ae545a2578f21c302bb3c606",
+  "descriptors": {
+    "quality": 0.0,
+    "rho": 0.4999999999999835,
+    "recovery": 0.0,
+    "switch": 0.0,
+    "gpu_seconds": 962.4467860659934
+  },
+  "mutation_costs": {
+    "gpu_seconds": 6.580617799998436,
+    "requests": 1,
+    "input_tokens": 290,
+    "output_tokens": 210
+  },
+  "mutation_telemetry": {
+    "wall_start": 37638.444760259,
+    "wall_end": 37645.025378059,
+    "allocated_gpu_seconds": 6.580617799998436,
+    "allocation_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "gpu_name": "NVIDIA RTX 5000 Ada Generation",
+    "measurement_origins": [
+      "nvml"
+    ],
+    "samples": 23,
+    "peak_vram_bytes": 24564072448,
+    "peak_vram_definition": "sampled maximum device-wide used memory; shorter peaks may be missed",
+    "memory_total_bytes": 34351349760,
+    "memory_samples": 23,
+    "gpu_energy_joules": 1209.377,
+    "energy_method": "nvml_counter_delta",
+    "energy_scope": "selected physical GPU including unrelated workloads; excludes host-system electricity",
+    "energy_wall_interval": [
+      37638.448985478,
+      37645.023647396
+    ],
+    "counter_energy_joules": 1209.377,
+    "counter_wall_interval": [
+      37638.448985478,
+      37645.023647396
+    ],
+    "counter_samples": 23,
+    "counter_reset_detected": false,
+    "power_estimate_joules_observed_intervals": 1064.8811044430026,
+    "power_estimate_covered_seconds": 6.5746619180063135,
+    "power_estimate_complete_sample_span": true,
+    "power_estimate_intervals": [
+      [
+        37638.448985478,
+        37638.704327656
+      ],
+      [
+        37638.704327656,
+        37639.023563329
+      ],
+      [
+        37639.023563329,
+        37639.345077446
+      ],
+      [
+        37639.345077446,
+        37639.666252152
+      ],
+      [
+        37639.666252152,
+        37639.992504331
+      ],
+      [
+        37639.992504331,
+        37640.311174154
+      ],
+      [
+        37640.311174154,
+        37640.632210461
+      ],
+      [
+        37640.632210461,
+        37640.933263812
+      ],
+      [
+        37640.933263812,
+        37641.207421112
+      ],
+      [
+        37641.207421112,
+        37641.48189379
+      ],
+      [
+        37641.48189379,
+        37641.803112884
+      ],
+      [
+        37641.803112884,
+        37642.06297109
+      ],
+      [
+        37642.06297109,
+        37642.340393507
+      ],
+      [
+        37642.340393507,
+        37642.661335901
+      ],
+      [
+        37642.661335901,
+        37642.982667765
+      ],
+      [
+        37642.982667765,
+        37643.304111336
+      ],
+      [
+        37643.304111336,
+        37643.625401965
+      ],
+      [
+        37643.625401965,
+        37643.950967216
+      ],
+      [
+        37643.950967216,
+        37644.272420284
+      ],
+      [
+        37644.272420284,
+        37644.593839904
+      ],
+      [
+        37644.593839904,
+        37644.915749171
+      ],
+      [
+        37644.915749171,
+        37645.023647396
+      ]
+    ],
+    "sampled_wall_seconds": 6.5746619180063135,
+    "measurement_error_samples": 0,
+    "callback_error_samples": 0,
+    "requested_sampling_interval_seconds": 0.25,
+    "raw_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/mutation_telemetry.jsonl",
+    "startup_error": null
+  },
+  "evaluations": [
+    {
+      "job_key": "f08592a1f426ad03fa85abc7c18643c8d8017f5fa5050d19579dd6ef452c7257",
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/panel_integration/20261201T104807085576Z/evaluation/candidate-0-f08592a1f426",
+      "costs": {
+        "gpu_seconds": 962.4467860659934,
+        "requests": 393,
+        "input_tokens": 512061,
+        "output_tokens": 54272,
+        "cpu_seconds": 50.640230587999994,
+        "wall_seconds": 962.6479061710124
+      },
+      "evaluation_sha256": "b22e14bce66bafa55c3983e4b87a5047838bd4da065f84e25ce5d006da0d5b36"
+    }
+  ],
+  "confirmatory": false,
+  "archive_edges_frozen": false,
+  "limitations": [
+    "CPU reference dynamics only.",
+    "Single candidate is integration evidence, not a descriptor pilot, efficacy comparison, or adequate search.",
+    "No archive bins fabricated; raw descriptors retained until independent pilot determines empirical edges."
+  ],
+  "result_sha256": "517aaf0d1587d9e98f7219de78a40af53a309503cf8964d830bd9d10fdb0b142",
+  "manifest_sha256": "8fc91aaf8166bd7a6fa49b831c878452d235237b7de74ddbe8c8dd1d2d6e5713"
+}

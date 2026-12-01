@@ -4,13 +4,20 @@ import argparse
 from datetime import datetime,timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
 import time
 
 PROJECT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(PROJECT/'src'))
+SOURCE_ROOT=Path(os.environ.get('GPRME_FROZEN_SOURCE',str(PROJECT/'src'))).resolve()
+if 'GPRME_FROZEN_SOURCE' in os.environ:
+    capture=json.loads((SOURCE_ROOT/'capture.json').read_text())
+    actual={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((SOURCE_ROOT/'gprme').glob('*.py'))}
+    if capture['status']!='verified_immutable_source' or actual!=capture['sha256']:
+        raise RuntimeError('process gate requires an intact verified immutable source bundle')
+sys.path.insert(0,str(SOURCE_ROOT))
 from gprme.engine import Engine
 from gprme.evidence import DurableRecords
 from gprme.inference_journal import CompletionJournal,JournaledBackend
@@ -106,7 +113,7 @@ def main(argv=None):
     shutil.copy2(declaration,args.output/'gate.json')
     manifest={'schema':1,'status':'running','mode':args.mode,'confirmatory':False,
         'started_utc':datetime.now(timezone.utc).isoformat(),'world':world,'genome_sha256':digest(genome),
-        'source_sha256':source_hashes(),'gate_sha256':hashlib.sha256(declaration.read_bytes()).hexdigest(),
+        'source_sha256':source_hashes(),'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'immutable_source_bundle':str(SOURCE_ROOT) if 'GPRME_FROZEN_SOURCE' in os.environ else None,'gate_sha256':hashlib.sha256(declaration.read_bytes()).hexdigest(),
         'cost_scope':'measured run windows include worker startup/IPC/drain; exclude prior environment and parent tokenizer setup'}
     write(args.output/'manifest.json',manifest)
     write(args.output/'genome.json',genome)

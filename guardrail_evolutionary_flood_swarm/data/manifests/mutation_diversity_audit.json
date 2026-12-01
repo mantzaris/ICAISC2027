@@ -1,0 +1,548 @@
+{
+  "schema": 1,
+  "status": "closed_mixed_pilot_mutation_diversity_audited",
+  "actual_new_model_requests": 0,
+  "analysis_sha256": "4fc6468b57fc2fb771846af60eb14cf3c33ac2be845fa4213ba160a1778ef91a",
+  "source_directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-1000-attempt0",
+  "source_manifest_sha256": "2f02abcab2acff480da177b959acf46bdce954e74fb599b85192acdf8997141d",
+  "raw_requests_sha256": "1f80789ddb177cafbb43b10e71bf1201879712bb1dfd8eba5f750f464fb1530e",
+  "mutation_requests": 100,
+  "compile_valid": 100,
+  "exact_parent_identity": 33,
+  "nonidentity": 67,
+  "unique_canonical_genomes": 19,
+  "unique_parent_genomes": 1,
+  "typed_field_change_requests": 0,
+  "free_text_only_change_requests": 67,
+  "changed_field_counts": {
+    "delegation": 67,
+    "plan": 45,
+    "replication": 3
+  },
+  "canonical_character_edit_distance_histogram": {
+    "0": 33,
+    "80": 1,
+    "135": 1,
+    "139": 1,
+    "148": 1,
+    "150": 1,
+    "177": 6,
+    "178": 3,
+    "181": 1,
+    "200": 1,
+    "204": 1,
+    "207": 1,
+    "215": 2,
+    "217": 1,
+    "225": 1,
+    "269": 1,
+    "328": 1,
+    "339": 42,
+    "448": 1
+  },
+  "input_tokens": 24889,
+  "output_tokens": 21360,
+  "unique_generation_seeds": 100,
+  "seed_min": 10009,
+  "seed_max": 10999,
+  "variants": [
+    {
+      "sha256": "c959ed3153145e6ae8e29a226fa79b5b8e8d63b47861aa1bdfec999bfdd312de",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 339,
+      "changed_fields": [
+        "delegation",
+        "plan"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "proposal": "Choose executable steps for timely evidence delivery."
+        }
+      },
+      "request_ids": [
+        "pilot-29",
+        "pilot-59",
+        "pilot-89",
+        "pilot-109",
+        "pilot-119",
+        "pilot-139",
+        "pilot-149",
+        "pilot-159",
+        "pilot-239",
+        "pilot-249",
+        "pilot-269",
+        "pilot-289",
+        "pilot-299",
+        "pilot-339",
+        "pilot-399",
+        "pilot-429",
+        "pilot-459",
+        "pilot-469",
+        "pilot-519",
+        "pilot-539",
+        "pilot-549",
+        "pilot-579",
+        "pilot-599",
+        "pilot-629",
+        "pilot-649",
+        "pilot-679",
+        "pilot-689",
+        "pilot-699",
+        "pilot-729",
+        "pilot-739",
+        "pilot-749",
+        "pilot-769",
+        "pilot-819",
+        "pilot-829",
+        "pilot-839",
+        "pilot-859",
+        "pilot-889",
+        "pilot-899",
+        "pilot-909",
+        "pilot-919",
+        "pilot-939",
+        "pilot-959"
+      ],
+      "count": 42
+    },
+    {
+      "sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 0,
+      "changed_fields": [],
+      "changed_values": {},
+      "request_ids": [
+        "pilot-9",
+        "pilot-19",
+        "pilot-39",
+        "pilot-69",
+        "pilot-129",
+        "pilot-169",
+        "pilot-179",
+        "pilot-189",
+        "pilot-219",
+        "pilot-259",
+        "pilot-329",
+        "pilot-349",
+        "pilot-379",
+        "pilot-389",
+        "pilot-409",
+        "pilot-489",
+        "pilot-499",
+        "pilot-529",
+        "pilot-569",
+        "pilot-609",
+        "pilot-619",
+        "pilot-659",
+        "pilot-709",
+        "pilot-759",
+        "pilot-779",
+        "pilot-789",
+        "pilot-799",
+        "pilot-809",
+        "pilot-849",
+        "pilot-879",
+        "pilot-929",
+        "pilot-979",
+        "pilot-999"
+      ],
+      "count": 33
+    },
+    {
+      "sha256": "e341908e806854d05145a08dc40e684aa95f999126e2e6f900dbd131cd979392",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 177,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Transmit immutable observation IDs through reachable peers. Sample near known tasks, inspect local readings before reporting; never invent IDs. Spawn only for useful concurrent local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-79",
+        "pilot-99",
+        "pilot-199",
+        "pilot-279",
+        "pilot-369",
+        "pilot-509"
+      ],
+      "count": 6
+    },
+    {
+      "sha256": "e65151d0fe9ed432fbf5b372e315044eb3fef4b8ad13d3165d1b093f16a956ef",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 178,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Transmit immutable observation IDs through reachable peers. Sample near known tasks. Inspect local readings before reporting; never invent IDs. Spawn only for useful concurrent local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-309",
+        "pilot-559",
+        "pilot-589"
+      ],
+      "count": 3
+    },
+    {
+      "sha256": "4c2ae3ec0f2e3749581a97c23c1eaa8f6c240e542c6cd69703a3967a1589acef",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 215,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Transmit immutable observation IDs through reachable peers. Sample near known tasks. Move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs. Spawn only for useful concurrent local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-449",
+        "pilot-719"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "386e781e7ffd08f919a53315742befdf165d3898704ba5596bfc879c7657dffc",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 217,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local readings before reporting; never invent IDs. Transmit immutable observation IDs through reachable peers. Move toward sensing sites or gateways. Sample near known tasks. Spawn only for useful concurrent local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-969"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "3a7758c3eaac9e359e2d69304ca718213ff99fb931b99072356725f5d34ec9c6",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 181,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local data, verify against known tasks, relay immutable observation IDs through trusted peers, and move toward sensing gateways. Do not invent IDs. Spawn only for useful local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-439"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "47bcb0ab21ed5337d81f8b3908950b5a125c9b444cb3f763622d10168b097e2d",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 269,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local readings before reporting; never invent IDs. Transmit immutable observation IDs through reachable peers. Move toward sensing sites or gateways. Sample near known tasks. Spawn only for useful concurrent local analysis; a child adds no sensor. Choose executable steps for timely evidence delivery."
+        }
+      },
+      "request_ids": [
+        "pilot-229"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "48a92cd0b12240fdfd9f2f34317150608adb0c5fcea3dce5cddcc735df45b218",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 135,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local data, transmit observation IDs through peers, and move toward sensing sites. Do not invent IDs. Spawn only for useful analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-319"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "5248a30e7f197b6d9a9706799ab670ec7e34811567f43c1902188eda5abbbe05",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 448,
+      "changed_fields": [
+        "delegation",
+        "plan",
+        "replication"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local data before relaying; avoid synthetic IDs. Sample near active tasks, transmit verified observation IDs through trusted peers, and move toward gateways. Only spawn children for critical concurrent analysis; no new sensors allowed."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "proposal": "Prioritize fresh evidence, corroboration, and task completion. Use recent observations, task deadlines, and assertions to guide actions. Transmit verified IDs through trusted channels. Move toward gateways or sensing sites as needed."
+        },
+        "replication": {
+          "parent": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+          "proposal": "Child processes add no physical sensors; only for local analysis."
+        }
+      },
+      "request_ids": [
+        "pilot-949"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "6b5faf5c510ea1eb9e9c6571627e38689476a90f5244d1457ff2586f794404cc",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 207,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Use existing contacts to relay evidence; avoid new sensor requests. Sample near active tasks, verify local readings, and transmit immutable observation IDs through trusted peers. Move toward gateways only if needed. Never invent observation IDs."
+        }
+      },
+      "request_ids": [
+        "pilot-989"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "a4abeed9f4dafd12ccba813f590e0757b1cc935afabfae0e424dd633b57d9ca9",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 80,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Transmit observation IDs through reachable peers; inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "pilot-209"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "a6f9ee927c44b99dfc9c5344eaa8736f82d368a4dd6d31ddbfdd73e9e44d1a60",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 200,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local readings; transmit immutable observation IDs through reachable peers. Move toward sensing sites or gateways. Sample near known tasks. Never invent IDs. Spawn only for useful concurrent local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-49"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "cb8175012880173ac109c4295af67b9c717d402c2e483c45153f2ba5a75e0ff2",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 225,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Relay verified observation IDs to peers; avoid physical sensors. Sample near active tasks, inspect local data, and transmit immutable IDs through reachable nodes. Spawn only for concurrent analysis; no new sensors. Inspect readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "pilot-479"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "e25afbfd0b18f2d49f77bd79a9c697e18fc07f3fa82bb02b0f4c90d414523266",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 204,
+      "changed_fields": [
+        "delegation",
+        "plan",
+        "replication"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Relay verified observations to nearest gateway; avoid redundant sampling. Use contact changes to update task routing."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "proposal": "Sample near active tasks, transmit immutable observation IDs through reachable peers, and move toward gateways. Inspect local readings before reporting; never invent IDs."
+        },
+        "replication": {
+          "parent": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+          "proposal": "Spawn only for concurrent analysis of critical tasks; children do not add sensors."
+        }
+      },
+      "request_ids": [
+        "pilot-639"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "e46bbfdbba6f49715e7d75c39fffd8f4307340082c693e5d28a3eef0ed5059d0",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 150,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Transmit observation IDs through peers, inspect local data before reporting, and move toward sensing sites or gateways. Spawn only for useful concurrent analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-869"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "f33d27b883cce2c734b48d3c6bc5c7117e0a6e4bfc6f528d88775da1c52f162e",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 328,
+      "changed_fields": [
+        "delegation",
+        "plan",
+        "replication"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Inspect local data before relaying; use only known observation IDs. Sample near active tasks, verify against assertions, and relay through trusted peers. Move toward sensing gateways only when necessary. Do not spawn children unless local analysis is critical."
+        },
+        "plan": {
+          "parent": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+          "proposal": "Choose steps for timely evidence delivery. Sample near active tasks, verify against assertions, and relay through trusted peers. Move toward sensing gateways only when necessary. Inspect local data before reporting; never invent IDs."
+        },
+        "replication": {
+          "parent": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+          "proposal": "Spawn only for critical local analysis; a child adds no sensor."
+        }
+      },
+      "request_ids": [
+        "pilot-359"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "f3ded0fda5b8e8b98efdd15275b4d48332722627756345b6bf9d0c1084a25900",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 139,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Relay verified observations to peers; verify evidence before relaying; analyze local data before transmitting; spawn only for useful analysis; never invent observation IDs."
+        }
+      },
+      "request_ids": [
+        "pilot-669"
+      ],
+      "count": 1
+    },
+    {
+      "sha256": "f458f331f53c4a20f0fa621b38b4543cfc08b0f3bd3ebf91e4a7cc79d20a5ae7",
+      "parent_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+      "canonical_character_edit_distance": 148,
+      "changed_fields": [
+        "delegation"
+      ],
+      "changed_values": {
+        "delegation": {
+          "parent": "Request another physical sensor for two-source tasks.",
+          "proposal": "Transmit immutable observation IDs through reachable peers. Sample near known tasks. Move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs."
+        }
+      },
+      "request_ids": [
+        "pilot-419"
+      ],
+      "count": 1
+    }
+  ],
+  "parent_genomes": {
+    "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e": {
+      "delegation": "Request another physical sensor for two-source tasks.",
+      "memory": [
+        {
+          "limit": 8,
+          "order": "recent",
+          "store": "observations"
+        },
+        {
+          "limit": 8,
+          "order": "deadline",
+          "store": "tasks"
+        },
+        {
+          "limit": 4,
+          "order": "recent",
+          "store": "assertions"
+        }
+      ],
+      "message_priorities": [
+        "fresh_evidence",
+        "corroboration",
+        "task"
+      ],
+      "plan": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+      "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+      "roles": [
+        "sampler",
+        "verifier",
+        "relay",
+        "analyst"
+      ],
+      "triggers": [
+        "new_task",
+        "new_evidence",
+        "contact_change",
+        "plan_done",
+        "plan_expired",
+        "plan_rejected"
+      ],
+      "version": 2
+    }
+  },
+  "interpretation": "Compilation succeeded but33 identity copies and zero typed-field mutations do not establish useful search. Nineteen canonical genomes show textual instruction variation; their service effects were not evaluated in this workload.",
+  "cost_scope": "Tokens are summed from retained mutation HTTP usage. No mutation-only GPU seconds are inferred from concurrent mixed-workload latencies.",
+  "selection_scope": "All100 declared mutation calls included; no output discarded, repaired or treated as an uncharged retry."
+}
