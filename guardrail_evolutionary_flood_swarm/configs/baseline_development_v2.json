@@ -1,0 +1,258 @@
+{
+  "status": "prospective_common_bank_tuning_before_final_selection",
+  "purpose": "Final conventional parameter tuning on the common48-world training bank; no validation outcomes inspected",
+  "created_utc": "2026-12-01",
+  "worlds": [
+    {
+      "seed": 2300,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2301,
+      "regime": "partition"
+    },
+    {
+      "seed": 2302,
+      "regime": "host"
+    },
+    {
+      "seed": 2303,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2304,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2305,
+      "regime": "partition"
+    },
+    {
+      "seed": 2306,
+      "regime": "host"
+    },
+    {
+      "seed": 2307,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2308,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2309,
+      "regime": "partition"
+    },
+    {
+      "seed": 2310,
+      "regime": "host"
+    },
+    {
+      "seed": 2311,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2312,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2313,
+      "regime": "partition"
+    },
+    {
+      "seed": 2314,
+      "regime": "host"
+    },
+    {
+      "seed": 2315,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2316,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2317,
+      "regime": "partition"
+    },
+    {
+      "seed": 2318,
+      "regime": "host"
+    },
+    {
+      "seed": 2319,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2320,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2321,
+      "regime": "partition"
+    },
+    {
+      "seed": 2322,
+      "regime": "host"
+    },
+    {
+      "seed": 2323,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2324,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2325,
+      "regime": "partition"
+    },
+    {
+      "seed": 2326,
+      "regime": "host"
+    },
+    {
+      "seed": 2327,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2328,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2329,
+      "regime": "partition"
+    },
+    {
+      "seed": 2330,
+      "regime": "host"
+    },
+    {
+      "seed": 2331,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2332,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2333,
+      "regime": "partition"
+    },
+    {
+      "seed": 2334,
+      "regime": "host"
+    },
+    {
+      "seed": 2335,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2336,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2337,
+      "regime": "partition"
+    },
+    {
+      "seed": 2338,
+      "regime": "host"
+    },
+    {
+      "seed": 2339,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2340,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2341,
+      "regime": "partition"
+    },
+    {
+      "seed": 2342,
+      "regime": "host"
+    },
+    {
+      "seed": 2343,
+      "regime": "mixed"
+    },
+    {
+      "seed": 2344,
+      "regime": "healthy"
+    },
+    {
+      "seed": 2345,
+      "regime": "partition"
+    },
+    {
+      "seed": 2346,
+      "regime": "host"
+    },
+    {
+      "seed": 2347,
+      "regime": "mixed"
+    }
+  ],
+  "selection_world_seeds": [
+    2200,
+    2201,
+    2202,
+    2203,
+    2204,
+    2205,
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211
+  ],
+  "bodies": 8,
+  "horizon": 180,
+  "configurations": [
+    {
+      "allocation": "distance_priority",
+      "priority_power": 1.0,
+      "assignment_spread": 0.0
+    },
+    {
+      "allocation": "distance_priority",
+      "priority_power": 0.0,
+      "assignment_spread": 0.0
+    },
+    {
+      "allocation": "distance_priority",
+      "priority_power": 2.0,
+      "assignment_spread": 0.0
+    },
+    {
+      "allocation": "deadline",
+      "priority_power": 1.0,
+      "assignment_spread": 0.0
+    },
+    {
+      "allocation": "slack",
+      "priority_power": 1.0,
+      "assignment_spread": 0.0
+    },
+    {
+      "allocation": "distance_priority",
+      "priority_power": 1.0,
+      "assignment_spread": 10.0
+    }
+  ],
+  "selection": "Highest mean priority-weighted valid completion, then lower mean CPU process seconds, then canonical config hash",
+  "runtime_information": "Common private actor context and pilot genome, same enforcer and primitives; no completion oracle",
+  "costs": "All288episode attempts, worker initialization, processCPU and wallseconds, compressed rawbytes; zeroLLM calls",
+  "failure_rule": "Retain all outcomes. No automatic retries. Source-capture failures occur beforeexperiment and remain archived.",
+  "revision": 2,
+  "genome": "configs/mappo_genome_v3.json",
+  "shared_prompt_projection": true,
+  "evidence_compression": "independent_gzip_members_v1",
+  "source_capture": "verified byte copy, syntax compilation and before/after source hash equality",
+  "physics_contract": "configs/common_drive_stop_v2.json",
+  "bank_manifest": "configs/development_banks.json"
+}
