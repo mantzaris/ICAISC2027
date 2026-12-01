@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "namespace": "PRIVATE_PLAN_V3_SCHEMA_ISOLATION",
+  "status": "prospectively_declared_before_execution",
+  "maximum_model_requests": 10,
+  "no_engine_execution": true,
+  "source_requests": [
+    {
+      "seed": 100,
+      "request_id": "r-22",
+      "episode": "work/private_plan_v3/qualification-seed100-attempt0",
+      "raw_records_sha256": "dc4522615b281b02fcb51345e2fcb93c560bf21ced1e95b8d3eb60742e63f344",
+      "request_body_sha256": "f7b316b465fce89189257ede91af2d8999be3029b4b68bf3c9551ae097a1af6a"
+    },
+    {
+      "seed": 2001,
+      "request_id": "r-36",
+      "episode": "work/private_plan_v3/qualification-seed2001-attempt0",
+      "raw_records_sha256": "e01fbcc06d316cb896780c50900535ba6e151303c132f813bc739b5228916f4d",
+      "request_body_sha256": "82770b91cc2f3755fa7730df9f91b946ed3519956e9c0a2ed00e3cbc2164963e"
+    }
+  ],
+  "fixed": {
+    "endpoint": "http://127.0.0.1:8000",
+    "precision": "bfloat16",
+    "server_concurrency": 2,
+    "context_tokens": 4096,
+    "max_output_tokens": 192,
+    "source_prompt_seed_sampling_unchanged": true
+  },
+  "groups": [
+    {
+      "name": "exact_sequential",
+      "parallel": false,
+      "change": "none"
+    },
+    {
+      "name": "unique_schema_name_sequential",
+      "parallel": false,
+      "change": "response_format.json_schema.name only"
+    },
+    {
+      "name": "exact_pair_concurrent",
+      "parallel": true,
+      "change": "none"
+    },
+    {
+      "name": "unique_schema_name_concurrent",
+      "parallel": true,
+      "change": "response_format.json_schema.name only"
+    },
+    {
+      "name": "structured_outputs_json_sequential",
+      "parallel": false,
+      "change": "same schema via installed structured_outputs.json instead of response_format"
+    }
+  ],
+  "validation": [
+    "exact emitted HTTP body and raw response retained",
+    "independent request-contract validation",
+    "JSONschema validity against exact emitted schema",
+    "UUID-selected enclosing GPU time and energy",
+    "fsynced dispatch before every HTTP request",
+    "all accepted work drains; transport error stops subsequent groups; no retry"
+  ],
+  "interpretation": "Repeated seeded generation is a serving diagnostic, not additional policy-performance episodes. No positive service claim and no discarded poor output. Cache and schema-name hypotheses are tentative until measured."
+}
