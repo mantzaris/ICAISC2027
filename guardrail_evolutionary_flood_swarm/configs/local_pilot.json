@@ -1,0 +1,20 @@
+{
+  "status": "development_only_prospective",
+  "namespace": "LOCAL_SERVING_PILOT_V2",
+  "requests": 1000,
+  "mixture_per_ten": ["runtime", "runtime", "runtime", "runtime", "runtime", "runtime", "runtime", "runtime", "reflection", "mutation"],
+  "concurrent_http_requests": 2,
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bfloat16",
+  "context_tokens": 4096,
+  "runtime_output_tokens": 192,
+  "reflection_output_tokens": 192,
+  "mutation_output_tokens": 1024,
+  "representative_episodes": [{"bodies": 8, "regime": "healthy", "seed": 100}, {"bodies": 16, "regime": "mixed", "seed": 101}, {"bodies": 24, "regime": "mixed", "seed": 102}],
+  "context_source": "deterministic cycling through retained actual private actor projections from preceding development episode",
+  "reflection_scope": "serving workload with reference validation only; does not establish implemented behavioral reflection or commitments",
+  "concurrent_physics": "repeated CPU-reference conventional development worlds, independent of inference prompts; full live-model episodes measured separately",
+  "forecast_rule": "no substitution of mixed aggregate throughput for unmeasured search/probe/training/fidelity rows",
+  "confirmatory": false
+}

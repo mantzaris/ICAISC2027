@@ -4,6 +4,7 @@ This is NOT the planned VMAS/Gazebo fidelity implementation.
 """
 from dataclasses import dataclass, field
 import math
+import heapq
 import random
 from .schema import Task, digest
 
@@ -23,6 +24,9 @@ class Body:
     alive: bool = True
     target: tuple | None = None
     last_sample: float = -1.0
+    # Private low-level navigation state; every controller uses the same service.
+    route: list = field(default_factory=list, repr=False)
+    navigation_target: tuple | None = field(default=None, repr=False)
 
 
 @dataclass
@@ -48,22 +52,85 @@ class World:
                 not any(a-radius <= x <= c+radius and b-radius <= y <= d+radius
                         for a,b,c,d in self.obstacles))
 
+    @staticmethod
+    def _segment_hits_rect(start, end, rect):
+        low, high = 0., 1.
+        for origin, destination, lo, hi in zip(start, end, rect[:2], rect[2:]):
+            delta = destination-origin
+            if abs(delta) < 1e-12:
+                if not lo <= origin <= hi:
+                    return False
+            else:
+                u, v = sorted(((lo-origin)/delta, (hi-origin)/delta))
+                low, high = max(low, u), min(high, v)
+        return low <= high
+
     def line_of_sight(self, a, b):
-        # Conservative exact slab intersection against rectangular obstacles.
-        dx, dy = b[0]-a[0], b[1]-a[1]
-        for x0,y0,x1,y1 in self.obstacles:
-            low, high = 0., 1.
-            for origin, delta, lo, hi in [(a[0],dx,x0,x1),(a[1],dy,y0,y1)]:
-                if abs(delta) < 1e-12:
-                    if not lo <= origin <= hi:
-                        low, high = 1., 0.
-                        break
-                else:
-                    u,v = sorted(((lo-origin)/delta,(hi-origin)/delta))
-                    low,high = max(low,u),min(high,v)
-            if low <= high:
-                return False
-        return True
+        return not any(self._segment_hits_rect(a, b, rect) for rect in self.obstacles)
+
+    def traversable_segment(self, a, b, radius=.25):
+        """Swept circular footprint, conservatively using inflated rectangles."""
+        return (self.free(*a, radius=radius) and self.free(*b, radius=radius)
+                and not any(self._segment_hits_rect(a, b,
+                    (x0-radius, y0-radius, x1+radius, y1+radius))
+                    for x0, y0, x1, y1 in self.obstacles))
+
+    def route_to(self, start, goal):
+        """Deterministic shortest visibility-graph path on the common static map.
+
+        Only public geometry is used; no tasks, hidden field or peer memory.
+        Returns waypoints excluding start, or None for an inaccessible endpoint.
+        Dynamic hosts use local braking below, not privileged global replanning.
+        """
+        start, goal = tuple(start), tuple(goal)
+        if not self.free(*start) or not self.free(*goal):
+            return None
+        if self.traversable_segment(start, goal):
+            return [goal]
+        clearance = .30  # 0.25 m body radius plus 0.05 m corner clearance.
+        corners = set()
+        for x0, y0, x1, y1 in self.obstacles:
+            for x in (x0-clearance, x1+clearance):
+                for y in (y0-clearance, y1+clearance):
+                    if self.free(x, y):
+                        corners.add((x, y))
+        nodes = [start, goal] + sorted(corners - {start, goal})
+        distances, previous = {0: 0.}, {}
+        queue = [(0., 0)]
+        while queue:
+            distance, i = heapq.heappop(queue)
+            if distance > distances[i] + 1e-12:
+                continue
+            if i == 1:
+                path = [goal]
+                while previous[i] != 0:
+                    i = previous[i]
+                    path.append(nodes[i])
+                return list(reversed(path))
+            for j, point in enumerate(nodes):
+                if i == j or not self.traversable_segment(nodes[i], point):
+                    continue
+                candidate = distance + math.dist(nodes[i], point)
+                if candidate < distances.get(j, math.inf) - 1e-12:
+                    distances[j], previous[j] = candidate, i
+                    heapq.heappush(queue, (candidate, j))
+        return None
+
+    @staticmethod
+    def _point_segment_distance(point, start, end):
+        dx, dy = end[0]-start[0], end[1]-start[1]
+        norm = dx*dx+dy*dy
+        t = 0. if norm == 0 else max(0., min(1.,
+            ((point[0]-start[0])*dx+(point[1]-start[1])*dy)/norm))
+        return math.hypot(point[0]-start[0]-t*dx, point[1]-start[1]-t*dy)
+
+    def _safe_speed(self, speed, distance):
+        # Reserve both this tick's trapezoidal travel and subsequent braking.
+        # A changed target can be inside the current stopping distance; bounded
+        # deceleration takes precedence there, and the body physically coasts.
+        acceleration = .25
+        radicand = (acceleration*self.dt/2)**2 + 2*acceleration*max(0., distance) - acceleration*self.dt*speed
+        return max(0., math.sqrt(max(0., radicand))-acceleration*self.dt/2)
 
     def linked(self, a, b, now):
         if math.dist(a,b) > 12 or not self.line_of_sight(a,b):
@@ -75,33 +142,82 @@ class World:
         return True
 
     def physics(self):
+        """Integrate bounded drive/braking, with explicit exceptional shielding.
+
+        Static waypoints use stop/turn/go tracking, avoiding corner cutting.
+        Clearing a target or depleting energy applies passive braking; velocity
+        never disappears merely because no command is present. Sudden physical
+        obstructions may require a safety projection, logged distinctly from
+        ordinary acceleration-bounded motion. This is still a CPU reference,
+        not an independent-engine or contact-dynamics validation.
+        """
+        if not math.isfinite(self.dt) or self.dt <= 0:
+            raise ValueError('physics dt must be finite and positive')
         events = []
-        # Stable host-ID order is a common actuator/collision tie rule.
-        for body in sorted(self.bodies,key=lambda b:b.id):
+        for body in sorted(self.bodies, key=lambda b: b.id):
             if not body.alive:
                 continue
-            body.energy = max(0.,body.energy-.05*self.dt)
-            if body.target is None or body.energy <= 0:
-                body.speed=max(0.,body.speed-.25*self.dt)
-                continue
-            dx,dy=body.target[0]-body.x,body.target[1]-body.y
-            distance=math.hypot(dx,dy)
-            desired=math.atan2(dy,dx)
-            delta=(desired-body.heading+math.pi)%(2*math.pi)-math.pi
-            body.heading+=max(-self.dt,min(self.dt,delta))
-            desired_speed=min(.5,distance/self.dt)*max(0.,math.cos(delta))
-            body.speed+=max(-.25*self.dt,min(.25*self.dt,desired_speed-body.speed))
-            nx=body.x+body.speed*self.dt*math.cos(body.heading)
-            ny=body.y+body.speed*self.dt*math.sin(body.heading)
-            collision=not self.free(nx,ny) or any(other.id!=body.id and other.alive and math.dist((nx,ny),(other.x,other.y))<.5-1e-9 for other in self.bodies)
-            if collision:
-                body.speed=0.
-                events.append({'kind':'collision_prevented','host':body.id})
+            body.energy = max(0., body.energy-.05*self.dt)
+            if body.target != body.navigation_target:
+                body.navigation_target = body.target
+                body.route = [] if body.target is None else self.route_to((body.x, body.y), body.target)
+                if body.route is None:
+                    events.append({'kind': 'navigation_unreachable', 'host': body.id,
+                                   'target': body.target})
+                    body.target = body.navigation_target = None
+                    body.route = []
+            desired_speed = 0.
+            if body.route and body.energy > 0:
+                waypoint = body.route[0]
+                distance = math.dist((body.x, body.y), waypoint)
+                if distance <= .011 and body.speed <= .025 + 1e-12:
+                    body.route.pop(0)
+                    if not body.route:
+                        body.target = body.navigation_target = None
+                    # Finish braking before the next corner's turn.
+                else:
+                    desired = math.atan2(waypoint[1]-body.y, waypoint[0]-body.x)
+                    delta = (desired-body.heading+math.pi) % (2*math.pi)-math.pi
+                    if abs(delta) > .01:
+                        if body.speed <= 1e-12:
+                            body.heading += max(-self.dt, min(self.dt, delta))
+                    else:
+                        # Track small angular residuals while driving; holding a
+                        # 0.01 rad error over a long edge can cut into a corner.
+                        body.heading += max(-self.dt, min(self.dt, delta))
+                        desired_speed = min(.5, self._safe_speed(body.speed, distance-.01))
+            # Nearby physical disks are visible to the common collision sensor.
+            # Brake for disks intersecting the forward swept corridor. A contact
+            # deadlock is possible; this is not a globally informed MAPF solver.
+            ux, uy = math.cos(body.heading), math.sin(body.heading)
+            for other in self.bodies:
+                if other.id == body.id or not other.alive:
+                    continue
+                dx, dy = other.x-body.x, other.y-body.y
+                forward, lateral = dx*ux+dy*uy, abs(dx*uy-dy*ux)
+                if forward > 0 and lateral < .5:
+                    clearance = forward-math.sqrt(.25-lateral*lateral)-.02
+                    desired_speed = min(desired_speed, self._safe_speed(body.speed, clearance))
+            old_speed = body.speed
+            body.speed = max(0., min(.5, old_speed + max(-.25*self.dt,
+                              min(.25*self.dt, desired_speed-old_speed))))
+            distance = (old_speed+body.speed)*self.dt/2
+            if body.speed == 0 and old_speed < .25*self.dt:
+                distance = old_speed*old_speed/(2*.25)
+            start = (body.x, body.y)
+            end = (body.x+distance*ux, body.y+distance*uy)
+            collision = (not self.traversable_segment(start, end) or any(
+                other.id != body.id and other.alive and
+                self._point_segment_distance((other.x, other.y), start, end) < .5-1e-9
+                for other in self.bodies))
+            if collision and distance > 0:
+                body.speed = 0.
+                events.append({'kind': 'collision_prevented', 'host': body.id,
+                               'safety_projection': True, 'speed_before': old_speed,
+                               'implied_deceleration': old_speed/self.dt})
             else:
-                body.energy=max(0.,body.energy-.2*math.dist((nx,ny),(body.x,body.y)))
-                body.x,body.y=nx,ny
-            if distance<.2:
-                body.target=None
+                body.energy = max(0., body.energy-.2*distance)
+                body.x, body.y = end
         return events
 
 

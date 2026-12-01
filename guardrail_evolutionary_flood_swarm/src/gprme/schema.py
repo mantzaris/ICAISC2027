@@ -101,32 +101,100 @@ def plan(now, *steps, requires=(), ttl=25):
                          'fallback': 'wait'})
 
 
+# Version 2 turns these clauses into a bounded executable interface. Free-text
+# delegation/replication/plan fields remain model instructions, never permissions.
+TRIGGERS = ('new_task', 'new_evidence', 'contact_change', 'plan_done',
+            'plan_expired', 'low_energy', 'plan_rejected', 'new_assertion')
+MEMORY_ORDERS = {'observations': ('recent', 'task_relevant', 'source_diverse'),
+                 'tasks': ('deadline', 'weight', 'nearest'),
+                 'assertions': ('recent',)}
+MESSAGE_PRIORITIES = ('fresh_evidence', 'corroboration', 'task')
 DEFAULT_GENOME = {
-    'version': 1,
+    'version': 2,
     'roles': ['sampler', 'verifier', 'relay', 'analyst'],
-    'triggers': ['new_task', 'new_evidence', 'contact_change', 'plan_done', 'plan_expired'],
-    'memory': ['Keep original observation IDs, acquisition times, and source sensor identities.'],
-    'message_priorities': ['fresh_evidence', 'corroboration', 'task'],
+    'triggers': ['new_task', 'new_evidence', 'contact_change', 'plan_done', 'plan_expired', 'plan_rejected'],
+    'memory': [{'store': 'observations', 'order': 'recent', 'limit': 24},
+               {'store': 'tasks', 'order': 'deadline', 'limit': 24},
+               {'store': 'assertions', 'order': 'recent', 'limit': 8}],
+    'message_priorities': list(MESSAGE_PRIORITIES),
     'delegation': 'Request another physical sensor for two-source tasks.',
     'replication': 'Spawn only for useful concurrent local analysis; a child adds no sensor.',
     'plan': 'Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.'
 }
+GENOME_SCHEMA = {
+    'type': 'object', 'additionalProperties': False, 'required': list(DEFAULT_GENOME),
+    'properties': {
+        'version': {'type': 'integer', 'enum': [2]},
+        'roles': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'uniqueItems': True,
+                  'items': {'type': 'string', 'minLength': 1, 'maxLength': 500}},
+        'triggers': {'type': 'array', 'minItems': 1, 'maxItems': 8, 'uniqueItems': True,
+                     'items': {'type': 'string', 'enum': list(TRIGGERS)}},
+        'memory': {'type': 'array', 'minItems': 3, 'maxItems': 3,
+                   'items': {'oneOf': [
+                       {'type': 'object', 'additionalProperties': False,
+                        'required': ['store', 'order', 'limit'],
+                        'properties': {'store': {'type': 'string', 'enum': [store]},
+                                       'order': {'type': 'string', 'enum': list(orders)},
+                                       'limit': {'type': 'integer', 'minimum': 0,
+                                                 'maximum': 8 if store == 'assertions' else 24}}}
+                       for store, orders in MEMORY_ORDERS.items()]}},
+        'message_priorities': {'type': 'array', 'minItems': 3, 'maxItems': 3, 'uniqueItems': True,
+                               'items': {'type': 'string', 'enum': list(MESSAGE_PRIORITIES)}},
+        **{key: {'type': 'string', 'maxLength': 2000} for key in ('delegation', 'replication', 'plan')}
+    }
+}
 
 
 def compile_genome(value, token_count=None):
+    try:
+        g = json.loads(value) if isinstance(value, str) else json.loads(canonical(value))
+        if not isinstance(g, dict) or set(g) != set(DEFAULT_GENOME) or type(g['version']) is not int or g['version'] != 2:
+            raise ValueError('unsupported genome fields/version; v1 was prompt-only')
+        for key, limit in [('roles', 4), ('triggers', 8), ('message_priorities', 3)]:
+            if not isinstance(g[key], list) or not 1 <= len(g[key]) <= limit:
+                raise ValueError('bounded genome list violated: ' + key)
+            if any(not isinstance(x, str) or not 0 < len(x) <= 500 for x in g[key]) or len(set(g[key])) != len(g[key]):
+                raise ValueError('invalid/duplicate genome instruction: ' + key)
+        if not set(g['triggers']) <= set(TRIGGERS):
+            raise ValueError('unknown executable trigger')
+        if set(g['message_priorities']) != set(MESSAGE_PRIORITIES):
+            raise ValueError('message priorities must be a complete permutation')
+        if not isinstance(g['memory'], list) or len(g['memory']) != 3:
+            raise ValueError('exactly one memory clause per private store required')
+        stores = []
+        for clause in g['memory']:
+            if not isinstance(clause, dict) or set(clause) != {'store', 'order', 'limit'}:
+                raise ValueError('invalid typed memory clause')
+            store = clause['store']
+            if store not in MEMORY_ORDERS or clause['order'] not in MEMORY_ORDERS[store]:
+                raise ValueError('unknown memory selection')
+            if type(clause['limit']) is not int or not 0 <= clause['limit'] <= (8 if store == 'assertions' else 24):
+                raise ValueError('memory limit outside shared context budget')
+            stores.append(store)
+        if set(stores) != set(MEMORY_ORDERS):
+            raise ValueError('duplicate or missing private store')
+        for key in ['delegation', 'replication', 'plan']:
+            if not isinstance(g[key], str) or len(g[key]) > 2000:
+                raise ValueError('invalid instruction')
+        if token_count is not None and token_count(canonical(g)) > 1024:
+            raise ValueError('genome exceeds actual tokenizer cap')
+        if len(canonical(g).encode()) > 8192:
+            raise ValueError('genome byte safety cap')
+        return g
+    except (TypeError, KeyError, json.JSONDecodeError) as error:
+        raise ValueError('malformed genome') from error
+
+
+def migrate_legacy_genome(value):
+    """Explicit development migration for the one defined v1 retrieval rule.
+
+    Callers retain the original artifact/hash and record this version change.
+    Unknown legacy free-text memory/trigger rules cannot be assigned semantics.
+    """
     g = json.loads(value) if isinstance(value, str) else json.loads(canonical(value))
-    if set(g) != set(DEFAULT_GENOME) or g['version'] != 1:
-        raise ValueError('unsupported genome fields/version')
-    for key, limit in [('roles', 4), ('triggers', 8), ('memory', 8), ('message_priorities', 8)]:
-        if not isinstance(g[key], list) or not 1 <= len(g[key]) <= limit:
-            raise ValueError('bounded genome list violated: ' + key)
-        if any(not isinstance(x, str) or not 0 < len(x) <= 500 for x in g[key]):
-            raise ValueError('invalid genome instruction')
-    for key in ['delegation', 'replication', 'plan']:
-        if not isinstance(g[key], str) or len(g[key]) > 2000:
-            raise ValueError('invalid instruction')
-    if token_count is not None and token_count(canonical(g)) > 1024:
-        raise ValueError('genome exceeds actual tokenizer cap')
-    if len(canonical(g).encode()) > 8192:
-        raise ValueError('genome byte safety cap')
-    return g
+    legacy_memory = ['Keep original observation IDs, acquisition times, and source sensor identities.']
+    if not isinstance(g, dict) or g.get('version') != 1 or g.get('memory') != legacy_memory:
+        raise ValueError('legacy memory has no defined executable migration')
+    g['version'] = 2
+    g['memory'] = json.loads(canonical(DEFAULT_GENOME['memory']))
+    return compile_genome(g)

@@ -1,4 +1,4 @@
-"""Per-transmitter FIFO fragmentation, byte service, loss, duplicates, reassembly."""
+"""Per-transmitter bounded priority service, fragmentation and causal delivery."""
 from collections import defaultdict, deque
 from dataclasses import dataclass, asdict, is_dataclass
 import heapq
@@ -18,6 +18,7 @@ class Packet:
     size: int
     expiry: float
     payload: dict
+    priority: int = 0
 
 
 class Network:
@@ -29,7 +30,9 @@ class Network:
         self.bytes_by_sender=defaultdict(int)
         self.events=[]
 
-    def send(self,sender,receiver,payload,now,expiry):
+    def send(self,sender,receiver,payload,now,expiry,*,priority=0):
+        if type(priority) is not int or not 0 <= priority <= 3:
+            raise ValueError("message service priority outside shared classes")
         def wire(x):
             if is_dataclass(x): return asdict(x)
             if isinstance(x, dict): return {k:wire(v) for k,v in x.items()}
@@ -45,8 +48,11 @@ class Network:
             return None
         for i in range(count):
             size=min(480,len(encoded)-480*i)+32
-            self.queues[sender].append(Packet(mid,sender,receiver,i,count,size,expiry,payload))
-        self.events.append({'time':now,'kind':'message_queued','message':mid,'sender':sender,'receiver':receiver,'fragments':count,'bytes':len(encoded)+count*32})
+            self.queues[sender].append(Packet(mid,sender,receiver,i,count,size,expiry,payload,priority))
+        # Stable sorting preserves FIFO within each class and fragment order.
+        # Only unsent fragments are reordered; in-flight packets stay causal.
+        self.queues[sender]=deque(sorted(self.queues[sender],key=lambda p:p.priority))
+        self.events.append({'time':now,'kind':'message_queued','message':mid,'sender':sender,'receiver':receiver,'fragments':count,'bytes':len(encoded)+count*32,'priority':priority})
         return mid
 
     def tick(self, now, positions):

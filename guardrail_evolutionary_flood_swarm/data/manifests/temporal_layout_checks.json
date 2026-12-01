@@ -1,0 +1,1242 @@
+{
+  "status": "additional_development_bound_correctness_only",
+  "generator_namespace": "TEMPORAL_LAYOUT_DEVELOPMENT_V1",
+  "layouts": 12,
+  "realizations_per_layout": 2,
+  "task_checks": 96,
+  "all_oracle_comparisons_match": true,
+  "cases": [
+    {
+      "layout": 0,
+      "realization": 0,
+      "regime": "healthy",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 2291,
+      "opportunity_count": 62,
+      "input_sha256": "7488ecea07dfb204d03bde33706d9a0175306ee8da2714b85b5a7cfd00ec7edc",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 0,
+      "realization": 1,
+      "regime": "healthy",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 2242,
+      "opportunity_count": 62,
+      "input_sha256": "c2af5529ad244066e2837b24d0490a988eb24bc436474f3adc2d863087bd29b9",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 1,
+      "realization": 0,
+      "regime": "healthy",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 9191,
+      "opportunity_count": 80,
+      "input_sha256": "2a74605216e228bdad74de34c63419b1fe1f270d209e46e1bcf93bd34c472942",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 1,
+      "realization": 1,
+      "regime": "healthy",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 9242,
+      "opportunity_count": 80,
+      "input_sha256": "a38c8a2ea9b551c2d2faa677d6a1bd674100950f92e99bbb407170c7269917d0",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 2,
+      "realization": 0,
+      "regime": "healthy",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 16740,
+      "opportunity_count": 80,
+      "input_sha256": "3c7e5b4b912dbe385da38a30b2652ded6269c467d223b32d60eb8495333011e7",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 2,
+      "realization": 1,
+      "regime": "healthy",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 16687,
+      "opportunity_count": 80,
+      "input_sha256": "2cd3b52a04a6bd929e23e602bce881c2d1f16a3f87bd93656436233dd31f8aac",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 3,
+      "realization": 0,
+      "regime": "early_reconnection",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 2190,
+      "opportunity_count": 62,
+      "input_sha256": "f31026812ef9e3fa198c7ef3339764b93c34331dba941c8022736dc52c13cdb0",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 3,
+      "realization": 1,
+      "regime": "early_reconnection",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 2182,
+      "opportunity_count": 62,
+      "input_sha256": "c837998b6073d764f72f5441ebac6bbecb0185c8c5946905c57cea143e8855ff",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 4,
+      "realization": 0,
+      "regime": "early_reconnection",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 8757,
+      "opportunity_count": 77,
+      "input_sha256": "236f4f55d7f7b3127f3758c64c85b430fad10a8bf9adaa3bc5ad758fd3d113d6",
+      "upper_bound": 1.0,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3",
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 4,
+      "realization": 1,
+      "regime": "early_reconnection",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 8769,
+      "opportunity_count": 77,
+      "input_sha256": "cb34e34e22ea5ad0e0b954712affd8d01739bb51b6a82eee1269b1fc53c260e0",
+      "upper_bound": 1.0,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3",
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 5,
+      "realization": 0,
+      "regime": "early_reconnection",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 15894,
+      "opportunity_count": 89,
+      "input_sha256": "30d5453be311e7961bd09dadb077b65e1cf2e942f4fbadff95a6e342b5226871",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 5,
+      "realization": 1,
+      "regime": "early_reconnection",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 15907,
+      "opportunity_count": 89,
+      "input_sha256": "a29f77d39a3b96582933992412b241fc98e990e4ff52a877352dcfca17668f4e",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 6,
+      "realization": 0,
+      "regime": "late_reconnection",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 2008,
+      "opportunity_count": 62,
+      "input_sha256": "908f340d4ddb6cd9ce43ce0d691cdb42fb47bd30f0be98145585270859cbf2b1",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 6,
+      "realization": 1,
+      "regime": "late_reconnection",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 1994,
+      "opportunity_count": 62,
+      "input_sha256": "5a2c7df98f97d12a7b72d3fc86098fda1caa3c708bf7af1a63b2983f1721e4a4",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 7,
+      "realization": 0,
+      "regime": "late_reconnection",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 7870,
+      "opportunity_count": 87,
+      "input_sha256": "5486a431c0807bc13ef54d579a5d588873e21c7ad7a9c3a8f29e992262c74ff3",
+      "upper_bound": 1.0,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3",
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12",
+            "s8"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 7,
+      "realization": 1,
+      "regime": "late_reconnection",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 7887,
+      "opportunity_count": 87,
+      "input_sha256": "be507ac0cae6c1b1fded7ee9b4076a747baebc0fd655353e39f798bfd95b5b6d",
+      "upper_bound": 1.0,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3",
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12",
+            "s8"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 8,
+      "realization": 0,
+      "regime": "late_reconnection",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 14680,
+      "opportunity_count": 79,
+      "input_sha256": "5aed8bb628164feb7fb439d68b35f52bab361a7d626def6421a8e24f1ec4f870",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 8,
+      "realization": 1,
+      "regime": "late_reconnection",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 14646,
+      "opportunity_count": 79,
+      "input_sha256": "627ef58c3ee7f17fb84f3b908d23257e3c9d11800b7df54373ce992b64164c6c",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 9,
+      "realization": 0,
+      "regime": "permanent_cut",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 1982,
+      "opportunity_count": 62,
+      "input_sha256": "57184cb4336699e5b8a5eef50854fc285fb1d71faa6e4d400386ec063ee53ca0",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 9,
+      "realization": 1,
+      "regime": "permanent_cut",
+      "physical_sensors": 8,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 1980,
+      "opportunity_count": 62,
+      "input_sha256": "858be6f476f9de3b5800d1cfce03492f0d45a7f94c4437e1adc3ae505748b8e6",
+      "upper_bound": 0.25,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s4"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 10,
+      "realization": 0,
+      "regime": "permanent_cut",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 7815,
+      "opportunity_count": 91,
+      "input_sha256": "2dcbbbc3cabc1a787ad3ec0cf9aa7f3323de3de494a13d1ea437d003b8b2dbba",
+      "upper_bound": 1.0,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3",
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12",
+            "s8"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 10,
+      "realization": 1,
+      "regime": "permanent_cut",
+      "physical_sensors": 16,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 7789,
+      "opportunity_count": 91,
+      "input_sha256": "9556acaccd9ca6dff24ef1386f6b475595a2240f92ce1647faaf54bf6f12831b",
+      "upper_bound": 1.0,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s3",
+            "s7"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12",
+            "s8"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s11",
+            "s15"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 11,
+      "realization": 0,
+      "regime": "permanent_cut",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 14145,
+      "opportunity_count": 81,
+      "input_sha256": "5aaadae0718ff503ffdbc8eee6b209f0235b0d940f8982dfe46689ed399b31b0",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12",
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    },
+    {
+      "layout": 11,
+      "realization": 1,
+      "regime": "permanent_cut",
+      "physical_sensors": 24,
+      "prescribed_duration_seconds": 60,
+      "contact_count": 14173,
+      "opportunity_count": 81,
+      "input_sha256": "b1cee637778809cafdc39fe0f67052658affe6a6a7f009a6c39062a2089d35ee",
+      "upper_bound": 0.625,
+      "tasks": [
+        {
+          "task_id": "t0",
+          "reachable_sensors": [
+            "s0",
+            "s6"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t1",
+          "reachable_sensors": [
+            "s11",
+            "s5"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t2",
+          "reachable_sensors": [
+            "s12",
+            "s18"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        },
+        {
+          "task_id": "t3",
+          "reachable_sensors": [
+            "s23"
+          ],
+          "oracle_matches": true,
+          "permutation_duplicate_invariant": true,
+          "contact_removal_monotone": true
+        }
+      ]
+    }
+  ],
+  "runtime_cpu_wall_seconds": 12.426784445997328,
+  "source_sha256": {
+    "analysis/temporal_layout_checks.py": "e25628396177144bae3b361632a7e606bb46c14a3bf4e0b513e8b66e976465ea",
+    "src/gprme/temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+    "src/gprme/world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04",
+    "src/gprme/schema.py": "171be2850db9471d34e169cf076e93c86aa4260229dada860d10ab973ebb539e"
+  },
+  "limits": [
+    "No method rollout, selected protocol, model request, or completion score C",
+    "Not the registered fixed-mobility FULL/ORDINARY_QD comparison",
+    "Synthetic prescribed geometry; no hydrodynamic or independent-engine validation",
+    "Optimistic bound relaxes bandwidth, energy, inference, and post-acquisition freshness",
+    "Original twelve tiny-graph oracle checks and historical manifest are separate"
+  ]
+}

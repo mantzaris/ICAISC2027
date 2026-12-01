@@ -7,21 +7,8 @@ import time
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from .schema import DEFAULT_GENOME, canonical
+from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical
 from .search import canonical_hash
-
-
-GENOME_SCHEMA = {
-    'type': 'object', 'additionalProperties': False,
-    'required': list(DEFAULT_GENOME),
-    'properties': {
-        'version': {'type': 'integer', 'enum': [1]},
-        **{key: {'type': 'array', 'minItems': 1, 'maxItems': limit,
-                 'items': {'type': 'string', 'maxLength': 500}}
-           for key, limit in [('roles', 4), ('triggers', 8), ('memory', 8), ('message_priorities', 8)]},
-        **{key: {'type': 'string', 'maxLength': 2000} for key in ('delegation', 'replication', 'plan')}
-    }
-}
 
 
 class ModelMutation:
@@ -50,7 +37,7 @@ class ModelMutation:
         parent = parent if parent is not None else DEFAULT_GENOME
         request_id = f'{self.run_id}-mutation-{index}'
         messages = [
-            {'role': 'system', 'content': 'Mutate this typed civilian sensing coordination protocol. Return one complete JSON genome. Preserve immutable tool permissions and physical-body/sensor counts. Only software-agent instructions can change. Use local evidence and delivered messages; never invent observations. At most four roles, eight triggers, eight memory clauses and four executable runtime plan steps. Your output is a genome, not a runtime plan.'},
+            {'role': 'system', 'content': 'Mutate this typed civilian sensing coordination protocol. Return one complete JSON genome. Preserve immutable tool permissions and physical-body/sensor counts. Only software-agent instructions can change. Use local evidence and delivered messages; never invent observations. At most four roles, eight triggers, three typed private-store selection clauses and four executable runtime plan steps. Trigger names and message priority classes must come from the schema. Memory limits change retrieval only, never physical evidence identities. Your output is a genome, not a runtime plan.'},
             {'role': 'user', 'content': canonical({'parent': parent, 'proposal_index': index})}
         ]
         prompt = self.tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, enable_thinking=False)

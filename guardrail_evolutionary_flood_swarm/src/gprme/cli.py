@@ -7,7 +7,11 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
+from .evidence import DurableRecords
+from .installation import verify_installation
+from .telemetry import GPUTelemetry
 from .controllers import ClassicalController
 from .engine import Engine
 from .schema import canonical
@@ -16,7 +20,9 @@ from .world import development_world
 
 
 def write_json(path,value):
-    path.write_text(json.dumps(value,indent=2,sort_keys=True,allow_nan=False)+'\n')
+    temporary=path.with_suffix(path.suffix+'.tmp')
+    temporary.write_text(json.dumps(value,indent=2,sort_keys=True,allow_nan=False)+'\n')
+    temporary.replace(path)
 
 
 def main(argv=None):
@@ -31,6 +37,8 @@ def main(argv=None):
     episode.add_argument('--out',type=Path,required=True)
     episode.add_argument('--endpoint',default='http://127.0.0.1:8000')
     episode.add_argument('--model',default='Qwen/Qwen3-8B')
+    episode.add_argument('--installation-manifest',type=Path,default=Path(__file__).resolve().parents[2]/'data/manifests/local_installation.json')
+    episode.add_argument('--genome',type=Path)
     episode.add_argument('--model-revision')
     episode.add_argument('--tokenizer-path')
     episode.add_argument('--tokenizer-revision')
@@ -52,14 +60,32 @@ def main(argv=None):
     backend=None
     metrics=None
     failure=None
+    durable=[]
+    telemetry=None
     try:
         if args.backend=='classical':
             backend=FixtureBackend(ClassicalController().decide)
             backend.name='CLASSICAL_DEVELOPMENT'
         else:
-            backend=VLLMBackend(args.endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed)
+            verification=verify_installation(args.installation_manifest,args.endpoint,args.model,args.model_revision,args.tokenizer_revision,args.tokenizer_path)
+            shutil.copy2(args.installation_manifest,args.out/'installation.json')
+            write_json(args.out/'installation_verification.json',verification)
+            manifest.update(model_revision_verified=True,installation_sha256=verification['installation_sha256'],
+                            verification_scope=verification['scope'])
+            write_json(args.out/'manifest.json',manifest)
+            genome=json.loads(args.genome.read_text()) if args.genome else None
+            backend=VLLMBackend(args.endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed,genome=genome)
         engine=Engine(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
                       fixed_total=args.fixed_total,journal=args.out/'credits.jsonl')
+        for owner, attribute, name in [(engine, 'events', 'events'), (engine.network, 'events', 'network'),
+                                       (engine, 'trajectory', 'trajectories'), (engine, 'requests_log', 'completions'),
+                                       (backend, 'raw_records', 'model_raw'),
+                                       (backend, 'lifecycle_records', 'model_lifecycle')]:
+            if hasattr(owner, attribute):
+                sink=DurableRecords(args.out/(name+'.stream.jsonl'), getattr(owner, attribute))
+                setattr(owner, attribute, sink); durable.append(sink)
+        if args.backend=='vllm':
+            telemetry=GPUTelemetry(verification['installation']['gpu_uuid'],raw_path=args.out/'telemetry.stream.jsonl',extra_sample=lambda:{'sim_steps':engine.tick_index}).start()
         metrics=engine.run()
     except Exception as error:
         failure=error
@@ -77,7 +103,8 @@ def main(argv=None):
                 manifest['cleanup_failure']={'type':type(close_error).__name__,'message':str(close_error)}
                 if failure is None:
                     failure=close_error
-                    manifest.update(status='execution_failed',retry_eligible=False)
+                    if isinstance(close_error,AssertionError): engine.structural_violations+=1
+                    manifest.update(status='correctness_failed' if isinstance(close_error,AssertionError) else 'execution_failed',retry_eligible=False)
             if metrics is None:
                 try: metrics=engine.metrics()
                 except Exception as metric_error:
@@ -90,12 +117,19 @@ def main(argv=None):
                         stream.write(json.dumps(record,sort_keys=True,allow_nan=False,default=lambda x:asdict(x) if is_dataclass(x) else str(x))+'\n')
         elif backend:
             backend.close()
+        if telemetry is not None:
+            telemetry.stop()
+            measured=telemetry.summary()
+            write_json(args.out/'telemetry.json',measured)
+            if metrics is not None:
+                metrics.update(gpu_seconds=measured['allocated_gpu_seconds'],gpu_time_definition=measured['allocation_time_definition'],gpu_energy_joules=measured['gpu_energy_joules'],gpu_energy_method=measured['energy_method'])
         if metrics is not None:
             if failure is not None: metrics['status']=manifest['status']
             write_json(args.out/'metrics.json',metrics)
             if failure is None: manifest['status']=metrics['status']
+        for sink in durable: sink.close()
         manifest['finished_utc']=datetime.now(timezone.utc).isoformat()
-        manifest['raw_evidence_durability']='caught errors and normal exit preserved; abrupt OS/process loss requires future streaming integration'
+        manifest['raw_evidence_durability']='append-only stream files fsync every record; abrupt loss retains complete prior records; partial final line requires explicit recovery audit; not automatic episode resume'
         manifest['artifact_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.out.iterdir()) if p.is_file() and p.name!='manifest.json'}
         write_json(args.out/'manifest.json',manifest)
     if failure is not None: raise failure

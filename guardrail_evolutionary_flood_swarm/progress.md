@@ -2,9 +2,24 @@
 
 ## Current state
 
-**Research incomplete. Local GPU hardware verified; model environment/pilot pending. Protocol remains DRAFT.** Updated December 1, 2026 (America/New_York).
+**Research incomplete. Executable genome/dynamics/durability implemented; pinned local model installed, live serving verification underway. Protocol remains DRAFT.** Updated December 1, 2026 (America/New_York).
 
-Implementation exists, development episodes ran, and an incomplete manuscript compiles. No live Qwen request, actual GPU pilot, protocol freeze, confirmatory comparison, MAPPO training, or VMAS/Gazebo validation has run. Do not treat this handoff as a completed GPR-ME study.
+The continuation adds compiled genome v2 rules, shared obstacle routing and integrated braking, durable event/request streams, strict failure classification, model provenance verification, measured GPU telemetry and a prospective mixed-pilot runner. All **128 current automated tests pass**. Pinned Qwen3-8B files have been downloaded and verified against upstream; vLLM 0.11.0 / PyTorch 2.8.0 / Transformers 4.57.1 are installed in the ignored local environment. The launcher is rehashing the snapshot and testing BF16 before live serving. No confirmatory comparison, MAPPO training, external replay or VMAS/Gazebo validation has run. Historical development results below remain historical and are not rerelabeled as current-source results.
+
+## December 1 continuation milestone
+
+- Compiled version 2 trigger scheduling, private memory selection, and message priorities now affect execution. Legacy v1 evidence remains untouched; explicit migration rejects undefined free-text semantics. See `docs/executable_genome.md`.
+- Shared CPU low-level navigation uses visibility-graph obstacle routes and integrated bounded braking; 100 seeded route regressions pass. Abrupt collision safety projections remain explicitly logged exceptions, and multi-body deadlocks/independent-engine fidelity remain open.
+- Evidence streams fsync each complete record, including model context before enqueue and HTTP dispatch intent before sending. Interrupted UTF-8/JSON tails are recoverable with an explicit invalid-line count. This is crash evidence retention, not automatic episode resume or an external backup.
+- Future assertions/programming errors retain their correct classifications and drain other issued work. Local prompt caps are policy failures. Actual HTTP attempts are distinguished from decision submissions.
+- Extended temporal bound check: 24 contact graphs, 207,061 directed contacts, 96 task comparisons with an independent time-expanded oracle; all matched. Original 12 tiny-graph evidence remains unchanged. New compact manifest: `data/manifests/temporal_layout_checks.json`.
+- Current host inspection: RTX UUID `GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf`, 32,760 MiB, driver 590.48.01; Quadro excluded. Available host RAM about 83 GiB, initial disk about 64 GiB. Weights total 16,397,461,266 bytes, upstream revision `b968826d9c46dd6066d109eabc6255188de91218`; see `data/manifests/local_model.json`.
+- First dependency install rejected a truncated `nvidia-cufft-cu12` download on checksum mismatch. Retained log `work/local_gpu_setup/install.log`. A pinned pip 26.3 retry succeeded; no checksum override, system package changes or driver changes. Logs and caches remain ignored.
+- Prospective mixed workload in `configs/local_pilot.json`: 800 runtime, 100 reflection, 100 mutation requests at two HTTP requests, concurrent independent CPU physics, plus separate actual-model 8/16/24-body episodes. Reflection workload validates references only and does not establish runtime reflection/commitment mechanisms. A mixed throughput cannot replace missing row-specific workload forecasts.
+- Local launcher owns only its recorded PID/start-time/argv, selects GPU UUID, hashes all model files, uses loopback, and archives immutable installation snapshots. Current launch job/log: `work/local_gpu_setup/launch-attempt1.log`; inspect `server.json` for PID only once launch exists. No external services, branches, worktrees, push or submission.
+
+These entries describe a verified implementation milestone; live request and final manuscript updates will be appended with measured evidence.
+
 
 Repository: `/home/meow/Documents/repos/ICAISC2027`, branch `main`. No branches/worktrees created, no reset, no push, no submission. Initial HEAD `3c505ec`; only this project was untracked. Sibling projects and unrelated changes were preserved. Required plans and README were read; no applicable AGENTS.md was found in repository/ancestors.
 
