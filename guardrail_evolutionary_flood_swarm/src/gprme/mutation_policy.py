@@ -42,6 +42,12 @@ def assess_edit(parent,child,family):
     return {'status':status,'family':family,'changed_fields':changed,
             'parent_sha256':digest(parent),'child_sha256':digest(child),
             'executable_typed_sha256':digest(typed_signature(child)) if family=='typed' and status=='eligible' else None}
+def policy_error_count(metrics):
+    value=metrics.get('policy_errors',[])
+    if isinstance(value,list):return len(value)
+    require(type(value) is int and value>=0,'invalid policy error counter')
+    return value
+
 def rejection_class(reason):
     if 'reflection' in reason:return 'reflection'
     if any(word in reason for word in ('unknown','reference','requires','observation ID')):return 'reference'
@@ -63,11 +69,11 @@ def validate_feedback(value,parent_hash,contract_revision):
               'requests','input_tokens','output_tokens','admitted_plans','rejected_plans','samples','delivered_evidence','rejection_counts'}
     require([r['role'] for r in value['records']]==list(ROLES),'feedback world roles')
     for r in value['records']:
-        require(set(r)==expected,'unexpected feedback observation or field')
+        require(set(r) in (expected,expected|{'policy_error_requests'}),'unexpected feedback observation or field')
         require(isinstance(r['world'],str) and 0<len(r['world'])<=128,'bounded feedback world ID')
         require(isinstance(r['contract_revision'],str) and 0<len(r['contract_revision'])<=64,'feedback contract revision')
         require(type(r['historical']) is bool and r['historical']==(r['contract_revision']!=contract_revision),'historical feedback label')
-        for key in expected-{'world','role','contract_revision','historical','rejection_counts'}:
+        for key in set(r)-{'world','role','contract_revision','historical','rejection_counts'}:
             require(type(r[key]) is int and 0<=r[key]<=10**9,'bounded numeric feedback '+key)
         require(r['weighted_denominator']>0 and r['weighted_numerator']<=r['weighted_denominator'],'feedback score denominator')
         require(set(r['rejection_counts'])==set(REJECTION_CLASSES),'bounded rejection categories')
@@ -95,19 +101,23 @@ class TrainingFeedbackStore:
         parent_hash=digest(compile_genome(declaration['genome']))
         require(spec['genome_hash']==parent_hash and digest(spec)==job.name==complete['job_key']==result['job_key'],'feedback job/genome binding')
         require(complete['result_sha256']==file_digest(job/'result.json') and result['metrics']==evaluation,'feedback JobStore seal')
-        require(result['outcome']=='completed' and result.get('policy_failure') is None and result['attempt']==declaration['attempt'],'feedback terminal success')
+        require(result['outcome'] in ('completed','policy_failure') and result['attempt']==declaration['attempt'],'feedback recognized terminal outcome')
+        require((result['outcome']=='policy_failure')==bool(result.get('policy_failure')),'feedback policy-failure classification differs')
         required={'candidate.json','partition/snapshot.json'}|{role+'/'+name for role in ROLES for name in ('metrics.json','events.jsonl','network_events.jsonl')}
         require(required<=set(evaluation['artifacts']),'feedback required artifact not sealed')
         for name,artifact in evaluation['artifacts'].items():
             p=(candidate/name).resolve();require(candidate in p.parents,'artifact escapes candidate directory')
             require(file_digest(p)==artifact['sha256'] and p.stat().st_size==artifact['bytes'],'feedback artifact checksum '+name)
-        snapshot=read(candidate/'partition/snapshot.json');source_revision=snapshot['backend_contract']['backend']['revision']
+        snapshot=read(candidate/'partition/snapshot.json');backend=snapshot['backend_contract']['backend']
+        if backend.get('adapter')=='virtual_inference_v1':backend=backend['transport']
+        source_revision=backend['revision']
         require(snapshot['genome_sha256']==parent_hash,'feedback snapshot parent')
         require(source_revision==self.contract_revision or source_revision in self.historical_contracts,'feedback runtime contract mismatch')
         records=[]
         for role in ROLES:
             metrics=read(candidate/role/'metrics.json')['ordinary_metrics'];events=rows(candidate/role/'events.jsonl');network=rows(candidate/role/'network_events.jsonl')
-            require(metrics['status']=='completed' and metrics['unfinished_requests']==0 and not metrics['structural_violations'],'feedback episode not complete')
+            require(metrics['status'] in ('completed','policy_failed') and metrics['unfinished_requests']==0 and not metrics['structural_violations'],'feedback episode not complete')
+            if metrics['status']=='policy_failed':require(result['outcome']=='policy_failure' and policy_error_count(metrics)>0,'unclassified policy failure')
             counts=collections.Counter(e['kind'] for e in events);rejections=collections.Counter(rejection_class(e['reason']) for e in events if e['kind']=='plan_rejected')
             # Queue priority is the parent's declared fresh-evidence class. Count
             # actual delivered evidence messages, including peer deliveries.
@@ -118,11 +128,13 @@ class TrainingFeedbackStore:
                 'requests':metrics['model_requests'],'input_tokens':metrics['prompt_tokens'],'output_tokens':metrics['completion_tokens'],
                 'admitted_plans':counts['plan_admitted'],'rejected_plans':counts['plan_rejected'],'samples':counts['observation'],
                 'delivered_evidence':sum(e['kind']=='message_delivered' and e['message'] in evidence_ids for e in network),
-                'rejection_counts':{key:rejections[key] for key in REJECTION_CLASSES}})
+                'rejection_counts':{key:rejections[key] for key in REJECTION_CLASSES},
+                **({'policy_error_requests':policy_error_count(metrics)} if metrics['status']=='policy_failed' else {})})
         value={'schema':1,'suite':'TRAIN','parent_sha256':parent_hash,'target_contract_revision':self.contract_revision,'status':'available','records':records,
             'provenance':{'job_key':job.name,'job_result_sha256':file_digest(job/'result.json'),'evaluation_sha256':file_digest(candidate/'evaluation.json'),
                 'source_commit':spec['source_commit'],'source_sha256':snapshot['source_sha256'],'candidate_directory':str(candidate),'job_directory':str(job),
                 'artifact_sha256':{name:a['sha256'] for name,a in evaluation['artifacts'].items()}}}
+        if result['outcome']=='policy_failure':value['provenance']['policy_failure']=result['policy_failure']
         validate_feedback(value,parent_hash,self.contract_revision)
         # First registration fixes this parent's feedback. Re-evaluation cannot
         # silently choose a more favorable outcome after seeing its mutations.

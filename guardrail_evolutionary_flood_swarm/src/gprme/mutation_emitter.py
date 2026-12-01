@@ -2,7 +2,7 @@
 import json
 import random
 from .mutation_delta import apply_delta, delta_messages, delta_schema, _unique_object
-from .mutation_policy import family_for
+from .mutation_policy import family_for,digest
 from .schema import canonical
 REVISION='training_feedback_target_v5'
 TARGETS=('memory:observations','memory:tasks','memory:assertions','triggers','message_priorities')
@@ -39,6 +39,9 @@ def apply_target_delta(raw,parent,index,seed,token_count=None):
             raise ValueError('model edit differs from declared emitter target')
     return apply_delta(delta,parent,family_for(index),token_count)
 
+def public_feedback_digest(feedback):
+    return digest({key:feedback[key] for key in ('schema','suite','parent_sha256','target_contract_revision','status','records')})
+
 def target_messages(parent,index,feedback,contract_revision,seed):
     messages=delta_messages(parent,index,feedback,contract_revision);target=target_for(index,seed)
     if target is not None:
@@ -47,4 +50,7 @@ def target_messages(parent,index,feedback,contract_revision,seed):
         messages[0]['content']=messages[0]['content'].replace('The schema lists legal forms; it does not choose the target or value for you.',
             'The schema restricts this request to the assigned target; it never selects the replacement value.')
         payload=json.loads(messages[1]['content']);payload['emitter_target']=target;messages[1]['content']=canonical(payload)
+    payload=json.loads(messages[1]['content']);payload.pop('feedback_sha256')
+    payload['ordinary_feedback_sha256']=public_feedback_digest(feedback)
+    messages[1]['content']=canonical(payload)
     return messages

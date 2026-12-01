@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical, generation_schema, compile_runtime_genome
 from .mutation_policy import (LEGACY_REVISION, REVISION, EXPLORATION_REVISION, sampling_for, family_for, assess_edit, mutation_messages)
 from .mutation_delta import REVISION as DELTA_REVISION, apply_delta, delta_schema, delta_messages
-from .mutation_emitter import REVISION as TARGET_REVISION, emitter_contract, target_for, target_schema, target_messages, apply_target_delta
+from .mutation_emitter import REVISION as TARGET_REVISION, emitter_contract, target_for, target_schema, target_messages, apply_target_delta, public_feedback_digest
 from .search import canonical_hash
 from .evidence import DurableRecords, recover
 
@@ -109,7 +109,7 @@ class ModelMutation:
                     'parent_sha256': canonical_hash(parent), 'feedback_sha256': canonical_hash(feedback),
                     'runtime_contract_revision': self.runtime_contract_revision, 'sampling':dict(self.sampling),
                     'operator_snapshot_sha256':canonical_hash(self.snapshot_contract()),
-                    **({'emitter_target':target_for(index,self.emitter_seed),'target_emitter':emitter_contract(self.emitter_seed)} if self.operator_revision==TARGET_REVISION else {})}, training_feedback=feedback,
+                    **({'prompt_feedback_sha256':public_feedback_digest(feedback),'emitter_target':target_for(index,self.emitter_seed),'target_emitter':emitter_contract(self.emitter_seed)} if self.operator_revision==TARGET_REVISION else {})}, training_feedback=feedback,
                     operator_snapshot_contract=self.snapshot_contract())
             except Exception as error:
                 record = {'request_id':request_id,'attempt_id':attempt_id,'kind':'mutation','server_request':False,

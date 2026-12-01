@@ -255,12 +255,14 @@ class Search:
                                 canonical_hash(snapshot) != contract.get("operator_snapshot_sha256")):
                             raise ValueError("prospective mutation exploration sampling differs")
                     if self.mutation_revision=="training_feedback_target_v5":
-                        from .mutation_emitter import emitter_contract,target_for
+                        from .mutation_emitter import emitter_contract,target_for,public_feedback_digest
                         expected=emitter_contract(self.mutation_backend_contract["target_emitter"]["seed"])
                         if (snapshot != self.mutation_backend_contract or contract.get("target_emitter")!=expected
                                 or contract.get("emitter_target")!=target_for(index,expected["seed"])):
                             raise ValueError("disclosed mutation target differs from checkpoint")
                     feedback = metadata["training_feedback"]
+                    if self.mutation_revision=="training_feedback_target_v5" and contract.get("prompt_feedback_sha256")!=public_feedback_digest(feedback):
+                        raise ValueError("model-facing ordinary feedback digest differs")
                     validate_feedback(feedback, canonical_hash(selected_parent), contract["runtime_contract_revision"])
                     if canonical_hash(feedback) != contract.get("feedback_sha256"):
                         raise ValueError("proposal feedback digest mismatch")

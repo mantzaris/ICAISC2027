@@ -19,6 +19,7 @@ from .schema import Task,digest
 from .search import Evaluation,EpisodeScore,ProbeScore
 from .telemetry import GPUTelemetry
 from .world import development_world
+from .mutation_policy import policy_error_count
 
 
 def write_new(path,value):
@@ -174,7 +175,7 @@ class PanelEvaluator:
             return Evaluation(tuple(EpisodeScore(**x) for x in saved['episodes']),tuple(ProbeScore(**x) for x in saved['probes']))
         out=self.root/f'candidate-{index}-{spec.key[:12]}';out.mkdir()
         write_new(out/'candidate.json',{'genome':genome,'configuration':self.config,'job':asdict(spec),'attempt':attempt})
-        episodes=[];probes=[];evidence=[];self._charged=[]
+        episodes=[];probes=[];evidence=[];policy_failures=[];self._charged=[]
         try:
             for role in ('healthy','partition','fault','mixed'):
                 world_id=panel[role];scenario=self.config['worlds'][world_id]
@@ -192,6 +193,7 @@ class PanelEvaluator:
                         sink=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,sink);sinks.append(sink)
                     sink=DurableRecords(d/'network_events.jsonl');engine.network.events=sink;sinks.append(sink)
                     metrics,_,costs,snapshot=self._measure(engine,d,60 if role=='partition' else 120 if role=='mixed' else None)
+                    if metrics['status']=='policy_failed':policy_failures.append({'world':world_id,'kind':'ordinary','policy_errors':policy_error_count(metrics)})
                     episodes.append(EpisodeScore(world_id,metrics['completion'],engine.charged_integral,
                         engine.ledger.credits,180,engine.role_changes,engine.live_seconds,costs['gpu_seconds']))
                     evidence.append({'kind':'ordinary','world':world_id,'directory':str(d),
@@ -210,6 +212,7 @@ class PanelEvaluator:
                                     context_token_counter=getattr(braw,'context_token_counter',None),
                                     record_paths={key:bd/(key+'.jsonl') for key in ('events','requests_log','trajectory','network_events')})
                                 bm,bp,bc,_=self._measure(branch,bd)
+                                if bm['status']=='policy_failed':policy_failures.append({'world':world_id,'kind':'probe','cut_id':cut_id,'policy_errors':policy_error_count(bm)})
                                 probes.append(ProbeScore(world_id,int(probe_spec.snapshot_time),cut_id,bp['completion'],
                                     bp['probe_weight'],snapshot.sha256,bc['gpu_seconds']))
                                 evidence.append({'kind':'probe','world':world_id,'cut_id':cut_id,'directory':str(bd),
@@ -233,7 +236,7 @@ class PanelEvaluator:
             payload={'episodes':[asdict(e) for e in episodes],'probes':[asdict(p) for p in probes],
                      'descriptors':descriptors,'evidence':evidence,'artifacts':capture_files(out)}
             write_new(out/'evaluation.json',payload)
-            self.store.finish(spec,attempt,payload,totals)
+            self.store.finish(spec,attempt,payload,totals,policy_failure={'stages':policy_failures} if policy_failures else None)
             self.calls.append({'job_key':spec.key,'directory':str(out),'costs':totals,'evaluation_sha256':checksum(out/'evaluation.json')})
             return result
         except BaseException as error:

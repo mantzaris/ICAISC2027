@@ -40,48 +40,48 @@
     {
       "proposal_index": 0,
       "emitter_target": "memory:tasks",
-      "prompt_tokens": 1071,
-      "request_body_sha256": "e007acd69a5b487c0ff85a971e9bfcdb2847e937cb27b5356ce12f30a7be69d0",
+      "prompt_tokens": 1070,
+      "request_body_sha256": "a5aea18e40d350c1be7f2726db79f82078acd7b556dcb0f315a58fbffa33099c",
       "synthetic_valid_edit_string_and_tokens_accepted": true,
       "numeric_grammar_admission_differences": []
     },
     {
       "proposal_index": 2,
       "emitter_target": "memory:observations",
-      "prompt_tokens": 1071,
-      "request_body_sha256": "7d1daca8714f3e5314fd36e6f62d1d2aacb8ade8bb8e3584bb656f0c547f38ab",
+      "prompt_tokens": 1070,
+      "request_body_sha256": "e0c36708af858b862e888997da4cd8548e6c3dd4fc3d039378dd4827623e3129",
       "synthetic_valid_edit_string_and_tokens_accepted": true,
       "numeric_grammar_admission_differences": []
     },
     {
       "proposal_index": 4,
       "emitter_target": "memory:assertions",
-      "prompt_tokens": 1073,
-      "request_body_sha256": "0609011cb016d2ec167ce7245ccf60ef78dff4b24456b49d3c13784ba0cb40ea",
+      "prompt_tokens": 1072,
+      "request_body_sha256": "b2acbad50bfa77a094fc46bd10ac3e25f174d9ee7bb1df8c8265769fd75a429e",
       "synthetic_valid_edit_string_and_tokens_accepted": true,
       "numeric_grammar_admission_differences": []
     },
     {
       "proposal_index": 6,
       "emitter_target": "triggers",
-      "prompt_tokens": 1068,
-      "request_body_sha256": "c0472b485fa14dc327ac8f48c9463625d83d2e598e71e99fd629089cc5c3101e",
+      "prompt_tokens": 1067,
+      "request_body_sha256": "f267cb669a66a4e77aa94db0cd383b5f03fc56d5c256ee1674fcfa7c406f599b",
       "synthetic_valid_edit_string_and_tokens_accepted": true,
       "numeric_grammar_admission_differences": []
     },
     {
       "proposal_index": 8,
       "emitter_target": "message_priorities",
-      "prompt_tokens": 1071,
-      "request_body_sha256": "a07db35145547452654014eea684a0e1e85c3e35741c70cbc8d5cfc1568db460",
+      "prompt_tokens": 1070,
+      "request_body_sha256": "ec6372ca437a87802800416bc475eb68be175ac5fb1e32c35d69fdb34acd0ec7",
       "synthetic_valid_edit_string_and_tokens_accepted": true,
       "numeric_grammar_admission_differences": []
     },
     {
       "proposal_index": 1,
       "emitter_target": null,
-      "prompt_tokens": 1038,
-      "request_body_sha256": "ff7e45bc3e519910375f0a75019abe21be8f062b3425ab73debc38398363cf81",
+      "prompt_tokens": 1037,
+      "request_body_sha256": "a1fbb1d298a71ce305b1598596f826f011bfaa20e77bd39dfc1d2b8bd005e37b",
       "synthetic_valid_edit_string_and_tokens_accepted": true,
       "numeric_grammar_admission_differences": []
     }
@@ -90,51 +90,51 @@
     {
       "emitter_target": "memory:tasks",
       "genome_tokens": 1024,
-      "prompt_tokens": 2659
+      "prompt_tokens": 2719
     },
     {
       "emitter_target": "memory:observations",
       "genome_tokens": 1024,
-      "prompt_tokens": 2659
+      "prompt_tokens": 2719
     },
     {
       "emitter_target": "memory:assertions",
       "genome_tokens": 1024,
-      "prompt_tokens": 2661
+      "prompt_tokens": 2721
     },
     {
       "emitter_target": "triggers",
       "genome_tokens": 1024,
-      "prompt_tokens": 2656
+      "prompt_tokens": 2716
     },
     {
       "emitter_target": "message_priorities",
       "genome_tokens": 1024,
-      "prompt_tokens": 2659
+      "prompt_tokens": 2719
     },
     {
       "emitter_target": null,
       "genome_tokens": 1024,
-      "prompt_tokens": 2626
+      "prompt_tokens": 2686
     }
   ],
   "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
   "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
   "source_sha256": {
-    "src/gprme/mutation.py": "f965915ddde4fda79bf4bf04d63ac7266345406f2b76ead1a0908ff85be70c6e",
-    "src/gprme/mutation_policy.py": "a2babfd852cc402b2776dc69533248315296a748550b1ab86f92628e5001c636",
+    "src/gprme/mutation.py": "07ea50a432240ac0ca96cb98cc950d9b80df181fab42d6a11c77d648999339e3",
+    "src/gprme/mutation_policy.py": "1b53ec6aee5e89eb29067e9113cd2c65732512852127288994b961fe229bb1fd",
     "src/gprme/mutation_delta.py": "f79ff0ef09846097d40cc24e0b2fffa36169af05f931a7cbc4bb61af7a2fa332",
-    "src/gprme/mutation_emitter.py": "e47e28242135751c172bd55a44ad635f718a87d706b739e58b0e9e5444ccaae0",
-    "src/gprme/search.py": "446a21960f95d5ce96caf08085bb2c8eceda166753d6868ece6d4c859eb059fc",
+    "src/gprme/mutation_emitter.py": "c16f1a31207f407d8262e78dad8497e5e05ffa8410de16e8d997598f6fec0440",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
     "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
-    "configs/mutation_target_v5_development.json": "057321ead9f5ad0dd39b145b05a9e6bd2c2f3b532b7b676225d4243ecf6c2c26",
+    "configs/mutation_target_v5_development.json": "74c17c37d04dc702a689ff29d057fb950cb11e4dbd038dce933d69981cdf1003",
     "scripts/run_mutation_target.py": "dcae77432460d1ecfa8f6940ee406dbecc43974b612e6cb8a3e862a70aa2b5c7",
-    "tests/test_mutation_emitter.py": "8e3d0954d8a6f916517555378f48b6e12b562c4e6f440d97888960e73bf93c04",
-    "analysis/preflight_mutation_target.py": "c2a2196087f07c09e9050dd9cd79fed3d699ec477e6e487dd7f1d267802c51c4"
+    "tests/test_mutation_emitter.py": "feb2e10eb98456793180f986d47fbcb5b773fe405ffc599de4c3885e98e3e0b8",
+    "analysis/preflight_mutation_target.py": "8a2977a5793613a0c09d6c7448ef233356ce502535b8a246214c106ee9ee53af"
   },
   "synthetic_records": {
-    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation-target-v5-preflight-reviewed-raw.json",
-    "sha256": "f105ccb930c819f6bc0d6b4f3b3149a85c0f2409562a4db4cbaa65b3164ffa0f"
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation-target-v5-ordinary-digest-preflight-raw.json",
+    "sha256": "b409d98eff24cffadbd1b9b9aebb2322bc8dd85d107789dc519220cea2e5f481"
   },
   "limitations": [
     "Synthetic CPU fixtures establish executable scope and format, not model diversity.",

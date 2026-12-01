@@ -31,7 +31,7 @@
     "private_plan_v3"
   ],
   "allow_missing_seed": false,
-  "feedback_scope": "Exactly four ordinary outcomes from sealed TRAIN job; historical v3 explicitly labelled, no probe scores or held-out inputs. Operator feasibility only; not evidence of v4 policy improvement.",
+  "feedback_scope": "Exactly four ordinary outcomes from sealed TRAIN job; historical v3 explicitly labelled, no probe scores or held-out inputs. Operator feasibility only; not evidence of v4 policy improvement. The model-facing ordinary_feedback_sha256 excludes all provenance and probe artifact hashes.",
   "gate": {
     "per_family_calls": 12,
     "minimum_valid_nonidentity_per_family": 8,
@@ -87,6 +87,6 @@
     "memory:assertions",
     null
   ],
-  "change_from_v4": "Typed target emitted by balanced seeded five-target cycles; schema and prompt disclose assigned target. Replacement values, text targets and text values remain model-selected. All existing family gates unchanged.",
+  "change_from_v4": "Typed target emitted by balanced seeded five-target cycles; schema and prompt disclose assigned target. Replacement values, text targets and text values remain model-selected. All existing family gates unchanged. Additional prospective correction before any v5 calls: model-facing feedback digest covers only permitted ordinary TRAIN feedback, excluding provenance/probe hashes; full audit digest remains in WAL metadata.",
   "target_coverage_rule": "Coverage of target names is emitter-controlled, never evidence of model target diversity. Report eligible and unique replacements within each target alongside unchanged global gates."
 }

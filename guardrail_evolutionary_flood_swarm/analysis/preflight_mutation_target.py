@@ -70,7 +70,7 @@ def main():
         row['world']='Qxz.'*32
         for key,value in row.items():
             if type(value) is int:row[key]=10**9
-        row['rejection_counts']={k:10**9 for k in row['rejection_counts']}
+        row['rejection_counts']={k:10**9 for k in row['rejection_counts']};row['policy_error_requests']=10**9
     maximum=[]
     for index in indices:
         tokens=len(tokenizer.apply_chat_template(target_messages(large,index,bounded,'private_plan_v4',seed),tokenize=True,add_generation_prompt=True,enable_thinking=False));assert tokens<=3072

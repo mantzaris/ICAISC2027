@@ -68,4 +68,22 @@ class EmitterTests(unittest.TestCase):
             with patch('gprme.mutation.urlopen',return_value=response),patch.object(self,'unexpected_evaluation') as evaluate:search.run(adapter,compile_runtime_genome,evaluate,1,seed_genome=DEFAULT_GENOME)
             self.assertFalse(evaluate.called);self.assertEqual(search.total_gpu_seconds,2);self.assertEqual(search.history[0]['status'],'invalid_delta');adapter.close()
     def unexpected_evaluation(self,*args):raise AssertionError('invalid edit evaluated')
+
+class PromptNoninterferenceTests(unittest.TestCase):
+    def test_only_ordinary_feedback_affects_model_prompt_bytes(self):
+        from test_mutation_policy import fixture_panel
+        from gprme.mutation_emitter import public_feedback_digest
+        with tempfile.TemporaryDirectory() as folder:
+            candidate,job=fixture_panel(Path(folder));store=TrainingFeedbackStore('private_plan_v4');store.register(candidate,job)
+            feedback=store.for_parent(DEFAULT_GENOME);changed=copy.deepcopy(feedback)
+            changed['provenance']['artifact_sha256']['probe-only.json']='changed-probe-result-hash'
+            changed['provenance']['evaluation_sha256']='changed-whole-evaluation-containing-probes'
+            self.assertNotEqual(digest(feedback),digest(changed));self.assertEqual(public_feedback_digest(feedback),public_feedback_digest(changed))
+            for index in (0,1):
+                before=canonical(target_messages(DEFAULT_GENOME,index,feedback,'private_plan_v4',SEED)).encode()
+                after=canonical(target_messages(DEFAULT_GENOME,index,changed,'private_plan_v4',SEED)).encode()
+                self.assertEqual(before,after);self.assertNotIn(b'changed-probe',after)
+                changed_ordinary=copy.deepcopy(feedback);changed_ordinary['records'][0]['requests']+=1
+                self.assertNotEqual(before,canonical(target_messages(DEFAULT_GENOME,index,changed_ordinary,'private_plan_v4',SEED)).encode())
+
 if __name__=='__main__':unittest.main()
