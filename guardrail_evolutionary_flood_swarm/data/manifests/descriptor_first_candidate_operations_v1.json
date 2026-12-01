@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "first_candidate_operational_seal_and_storage_verified",
+  "recorded_utc": "2026-12-01T14:31:10.475832+00:00",
+  "run_directory": "work/descriptor_pilot_v1/20261201T141000Z",
+  "candidate_directory": "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-0-fb7323820b8d",
+  "job_key": "fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec",
+  "complete_marker_sha256": "1f8873f830f1f3430969f371818bf9482dab71f1e10d713372d72a29ef7a792f",
+  "all_sealed_artifact_bytes_verified": true,
+  "artifact_count": 95,
+  "current_candidate_file_count": 96,
+  "candidate_primary_bytes": 11999366,
+  "physical_costs": {
+    "cpu_seconds": 62.70265840000001,
+    "gpu_seconds": 874.1555541039997,
+    "input_tokens": 546866,
+    "output_tokens": 40074,
+    "requests": 409,
+    "wall_seconds": 874.355890573017
+  },
+  "required_full_pilot_candidates": 19,
+  "original_candidate_primary_allowance_bytes": 262276452,
+  "same_size19candidate_storage_scenario_bytes": 227987954,
+  "policy_scores_used_for_decisions": false,
+  "outcome_stopping": false,
+  "scope": "Operational checksum/storage/cost check only. No task score, descriptor, edge, empirical adequacy or pilot-completion claim. Continue all19 proposals under the existing declaration.",
+  "scenario_limit": "One candidate storage point does not bound other genomes or shared source/job overhead; original admission guards remain unchanged."
+}

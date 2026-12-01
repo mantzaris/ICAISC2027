@@ -1,0 +1,26 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "declared_utc": "2026-12-01T14:36:34.997264+00:00",
+  "closed_inputs": [
+    "work/descriptor_pilot_v1/20261201T141000Z/evaluation/candidate-0-fb7323820b8d",
+    "work/descriptor_pilot_v1/20261201T141000Z/evaluation/jobs/fb7323820b8dc3361529757c6955f144ba734e30ff7eaf5b20ae14acc49229ec",
+    "work/descriptor_pilot_v1/20261201T141000Z/source",
+    "work/descriptor_pilot_v1/20261201T141000Z/source_manifest.json",
+    "work/descriptor_pilot_v1/20261201T141000Z/configuration.json",
+    "work/descriptor_pilot_v1/20261201T141000Z/run_descriptor_search.py",
+    "work/descriptor_pilot_v1/20261201T141000Z/installation_verification.json",
+    "work/descriptor_pilot_v1/20261201T141000Z/pilot/observation-000.json",
+    "analysis/bootstrap_calibration_v1_results",
+    "analysis/bootstrap_calibration_v1.json",
+    "analysis/calibrate_crossed_bootstrap.py",
+    "analysis/check_margin_boundaries.py",
+    "analysis/replay_bootstrap_calibration.py",
+    "data/manifests/bootstrap_synthetic_calibration_v1.json",
+    "data/manifests/bootstrap_margin_boundary_revision_v1.json",
+    "data/manifests/bootstrap_calibration_validation_v1.json",
+    "data/manifests/descriptor_first_candidate_operations_v1.json"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "closure_basis": "Only first fully sealed descriptor candidate/job and its immutable source/configuration, plus completed synthetic calibration and arithmetic-boundary results. Remaining descriptor candidates, pilot aggregate ledger, active MAPPO and server logs excluded. First candidate artifact hashes independently verified for operational integrity only; no descriptor/quality decision.",
+  "same_filesystem_only": true
+}
