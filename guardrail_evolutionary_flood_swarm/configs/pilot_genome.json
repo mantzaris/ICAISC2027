@@ -1,0 +1,42 @@
+{
+  "delegation": "Request another physical sensor for two-source tasks.",
+  "memory": [
+    {
+      "limit": 8,
+      "order": "recent",
+      "store": "observations"
+    },
+    {
+      "limit": 8,
+      "order": "deadline",
+      "store": "tasks"
+    },
+    {
+      "limit": 4,
+      "order": "recent",
+      "store": "assertions"
+    }
+  ],
+  "message_priorities": [
+    "fresh_evidence",
+    "corroboration",
+    "task"
+  ],
+  "plan": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+  "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+  "roles": [
+    "sampler",
+    "verifier",
+    "relay",
+    "analyst"
+  ],
+  "triggers": [
+    "new_task",
+    "new_evidence",
+    "contact_change",
+    "plan_done",
+    "plan_expired",
+    "plan_rejected"
+  ],
+  "version": 2
+}

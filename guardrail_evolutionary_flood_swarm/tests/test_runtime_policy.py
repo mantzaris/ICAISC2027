@@ -165,6 +165,23 @@ class RuntimePolicyTests(unittest.TestCase):
         self.assertEqual(by_kind(normal),by_kind(reverse))
         self.assertEqual(normal.network.bandwidth,reverse.network.bandwidth)
 
+    def test_recent_receipts_are_bounded_private_and_stably_ordered(self):
+        e=self.engine(); a=e.agents['a0']; e.now=10
+        a.sent={f'h1:o{i:02}':9. for i in range(40)}
+        a.sent.update({'h1:expired':5.,'h1:future':10.1,'h1:newest':9.9})
+        before=deepcopy(a.sent)
+        selected=e.actor_context(a)['sent']
+        self.assertEqual(len(selected),32)
+        self.assertEqual(selected[0],'h1:newest')
+        self.assertEqual(selected[1:],[f'h1:o{i:02}' for i in range(31)])
+        self.assertNotIn('h1:expired',selected)
+        self.assertNotIn('h1:future',selected)
+        self.assertEqual(a.sent,before)  # Private evidence history is not erased.
+        a.sent=dict(reversed(list(a.sent.items())))
+        self.assertEqual(e.actor_context(a)['sent'],selected)
+        selected.clear()
+        self.assertEqual(a.sent,before)
+
     def test_network_priorities_are_stable_bounded_and_nonretroactive(self):
         n=Network(world(),bandwidth=2048); positions={'h0':(4,20),'g0':(5,20)}
         first=n.send('h0','g0',{'kind':'a'},0,10,priority=2)

@@ -1,0 +1,169 @@
+{
+  "compatibility": {
+    "bf16_matmul_verified": true,
+    "compute_capability": [
+      8,
+      9
+    ],
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA RTX 5000 Ada Generation",
+    "torch": "2.8.0+cu128"
+  },
+  "compatibility_patch": {
+    "manifest": {
+      "files": [
+        {
+          "backup": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/vllm_original/platforms_interface.py",
+          "original_sha256": "ff142312173c173dae20a8303cd10f9c29fa255862396655b6888d2fdb73fae5",
+          "patched_sha256": "90aa7d9cc75b94c0d4bb59ff797f70ff27baab268d2d66f86980a6a27a38aad1",
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/vllm/platforms/interface.py",
+          "relative": "platforms/interface.py"
+        },
+        {
+          "backup": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/vllm_original/v1_engine_utils.py",
+          "original_sha256": "8b43ee1ce71e531e4c6aca80a8a06489b15d550bf2bab25e042266b7b429c1c0",
+          "patched_sha256": "25a117941ca395d5d658d153900aa24a56ec5c235f56514f56e1f1ee26f09420",
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/vllm/v1/engine/utils.py",
+          "relative": "v1/engine/utils.py"
+        }
+      ],
+      "historical_patch_script": {
+        "note": "Original applied patch script; current script adds strict second-file checksum and idempotent provenance checks without changing patch bytes.",
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/vllm_original/patch_vllm_uuid-414da850580cbe6e657355a696d96fc310002967eeac06bc032cb3553e200fd5.py",
+        "sha256": "414da850580cbe6e657355a696d96fc310002967eeac06bc032cb3553e200fd5"
+      },
+      "patch_script_sha256": "ebf4a2e8ecfefd3d9f552fb66f8b09731e7fea28ec149bd852f6e6f90b7e8ef7",
+      "reason": "full UUID handling and preservation in child workers",
+      "upstream_issue": "https://github.com/vllm-project/vllm/issues/32569",
+      "version": "0.11.0+gprme.uuid1"
+    },
+    "manifest_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/vllm_uuid_patch.json",
+    "manifest_sha256": "cff86225e89e1ea60871651694deb824c29616352069c5c02999c9a4ae571ef5",
+    "patch_script_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/patch_vllm_uuid.py",
+    "patch_script_sha256": "ebf4a2e8ecfefd3d9f552fb66f8b09731e7fea28ec149bd852f6e6f90b7e8ef7",
+    "status": "compatibility_patch_sources_verified"
+  },
+  "concurrency": 2,
+  "context_tokens": 4096,
+  "driver_version": "590.48.01",
+  "dtype": "bfloat16",
+  "gpu_memory_utilization": 0.7,
+  "gpu_name": "NVIDIA RTX 5000 Ada Generation",
+  "gpu_total_mib": 32760.0,
+  "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+  "immutable_snapshot": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T055258642509Z-56b6edde12ed3061.json",
+    "recorded_utc": "20261201T055258642509Z",
+    "sha256": "56b6edde12ed306103b975a0a5b520d33dbd9e96d210db0c7bd4ae4eaf7c876e",
+    "status": "local_server_ready"
+  },
+  "launch": {
+    "argv": [
+      "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/bin/python",
+      "-m",
+      "vllm.entrypoints.openai.api_server",
+      "--model",
+      "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+      "--tokenizer",
+      "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+      "--served-model-name",
+      "Qwen/Qwen3-8B",
+      "--dtype",
+      "bfloat16",
+      "--max-model-len",
+      "4096",
+      "--max-num-seqs",
+      "2",
+      "--gpu-memory-utilization",
+      "0.70",
+      "--max-num-batched-tokens",
+      "4096",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000",
+      "--disable-log-requests"
+    ],
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "log_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/server-20261201T055110096490Z.log",
+    "pid": 489648,
+    "process_identity": {
+      "cmdline": [
+        "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/bin/python",
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--model",
+        "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+        "--tokenizer",
+        "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+        "--served-model-name",
+        "Qwen/Qwen3-8B",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "4096",
+        "--max-num-seqs",
+        "2",
+        "--gpu-memory-utilization",
+        "0.70",
+        "--max-num-batched-tokens",
+        "4096",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--disable-log-requests"
+      ],
+      "start_ticks": "1981745"
+    },
+    "started_utc": "20261201T055110096490Z",
+    "status": "ready"
+  },
+  "model": "Qwen/Qwen3-8B",
+  "model_file_verification": {
+    "bytes": 16397461266,
+    "files": 15,
+    "manifest_sha256": "f1eda5f834aed6ba4b01d0eb1ffb360f795e6ba7a3f080e2bb659a0a24d28be5",
+    "status": "all_files_rehashed_before_launch",
+    "verified_utc": "2026-12-01T05:51:07.194973+00:00"
+  },
+  "model_manifest_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/local_model.json",
+  "model_manifest_sha256": "f1eda5f834aed6ba4b01d0eb1ffb360f795e6ba7a3f080e2bb659a0a24d28be5",
+  "model_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "remote_inference": false,
+  "requirements_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/local_gpu_requirements.lock",
+  "requirements_sha256": "7deb748ad1124fc55ef6bab4a4922fa2b49797600e4ff3e164f7f398b7538cf7",
+  "server_models": {
+    "data": [
+      {
+        "created": 1796104378,
+        "id": "Qwen/Qwen3-8B",
+        "max_model_len": 4096,
+        "object": "model",
+        "owned_by": "vllm",
+        "parent": null,
+        "permission": [
+          {
+            "allow_create_engine": false,
+            "allow_fine_tuning": false,
+            "allow_logprobs": true,
+            "allow_sampling": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "created": 1796104378,
+            "group": null,
+            "id": "modelperm-a2c8e08e3fee451086d48cab55d83d24",
+            "is_blocking": false,
+            "object": "model_permission",
+            "organization": "*"
+          }
+        ],
+        "root": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218"
+      }
+    ],
+    "object": "list"
+  },
+  "status": "local_server_ready",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}

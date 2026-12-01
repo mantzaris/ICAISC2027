@@ -17,7 +17,7 @@ STATE=PROJECT/'work/local_gpu_setup/server.json'
 MODEL=PROJECT/'data/manifests/local_model.json'
 INSTALL=PROJECT/'data/manifests/local_installation.json'
 sys.path.insert(0,str(PROJECT/'src'))
-from gprme.installation import verify_model_files, publish_installation, process_identity, atomic_json
+from gprme.installation import verify_model_files, publish_installation, process_identity, atomic_json, verify_compatibility_patch
 
 def save(path, value):
     atomic_json(path,value)
@@ -52,6 +52,7 @@ def main():
         except OSError as error: raise RuntimeError('port 8000 occupied; preserving existing listener') from error
     model=json.loads(MODEL.read_text())
     if model['status']!='all_files_verified_against_upstream': raise RuntimeError('unverified model snapshot')
+    compatibility_patch=verify_compatibility_patch(PROJECT/'data/manifests/vllm_uuid_patch.json',PROJECT/'scripts/patch_vllm_uuid.py')
     print('Rehashing pinned model snapshot before launch',flush=True)
     model_file_verification=verify_model_files(MODEL)
     inventory=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,name,memory.total,memory.used,driver_version','--format=csv,noheader,nounits'],text=True)
@@ -64,6 +65,7 @@ def main():
         HF_HOME=str(PROJECT/'cache/huggingface'),XDG_CACHE_HOME=str(PROJECT/'cache'),
         TORCH_HOME=str(PROJECT/'cache/torch'),TRITON_CACHE_DIR=str(PROJECT/'cache/triton'),
         VLLM_CACHE_ROOT=str(PROJECT/'cache/vllm'),TMPDIR=str(PROJECT/'cache/tmp'),
+        VLLM_RPC_BASE_PATH='cache/tmp',
         HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',VLLM_NO_USAGE_STATS='1',DO_NOT_TRACK='1',
         OMP_NUM_THREADS='4',TOKENIZERS_PARALLELISM='false',PYTHONDONTWRITEBYTECODE='1')
     python=PROJECT/'.venv/bin/python'
@@ -86,7 +88,7 @@ def main():
     state={'pid':child.pid,'process_identity':proc_identity(child.pid),'started_utc':stamp,
            'gpu_uuid':uuid,'argv':argv,'log_path':str(log_path),'status':'starting'}
     save(STATE,state)
-    installation={'status':'cuda_smoke_verified_server_starting','compatibility':compatibility,
+    installation={'status':'cuda_smoke_verified_server_starting','compatibility':compatibility,'compatibility_patch':compatibility_patch,
                   'model':model['model'],'model_revision':model['model_revision'],'tokenizer_revision':model['tokenizer_revision'],
                   'model_path':model['local_path'],'model_manifest_sha256':hashlib.sha256(MODEL.read_bytes()).hexdigest(),
                   'model_manifest_path':str(MODEL),'model_file_verification':model_file_verification,

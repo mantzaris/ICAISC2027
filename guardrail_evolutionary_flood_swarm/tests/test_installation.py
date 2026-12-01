@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from gprme.installation import (publish_installation, sha256, verify_installation,
-                                verify_model_files)
+                                verify_model_files, verify_compatibility_patch)
 
 
 class InstallationTests(unittest.TestCase):
@@ -38,6 +38,17 @@ class InstallationTests(unittest.TestCase):
                         'requirements_path': str(lock), 'requirements_sha256': sha256(lock),
                         'gpu_uuid': 'GPU-test', 'gpu_name': 'NVIDIA RTX 5000 Ada Generation',
                         'launch': {'pid': 123, 'process_identity': identity, 'argv': argv, 'gpu_uuid': 'GPU-test'}}
+        patch_root = root / 'patch'; patch_root.mkdir()
+        patch_script = patch_root / 'patch.py'; patch_script.write_text('# frozen reproduction fixture\n')
+        patch_files = []
+        for index, relative in enumerate(['platforms/interface.py', 'v1/engine/utils.py']):
+            original = patch_root / ('original-' + str(index)); original.write_text('original')
+            changed = patch_root / ('patched-' + str(index)); changed.write_text('patched')
+            patch_files.append({'relative': relative, 'path': str(changed), 'backup': str(original),
+                                'original_sha256': sha256(original), 'patched_sha256': sha256(changed)})
+        patch_path = manifests / 'vllm_uuid_patch.json'
+        patch_path.write_text(json.dumps({'version': '0.11.0+gprme.uuid1', 'patch_script_sha256': sha256(patch_script), 'files': patch_files}))
+        installation['compatibility_patch'] = verify_compatibility_patch(patch_path, patch_script)
         publish_installation(root, installation)
         return manifests / 'local_installation.json', installation, identity
 
@@ -105,4 +116,14 @@ class InstallationTests(unittest.TestCase):
                 path, install, identity = self.fixture(Path(tmp))
                 with Path(install[field]).open('a') as stream: stream.write(' ')
                 with self.assertRaisesRegex(ValueError, 'changed after launch'):
+                    self.verify(path, install, identity)
+
+    def test_compatibility_patch_source_and_reproduction_script_tampering_rejected(self):
+        for changed in ['source', 'script']:
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as tmp:
+                path, install, identity = self.fixture(Path(tmp))
+                patch_record = install['compatibility_patch']
+                target = patch_record['manifest']['files'][0]['path'] if changed == 'source' else patch_record['patch_script_path']
+                with Path(target).open('a') as stream: stream.write('changed')
+                with self.assertRaisesRegex(ValueError, 'compatibility patch.*checksum mismatch'):
                     self.verify(path, install, identity)

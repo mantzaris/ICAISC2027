@@ -4,6 +4,7 @@ from dataclasses import dataclass, asdict
 import hashlib
 import json
 import math
+import re
 
 
 def canonical(value):
@@ -42,21 +43,53 @@ class Observation:
 
 
 OPS = ('move', 'sample', 'inspect', 'request', 'transmit', 'role', 'spawn', 'retire', 'wait')
-# Compact grammar must be measured against the actual 192-token cap in pilot.
+ARGUMENT_LIMITS = {'move': (2, 2), 'sample': (0, 0), 'inspect': (1, 8),
+                   'request': (2, 2), 'transmit': (2, 8), 'role': (1, 1),
+                   'spawn': (2, 8), 'retire': (0, 0), 'wait': (0, 0)}
+# Canonical decimal coordinates in [0,40], represented as plan argument strings.
+# No signs, exponents, leading zeroes, NaN/Inf or model-copied placeholders.
+COORDINATE_PATTERN = r'^([0-9](\.[0-9]{1,126})?|[1-3][0-9](\.[0-9]{1,125})?|40(\.0{1,125})?)$'
+
+
+def _step_schema(operation):
+    minimum, maximum = ARGUMENT_LIMITS[operation]
+    item = {'type': 'string', 'minLength': 1, 'maxLength': 128}
+    if operation == 'move':
+        # xgrammar0.1.25 ignores length keywords alongside pattern; encode
+        # the1..128-character limit directly in the numeric regex instead.
+        item = {'type': 'string', 'pattern': COORDINATE_PATTERN}
+    return {'type': 'object', 'additionalProperties': False,
+            'required': ['op', 'args'],
+            # Preserve insertion order in HTTP payload: decide op before args.
+            'properties': {'op': {'type': 'string', 'enum': [operation]},
+                           'args': {'type': 'array', 'minItems': minimum,
+                                    'maxItems': maximum, 'items': item}}}
+
+
 PLAN_SCHEMA = {
     'type': 'object', 'additionalProperties': False,
     'required': ['expires', 'requires', 'steps', 'fallback'],
     'properties': {
         'expires': {'type': 'number'},
-        'requires': {'type': 'array', 'maxItems': 8, 'items': {'type': 'string'}},
-        'fallback': {'type': 'string', 'enum': ['wait']},
+        'requires': {'type': 'array', 'maxItems': 8,
+                     'items': {'type': 'string', 'minLength': 1, 'maxLength': 128}},
         'steps': {'type': 'array', 'minItems': 1, 'maxItems': 4,
-                  'items': {'type': 'object', 'additionalProperties': False,
-                            'required': ['op', 'args'],
-                            'properties': {'op': {'type': 'string', 'enum': list(OPS)},
-                                           'args': {'type': 'array', 'maxItems': 8,
-                                                    'items': {'type': 'string'}}}}}}}
+                  'items': {'anyOf': [_step_schema(op) for op in OPS]}},
+        'fallback': {'type': 'string', 'enum': ['wait']}}}
 
+
+def plan_schema_for_context(now):
+    """Set the common prospective 10–90 second validity window at request time.
+
+    This constrains proposal format/admissibility; it selects no action, role,
+    target, evidence ID or policy. The executor still rejects expired responses
+    at actual completion and independently checks every primitive/precondition.
+    """
+    if type(now) not in (int, float) or not math.isfinite(now) or now < 0:
+        raise ValueError('finite nonnegative local context time required')
+    result = json.loads(json.dumps(PLAN_SCHEMA))
+    result['properties']['expires'].update(minimum=now + 10., maximum=now + 90.)
+    return result
 
 class InvalidPlan(ValueError):
     pass
@@ -71,22 +104,20 @@ def compile_plan(raw):
             raise InvalidPlan('invalid expiry')
         if p['fallback'] != 'wait' or not isinstance(p['requires'], list) or len(p['requires']) > 8:
             raise InvalidPlan('invalid preconditions/fallback')
-        if any(not isinstance(x, str) for x in p['requires']):
+        if any(not isinstance(x, str) or not 1 <= len(x) <= 128 for x in p['requires']):
             raise InvalidPlan('preconditions must be observation IDs')
         if not isinstance(p['steps'], list) or not 1 <= len(p['steps']) <= 4:
             raise InvalidPlan('plan step limit')
-        lengths = {'move': (2, 2), 'sample': (0, 0), 'inspect': (1, 8),
-                   'request': (2, 2), 'transmit': (2, 8), 'role': (1, 1),
-                   'spawn': (2, 8), 'retire': (0, 0), 'wait': (0, 0)}
+        lengths = ARGUMENT_LIMITS
         for s in p['steps']:
             if set(s) != {'op', 'args'} or s['op'] not in OPS:
                 raise InvalidPlan('operation not allowlisted')
-            if not isinstance(s['args'], list) or any(not isinstance(x, str) or len(x) > 128 for x in s['args']):
+            if not isinstance(s['args'], list) or any(not isinstance(x, str) or not 1 <= len(x) <= 128 for x in s['args']):
                 raise InvalidPlan('invalid primitive arguments')
             lo, hi = lengths[s['op']]
             if not lo <= len(s['args']) <= hi:
                 raise InvalidPlan('argument count')
-            if s['op'] == 'move' and any(not math.isfinite(float(x)) or not 0 <= float(x) <= 40 for x in s['args']):
+            if s['op'] == 'move' and any(re.fullmatch(COORDINATE_PATTERN, x) is None or not math.isfinite(float(x)) or not 0 <= float(x) <= 40 for x in s['args']):
                 raise InvalidPlan('waypoint outside arena')
         return p
     except (TypeError, KeyError, json.JSONDecodeError, ValueError, OverflowError) as e:

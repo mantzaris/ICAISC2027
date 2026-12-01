@@ -1,0 +1,134 @@
+{
+  "artifacts_sha256": {
+    "configs/pilot_genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "src/gprme/engine.py": "8a0a4310f9edf6f6e699af3838d49a37da3645e38175e564542989aae9aad1c5",
+    "src/gprme/runtime_policy.py": "92498db9b971b26fd852b3ac71e985373ad7f9b87f4bff6084467502137c5925",
+    "src/gprme/schema.py": "dcab712446b6eef2a2e7b593f63f784729779ca395c40e8bca380a0c1f0c2cac",
+    "src/gprme/serving.py": "284a162fe8abe7bf79b3f8214a94e745e0997395ae5be1fe2f9af43b775ccef9",
+    "work/genome_token_preflight/measure.py": "1cdf74ab322f966c506e9e0cdd965c78299f2c3341af9cf45c3bfde99af97bc0",
+    "work/genome_token_preflight/measure_after_prompt.py": "fb6ecf7f444d3913f3164951b5bd572bc2e4db6bd3e5a46e7f2a9f03cbd455c3",
+    "work/genome_token_preflight/measurements_after_receipt_bound.json": "0f487aa9554a9a081c1d7381fb0e8073e28fc0b6742d268743acd0f69f3ab38c",
+    "work/genome_token_preflight/measurements_after_strict_schema_prompt.json": "170e7152ff64f6d81320672023271d878fdfc27f35411bc2beaf5cc4984983c2",
+    "work/genome_token_preflight/measurements_before_receipt_bound.json": "6e960a3a8ee58177d4db2d4279a359ab07c2d0456595f3d84db6a6b3400c3532",
+    "work/strict_plan_schema/xgrammar_validation.json": "18e451cee8fe3c249e7e86df06c63790866abe677ad4a16fae5db42e339858e5"
+  },
+  "conventional_development_contexts": {
+    "bodies": 8,
+    "contexts": 580,
+    "max_prompt_tokens": 2893,
+    "over_cap_contexts": 0,
+    "total_physics_steps": 1800,
+    "world_seed": 778
+  },
+  "decision_basis": "Original tokenizer-only development choice retained; stricter generation schema/prompt follows failed actual development episode0 (96 rejections, zero executed primitives); no confirmatory outcomes accessed.",
+  "default_genome_retained": true,
+  "limitations": [
+    "Finite fixture coverage is not a proof all future contexts fit.",
+    "Longer evolved instructions/IDs or changed maps require token checks.",
+    "Dense 25-neighbor geometry is a context stress fixture, not a physical validation.",
+    "Overflow remains an explicit local policy failure; no hidden tokenizer truncation."
+  ],
+  "model": "Qwen/Qwen3-8B",
+  "pilot_genome": "configs/pilot_genome.json",
+  "pilot_memory_limits": {
+    "assertions": 4,
+    "observations": 8,
+    "tasks": 8
+  },
+  "prechange_dense_default": {
+    "fixture": "dense_private_context",
+    "limits": "24/24/8",
+    "prompt_sha256": "d7430dc4d76e80aff078e8fe07f67987bf0cc1b825aaee589cbcfe5eef12dba2",
+    "prompt_tokens": 5771,
+    "selected_counts": {
+      "assertions": 8,
+      "neighbors": 25,
+      "observations": 24,
+      "sent": 0,
+      "tasks": 24
+    },
+    "within_3904": false
+  },
+  "prior_preflight": {
+    "path": "work/genome_token_preflight/context_preflight_before_strict_schema.json",
+    "prior_max_prompt_tokens": 3560,
+    "sha256": "69a17c5326b1e7f1214387c7c7da5ac98ed890185ed0e4f47815221792460c42"
+  },
+  "recorded_utc": "2026-12-01T05:59:47.406401+00:00",
+  "resume_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python work/genome_token_preflight/measure_after_prompt.py",
+  "runtime_output_cap": 192,
+  "runtime_prompt_cap": 3904,
+  "schema": 1,
+  "schema_revision": {
+    "action_selection": "model only; schema selects no primitive/target/role/evidence ID",
+    "argument_lengths": "per primitive shared with compile_plan",
+    "coordinate_strings": "canonical decimal0..40; regex encodes1..128 characters",
+    "expiry_window_seconds_after_context_time": [
+      10,
+      90
+    ],
+    "installed_decoder_validation": "xgrammar0.1.25 compiled/matched static and fractional-expiry schemas; no inference",
+    "op_branching": "disjoint anyOf branches"
+  },
+  "selected_pilot_dense_fixtures": [
+    {
+      "fixture": "dense_private_context",
+      "input_receipts": 0,
+      "limits": "8/8/4",
+      "prompt_sha256": "82957445e7259dd68988816d6825c52ffc006a48a9c796b45d0b2fac1ff8a486",
+      "prompt_tokens": 3100,
+      "selected_counts": {
+        "assertions": 4,
+        "neighbors": 25,
+        "observations": 8,
+        "sent": 0,
+        "tasks": 8
+      },
+      "within_3904": true
+    },
+    {
+      "fixture": "dense_private_context",
+      "input_receipts": 32,
+      "limits": "8/8/4",
+      "prompt_sha256": "4795b6bc2d3d4a6b7c322d48e6e7c3706c631cf0ec0648953b44635c0ae55700",
+      "prompt_tokens": 3698,
+      "selected_counts": {
+        "assertions": 4,
+        "neighbors": 25,
+        "observations": 8,
+        "sent": 32,
+        "tasks": 8
+      },
+      "within_3904": true
+    },
+    {
+      "fixture": "dense_private_context",
+      "input_receipts": 64,
+      "limits": "8/8/4",
+      "prompt_sha256": "eec28ca36ace112985499f7c7c3965f533c3b62c4006f218f9c86e66cf5894b8",
+      "prompt_tokens": 3703,
+      "selected_counts": {
+        "assertions": 4,
+        "neighbors": 25,
+        "observations": 8,
+        "sent": 32,
+        "tasks": 8
+      },
+      "within_3904": true
+    }
+  ],
+  "selected_pilot_max_measured_prompt_tokens": 3703,
+  "selected_pilot_min_measured_headroom_tokens": 201,
+  "server_requests": 0,
+  "shared_context_sent_receipts": {
+    "applies_to_all_backends": true,
+    "maximum": 32,
+    "ordering": "descending send time, ascending receipt ID for ties",
+    "private_raw_history_retained": true,
+    "window_seconds": 5
+  },
+  "status": "development_prompt_and_schema_revision_after_failed_first_episode",
+  "tokenizer_local_only": true,
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "total_context_tokens": 4096
+}

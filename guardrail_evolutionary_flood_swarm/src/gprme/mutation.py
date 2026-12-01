@@ -61,7 +61,7 @@ class ModelMutation:
         started = time.monotonic()
         record.update(origin='vllm', start_wall=started)
         try:
-            request = Request(self.endpoint + '/v1/chat/completions', data=canonical(payload).encode(), headers={'Content-Type': 'application/json'})
+            request = Request(self.endpoint + '/v1/chat/completions', data=json.dumps(payload,separators=(',',':'),allow_nan=False).encode(), headers={'Content-Type': 'application/json'})
             with urlopen(request, timeout=180) as response:
                 output = json.load(response)
             record['response'] = output

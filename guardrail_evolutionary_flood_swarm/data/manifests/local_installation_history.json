@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "snapshots": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T054416128860Z-81b7f530aebf3767.json",
+      "recorded_utc": "20261201T054416128860Z",
+      "sha256": "81b7f530aebf3767f9813120003c3763778bb390ad352199013e63b42e598537",
+      "status": "cuda_smoke_verified_server_starting"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T054432229579Z-99db70efdaa17cd6.json",
+      "recorded_utc": "20261201T054432229579Z",
+      "sha256": "99db70efdaa17cd65da2fb0ca95ea6220ed950963e586bd0bfae9c1f65eb8a49",
+      "status": "server_start_failed"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T054858003622Z-538dc190ad07a1a3.json",
+      "recorded_utc": "20261201T054858003622Z",
+      "sha256": "538dc190ad07a1a32aa9d26082193488b0582e9b36f3818a05439e2f9a95f725",
+      "status": "cuda_smoke_verified_server_starting"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T054918111262Z-f2c0c447a77729dc.json",
+      "recorded_utc": "20261201T054918111262Z",
+      "sha256": "f2c0c447a77729dcb7a603f26c5ea60356e6eb4b92bdc2d4af0357808e9bdd95",
+      "status": "server_start_failed"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T055110370074Z-0aecdc4e579919fe.json",
+      "recorded_utc": "20261201T055110370074Z",
+      "sha256": "0aecdc4e579919fe235c78b916569236a5a4e5f1e11309bc3c76ba89d1e45307",
+      "status": "cuda_smoke_verified_server_starting"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T055258642509Z-56b6edde12ed3061.json",
+      "recorded_utc": "20261201T055258642509Z",
+      "sha256": "56b6edde12ed306103b975a0a5b520d33dbd9e96d210db0c7bd4ae4eaf7c876e",
+      "status": "local_server_ready"
+    }
+  ]
+}

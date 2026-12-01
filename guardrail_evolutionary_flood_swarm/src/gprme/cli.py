@@ -14,7 +14,7 @@ from .installation import verify_installation
 from .telemetry import GPUTelemetry
 from .controllers import ClassicalController
 from .engine import Engine
-from .schema import canonical
+from .schema import canonical, DEFAULT_GENOME, compile_genome
 from .serving import FixtureBackend, VLLMBackend
 from .world import development_world
 
@@ -48,7 +48,9 @@ def main(argv=None):
     # No destructive output replacement and no silent rerun of completed attempts.
     args.out.mkdir(parents=True,exist_ok=False)
     source=Path(__file__).parent
-    source_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(source.glob('*.py'))}
+    snapshot=args.out/'source_snapshot'; snapshot.mkdir()
+    for path in sorted(source.glob('*.py')): shutil.copy2(path,snapshot/path.name)
+    source_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(snapshot.glob('*.py'))}
     try: commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     except subprocess.CalledProcessError: commit=None
     manifest={'schema':1,'status':'running','namespace':'PILOT_REFERENCE_V1','source_commit':commit,
@@ -63,6 +65,10 @@ def main(argv=None):
     durable=[]
     telemetry=None
     try:
+        genome=compile_genome(json.loads(args.genome.read_text()) if args.genome else DEFAULT_GENOME)
+        write_json(args.out/'genome.json',genome)
+        manifest['genome_sha256']=hashlib.sha256((args.out/'genome.json').read_bytes()).hexdigest()
+        write_json(args.out/'manifest.json',manifest)
         if args.backend=='classical':
             backend=FixtureBackend(ClassicalController().decide)
             backend.name='CLASSICAL_DEVELOPMENT'
@@ -73,10 +79,9 @@ def main(argv=None):
             manifest.update(model_revision_verified=True,installation_sha256=verification['installation_sha256'],
                             verification_scope=verification['scope'])
             write_json(args.out/'manifest.json',manifest)
-            genome=json.loads(args.genome.read_text()) if args.genome else None
             backend=VLLMBackend(args.endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed,genome=genome)
         engine=Engine(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
-                      fixed_total=args.fixed_total,journal=args.out/'credits.jsonl')
+                      fixed_total=args.fixed_total,journal=args.out/'credits.jsonl',genome=genome)
         for owner, attribute, name in [(engine, 'events', 'events'), (engine.network, 'events', 'network'),
                                        (engine, 'trajectory', 'trajectories'), (engine, 'requests_log', 'completions'),
                                        (backend, 'raw_records', 'model_raw'),

@@ -68,6 +68,31 @@ def verify_model_files(manifest_path):
             'files': len(seen), 'bytes': total, 'manifest_sha256': sha256(manifest_path)}
 
 
+def verify_compatibility_patch(manifest_path, script_path):
+    """Verify the exact two-file UUID backport and its reproduction source."""
+    manifest_path, script_path = Path(manifest_path), Path(script_path)
+    payload = manifest_path.read_bytes()
+    manifest = json.loads(payload)
+    if manifest.get('version') != '0.11.0+gprme.uuid1':
+        raise ValueError('unexpected vLLM compatibility patch version')
+    if sha256(script_path) != manifest.get('patch_script_sha256'):
+        raise ValueError('compatibility patch script checksum mismatch')
+    rows = manifest.get('files', [])
+    if len(rows) != 2 or {row['relative'] for row in rows} != {'platforms/interface.py', 'v1/engine/utils.py'}:
+        raise ValueError('compatibility patch must identify exactly the two reviewed files')
+    for row in rows:
+        if sha256(row['path']) != row['patched_sha256']:
+            raise ValueError('installed compatibility patch source checksum mismatch: ' + row['relative'])
+        if sha256(row['backup']) != row['original_sha256']:
+            raise ValueError('compatibility patch original backup checksum mismatch')
+    historical = manifest.get('historical_patch_script')
+    if historical and sha256(historical['path']) != historical['sha256']:
+        raise ValueError('historical patch script checksum mismatch')
+    return {'status': 'compatibility_patch_sources_verified', 'manifest_path': str(manifest_path.resolve()),
+            'manifest_sha256': hashlib.sha256(payload).hexdigest(), 'patch_script_path': str(script_path.resolve()),
+            'patch_script_sha256': sha256(script_path), 'manifest': manifest}
+
+
 def publish_installation(project, installation):
     """Archive immutable status snapshots; retain compact tracked references."""
     project = Path(project)
@@ -137,6 +162,12 @@ def verify_installation(path, endpoint, model, model_revision, tokenizer_revisio
         raise ValueError('no matching model byte verification at launch')
     if sha256(installation['requirements_path']) != installation['requirements_sha256']:
         raise ValueError('environment lock changed after launch')
+    patch = installation.get('compatibility_patch')
+    if patch is None:
+        raise ValueError('missing UUID compatibility patch attestation')
+    verified_patch = verify_compatibility_patch(patch['manifest_path'], patch['patch_script_path'])
+    if verified_patch != patch:
+        raise ValueError('compatibility patch changed after launch')
     launch = installation['launch']
     identity = process_identity(launch['pid'])
     if identity != launch['process_identity'] or identity['cmdline'] != launch['argv']:

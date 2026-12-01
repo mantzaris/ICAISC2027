@@ -2,10 +2,11 @@
 from concurrent.futures import ThreadPoolExecutor, Future
 from dataclasses import dataclass
 import json
+import hashlib
 import time
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
-from .schema import canonical, PLAN_SCHEMA, DEFAULT_GENOME, compile_genome, compile_plan, InvalidPlan
+from .schema import canonical, PLAN_SCHEMA, DEFAULT_GENOME, compile_genome, compile_plan, InvalidPlan, plan_schema_for_context
 
 
 class LocalPromptLimit(ValueError):
@@ -78,7 +79,7 @@ class VLLMBackend:
         record={'request_id':request_id,'kind':'runtime','origin':'vllm','context':context,
                 'start_wall':submitted,'dispatch_wall':time.monotonic(),'server_request':False}
         try:
-            messages=[{'role':'system','content': 'You control one civilian sensing software agent. Use only supplied local records. Return compact JSON under 192 output tokens. All args are flat arrays of strings: move ["x","y"]; sample []; inspect ["observation_id"]; request ["peer","task_id"]; transmit ["peer","observation_id",...]; role ["name"]; spawn ["host","role","inherited_observation_id",...]; retire []; wait []. Expires is absolute simulation time; choose sufficient future validity for inference queue and motion. Requires lists locally held observation IDs. Fallback is wait. Protocol: '+canonical(self.genome)},
+            messages=[{'role':'system','content': 'You control one civilian monitoring software agent using only its private records below. Produce one short executable plan, at most four steps and 192 output tokens. The goal is fresh evidence delivered to the requested gateway before each known task deadline. Sampling must occur within 2 m of the task after its release; corroboration needs distinct physical sensors. Tools are not evidence IDs. Move takes exactly two numeric coordinate strings copied or computed from local map/task positions, never host or gateway names. Sample and wait take no arguments. Inspect takes existing observation IDs. Request takes a reachable peer ID then a known task ID. Transmit takes a reachable peer ID followed by existing observation IDs. Role takes one allowed role. Spawn takes a host ID, role, and optional existing observation IDs; children add no physical sensor. Retire takes no arguments. A new sample ID is available only in a later context: never invent it. The requires list is empty unless citing existing local observation IDs. Choose absolute expiry between current time plus 10 and current time plus 90 seconds, allowing travel at 0.5 m/s and inference delay. Fallback is wait. Use actual values from the records, never symbolic placeholders. When nothing useful can be done, wait. Coordination protocol: '+canonical(self.genome)},
                       {'role':'user','content':canonical(context)}]
             prompt=self.tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,enable_thinking=False)
             record['local_prompt_tokens']=len(prompt)
@@ -87,11 +88,12 @@ class VLLMBackend:
             payload={'model':self.model,'messages':messages,'max_tokens':192,'temperature':.7,
                      'top_p':.8,'top_k':20,'seed':self.seed+int(request_id.rsplit('-',1)[-1]),
                      'chat_template_kwargs':{'enable_thinking':False},
-                     'response_format':{'type':'json_schema','json_schema':{'name':'local_plan','schema':PLAN_SCHEMA}}}
-            record.update(request=payload,server_request=True)
+                     'response_format':{'type':'json_schema','json_schema':{'name':'local_plan','schema':plan_schema_for_context(context['time'])}}}
+            body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
+            record.update(request=payload,server_request=True,request_body_sha256=hashlib.sha256(body).hexdigest(),request_serialization='compact JSON preserving schema insertion order')
             self.lifecycle_records.append({'event':'dispatch_intent','request_id':request_id,
                 'monotonic':time.monotonic(),'endpoint':self.endpoint,'request':payload})
-            req=Request(self.endpoint+'/v1/chat/completions',data=canonical(payload).encode(),headers={'Content-Type':'application/json'})
+            req=Request(self.endpoint+'/v1/chat/completions',data=body,headers={'Content-Type':'application/json'})
             with urlopen(req,timeout=180) as response:
                 result=json.load(response)
             record['response']=result

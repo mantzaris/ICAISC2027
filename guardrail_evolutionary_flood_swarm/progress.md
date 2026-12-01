@@ -8,6 +8,17 @@ The continuation adds compiled genome v2 rules, shared obstacle routing and inte
 
 ## December 1 continuation milestone
 
+### Live serving established; first policy failure retained
+
+The pinned BF16 Qwen server is ready locally on 127.0.0.1:8000. PyTorch 2.8.0+cu128 BF16 matrix checks passed on the RTX alone. vLLM 0.11.0 required a small documented UUID-compatibility patch (source/backups/script hashes in `data/manifests/vllm_uuid_patch.json`) and relative `VLLM_RPC_BASE_PATH=cache/tmp` to fit Linux Unix-socket limits. Both failed startup attempts remain in `work/local_gpu_setup`; no model/dtype/context/concurrency reduction occurred. Current server PID 489648, engine PID 490054, launch log `server-20261201T055110096490Z.log`; use identity-checked `scripts/local_server.py status/stop` rather than signaling an unverified PID.
+
+First complete actual-model episode: `work/local_pilot/episode-n8-healthy-seed100-attempt0`, 1,800 physics steps, 96 HTTP completions, 65,081 prompt / 5,355 output tokens. **All 96 plans were rejected; no primitive or task completed.** Independent audit distinguishes 89 grammar-invalid outputs, one late plan, six unavailable-precondition rejections. Mean end-to-end latency 7.490 s includes mean worker queue 5.563 s; mean HTTP stage 1.922 s. Selected-board energy 19,303.013 J from NVML counter over the sampled interval; GPU allocation wall interval 180.100 s is not GPU kernel-active time or host electricity. Raw artifacts and exact-hash source snapshots are retained; `data/manifests/local_episode_attempt0_audit.json` independently reconciles hashes/counts. This is a failed development policy/interface attempt, not a confirmatory comparison.
+
+Before the next attempt, the generation schema now has per-primitive argument counts, numeric coordinates, bounded references, and request-local expiry 10–90 s after context time. HTTP JSON preserves schema property order (operation before arguments), and the prompt explains tool semantics without symbolic example placeholders. The model still chooses every action/target; no scripted-controller fallback exists. Pilot genome 8/8/4 records with 32 recent receipts was chosen prospectively from tokenizer stress checks; revised prompt maximum 3,703 tokens leaves 201 below 3,904 in tested fixtures. All prior measurements are retained. Reflection and mutation use the same ordered serialization going forward. These are development revisions that must be applied consistently and frozen before any confirmatory run.
+
+All 151 current project-environment tests pass, including actual xgrammar compilation/admission checks with synthetic inputs. Exact current-source snapshots are captured before subsequent episode/pilot execution. The first implementation milestone is commit `a529144`; no push.
+
+
 - Compiled version 2 trigger scheduling, private memory selection, and message priorities now affect execution. Legacy v1 evidence remains untouched; explicit migration rejects undefined free-text semantics. See `docs/executable_genome.md`.
 - Shared CPU low-level navigation uses visibility-graph obstacle routes and integrated bounded braking; 100 seeded route regressions pass. Abrupt collision safety projections remain explicitly logged exceptions, and multi-body deadlocks/independent-engine fidelity remain open.
 - Evidence streams fsync each complete record, including model context before enqueue and HTTP dispatch intent before sending. Interrupted UTF-8/JSON tails are recoverable with an explicit invalid-line count. This is crash evidence retention, not automatic episode resume or an external backup.
@@ -30,7 +41,7 @@ Repository: `/home/meow/Documents/repos/ICAISC2027`, branch `main`. No branches/
 - `8d24d75`: caught-failure evidence retention, non-retryable correctness classification, twelve complete reference runs and independent evidence audit. **Latest verified implementation/results commit.**
 - The manuscript, conceptual figure, scientific audits and this handoff are committed in the subsequent documentation milestone. Resolve the latest project commit from the root with `git log -1 --oneline -- guardrail_evolutionary_flood_swarm` rather than expecting a self-referential hash inside its own commit.
 
-## Completed evidence (limited scope)
+## Historical completed evidence (before the December 1 continuation)
 
 - **74 automated tests pass** on Python 3.10.13. Tests include actor information isolation, immutable provenance, physical sensor identity, asynchronous futures, stale-plan rejection, actuator ownership, remote startup, request/token accounting, depleted-energy controls, durable credits, temporal bounds, search resume, crossed bootstrap, job idempotency, pilot accounting, and caught failure retention.
 - Two spawn-isolated actor processes verify private histories and exact serialized local decisions. This is a small IPC check, not the registered 4/8-body process/fault/model suite.

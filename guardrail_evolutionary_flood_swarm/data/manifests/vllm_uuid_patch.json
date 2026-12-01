@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "backup": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/vllm_original/platforms_interface.py",
+      "original_sha256": "ff142312173c173dae20a8303cd10f9c29fa255862396655b6888d2fdb73fae5",
+      "patched_sha256": "90aa7d9cc75b94c0d4bb59ff797f70ff27baab268d2d66f86980a6a27a38aad1",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/vllm/platforms/interface.py",
+      "relative": "platforms/interface.py"
+    },
+    {
+      "backup": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/vllm_original/v1_engine_utils.py",
+      "original_sha256": "8b43ee1ce71e531e4c6aca80a8a06489b15d550bf2bab25e042266b7b429c1c0",
+      "patched_sha256": "25a117941ca395d5d658d153900aa24a56ec5c235f56514f56e1f1ee26f09420",
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/vllm/v1/engine/utils.py",
+      "relative": "v1/engine/utils.py"
+    }
+  ],
+  "historical_patch_script": {
+    "note": "Original applied patch script; current script adds strict second-file checksum and idempotent provenance checks without changing patch bytes.",
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/vllm_original/patch_vllm_uuid-414da850580cbe6e657355a696d96fc310002967eeac06bc032cb3553e200fd5.py",
+    "sha256": "414da850580cbe6e657355a696d96fc310002967eeac06bc032cb3553e200fd5"
+  },
+  "patch_script_sha256": "ebf4a2e8ecfefd3d9f552fb66f8b09731e7fea28ec149bd852f6e6f90b7e8ef7",
+  "reason": "full UUID handling and preservation in child workers",
+  "upstream_issue": "https://github.com/vllm-project/vllm/issues/32569",
+  "version": "0.11.0+gprme.uuid1"
+}

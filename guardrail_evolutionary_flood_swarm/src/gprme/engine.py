@@ -101,7 +101,10 @@ class Engine:
                       'charged_local_slots':self.ledger.host_charged(b.id)},
               'map':{'size':[40,40],'obstacles':self.world.obstacles,'gateways':self.world.gateways},
               'neighbors':neighbors,**memory,
-              'sent':[k for k,t in sorted(agent.sent.items()) if self.now-t<5]}
+              # Shared receipt projection is explicit and bounded. Raw private
+              # history is retained; this is not hidden tokenizer truncation.
+              'sent':[k for k,t in sorted(agent.sent.items(),key=lambda item:(-item[1],item[0]))
+                      if 0<=self.now-t<5][:32]}
         return __import__('json').loads(canonical(view))
 
     def _receive(self,packet):

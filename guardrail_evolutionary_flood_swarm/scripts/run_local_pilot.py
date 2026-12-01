@@ -67,13 +67,25 @@ def main():
     if (preceding.get('status')!='completed' or not preceding.get('model_revision_verified')
             or preceding['arguments'].get('backend')!='vllm'
             or preceding['arguments'].get('model_revision')!=installation['model_revision']
+            or preceding['arguments'].get('model')!=installation['model']
+            or preceding['arguments'].get('tokenizer_revision')!=installation['tokenizer_revision']
+            or metrics.get('status')!='completed' or metrics.get('model_requests',0)<=0
+            or preceding.get('artifact_sha256',{}).get('metrics.json')!=hashlib.sha256((args.episode/'metrics.json').read_bytes()).hexdigest()
             or metrics.get('evidence_class')!='live_development' or metrics.get('physics_steps')!=1800
             or preceding.get('artifact_sha256',{}).get(raw_path.name)!=hashlib.sha256(raw_path.read_bytes()).hexdigest()):
         raise ValueError('preceding actual episode provenance/completion/checksum mismatch')
+    genome_path=args.episode/'genome.json'
+    if preceding.get('genome_sha256')!=hashlib.sha256(genome_path.read_bytes()).hexdigest():
+        raise ValueError('preceding episode genome checksum mismatch')
+    genome=compile_genome(json.loads(genome_path.read_text()))
+    shutil.copy2(genome_path,args.out/'genome.json')
     contexts=[json.loads(line)['context'] for line in (args.episode/'model_raw.stream.jsonl').read_text().splitlines() if json.loads(line).get('status')=='completed']
     if not contexts: raise ValueError('preceding actual episode contexts required')
     source_hashes={str(p.relative_to(PROJECT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((PROJECT/'src/gprme').glob('*.py'))}
     source_hashes['scripts/run_local_pilot.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    for relative in source_hashes:
+        target=args.out/'source_snapshot'/relative; target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(PROJECT/relative,target)
     manifest={'status':'running','namespace':config['namespace'],'config':config,'count':args.count,
               'source_sha256':source_hashes,'installation_sha256':hashlib.sha256(installation_path.read_bytes()).hexdigest(),
               'source_episode':str(args.episode),'source_episode_manifest_sha256':hashlib.sha256((args.episode/'manifest.json').read_bytes()).hexdigest(),
@@ -81,11 +93,17 @@ def main():
     atomic_json(args.out/'manifest.json',manifest)
     records=DurableRecords(args.out/'requests.jsonl')
     lifecycle=DurableRecords(args.out/'lifecycle.jsonl')
-    backend=VLLMBackend('http://127.0.0.1:8000',installation['model'],installation['model_revision'],installation['model_path'],installation['tokenizer_revision'])
-    backend.lifecycle_records=lifecycle
-    # Runtime records also go to the same durable terminal ledger; no model fixture.
-    backend.raw_records=DurableRecords(args.out/'runtime_terminal.jsonl')
-    tokenizer=backend.tokenizer
+    try:
+        backend=VLLMBackend('http://127.0.0.1:8000',installation['model'],installation['model_revision'],installation['model_path'],installation['tokenizer_revision'],genome=genome)
+        backend.lifecycle_records=lifecycle
+        # Runtime records also go to the same durable terminal ledger; no model fixture.
+        backend.raw_records=DurableRecords(args.out/'runtime_terminal.jsonl')
+        tokenizer=backend.tokenizer
+    except BaseException as error:
+        records.close(); lifecycle.close()
+        manifest.update(status='setup_failed',failure={'type':type(error).__name__,'message':str(error)})
+        atomic_json(args.out/'manifest.json',manifest)
+        raise
     stop=threading.Event(); physics={'sim_steps':0,'episodes':0}; physics_errors=[]
     def run_physics():
         try:
@@ -111,7 +129,7 @@ def main():
         with outstanding_lock: observed_outstanding=outstanding
         record={'request_id':rid,'kind':kind,'origin':'vllm','start_wall':start,'queue_depth':observed_outstanding,
                 'queue_depth_definition':'measured local outstanding requests including in-service; server internal queue unmeasured',
-                'admission_audit':'grammar and referenced IDs only; mixed workload does not execute or claim engine admission',
+                'admission_audit':('runtime grammar only' if kind=='runtime' else 'reflection grammar and reference membership only' if kind=='reflection' else 'genome compiler only')+'; no engine admission or semantic entailment claim',
                 'context_index':index%len(contexts),'status':'request_failed','server_request':False,
                 'malformed':False,'rejected':False,'truncated':False}
         lifecycle.append({'event':'submitted','request_id':rid,'kind':kind,'monotonic':start,'context':context})
@@ -128,7 +146,7 @@ def main():
                 if kind=='mutation':
                     schema=GENOME_SCHEMA; cap=1024
                     system='Mutate this civilian sensing protocol. Return a compact valid complete version 2 genome under 1024 tokens. Typed rules and tool permissions must remain within the schema. Do not add physical sensors. Use only allowlisted triggers/memory orders/message classes. Keep instruction strings short.'
-                    content=canonical({'parent':DEFAULT_GENOME,'proposal_index':index})
+                    content=canonical({'parent':genome,'proposal_index':index})
                 else:
                     schema=REFLECTION_SCHEMA; cap=192
                     system='Summarize only this civilian sensing agent local evidence and pending tasks. Return compact JSON under 192 tokens. Cite only provided evidence/task IDs, preserve uncertainty, and invent no measurement. This is a reflection serving workload, not an action plan.'
@@ -141,7 +159,7 @@ def main():
                          'response_format':{'type':'json_schema','json_schema':{'name':kind,'schema':schema}}}
                 record['request']=payload; record['server_request']=True
                 lifecycle.append({'event':'dispatch_intent','request_id':rid,'monotonic':time.monotonic(),'request':payload})
-                request=Request('http://127.0.0.1:8000/v1/chat/completions',data=canonical(payload).encode(),headers={'Content-Type':'application/json'})
+                request=Request('http://127.0.0.1:8000/v1/chat/completions',data=json.dumps(payload,separators=(',',':'),allow_nan=False).encode(),headers={'Content-Type':'application/json'})
                 with urlopen(request,timeout=180) as response: result=json.load(response)
                 record['response']=result
                 choice=result['choices'][0]; usage=result['usage']; raw=choice['message']['content']
@@ -192,21 +210,26 @@ def main():
             except Exception as error: cleanup_errors.append({'stage':name,'type':type(error).__name__,'error':str(error)})
         if cleanup_errors:
             manifest.update(status='cleanup_failed',cleanup_errors=cleanup_errors)
-        measured=telemetry.summary() if telemetry.wall_end is not None else {}
+        try:
+            measured=telemetry.summary() if telemetry.wall_end is not None else {}
 
-        measured.update(physics_samples=[{'wall_seconds':s['wall_seconds'],'sim_steps':s['sim_steps']} for s in telemetry.samples if 'sim_steps' in s],
-                        simulator_steps=physics['sim_steps'],installation_manifest_sha256=manifest['installation_sha256'])
-        summary=summarize_pilot(list(records),[],measured)
-        summary.update(physics_errors=physics_errors,cleanup_errors=cleanup_errors,
-                       gpu_energy_joules=measured.get('gpu_energy_joules'),energy_method=measured.get('energy_method'),
-                       scope='mixed serving workload only; real episodes and row-specific forecasts joined separately',
-                       directory_bytes=sum(p.stat().st_size for p in args.out.rglob('*') if p.is_file()),
-                       filesystem_free_change_bytes=storage_start-shutil.disk_usage(PROJECT).free)
-        atomic_json(args.out/'summary.json',summary); atomic_json(args.out/'telemetry_summary.json',measured)
-        records.close(); lifecycle.close()
-        manifest.update(finished_utc=datetime.now(timezone.utc).isoformat(),
-                        artifact_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in args.out.iterdir() if p.is_file() and p.name!='manifest.json'})
-        atomic_json(args.out/'manifest.json',manifest)
+            measured.update(physics_samples=[{'wall_seconds':s['wall_seconds'],'sim_steps':s['sim_steps']} for s in telemetry.samples if 'sim_steps' in s],
+                            simulator_steps=physics['sim_steps'],installation_manifest_sha256=manifest['installation_sha256'])
+            summary=summarize_pilot(list(records),[],measured)
+            summary.update(physics_errors=physics_errors,cleanup_errors=cleanup_errors,
+                           gpu_energy_joules=measured.get('gpu_energy_joules'),energy_method=measured.get('energy_method'),
+                           scope='mixed serving workload only; real episodes and row-specific forecasts joined separately',
+                           directory_bytes=sum(p.stat().st_size for p in args.out.rglob('*') if p.is_file()),
+                           filesystem_free_change_bytes=storage_start-shutil.disk_usage(PROJECT).free)
+            atomic_json(args.out/'summary.json',summary); atomic_json(args.out/'telemetry_summary.json',measured)
+        except BaseException as error:
+            manifest.update(status='analysis_failed',analysis_failure={'type':type(error).__name__,'message':str(error)})
+            raise
+        finally:
+            records.close(); lifecycle.close()
+            manifest.update(finished_utc=datetime.now(timezone.utc).isoformat(),
+                            artifact_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in args.out.iterdir() if p.is_file() and p.name!='manifest.json'})
+            atomic_json(args.out/'manifest.json',manifest)
     print(json.dumps(summary,sort_keys=True),flush=True)
 
 if __name__=='__main__': main()
