@@ -9,14 +9,21 @@
   "matrix": null,
   "comparator_selection": null,
   "quantile_rule": "R_type7",
-  "bootstrap": {"resamples": 10000, "seed": 7719},
-  "infrastructure_retry": {"maximum_attempts": 2, "rule": "explicit_infrastructure_only_all_attempt_costs"},
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 7719
+  },
+  "infrastructure_retry": {
+    "maximum_attempts": 2,
+    "rule": "explicit_infrastructure_only_all_attempt_costs"
+  },
   "endpoint_definitions": {},
   "limitations": [
     "The retry ceiling is a draft value requiring prospective registration, not current authorization to rerun any experiment.",
     "All source pins, policy cohorts, exact scenario blocks, sealed validation selection and already frozen protocol are absent.",
     "Missing evidence-age and recovery definitions/data remain incomplete endpoints.",
     "Historical per-episode nearest-rank p95 values remain recorded; new aggregate p95 uses R type7.",
-    "No held-out outcomes were accessed and no protocol was frozen by this implementation."
+    "No held-out outcomes were accessed and no protocol was frozen by this implementation.",
+    "Actual matrix requires source-bound explicit replicate_factors; searched pairs use shared panel-draw IDs, independent baselines do not inherit pairing from numeric seed labels."
   ]
 }

@@ -143,7 +143,9 @@ class SearchCoordinator:
         require(evaluator.job_suite=='TRAIN','Search requires TRAIN job namespace')
         require(evaluator.policy_seed==identity['policy_seed'] and evaluator.source_commit==identity['source_commit'],'evaluator source/policy seed differs')
         self.edges=validate_edge_artifact(checked(identity['empirical_edges']))
-        validate_panel_bank(evaluator.config,identity['bank'],suite='TRAIN',policy_seed=evaluator.policy_seed)
+        from .panel_assignment import validate_search_identity
+        assignment=validate_search_identity(identity,evaluator.config,operator_contract)
+        validate_panel_bank(evaluator.config,identity['bank'],suite='TRAIN',policy_seed=evaluator.policy_seed,registered_panel=assignment['panel'])
         require(evaluator.timing_mode==identity['timing_mode'] and evaluator.method==identity['method'],'evaluator timing/method differs from readiness')
         require(canonical_hash(evaluator.config)==identity['panel_configuration_sha256'],'evaluator panel differs from readiness')
         require(evaluator.config.get('execution_contract')==identity['execution_contract'],'actual backend execution contract not bound')
@@ -232,7 +234,7 @@ class SearchCoordinator:
             else:
                 require(search.mutation_revision==self.identity['operator_revision'],'search operator differs from declaration')
                 import random
-                require(not search.history and search.pending is None and search.rng.getstate()==random.Random(self.identity['policy_seed']).getstate(),'new Search must start from declared seed and empty history')
+                require(not search.history and search.pending is None and search.rng.getstate()==random.Random(self.identity.get('parent_selection_seed',self.identity['policy_seed'])).getstate(),'new Search must start from declared seed and empty history')
                 require(search.mutation_backend_contract in (None,self.operator_contract),'search backend differs from declaration')
                 search.mutation_backend_contract=deepcopy(self.operator_contract)
                 self.save(search,feedback,'initialized')
@@ -240,6 +242,9 @@ class SearchCoordinator:
             require(search.mutation_backend_contract==self.operator_contract,'restored mutation backend differs')
             while len(search.history)<proposal_limit or search.pending is not None:
                 bind_evaluator(self.identity,self.panels.evaluator)
+                if 'panel_assignment' in self.identity:
+                    from .panel_assignment import validate_search_identity
+                    validate_search_identity(self.identity,self.panels.evaluator.config,self.operator_contract)
                 cost=self.physical_costs();require(not cost['unknown'],'unknown physical work blocks another proposal')
                 next_tx=self.root/'proposals'/f'{len(search.history):06d}'
                 if search.pending is None and not next_tx.exists() and not self._budget():self.save(search,feedback,'budget_exhausted');break
@@ -286,13 +291,13 @@ def validate_edge_artifact(artifact):
     return expected['edges']
 
 
-def validate_panel_bank(panel_config,bank_reference,*,suite,policy_seed,common_bank_reference=None):
+def validate_panel_bank(panel_config,bank_reference,*,suite,policy_seed,common_bank_reference=None,registered_panel=None):
     from .banks import ScenarioBank
     checked(bank_reference);bank=ScenarioBank(bank_reference['path'])
     panel=panel_config['panel']
     require(set(panel)=={'healthy','partition','fault','mixed'},'balanced panel required')
     require(len(set(panel.values()))==4,'distinct panel worlds required')
-    if suite=='TRAIN':require(panel==bank.training_panel(policy_seed),'panel differs from registered common training panel')
+    if suite=='TRAIN':require(panel==(registered_panel if registered_panel is not None else bank.training_panel(policy_seed)),'panel differs from registered common training panel/explicit assignment')
     elif suite!='PILOT':raise NeedsInspection('unsupported panel suite')
     for role,identifier in panel.items():
         actual_suite,row=bank.scenarios[identifier];configured=panel_config['worlds'][identifier]

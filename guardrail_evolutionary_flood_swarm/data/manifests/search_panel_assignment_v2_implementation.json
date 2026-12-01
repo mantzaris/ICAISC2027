@@ -1,0 +1,93 @@
+{
+  "schema": "gprme.search_panel_implementation_review.v2",
+  "status": "passed_synthetic_source_bound_checks_before_single_draw",
+  "evidence_class": "synthetic_implementation_validation_only",
+  "source_and_declaration_sha256": {
+    "configs/registered_analysis_template.json": "ec28e77c6f3962c088a793cdd82adfb10f56c0eb2631a0dacf9cfb56c36a880a",
+    "configs/search_panel_pairing_v2.json": "de7368c29c82d7d783abc132c2c0ff328e3d24d0a9a21424ee5ee3e6ba6cf716",
+    "docs/registered_aggregate_analysis.md": "1b2e1b4cb78f8dd44b9c46c539d3e7afa0d28ff6fc67274c39228dddb9aa44db",
+    "docs/search_panel_pairing_proposal_v2.md": "c83a9b8ea4632c30ef1eb221ab596c48658f20e20852ea660f1f1d7d4be9707c",
+    "docs/search_panel_assignment_v2.md": "a12e1ce21d6b2d5618277def7898c6e85e2dc97206d3f59df6581d1fa0d6dd86",
+    "scripts/draw_search_panels.py": "0e6b2677d646a18ff350e33485738126c1517805d1ccdc1d33405542bf3e1395",
+    "scripts/run_descriptor_search.py": "7ed91f72c7feb30e36651b8013b5f87b05c312d00b4071b277c072fcdd789de4",
+    "src/gprme/aggregate.py": "05caa12c89eebda69ddacf588694220ca2ed9eaef22729f2c37892abce7e9347",
+    "src/gprme/orchestration.py": "23b551fb3e395ab592a9b4bec48cb69a88390474b7e0a3dd3ba5ca7d144b2f26",
+    "src/gprme/panel_assignment.py": "cb2e3b4fa1651057c19155b6baa8f80a099474ce63ce99c22260032a325f5b84",
+    "src/gprme/statistics.py": "3eab10670bd04021fcfdf3a8ad3c245b15f987f27ac3e815cac4c336c78879c5",
+    "tests/test_aggregate.py": "59f7224595cfb1373bc33f0dd63a981a9ad5303c2436a107f6389214abb37baa",
+    "tests/test_statistics.py": "e8a18e96a08fd537debb5a3eead1ad0d8eb766c524c6758dddc98681a3e2d852",
+    "tests/test_panel_assignment.py": "fb4def4499b7d13a76119dee0fbac6f715d0ec671387042f7422d7707e9d80d1",
+    "tests/test_replicate_factors.py": "e7f8d44c1280a1c7aa6557dfbfa0b35e113eda5a4a051b8afd71434f0a66f745",
+    "tests/test_search_assignment_binding.py": "31ca13978af985870bce22c82c3f43f97d48b2bdabdee9b4267a7e7a8968f4d9"
+  },
+  "tests": {
+    "count": 54,
+    "elapsed_seconds": 20.159,
+    "command": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:tests .venv/bin/python -m unittest test_panel_assignment test_replicate_factors test_statistics test_search_assignment_binding test_orchestration test_aggregate -v",
+    "log": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/search_panel_pairing_v2_tests_final.log",
+      "sha256": "c16de0a2722ac54029792e8f562bea964193a5d996a83b189555b8d201d59564"
+    }
+  },
+  "offline_check": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/search_panel_pairing_v2_offline.log",
+    "sha256": "a0b75479af04b254749fe8208938e233253dee60e105fa1c2b7388658c8f18ca",
+    "entropy_draws": 0
+  },
+  "historical_default_compatibility": {
+    "evidence_class": "synthetic_arithmetic_compatibility_only",
+    "historical_commit": "200d9f2",
+    "historical_statistics_sha256": "e741cdbe013acfb4d48d0e1645aec1c73d665b029a75cb7b04c8bbe996712f0e",
+    "current_statistics_sha256": "3eab10670bd04021fcfdf3a8ad3c245b15f987f27ac3e815cac4c336c78879c5",
+    "checks": [
+      {
+        "methods": [
+          "FULL",
+          "MAPPO"
+        ],
+        "bootstrap_seed": 7719,
+        "identical_complete_output": true,
+        "output_sha256": "bdae65af02c26c569dcefa733f40e72aac3d71aed17f75f49888d6ab99967cf8"
+      },
+      {
+        "methods": [
+          "FULL",
+          "MAPPO"
+        ],
+        "bootstrap_seed": 9,
+        "identical_complete_output": true,
+        "output_sha256": "2cb0542e089c3d2e6cdd691bdb0cb842a042ede4ac19ddefe0c9b6cda01721b2"
+      },
+      {
+        "methods": [
+          "FULL",
+          "CLASSICAL"
+        ],
+        "bootstrap_seed": 7719,
+        "identical_complete_output": true,
+        "output_sha256": "afa5fe93d3e3e3f589df79bf3b990d524ab1bce8afbb4cca1d91282b93d77b9e"
+      },
+      {
+        "methods": [
+          "FULL",
+          "CLASSICAL"
+        ],
+        "bootstrap_seed": 9,
+        "identical_complete_output": true,
+        "output_sha256": "30e8aeb59264c8e7087d7e48ad57c18c97f3ed28c749332c959dc3ff5f611653"
+      }
+    ],
+    "real_draw_performed": false,
+    "coverage_or_power_evidence": false
+  },
+  "unchanged_bank_sha256": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a",
+  "actual_panel_draw_performed": false,
+  "policy_episodes": 0,
+  "actual_model_requests": 0,
+  "limitations": [
+    "No coverage, empirical-power, search-quality or confirmatory qualification inferred.",
+    "Five independent search units remain statistically unqualified; original independent-factor calibration failures unchanged.",
+    "Only root coordinator performs the sole actual entropy draw after exact source/declaration commit; coordinator review is not a new user permission gate.",
+    "Matched-factor sensitivity calibration requires a separate prospective declaration and committed source before any draws."
+  ]
+}

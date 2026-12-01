@@ -89,6 +89,28 @@ class StatisticsTests(unittest.TestCase):
         self.assertFalse(result['conjunction_supported'])
         self.assertTrue(all(result['decisions'][name]=='inconclusive' for name in effects))
 
+    def test_registered_panel_pairing_cancels_shared_policy_factor(self):
+        rows=[]
+        for method,seeds in [('FULL',range(5)),('ORDINARY_QD',range(10,15))]:
+            for block in range(6):
+                for index,seed in enumerate(seeds):
+                    for realization in (0,1):
+                        rows.append(dict(method=method,suite='FIXTURE',block=block,seed=seed,realization=realization,
+                            completion=.2+.02*block+.04*index+.001*realization+(.1 if method=='FULL' else 0)))
+        args=(rows,'FULL','ORDINARY_QD','FIXTURE',range(6),{'FULL':range(5),'ORDINARY_QD':range(10,15)})
+        independent=crossed_effect(*args,resamples=1000)
+        matched=crossed_effect(*args,resamples=1000,matched_policy_seeds=list(zip(range(5),range(10,15))))
+        self.assertLess(independent['ci95'][0],.1);self.assertGreater(independent['ci95'][1],.1)
+        for value in matched['ci95']:self.assertAlmostEqual(value,.1,places=14)
+        self.assertEqual(matched['seed_resampling'],'matched_registered_search_panel')
+        self.assertEqual(independent['seed_resampling'],'independent_between_methods')
+        for pairs in ([(0,10)],[(i,10) for i in range(5)],[0,1,2,3,4]):
+            with self.assertRaisesRegex(ValueError,'matched-policy pairs'):crossed_effect(*args,resamples=2,matched_policy_seeds=pairs)
+
+    def test_classical_never_receives_matched_policy_replicates(self):
+        with self.assertRaisesRegex(ValueError,'two stochastic cohorts'):
+            self.effect(fixture(),matched_policy_seeds=[(0,0)])
+
     def test_undefined_latency_is_not_zero(self):
         row = dict(issued_tasks=12, valid_tasks=0, issued_weight=24, valid_weight=0,
                    valid_latencies=[], radio_bytes=100, runtime_gpu_seconds=3, structural_violations=0)

@@ -1,4 +1,4 @@
-"""Registered crossed bootstrap; blocks are shared, policy seeds independent."""
+"""Registered crossed bootstrap with explicit optional shared search factors."""
 from __future__ import annotations
 
 import math
@@ -8,8 +8,12 @@ from .search import quantile
 
 
 def crossed_effect(records, method, comparator, suite, expected_blocks,
-                   expected_seeds, realizations=(0, 1), resamples=10000, seed=7719):
+                   expected_seeds, realizations=(0, 1), resamples=10000, seed=7719, matched_policy_seeds=None):
     """Return paired-world effect after averaging nested realizations.
+
+    Explicit matched_policy_seeds pairs jointly resample registered searched
+    panel-draw units. Without that contract, methods remain independent; equal
+    numeric seed IDs never create implicit pairing.
 
     Every row needs method/suite/block/seed/realization/completion. Explicit
     expected keys prevent silent complete-case deletion or pseudo-replication.
@@ -48,12 +52,29 @@ def crossed_effect(records, method, comparator, suite, expected_blocks,
         if set(values) != wanted:
             raise ValueError(f"incomplete required matrix for {name}: {len(wanted - set(values))} missing")
         cube[name] = {(b, s): fmean(values[b, s, r] for r in realizations) for b in blocks for s in seeds}
+    pairs = None
+    if matched_policy_seeds is not None:
+        if "CLASSICAL" in methods or not isinstance(matched_policy_seeds, (list, tuple)):
+            raise ValueError("matched search pairs require two stochastic cohorts")
+        if any(not isinstance(pair, (list, tuple)) or len(pair) != 2 for pair in matched_policy_seeds):
+            raise ValueError("complete unique explicit matched-policy pairs required")
+        pairs = tuple(tuple(pair) for pair in matched_policy_seeds)
+        if (not pairs or any(len(pair) != 2 for pair in pairs) or
+                len(pairs) != len(expected_seeds[method]) or len(pairs) != len(expected_seeds[comparator]) or
+                len({pair[0] for pair in pairs}) != len(pairs) or len({pair[1] for pair in pairs}) != len(pairs) or
+                {pair[0] for pair in pairs} != set(expected_seeds[method]) or
+                {pair[1] for pair in pairs} != set(expected_seeds[comparator])):
+            raise ValueError("complete unique explicit matched-policy pairs required")
     means = {name: fmean(cube[name].values()) for name in methods}
     rng = random.Random(seed)
     effects = []
     for _ in range(resamples):
         sampled_blocks = rng.choices(blocks, k=len(blocks))
-        sampled_seeds = {name: rng.choices(tuple(expected_seeds[name]), k=len(expected_seeds[name])) for name in methods}
+        if pairs is None:
+            sampled_seeds = {name: rng.choices(tuple(expected_seeds[name]), k=len(expected_seeds[name])) for name in methods}
+        else:
+            sampled_pairs = rng.choices(pairs, k=len(pairs))
+            sampled_seeds = {method: [pair[0] for pair in sampled_pairs], comparator: [pair[1] for pair in sampled_pairs]}
         boot_means = {name: fmean(cube[name][b, s] for b in sampled_blocks for s in sampled_seeds[name]) for name in methods}
         effects.append(boot_means[method] - boot_means[comparator])
     return {"suite": suite, "method": method, "comparator": comparator,
@@ -62,7 +83,7 @@ def crossed_effect(records, method, comparator, suite, expected_blocks,
             "one_sided_97_5_lower": quantile(effects, .025),
             "blocks": len(blocks), "policy_seeds": {m: len(expected_seeds[m]) for m in methods},
             "realizations_per_block_seed": len(realizations), "resamples": resamples,
-            "bootstrap_seed": seed, "seed_resampling": "independent_between_methods",
+            "bootstrap_seed": seed, "seed_resampling": "matched_registered_search_panel" if pairs is not None else "independent_between_methods",
             "method_means": means}
 
 

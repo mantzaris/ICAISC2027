@@ -1,0 +1,50 @@
+{
+  "bank": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/development_banks.json",
+    "sha256": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a"
+  },
+  "conditioning": "fixed_train_and_validation_banks",
+  "coordinator_gate": "Exact source/declaration commit and internal coordinator review precede the sole draw; this is not a new user-permission requirement.",
+  "draw_algorithm": "python_random_choice_iid_balanced_with_replacement",
+  "entropy_bytes": 64,
+  "evidence_class": "prospective_randomized_assignment",
+  "methods": [
+    "FULL",
+    "ORDINARY_QD",
+    "SCALAR_EVOLUTION"
+  ],
+  "model_stream_reservation": 1024,
+  "output_directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/search_panel_assignment_v2/draw0",
+  "panel_ids": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "policy_seeds": [
+    3100,
+    3101,
+    3102,
+    3103,
+    3104
+  ],
+  "project_root": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm",
+  "proposal_attempts": 64,
+  "python_version": "3.10.13",
+  "random_module_sha256": "ce80a2471965e64ae93caea14490f16850432e65dce87f15edfe25b6f562f8d1",
+  "roles": [
+    "healthy",
+    "partition",
+    "fault",
+    "mixed"
+  ],
+  "schema": "gprme.search_panel_draw.v2",
+  "seed_algorithm": "sha256_named_labels_low30_v1",
+  "source_sha256": {
+    "scripts/draw_search_panels.py": "0e6b2677d646a18ff350e33485738126c1517805d1ccdc1d33405542bf3e1395",
+    "src/gprme/panel_assignment.py": "cb2e3b4fa1651057c19155b6baa8f80a099474ce63ce99c22260032a325f5b84"
+  },
+  "statistical_qualification": "Unresolved finite-five-policy coverage and empirical power; assignment is not confirmatory freeze or search authorization.",
+  "status": "prospectively_declared"
+}

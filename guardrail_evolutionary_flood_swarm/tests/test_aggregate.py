@@ -148,6 +148,16 @@ class AggregateTests(unittest.TestCase):
         f.reseal_result(directory,lambda r:r['metrics']['analysis_provenance'].update(realization=99))
         with self.assertRaisesRegex(ValueError,'provenance'):analyze(f.plan,f.index,fixture=True)
 
+    def test_complete_policy_hash_joins_actual_metrics_beyond_genome(self):
+        f=self.fixture()
+        f.rewrite_matrix(lambda m:m['methods']['FULL'].update(deployment_policy_sha256={'0':'e'*64}))
+        with self.assertRaisesRegex(ValueError,'executed deployment policy'):load_matrix(f.plan,f.index,fixture=True)
+        index=json.loads(f.index.read_text())
+        for path in index['job_directories'].values():
+            directory=Path(path);spec=json.loads((directory/'spec.json').read_text())
+            if spec['method']=='FULL':f.reseal_result(directory,lambda r:r['metrics'].update(policy_sha256='e'*64))
+        load_matrix(f.plan,f.index,fixture=True)
+
     def test_non_circular_frozen_analysis_registration_pins_all_choices(self):
         f=self.fixture();plan=json.loads(f.plan.read_text());matrix=json.loads(Path(plan['matrix']['path']).read_text())
         registration={'analysis_contract_sha256':registration_contract(plan),'run_matrix_registration_sha256':matrix_registration(matrix),

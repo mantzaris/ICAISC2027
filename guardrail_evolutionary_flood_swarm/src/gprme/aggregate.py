@@ -17,7 +17,7 @@ from .search import quantile
 SCHEMA='gprme.registered_analysis.v1'
 METHODS=('FULL','ORDINARY_QD','SCALAR_EVOLUTION','FIXED_LLM','MAPPO','CLASSICAL')
 COMPARATORS=METHODS[1:]
-SOURCE_MODULES=('aggregate.py','statistics.py','search.py','jobs.py','protocol.py','schema.py')
+SOURCE_MODULES=('aggregate.py','statistics.py','search.py','jobs.py','protocol.py','schema.py','panel_assignment.py')
 COST_KEYS=('gpu_seconds','requests','input_tokens','output_tokens')
 
 def need(condition,message):
@@ -96,6 +96,66 @@ def _validate_plan(path,fixture):
     need(isinstance(plan.get('endpoint_definitions',{}),dict),'endpoint definitions must be explicit references')
     return plan,protocol,matrix
 
+def validate_deployment_policies(definition,*,fixture=False):
+    policies=definition.get('deployment_policy_sha256')
+    if policies is None:
+        need(fixture,'actual selected matrix requires complete deployment policy hashes')
+        return None
+    need(type(policies) is dict and set(policies)=={str(seed) for seed in definition['policy_seeds']} and all(hash_value(value) for value in policies.values()),'complete per-seed deployment policy hashes required')
+    return policies
+
+def validate_replicate_factors(matrix,*,fixture=False):
+    """Bind actual selected searched cohorts to the one-shot shared panel draw."""
+    factors=matrix.get('replicate_factors')
+    if factors is None:
+        need(fixture,'actual analysis requires explicit replicate-factor mapping')
+        return None
+    from .panel_assignment import load_assignment,validate_search_identity,METHODS as SEARCHED
+    need(set(factors)=={'schema','conditioning','panel_assignment','methods'} and factors['schema']=='gprme.replicate_factors.v2','replicate-factor schema differs')
+    need(factors['conditioning']=='fixed_train_and_validation_banks','replicate estimand conditioning differs')
+    assignment=load_assignment(factors['panel_assignment'],fixture=fixture)
+    need(assignment['conditioning']==factors['conditioning'],'assignment estimand differs')
+    need(set(factors['methods'])==set(matrix['methods']),'replicate-factor method cohort differs')
+    levels={panel_id:p['policy_seed'] for panel_id,p in assignment['panels'].items()}
+    for method,definition in matrix['methods'].items():
+        row=factors['methods'][method];seeds=definition['policy_seeds']
+        policies=validate_deployment_policies(definition,fixture=fixture)
+        if method in SEARCHED:
+            need(set(row)=={'factor_id','levels','search_identities','selection_receipts'} and row['factor_id']=='search_panel_draw' and row['levels']==levels,'searched replicate levels must be the registered panel draws')
+            need(set(row['levels'].values())==set(seeds),'searched policy cohort does not cover the panel draws')
+            need(set(row['search_identities'])==set(row['selection_receipts'])=={str(seed) for seed in seeds},'complete searched cohort lineage required')
+            for seed in seeds:
+                identity_ref=row['search_identities'][str(seed)];identity=checked(identity_ref)
+                need(identity['method']==method and identity['policy_seed']==seed and identity['panel_assignment']==factors['panel_assignment'],'search identity does not match replicate factor')
+                panel=checked(identity['panel_configuration'])
+                validate_search_identity(identity,panel,fixture=fixture)
+                selected=checked(row['selection_receipts'][str(seed)])
+                need(selected['status']=='selected_frozen' and selected['selection_split']=='VALIDATION' and selected['method']==method and selected['policy_seed']==seed,'selected-search lineage differs')
+                need(selected['selected_genome_sha256']==definition['genomes'][str(seed)] and selected['search_identity']==identity_ref,'selected genome not bound to its actual searched replicate')
+                if policies is not None:need(selected.get('selected_policy_sha256')==policies[str(seed)],'selected deployment policy not bound to actual searched replicate')
+        else:
+            wanted=({'configuration':seeds[0]} if method=='CLASSICAL' else {'seed:'+str(seed):seed for seed in seeds})
+            factor_id=('deterministic:' if method=='CLASSICAL' else 'independent:')+method
+            need(row=={'factor_id':factor_id,'levels':wanted},'nonsearched methods cannot gain implied panel/seed matching')
+    return factors
+
+
+def matched_policy_pairs(matrix,method,comparator):
+    factors=matrix.get('replicate_factors')
+    if factors is None:return None
+    a,b=(factors['methods'][name] for name in (method,comparator))
+    if a['factor_id']!='search_panel_draw' or b['factor_id']!='search_panel_draw':return None
+    need(set(a['levels'])==set(b['levels']),'matched panel levels differ')
+    return [(a['levels'][level],b['levels'][level]) for level in sorted(a['levels'])]
+
+
+def compare_replicate_factors(matrix,selection_matrix):
+    test,validation=matrix.get('replicate_factors'),selection_matrix.get('replicate_factors')
+    if test is None and validation is None:return
+    need(test is not None and validation is not None,'validation/test replicate-factor contract missing')
+    need(all(test[key]==validation[key] for key in ('schema','conditioning','panel_assignment')),'validation/test panel or conditioning differs')
+    for method in COMPARATORS:need(test['methods'][method]==validation['methods'][method],'validation/test replicate lineage differs')
+
 def _matrix(plan,protocol,matrix,fixture):
     validation=plan['stage']=='validation_selection';methods=COMPARATORS if validation else METHODS
     need(set(matrix['methods'])==set(methods),'complete registered method set required')
@@ -127,6 +187,7 @@ def _matrix(plan,protocol,matrix,fixture):
         seeds=definition['policy_seeds']
         need(isinstance(seeds,list) and seeds and all(count(s) for s in seeds) and len(set(seeds))==len(seeds),'distinct registered policy seeds required')
         need(definition.get('deterministic') is (method=='CLASSICAL'),'deterministic cohort declaration differs')
+        validate_deployment_policies(definition,fixture=fixture)
         if method=='CLASSICAL':need(len(seeds)==1,'deterministic baseline cannot gain invented policy replicates')
         if not fixture and method!='CLASSICAL':
             n=protocol['splits']['fixed_llm_generation_seeds' if method=='FIXED_LLM' else 'search_seeds']
@@ -152,6 +213,7 @@ def _matrix(plan,protocol,matrix,fixture):
         need(all(item[k]==v for k,v in definition['runtime_contract'].items()),'job runtime contract mismatch')
         need(spec.key not in jobs,'duplicate immutable job key');jobs[spec.key]=spec;wanted[key]=spec.key
     need(all(value is not None for value in wanted.values()),'incomplete registered run matrix')
+    validate_replicate_factors(matrix,fixture=fixture)
     return jobs
 
 def _load_job(directory,spec,plan,matrix):
@@ -191,6 +253,8 @@ def _load_job(directory,spec,plan,matrix):
     extra_costs={k:{'observed':sum(e['costs'].get(k,0) for e in settled.values()),
                     'missing_attempts':sum(k not in e['costs'] for e in settled.values())} for k in sorted(extra_keys)}
     metrics=result['metrics'];block=matrix['suites'][spec.suite]['blocks'][spec.block]
+    policies=matrix['methods'][spec.method].get('deployment_policy_sha256')
+    if policies is not None:need(metrics.get('policy_sha256')==policies[str(spec.policy_seed)],'executed deployment policy hash differs from selected matrix')
     world=block['realizations'][str(spec.realization)]
     provenance={'job_key':spec.key,'runtime_source_sha256':matrix['methods'][spec.method]['runtime_source']['sha256'],
                 'block_sha256':block['block_sha256'],'realization':spec.realization,
@@ -240,7 +304,8 @@ def selection_receipt(plan_path,index_path,*,fixture=False):
             'input_plan':reference(plan_path),'input_index':reference(index_path),
             'analysis_source_sha256':analysis_sources(),'summary':summary,'selected':select_comparators(summary),
             'cost_tie_rule':'lower mean deployment allocation per required episode, including infrastructure attempts; then method ID',
-            'averaging':'nested realizations, independent policy seeds and validation stress blocks equally weighted (balanced matrix)',
+            'averaging':'nested realizations, policy/generation cohorts and validation stress blocks equally weighted (balanced matrix)',
+            'replicate_factors':matrix.get('replicate_factors'),
             'jobs':receipts}
 
 def _optional_endpoints(plan,rows):
@@ -311,6 +376,7 @@ def analyze(plan_path,index_path,*,fixture=False):
     need(not worlds(matrix)&worlds(selection_matrix) and not scenarios(matrix)&scenarios(selection_matrix) and not blocks(matrix)&blocks(selection_matrix),'validation/test scenario overlap')
     for method in COMPARATORS:
         need(matrix['methods'][method]==selection_matrix['methods'][method],'test policy/runtime cohort differs from validation selection')
+    compare_replicate_factors(matrix,selection_matrix)
     pairs={};expected_seeds={m:v['policy_seeds'] for m,v in matrix['methods'].items()}
     for suite,definition in matrix['suites'].items():
         if suite=='external':continue
@@ -318,7 +384,8 @@ def analyze(plan_path,index_path,*,fixture=False):
             for comparator in METHODS[i+1:]:
                 key='/'.join((suite,method,comparator))
                 pairs[key]=crossed_effect(rows,method,comparator,suite,definition['blocks'],expected_seeds,
-                    realizations=definition['realizations'],resamples=plan['bootstrap']['resamples'],seed=plan['bootstrap']['seed'])
+                    realizations=definition['realizations'],resamples=plan['bootstrap']['resamples'],seed=plan['bootstrap']['seed'],
+                    matched_policy_seeds=matched_policy_pairs(matrix,method,comparator))
     selected=selection['selected'];mapping={'H1':('stress','FULL',selected['H1']),
         'H2':('stress','FULL','ORDINARY_QD'),'H3':('composition','FULL',selected['H3']),'G1':('healthy','FULL',selected['H1'])}
     expected_hypotheses={'H1':('stress',.05),'H2':('stress',.02),'H3':('composition',.03),'G1':('healthy',-.02)}
@@ -330,7 +397,8 @@ def analyze(plan_path,index_path,*,fixture=False):
     return {'schema':'gprme.aggregate_result.v1','evidence_class':plan['evidence_class'],
         'confirmatory_evidence':not fixture,'input_plan':reference(plan_path),'input_index':reference(index_path),
         'analysis_source_sha256':analysis_sources(),'comparator_selection':plan['comparator_selection'],'jobs':receipts,
-        'primary_estimand':'equal block and policy/generation-seed means after nested-realization averaging',
+        'primary_estimand':'equal block and policy/generation-seed means after nested-realization averaging; explicit registered replicate factors',
+        'replicate_factors':matrix.get('replicate_factors'),
         'hypothesis_bindings':{k:list(v) for k,v in mapping.items()},'effects':effects,'conjunction':decision,
         'all_pairwise':pairs,'pairwise_scope':'descriptive intervals; no separate multiplicity-adjusted individual claims',
         'practical':_practical(plan,rows),'bootstrap':plan['bootstrap'],
