@@ -14,6 +14,7 @@ from .installation import verify_installation
 from .telemetry import GPUTelemetry
 from .controllers import ClassicalController
 from .engine import Engine
+from .gateway import GatewayFixture, audit_gateway, gateway_engine_class, apply_gateway_accounting
 from .schema import canonical, DEFAULT_GENOME, compile_genome
 from .serving import FixtureBackend, VLLMBackend
 from .world import development_world
@@ -35,6 +36,7 @@ def main(argv=None):
     episode.add_argument('--regime',choices=['healthy','partition','sensor','host','mixed'],default='healthy')
     episode.add_argument('--fixed-total',action='store_true')
     episode.add_argument('--out',type=Path,required=True)
+    episode.add_argument('--gateway-fault',action='store_true',help='owned local HTTP503 gateway at50..80s; upstream verified at8000')
     episode.add_argument('--endpoint',default='http://127.0.0.1:8000')
     episode.add_argument('--model',default='Qwen/Qwen3-8B')
     episode.add_argument('--installation-manifest',type=Path,default=Path(__file__).resolve().parents[2]/'data/manifests/local_installation.json')
@@ -45,6 +47,8 @@ def main(argv=None):
     args=parser.parse_args(argv)
     if args.backend=='vllm' and not all([args.model_revision,args.tokenizer_path,args.tokenizer_revision]):
         parser.error('live model requires --model-revision, --tokenizer-path and --tokenizer-revision')
+    if args.gateway_fault and args.backend!='vllm':
+        parser.error('--gateway-fault requires verified live vllm backend')
     # No destructive output replacement and no silent rerun of completed attempts.
     args.out.mkdir(parents=True,exist_ok=False)
     source=Path(__file__).parent
@@ -64,6 +68,7 @@ def main(argv=None):
     failure=None
     durable=[]
     telemetry=None
+    gateway=None
     try:
         genome=compile_genome(json.loads(args.genome.read_text()) if args.genome else DEFAULT_GENOME)
         write_json(args.out/'genome.json',genome)
@@ -79,10 +84,19 @@ def main(argv=None):
             manifest.update(model_revision_verified=True,installation_sha256=verification['installation_sha256'],
                             verification_scope=verification['scope'])
             write_json(args.out/'manifest.json',manifest)
-            backend=VLLMBackend(args.endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed,genome=genome)
-        engine=Engine(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
+            endpoint=args.endpoint
+            if args.gateway_fault:
+                gateway=GatewayFixture(args.out/'gateway',verification)
+                gateway.start();endpoint=gateway.endpoint
+                manifest['controlled_gateway']={'fixture':'LOCAL_HTTP_GATEWAY_503','upstream':args.endpoint,
+                    'endpoint':endpoint,'after_seconds':50,'duration_seconds':30,'gpu_or_server_crash':False}
+                write_json(args.out/'manifest.json',manifest)
+            backend=VLLMBackend(endpoint,args.model,args.model_revision,args.tokenizer_path,args.tokenizer_revision,seed=args.seed,genome=genome)
+        engine_type=gateway_engine_class() if gateway else Engine
+        engine=engine_type(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
                       fixed_total=args.fixed_total,journal=args.out/'credits.jsonl',genome=genome,
-                      context_token_counter=getattr(backend,'context_token_counter',None))
+                      context_token_counter=getattr(backend,'context_token_counter',None),
+                      **({'gateway_fixture':gateway} if gateway else {}))
         for owner, attribute, name in [(engine, 'events', 'events'), (engine.network, 'events', 'network'),
                                        (engine, 'trajectory', 'trajectories'), (engine, 'requests_log', 'completions'),
                                        (backend, 'raw_records', 'model_raw'),
@@ -123,6 +137,18 @@ def main(argv=None):
                         stream.write(json.dumps(record,sort_keys=True,allow_nan=False,default=lambda x:asdict(x) if is_dataclass(x) else str(x))+'\n')
         elif backend:
             backend.close()
+        if gateway is not None:
+            try:
+                gateway.close()  # Backend drained first; retain every upstream completion.
+                gateway_audit=audit_gateway(gateway.out,getattr(backend,'raw_records',[]))
+                write_json(args.out/'gateway_summary.json',gateway_audit)
+                if metrics is not None:
+                    apply_gateway_accounting(metrics,gateway_audit,expected_steps=round(engine.world.horizon/engine.world.dt))
+            except Exception as gateway_error:
+                manifest['gateway_cleanup_failure']={'type':type(gateway_error).__name__,'message':str(gateway_error)}
+                if failure is None:
+                    failure=gateway_error
+                    manifest.update(status='execution_failed',retry_eligible=False)
         if telemetry is not None:
             telemetry.stop()
             measured=telemetry.summary()
@@ -140,7 +166,7 @@ def main(argv=None):
         write_json(args.out/'manifest.json',manifest)
     if failure is not None: raise failure
     print(json.dumps(metrics,sort_keys=True,allow_nan=False))
-    return 0 if metrics['status']=='completed' else 2
+    return 0 if metrics['status'] in ('completed','completed_controlled_gateway_fault') else 2
 
 
 if __name__=='__main__':

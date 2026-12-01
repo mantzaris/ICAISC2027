@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "namespace": "LOCAL_HTTP_GATEWAY_503_DEVELOPMENT",
+  "status": "prospectively_declared_before_live_execution",
+  "model_contract": "private_plan_v4",
+  "episode": {
+    "seed": 100,
+    "bodies": 8,
+    "regime": "healthy",
+    "horizon_seconds": 180
+  },
+  "upstream": "http://127.0.0.1:8000",
+  "gateway": "http://127.0.0.1:8001",
+  "outage": {
+    "admission_start_seconds": 50,
+    "admission_end_seconds_exclusive": 80,
+    "status": 503,
+    "forward_injected_requests": false,
+    "inflight_requests": "allowed to complete",
+    "retries": 0
+  },
+  "fixed": {
+    "genome": "configs/pilot_genome.json",
+    "precision": "bfloat16",
+    "concurrency": 2,
+    "context_tokens": 4096,
+    "runtime_output_tokens": 192
+  },
+  "required_evidence": [
+    "verified live upstream process and immutable installation identity",
+    "same submitted request bytes and private contexts",
+    "physics continues through full1800 steps",
+    "every downstream HTTP attempt joined uniquely to retained body hash",
+    "all accepted upstream work drained and metered",
+    "injected503, upstream dispatch intentions, and completed model envelopes counted separately"
+  ],
+  "outcome_rules": {
+    "expected_fault": "Only hash-joined intentional503 failures can yield completed_controlled_gateway_fault; original engine infrastructure errors remain in metrics.",
+    "unknown_work": "Any unmatched dispatch, transport error, missing usage, or ambiguous body join requires inspection; never automatic retry or zero cost.",
+    "request_budget": "Every503 consumes the unchanged request budget. Exhaustion may prevent post-outage requests; do not reset budget or claim demonstrated recovery without responses.",
+    "service": "Retain all task outcomes including zero. This is a gateway-service interruption, not a GPU/server/OS crash.",
+    "stop": "Exactly one development episode unless a separately declared repair is needed; preserve all failed attempts."
+  },
+  "prospective_revision_reason": "No live gateway episode has run; bind the upcoming controlled outage to the v4 contract before execution."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "prospective_development_gate_before_live_process_runs",
+  "namespace": "PROCESS_FIDELITY_GATE_V1",
+  "bodies": [
+    4,
+    8
+  ],
+  "world_seed_by_bodies": {
+    "4": 2026120104,
+    "8": 2026120108
+  },
+  "regime": "healthy",
+  "horizon_seconds": 180,
+  "global_outstanding_generations": 2,
+  "worker_concurrency": 1,
+  "fresh_live_order": [
+    "direct_n4",
+    "process_n4",
+    "direct_n8",
+    "process_n8"
+  ],
+  "live_case_count": 4,
+  "maximum_live_http_attempts": 288,
+  "recorded_gate": {
+    "run_before_fresh_generation_comparison": true,
+    "require_same_completion_bank_in_both_modes": true,
+    "trusted_terminal_state_sha256_equal": true,
+    "private_history_actor_isolation": true,
+    "new_model_calls": 0
+  },
+  "live_gate": {
+    "require_all1800_physics_steps": true,
+    "require_no_duplicate_physical_evidence_or_credit_violation": true,
+    "require_no_unlogged_worker_restarts": true,
+    "require_durable_http_dispatch_intent_before_http": true,
+    "unknown_worker_loss_usage": "null with unknown-work status; never zero or automatic retry",
+    "report_without_success_threshold": [
+      "valid_tasks",
+      "weighted_completion",
+      "request_counts",
+      "latency_p50_p95",
+      "late_plans",
+      "token_usage",
+      "sampled_displacement",
+      "GPU_allocation_and_board_energy",
+      "process_startup_and_IPC_overhead"
+    ]
+  },
+  "policy_rule": "Use one frozen genome and pinned model/tokenizer/sampling settings in both modes. Keep all failures. No process-specific policy or prompt tuning.",
+  "interpretation": "A four-case development execution gate, not the registered FULL/ORDINARY_QD process comparison, not a claim of stochastic live trajectory equivalence or noninferiority. Recorded replay validates state transitions; fresh live differences are reported without post-hoc margins. Parent remains trusted simulator/enforcer; child policy processes receive actor-private projections only.",
+  "launch_rule": "Root explicitly schedules and meters each local GPU run; this declaration launches none. Each live direct run can supply the immutable completion bank for a zero-HTTP replay check before its paired process run. Do not retry algorithm failures.",
+  "runtime_contract_revision": "private_plan_v4",
+  "prospective_revision_reason": "No live process gate has run; both paired direct and isolated modes will share frozen v4 source, model and common controller."
+}
