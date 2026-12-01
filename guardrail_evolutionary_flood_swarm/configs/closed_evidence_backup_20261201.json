@@ -1,0 +1,30 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "declared_utc": "2026-12-01T12:25:52.429487+00:00",
+  "closed_inputs": [
+    "work/classical_tuning",
+    "work/gateway_503",
+    "work/latency_supplement_v1",
+    "work/mutation_diversity_v2",
+    "work/mutation_delta_v3",
+    "work/private_plan_v3",
+    "work/private_plan_v4",
+    "work/panel_integration",
+    "work/process_fidelity_v4",
+    "work/usgs",
+    "work/mappo_dictionary_storage_v1",
+    "work/mappo_setup_attempts",
+    "work/mappo/20261201T095955139978Z-seed3100-1f0938eee299",
+    "work/mappo/20261201T102141368322Z-seed3100-2bfd5131666b",
+    "work/mappo/20261201T102543933823Z-seed3100-71b9b22ff590",
+    "work/mappo/20261201T110202253444Z-seed3100-e64e9ce6aeaf"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "exclusions": [
+    "All active full MAPPO runs and queue logs",
+    "Active model server logs and environment/model caches",
+    "Native fidelity workspace while new development is active",
+    "Tracked source and current manifests; retained via local Git plus embedded run source copies"
+  ],
+  "closure_basis": "All selected experiment batches have terminal evidence or retained audited startup failures. These paths are never overwritten or resumed. Every archive member is checked and complete source inventory rehashed afterward."
+}
