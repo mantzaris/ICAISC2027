@@ -209,12 +209,28 @@ class ProcessBackendTests(unittest.TestCase):
                 service.close();service.raw_records.close();service.lifecycle_records.close()
                 server.shutdown();server.server_close();thread.join()
 
+    def test_recorded_error_types_and_due_times_survive_ipc(self):
+        for category in ('ValueError','TimeoutError','ConnectionError','OSError','AssertionError'):
+            c=context('a0');value=record(c,2.3);value['completion']=None
+            value['error']={'type':category,'category':category,'message':'synthetic recorded error'}
+            direct=RecordedBackend({'r-1':value});process=ProcessBackend(mode='recorded',bank={'r-1':value})
+            try:
+                a=direct.submit(c,'r-1');b=process.submit(c,'r-1')
+                self.assertEqual(a.available_sim_time,b.available_sim_time)
+                for future in (a,b):
+                    with self.assertRaisesRegex(getattr(__import__('builtins'),category),'synthetic recorded error'):
+                        future.result()
+                self.assertFalse(process.failed);self.assertFalse(process.unknown_work)
+            finally:direct.close();process.close()
+
     def test_recorded_context_mismatch_is_fatal_not_repaired(self):
         original=context('a0');changed=context('a0',3)
         service=ProcessBackend(mode='recorded',bank={'r-1':record(original)})
         try:
-            with self.assertRaisesRegex(RuntimeError,'context mismatch'):
+            with self.assertRaisesRegex(ValueError,'context mismatch'):
                 service.submit(changed,'r-1').result()
+            self.assertFalse(service.history);self.assertFalse(service.workers)
+            self.assertFalse(service.request_ids);self.assertFalse(service.outstanding)
         finally:service.close()
 
 

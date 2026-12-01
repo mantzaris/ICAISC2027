@@ -224,6 +224,94 @@ class SnapshotTests(unittest.TestCase):
             recovered.close();parent.ledger.close()
 
 
+class ObservationReceiptTests(unittest.TestCase):
+    def delayed_poll(self,clock):
+        journal=CompletionJournal();raw=ControlledBackend()
+        parent=Engine(world(),JournaledBackend(raw,journal,'parent',inherited_clock=clock),wall_clock=True)
+        parent.wall_start=100.;parent.step();parent.request_cap=parent.requests;snap=parent.snapshot()
+        parent.step();parent.step() # The0.3 poll occurs before the delayed callback seals.
+        for context,rid,future in raw.calls:
+            future.set_result(Completion(canonical(wait_plan(context)),10,4,1.,'stop',True,100.299))
+        parent.step() # Actual parent observation is0.4, physical availability0.299.
+        child_raw=ControlledBackend()
+        child=restore(snap,JournaledBackend(child_raw,journal,'child',inherited_clock=clock))
+        for _ in range(3):child.step()
+        return parent,child,journal,raw,child_raw
+
+    def test_owner_observation_replays_late_poll_exactly_without_new_queries(self):
+        parent,child,journal,raw,child_raw=self.delayed_poll('owner_observation')
+        self.assertEqual(behavioral_digest(parent),behavioral_digest(child))
+        self.assertEqual(parent.prompt_tokens,20);self.assertEqual(child.prompt_tokens,20)
+        self.assertEqual(len(raw.calls),2);self.assertFalse(child_raw.calls)
+        owner=journal.collection_record('parent:r-1');other=journal.collection_record('parent:r-1','child')
+        self.assertEqual(owner['time'],.4);self.assertAlmostEqual(owner['causal_available_sim_time'],.299)
+        self.assertEqual(other['observer'],'child');self.assertEqual(owner['observer'],'parent')
+        seal=journal.completion_record('parent:r-1');self.assertEqual(seal['physical_completed_monotonic'],100.299)
+        self.assertEqual([r['time'] for r in parent.events if r['kind']=='plan_admitted'],[.4,.4])
+        child.close();parent.close();journal.close()
+
+    def test_default_causal_clock_is_not_mislabeled_exact_observation_replay(self):
+        parent,child,journal,raw,child_raw=self.delayed_poll('causal_availability')
+        self.assertNotEqual(behavioral_digest(parent),behavioral_digest(child))
+        self.assertEqual([r['time'] for r in child.events if r['kind']=='plan_admitted'],[.3,.3])
+        self.assertEqual(journal.collection_record('parent:r-1')['time'],.4)
+        self.assertEqual(journal.collection_record('parent:r-1','child')['time'],.3)
+        self.assertFalse(child_raw.calls)
+        child.close();parent.close();journal.close()
+
+    def test_inactive_parent_terminal_receipt_does_not_delay_causal_child(self):
+        journal=CompletionJournal();raw=ControlledBackend();w=world();w.horizon=1.
+        parent=Engine(w,JournaledBackend(raw,journal,'parent'),wall_clock=True)
+        parent.wall_start=100.;parent.step();parent.request_cap=parent.requests;snap=parent.snapshot()
+        for a in parent.agents.values():a.alive=False # Explicit unit intervention after the shared snapshot.
+        for context,rid,future in raw.calls:
+            future.set_result(Completion(canonical(wait_plan(context)),10,4,1.,'stop',True,100.25))
+        for _ in range(9):parent.step()
+        parent.close()
+        owner=journal.collection_record('parent:r-1')
+        self.assertEqual(owner['phase'],'terminal_drain');self.assertFalse(owner['actor_alive'])
+        self.assertGreater(owner['observational_replay_available_sim_time'],1.)
+        raw_child=ControlledBackend();child=restore(snap,JournaledBackend(raw_child,journal,'causal-child'))
+        child.step();child.step()
+        self.assertEqual(child.prompt_tokens,20)
+        self.assertEqual([r['time'] for r in child.events if r['kind']=='plan_admitted'],[.3,.3])
+        self.assertFalse(raw_child.calls);child.close();journal.close()
+
+    def test_observational_mode_requires_owner_receipt_and_is_forbidden_for_probe(self):
+        journal=CompletionJournal();raw=ControlledBackend()
+        parent=Engine(world(),JournaledBackend(raw,journal,'parent',inherited_clock='owner_observation'),wall_clock=True)
+        parent.wall_start=100.;parent.step();snap=parent.snapshot()
+        unused=JournaledBackend(ControlledBackend(),journal,'unused',inherited_clock='owner_observation')
+        with self.assertRaisesRegex(UnresolvedInference,'owner observation receipt'):
+            restore(snap,unused)
+        spec=ProbeSpec('cut',.1,(Task('probe',.1,10,5,20),),6)
+        with self.assertRaisesRegex(ValueError,'causal availability'):
+            fork_probe(snap,unused,spec)
+        unused.close()
+        for context,rid,future in raw.calls:
+            future.set_result(Completion(canonical(wait_plan(context)),10,4,1.,'stop',True,100.15))
+        parent.step();parent.close();journal.close()
+
+    def test_collection_receipts_recover_and_reject_mutation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'journal.jsonl';journal=CompletionJournal(path);raw=ControlledBackend()
+            parent=Engine(world(),JournaledBackend(raw,journal,'parent',inherited_clock='owner_observation'),wall_clock=True)
+            parent.wall_start=100.;parent.step();reference=parent.agents['a0'].pending.snapshot_reference()
+            for context,rid,future in raw.calls:
+                future.set_result(Completion(canonical(wait_plan(context)),10,4,1.,'stop',True,100.15))
+            parent.step();parent.close();receipt=journal.collection_record(reference['ticket']);journal.close()
+            recovered=CompletionJournal(path)
+            self.assertEqual(recovered.collection_record(reference['ticket']),receipt)
+            future=recovered.view(reference,observer='recovered',clock='owner_observation')
+            self.assertEqual(future.available_sim_time,.2)
+            pinned=future.snapshot_reference();pinned['owner_collection_sha256']='0'*64
+            with self.assertRaisesRegex(ValueError,'receipt hash mismatch'):
+                recovered.view(pinned,clock='owner_observation')
+            with self.assertRaisesRegex(ValueError,'receipt changed'):
+                recovered.record_collection(reference['ticket'],'parent',.3,3,.1,'ordinary_controller_collection',True)
+            recovered.close()
+
+
 class PrivateContractTests(unittest.TestCase):
     class ReflectingBackend(FixtureBackend):
         def __init__(self,forged=False,tampered=False):

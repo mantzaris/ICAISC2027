@@ -489,6 +489,23 @@ class Engine:
                     'started_monotonic':started,'finished_monotonic':time.monotonic(),
                     'scope':'physical computation wait; not simulated inference delay'})
 
+    def _note_pending_collection(self,a,phase):
+        if callable(getattr(a.pending,'record_collection',None)):
+            a.pending.record_collection(self.now,self.tick_index,self.world.dt,phase,a.alive)
+            if getattr(self.backend,'inherited_clock',None)=='owner_observation':
+                # Replay-only bookkeeping: once consumed, ready means the observed
+                # tick in parent and child. Physical eligibility remains in journal.
+                a.ready=self.now;a.completion_clock_set=True
+
+    def _pending_result(self,a,phase):
+        try:return a.pending.result()
+        except Exception:
+            try:self._note_pending_collection(a,phase)
+            except Exception as receipt_error:
+                fatal=self._inference_error(a,receipt_error,'collection_receipt',defer_fatal=True)
+                if fatal is not None:raise receipt_error
+            raise
+
     def _collect_pending(self,a):
         if (a.pending is not None and a.pending.done() and
                 hasattr(a.pending,'available_sim_time') and not a.completion_clock_set):
@@ -509,11 +526,12 @@ class Engine:
             a.completion_clock_set=True
         if a.pending is not None and a.pending.done() and self.now>=a.ready:
             try:
-                response=a.pending.result()
+                response=self._pending_result(a,'ordinary_controller_collection')
                 self._meter_response(a,response)
                 self.requests_log.append({'request_id':a.request_id,'ready_time':self.now,'raw':response.raw,
                                           'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
                                           'wall_seconds':response.latency_seconds,'generated':response.generated})
+                self._note_pending_collection(a,'ordinary_controller_collection')
                 if response.prompt_tokens>3904 or response.completion_tokens>192:
                     raise InvalidPlan('model token cap exceeded; attempted usage retained')
                 if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
@@ -636,6 +654,7 @@ class Engine:
                 'decision_requests':self.requests,'model_requests':(sum(bool(r.get('server_request')) for r in self.backend.raw_records) if hasattr(self.backend,'raw_records') else self.requests) if self.backend.generative else 0,
                 'prompt_tokens':self.prompt_tokens,'completion_tokens':self.completion_tokens,
                 'inherited_decision_requests':getattr(self,'_inherited_decision_requests',0),
+                'inherited_pending_clock':getattr(self.backend,'inherited_clock',None),
                 'model_requests_scope':'physical calls owned by this backend; inherited dispatches excluded',
                 'charged_fraction':self.charged_integral/(max(self.now,1e-9)*self.ledger.credits),
                 'role_switch_descriptor':10*self.role_changes/self.live_seconds if self.live_seconds else 0,
@@ -689,13 +708,14 @@ class Engine:
                                                    'message':'backend closed with a pending request'})
                 continue
             try:
-                response=a.pending.result()
+                response=self._pending_result(a,'terminal_drain')
                 self._meter_response(a,response)
                 self.requests_log.append({'request_id':a.request_id,'ready_time':None,
                     'terminal_collection_time':self.now,'raw':response.raw,
                     'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
                     'wall_seconds':response.latency_seconds,'generated':response.generated,
                     'executed':False,'terminal_or_inactive_agent':True})
+                self._note_pending_collection(a,'terminal_drain')
             except Exception as error:
                 recorded=self._inference_error(a,error,'terminal_collection',defer_fatal=True)
                 if recorded is not None: fatal.append(recorded)

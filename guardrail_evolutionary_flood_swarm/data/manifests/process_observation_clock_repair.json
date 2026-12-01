@@ -1,0 +1,79 @@
+{
+  "declaration": {
+    "path": "configs/process_replay_observation_repair_v1.json",
+    "sha256": "f6c4c47924f4133fd81f90bf81829cbde447daf729b65c1eb819bbea07d383a6"
+  },
+  "derived_bank": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/derived-n8-observed-v1/completion_bank.json",
+    "records": 92,
+    "sha256": "49a5c1ab251ca87e1e76be58c95b4defdf4e64ea12b15bf2d79006f87608b94f"
+  },
+  "evidence_class": "development_recorded_replay_not_new_model_evidence",
+  "fork_limitation": "historical wall-clock pending forks use earliest physical availability and are causal counterfactuals, not guaranteed exact observed-parent replay",
+  "late_observation_receipts": [
+    {
+      "earliest_tick": 41.2,
+      "observed_collection_time": 41.3,
+      "physical_available_sim_time": 41.19857300200238,
+      "request_id": "r-29"
+    },
+    {
+      "earliest_tick": 129.3,
+      "observed_collection_time": 129.4,
+      "physical_available_sim_time": 129.29716633399948,
+      "request_id": "r-78"
+    },
+    {
+      "earliest_tick": 155.0,
+      "observed_collection_time": 155.1,
+      "physical_available_sim_time": 154.9992498490028,
+      "request_id": "r-89"
+    },
+    {
+      "earliest_tick": 156.4,
+      "observed_collection_time": 156.5,
+      "physical_available_sim_time": 156.39966628800175,
+      "request_id": "r-90"
+    }
+  ],
+  "original_direct": {
+    "manifest_sha256": "f97f3d045fd2d563c7a99960c749d274ba9cd08879bc523f09688f37e73c2eaa",
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/direct-n8-attempt0"
+  },
+  "original_live_value_agreement": {
+    "completions.jsonl": {
+      "exact_value_equality": true,
+      "exclusion": null,
+      "rows": 92
+    },
+    "events.jsonl": {
+      "exact_value_equality": true,
+      "exclusion": "initialize metadata only",
+      "rows": 738
+    },
+    "network.jsonl": {
+      "exact_value_equality": true,
+      "exclusion": null,
+      "rows": 1491
+    },
+    "trajectories.jsonl": {
+      "exact_value_equality": true,
+      "exclusion": null,
+      "rows": 180
+    }
+  },
+  "preserved_failed_replay": {
+    "manifest_sha256": "724ff15e4d8d057520c33848226f9aacb40c2a9caca521d3fd9888b2e447b966",
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/replay-n8-attempt0"
+  },
+  "repaired_replay": {
+    "manifest_sha256": "1c0870443cde7ac5061f4ff61473d5b68ec6f6c0a6dace8b107a030812bb42d7",
+    "model_calls": 0,
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/replay-n8-observed-attempt0",
+    "status": "passed",
+    "terminal_state_equal": true,
+    "terminal_state_sha256": "0cf3d8da649cd3da62eb73087e17d1df72e1b792627ec2ee75e9783380435e06"
+  },
+  "schema": "process_observation_clock_repair_audit_v1",
+  "scope": "strict unchanged frozen v4 module hashes; context equality preserved; all original physical timestamps/token costs retained; root alone may launch fourth live case"
+}

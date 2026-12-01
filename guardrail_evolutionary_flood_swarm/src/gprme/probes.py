@@ -55,6 +55,8 @@ def fork_probe(snapshot, backend, specification, *, journal=None,
     validates the registered horizon/task support, not selection provenance; the
     evaluator must retain the prospective task/cut bank that chose these specs.
     """
+    if getattr(backend,'inherited_clock',None)=='owner_observation':
+        raise ValueError('recovery probes require causal availability, not owner-observation replay')
     if not isinstance(specification,ProbeSpec): raise TypeError('ProbeSpec required')
     doc=snapshot.validate()
     from .snapshot import decode

@@ -183,7 +183,7 @@ def capture(engine):
            'backend_contract':backend_contract(engine.backend),
            'world_backend_contract':(engine.world.backend_identity()
                if callable(getattr(engine.world,'backend_identity',None)) else None),
-           'pending_rule': 'immutable dispatch reference; original simulation availability; no resubmission',
+           'pending_rule': 'immutable dispatch reference; pinned backend causal or owner-observation inheritance clock; no resubmission',
            'parent': getattr(engine, '_snapshot_lineage', None),
            'log_offsets':{key:len(getattr(engine,key)) for key in ('events','requests_log','trajectory')} |
                          {'network_events':len(engine.network.events)}}

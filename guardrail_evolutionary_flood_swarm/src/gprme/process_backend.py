@@ -194,6 +194,10 @@ class ProcessBackend:
         if self.generative and not all(isinstance(s,DurableRecords) for s in (self.raw_records,self.lifecycle_records)):
             raise ValueError('live process backend requires durable raw and lifecycle sinks before dispatch')
         context=json.loads(canonical(context));actor=context['agent']['id'];submitted=time.monotonic()
+        if self.mode=='recorded' and self.bank[request_id]['context_sha256']!=digest(context):
+            # Replay input corruption is a synchronous contract failure in both
+            # adapters. The child independently repeats this check after IPC.
+            raise ValueError('recorded request context mismatch')
         with self._lock:
             if self.closed:raise RuntimeError('closed process backend')
             if actor in self.failed:raise ActorProcessFailure('explicit restart required: '+actor)
@@ -217,7 +221,7 @@ class ProcessBackend:
 
     def _dispatch(self, context, request_id, submitted, prior):
         actor=context['agent']['id'];started=time.monotonic();dispatch_seen=False;terminal_seen=False
-        charged=False
+        charged=False;recorded_failure=False
         try:
             with self._lock:
                 if self.active+len(self.unknown_work)>=2:
@@ -265,6 +269,12 @@ class ProcessBackend:
                        private_history_count=reply['history_count'],private_history_sha256=reply['history_sha256'],
                        end_to_end_seconds=received-submitted,worker_queue_seconds=started-submitted)
             if reply['event']=='failure':
+                if self.mode=='recorded':
+                    recorded_failure=True
+                    kinds={'LocalPromptLimit':LocalPromptLimit,'TimeoutError':TimeoutError,
+                           'ConnectionError':ConnectionError,'OSError':OSError,'AssertionError':AssertionError,
+                           'ValueError':ValueError,'RuntimeError':RuntimeError}
+                    raise kinds.get(reply['error_type'],RuntimeError)(reply['error'])
                 errors={'policy':LocalPromptLimit,'infrastructure':OSError,'correctness':AssertionError,'execution':RuntimeError}
                 raise errors[reply['category']](reply['error'])
             response=_response(reply['completion'])
@@ -276,6 +286,7 @@ class ProcessBackend:
                 response.latency_seconds=received-submitted
             return response
         except (ConnectionError,EOFError,ActorProcessFailure) as error:
+            if recorded_failure:raise  # A recorded model error is not a fresh actor-process crash.
             with self._lock:self.failed.add(actor)
             if self.generative and dispatch_seen and not terminal_seen:
                 with self._lock:self.unknown_work[request_id]={'actor':actor,'reason':str(error),'dispatch_intent_persisted':True}

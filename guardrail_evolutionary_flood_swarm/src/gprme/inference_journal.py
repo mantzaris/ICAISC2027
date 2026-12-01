@@ -12,6 +12,7 @@ from threading import RLock
 import copy
 import hashlib
 import json
+import math
 import os
 import time
 from .schema import canonical, digest, InvalidPlan
@@ -38,6 +39,7 @@ class CompletionJournal:
         self._lock = RLock()
         self._dispatch = {}
         self._seals = {}
+        self._collections = {}
         self._futures = {}
         self._barriers = {}
         self._sequence = 0
@@ -67,15 +69,20 @@ class CompletionJournal:
                 raise
 
     def _apply(self, value):
-        target = self._dispatch if value['event'] == 'dispatch' else self._seals
-        ticket = value['ticket']
-        if ticket in target:
-            raise ValueError('duplicate immutable inference record')
-        if value['event'] == 'completion' and ticket not in self._dispatch:
-            raise ValueError('completion without dispatch')
-        if value['event'] not in ('dispatch', 'completion'):
+        event=value['event'];ticket=value['ticket']
+        if event not in ('dispatch','completion','collection'):
             raise ValueError('unknown journal event')
-        target[ticket] = canonical(value)
+        if event!='dispatch' and ticket not in self._dispatch:
+            raise ValueError('inference record without dispatch')
+        if event=='collection':
+            if ticket not in self._seals:raise ValueError('collection without completion seal')
+            if not isinstance(value['observer'],str) or not value['observer']:
+                raise ValueError('collection observer identifier required')
+            target=self._collections;key=(ticket,value['observer'])
+        else:
+            target=self._dispatch if event=='dispatch' else self._seals;key=ticket
+        if key in target:raise ValueError('duplicate immutable inference record')
+        target[key]=canonical(value)
 
     def _append(self, value):
         if self._unavailable:
@@ -140,7 +147,7 @@ class CompletionJournal:
                     elif dispatch['generative'] and origin is not None:
                         available = max(available, (finished if finished is not None else time.monotonic())-origin)
                     self._append({'event': 'completion', 'ticket': ticket,
-                                  'available_sim_time': available, **value})
+                                  'available_sim_time': available,'physical_completed_monotonic':finished, **value})
             except BaseException as error:
                 barrier.set_exception(error)
             else:
@@ -154,6 +161,35 @@ class CompletionJournal:
     def completion_record(self, ticket):
         with self._lock:
             return json.loads(self._seals[ticket]) if ticket in self._seals else None
+
+    def collection_record(self,ticket,observer=None):
+        with self._lock:
+            if observer is None:observer=self.dispatch_record(ticket)['owner']
+            value=self._collections.get((ticket,observer))
+            return None if value is None else json.loads(value)
+
+    def record_collection(self,ticket,observer,now,tick,dt,phase,actor_alive):
+        if (phase not in ('ordinary_controller_collection','terminal_drain') or
+                type(tick) is not int or tick<0 or not math.isfinite(now) or
+                not math.isfinite(dt) or dt<=0 or abs(tick*dt-now)>1e-7):
+            raise ValueError('invalid engine collection boundary')
+        with self._lock:
+            seal=self.completion_record(ticket)
+            if seal is None:raise UnresolvedInference('collection lacks durable completion seal')
+            if phase=='ordinary_controller_collection' and now+1e-8<seal['available_sim_time']:
+                raise ValueError('collection before causal availability')
+            eligibility=(now if phase=='ordinary_controller_collection' else
+                         max(seal['available_sim_time'],round(now+dt,8)))
+            record={'event':'collection','ticket':ticket,'observer':observer,'phase':phase,
+                    'time':now,'tick':tick,'dt':dt,'actor_alive':bool(actor_alive),
+                    'observational_replay_available_sim_time':eligibility,
+                    'causal_available_sim_time':seal['available_sim_time'],
+                    'scope':'observer receipt only; never replaces causal counterfactual availability'}
+            previous=self.collection_record(ticket,observer)
+            if previous is not None:
+                if previous!=record:raise ValueError('immutable observer collection receipt changed')
+                return
+            self._append(record)
 
     def ticket_hash(self, ticket):
         return digest(self.dispatch_record(ticket))
@@ -172,7 +208,7 @@ class CompletionJournal:
     def reference(self, ticket):
         return {'ticket': ticket, 'dispatch_sha256': self.ticket_hash(ticket)}
 
-    def view(self, reference):
+    def view(self, reference,*,observer=None,clock="causal_availability"):
         ticket = reference['ticket']
         with self._lock:
             if ticket not in self._dispatch:
@@ -181,13 +217,22 @@ class CompletionJournal:
                 raise ValueError('pending inference dispatch hash mismatch')
             if ticket not in self._seals and ticket not in self._barriers:
                 raise UnresolvedInference('unsealed durable dispatch after restart: '+ticket)
-        return JournalFuture(self, ticket)
+        if clock not in ('causal_availability','owner_observation'):
+            raise ValueError('unknown inherited inference clock')
+        if clock=='owner_observation':
+            owner_receipt=self.collection_record(ticket)
+            if owner_receipt is None:raise UnresolvedInference('owner observation receipt is absent; finish original parent first')
+            pinned=reference.get('owner_collection_sha256')
+            if pinned is not None and pinned!=digest(owner_receipt):raise ValueError('owner collection receipt hash mismatch')
+        return JournalFuture(self,ticket,observer=observer,clock=clock)
 
     def evidence(self, tickets=None):
         tickets = list(self._dispatch) if tickets is None else list(tickets)
         return {ticket: {'dispatch_sha256': self.ticket_hash(ticket),
                          'completion_sha256': digest(self.completion_record(ticket))
-                         if self.completion_record(ticket) is not None else None}
+                         if self.completion_record(ticket) is not None else None,
+                         'owner_collection_sha256':digest(self.collection_record(ticket))
+                         if self.collection_record(ticket) is not None else None}
                 for ticket in tickets}
 
     def close(self):
@@ -199,30 +244,43 @@ class CompletionJournal:
 
 
 class JournalFuture:
-    def __init__(self, journal, ticket):
-        self.journal, self.ticket = journal, ticket
+    def __init__(self,journal,ticket,*,observer=None,clock='causal_availability'):
+        self.journal,self.ticket=journal,ticket
+        self.observer=observer or journal.dispatch_record(ticket)['owner']
+        self.clock=clock
     def done(self):
-        return self.journal.completion_record(self.ticket) is not None
+        return (self.journal.completion_record(self.ticket) is not None and
+                (self.clock!='owner_observation' or self.journal.collection_record(self.ticket) is not None))
     @property
     def available_sim_time(self):
-        record = self.journal.completion_record(self.ticket)
+        if self.clock=='owner_observation':
+            record=self.journal.collection_record(self.ticket)
+            return None if record is None else record['observational_replay_available_sim_time']
+        record=self.journal.completion_record(self.ticket)
         return None if record is None else record['available_sim_time']
     @property
     def logical_available_sim_time(self):
+        if self.clock=='owner_observation':return self.available_sim_time
         timing=self.journal.dispatch_record(self.ticket).get('timing')
         return timing['available_sim_time'] if timing else None
     def result(self):
         self.journal.wait(self.ticket)
-        record = self.journal.completion_record(self.ticket)
+        if self.clock=='owner_observation' and self.journal.collection_record(self.ticket) is None:
+            raise UnresolvedInference('owner observation receipt is absent')
+        record=self.journal.completion_record(self.ticket)
         if record['error']:
-            error = record['error']
-            raise _ERRORS.get(error.get('category',error['type']), RuntimeError)(error['message'])
-        # Return a fresh response; no branch can change the stored completion.
-        response = Completion.__new__(Completion)
+            error=record['error']
+            raise _ERRORS.get(error.get('category',error['type']),RuntimeError)(error['message'])
+        response=Completion.__new__(Completion)
         response.__dict__.update(copy.deepcopy(record['response']))
         return response
+    def record_collection(self,now,tick,dt,phase,actor_alive):
+        return self.journal.record_collection(self.ticket,self.observer,now,tick,dt,phase,actor_alive)
     def snapshot_reference(self):
-        return self.journal.reference(self.ticket)
+        reference=self.journal.reference(self.ticket)
+        reference['availability_clock']=self.clock
+        if self.clock=='owner_observation':reference['owner_collection_sha256']=digest(self.journal.collection_record(self.ticket))
+        return reference
 
 
 class JournaledBackend:
@@ -231,9 +289,12 @@ class JournaledBackend:
     Supply a fresh underlying backend per branch. Closing a branch waits its own
     requests and its inherited seals but never closes another branch or journal.
     """
-    def __init__(self, backend, journal, branch_id):
+    def __init__(self, backend, journal, branch_id,*,inherited_clock='causal_availability'):
         if not isinstance(branch_id, str) or not branch_id:
             raise ValueError('nonempty inference branch identifier required')
+        if inherited_clock not in ('causal_availability','owner_observation'):
+            raise ValueError('unknown inherited inference clock')
+        self.inherited_clock=inherited_clock
         self.backend, self.journal, self.branch_id = backend, journal, branch_id
         self.name, self.generative = backend.name, backend.generative
         self.delay = getattr(backend, 'delay', 0.)
@@ -272,9 +333,11 @@ class JournaledBackend:
         except Exception as error:
             future = Future(); future.set_exception(error)
         self.journal.attach(ticket, future)
-        return self.journal.view(self.journal.reference(ticket))
+        return self.journal.view(self.journal.reference(ticket),observer=self.branch_id)
     def inherit(self, reference):
-        future = self.journal.view(reference)
+        if reference.get('availability_clock')=='owner_observation' and self.inherited_clock!='owner_observation':
+            raise ValueError('cannot silently change inherited observational clock')
+        future = self.journal.view(reference,observer=self.branch_id,clock=self.inherited_clock)
         self._inherited.append(future.ticket)
         return future
     def close(self):
@@ -283,7 +346,8 @@ class JournaledBackend:
             self.journal.wait(ticket)
     def snapshot_contract(self):
         from .snapshot import backend_contract
-        return {'adapter':'immutable_inference_journal_v1','backend':backend_contract(self.backend)}
+        return {'adapter':'immutable_inference_journal_v2','backend':backend_contract(self.backend),
+                'inherited_clock':self.inherited_clock}
     def snapshot_state(self):
         method=getattr(self.backend,'snapshot_state',None)
         return method() if callable(method) else None
@@ -292,7 +356,10 @@ class JournaledBackend:
         if not callable(method): raise ValueError('underlying backend lacks restore_state')
         return method(state)
     def fork_evidence(self):
-        return {'branch_id': self.branch_id, 'journal_path':str(self.journal.path) if self.journal.path else None, 'owned': self.journal.evidence(self._owned),
+        return {'branch_id': self.branch_id,'inherited_clock':self.inherited_clock,
+                'clock_scope':('observational replay only; owner terminal receipts may suppress active counterfactual actors'
+                    if self.inherited_clock=='owner_observation' else 'causal physical availability or assigned virtual due; not exact wall-clock observation replay'),
+                'journal_path':str(self.journal.path) if self.journal.path else None, 'owned': self.journal.evidence(self._owned),
                 'inherited': self.journal.evidence(self._inherited),
                 'physical_cost_rule': 'charge only owner; inherited requests are never resubmitted',
                 'counterfactual_resource_rule': 'meter pending result once in each branch state'}

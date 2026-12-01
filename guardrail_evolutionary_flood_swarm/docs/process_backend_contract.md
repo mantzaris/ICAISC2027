@@ -33,3 +33,12 @@ The serving configuration contains the existing `VLLMBackend` constructor fields
 ## Tested boundary
 
 The CPU tests execute real spawned workers, matched full trusted-domain replay with nonzero task service, the actual durable runner, the global cap, private-history hashes, idle/in-flight crash and explicit restart, context rejection, duplicate-ID refusal and unknown-work slot conservation. One HTTP protocol fixture uses a tiny local WordLevel tokenizer and a fake loopback response to verify real child client transport and durable-before-HTTP acknowledgement. That fixture performs **no model execution and no GPU work**; it is never included as model-serving evidence. Fresh 4/8-body actual-model results remain absent until root runs and audits the declared gate.
+
+
+## Observational replay repair and source separation
+
+The retained N8 replay failure was caused by using earliest physical completion availability as if it were the actual Engine collection tick. Four observed responses were collected one tick later. A new immutable bank is derived from the original checksummed journal, completion log and events; every raw response, private-context hash, error and token count is unchanged, and the original physical times are preserved separately. Terminal-drained results remain ineligible through the final physics step. The original failed run and bank are not overwritten.
+
+`configs/process_replay_observation_repair_v1.json` binds the exact old direct manifest/runner, unchanged frozen v4 module inventory, exact repaired runner and pure derivation code. The runner accepts `--derived-bank` only after recomputing it from those source receipts. Its source-equality check remains strict; the runner-version exception is restricted to the two explicitly declared hashes. The repaired N8 zero-HTTP direct/process replay passed exact terminal equality. It also reproduced the live trace's738 non-initialization events,92 completions,180 trajectories and1491 network events exactly. This is a replay result, not a new fresh-generation outcome or proof of identical future stochastic trajectories.
+
+Separately, future main-source recorded-mode adapters now reject context mismatch synchronously before IPC/history mutation, with the child independently rechecking it. Recorded error types and due times survive IPC; an archived ConnectionError is not misclassified as a new child-process crash. These changes have focused CPU tests and were **not** substituted into the frozen v4 runtime used by the repaired N8 gate.

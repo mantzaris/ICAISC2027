@@ -100,18 +100,55 @@ def activity(events,ledger,horizon):
         elif e['kind']=='role_changed':changes+=1
     return {'charged_credit_seconds':8*horizon,'credit_supply':16,'live_agent_seconds':live,'role_changes':changes}
 
-def journal_records(directory):
-    dispatch={};seals={}
+def journal_records(directory,*,include_collections=False):
+    dispatch={};seals={};collections={}
     for payload in chain(directory/'inference_journal.jsonl'):
-        row=payload['value'];target=dispatch if row['event']=='dispatch' else seals
-        require(row['ticket'] not in target,'duplicate inference ticket');target[row['ticket']]=row
+        row=payload['value'];event=row['event'];ticket=row['ticket']
+        require(event in ('dispatch','completion','collection'),'unknown inference journal event')
+        if event=='dispatch':
+            require(ticket not in dispatch,'duplicate inference dispatch');dispatch[ticket]=row
+        elif event=='completion':
+            require(ticket in dispatch and ticket not in seals,'completion without dispatch or duplicate seal');seals[ticket]=row
+        else:
+            key=(ticket,row['observer'])
+            require(ticket in seals and key not in collections,'collection before seal or duplicate observer receipt')
+            require(isinstance(row['observer'],str) and bool(row['observer']),'invalid observer identifier')
+            require(row['phase'] in ('ordinary_controller_collection','terminal_drain'),'unknown collection phase')
+            require(type(row['tick']) is int and row['tick']>=0 and type(row['actor_alive']) is bool,'invalid collection tick/actor state')
+            require(math.isfinite(row['time']) and row['time']>=0,'invalid collection time')
+            near(row['dt'],.1,'registered collection timestep');near(row['time'],row['tick']*row['dt'],'collection tick/time')
+            near(row['causal_available_sim_time'],seals[ticket]['available_sim_time'],'collection causal availability changed')
+            if row['phase']=='ordinary_controller_collection':
+                require(row['actor_alive'] and row['time']+1e-8>=seals[ticket]['available_sim_time'],'noncausal/inactive ordinary collection')
+                expected=row['time']
+            else:expected=max(seals[ticket]['available_sim_time'],round(row['time']+row['dt'],8))
+            near(row['observational_replay_available_sim_time'],expected,'observation receipt eligibility')
+            collections[key]=row
     require(set(dispatch)==set(seals),'unsealed inference; unknown work cannot pass')
     for ticket,seal in seals.items():
         require(seal['error'] is None and seal['response'] is not None,'inference failure')
         d=dispatch[ticket];require(digest(d['context'])==d['context_sha256'],'dispatch context hash')
-        expected=max(d['minimum_ready_sim_time'],seal['response']['completed_monotonic']-d['wall_origin'])
-        near(seal['available_sim_time'],expected,'original simulation availability')
-    return dispatch,seals
+        timing=d.get('timing')
+        if timing is not None:
+            require(timing['timing_mode'] in ('calibrated','zero_latency_diagnostic'),'unknown virtual timing mode')
+            require(timing['context_sha256']==d['context_sha256'] and timing['request_id']==d['request_id'],'timing dispatch identity')
+            if timing['timing_mode']=='calibrated':
+                require(isinstance(timing['kernel_sha256'],str) and len(timing['kernel_sha256'])==64,'unpinned calibrated kernel')
+                expected=round(math.ceil((timing['raw_completion_sim_time']-1e-10)/.1)*.1,8)
+            else:
+                require(timing['kernel_sha256'] is None,'zero diagnostic mislabeled calibrated');expected=d['submitted_sim_time']
+            near(timing['available_sim_time'],expected,'assigned virtual availability')
+        elif d['generative']:
+            expected=max(d['minimum_ready_sim_time'],seal['response']['completed_monotonic']-d['wall_origin'])
+        else:
+            # Non-generative replay has an externally pinned bank clock; its
+            # producer source/lineage must be verified by the enclosing audit.
+            require(seal['available_sim_time']>=d['minimum_ready_sim_time'],'replay before submission');expected=seal['available_sim_time']
+        near(seal['available_sim_time'],expected,'causal simulation availability')
+        if 'physical_completed_monotonic' in seal and seal['response']['completed_monotonic'] is not None:
+            near(seal['physical_completed_monotonic'],seal['response']['completed_monotonic'],'physical completion timestamp')
+        if collections:require((ticket,d['owner']) in collections,'missing owner collection receipt in receipt-version journal')
+    return (dispatch,seals,collections) if include_collections else (dispatch,seals)
 
 def audit_stage(directory,world,tasks,genome,frozen,parent=None,role=None):
     metrics=read(directory/'metrics.json');m=metrics['ordinary_metrics'];settlement=read(directory/'settlement.json')
@@ -135,7 +172,8 @@ def audit_stage(directory,world,tasks,genome,frozen,parent=None,role=None):
         require(ledger_head['ancestry']['parent_snapshot_sha256']==digest(doc) and ledger_head['ancestry']['parent_journal_sequence']==state['ledger']['journal_sequence'],'restored ledger ancestry')
     act=activity(events,directory/'ledger.jsonl',horizon);near(m['charged_fraction'],act['charged_credit_seconds']/(16*horizon),'occupancy descriptor')
     near(m['role_switch_descriptor'],10*act['role_changes']/act['live_agent_seconds'],'switch descriptor')
-    dispatch,seals=journal_records(dj);evidence=settlement['pending_inference'];owned=set(evidence['owned']);inherited=set(evidence['inherited'])
+    dispatch,seals,collections=journal_records(dj,include_collections=True);evidence=settlement['pending_inference'];owned=set(evidence['owned']);inherited=set(evidence['inherited'])
+    if parent:require(evidence.get('inherited_clock')!='owner_observation','observational replay is not causal recovery evidence')
     require(all(ticket.startswith(owned_prefix+':') for ticket in owned),'wrong physical owner')
     require(len(raw)==len(owned)==settlement['costs']['requests']==m['model_requests'],'physical request counts')
     raw_by_id={r['request_id']:r for r in raw};require(len(raw_by_id)==len(raw),'duplicate owned request ID')
@@ -153,10 +191,18 @@ def audit_stage(directory,world,tasks,genome,frozen,parent=None,role=None):
         if event['kind']=='plan_admitted':
             owner=role if not parent or event['time']<=cut else owned_prefix if event['request_id'] in raw_by_id else role
             ticket=owner+':'+event['request_id']
-            decoded=frozen['schema'].compile_plan_for_context(seals[ticket]['response']['raw'],dispatch[ticket]['context'],genome)
+            response=seals[ticket]['response'];revision=(response.get('request_contract') or {}).get('revision','private_plan_v3')
+            require(revision in ('private_plan_v3','private_plan_v4'),'unknown private plan revision')
+            compiler=(frozen['schema'].compile_plan_v4_for_context if revision=='private_plan_v4' else frozen['schema'].compile_plan_for_context)
+            decoded=compiler(response['raw'],dispatch[ticket]['context'],genome)
             require(decoded==event['plan'],'admitted plan differs from independent frozen-context compilation')
     for kind in ('owned','inherited'):
-        for ticket,reference in evidence[kind].items():require(reference=={'dispatch_sha256':digest(dispatch[ticket]),'completion_sha256':digest(seals[ticket])},'journal evidence hashes')
+        for ticket,reference in evidence[kind].items():
+            expected={'dispatch_sha256':digest(dispatch[ticket]),'completion_sha256':digest(seals[ticket])}
+            if 'owner_collection_sha256' in reference:
+                receipt=collections.get((ticket,dispatch[ticket]['owner']))
+                expected['owner_collection_sha256']=digest(receipt) if receipt is not None else None
+            require(reference==expected,'journal evidence hashes')
     for key in usage:require(usage[key]==settlement['costs'][key],'physical usage settlement')
     inherited_details=[]
     if parent:
