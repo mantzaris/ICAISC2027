@@ -1,0 +1,56 @@
+{
+  "status": "development_implementation_not_frozen",
+  "candidate_budget": 64,
+  "training_episodes_per_candidate": 4,
+  "recovery_probes_per_candidate": 4,
+  "archive_bins": [
+    6,
+    6
+  ],
+  "bin_edges": null,
+  "bin_convention": "five strictly increasing interior pilot quantiles per axis; exact edges enter upper bin; collapsed edges fail closed",
+  "methods": {
+    "FULL": {
+      "selection": "MAP-Elites",
+      "axes": [
+        "rho",
+        "recovery"
+      ]
+    },
+    "ORDINARY_QD": {
+      "selection": "MAP-Elites",
+      "axes": [
+        "rho",
+        "switch"
+      ],
+      "recovery_probes": "measured but unused in equal-candidate decisions"
+    },
+    "SCALAR_EVOLUTION": {
+      "selection": "elitist scalar population",
+      "population": 36,
+      "objective": "quality + lambda * recovery",
+      "lambda": null,
+      "lambda_status": "must be tuned on disjoint development data"
+    },
+    "FIXED_LLM": {
+      "selection": "fixed typed genome",
+      "generation_seeds": 5
+    },
+    "MAPPO": {
+      "selection": "parameter-sharing actors; centralized training critic",
+      "status": "not_implemented_here",
+      "initial_joint_transitions_per_seed": 2000000
+    },
+    "CLASSICAL": {
+      "selection": "one deterministic development-selected configuration"
+    }
+  },
+  "equal_time_extension": {
+    "status": "not_enabled_until_pilot_and_prospective_budget_rule"
+  },
+  "tie_rule": [
+    "higher quality",
+    "lower rollout/probe GPU seconds",
+    "lexicographically smaller canonical genome sha256"
+  ]
+}

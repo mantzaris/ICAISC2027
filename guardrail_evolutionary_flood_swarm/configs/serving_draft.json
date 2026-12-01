@@ -1,0 +1,21 @@
+{
+  "status": "unvalidated_draft",
+  "hardware": "RTX 6000 Ada (user-reported)",
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": null,
+  "tokenizer_revision": null,
+  "vllm_version": null,
+  "container_digest": null,
+  "dtype": "bfloat16",
+  "context_tokens": 4096,
+  "runtime_output_tokens": 192,
+  "mutation_output_tokens": 1024,
+  "concurrency": 8,
+  "gpu_memory_utilization": 0.65,
+  "bind_address": "127.0.0.1",
+  "port": 8000,
+  "persistent_storage_verified": false,
+  "persistent_project_path": null,
+  "actual_hourly_usd": null,
+  "compatibility_verified": false
+}

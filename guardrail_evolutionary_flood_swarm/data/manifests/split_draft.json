@@ -1,0 +1,422 @@
+{
+  "status": "draft_not_frozen_no_performance_access",
+  "namespace_rule": "sha256 gprme-draft-v1:<namespace>:<index>, first 64 bits big endian",
+  "training": [
+    {
+      "world_id": "TRAIN-healthy-00",
+      "role": "healthy",
+      "seed": 15209394888967700434
+    },
+    {
+      "world_id": "TRAIN-healthy-01",
+      "role": "healthy",
+      "seed": 17749029869539309130
+    },
+    {
+      "world_id": "TRAIN-healthy-02",
+      "role": "healthy",
+      "seed": 15334157545320533095
+    },
+    {
+      "world_id": "TRAIN-healthy-03",
+      "role": "healthy",
+      "seed": 17144589384699384375
+    },
+    {
+      "world_id": "TRAIN-healthy-04",
+      "role": "healthy",
+      "seed": 6196003709407214980
+    },
+    {
+      "world_id": "TRAIN-healthy-05",
+      "role": "healthy",
+      "seed": 9975766239404164215
+    },
+    {
+      "world_id": "TRAIN-healthy-06",
+      "role": "healthy",
+      "seed": 866706698292166364
+    },
+    {
+      "world_id": "TRAIN-healthy-07",
+      "role": "healthy",
+      "seed": 1632930174151885354
+    },
+    {
+      "world_id": "TRAIN-healthy-08",
+      "role": "healthy",
+      "seed": 14726317099610510643
+    },
+    {
+      "world_id": "TRAIN-healthy-09",
+      "role": "healthy",
+      "seed": 3593092665805192373
+    },
+    {
+      "world_id": "TRAIN-healthy-10",
+      "role": "healthy",
+      "seed": 17061676304766734038
+    },
+    {
+      "world_id": "TRAIN-healthy-11",
+      "role": "healthy",
+      "seed": 17842076490175653350
+    },
+    {
+      "world_id": "TRAIN-partition-00",
+      "role": "partition",
+      "seed": 9655867064602730624
+    },
+    {
+      "world_id": "TRAIN-partition-01",
+      "role": "partition",
+      "seed": 10012781806235332722
+    },
+    {
+      "world_id": "TRAIN-partition-02",
+      "role": "partition",
+      "seed": 10946037261114081353
+    },
+    {
+      "world_id": "TRAIN-partition-03",
+      "role": "partition",
+      "seed": 8904442632547314733
+    },
+    {
+      "world_id": "TRAIN-partition-04",
+      "role": "partition",
+      "seed": 10249538396799135678
+    },
+    {
+      "world_id": "TRAIN-partition-05",
+      "role": "partition",
+      "seed": 3303965814000586986
+    },
+    {
+      "world_id": "TRAIN-partition-06",
+      "role": "partition",
+      "seed": 13282652868641969680
+    },
+    {
+      "world_id": "TRAIN-partition-07",
+      "role": "partition",
+      "seed": 8581199649626012157
+    },
+    {
+      "world_id": "TRAIN-partition-08",
+      "role": "partition",
+      "seed": 16068958425959469719
+    },
+    {
+      "world_id": "TRAIN-partition-09",
+      "role": "partition",
+      "seed": 8178472698042035952
+    },
+    {
+      "world_id": "TRAIN-partition-10",
+      "role": "partition",
+      "seed": 15451174737888505788
+    },
+    {
+      "world_id": "TRAIN-partition-11",
+      "role": "partition",
+      "seed": 688593598332456359
+    },
+    {
+      "world_id": "TRAIN-fault-00",
+      "role": "fault",
+      "seed": 12658269493539101499
+    },
+    {
+      "world_id": "TRAIN-fault-01",
+      "role": "fault",
+      "seed": 12536687702222650223
+    },
+    {
+      "world_id": "TRAIN-fault-02",
+      "role": "fault",
+      "seed": 2359997434718863889
+    },
+    {
+      "world_id": "TRAIN-fault-03",
+      "role": "fault",
+      "seed": 12207941717036367503
+    },
+    {
+      "world_id": "TRAIN-fault-04",
+      "role": "fault",
+      "seed": 86451363063998346
+    },
+    {
+      "world_id": "TRAIN-fault-05",
+      "role": "fault",
+      "seed": 14225868970509651637
+    },
+    {
+      "world_id": "TRAIN-fault-06",
+      "role": "fault",
+      "seed": 3954327100986638613
+    },
+    {
+      "world_id": "TRAIN-fault-07",
+      "role": "fault",
+      "seed": 15731737897021650820
+    },
+    {
+      "world_id": "TRAIN-fault-08",
+      "role": "fault",
+      "seed": 16729316909370540112
+    },
+    {
+      "world_id": "TRAIN-fault-09",
+      "role": "fault",
+      "seed": 15751791894812175158
+    },
+    {
+      "world_id": "TRAIN-fault-10",
+      "role": "fault",
+      "seed": 3238238102646821389
+    },
+    {
+      "world_id": "TRAIN-fault-11",
+      "role": "fault",
+      "seed": 8976842458496190710
+    },
+    {
+      "world_id": "TRAIN-mixed-00",
+      "role": "mixed",
+      "seed": 7748496381925551707
+    },
+    {
+      "world_id": "TRAIN-mixed-01",
+      "role": "mixed",
+      "seed": 731725556250989718
+    },
+    {
+      "world_id": "TRAIN-mixed-02",
+      "role": "mixed",
+      "seed": 1614288252024708964
+    },
+    {
+      "world_id": "TRAIN-mixed-03",
+      "role": "mixed",
+      "seed": 1874814753909553142
+    },
+    {
+      "world_id": "TRAIN-mixed-04",
+      "role": "mixed",
+      "seed": 3368093742524402588
+    },
+    {
+      "world_id": "TRAIN-mixed-05",
+      "role": "mixed",
+      "seed": 2716687033626148017
+    },
+    {
+      "world_id": "TRAIN-mixed-06",
+      "role": "mixed",
+      "seed": 15400305716498570817
+    },
+    {
+      "world_id": "TRAIN-mixed-07",
+      "role": "mixed",
+      "seed": 10461491754734299796
+    },
+    {
+      "world_id": "TRAIN-mixed-08",
+      "role": "mixed",
+      "seed": 3070230661222643779
+    },
+    {
+      "world_id": "TRAIN-mixed-09",
+      "role": "mixed",
+      "seed": 2589669668253117550
+    },
+    {
+      "world_id": "TRAIN-mixed-10",
+      "role": "mixed",
+      "seed": 1280725936178694963
+    },
+    {
+      "world_id": "TRAIN-mixed-11",
+      "role": "mixed",
+      "seed": 11204120048829485041
+    }
+  ],
+  "training_panels": {
+    "0": {
+      "healthy": "TRAIN-healthy-07",
+      "partition": "TRAIN-partition-03",
+      "fault": "TRAIN-fault-00",
+      "mixed": "TRAIN-mixed-08"
+    },
+    "1": {
+      "healthy": "TRAIN-healthy-08",
+      "partition": "TRAIN-partition-05",
+      "fault": "TRAIN-fault-03",
+      "mixed": "TRAIN-mixed-05"
+    },
+    "2": {
+      "healthy": "TRAIN-healthy-07",
+      "partition": "TRAIN-partition-08",
+      "fault": "TRAIN-fault-07",
+      "mixed": "TRAIN-mixed-06"
+    },
+    "3": {
+      "healthy": "TRAIN-healthy-10",
+      "partition": "TRAIN-partition-00",
+      "fault": "TRAIN-fault-08",
+      "mixed": "TRAIN-mixed-06"
+    },
+    "4": {
+      "healthy": "TRAIN-healthy-00",
+      "partition": "TRAIN-partition-07",
+      "fault": "TRAIN-fault-00",
+      "mixed": "TRAIN-mixed-06"
+    }
+  },
+  "pilot": [
+    {
+      "world_id": "PILOT-00",
+      "seed": 10383195143860678181
+    },
+    {
+      "world_id": "PILOT-01",
+      "seed": 8968641949639967109
+    },
+    {
+      "world_id": "PILOT-02",
+      "seed": 15880921120411418516
+    },
+    {
+      "world_id": "PILOT-03",
+      "seed": 5515663153545208156
+    },
+    {
+      "world_id": "PILOT-04",
+      "seed": 12846861577663602999
+    },
+    {
+      "world_id": "PILOT-05",
+      "seed": 12180963531009986458
+    },
+    {
+      "world_id": "PILOT-06",
+      "seed": 7347131767063258294
+    },
+    {
+      "world_id": "PILOT-07",
+      "seed": 3154098986868073920
+    },
+    {
+      "world_id": "PILOT-08",
+      "seed": 1290930145840788686
+    },
+    {
+      "world_id": "PILOT-09",
+      "seed": 13269264649523672628
+    },
+    {
+      "world_id": "PILOT-10",
+      "seed": 17671302738088155546
+    },
+    {
+      "world_id": "PILOT-11",
+      "seed": 12620693376616778501
+    }
+  ],
+  "validation": [
+    {
+      "world_id": "VALIDATION-00",
+      "seed": 15679317952750502589
+    },
+    {
+      "world_id": "VALIDATION-01",
+      "seed": 9591817901335575525
+    },
+    {
+      "world_id": "VALIDATION-02",
+      "seed": 17620618608278396976
+    },
+    {
+      "world_id": "VALIDATION-03",
+      "seed": 5638635194098238596
+    },
+    {
+      "world_id": "VALIDATION-04",
+      "seed": 11095017135452782799
+    },
+    {
+      "world_id": "VALIDATION-05",
+      "seed": 5189584971498493542
+    },
+    {
+      "world_id": "VALIDATION-06",
+      "seed": 11963912617405682248
+    },
+    {
+      "world_id": "VALIDATION-07",
+      "seed": 12868993112780046565
+    },
+    {
+      "world_id": "VALIDATION-08",
+      "seed": 8953392611873736742
+    },
+    {
+      "world_id": "VALIDATION-09",
+      "seed": 11360111834934329910
+    },
+    {
+      "world_id": "VALIDATION-10",
+      "seed": 17660507126374130361
+    },
+    {
+      "world_id": "VALIDATION-11",
+      "seed": 13831290321539602358
+    }
+  ],
+  "confirmatory_banks": {
+    "STRESS_TEST": {
+      "count": 60,
+      "namespace": "STRESS_TEST",
+      "status": "not_generated_not_accessed"
+    },
+    "COMPOSITION_TEST": {
+      "count": 60,
+      "namespace": "COMPOSITION_TEST",
+      "status": "not_generated_not_accessed"
+    },
+    "HEALTHY_TEST": {
+      "count": 60,
+      "namespace": "HEALTHY_TEST",
+      "status": "not_generated_not_accessed"
+    }
+  },
+  "external": {
+    "desired_independent_basin_events": 12,
+    "actual_events": null,
+    "records": [],
+    "status": "not_acquired"
+  },
+  "search_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "diagnostic_first_two_seeds": [
+    0,
+    1
+  ],
+  "diagnostic_first_three_seeds": [
+    0,
+    1,
+    2
+  ],
+  "nested_realizations": [
+    0,
+    1
+  ],
+  "warning": "Seed IDs alone are not scenario manifests or evidence of independent external events. Freeze full generated scenario hashes after disjoint pilot."
+}

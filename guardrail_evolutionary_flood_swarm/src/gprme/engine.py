@@ -1,0 +1,424 @@
+"""Causal asynchronous CPU reference episode, gated out of confirmatory research.
+
+Only actor_context crosses the model boundary. Truth/scoring and future faults
+stay here. Live generation requires wall-clock mode. Fixture runs are explicitly
+non-generative correctness evidence. Ledger is a trusted centralized reference,
+not a validated decentralized credit transport implementation.
+"""
+from __future__ import annotations
+from dataclasses import dataclass, field, asdict
+import copy
+import math
+import time
+from .schema import Observation, compile_plan, canonical, digest, InvalidPlan
+from .ledger import Ledger, LedgerError
+from .network import Network
+from .world import keyed_rng
+
+
+@dataclass
+class Agent:
+    id: str
+    host: str
+    operation: str
+    role: str = 'sampler'
+    observations: dict = field(default_factory=dict)
+    tasks: dict = field(default_factory=dict)
+    assertions: list = field(default_factory=list)
+    sent: dict = field(default_factory=dict)
+    plan: dict | None = None
+    pending: object = None
+    ready: float = 0.
+    request_id: str | None = None
+    completion_clock_set: bool = False
+    last_request: float = -2.
+    role_since: float = 0.
+    alive: bool = True
+    last_context_signature: str = ''
+    parent: str | None = None
+
+
+class Engine:
+    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001):
+        if backend.generative and not wall_clock:
+            raise ValueError('live inference requires wall-clock mode until latency pilot is calibrated')
+        if not world.tasks or len({t.id for t in world.tasks}) != len(world.tasks):
+            raise ValueError('episode requires nonempty uniquely identified tasks')
+        if not math.isfinite(inference_energy_per_token) or inference_energy_per_token<0:
+            raise ValueError('inference energy coefficient must be finite and nonnegative')
+        self.inference_energy_per_token=inference_energy_per_token
+        self.inference_energy=0.
+        self.world=world; self.backend=backend; self.wall_clock=wall_clock
+        self.genome=genome or getattr(backend,'genome',None)
+        self.now=0.; self.tick_index=0
+        self.hosts={b.id:b for b in world.bodies}
+        initial=min(8,len(self.hosts)) if fixed_total else len(self.hosts)
+        self.ledger=Ledger(16 if fixed_total else 2*len(self.hosts),journal=journal)
+        self.request_cap=96 if fixed_total else 12*len(self.hosts)
+        self.host_requests={h:0 for h in self.hosts}
+        self.requests=0; self.prompt_tokens=0; self.completion_tokens=0
+        self.agents={}; self.observation_registry={}; self.gateway_observations={g:{} for g in world.gateways}
+        self.completed={}; self.network=Network(world); self.events=[]; self.requests_log=[]; self.trajectory=[]
+        self.spawns={}; self.local_starts=[]; self.released=set(); self.announced_at={}
+        self.actuator_owners={}; self.role_changes=0; self.live_seconds=0.; self.charged_integral=0.
+        self.rejections=0; self.late_plans=0; self.infrastructure_errors=[]; self.structural_violations=0
+        self.wall_start=None; self.closed=False
+        for i,h in enumerate(self.hosts):
+            if i>=initial: break
+            aid=f'a{i}'; op=f'initial:{aid}'
+            self.ledger.reserve(op,h,aid); self.ledger.launch(op); self.ledger.acknowledge(op)
+            self.agents[aid]=Agent(aid,h,op)
+        self.emit('initialize',bodies=len(self.hosts),agents=initial,credits=self.ledger.credits,
+                  backend=backend.name,engine='cpu_reference_v1',wall_clock=wall_clock)
+
+    def emit(self,kind,**values):
+        self.events.append(copy.deepcopy({'time':self.now,'kind':kind,**values}))
+
+    def positions(self):
+        return {**self.world.gateways,**{h:(b.x,b.y) for h,b in self.hosts.items() if b.alive and b.energy>0}}
+
+    def actor_context(self,agent):
+        b=self.hosts[agent.host]; positions=self.positions()
+        neighbors=[{'id':h,'position':list(pos)} for h,pos in sorted(positions.items())
+                   if h!=agent.host and self.world.linked((b.x,b.y),pos,self.now)]
+        # Bounded deterministic selection shared by classical and generative actors.
+        obs=sorted(agent.observations.values(),key=lambda o:(-o.acquired,o.id))[:24]
+        tasks=sorted((t for t in agent.tasks.values() if t.deadline>=self.now),key=lambda t:(t.deadline,t.id))[:24]
+        view={'time':self.now,'agent':{'id':agent.id,'role':agent.role,'parent':agent.parent},
+              'host':{'id':b.id,'position':[b.x,b.y],'heading':b.heading,'energy':b.energy,
+                      'requests_remaining':max(0,12-self.host_requests[b.id]),
+                      'charged_local_slots':self.ledger.host_charged(b.id)},
+              'map':{'size':[40,40],'obstacles':self.world.obstacles,'gateways':self.world.gateways},
+              'neighbors':neighbors,'observations':[asdict(o) for o in obs],
+              'tasks':[asdict(t) for t in tasks],
+              'assertions':agent.assertions[-8:],
+              'sent':[k for k,t in sorted(agent.sent.items()) if self.now-t<5]}
+        return __import__('json').loads(canonical(view))
+
+    def _receive(self,packet):
+        payload=packet.payload; target=packet.receiver
+        if payload['kind']=='spawn':
+            # Remote launch pays the same one-second startup after its request
+            # has actually arrived, in addition to modeled network transport.
+            self.local_starts.append((self.now+1,target,copy.deepcopy(payload)))
+            return
+        if payload['kind']=='spawn_ack':
+            self.ledger.acknowledge(payload['operation'])
+            self.spawns.pop(payload['operation'],None)
+            self.emit('spawn_acknowledged',operation=payload['operation'])
+            return
+        recipients=[a for a in self.agents.values() if a.host==target and a.alive]
+        if payload['kind']=='tasks':
+            # Payload comprises trusted task records possessed by sender, never
+            # reconstructed from evaluator state using a model-invented task ID.
+            for a in recipients:
+                for t in payload['tasks']:
+                    a.tasks[t.id]=t
+        elif payload['kind']=='evidence':
+            for o in payload['observations']:
+                if self.observation_registry.get(o.id)!=o:
+                    raise AssertionError('network altered trusted evidence')
+                for a in recipients: a.observations[o.id]=o
+                if target in self.gateway_observations:
+                    self.gateway_observations[target][o.id]=o
+            if target in self.gateway_observations: self._score(target)
+        elif payload['kind']=='request':
+            for a in recipients:
+                t=payload['task']; a.tasks[t.id]=t
+                a.assertions.append({'type':'peer_assertion','sender':packet.sender,'time':self.now,'task':t.id,'content':'corroboration requested'})
+
+    def _queue(self,sender,receiver,payload,expiry):
+        # Network serialization needs primitive dictionaries for byte accounting,
+        # while delivered dataclasses are immutable values. Convert only for size
+        # using network's JSON default? Explicit wire record wrapper below.
+        return self.network.send(sender,receiver,payload,self.now,expiry)
+
+    def _score(self,gateway):
+        for task in self.world.tasks:
+            if task.id in self.completed or task.gateway!=gateway or not task.release<=self.now<=task.deadline+1e-9:
+                continue
+            valid=[o for o in self.gateway_observations[gateway].values()
+                   if task.release<=o.acquired<=self.now and self.now-o.acquired<=task.max_age+1e-9
+                   and o.modality==task.modality and math.dist((o.x,o.y),(task.x,task.y))<=2
+                   and abs(o.value-self.world.truth(o.x,o.y,o.acquired))<=.06]
+            if len({o.sensor for o in valid})>=task.sources:
+                self.completed[task.id]={'time':self.now,'observations':[o.id for o in valid],
+                                         'age':max(self.now-o.acquired for o in valid)}
+                self.emit('valid_task',task=task.id,gateway=gateway,observations=[o.id for o in valid])
+
+    def _announcements(self):
+        positions=self.positions()
+        for task in self.world.tasks:
+            if task.release<=self.now<=task.deadline and self.now-self.announced_at.get(task.id,-10)>=5:
+                self.announced_at[task.id]=self.now; self.released.add(task.id)
+                for h,b in self.hosts.items():
+                    if b.alive and self.world.linked(positions[task.gateway],(b.x,b.y),self.now):
+                        self._queue(task.gateway,h,{'kind':'tasks','tasks':[task]},min(task.deadline,self.now+5))
+
+    def _start(self,payload,host):
+        op=payload['operation']; aid=payload['agent']
+        if aid in self.agents: return  # idempotent physical process registry
+        if host not in self.hosts or not self.hosts[host].alive or self.hosts[host].energy<=0: return
+        try: self.ledger.launch(op)
+        except LedgerError as error:
+            self.emit('spawn_rejected',operation=op,reason=str(error)); return
+        child=Agent(aid,host,op,role=payload['role'],observations={o.id:o for o in payload['observations']},
+                    tasks={t.id:t for t in payload['tasks']},role_since=self.now,parent=payload['parent'])
+        self.agents[aid]=child
+        self.emit('child_started',agent=aid,host=host,parent=payload['parent'],operation=op)
+        if host==payload['origin']:
+            self.ledger.acknowledge(op); self.spawns.pop(op,None)
+        else:
+            self._queue(host,payload['origin'],{'kind':'spawn_ack','operation':op},self.now+5)
+
+    def _reject(self,agent,reason):
+        self.rejections+=1; self.emit('plan_rejected',agent=agent.id,reason=reason)
+        agent.plan=None
+        if self.actuator_owners.get(agent.host)==agent.id:
+            self.hosts[agent.host].target=None; self.actuator_owners.pop(agent.host,None)
+
+    def _primitive(self,a,step):
+        b=self.hosts[a.host]; op=step['op']; args=step['args']
+        if b.energy<=0 and op not in ('retire','wait'):
+            raise InvalidPlan('host energy exhausted')
+        if op=='move':
+            target=tuple(map(float,args))
+            if not self.world.free(*target): raise InvalidPlan('waypoint not traversable')
+            owner=self.actuator_owners.get(a.host)
+            if owner not in (None,a.id): raise InvalidPlan('actuator owned by another agent')
+            if math.dist((b.x,b.y),target)<.25:
+                b.target=None; self.actuator_owners.pop(a.host,None); return True
+            b.target=target; self.actuator_owners[a.host]=a.id; return False
+        if op=='sample':
+            if self.now-b.last_sample<1-1e-9: raise InvalidPlan('physical sensor period shared by descendants')
+            b.last_sample=self.now
+            sid='s'+a.host[1:]; opportunity=round(self.now,8)
+            rng=keyed_rng(self.world.seed,'sensor',sid,opportunity)
+            bias=0.; fault=self.world.bias.get(sid)
+            if fault and fault[0]<=self.now<fault[1]: bias=fault[2]
+            value=self.world.truth(b.x,b.y,self.now)+rng.gauss(0,.02)+bias
+            oid='o'+digest([self.world.seed,sid,opportunity])[:16]
+            o=Observation(oid,sid,a.host,self.now,b.x,b.y,value)
+            self.observation_registry[oid]=o; a.observations[oid]=o
+            b.energy=max(0.,b.energy-.01)
+            self.emit('observation',agent=a.id,**asdict(o)); return True
+        if op=='inspect':
+            if any(i not in a.observations for i in args): raise InvalidPlan('unknown evidence')
+            self.emit('inspection',agent=a.id,observations=args); return True
+        if op=='transmit':
+            peer,*ids=args
+            if peer not in self.positions() or any(i not in a.observations for i in ids): raise InvalidPlan('unavailable recipient/evidence')
+            if not self.world.linked((b.x,b.y),self.positions()[peer],self.now): raise InvalidPlan('recipient not currently reachable')
+            mid=self._queue(a.host,peer,{'kind':'evidence','observations':[a.observations[i] for i in ids]},a.plan['expires'])
+            if mid is None: raise InvalidPlan('radio queue full')
+            for i in ids: a.sent[f'{peer}:{i}']=self.now
+            return True
+        if op=='request':
+            peer,tid=args
+            if tid not in a.tasks or peer not in self.positions(): raise InvalidPlan('unknown task/peer')
+            if not self.world.linked((b.x,b.y),self.positions()[peer],self.now): raise InvalidPlan('peer not reachable')
+            self._queue(a.host,peer,{'kind':'request','task':a.tasks[tid]},a.plan['expires']); return True
+        if op=='role':
+            allowed=(self.genome or {}).get('roles',['sampler','verifier','relay','analyst'])
+            if args[0] not in allowed: raise InvalidPlan('role outside frozen genome')
+            if args[0]==a.role: return True
+            if self.now-a.role_since<10-1e-9: raise InvalidPlan('minimum live role hold')
+            old=a.role; a.role=args[0]; a.role_since=self.now; self.role_changes+=1
+            self.emit('role_changed',agent=a.id,previous=old,role=a.role); return True
+        if op=='spawn':
+            host,role,*ids=args
+            if role not in (self.genome or {}).get('roles',['sampler','verifier','relay','analyst']): raise InvalidPlan('unknown child role')
+            if host not in self.hosts or not self.hosts[host].alive or self.hosts[host].energy<=0 or any(i not in a.observations for i in ids): raise InvalidPlan('invalid child host/memory')
+            if host!=a.host and not self.world.linked((b.x,b.y),self.positions()[host],self.now): raise InvalidPlan('remote host unavailable')
+            aid=f'a{len(self.agents)}-birth{len(self.ledger.snapshot()["operations"])}'
+            operation='birth:'+aid
+            self.ledger.reserve(operation,host,aid,parent_id=a.id)
+            payload={'kind':'spawn','operation':operation,'agent':aid,'origin':a.host,'parent':a.id,
+                     'role':role,'observations':[a.observations[i] for i in ids],'tasks':list(a.tasks.values())}
+            self.spawns[operation]=self.now
+            if host==a.host: self.local_starts.append((self.now+1,host,payload))
+            else: self._queue(a.host,host,payload,self.now+5)
+            self.emit('child_reserved',agent=aid,host=host,parent=a.id,operation=operation); return True
+        if op=='retire':
+            a.alive=False; self.ledger.terminate(a.operation,acknowledged=True)
+            if self.actuator_owners.get(a.host)==a.id:
+                b.target=None; self.actuator_owners.pop(a.host,None)
+            self.emit('agent_retired',agent=a.id); return True
+        if op=='wait': return True
+        raise InvalidPlan('unsupported operation')
+
+    def step(self):
+        self.tick_index+=1; self.now=round(self.tick_index*self.world.dt,8)
+        if self.world.host_failure and self.now>=self.world.host_failure[0]:
+            h=self.world.host_failure[1]; b=self.hosts[h]
+            if b.alive:
+                b.alive=False; b.target=None
+                for a in self.agents.values():
+                    if a.host==h and a.alive:
+                        a.alive=False; self.ledger.quarantine(a.operation)
+                self.emit('host_failed',host=h)
+        for event in self.world.physics(): self.emit(**event)
+        self._announcements()
+        for packet in self.network.tick(self.now,self.positions()): self._receive(packet)
+        for at,host,payload in list(self.local_starts):
+            if at<=self.now:
+                self._start(payload,host); self.local_starts.remove((at,host,payload))
+        for op,at in list(self.spawns.items()):
+            if self.now-at>5:
+                self.ledger.quarantine(op); self.spawns.pop(op)
+                self.emit('spawn_quarantined',operation=op)
+        # Stable ID arbitration; completed generation never gets evaluator data.
+        for a in sorted(list(self.agents.values()),key=lambda a:a.id):
+            if not a.alive: continue
+            if a.pending is not None and a.pending.done() and self.wall_clock and not a.completion_clock_set:
+                # After a CPU/host stall, done() alone must not inject a response
+                # into simulation time before its measured wall-clock completion.
+                try:
+                    completed=a.pending.result().completed_monotonic
+                except Exception:
+                    completed=None
+                completed=time.monotonic() if completed is None else completed
+                if self.wall_start is not None:
+                    a.ready=max(a.ready,completed-self.wall_start)
+                a.completion_clock_set=True
+            if a.pending is not None and a.pending.done() and self.now>=a.ready:
+                try:
+                    response=a.pending.result()
+                    self._meter_response(a,response)
+                    self.requests_log.append({'request_id':a.request_id,'ready_time':self.now,'raw':response.raw,
+                                              'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
+                                              'wall_seconds':response.latency_seconds,'generated':response.generated})
+                    if response.prompt_tokens>3904 or response.completion_tokens>192:
+                        raise InvalidPlan('model token cap exceeded; attempted usage retained')
+                    if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
+                    p=compile_plan(response.raw)
+                    if p['expires']<self.now:
+                        self.late_plans+=1; raise InvalidPlan('late plan')
+                    if any(i not in a.observations for i in p['requires']): raise InvalidPlan('unavailable precondition')
+                    # A completed proposal atomically replaces this agent's old
+                    # actuator command; wait/sample/role must not leave stale motion.
+                    if self.actuator_owners.get(a.host)==a.id:
+                        self.hosts[a.host].target=None
+                        self.actuator_owners.pop(a.host,None)
+                    a.plan=p; self.emit('plan_admitted',agent=a.id,request_id=a.request_id,plan=p)
+                except InvalidPlan as error: self._reject(a,str(error))
+                except Exception as error:
+                    self.infrastructure_errors.append({'request':a.request_id,'type':type(error).__name__,'message':str(error)})
+                    self._reject(a,'inference infrastructure failure: '+type(error).__name__)
+                a.pending=None
+            if a.plan:
+                if a.plan['expires']<self.now: self._reject(a,'plan expired during execution')
+                elif a.plan['steps']:
+                    step=a.plan['steps'][0]
+                    try:
+                        done=self._primitive(a,step)
+                        if done:
+                            a.plan['steps'].pop(0); self.emit('primitive_executed',agent=a.id,op=step['op'],args=step['args'])
+                    except (InvalidPlan,LedgerError) as error: self._reject(a,str(error))
+                if a.plan and not a.plan['steps']: a.plan=None
+            if not a.alive or self.hosts[a.host].energy<=0: continue
+            context=self.actor_context(a)
+            signature=digest({'tasks':[t['id'] for t in context['tasks']],
+                              'observations':[o['id'] for o in context['observations']],
+                              'neighbors':[p['id'] for p in context['neighbors']]})
+            event=(a.plan is None or signature!=a.last_context_signature)
+            if event and self.now-a.last_request>=2-1e-9 and a.pending is None:
+                if self.backend.generative and (self.requests>=self.request_cap or self.host_requests[a.host]>=12):
+                    continue
+                self.requests+=1; self.host_requests[a.host]+=1
+                rid=f'r-{self.requests}'; a.request_id=rid; a.last_request=self.now
+                a.completion_clock_set=False
+                a.last_context_signature=signature; a.ready=self.now+getattr(self.backend,'delay',0.)
+                try:
+                    a.pending=self.backend.submit(context,rid)
+                except Exception as error:
+                    self.infrastructure_errors.append({'request':rid,'type':type(error).__name__,'message':str(error)})
+                    self.emit('request_submission_failed',agent=a.id,request_id=rid,error=type(error).__name__)
+                self.emit('request_submitted',agent=a.id,request_id=rid,context_hash=digest(context))
+        # Resource meters and invariants cover all attempted execution.
+        self.ledger.assert_invariants()
+        assert len([a for a in self.agents.values() if a.alive])<=self.ledger.credits
+        self.live_seconds+=sum(a.alive for a in self.agents.values())*self.world.dt
+        self.charged_integral+=(self.ledger.credits-self.ledger.counts()['F'])*self.world.dt
+        for h,b in self.hosts.items():
+            b.energy=max(0.,b.energy-.00001*(self.network.bytes_by_sender[h]-getattr(b,'_last_bytes',0)))
+            b._last_bytes=self.network.bytes_by_sender[h]
+        if self.tick_index%10==0:
+            self.trajectory.append({'time':self.now,'bodies':{h:[b.x,b.y,b.heading,b.energy,b.alive] for h,b in self.hosts.items()},'credits':self.ledger.counts()})
+
+    def run(self):
+        self.wall_start=time.monotonic()
+        while self.now+self.world.dt<=self.world.horizon+1e-8:
+            if self.wall_clock:
+                remaining=self.wall_start+(self.tick_index+1)*self.world.dt-time.monotonic()
+                if remaining>0: time.sleep(remaining)
+            self.step()
+        # Work submitted before the horizon still incurs cost. Drain after the
+        # final physics tick, meter every terminal result, and execute none of it.
+        self._drain_terminal_requests()
+        wall=time.monotonic()-self.wall_start
+        return self.metrics(wall)
+
+    def metrics(self,wall_seconds=None):
+        weight=sum(t.weight for t in self.world.tasks)
+        numerator=sum(t.weight for t in self.world.tasks if t.id in self.completed)
+        latencies=sorted(self.completed[t.id]['time']-t.release for t in self.world.tasks if t.id in self.completed)
+        return {'status':'infrastructure_failed' if self.infrastructure_errors else 'completed',
+                'evidence_class':'live_development' if self.backend.generative else 'non_generative_development',
+                'engine':'cpu_reference_v1','method':self.backend.name,'world_seed':self.world.seed,
+                'bodies':len(self.hosts),'weighted_numerator':numerator,'weighted_denominator':weight,
+                'completion':numerator/weight,'valid_tasks':len(self.completed),'issued_tasks':len(self.world.tasks),
+                'raw_per_100':100*len(self.completed)/len(self.world.tasks),
+                'p95_valid_latency_seconds':latencies[min(len(latencies)-1,math.ceil(.95*len(latencies))-1)] if latencies else None,
+                'radio_bytes':self.network.bytes_sent,'radio_kib_per_valid_task':self.network.bytes_sent/1024/len(self.completed) if self.completed else None,
+                'decision_requests':self.requests,'model_requests':self.requests if self.backend.generative else 0,
+                'prompt_tokens':self.prompt_tokens,'completion_tokens':self.completion_tokens,
+                'charged_fraction':self.charged_integral/(max(self.now,1e-9)*self.ledger.credits),
+                'role_switch_descriptor':10*self.role_changes/self.live_seconds if self.live_seconds else 0,
+                'plan_rejections':self.rejections,'late_plans':self.late_plans,'structural_violations':self.structural_violations,
+                'infrastructure_errors':self.infrastructure_errors,'wall_seconds':wall_seconds,
+                'unfinished_requests':sum(a.pending is not None for a in self.agents.values()),
+                'requests_pending_at_horizon':getattr(self,'terminal_pending_requests',None),
+                'unannounced_tasks':sum(t.id not in {k for a in self.agents.values() for k in a.tasks} for t in self.world.tasks),
+                'credits':self.ledger.counts(),'physics_steps':self.tick_index,
+                'gpu_seconds':None,'rental_usd':None,'latency_calibrated':False,
+                'inference_energy_normalized':self.inference_energy,
+                'inference_energy_per_token':self.inference_energy_per_token,
+                'energy_calibrated':False}
+
+    def _meter_response(self,agent,response):
+        self.prompt_tokens+=response.prompt_tokens
+        self.completion_tokens+=response.completion_tokens
+        charge=self.inference_energy_per_token*(response.prompt_tokens+response.completion_tokens)
+        self.inference_energy+=charge
+        host=self.hosts[agent.host]
+        host.energy=max(0.,host.energy-charge)
+
+    def _drain_terminal_requests(self):
+        if getattr(self,'_backend_drained',False): return
+        self.backend.close()
+        self._backend_drained=True
+        self.terminal_pending_requests=sum(a.pending is not None for a in self.agents.values())
+        for a in self.agents.values():
+            if a.pending is None: continue
+            # Backend.close must settle every submitted future. Test doubles that
+            # do not settle are reported explicitly rather than silently erased.
+            if not a.pending.done():
+                self.infrastructure_errors.append({'request':a.request_id,'type':'UnsettledFuture',
+                                                   'message':'backend closed with a pending request'})
+                continue
+            try:
+                response=a.pending.result()
+                self._meter_response(a,response)
+                self.requests_log.append({'request_id':a.request_id,'ready_time':None,
+                    'terminal_collection_time':self.now,'raw':response.raw,
+                    'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
+                    'wall_seconds':response.latency_seconds,'generated':response.generated,
+                    'executed':False,'terminal_or_inactive_agent':True})
+            except Exception as error:
+                self.infrastructure_errors.append({'request':a.request_id,'type':type(error).__name__,'message':str(error)})
+            a.pending=None
+
+    def close(self):
+        if not self.closed:
+            self._drain_terminal_requests(); self.ledger.close(); self.closed=True

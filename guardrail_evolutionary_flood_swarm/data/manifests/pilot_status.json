@@ -1,0 +1,214 @@
+{
+  "status": "incomplete",
+  "incomplete_reasons": [
+    "fewer than 1000 completed actual-model requests",
+    "runtime/reflection/mutation mixture incomplete",
+    "missing valid pilot wall-clock interval",
+    "no measured physics advancement during pending inference",
+    "representative actual-model episodes at 8/16/24 bodies incomplete",
+    "simultaneous inference failure-burst episode missing",
+    "actual GPU identity/peak VRAM missing",
+    "measured simulator throughput missing",
+    "model/tokenizer/server installation manifest missing",
+    "row-specific model/simulator workload measurements incomplete",
+    "actual allocated GPU usage missing"
+  ],
+  "feasibility_conclusion": "not_established",
+  "requests_attempted": 0,
+  "requests_completed_actual_model": 0,
+  "request_mixture": {},
+  "failed_requests": 0,
+  "malformed_outputs": 0,
+  "rejected_plans": 0,
+  "truncated_outputs": 0,
+  "latency_seconds": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "max": null
+  },
+  "queue_depth": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "max": null
+  },
+  "input_tokens": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "max": null
+  },
+  "output_tokens": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "max": null
+  },
+  "wall_seconds": null,
+  "completed_requests_per_second": null,
+  "input_tokens_per_second": null,
+  "output_tokens_per_second": null,
+  "requests_with_measured_concurrent_physics": 0,
+  "gpu_name": null,
+  "peak_vram_bytes": null,
+  "simulator_steps_per_second": null,
+  "episodes": {},
+  "allocated_gpu_seconds": null,
+  "selected_pod_usd_per_hour": null,
+  "allocated_gpu_usd": null,
+  "workload_projection": {
+    "rows": [
+      {
+        "id": "pilot_tuning",
+        "planning_requests": 12000,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "base_search",
+        "planning_requests": 122880,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "search_probes",
+        "planning_requests": 15360,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "mutations",
+        "planning_requests": 960,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "finalist_validation",
+        "planning_requests": 46080,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "finalist_probes",
+        "planning_requests": 1920,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "confirmatory",
+        "planning_requests": 245760,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "mechanisms",
+        "planning_requests": 18432,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "scale_8_reference",
+        "planning_requests": 3072,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "scale_16_per_body",
+        "planning_requests": 6144,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "scale_24_per_body",
+        "planning_requests": 9216,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "scale_16_fixed_total",
+        "planning_requests": 3072,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "scale_24_fixed_total",
+        "planning_requests": 3072,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "process_4",
+        "planning_requests": 768,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "gazebo_4",
+        "planning_requests": 768,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "process_8",
+        "planning_requests": 1536,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "gazebo_8",
+        "planning_requests": 1536,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "wall_clock",
+        "planning_requests": 6144,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "operating_conditions",
+        "planning_requests": 4608,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      },
+      {
+        "id": "theory_fixed_mobility",
+        "planning_requests": 4608,
+        "status": "not_measured",
+        "projected_requests": null,
+        "projected_gpu_hours": null
+      }
+    ],
+    "complete": false,
+    "projected_llm_gpu_hours": null,
+    "projected_requests": null,
+    "scope": "LLM workload only; non-generative training, retries, reserve and storage require separate accounting"
+  },
+  "evidence_class": "absence_of_pilot_measurements_not_a_benchmark",
+  "note": "No RunPod access, real model requests, GPU telemetry, episode pilot, or selected Pod price was available. All unavailable quantities remain null. This file records missing evidence and does not constitute a measured pilot."
+}

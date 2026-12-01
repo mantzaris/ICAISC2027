@@ -1,0 +1,256 @@
+{
+  "status": "bounded_correctness_checks_only",
+  "credit_explorer": [
+    {
+      "credits": 1,
+      "hosts": 2,
+      "states": 11,
+      "transitions": {
+        "acknowledge": 6,
+        "acknowledged_termination": 6,
+        "duplicate_launch": 6,
+        "duplicate_transfer": 2,
+        "fenced_release": 10,
+        "launch_intent": 2,
+        "lost_ack": 10,
+        "reserve": 2,
+        "restart": 10,
+        "timeout": 10,
+        "transfer": 2
+      },
+      "violations": 0,
+      "counterexample": [],
+      "complete_reachable_state_space": true
+    },
+    {
+      "credits": 2,
+      "hosts": 2,
+      "states": 121,
+      "transitions": {
+        "acknowledge": 132,
+        "acknowledged_termination": 132,
+        "duplicate_launch": 132,
+        "duplicate_transfer": 44,
+        "fenced_release": 220,
+        "launch_intent": 44,
+        "lost_ack": 220,
+        "reserve": 44,
+        "restart": 220,
+        "timeout": 220,
+        "transfer": 44
+      },
+      "violations": 0,
+      "counterexample": [],
+      "complete_reachable_state_space": true
+    },
+    {
+      "credits": 3,
+      "hosts": 2,
+      "states": 1331,
+      "transitions": {
+        "acknowledge": 2178,
+        "acknowledged_termination": 2178,
+        "duplicate_launch": 2178,
+        "duplicate_transfer": 726,
+        "fenced_release": 3630,
+        "launch_intent": 726,
+        "lost_ack": 3630,
+        "reserve": 726,
+        "restart": 3630,
+        "timeout": 3630,
+        "transfer": 726
+      },
+      "violations": 0,
+      "counterexample": [],
+      "complete_reachable_state_space": true
+    },
+    {
+      "credits": 4,
+      "hosts": 2,
+      "states": 14641,
+      "transitions": {
+        "acknowledge": 31944,
+        "acknowledged_termination": 31944,
+        "duplicate_launch": 31944,
+        "duplicate_transfer": 10648,
+        "fenced_release": 53240,
+        "launch_intent": 10648,
+        "lost_ack": 53240,
+        "reserve": 10648,
+        "restart": 53240,
+        "timeout": 53240,
+        "transfer": 10648
+      },
+      "violations": 0,
+      "counterexample": [],
+      "complete_reachable_state_space": true
+    }
+  ],
+  "timeout_refund_mutant": {
+    "credits": 1,
+    "hosts": 2,
+    "states": 6,
+    "transitions": {
+      "duplicate_transfer": 2,
+      "fenced_release": 2,
+      "launch_intent": 2,
+      "lost_ack": 3,
+      "reserve": 2,
+      "restart": 3,
+      "timeout": 3,
+      "transfer": 2
+    },
+    "violations": 1,
+    "counterexample": [
+      {
+        "action": "credit0:reserve",
+        "state": [
+          [
+            "P",
+            0,
+            false
+          ]
+        ]
+      },
+      {
+        "action": "credit0:launch_intent",
+        "state": [
+          [
+            "P",
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "action": "credit0:timeout",
+        "state": [
+          [
+            "F",
+            -1,
+            true
+          ]
+        ]
+      }
+    ],
+    "complete_reachable_state_space": false
+  },
+  "temporal_cases": [
+    {
+      "case": "permanent_cut",
+      "reachable_sensors": [],
+      "required_sources": 2,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "early_reconnection",
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2,
+      "possible": true,
+      "oracle_matches": true
+    },
+    {
+      "case": "wrong_temporal_order",
+      "reachable_sensors": [
+        "s1"
+      ],
+      "required_sources": 2,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "one_source_only",
+      "reachable_sensors": [
+        "s0"
+      ],
+      "required_sources": 2,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "bandwidth_relaxed",
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2,
+      "possible": true,
+      "oracle_matches": true
+    },
+    {
+      "case": "deadline_inclusive",
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2,
+      "possible": true,
+      "oracle_matches": true
+    },
+    {
+      "case": "late_arrival",
+      "reachable_sensors": [],
+      "required_sources": 2,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "duplicate_sensor",
+      "reachable_sensors": [
+        "s0"
+      ],
+      "required_sources": 2,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "before_release",
+      "reachable_sensors": [],
+      "required_sources": 1,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "invalid_measurement",
+      "reachable_sensors": [],
+      "required_sources": 1,
+      "possible": false,
+      "oracle_matches": true
+    },
+    {
+      "case": "freshness_optimistic",
+      "reachable_sensors": [
+        "s0"
+      ],
+      "required_sources": 1,
+      "possible": true,
+      "oracle_matches": true
+    },
+    {
+      "case": "cycle_and_ties",
+      "reachable_sensors": [
+        "s0",
+        "s1"
+      ],
+      "required_sources": 2,
+      "possible": true,
+      "oracle_matches": true
+    }
+  ],
+  "runtime_cpu_wall_seconds": 0.716427207000379,
+  "source_sha256": {
+    "analysis/theory_checks.py": "efea92063e8e69c1a84512daf9c9ef56686478fd5d7e74334d40d67e76f2c9ad",
+    "src/gprme/ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+    "src/gprme/temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e"
+  },
+  "limits": [
+    "Finite centralized authorization abstraction, not a distributed consensus proof",
+    "No real OS crash/fencing or journal storage fault exploration",
+    "Twelve synthetic tiny temporal graphs; full fixed-mobility suite not executed",
+    "No performance or field-validation evidence"
+  ]
+}

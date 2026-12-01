@@ -1,0 +1,17 @@
+{
+  "status": "measured_local_source_test_environment_not_GPU_lock",
+  "python": "3.10.13 (main, Feb 26 2026, 22:30:03) [GCC 13.3.0]",
+  "executable": "/home/meow/.pyenv/versions/3.10.13/bin/python3",
+  "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "setuptools": "65.5.0",
+    "wheel": null,
+    "torch": null,
+    "vllm": null,
+    "transformers": null,
+    "vmas": null,
+    "matplotlib": null
+  },
+  "core_runtime_dependencies": "Python standard library only",
+  "gpu_environment": "not inspected; SSH blocked"
+}

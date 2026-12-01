@@ -17,7 +17,7 @@ GPU model user-reported RTX 6000 Ada, hardware inspection pending. No Pod jobs l
 ## Gates
 
 - Repository/deadline inspection: complete.
-- Core implementation, baselines and correctness: in progress.
+- Core CPU-reference implementation and untuned classical baseline: implemented; 72 automated tests pass. Live fixed-LLM transport exists but actual model execution remains blocked.
 - Actual generative episode and 1,000-request mixed GPU pilot: blocked by SSH.
 - Freeze, confirmatory matrix, measured service figures: NOT started.
 
@@ -28,3 +28,9 @@ Independent modules: ledger/temporal-bound tests; search/crossed statistics/job 
 Raw development artifacts: project `work/` (ignored). No external evidence path yet: must inspect/verify persistent Pod storage first.
 
 Latest milestone commit: pending initial verification. Exact tested resume commands will be added after execution.
+
+## Verified implementation milestone
+
+72 unit/integration tests pass on Python 3.10.13, including separate-process local-context serialization. Ledger abstraction explores 16,104 states for B=1..4, detects timeout-refund mutant; all twelve tiny graph cases match exhaustive oracle. Search/archive, crossed bootstrap, mutation transport, job ledger and pilot-accounting modules are tested with synthetic fixtures. This is not the complete scientific correctness/fidelity gate. Twelve full 180-second classical CPU-reference episodes are running under ignored work/reference_checks; no model requests or GPU jobs.
+
+Unimplemented integration remains: executable genome scheduling/retrieval, full-state recovery probes, tuned conventional/MAPPO baselines, VMAS/Gazebo adapters, full process restart/fidelity suite, USGS event manifests and full experiment orchestration. Protocol is not frozen.
