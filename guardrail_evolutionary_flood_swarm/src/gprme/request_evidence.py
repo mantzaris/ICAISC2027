@@ -35,5 +35,3 @@ def reconcile_request_evidence(raw,lifecycle):
         'unresolved_request_ids':sorted(unresolved),'anomalies':anomalies,
         'complete':not unresolved and not anomalies,
         'count_basis':'Known raw server-attempt flags; unresolved failures additionally charge durable intents/unaccounted submissions conservatively. Unknown token totals are partial, never successful settlement.'}
-
-

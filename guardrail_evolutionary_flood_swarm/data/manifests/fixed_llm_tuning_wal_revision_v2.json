@@ -10,7 +10,7 @@
   "original_source_archive_sha256": "ad28894728754bcd812fb1552f825a89b32599369c66a4633e2c3e1a5995839a",
   "original_tuning_source_sha256": "01508e19a40cb693a24773c886c85e707d4811c1b237b43dca785c22e409c7c6",
   "source_sha256": {
-    "src/gprme/request_evidence.py": "7ddb36282bd85e9c0e941342fccd831df29ed6fdb7de9106f6fe35eb6da2e174",
+    "src/gprme/request_evidence.py": "7d2d985c2b9e38d67ab640e957c6a95a1f015d03b39823154b41b7bb128f1c85",
     "src/gprme/fixed_llm_tuning.py": "937ba20c382a89a1c9fdfc54a4aa9c40eec69d81795b62cbd98f9264afb00cf8",
     "tests/test_fixed_llm_tuning.py": "20a1c0d2227859f6894610358dbb44a8ee6aa1596afc819b655bbe0a7bb5b19e",
     "docs/fixed_llm_tuning_wal_revision_v2.md": "3597cff8ecd0b73264fa5e10cd386743c6ff6750ba5be16bdb01af6d6e0970d4"
@@ -37,5 +37,12 @@
     "Unknown physical usage remains unresolved; conservative attempted-call counts are not verified HTTP completions.",
     "No tuning run or selected fixed prompt exists.",
     "Original prepared paper/config/resource receipts retained; source-map reconciliation belongs to the next manuscript review."
-  ]
+  ],
+  "post_test_whitespace_cleanup": {
+    "path": "src/gprme/request_evidence.py",
+    "before_sha256": "7ddb36282bd85e9c0e941342fccd831df29ed6fdb7de9106f6fe35eb6da2e174",
+    "after_sha256": "7d2d985c2b9e38d67ab640e957c6a95a1f015d03b39823154b41b7bb128f1c85",
+    "python_ast_identical": true,
+    "change": "remove redundant module EOF blank lines; executable function body unchanged"
+  }
 }

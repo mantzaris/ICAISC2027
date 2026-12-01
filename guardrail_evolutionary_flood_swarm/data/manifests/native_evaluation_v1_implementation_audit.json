@@ -8,7 +8,7 @@
   "status": "implementation_reviewed_cpu_fixtures_passed_no_native_or_model_experiments",
   "files_sha256": {
     "src/gprme/native_evaluation.py": "1f1cff4e8a4961023910550d7dc6906fdb85dbf46cff0c4079b22617639e1020",
-    "src/gprme/request_evidence.py": "7ddb36282bd85e9c0e941342fccd831df29ed6fdb7de9106f6fe35eb6da2e174",
+    "src/gprme/request_evidence.py": "7d2d985c2b9e38d67ab640e957c6a95a1f015d03b39823154b41b7bb128f1c85",
     "scripts/run_native_fidelity.py": "19c80ee8e23fdbde3334dfce0e1ac92d57af62a46cde2c31d80c33b1f7b26ab6",
     "configs/selected_native_fidelity_v1.json": "c24dd7c964fadc3e264bbb1b455a60e5f3bf714bd7082a56da456d95a2dddb30",
     "tests/test_native_evaluation.py": "52a2782f9af4db20ff1e8b96aa7c710d46802bd625e70e88d1692631f119e7f3",
@@ -97,5 +97,12 @@
     "path": "work/native_evaluation_fixture_tests_v1.log",
     "sha256": "b6f5b840f6c73eeccf3f2bda5db18ef9c4fc29eb5cf50a824762bf92c09e7355",
     "cause": "test-only exclusion filename collided with selection.json; hash check correctly failed; fixed separate paths, earlier log retained"
+  },
+  "post_test_whitespace_cleanup": {
+    "path": "src/gprme/request_evidence.py",
+    "before_sha256": "7ddb36282bd85e9c0e941342fccd831df29ed6fdb7de9106f6fe35eb6da2e174",
+    "after_sha256": "7d2d985c2b9e38d67ab640e957c6a95a1f015d03b39823154b41b7bb128f1c85",
+    "python_ast_identical": true,
+    "change": "remove redundant module EOF blank lines; executable function body unchanged"
   }
 }
