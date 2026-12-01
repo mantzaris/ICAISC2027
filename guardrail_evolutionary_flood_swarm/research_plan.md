@@ -12,7 +12,7 @@ Revised November 30, 2026 for ICAISC 2027. This revision makes GPU-served genera
 
 **Research question:** Can evolution guided by recovery from communication failures discover generative local protocols that coordinate sensing, evidence exchange, role reassignment, and bounded software replication better than strong conventional and generative swarm controllers?
 
-**Recommended execution:** start with one RunPod L40S GPU with 48 GB VRAM, a shared open-weight 8B language model, GPU-vectorized planar physics, and isolated agent state. One GPU fits the core workload; the detailed simulation plan derives parallel worker count from the measured pilot and remaining conference schedule. Final concurrent GPU count depends on the measured pilot and remaining run window. The [RunPod execution plan](runpod_execution_plan.md) specifies memory, inference, budget, and reproducibility assumptions.
+**Recommended execution:** use the existing user-reported RunPod RTX 6000 Ada GPU (actual VRAM inspection pending), a shared open-weight 8B language model, GPU-vectorized planar physics, and isolated agent state. One GPU fits the core workload; the detailed simulation plan derives parallel worker count from the measured pilot and remaining conference schedule. Final concurrent GPU count depends on the measured pilot and remaining run window. The [RunPod execution plan](runpod_execution_plan.md) specifies memory, inference, budget, and reproducibility assumptions.
 
 All novelty and performance statements below are prospective hypotheses. The study must generate the experimental evidence; neither a plan nor generated dialogue establishes real-world swarm experience.
 
@@ -214,7 +214,7 @@ Deliver videos tied to run IDs, trajectory files, message graphs, observation pr
 
 ## Compute and execution scope
 
-The initial Pod uses **one RunPod L40S 48 GB GPU**, with 8–16 vCPUs, about 64 GB or more host RAM, and 100 GB persistent storage. Use one Qwen3-8B model instance with private agent contexts; begin with at most eight concurrent inference requests and small simulator batches. An A100 80 GB is an alternative for memory headroom. One GPU can execute the study sequentially if enough time is available. The detailed plan includes selection, mechanisms, theory, and matched scaling references; derive concurrency from those measured workloads rather than assuming two workers guarantee the deadline.
+The authorized existing Pod uses a **user-reported RTX 6000 Ada GPU (inspection pending)**, with 8–16 vCPUs, about 64 GB or more host RAM, and 100 GB persistent storage. Use one Qwen3-8B model instance with private agent contexts; begin with at most eight concurrent inference requests and small simulator batches. An A100 80 GB is an alternative for memory headroom. One GPU can execute the study sequentially if enough time is available. The detailed plan includes selection, mechanisms, theory, and matched scaling references; derive concurrency from those measured workloads rather than assuming two workers guarantee the deadline.
 
 The language model is frozen. GPU work includes live agent generation, LLM protocol mutation, vectorized simulation, and the non-generative learned baseline. Fine-tuning is not required to make the study generative. Optional LoRA adaptation would be a separate, budgeted extension with its own data split and cannot quietly change the backbone for only the proposed method.
 

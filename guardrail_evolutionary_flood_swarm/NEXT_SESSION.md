@@ -2,7 +2,7 @@
 
 > Execution update (November 30, 2026): the user authorized the existing **RTX 6000 Ada** Pod only. Historical L40S choices, alternative GPU recommendations, quoted prices and multi-worker calculations below are superseded planning history, not current hardware or provisioning instructions. Hardware, persistent storage, installed software and the actual rate remain unverified until SSH access is restored. Do not create additional paid resources or terminate the Pod. See `progress.md` for current execution status.
 
-This project is a prospective ICAISC 2027 study of generative evolutionary civilian sensing swarms. No implementation, experiments, or measured gains exist yet. The earlier conversation created plans only and launched no RunPod resources.
+This project now has a tested CPU-reference implementation, research infrastructure, development episode evidence and an incomplete LNCS manuscript. Read **progress.md first**: this original planning handoff is retained as design context. No actual GPU/model pilot, confirmatory results or measured generative gains exist yet. No RunPod jobs have been launched.
 
 ## Read in this order
 

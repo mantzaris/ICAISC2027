@@ -1,26 +1,21 @@
-# Generative evolutionary swarms for civilian flood monitoring
+# GPR-ME civilian flood-monitoring research
 
-> Execution update (November 30, 2026): the user authorized the existing **RTX 6000 Ada** Pod only. Historical L40S choices, alternative GPU recommendations, quoted prices and multi-worker calculations below are superseded planning history, not current hardware or provisioning instructions. Hardware, persistent storage, installed software and the actual rate remain unverified until SSH access is restored. Do not create additional paid resources or terminate the Pod. See `progress.md` for current execution status.
+Implemented development prototype; **research incomplete and protocol not frozen**. All 74 automated checks pass. Twelve 180-second CPU-reference episodes at 8/16/24 bodies completed, with independently checked raw evidence arithmetic. These are untuned conventional-controller integration checks, not generative performance results. No GPU jobs or real model requests have run.
 
-ICAISC 2027 research planning package, prepared November 30, 2026. No experiments or RunPod resources have been launched.
+Start with [progress.md](progress.md) for the current state, exact resume commands, evidence paths, access blocker and outstanding gates. The repository is on `main`; commits are local and must not be pushed automatically.
 
-**Working title:** Generative Self-Replicating Evolutionary Agentic Swarms with Autonomous Embedded Guardrail Enforcers for Civilian Flood Monitoring
+Implemented modules cover private actor contexts, asynchronous plans, packet transport, physical evidence identity, bounded software births, a durable reference ledger, temporal evidence bounds, ordinary/recovery/scalar archive bookkeeping, real vLLM client and mutation transport, crossed bootstrap, immutable job records, and conservative pilot/cost summaries. The ledger is a centralized trusted reference and the dynamics are preliminary CPU dynamics. MAPPO, VMAS/Gazebo, fully executable genome rules and full-state recovery-probe integration remain unfinished.
 
-Start the next research session with [NEXT_SESSION.md](NEXT_SESSION.md).
+From the repository root:
 
-| Document | Purpose |
-| --- | --- |
-| [Research direction](research_plan.md) | Civilian application, generative architecture, prior work, and scope. |
-| [Methodological protocol](methodological_plan.md) | Executable method, equations, two algorithms, theoretical propositions, baselines, and statistical analysis. |
-| [Simulation and compute protocol](simulation_compute_plan.md) | Numerical simulator settings, exact run matrix, RunPod capacity, costs, and execution gates. |
-| [Figures and submission plan](paper_figures_submission_plan.md) | Four rich figures and two tables, artifact requirements, and results-to-manuscript mapping. |
-| [Draft planning manifest](protocol_draft.json) | Machine-readable initial settings and checked workload arithmetic; not yet preregistered. |
-| [RunPod serving notes](runpod_execution_plan.md) | Model-serving configuration, storage, and operational assumptions. |
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 -m unittest discover -s guardrail_evolutionary_flood_swarm/tests -q
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 guardrail_evolutionary_flood_swarm/analysis/check_reference_evidence.py
+bash guardrail_evolutionary_flood_swarm/manuscript/build.sh
+```
 
-The detailed methodological and simulation protocols take precedence over rough implementation settings in the high level direction. They require real generative plans, private agent information, asynchronous physics/communication, and software replication within fixed physical resources.
+The compiling [manuscript source](manuscript/main.tex) and `manuscript/draft.pdf` contain methods, algorithms, conditional propositions, actual bounded verification results, two design/status tables and one conceptual multi-panel figure. They are labeled incomplete. Measured figures 2–4, practical-results table, frozen comparisons and a submission-ready paper do not exist.
 
-The proposed method is GPR-ME: evolution of local generative protocols using partition recovery to guide a quality-diversity archive. Theoretical support includes conserved authorization and a deadline-aware evidence-reachability bound. Empirical claims remain falsifiable targets, not established gains.
+The user authorized the existing **RTX 6000 Ada** RunPod only. Hardware, persistent storage, installations and actual rental rate remain unverified because the supplied SSH identity is missing and the direct host has no trusted key. No additional paid resources or Pod termination are authorized. Historical L40S pricing is not applicable. The 650,000-request/250–700-hour envelope is provisional, not a measured forecast.
 
-One L40S 48 GB GPU fits the model and small simulation batches. Start with a pilot, then set concurrency from measured work and remaining time. The complete prospective matrix estimates 507,936 requests before reserve, a 650,000-request planning envelope, and 250–700 GPU-hours. No spending is committed by these estimates.
-
-The current [ICAISC author instructions](https://icaisc.eu/) list December 22, 2026 for submission. Recheck the date and portal requirements when execution starts.
+Detailed design: [methodological plan](methodological_plan.md), [simulation/compute plan](simulation_compute_plan.md), [figure/submission plan](paper_figures_submission_plan.md), [draft manifest](protocol_draft.json). Read [implementation audit](docs/implementation_audit.md) for scientific limits and [closest-work audit](docs/related_work_audit.md) for the narrowed novelty claim. The official https://icaisc.eu/ page rechecked on November 30, 2026 lists December 22, 2026 for submission. No paper has been submitted.

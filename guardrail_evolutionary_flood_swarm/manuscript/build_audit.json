@@ -1,0 +1,21 @@
+{
+  "date_local": "2026-11-30",
+  "timezone": "America/New_York",
+  "status": "incomplete_research_draft",
+  "pages": 12,
+  "visual_review": "All 12 pages rendered at 90 dpi and inspected; no clipping or overlaps; fonts embedded; no overfull boxes or undefined references.",
+  "template_origin": "Verbatim copy of pre-existing repository sibling metacognitive_collection/paper/template/llncs.cls, version 2.25; original unchanged.",
+  "sha256": {
+    "manuscript/main.tex": "9205c890971a52b114b2500a9490b626215aca0bff264dd6ecab4727cae3af4d",
+    "manuscript/template/llncs.cls": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2",
+    "manuscript/draft.pdf": "8b0a145de479ad5db58dd9074f0430e2a0470bfe169f6e689843f6c8df7d41ff",
+    "figures/fig01_method.pdf": "d0bf38b4ea2c72a9c38922a9f970030c4ae901a830787a28edff3333c670e5b7"
+  },
+  "remaining": [
+    "GPU pilot and measured model/simulator benchmark",
+    "Protocol freeze and baseline training",
+    "Required confirmatory and diagnostic matrix",
+    "Measured figures 2-4 and practical results table",
+    "Final author details, anonymity audit, portal/template recheck"
+  ]
+}

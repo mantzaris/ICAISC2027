@@ -6,7 +6,7 @@ Prepared November 30, 2026. This is the detailed execution design, not evidence 
 
 ## Hardware and serving configuration
 
-Begin with one on-demand RunPod L40S with 48 GB VRAM. Use a pinned Qwen3-8B BF16 model, pinned tokenizer and vLLM release, approximately 16 vCPUs, at least 64 GB host RAM where available, and a 100 GB persistent network volume. One GPU fits the proposed model and small VMAS batches. Additional GPUs provide independent workers, not one model per swarm agent.
+Use only the existing user-reported RunPod RTX 6000 Ada; verify GPU identity and VRAM on connection. Use a pinned Qwen3-8B BF16 model, pinned tokenizer and vLLM release, approximately 16 vCPUs, at least 64 GB host RAM where available, and a 100 GB persistent network volume. One GPU fits the proposed model and small VMAS batches. Additional GPUs provide independent workers, not one model per swarm agent.
 
 Initial serving limits are 4,096 total prompt-plus-output context tokens, eight concurrent requests, 192 maximum runtime output tokens, and a separately metered 1,024-token mutation limit. Thus runtime prompts fit at most 3,904 tokens and mutation prompts at most 3,072. Use non-thinking mode, temperature 0.7, top-p 0.8, and top-k 20 initially. Freeze settings after the pilot. Start vLLM memory allocation around 0.65–0.70 and measure actual peak use before enlarging simulation batches. These are configuration hypotheses, not a tested compatibility matrix. [Model card](https://huggingface.co/Qwen/Qwen3-8B), [vLLM configuration](https://docs.vllm.ai/en/latest/configuration/engine_args/)
 

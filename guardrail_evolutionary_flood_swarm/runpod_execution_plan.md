@@ -6,7 +6,7 @@ Prepared November 30, 2026. This is a proposed experiment configuration, not a d
 
 ## Recommended machine
 
-Use **one on-demand L40S 48 GB GPU** for the core experiment. Select a Pod with approximately 16 vCPUs and at least 64 GB host RAM where available, plus a 100 GB network volume. An **A100 80 GB** is an alternative for additional memory headroom. GPU availability and the selected rate must be checked when launching.
+Use the **existing user-reported RTX 6000 Ada Pod** for the core experiment; verify GPU identity and VRAM before setup. Select a Pod with approximately 16 vCPUs and at least 64 GB host RAM where available, plus a 100 GB network volume. An **A100 80 GB** is an alternative for additional memory headroom. GPU availability and the selected rate must be checked when launching.
 
 One model serves many independent logical agents; a 16-agent swarm does not need 16 GPUs. Start with one GPU and profile it. For the full evaluation schedule, calculate worker count from the updated detailed matrix and measured throughput. Each can host the model and a small simulator batch while running separate seeds or scenario blocks. Separating inference from physics is another option if contention justifies it. Model parallelism is unnecessary for the proposed 8B backbone. A 24 GB GPU would require smaller batches, tighter context limits, or quantization, so it is a compromise configuration rather than the default.
 
