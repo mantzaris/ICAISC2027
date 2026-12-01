@@ -1,0 +1,189 @@
+{
+  "schema": "gprme.matched_bootstrap_calibration.v1",
+  "status": "prospectively_declared_synthetic_only",
+  "declaration_date": "2026-12-01",
+  "project_root": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm",
+  "output_directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0",
+  "paired_blocks": 60,
+  "policy_pairs": 5,
+  "nested_realizations": 2,
+  "datasets_per_scenario": 200,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 7719,
+    "quantile": "R_type7"
+  },
+  "margins": {
+    "H1": 0.05,
+    "H2": 0.02,
+    "H3": 0.03,
+    "G1": -0.02
+  },
+  "increments_above_margin": [
+    0.0,
+    0.03
+  ],
+  "scenarios": [
+    {
+      "id": "exact_common_panel",
+      "simulation_seed": 661000,
+      "halfwidths": {
+        "shared_block": 0.1,
+        "shared_nested": 0.04,
+        "shared_panel": 0.18,
+        "shared_panel_block": 0.0,
+        "independent_policy": 0.0,
+        "method_block": 0.0,
+        "independent_policy_block": 0.0,
+        "residual": 0.0
+      },
+      "comparator_shared_loading": 1.0,
+      "independent_policy_distribution": "uniform"
+    },
+    {
+      "id": "common_panel_dominant",
+      "simulation_seed": 661001,
+      "halfwidths": {
+        "shared_block": 0.08,
+        "shared_nested": 0.03,
+        "shared_panel": 0.16,
+        "shared_panel_block": 0.04,
+        "independent_policy": 0.005,
+        "method_block": 0.02,
+        "independent_policy_block": 0.01,
+        "residual": 0.01
+      },
+      "comparator_shared_loading": 1.0,
+      "independent_policy_distribution": "uniform"
+    },
+    {
+      "id": "moderate_nonshared_policy",
+      "simulation_seed": 661002,
+      "halfwidths": {
+        "shared_block": 0.08,
+        "shared_nested": 0.03,
+        "shared_panel": 0.08,
+        "shared_panel_block": 0.02,
+        "independent_policy": 0.08,
+        "method_block": 0.025,
+        "independent_policy_block": 0.02,
+        "residual": 0.015
+      },
+      "comparator_shared_loading": 1.0,
+      "independent_policy_distribution": "uniform"
+    },
+    {
+      "id": "high_nonshared_policy",
+      "simulation_seed": 661003,
+      "halfwidths": {
+        "shared_block": 0.05,
+        "shared_nested": 0.03,
+        "shared_panel": 0.04,
+        "shared_panel_block": 0.02,
+        "independent_policy": 0.18,
+        "method_block": 0.025,
+        "independent_policy_block": 0.02,
+        "residual": 0.015
+      },
+      "comparator_shared_loading": 1.0,
+      "independent_policy_distribution": "uniform"
+    },
+    {
+      "id": "unequal_shared_loading",
+      "simulation_seed": 661004,
+      "halfwidths": {
+        "shared_block": 0.08,
+        "shared_nested": 0.03,
+        "shared_panel": 0.16,
+        "shared_panel_block": 0.02,
+        "independent_policy": 0.04,
+        "method_block": 0.025,
+        "independent_policy_block": 0.02,
+        "residual": 0.015
+      },
+      "comparator_shared_loading": 0.5,
+      "independent_policy_distribution": "uniform"
+    },
+    {
+      "id": "opposite_shared_loading",
+      "simulation_seed": 661005,
+      "halfwidths": {
+        "shared_block": 0.08,
+        "shared_nested": 0.03,
+        "shared_panel": 0.16,
+        "shared_panel_block": 0.02,
+        "independent_policy": 0.02,
+        "method_block": 0.025,
+        "independent_policy_block": 0.02,
+        "residual": 0.015
+      },
+      "comparator_shared_loading": -1.0,
+      "independent_policy_distribution": "uniform"
+    },
+    {
+      "id": "rare_independent_policy",
+      "simulation_seed": 661006,
+      "halfwidths": {
+        "shared_block": 0.08,
+        "shared_nested": 0.03,
+        "shared_panel": 0.06,
+        "shared_panel_block": 0.02,
+        "independent_policy": 0.14,
+        "method_block": 0.025,
+        "independent_policy_block": 0.02,
+        "residual": 0.015
+      },
+      "comparator_shared_loading": 1.0,
+      "independent_policy_distribution": "centered_bernoulli_p0.2"
+    },
+    {
+      "id": "policy_only_matched_difference",
+      "simulation_seed": 661007,
+      "halfwidths": {
+        "shared_block": 0.0,
+        "shared_nested": 0.0,
+        "shared_panel": 0.1,
+        "shared_panel_block": 0.0,
+        "independent_policy": 0.18,
+        "method_block": 0.0,
+        "independent_policy_block": 0.0,
+        "residual": 0.0
+      },
+      "comparator_shared_loading": 1.0,
+      "independent_policy_distribution": "uniform"
+    }
+  ],
+  "arithmetic_tolerance": 1e-12,
+  "maximum_wall_seconds": 180,
+  "generator": "NumPy PCG64; bounded zero-mean additive shared block/nested, shared panel/panel-block, method block, independent policy/policy-block and residual effects. Explicit paired panel indices, asymmetric shared loadings where declared; no clipping. All worlds/policies are synthetic.",
+  "mc_precision": {
+    "independent_datasets_per_scenario": 200,
+    "maximum_standard_error": 0.035355339059327376,
+    "standard_error_at_nominal_0_025": 0.011039701082909808,
+    "standard_error_at_nominal_0_95": 0.015411035007422441,
+    "interval": "95% Wilson per binomial simulation rate; no simultaneous claim",
+    "translations_and_fixed_weights_are_not_additional_independent_datasets": true
+  },
+  "source_sha256": {
+    "analysis/calibrate_matched_bootstrap.py": "3be80b0171c438b199bd3c6b6fc7f577cde2cf2bfd6454a456157c23e4b32817",
+    "src/gprme/statistics.py": "3eab10670bd04021fcfdf3a8ad3c245b15f987f27ac3e815cac4c336c78879c5",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a"
+  },
+  "limitations": [
+    "This separate paired-factor study does not replace or amend the original independent-factor calibration or its finite-five-policy coverage failures.",
+    "No empirical outcomes, fitted variances, actual TRAIN-panel draws, validation/held-out outcomes, model calls or performance episodes are used. Empirical power/sample-size gates remain open.",
+    "Only five shared search units are resampled. Passing any scenario cannot qualify finite-five-policy intervals or confirmatory freeze.",
+    "Two hundred independent datasets per scenario have maximum Monte Carlo standard error3.54percentage points; Wilson intervals quantify simulation uncertainty only.",
+    "Four margins and two effect shifts reuse each dataset and the same fixed production bootstrap weights. They are translations, not1600independent datasets per scenario.",
+    "No joint cross-hypothesis distribution is defined, so no conjunction power or G2 probability is estimated.",
+    "Eight bounded scenarios are prospective sensitivity assumptions, not estimates from the descriptor proposals or selected policies.",
+    "No extra datasets, selective retention, interval replacement or retuning follows outcomes. Runtime cap leaves explicit unrun scenarios; all failures and raw arrays remain in ignored work storage.",
+    "Coverage uses inclusive endpoints at true effect; the existing8ULP convention changes only margin classification.",
+    "Coordinator review and exact source/declaration commit precede draws; this is internal review under continuing user authorization, not a fresh permission request."
+  ],
+  "numerical_environment": {
+    "python": "3.10.13",
+    "numpy": "2.2.6",
+    "random_module_sha256": "ce80a2471965e64ae93caea14490f16850432e65dce87f15edfe25b6f562f8d1"
+  }
+}
