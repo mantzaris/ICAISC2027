@@ -107,6 +107,9 @@ def validate_inputs(config,root,*,fixture=False):
         require(policy['method'] in ('FULL','ORDINARY_QD','CLASSICAL','MAPPO'),'unsupported selected method')
         require(compile_genome(policy['genome'])==policy['genome'] and digest(policy['genome'])==policy['genome_sha256'],'selected genome changed')
         evidence=document(root,policy['selection_evidence'])
+        if config['schema']=='selected_native_fidelity_v2':
+            from .selection_identity import canonical_selected_policy
+            canonical_selected_policy(policy,read_reference=lambda ref:document(root,ref),fixture=fixture)
         require(evidence['method']==policy['method'] and evidence['policy_seed']==policy['policy_seed'] and evidence['selected_genome_sha256']==policy['genome_sha256'],'selection receipt differs')
         require(evidence['selection_split']=='VALIDATION' and evidence['status']=='selected_frozen','development-only frozen selection receipt required')
         require(type(policy['generation_seed']) is int and policy['generation_seed']>=0,'explicit paired generation/action RNG seed required')

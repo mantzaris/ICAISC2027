@@ -1,0 +1,47 @@
+{
+  "schema": "gprme.final_selection_implementation.v1",
+  "status": "independently_reviewed_implementation_no_validation_execution",
+  "evidence_class": "synthetic_implementation_verification",
+  "source_sha256": {
+    "src/gprme/selection.py": "71a91a28998689c0774cfeae6bdb598ca862bb2d48c97b44df77fe8e24ff1a59",
+    "src/gprme/selection_evaluation.py": "9c259da5e55a7c24c0a7079e9514b4ca78d1c9e25aa094c44169c54120055614",
+    "src/gprme/selection_identity.py": "388c3babfe1ed5df7bbccfc11213e5817e1fbd8a770cb6b3efb71b3c96f0bbda",
+    "src/gprme/selection_streams.py": "d1cdda8b1d167e12d7772fde99095b21d9089965fab194c1e7d29fb745eb7149",
+    "src/gprme/validation_realizations.py": "3a64086c51cfdd13bceb93de26671d50c8dd49f1481753dcd5529d67854b96b6",
+    "src/gprme/native_evaluation.py": "3b676fc37b7b48456cd16a7f02debb80021e97b405dccd84a6f4459fdcfc8339",
+    "scripts/run_final_selection.py": "8d1978df215e98b892161b208fc3034012af6175b405904b846910a4eaf49ab4",
+    "scripts/prepare_validation_realizations.py": "3f709e10e914e0127f05dd85f3c4362c34f998234d27036ad4bfc48d85d9be15",
+    "configs/final_selection_template.json": "e488cd10d1f0e80cb702b0baf260e9dd3bf28500ab8bf78feb2176023a1173fb",
+    "docs/final_validation_coordinator.md": "95fcc7e65c79e74a3c69c0d150fa6a82b2846ff0f0a8ce6cfaeb647d2489fc0d",
+    "docs/validation_realization_design_v1.md": "d1d359f17175762e3011da8914ff6bce8a7ec8f6ee5e16241ff3a80705d79c4a",
+    "tests/test_selection.py": "368f65c9f350b1ff6214b179cf47d4415126fec7c9473ce33c7723e6653a2509",
+    "tests/test_selection_evaluation.py": "dc03e5597573c5bbef21541d3fd9282d367f4c51d39975f3b9ed9271d162f49f",
+    "tests/test_selection_identity.py": "3c791e16cf03f668f382bbe07e613ce85d7948858a80c0215022abf440c258d9",
+    "tests/test_selection_launcher.py": "30eec968093d8edd56b5ff6eb1822ba4868d7a7962a6bbd710f7576c73b0005a",
+    "tests/test_selection_streams.py": "6a8c16378e8aefbabdfc36275f798576a8d5c5ef95a8baeabee9601b82c1522d",
+    "tests/test_validation_realizations.py": "f191917f9ca9dca4b8f7b5cef4c4fa365e148f1905fffbf8d4119a97b3982e95",
+    "tests/test_native_selection_identity_v2.py": "c91b54b30e19963d1f6e19fb21992982ece08c684df88439bf55d2f9043cec1c"
+  },
+  "review": {
+    "worker_launcher_cleanup_environment_streams": "independent paper_verification review;23 selection tests,4 synthetic realization tests,3 native identity tests passed",
+    "factor_policy_lineage": "independent dynamics review cleared exact factor and full deployment policy identities",
+    "primary_ranking": "exact integer-weight rational means; adversarial equal5/48 means invoke cost tie rather than differing floating displays"
+  },
+  "verification": {
+    "new_unique_tests": 30,
+    "historical_native_tests_passed": 17,
+    "actual_model_requests": 0,
+    "actual_validation_performance_episodes": 0,
+    "actual_validation_registry_constructed": false,
+    "synthetic_fixture_scope": "sealed two-block records and actual nongenerative Engine continuation only; no method-performance claim"
+  },
+  "policy_execution_status": "blocked_by_unfilled_upstream_cohort_stream_finalist_checkpoint_lambda_probe_and_complete_study_resource_receipts",
+  "resource_scope": "maximum four-finalist envelope149760ordinary+46080fresh-probe calls is unallocated; reconcile original507936 planned rows and contingency without duplicate reservation",
+  "preconstruction_rule": "review and commit code+declaration; bind full committed source inventory before deterministic24-record construction; no policy dispatch",
+  "limitations": [
+    "No selected finalist or headline comparator exists.",
+    "No lambda, actual generation-cohort assignment, trained checkpoint or fresh-probe definition is invented.",
+    "No confirmatory or performance outcomes accessed.",
+    "Finite-policy inference/power qualification is separate."
+  ]
+}
