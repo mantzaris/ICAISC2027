@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "status": "prospective_measured_wall_capacity_scenario_not_a_completion_forecast",
+  "confirmatory": false,
+  "actual_model_calls_by_analysis": 0,
+  "analysis_sha256": "197ce2c5804c2d42a32580f5bd599d3563cd26cf9364cf771842ee1ff38b8e5c",
+  "input_sha256": {
+    "data/manifests/current_runtime_capacity_v4.json": "aa260d0c3a8ea2d2025743c5b85ad8165c0c496f4dc220e7e1acdb01479f4072",
+    "data/manifests/timing_validation_v1_independent_audit.json": "4cd888e38abd97a02799f7b669b40caf2de8a861632c21e44b2ff72320102a7f",
+    "configs/development_request_reserve_v1.json": "c84c48990caeb7c163c02a739df2040b6f0f5f915a875ae93d4b396e52b6266a",
+    "protocol_draft.json": "8f2ebe94778c47115949433300ae308328a16c399b2d579b34abff1b3df88584"
+  },
+  "timing_screen": "fixed-policy equivalence not demonstrated; no global calibrated-time authorization",
+  "core_rows": [
+    {
+      "stage": "base_search",
+      "episodes_or_forks": 3840,
+      "old_requests": 122880,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 345600.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 192.0,
+      "protocol_factors": {
+        "methods": 3,
+        "search_seeds": 5,
+        "proposals": 64,
+        "episodes_per_proposal": 4,
+        "mean_calls": 32
+      }
+    },
+    {
+      "stage": "search_probes",
+      "episodes_or_forks": 3840,
+      "old_requests": 15360,
+      "scenario_mean_calls": 16.25,
+      "current_policy_scenario_requests": 62400.0,
+      "basis": "historical v3 four-probe proxy; v4 probe mean unmeasured",
+      "real_time_episode_horizon_hours": 32.0,
+      "protocol_factors": {
+        "candidates": 960,
+        "forks": 4,
+        "mean_calls": 4
+      }
+    },
+    {
+      "stage": "finalist_validation",
+      "episodes_or_forks": 1440,
+      "old_requests": 46080,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 129600.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 72.0,
+      "protocol_factors": {
+        "methods": 3,
+        "search_seeds": 5,
+        "finalists": 4,
+        "worlds": 12,
+        "realizations": 2,
+        "mean_calls": 32
+      }
+    },
+    {
+      "stage": "finalist_probes",
+      "episodes_or_forks": 480,
+      "old_requests": 1920,
+      "scenario_mean_calls": 16.25,
+      "current_policy_scenario_requests": 7800.0,
+      "basis": "historical v3 four-probe proxy; v4 probe mean unmeasured",
+      "real_time_episode_horizon_hours": 4.0,
+      "protocol_factors": {
+        "finalists": 60,
+        "fresh_forks": 8,
+        "mean_calls": 4
+      }
+    },
+    {
+      "stage": "confirmatory",
+      "episodes_or_forks": 7680,
+      "old_requests": 245760,
+      "scenario_mean_calls": 90,
+      "current_policy_scenario_requests": 691200.0,
+      "basis": "two current v4 fixed-policy healthy N8 episodes; other regimes/methods unmeasured",
+      "real_time_episode_horizon_hours": 384.0,
+      "protocol_factors": {
+        "llm_methods": 4,
+        "policy_or_generation_seeds": 5,
+        "blocks": 192,
+        "realizations": 2,
+        "mean_calls": 32
+      }
+    }
+  ],
+  "core_nominal_horizon_hours": 684.0,
+  "core_nominal_continuous_days": 28.5,
+  "new_descriptor_nominal_hours": 4.433333333333334,
+  "new_fixed_llm_tuning_nominal_hours": 7.2,
+  "core_plus_two_new_development_panels_nominal_hours": 695.6333333333333,
+  "assumptions": [
+    "One exclusive local GPU experiment stage at a time, with two concurrent model requests within each stage.",
+    "Every planned candidate is eligible and every episode/fork runs its full declared horizon using measured wall-clock scheduling.",
+    "No pipeline parallelism between independent episodes and no accelerated calibrated timing shortcut.",
+    "The original workload counts remain unchanged; this arithmetic does not freeze or reduce the protocol."
+  ],
+  "limits": [
+    "Not a hard lower bound: invalid/identity search proposals skip rollouts, and execution/policy failures can truncate stages.",
+    "Not an upper bound: model setup, drains, audits, mutation generation, extra equal-time search, failures and other development add time.",
+    "The core subset excludes mechanisms, scaling, native/process transfer, operating conditions, controller-bound diagnostics and the unresolved paired timing diagnostic.",
+    "Changing a calibrated timing arm to a second wall-clock arm would change its scientific question; this analysis does not do so.",
+    "The historical602\u2013794GPU-hour request-service scenarios are retained, but do not establish a shorter completion schedule for the measured wall-clock lane.",
+    "The142064-request reserve is still a provisional accounting allocation, not proof that the full observed-request workload fits650000 calls.",
+    "No guarantee is made that adequate baselines, descriptor bins, power or hypotheses will pass."
+  ],
+  "interpretation": "The nominal full core alone spans28.5continuous days on the declared serial measured-wall lane, before additional development and diagnostics. A December22 completion cannot be promised from this scenario. Preserve original scope and margins unless the user authorizes a prospective change."
+}
