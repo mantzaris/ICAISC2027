@@ -1,0 +1,17 @@
+{
+  "schema": "gprme.compact_reporting_preflight.v1",
+  "status": "seven_reporting_guards_passed_and_eleven_page_pending_preview_built",
+  "recorded_utc": "2026-12-01T18:45:31.332815+00:00",
+  "actual_model_calls": 0,
+  "experimental_results_opened": false,
+  "tests": 7,
+  "test_log": {
+    "path": "work/compact_paper/publication-tests.log",
+    "sha256": "8b113d64801474d91c000e442902b2e4e9858ff755d58cbeb3b5d55b2cf971d1"
+  },
+  "preview_build": {
+    "path": "work/compact_paper/preview-v2/build.json",
+    "sha256": "977a1bfd369bb9688bd509e1b9d7fe7158295c6a42fcd176ff8ff20d83dd00bd"
+  },
+  "scope": "Layout preview only, with marked empty result fields and no fabricated numbers or figures. Actual results and final PDF review remain pending. Publication renderer changes typography only; frozen analysis remains unchanged."
+}

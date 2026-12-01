@@ -1,3 +1,11 @@
+# Compact reporting prepared — 2026-12-01T18:46:16.292920+00:00
+
+The study remains in execution; no compact result is claimed. The complete-only reporting layer now includes a separate energy/storage census, publication typography, native LaTeX tables/equations/algorithms, a reduced-study manuscript, and a runner that renders all PDF pages then backs up closed evidence. It never asserts visual review automatically. Seven reporting guard tests pass; an11-page explicitly incomplete preview builds with no LaTeX warnings. The preview has no invented numerical outcomes or plotted data. Final results will change pagination and require review of every actual page.
+
+The stopped training/source backup is now verified:6,601files/1,127,014,052source bytes/659,426,109archive bytes; SHA`5046f48a3f2dc52700b6936b99440b145f00362c56b140aee38cb26c09141246`, receipt`data/manifests/closed_evidence_backup_20261201T182853894025Z.json`. Same filesystem only, originals retained. About100.58GiB remained at18:42UTC.
+
+Original descriptor pilot had18/19sealed candidates at18:42UTC. Both compact search/evaluation supervisors remain the existing single authoritative launches. No further MAPPO training. The manuscript sources under`manuscript/compact/` are separate from the earlier reviewed15-page development draft. No push or submission.
+
 # Compact evaluation and reporting pipeline captured — 2026-12-01T18:30:55.412000+00:00
 
 The user-authorized reduced study is running, not complete. No new MAPPO training is required. The full original confirmatory experiment remains unfulfilled and is not claimed by this exploratory scope.
@@ -6,7 +14,7 @@ The user-authorized reduced study is running, not complete. No new MAPPO trainin
 - **Analysis frozen before outcomes:** independent service/credit/request/energy reconstruction, complete-matrix checks, six search archive reconstructions, descriptive finite-policy/world comparisons, four figures and two tables. The captured runner invokes both analysis scripts after whole-matrix closure. A further35affected tests passed (including7new evaluation/reporting cases); this supplements the earlier532-test full regression, not a newly claimed full539-test run. Missing gauge data stay missing and no policy executes those rows.
 - **Still active:** original descriptor session59066 has17of19sealed candidates at18:29UTC; no whole result. Compact queue session29744/supervisor1684285 waits for it. Qwen API877759/EngineCore878054 uses the RTX UUID only. All three CPU MAPPO workers and their queue stopped cleanly; no restart.
 - **Storage:** about102GiB available before the new backup;20GiB reserve. Verified source captures and stopped training are being backed up using `configs/compact_closed_backup_v1.json`, session24386, log `work/compact_study_v1/closed-backup-v1.log`; only mark verified after that job completes and its receipt is checked. Same filesystem, originals retained.
-- **Next:** finish the compact manuscript source/build/provenance machinery while experiments run; do not change frozen policy/evaluation choices. After closure, inspect any audit failure without rerunning policy outcomes, verify actual figures and all PDF pages, complete costs/backups and final main commits. The current `manuscript/draft.pdf` remains the earlier incomplete15-page development paper; do not pass it off as compact results. ICAISC official site rechecked18:34UTC: December22deadline, around12pagespreferred, double-blind; no submission.
+- **Next:** finish the compact manuscript source/build/provenance machinery while experiments run; do not change frozen policy/evaluation choices. After closure, inspect any audit failure without rerunning policy outcomes, verify actual figures and all PDF pages, complete costs/backups and final main commits. The current `manuscript/draft.pdf` remains the earlier incomplete15-page development paper; do not pass it off as compact results. ICAISC official site rechecked during this continuation: December22deadline, around12pagespreferred, double-blind; no submission.
 
 # User-authorized compact-study continuation — 2026-12-01T17:54:08.020424+00:00
 
