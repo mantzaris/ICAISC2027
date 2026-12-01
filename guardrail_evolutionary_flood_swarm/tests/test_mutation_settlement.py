@@ -35,7 +35,7 @@ class MutationSettlementTests(unittest.TestCase):
             path = Path(folder)/'records.jsonl'
             adapter = mutation.ModelMutation('http://localhost:8000', 'model', 'revision', Tokenizer(),
                     'revision', allocator or (lambda _: {'gpu_seconds': 2.5, 'allocation_basis': 'test allocation'}),
-                    run_id='fixture')
+                    run_id='fixture',journal_dir=Path(folder)/'adapter')
             adapter.raw_records = DurableRecords(path)
             error, proposal = None, None
             try:
@@ -46,6 +46,7 @@ class MutationSettlementTests(unittest.TestCase):
                 error = caught
             finally:
                 adapter.raw_records.close()
+                adapter.close()
             result = recover(path)
             self.assertEqual(result['invalid_lines'], 0)
             self.assertEqual(len(result['records']), 1)

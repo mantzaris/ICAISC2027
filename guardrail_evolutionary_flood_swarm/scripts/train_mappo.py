@@ -28,12 +28,15 @@ def main():
     if args.seed not in cfg['training_seeds']:raise ValueError('unregistered training seed')
     if args.pilot and args.seed!=cfg['pilot_seed']:raise ValueError('unregistered pilot seed')
     genome=json.loads((PROJECT/'configs/pilot_genome.json').read_text())
-    source={str(p.relative_to(PROJECT)):sha(p) for p in sorted((PROJECT/'src/gprme').glob('*.py'))}
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    out=PROJECT/'work/mappo'/f'{stamp}-seed{args.seed}';out.mkdir(parents=True)
+    import importlib.util
+    helper_spec=importlib.util.spec_from_file_location('_source_bundle',PROJECT/'src/gprme/source_bundle.py')
+    helper=importlib.util.module_from_spec(helper_spec);helper_spec.loader.exec_module(helper)
+    copied=helper.capture_source(PROJECT,out/'source')
+    source={'src/gprme/'+name:value for name,value in copied.items()}
     for rel in ('scripts/train_mappo.py','configs/mappo_development.json'):source[rel]=sha(PROJECT/rel)
     digest=hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest()
-    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    out=PROJECT/'work/mappo'/f'{stamp}-seed{args.seed}-{digest[:12]}';out.mkdir(parents=True)
-    shutil.copytree(PROJECT/'src/gprme',out/'source/gprme',ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copyfile(__file__,out/'train_mappo.py');sys.path.insert(0,str(out/'source'))
     import numpy as np
     import torch

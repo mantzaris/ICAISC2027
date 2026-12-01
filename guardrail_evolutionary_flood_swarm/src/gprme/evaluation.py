@@ -55,40 +55,56 @@ class PanelEvaluator:
 
     def _record_backend(self,raw,directory):
         sinks=[]
-        for field,name in (('raw_records','model_raw.jsonl'),('lifecycle_records','model_lifecycle.jsonl')):
-            if hasattr(raw,field):
-                if getattr(raw,field):raise ValueError('fresh unshared backend required')
-                sink=DurableRecords(directory/name);setattr(raw,field,sink);sinks.append(sink)
+        try:
+            for field,name in (('raw_records','model_raw.jsonl'),('lifecycle_records','model_lifecycle.jsonl')):
+                if hasattr(raw,field):
+                    if getattr(raw,field):raise ValueError('fresh unshared backend required')
+                    sink=DurableRecords(directory/name);sinks.append(sink);setattr(raw,field,sink)
+        except BaseException:
+            for sink in sinks:sink.close()
+            raise
         return sinks
 
     def _measure(self,engine,directory,snapshot_at=None):
-        telemetry=None;snapshot=None;start=time.monotonic();cpu=time.process_time();error=None
-        if engine.backend.generative:
-            if not self.gpu_uuid:raise ValueError('real model evaluator requires selected UUID telemetry')
-            telemetry=GPUTelemetry(self.gpu_uuid,directory/'telemetry.jsonl',extra_sample=lambda:{'sim_time':engine.now,'sim_steps':engine.tick_index})
-            telemetry.start()
+        telemetry=None;snapshot=None;start=time.monotonic();cpu=time.process_time();error=None;cleanup=[]
+        summary=None;metrics=None;probe=None
         try:
+            if engine.backend.generative:
+                if not self.gpu_uuid:raise ValueError('real model evaluator requires selected UUID telemetry')
+                telemetry=GPUTelemetry(self.gpu_uuid,directory/'telemetry.jsonl',extra_sample=lambda:{'sim_time':engine.now,'sim_steps':engine.tick_index})
+                telemetry.start()
             if snapshot_at is not None:
                 engine.advance_until(snapshot_at);snapshot=engine.snapshot();snapshot.write(directory/'snapshot.json')
             metrics=engine.run()
             probe=probe_score(engine) if hasattr(engine,'_probe_spec') else None
         except BaseException as caught:
-            error=caught;raise
+            error=caught
         finally:
             try:engine.close()
-            finally:
-                if telemetry:telemetry.stop()
-                rows=list(getattr(engine.backend,'raw_records',[]))
-                costs={'gpu_seconds':(telemetry.summary()['allocated_gpu_seconds'] if telemetry else 0.),
-                       'requests':sum(bool(r.get('server_request')) for r in rows),
-                       'input_tokens':sum(r.get('prompt_tokens',0) for r in rows),
-                       'output_tokens':sum(r.get('completion_tokens',0) for r in rows),
-                       'cpu_seconds':time.process_time()-cpu,'wall_seconds':time.monotonic()-start}
-                value={'costs':costs,'telemetry':telemetry.summary() if telemetry else None,
-                       'pending_inference':engine.backend.fork_evidence(),
-                       'error':None if error is None else {'type':type(error).__name__,'message':str(error)}}
-                write_new(directory/'settlement.json',value)
-                self._charged.append(costs)
+            except BaseException as caught:
+                cleanup.append({'phase':'engine_close','type':type(caught).__name__,'message':str(caught)})
+                if error is None:error=caught
+            if telemetry:
+                try:telemetry.stop();summary=telemetry.summary()
+                except BaseException as caught:
+                    cleanup.append({'phase':'telemetry_settlement','type':type(caught).__name__,'message':str(caught)})
+                    if error is None:error=caught
+            end=time.monotonic()
+            rows=list(getattr(engine.backend,'raw_records',[]))
+            costs={'gpu_seconds':(summary['allocated_gpu_seconds'] if summary else end-start) if engine.backend.generative else 0.,
+                   'requests':sum(bool(r.get('server_request')) for r in rows),
+                   'input_tokens':sum(r.get('prompt_tokens',0) for r in rows),
+                   'output_tokens':sum(r.get('completion_tokens',0) for r in rows),
+                   'cpu_seconds':time.process_time()-cpu,'wall_seconds':end-start}
+            unknown=[r.get('request_id') for r in rows if r.get('server_request') and
+                     ('prompt_tokens' not in r or 'completion_tokens' not in r)]
+            value={'costs':costs,'telemetry':summary,
+                   'allocation_basis':'collector interval' if summary else 'exclusive stage monotonic interval; telemetry unavailable' if engine.backend.generative else 'CPU only',
+                   'pending_inference':engine.backend.fork_evidence(),'unknown_usage_request_ids':unknown,
+                   'error':None if error is None else {'type':type(error).__name__,'message':str(error)},'cleanup_errors':cleanup}
+            write_new(directory/'settlement.json',value)
+            self._charged.append(costs)
+        if error is not None:raise error
         if metrics['status'] in ('correctness_failed','execution_failed','infrastructure_failed'):
             raise RuntimeError('evaluation failed; retained '+metrics['status'])
         write_new(directory/'metrics.json',{'ordinary_metrics':metrics,'probe_metrics':probe})
@@ -111,16 +127,17 @@ class PanelEvaluator:
             for role in ('healthy','partition','fault','mixed'):
                 world_id=panel[role];scenario=self.config['worlds'][world_id]
                 d=out/role;d.mkdir();journal=CompletionJournal(d/'inference_journal.jsonl')
-                raw=self.backend_factory(genome,scenario['generation_seed'])
-                sinks=self._record_backend(raw,d)
-                wrapped=JournaledBackend(raw,journal,role)
-                counter=getattr(raw,'context_token_counter',None)
-                engine=Engine(development_world(scenario['seed'],8,scenario['regime']),wrapped,
-                    genome=genome,wall_clock=raw.generative,journal=d/'ledger.jsonl',context_token_counter=counter)
-                for attr in ('events','requests_log','trajectory'):
-                    sink=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,sink);sinks.append(sink)
-                sink=DurableRecords(d/'network_events.jsonl');engine.network.events=sink;sinks.append(sink)
+                raw=None;engine=None;sinks=[]
                 try:
+                    raw=self.backend_factory(genome,scenario['generation_seed'])
+                    sinks=self._record_backend(raw,d)
+                    wrapped=JournaledBackend(raw,journal,role)
+                    counter=getattr(raw,'context_token_counter',None)
+                    engine=Engine(development_world(scenario['seed'],8,scenario['regime']),wrapped,
+                        genome=genome,wall_clock=raw.generative,journal=d/'ledger.jsonl',context_token_counter=counter)
+                    for attr in ('events','requests_log','trajectory'):
+                        sink=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,sink);sinks.append(sink)
+                    sink=DurableRecords(d/'network_events.jsonl');engine.network.events=sink;sinks.append(sink)
                     metrics,_,costs,snapshot=self._measure(engine,d,60 if role=='partition' else 120 if role=='mixed' else None)
                     episodes.append(EpisodeScore(world_id,metrics['completion'],engine.charged_integral,
                         engine.ledger.credits,180,engine.role_changes,engine.live_seconds,costs['gpu_seconds']))
@@ -129,13 +146,14 @@ class PanelEvaluator:
                     if snapshot:
                         for cut_id,probe_spec in enumerate(self.probes[role]):
                             bd=d/f'probe-{cut_id}';bd.mkdir()
-                            braw=self.backend_factory(genome,scenario['generation_seed'])
-                            bsinks=self._record_backend(braw,bd)
-                            branch_backend=JournaledBackend(braw,journal,f'{role}:probe-{cut_id}')
-                            branch=fork_probe(snapshot,branch_backend,probe_spec,journal=bd/'ledger.jsonl',expected_genome=genome,
-                                context_token_counter=getattr(braw,'context_token_counter',None),
-                                record_paths={key:bd/(key+'.jsonl') for key in ('events','requests_log','trajectory','network_events')})
+                            braw=None;branch=None;bsinks=[]
                             try:
+                                braw=self.backend_factory(genome,scenario['generation_seed'])
+                                bsinks=self._record_backend(braw,bd)
+                                branch_backend=JournaledBackend(braw,journal,f'{role}:probe-{cut_id}')
+                                branch=fork_probe(snapshot,branch_backend,probe_spec,journal=bd/'ledger.jsonl',expected_genome=genome,
+                                    context_token_counter=getattr(braw,'context_token_counter',None),
+                                    record_paths={key:bd/(key+'.jsonl') for key in ('events','requests_log','trajectory','network_events')})
                                 bm,bp,bc,_=self._measure(branch,bd)
                                 probes.append(ProbeScore(world_id,int(probe_spec.snapshot_time),cut_id,bp['completion'],
                                     bp['probe_weight'],snapshot.sha256,bc['gpu_seconds']))
@@ -143,10 +161,18 @@ class PanelEvaluator:
                                     'snapshot_sha256':snapshot.sha256,'specification_sha256':probe_spec.sha256,
                                     'completed_probe_ids':bp['completed_probe_ids'],'probe_weight':bp['probe_weight']})
                             finally:
-                                for sink in bsinks:sink.close()
+                                try:
+                                    if branch is not None and not branch.closed:branch.close()
+                                    elif branch is None and braw is not None:braw.close()
+                                finally:
+                                    for sink in bsinks:sink.close()
                 finally:
-                    for sink in sinks:sink.close()
-                    journal.close()
+                    try:
+                        if engine is not None and not engine.closed:engine.close()
+                        elif engine is None and raw is not None:raw.close()
+                    finally:
+                        for sink in sinks:sink.close()
+                        journal.close()
             result=Evaluation(tuple(episodes),tuple(probes));descriptors=result.descriptors(panel)
             totals={key:sum(c[key] for c in self._charged) for key in ('gpu_seconds','requests','input_tokens','output_tokens','cpu_seconds','wall_seconds')}
             payload={'episodes':[asdict(e) for e in episodes],'probes':[asdict(p) for p in probes],

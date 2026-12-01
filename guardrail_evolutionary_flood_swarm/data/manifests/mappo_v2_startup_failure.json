@@ -1,0 +1,15 @@
+{
+  "status": "source_capture_failed_before_training",
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T102141368322Z-seed3100-2bfd5131666b",
+  "log": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo-v2-pilot-launch.log",
+  "log_sha256": "41c1362b0edc5288798ff44cc0a26305fd1d2e46b5fc8e8d2bf71057b0c21ca0",
+  "failure": "SyntaxError return outside function in a concurrently edited world.py copied before import",
+  "model_requests": 0,
+  "training_joint_transitions": 0,
+  "checkpoints_created": 0,
+  "cpu_seconds": null,
+  "wall_seconds": null,
+  "cost_limit": "Startup CPU time was not sampled and is not asserted to be zero.",
+  "recovery": "Fresh run in new directory after syntax validation; failed source copy and traceback retained.",
+  "prevention": "New source_bundle captures bytes, records hashes before import, compiles them and verifies source did not change during capture."
+}

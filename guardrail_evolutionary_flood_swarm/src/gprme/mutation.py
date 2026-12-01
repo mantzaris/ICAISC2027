@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import os
+from pathlib import Path
+import uuid
 import math
 import time
 from urllib.parse import urlparse
@@ -9,6 +13,7 @@ from urllib.request import Request, urlopen
 
 from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical, generation_schema
 from .search import canonical_hash
+from .evidence import DurableRecords, recover
 
 
 class ModelMutation:
@@ -21,7 +26,7 @@ class ModelMutation:
     revision attestation remains a freeze prerequisite outside this adapter.
     """
     def __init__(self, endpoint, model, model_revision, tokenizer, tokenizer_revision,
-                 cost_allocator, *, run_id, seed=0, installation_manifest_sha256=None):
+                 cost_allocator, *, run_id, journal_dir, seed=0, installation_manifest_sha256=None):
         if urlparse(endpoint).hostname not in ('localhost', '127.0.0.1', '::1'):
             raise ValueError('use a loopback local model endpoint')
         if not all((model, model_revision, tokenizer_revision, run_id)):
@@ -31,11 +36,32 @@ class ModelMutation:
         self.tokenizer, self.cost_allocator = tokenizer, cost_allocator
         self.run_id, self.seed = run_id, seed
         self.installation_manifest_sha256 = installation_manifest_sha256
-        self.raw_records = []
+        directory=Path(journal_dir)
+        directory.mkdir(parents=True,exist_ok=False)
+        self.journal_dir=directory
+        self._owned_sinks=[]
+        try:
+            self.lifecycle_records=DurableRecords(directory/'lifecycle.jsonl');self._owned_sinks.append(self.lifecycle_records)
+            self.raw_records=DurableRecords(directory/'terminal.jsonl');self._owned_sinks.append(self.raw_records)
+            metadata={'schema':1,'run_id':run_id,'model':model,'model_revision':model_revision,
+                'tokenizer_revision':tokenizer_revision,'seed':seed,'endpoint':self.endpoint,
+                'installation_manifest_sha256':installation_manifest_sha256,
+                'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                'unknown_dispatch_rule':'Unsettled HTTP intent means possible model work; inspect and account before any registered retry. No automatic replay.'}
+            with (directory/'manifest.json').open('x') as stream:
+                json.dump(metadata,stream,sort_keys=True,indent=2);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+            descriptor=os.open(directory,os.O_RDONLY|os.O_DIRECTORY)
+            try:os.fsync(descriptor)
+            finally:os.close(descriptor)
+        except BaseException:
+            self.close();raise
 
     def __call__(self, parent, index, rng):
         parent = parent if parent is not None else DEFAULT_GENOME
         request_id = f'{self.run_id}-mutation-{index}'
+        attempt_id=uuid.uuid4().hex
+        self.lifecycle_records.append({'event':'submitted','request_id':request_id,'attempt_id':attempt_id,
+            'monotonic':time.monotonic(),'parent_hash':canonical_hash(parent),'proposal_index':index})
         messages = [
             {'role': 'system', 'content': 'Mutate this typed civilian sensing coordination protocol. Return one complete JSON genome. Preserve immutable tool permissions and physical-body/sensor counts. Only software-agent instructions can change. Use local evidence and delivered messages; never invent observations. At most four roles, eight triggers, three typed private-store selection clauses and four executable runtime plan steps. Trigger names and message priority classes must come from the schema. Memory limits change retrieval only, never physical evidence identities. Your output is a genome, not a runtime plan.'},
             {'role': 'user', 'content': canonical({'parent': parent, 'proposal_index': index})}
@@ -43,28 +69,36 @@ class ModelMutation:
         prompt = self.tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, enable_thinking=False)
         if len(prompt) > 3072:
             # Consumes a candidate proposal but not an unmade server request.
-            record = {'request_id': request_id, 'kind': 'mutation', 'status': 'local_prompt_limit',
+            record = {'request_id': request_id, 'attempt_id':attempt_id, 'kind': 'mutation', 'status': 'local_prompt_limit',
                       'prompt_tokens': len(prompt), 'completion_tokens': 0, 'server_request': False}
             self.raw_records.append(record)
+            self.lifecycle_records.append({'event':'terminal','request_id':request_id,'attempt_id':attempt_id,
+                'monotonic':time.monotonic(),'record':record,'record_sha256':canonical_hash(record)})
             return {'raw': {'invalid_mutation': 'prompt exceeds 3072 tokens'}, 'gpu_seconds': 0,
                     'request_id': request_id, 'metadata': record}
         payload = {'model': self.model, 'messages': messages, 'max_tokens': 1024,
                    'temperature': .7, 'top_p': .8, 'top_k': 20, 'seed': self.seed + index,
                    'chat_template_kwargs': {'enable_thinking': False},
                    'response_format': {'type': 'json_schema', 'json_schema': {'name': 'protocol_genome', 'schema': generation_schema(GENOME_SCHEMA)}}}
-        record = {'request_id': request_id, 'kind': 'mutation', 'request': payload,
-                  'parent_hash': canonical_hash(parent), 'server_request': True,
+        record = {'request_id': request_id, 'attempt_id':attempt_id, 'kind': 'mutation', 'request': payload,
+                  'parent_hash': canonical_hash(parent), 'server_request': False,
                   'model_revision_requested': self.model_revision,
                   'tokenizer_revision_requested': self.tokenizer_revision,
                   'installation_manifest_sha256': self.installation_manifest_sha256,
                   'revision_verified_by_adapter': False}
         body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
         record['request_body']=body.decode()
+        record['request_body_sha256']=hashlib.sha256(body).hexdigest()
         started = time.monotonic()
         record.update(origin='vllm', start_wall=started)
         phase = 'transport'
         try:
             request = Request(self.endpoint + '/v1/chat/completions', data=body, headers={'Content-Type': 'application/json'})
+            self.lifecycle_records.append({'event':'dispatch_intent','request_id':request_id,'attempt_id':attempt_id,
+                'monotonic':time.monotonic(),'endpoint':self.endpoint,'request_body':body.decode(),
+                'request_body_sha256':record['request_body_sha256'],'model_revision':self.model_revision,
+                'tokenizer_revision':self.tokenizer_revision,'installation_manifest_sha256':self.installation_manifest_sha256})
+            record['server_request']=True
             with urlopen(request, timeout=180) as response:
                 output = json.load(response)
             record['response'] = output
@@ -98,8 +132,51 @@ class ModelMutation:
         finally:
             # DurableRecords takes an immutable copy. Append only after all
             # available usage/accounting fields, or failure details, are known.
-            # This terminal record is not a substitute for a dispatch WAL.
+            # Dispatch was fsynced before urlopen; settle this exact attempt once.
             record.setdefault('end_wall', time.monotonic())
             record.setdefault('wall_seconds', record['end_wall'] - started)
             record['settled_wall'] = time.monotonic()
             self.raw_records.append(record)
+            self.lifecycle_records.append({'event':'terminal','request_id':request_id,'attempt_id':attempt_id,
+                'monotonic':time.monotonic(),'record':record,'record_sha256':canonical_hash(record)})
+
+
+    def close(self):
+        for sink in getattr(self,'_owned_sinks',[]):sink.close()
+
+
+def audit_mutation_journal(directory):
+    """Read-only recovery assessment; never treats an unknown attempt as free."""
+    directory=Path(directory)
+    lifecycle=recover(directory/'lifecycle.jsonl');terminal=recover(directory/'terminal.jsonl')
+    if lifecycle['invalid_lines'] or terminal['invalid_lines']:
+        return {'status':'requires_inspection','invalid_lines':lifecycle['invalid_lines']+terminal['invalid_lines'],
+                'automatic_retry_allowed':False}
+    submitted={};dispatch={};settled={}
+    for row in lifecycle['records']:
+        aid=row['attempt_id'];event=row['event']
+        target={'submitted':submitted,'dispatch_intent':dispatch,'terminal':settled}[event]
+        if aid in target:raise ValueError('duplicate mutation lifecycle event')
+        target[aid]=row
+        if event=='dispatch_intent' and hashlib.sha256(row['request_body'].encode()).hexdigest()!=row['request_body_sha256']:
+            raise ValueError('mutation dispatch body checksum mismatch')
+        if event=='terminal' and canonical_hash(row['record'])!=row['record_sha256']:
+            raise ValueError('mutation terminal record checksum mismatch')
+    if not set(dispatch)<=set(submitted) or not set(settled)<=set(submitted):raise ValueError('orphan mutation lifecycle event')
+    records={row['attempt_id']:row for row in terminal['records']}
+    if len(records)!=len(terminal['records']):raise ValueError('duplicate mutation terminal attempt')
+    if not set(records)<=set(submitted):raise ValueError('orphan mutation terminal record')
+    for aid,row in settled.items():
+        if aid not in records or row['record']!=records[aid]:raise ValueError('mutation terminal copies differ')
+    # A crash between terminal-file persistence and lifecycle settlement retains
+    # the terminal record but still requires explicit completion reconciliation.
+    pending=sorted(set(dispatch)-set(settled))
+    unknown=[]
+    for aid,row in records.items():
+        if row.get('server_request') and 'response' not in row:unknown.append(aid)
+    return {'status':'requires_inspection' if pending or unknown or set(submitted)!=set(settled) else 'settled',
+        'submitted_attempts':len(submitted),'http_dispatch_intents':len(dispatch),'terminal_records':len(records),
+        'unsettled_dispatch_attempts':pending,'upstream_work_unknown_attempts':sorted(unknown),
+        'automatic_retry_allowed':False,
+        'prompt_tokens_observed':sum(row.get('prompt_tokens',0) for row in records.values() if row.get('server_request')),
+        'completion_tokens_observed':sum(row.get('completion_tokens',0) for row in records.values() if row.get('server_request'))}

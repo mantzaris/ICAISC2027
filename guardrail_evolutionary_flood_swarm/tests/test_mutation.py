@@ -2,6 +2,8 @@ import io
 import json
 import random
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 from gprme.mutation import ModelMutation
 from gprme.schema import DEFAULT_GENOME, compile_genome
@@ -16,10 +18,13 @@ class TokenizerFixture:
 
 class MutationTests(unittest.TestCase):
     def adapter(self, **kwargs):
-        return ModelMutation('http://localhost:8000', 'model', 'requested-revision',
+        folder=tempfile.TemporaryDirectory();self.addCleanup(folder.cleanup)
+        adapter=ModelMutation('http://localhost:8000', 'model', 'requested-revision',
                              TokenizerFixture(**kwargs), 'tokenizer-revision',
                              lambda record: {'gpu_seconds': 3, 'allocation_basis': 'explicit synthetic fixture'},
-                             run_id='fixture')
+                             run_id='fixture',journal_dir=Path(folder.name)/'mutation')
+        self.addCleanup(adapter.close)
+        return adapter
 
     def response(self, reason='stop'):
         return io.BytesIO(json.dumps({'choices': [{'message': {'content': json.dumps(DEFAULT_GENOME)}, 'finish_reason': reason}],

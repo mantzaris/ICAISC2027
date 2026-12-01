@@ -27,10 +27,13 @@ def main():
     seed_genome=json.loads((PROJECT/'configs/pilot_genome.json').read_text())
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out=PROJECT/'work/panel_integration'/stamp;out.mkdir(parents=True)
-    source={str(x.relative_to(PROJECT)):sha(x) for x in sorted((PROJECT/'src/gprme').glob('*.py'))}
+    import importlib.util
+    helper_spec=importlib.util.spec_from_file_location('_source_bundle',PROJECT/'src/gprme/source_bundle.py')
+    helper=importlib.util.module_from_spec(helper_spec);helper_spec.loader.exec_module(helper)
+    copied=helper.capture_source(PROJECT,out/'source')
+    source={'src/gprme/'+name:value for name,value in copied.items()}
     source['scripts/run_panel_integration.py']=sha(Path(__file__))
     source['configs/integration_development.json']=sha(PROJECT/'configs/integration_development.json')
-    shutil.copytree(PROJECT/'src/gprme',out/'source/gprme',ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copyfile(__file__,out/'run_panel_integration.py');sys.path.insert(0,str(out/'source'))
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=PROJECT,text=True).strip()
     from gprme.schema import compile_runtime_genome,plan,digest
@@ -63,16 +66,12 @@ def main():
         mutation=ModelMutation(serving['server_endpoint'],serving['model'],config['model_revision'],tokenizer,
             config['tokenizer_revision'],lambda r:{'gpu_seconds':r['end_wall']-r['start_wall'],
                 'allocation_basis':'exclusive request wall interval on sole serving GPU; enclosing stage telemetry separately retains overhead'},
-            run_id=stamp,seed=3400,installation_manifest_sha256=sha(installation_path))
-        sinks=[]
-        for field in ('raw_records','lifecycle_records'):
-            if hasattr(mutation,field):
-                sink=DurableRecords(out/('mutation_'+field+'.jsonl'));setattr(mutation,field,sink);sinks.append(sink)
+            run_id=stamp,journal_dir=out/'mutation_journal',seed=3400,installation_manifest_sha256=sha(installation_path))
         meter=GPUTelemetry(serving['gpu_uuid'],out/'mutation_telemetry.jsonl');meter.start()
         try:proposal=mutation(seed_genome,0,random.Random(3400))
         finally:
             meter.stop();mutation_telemetry=meter.summary();write(out/'mutation_telemetry_summary.json',mutation_telemetry)
-            for s in sinks:s.close()
+            mutation.close()
         mutation_cost={'gpu_seconds':mutation_telemetry['allocated_gpu_seconds'],
             'requests':sum(bool(x.get('server_request')) for x in mutation.raw_records),
             'input_tokens':sum(x.get('prompt_tokens',0) for x in mutation.raw_records),
