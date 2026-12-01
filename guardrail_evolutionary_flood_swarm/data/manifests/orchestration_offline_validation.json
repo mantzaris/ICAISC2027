@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "offline_contract_tests_passed_no_experiment_readiness_claim",
+  "actual_model_requests": 0,
+  "actual_http_requests": 0,
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "test_orchestration",
+    "test_training_policy_outcome",
+    "test_mutation_emitter",
+    "test_mutation_exploration",
+    "test_mutation_delta",
+    "test_mutation_policy",
+    "test_mutation_wal",
+    "test_mutation_settlement",
+    "test_mutation",
+    "test_search"
+  ],
+  "environment": {
+    "PYTHONPATH": "src:tests"
+  },
+  "test_count": 58,
+  "exit_code": 0,
+  "source_sha256": {
+    "src/gprme/orchestration.py": "29570537ddfedc59dc882d13b6100abc6c5d874c2540194405fec3d61a09e61b",
+    "scripts/run_descriptor_search.py": "b2575a07a3bfbd741a1e9da81085df79331650f092ffc363cad2f450f91a1b94",
+    "configs/descriptor_search_template.json": "2b4d82dce83a62a11cad53ae4f0063d60f6082b8b131d5d5128c6e20eb00dd99",
+    "src/gprme/evaluation.py": "a2ff256a1649bb8b22b9f2e46d0d6a76a3c45e7c88c96b6936421816d14ce5ab",
+    "src/gprme/mutation_policy.py": "1b53ec6aee5e89eb29067e9113cd2c65732512852127288994b961fe229bb1fd",
+    "tests/test_orchestration.py": "6543100faa6c22c8fbdcdcdfc76fe9cadc013e08be2c23ee5de36259dbbc25a0",
+    "tests/test_training_policy_outcome.py": "ce99064876d50bc4d0b3209ffbed0fc7cb613357a5948dddf69c2b457a274c80",
+    "tests/test_mutation_emitter.py": "feb2e10eb98456793180f986d47fbcb5b773fe405ffc599de4c3885e98e3e0b8"
+  },
+  "test_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/orchestration-release-tests.log",
+    "sha256": "3baccdedba05e9983269aa857aebcc6c0c593af0a03ad628a3eed85f41968e54"
+  },
+  "limitations": [
+    "Synthetic transport and cost fixtures validate transactions and gates, not model diversity/timing/empirical archive edges.",
+    "Default launch declaration remains blocked; no actual descriptor or Search experiments have run.",
+    "Full runtime snapshot integration was independently tested in prior calibrated-evaluator milestone; this test set does not repeat it while another agent edits Engine mechanisms."
+  ]
+}

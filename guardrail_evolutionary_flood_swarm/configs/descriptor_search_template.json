@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "awaiting_measured_prerequisites",
+  "purpose": "No-launch template; a separate prospectively declared and source-bound configuration is required for actual descriptor or Search execution.",
+  "missing_prerequisites": [
+    "A closed independently audited mutation pilot passing the unchanged per-family8/12 and4unique gates; v2,v3,v4 failed, v5 has not run",
+    "A disjoint prospectively registered PILOT bank and complete eligible proposal index list in original order",
+    "Checksum-bound runtime, timing and resource readiness receipts matching exact source/operator/runtime/bank",
+    "For calibrated execution, scoped measured screen and declared selected-method wall-clock follow-up plan; kernel presence alone is insufficient",
+    "Actual immutable model/tokenizer/installation/GPU and execution transport/scheduler contracts",
+    "Measured complete descriptor observations with noncollapsed six-bin empirical edges before Search",
+    "Declared budget reservation, policy seed, method/panel, proposal ceiling and sealed-only resume identity"
+  ],
+  "budget_semantics": "pre_candidate_admission_cap_one_candidate_overrun",
+  "budget_note": "Reserve before admitting a new candidate. Already admitted model/evaluation work always drains and is charged; a single candidate can exceed its estimate and the nominal admission cap. No hard GPU allocation ceiling is claimed.",
+  "automatic_launch": false,
+  "automatic_infrastructure_retry": false,
+  "invented_archive_edges": false,
+  "duplicate_child_rule": "Evaluate every eligible original proposal in index order, charge repeats, report distinct canonical genomes separately.",
+  "run_kind": null,
+  "required_prospective_fields": [
+    "run_kind",
+    "run_directory",
+    "source_sha256",
+    "source_commit",
+    "method",
+    "policy_seed",
+    "operator_revision",
+    "runtime_contract_revision",
+    "readiness",
+    "bank",
+    "bank_sha256",
+    "common_bank",
+    "panel_configuration",
+    "panel_configuration_sha256",
+    "execution_contract",
+    "gpu_budget_seconds",
+    "candidate_reservation_seconds",
+    "minimum_free_bytes",
+    "mutation_audit",
+    "eligible_proposal_indices",
+    "local_model",
+    "installation"
+  ],
+  "additional_search_fields": [
+    "empirical_edges",
+    "seed_genome",
+    "seed_genome_sha256",
+    "seed_feedback",
+    "allow_missing_seed",
+    "allowed_historical_contracts",
+    "operator_contract",
+    "proposal_limit",
+    "scalar_lambda",
+    "population_size"
+  ],
+  "additional_calibrated_fields": [
+    "kernel",
+    "scoped_timing"
+  ]
+}
