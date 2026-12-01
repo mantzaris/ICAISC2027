@@ -3,6 +3,8 @@
 import argparse, hashlib, json, subprocess, sys
 from dataclasses import asdict
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Independent audit requires assertions enabled; optimized Python is refused')
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path):return json.loads(Path(path).read_text())
