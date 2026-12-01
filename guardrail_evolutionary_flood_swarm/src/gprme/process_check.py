@@ -2,7 +2,7 @@
 
 Python 'spawn' deliberately avoids inheriting evaluator memory via OS fork.
 Each process receives only JSON actor snapshots and holds its own local history.
-The real RunPod-model/restart/4-8 body fidelity suite remains a separate gate.
+The real local-model/restart/4-8 body fidelity suite remains a separate gate.
 """
 import json
 import multiprocessing as mp

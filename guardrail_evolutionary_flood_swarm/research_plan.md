@@ -1,6 +1,6 @@
 # Research plan for generative evolutionary swarms in civilian flood monitoring
 
-> Execution update (November 30, 2026): the user authorized the existing **RTX 6000 Ada** Pod only. Historical L40S choices, alternative GPU recommendations, quoted prices and multi-worker calculations below are superseded planning history, not current hardware or provisioning instructions. Hardware, persistent storage, installed software and the actual rate remain unverified until SSH access is restored. Do not create additional paid resources or terminate the Pod. See `progress.md` for current execution status.
+> Hardware update (December 1, 2026): use the locally connected **NVIDIA RTX 5000 Ada Generation 32 GB** only. Host-level `nvidia-smi` verified 32,760 MiB and driver 590.48.01. A separate 4 GB Quadro T2000 is present: select the RTX 5000 by its current UUID, not by an assumed CUDA index. Model compatibility and throughput remain unmeasured. See [local execution plan](local_gpu_execution_plan.md) and [progress](progress.md).
 
 Revised November 30, 2026 for ICAISC 2027. This revision makes GPU-served generative agents and embodied swarm experiments central to the study.
 
@@ -12,7 +12,7 @@ Revised November 30, 2026 for ICAISC 2027. This revision makes GPU-served genera
 
 **Research question:** Can evolution guided by recovery from communication failures discover generative local protocols that coordinate sensing, evidence exchange, role reassignment, and bounded software replication better than strong conventional and generative swarm controllers?
 
-**Recommended execution:** use the existing user-reported RunPod RTX 6000 Ada GPU (actual VRAM inspection pending), a shared open-weight 8B language model, GPU-vectorized planar physics, and isolated agent state. One GPU fits the core workload; the detailed simulation plan derives parallel worker count from the measured pilot and remaining conference schedule. Final concurrent GPU count depends on the measured pilot and remaining run window. The [RunPod execution plan](runpod_execution_plan.md) specifies memory, inference, budget, and reproducibility assumptions.
+**Recommended execution:** one local RTX 5000 Ada 32 GB GPU, a shared frozen 8B language model, isolated agent state, and CPU simulation initially. Start with two concurrent requests and profile before increasing to four. Schedule MAPPO training and memory-heavy simulation separately from model serving. The [local GPU execution plan](local_gpu_execution_plan.md) defines memory, storage, timing, and reproducibility assumptions.
 
 All novelty and performance statements below are prospective hypotheses. The study must generate the experimental evidence; neither a plan nor generated dialogue establishes real-world swarm experience.
 
@@ -120,7 +120,7 @@ The methodological claim is that preserving this recovery diversity helps discov
 | Reproduction | Fixed bodies and sensors; bounded processes; startup delay, memory transfer, population credits, shared per-body resources, and one actuator authority. |
 | Failures | Distinguish sensor bias, process crash, host loss, radio loss, delayed inference, and uncertain child creation. Test reconnect reconciliation and stale commitments. |
 
-Use a frozen inference-latency model calibrated from measured RunPod requests for the main reproducible simulator experiments. A request can become available only at its scheduled completion time. Use event-keyed randomness and isolated contexts so cloud batching cannot change the simulated information structure. Separately run measured wall-clock experiments with real inference queues, reporting missed deadlines and queue contention. Neither mode may grant free cognition during a partition or hide unavailable per-host inference resources. Declare whether an agent has modeled local inference or depends on a reachable inference gateway; a cloud-dependent mode loses inference access when its route is cut. Use local inference emulation as the primary mode and gateway dependence as a stress test.
+Use a frozen inference-latency model calibrated from measured local-GPU requests for the main reproducible simulator experiments. A request can become available only at its scheduled completion time. Use event-keyed randomness and isolated contexts so server batching cannot change the simulated information structure. Separately run measured wall-clock experiments with real inference queues, reporting missed deadlines and queue contention. Neither mode may grant free cognition during a partition or hide unavailable per-host inference resources. Declare whether an agent has modeled local inference or depends on a reachable inference gateway; a simulated gateway-dependent mode loses inference access when its route is cut. Use local inference emulation as the primary mode and gateway dependence as a stress test.
 
 Measure range/noise/latency parameters when possible; otherwise label them as assumed and sweep them. GPU use and attractive rendering do not establish physical realism. This study does not simulate fluid mechanics, tire–water interaction, or real flood response unless those capabilities are independently added and validated.
 
@@ -204,7 +204,7 @@ The evidence for collective behavior must connect local interactions to measurab
 - Track each software descendant's lineage, evidence inheritance, credit ownership, lifetime, and physical host. Demonstrate that extra agents do not create extra sensing or actuation capacity.
 - Present at least one representative failure involving stale commitments, unsupported evidence, or credit stranding. Choose runs with a predefined sampling rule rather than only attractive videos.
 
-Require a **process-in-the-loop suite** with 4–8 separate agent processes, serialized inboxes, separate local stores, forced process restarts, and the actual RunPod model server. Compare state transitions and outcomes against simulator expectations. This tests the architecture beyond a convenient shared-memory implementation.
+Require a **process-in-the-loop suite** with 4–8 separate agent processes, serialized inboxes, separate local stores, forced process restarts, and the actual local model server. Compare state transitions and outcomes against simulator expectations. This tests the architecture beyond a convenient shared-memory implementation.
 
 Also plan **12 frozen scenario seeds with 4–8 bodies in Gazebo**, covering turning/obstacles, sensing, relay removal, and delayed decisions. Run the selected full protocol, its matched generative ablation, and the strongest conventional baseline without retuning their high-level logic. Fix coordinate/action adapters from development calibration. Inspect discrepancy in travel time, collisions, message opportunity, and relative completion. [Gazebo simulation tutorials](https://gazebosim.org/docs/harmonic/tutorials/)
 
@@ -214,11 +214,11 @@ Deliver videos tied to run IDs, trajectory files, message graphs, observation pr
 
 ## Compute and execution scope
 
-The authorized existing Pod uses a **user-reported RTX 6000 Ada GPU (inspection pending)**, with 8–16 vCPUs, about 64 GB or more host RAM, and 100 GB persistent storage. Use one Qwen3-8B model instance with private agent contexts; begin with at most eight concurrent inference requests and small simulator batches. An A100 80 GB is an alternative for memory headroom. One GPU can execute the study sequentially if enough time is available. The detailed plan includes selection, mechanisms, theory, and matched scaling references; derive concurrency from those measured workloads rather than assuming two workers guarantee the deadline.
+Use the verified local **RTX 5000 Ada 32 GB** and inspect available host RAM, CPU threads, free disk and current GPU workloads before setup. Begin with one Qwen3-8B BF16 instance, 4,096 total context tokens, two concurrent requests, and CPU physics. Start vLLM memory utilization at 0.70 only if free memory permits; reduce concurrent sequences or use eager execution before changing model precision. Pilot memory limits and serving throughput, not nominal VRAM alone, determine feasibility. Do not allocate other GPUs or paid services.
 
-The language model is frozen. GPU work includes live agent generation, LLM protocol mutation, vectorized simulation, and the non-generative learned baseline. Fine-tuning is not required to make the study generative. Optional LoRA adaptation would be a separate, budgeted extension with its own data split and cannot quietly change the backbone for only the proposed method.
+The language model is frozen. GPU work includes live agent generation, LLM protocol mutation, and the non-generative learned baseline; vectorized simulation moves to the GPU only if the pilot demonstrates spare memory and acceptable contention. Fine-tuning is not required to make the study generative. Optional LoRA adaptation would be a separate, budgeted extension with its own data split and cannot quietly change the backbone for only the proposed method.
 
-The earlier CPU-only budget is superseded. After separately accounting for stress, novel-combination, healthy, and external suites, the detailed protocol now estimates **507,936 requests before reserve**, with a provisional **650,000-request envelope and 250–700 GPU-hours**, including selection, mechanisms, theory, learned baselines, and fidelity validation. These are budget assumptions, not measured requirements. A 1,000-request mixed-workload pilot must establish actual memory, latency, throughput, and average calls per episode before freezing the experiment. See the detailed [execution plan](runpod_execution_plan.md).
+The earlier CPU-only budget is superseded. After separately accounting for stress, novel-combination, healthy, and external suites, the detailed protocol now estimates **507,936 requests before reserve**, with a provisional **650,000-request envelope and 250–700 GPU-hours**, including selection, mechanisms, theory, learned baselines, and fidelity validation. These are legacy workload assumptions, not an RTX 5000 throughput forecast or a completion guarantee. Recalculate one-GPU wall time after the local pilot. A 1,000-request mixed-workload pilot must establish actual memory, latency, throughput, and average calls per episode before freezing the experiment. See the detailed [execution plan](local_gpu_execution_plan.md).
 
 ## Schedule and submission
 
@@ -226,7 +226,7 @@ The [ICAISC official site](https://icaisc.eu/) currently lists December 22, 2026
 
 | Dates in 2026 | Required milestone |
 | --- | --- |
-| Nov 30–Dec 3 | Implement one complete generative-agent episode, the local-information boundary, motion/sensing primitives, and the RunPod throughput pilot; verify existing Gazebo assets can support the small transfer suite. |
+| Nov 30–Dec 3 | Implement one complete generative-agent episode, the local-information boundary, motion/sensing primitives, and the local GPU throughput pilot; verify existing Gazebo assets can support the small transfer suite. |
 | Dec 4–7 | Complete asynchronous communications, reproduction accounting, conventional and fixed-protocol LLM baselines, and the separate-process harness. Run fidelity checks. |
 | Dec 8–10 | Implement generative protocol evolution and matched ablations; finish disjoint pilot, calibration, tuning, sample-size assessment, and protocol freeze. |
 | Dec 11–16 | Run independent search seeds, held-out evaluation, process tests, and the frozen independent-engine scenarios. |

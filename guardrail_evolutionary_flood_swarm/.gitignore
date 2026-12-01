@@ -1,4 +1,4 @@
-# Persistent raw evidence belongs on verified Pod storage. Local development only.
+# Bulky local evidence and caches stay ignored; preserve and back up outside Git.
 work/
 runs/
 .venv/

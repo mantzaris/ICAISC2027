@@ -1,18 +1,18 @@
 # Simulation and compute protocol for the ICAISC swarm study
 
-> Execution update (November 30, 2026): the user authorized the existing **RTX 6000 Ada** Pod only. Historical L40S choices, alternative GPU recommendations, quoted prices and multi-worker calculations below are superseded planning history, not current hardware or provisioning instructions. Hardware, persistent storage, installed software and the actual rate remain unverified until SSH access is restored. Do not create additional paid resources or terminate the Pod. See `progress.md` for current execution status.
+> Hardware update (December 1, 2026): use the locally connected **NVIDIA RTX 5000 Ada Generation 32 GB** only. Host-level `nvidia-smi` verified 32,760 MiB and driver 590.48.01. A separate 4 GB Quadro T2000 is present: select the RTX 5000 by its current UUID, not by an assumed CUDA index. Model compatibility and throughput remain unmeasured. See [local execution plan](local_gpu_execution_plan.md) and [progress](progress.md).
 
-Prepared November 30, 2026. This is the detailed execution design, not evidence that runs have occurred. It supersedes the earlier rough request and GPU-hour totals in [runpod_execution_plan.md](runpod_execution_plan.md). Method definitions and statistical claims are in [methodological_plan.md](methodological_plan.md); the executable planning manifest is [protocol_draft.json](protocol_draft.json).
+Prepared November 30, 2026. This is the detailed execution design, not evidence that runs have occurred. It supersedes the earlier rough request and GPU-hour totals in [local_gpu_execution_plan.md](local_gpu_execution_plan.md). Method definitions and statistical claims are in [methodological_plan.md](methodological_plan.md); the executable planning manifest is [protocol_draft.json](protocol_draft.json).
 
 ## Hardware and serving configuration
 
-Use only the existing user-reported RunPod RTX 6000 Ada; verify GPU identity and VRAM on connection. Use a pinned Qwen3-8B BF16 model, pinned tokenizer and vLLM release, approximately 16 vCPUs, at least 64 GB host RAM where available, and a 100 GB persistent network volume. One GPU fits the proposed model and small VMAS batches. Additional GPUs provide independent workers, not one model per swarm agent.
+Use one local **NVIDIA RTX 5000 Ada Generation 32 GB**, verified on December 1, 2026 as 32,760 MiB with driver 590.48.01. A 4 GB Quadro T2000 is also installed. Discover the RTX 5000 UUID at each launch and expose only that device with `CUDA_VISIBLE_DEVICES`; CUDA device 0 then refers to the selected GPU inside that process. Do not assume physical index 0 is the research GPU.
 
-Initial serving limits are 4,096 total prompt-plus-output context tokens, eight concurrent requests, 192 maximum runtime output tokens, and a separately metered 1,024-token mutation limit. Thus runtime prompts fit at most 3,904 tokens and mutation prompts at most 3,072. Use non-thinking mode, temperature 0.7, top-p 0.8, and top-k 20 initially. Freeze settings after the pilot. Start vLLM memory allocation around 0.65–0.70 and measure actual peak use before enlarging simulation batches. These are configuration hypotheses, not a tested compatibility matrix. [Model card](https://huggingface.co/Qwen/Qwen3-8B), [vLLM configuration](https://docs.vllm.ai/en/latest/configuration/engine_args/)
+Use pinned Qwen3-8B BF16 weights, tokenizer and a compatible vLLM release in a project-local isolated environment. Start with **two concurrent requests**, 4,096 total prompt-plus-output tokens, 192 runtime output tokens and 1,024 mutation output tokens. Runtime prompts must fit 3,904 tokens and mutation prompts 3,072. Start memory utilization at **0.70** only if actual free VRAM supports it; this is a fraction of total device memory, not currently free memory. Retain non-thinking mode, temperature 0.7, top-p 0.8 and top-k 20 as pilot settings. Model/card sources and fallback order are in [local_gpu_execution_plan.md](local_gpu_execution_plan.md).
 
-Run physics and discrete event logic in small vectorized batches; increase batch size only when inference contention and private-state isolation remain correct. Use ordinary separate processes for the process harness. Do not assume Docker-in-Docker, Docker Compose, or publicly exposed UDP is available on RunPod. Keep credentials outside prompts, logs, and committed files. [Pod documentation](https://docs.runpod.io/pods/overview)
+Start physics on the CPU and run GPU-heavy stages sequentially. Increase serving concurrency to four or move small VMAS batches to the GPU only after measuring peak VRAM, queue latency and desktop contention. Separate logical agents share one model and retain private contexts. More agents do not require more GPU model copies. Keep the model server on loopback.
 
-Keep models, checkpoints, requests, genomes, metrics, and manifests on persistent storage and export essential artifacts. Network volumes persist independently of a Pod; ordinary volume-disk data do not survive Pod termination. [Storage documentation](https://docs.runpod.io/pods/storage/types)
+Inspect CPU/RAM, free disk and existing jobs; do not stop unrelated work. Keep environments, model cache and bulky evidence in ignored project directories on the local persistent filesystem, with a verified backup destination where available. Budget disk space from measured growth rather than assuming a network volume exists. No remote access, cloud provisioning or rental quote is needed.
 
 ## Numerical simulation specification
 
@@ -94,30 +94,31 @@ Start MAPPO development at two million joint environment transitions per seed, f
 
 Meter classical tuning, template-interpreter tuning, ledger/model-checking tests, zero-LLM interventions, plotting, and physics transfer separately. They are not free because their model-request count is zero. Provisionally reserve 40–140 GPU-hours within the overall envelope for non-generative training and other work, then replace this with measured estimates. CPU-side checks and Gazebo may be better run on suitable CPU resources while the GPU performs independent jobs.
 
-## GPU hours, cost, and concurrency
+## Local GPU time, energy, and scheduling
 
-At 650,000 mixed requests, a measured aggregate rate of 0.5–2 requests/second would imply **90–361 hours** for requests. A 1.5× planning allowance gives **135–542 hours**, before all non-generative work is known. Use an initial **250–700 total GPU-hour planning range**. Neither the request estimate nor this range is a guaranteed ceiling; the pilot must measure full-episode call distributions and the actual mutation/runtime mixture.
+The 507,936-request subtotal and 650,000-request envelope count scientific work; changing hardware does not automatically reduce them. The former **250–700 GPU-hour range** and 0.5–2 mixed requests/second were unmeasured assumptions for a different serving environment. Retain them only as sensitivity scenarios until a local pilot replaces them; they are not an RTX 5000 forecast or ceiling.
 
-If the mixture averages 1,500 input and 192 output tokens, it implies approximately 975 million input tokens and 124.8 million output tokens. Measure these averages; mutation contexts can be longer. Do not divide token-equivalent work by a throughput measured only for short runtime requests.
+At 650,000 requests, an illustrative measured rate of 0.5–2 requests/second would imply 90–361 request-serving hours, before overhead and non-generative work. If average input/output lengths are 1,500/192 tokens, the workload contains approximately 975 million input and 124.8 million output tokens. Measure the real runtime/mutation mix and full-episode request distributions instead of extrapolating from short requests alone.
 
-The public RunPod page checked for this plan displays L40S 48 GB at $1.09/hour. At that illustrative rate, 250–700 GPU-hours is approximately **$273–$763 before storage and other charges**. Use the actual selected Pod quote and an explicit execution spending limit before launching paid work. This document is not a purchase or a promise about availability. [RunPod pricing](https://www.runpod.io/pricing)
-
-Calculate required workers as
+For the one authorized GPU, estimate wall time as
 
 \[
-n_{\mathrm{GPU}}=\left\lceil\frac{H_{\mathrm{remaining}}}{\eta W_{\mathrm{remaining}}}\right\rceil,
+T_{\mathrm{wall}}=\frac{H_{\mathrm{remaining}}}{\eta},\qquad
+H_{\mathrm{remaining}}\leq\eta W_{\mathrm{available}}
 \]
 
-where H is remaining measured GPU-hour demand, W is available wall-hours, and eta is scheduling utilization. In a six-day window at eta = 0.85, 250 GPU-hours requires three workers and 700 requires six. One 48 GB GPU fits the model; start the pilot with one, then choose worker count from the measured schedule rather than promising that two will meet the deadline. More GPUs should execute independent jobs rather than an unnecessary distributed 8B model.
+where eta is the usable share of wall time after desktop use, other workloads and downtime. As an illustration only, 250–700 GPU-hours at eta = 0.85 would take approximately **12.3–34.3 days**. Recompute against the actual remaining deadline; parallel CPU jobs do not multiply GPU capacity. Reduce development scope prospectively or report incomplete evidence if the measured matrix will not fit. Do not silently remove seeds, tests, negative results or fidelity checks after seeing outcomes.
 
-Forecast the remaining matrix from measured row-specific averages and upper quantiles. The 96-call cap at eight bodies is three times the initial 32-call estimate, so worst-case request use can substantially exceed the forecast. Ring-fence confirmatory resources before expanding development. If resources cannot complete a frozen suite, report it as incomplete; never discard adverse outcomes to make the budget fit.
+Use allocated GPU-seconds and elapsed time as the primary compute-cost measures. There is no cloud rental price for these local runs. Optional legacy rental-price fields remain null/not applicable, not a claim of free electricity. If power telemetry and an electricity tariff are available, report measured energy and an explicitly calculated electricity estimate separately from normalized simulated robot energy. Do not invent a dollar estimate or treat request latency as GPU kernel-active time.
+
+Forecast each matrix row from measured averages and upper quantiles. The eight-body 96-call cap is three times the initial 32-call estimate, so request use can exceed the forecast. Preserve failed attempts and reserve confirmatory resources before expanding search. See the [local GPU plan](local_gpu_execution_plan.md) for memory recovery steps and sequential scheduling.
 
 ## Execution gates and stopping rules
 
 1. **Correctness:** unit and transition checks pass for evidence identity, causal contexts, credits, actuator ownership, delays, and the graph bound; deliberately faulty mutants are detected. No performance win is required.
 2. **Pilot:** benchmark 1,000 mixed requests and complete episodes at 8/16/24 bodies, including simultaneous inference bursts. Record peak VRAM, p50/p95 latency, calls/tokens, truncation, rejection, throughput, and storage growth.
 3. **Method feasibility:** inspect archive coverage, descriptor variance, invalid-genome rates, and learning curves. Adjust grammar or development effort before accessing test performance. Do not redefine success margins to match a promising pilot effect.
-4. **Freeze:** lock code/environment/model revisions, schemas, all datasets/seeds, method selection, margins, sample size, analysis code, figure selection rules, cost limits, and run matrix in a hashed protocol manifest. Record any unresolved model assumptions.
+4. **Freeze:** lock code/environment/model revisions, schemas, all datasets/seeds, method selection, margins, sample size, analysis code, figure selection rules, compute-time/storage limits, and run matrix in a hashed protocol manifest. Record any unresolved model assumptions.
 5. **Execution:** queue jobs with unique keys and append-only status/cost records. A worker writes a temporary result then an atomic completion marker. Resume only missing/incomplete infrastructure jobs; avoid duplicate billing and double-counting.
 6. **Analysis:** run the frozen analysis after the required matrix is complete. Invalid model plans, deadlock, timeout from policy, and budget exhaustion remain failures. Infrastructure loss has a separately registered retry rule and retained original logs.
 7. **Paper:** regenerate figures/tables from frozen outputs, perform independent-engine discrepancy review, and match every abstract claim to a completed test. Missing evidence narrows claims.

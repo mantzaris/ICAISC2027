@@ -56,7 +56,7 @@ Select the illustrated recovery episode by the paired effect nearest the median 
 
 **Purpose:** help a practitioner decide when the system is worth using and reveal dependencies on simulator or runtime assumptions.
 
-- **Panel A, performance versus cost:** Plot valid completion against measured runtime GPU-seconds or rental cost per episode, with uncertainty and method labels. Keep development-search cost in a separate inset or clearly separate axis. Include failed episodes in aggregate cost. Only mark a Pareto frontier among the measured configurations; do not infer an untested optimum.
+- **Panel A, performance versus cost:** Plot valid completion against measured runtime GPU-seconds per episode (optionally measured electrical energy with its own units), with uncertainty and method labels. Keep development-search cost in a separate inset or clearly separate axis. Include failed episodes in aggregate cost. Only mark a Pareto frontier among the measured configurations; do not infer an untested optimum.
 - **Panel B, scaling:** Show 8-, 16-, and 24-body completion and p95 decision latency. Separate per-body-scaled resources from fixed-total resources. Label the fixed-total condition's eight initial agents and B = 16 so additional inactive bodies are not mistaken for additional initial reasoning capacity.
 - **Panel C, fidelity transfer:** Show paired VMAS/Gazebo outcomes for the same frozen scenarios and protocols, together with a compact travel-time/contact-opportunity discrepancy summary. Include process-harness and measured-wall-clock results in an adjacent inset or caption-level summary. Report rank reversals visibly.
 

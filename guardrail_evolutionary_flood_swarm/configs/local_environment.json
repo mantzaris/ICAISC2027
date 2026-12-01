@@ -13,5 +13,15 @@
     "matplotlib": null
   },
   "core_runtime_dependencies": "Python standard library only",
-  "gpu_environment": "not inspected; SSH blocked"
+  "gpu_environment": "Hardware verified at host level on 2026-12-01; CUDA/model environment not installed or validated by this migration",
+  "source_environment_recorded_date": "2026-11-30",
+  "gpu_inspection": {
+    "date": "2026-12-01",
+    "method": "host-level nvidia-smi",
+    "sandbox_query": "driver communication failed; host query succeeded",
+    "research_gpu": "NVIDIA RTX 5000 Ada Generation",
+    "memory_total_mib": 32760,
+    "driver_version": "590.48.01",
+    "other_gpu": "Quadro T2000 4096 MiB; exclude from research"
+  }
 }

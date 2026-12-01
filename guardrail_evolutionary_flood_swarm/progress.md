@@ -2,9 +2,9 @@
 
 ## Current state
 
-**Research incomplete. GPU access blocked. Protocol remains DRAFT.** Session date: November 30, 2026 (America/New_York).
+**Research incomplete. Local GPU hardware verified; model environment/pilot pending. Protocol remains DRAFT.** Updated December 1, 2026 (America/New_York).
 
-Implementation exists, development episodes ran, and an incomplete manuscript compiles. No live Qwen request, actual Pod pilot, protocol freeze, confirmatory comparison, MAPPO training, or VMAS/Gazebo validation has run. Do not treat this handoff as a completed GPR-ME study.
+Implementation exists, development episodes ran, and an incomplete manuscript compiles. No live Qwen request, actual GPU pilot, protocol freeze, confirmatory comparison, MAPPO training, or VMAS/Gazebo validation has run. Do not treat this handoff as a completed GPR-ME study.
 
 Repository: `/home/meow/Documents/repos/ICAISC2027`, branch `main`. No branches/worktrees created, no reset, no push, no submission. Initial HEAD `3c505ec`; only this project was untracked. Sibling projects and unrelated changes were preserved. Required plans and README were read; no applicable AGENTS.md was found in repository/ancestors.
 
@@ -51,7 +51,7 @@ Source changes receive a new batch key. Correctness/programming failures are not
 
 ## Raw evidence and job locations
 
-No remote project path exists yet. **Do not invent a persistent Pod path before inspecting its storage.** Local ignored evidence is retained:
+Use the local project filesystem; no remote project path is needed. Local ignored evidence is retained:
 
 - Batch ID `856474dda47d619a`: `guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/`.
 - Episode directories: `n{8,16,24}-{healthy,mixed}-seed{0,1}-attempt0`, each containing source hashes, metrics, journal, compressed events/network/trajectories/completions, and runner output.
@@ -59,28 +59,32 @@ No remote project path exists yet. **Do not invent a persistent Pod path before 
 - Paper build/render intermediates: `guardrail_evolutionary_flood_swarm/work/paper/`.
 - Compact tracked evidence: `data/manifests/{theory_checks,reference_checks,reference_evidence_audit,validation_status,pilot_status}.json`.
 
-All source, selected figures/PDF, compact summaries and provenance stay in this project. Raw logs are ignored, preserved, and should be copied to verified persistent storage when access is restored. No background local or remote jobs remain at handoff. Initial smoke tests exposed syntax/timing/provenance bugs; these were corrected before the recorded batch. The scientific implementation audit records resolved and remaining issues.
+All source, selected figures/PDF, compact summaries and provenance stay in this project. Raw logs are ignored, preserved, and need a verified backup where available; do not assume ignored files are backed up by Git. No background local or remote jobs remain at handoff. Initial smoke tests exposed syntax/timing/provenance bugs; these were corrected before the recorded batch. The scientific implementation audit records resolved and remaining issues.
 
-## Pod access blocker and usage
+## Local GPU migration and usage
 
-The authorized Pod is user-reported **RTX 6000 Ada**. Actual GPU/VRAM, CPU/RAM, workloads, disk, persistent storage type, installations, price and model availability remain unverified. Direct SSH was attempted with BatchMode and StrictHostKeyChecking=yes, including outside the network sandbox:
+On December 1, 2026 the user replaced remote execution with their local **NVIDIA RTX 5000 Ada Generation 32 GB**. Host-level `nvidia-smi` verified **32,760 MiB**, driver **590.48.01**, and 11 MiB used at inspection. A **Quadro T2000 4,096 MiB** was also visible; do not use it for this study. Device indexes can change: discover the RTX 5000 UUID before setting `CUDA_VISIBLE_DEVICES` for each model/training process.
 
-1. `/home/meow/.ssh/id_ed25519` does not exist here.
-2. `[195.26.233.15]:32147` has no trusted host key in this machine's known_hosts.
+The initial sandboxed GPU query failed to communicate with the driver; the permitted host-level query succeeded. This is not evidence of a broken driver or permission to reinstall drivers/reboot. Model execution, CUDA/PyTorch compatibility, available RAM/disk and full serving throughput remain unverified. No training or inference was launched during the migration.
 
-An asynchronous question requested the correct existing identity path and independently verified host-key fingerprint or trusted alias. **Never request/copy/display the private key, substitute an unrelated key, or disable host verification.** No SSH trust state was changed. Once access is restored, this read-only inspector is implemented (syntax checked; remote execution still blocked):
+Run the read-only local inspector from the repository root:
 
 ```bash
-bash guardrail_evolutionary_flood_swarm/scripts/inspect_pod.sh
+bash guardrail_evolutionary_flood_swarm/scripts/inspect_local_gpu.sh
 ```
 
-It accepts `GPRME_SSH_IDENTITY` for the verified existing identity path. Inspect active workloads and mount/control-plane storage type before creating a dedicated project directory. A mount named `/workspace` alone does not prove lifetime beyond Pod termination. No unrelated jobs may be stopped. Existing Pod setup/pilot/research use is authorized; **no additional paid resources and no Pod termination** are authorized.
+The previous SSH blocker is obsolete. No credentials or remote access are required. Follow [local_gpu_execution_plan.md](local_gpu_execution_plan.md): one model, two initial concurrent requests, 4,096-token total context, CPU physics first, and sequential memory-heavy GPU stages. Cloud services are outside the current execution scope.
 
-Measured local batch elapsed time: **156.523 s**, sum of episode runtime measurements **149.785 s**. Project GPU jobs launched: **0**; project model requests: **0**. Actual whole-Pod rental charges are **unknown, not zero**; the existing Pod may incur charges independently. No current rental quote or revised GPU-hours estimate exists. Historical L40S $1.09/h is not applicable. The provisional 507,936-request subtotal, 650,000 envelope and 250–700 GPU-hours remain unmeasured planning values. `pilot_status.json` records missing evidence rather than a fabricated forecast.
+The earlier CPU batch elapsed time remains **156.523 s**, with **149.785 s** summed episode runtime; those measurements and provenance are unchanged. Project GPU model jobs and requests remain **zero**. The 507,936-request subtotal and 650,000 envelope are unchanged workload estimates. The old 250–700 GPU-hour range is not an RTX 5000 measurement. Local rental pricing is not applicable; electricity/energy are unmeasured. Historical missing-evidence manifests remain dated records, not a completed pilot.
+
+The manuscript source hardware paragraph has been updated. The retained `draft.pdf` and its original build/visual-review hashes describe the earlier source revision; `manuscript/build_audit.json` explicitly marks that PDF stale. Rebuild and visually inspect before using the PDF. Historical implementation and reference-run hashes remain intact.
+
+
+Migration validation: all **74 existing automated tests passed**; source syntax, workload arithmetic, shell syntax and document links passed. The twelve retained reference episodes were re-audited with unchanged evidence values/hashes; the historical manifest was preserved. No model weights were downloaded and no GPU experiment was started.
 
 ## Remaining work, in gate order
 
-1. Restore trusted SSH access; inspect existing Pod, storage and workloads; pin actual environment/model/tokenizer revisions. Do not provision anything new.
+1. Inspect the local RTX 5000, host resources and workloads; select its UUID and pin the actual environment/model/tokenizer revisions. Preserve unrelated jobs and desktop GPU headroom.
 2. Complete the prototype contract: executable genome scheduling/retrieval/message rules, faithful dynamics/navigation, full energy/resource-request accounting, reflection/commitment behavior, durable streaming of raw evidence through abrupt process loss. Current CLI preserves caught failures; generic JobStore and episode runner are not fully integrated.
 3. Execute a real generative episode and the 1,000-request mixed serving pilot with concurrent physics plus 8/16/24-body episodes/burst conditions. Actual live transport exists but is untested; no calibrated replay latency mode is claimed. Benchmark actual RTX hardware and record row-specific costs before any concurrency revision.
 4. Integrate full-state recovery probes and LLM mutations with archive search; tune conventional/fixed-LLM and implement/train MAPPO on disjoint development data. Implement VMAS/Gazebo/process adapters, independent event-based USGS manifest, fidelity checks and theory larger-layout suite.

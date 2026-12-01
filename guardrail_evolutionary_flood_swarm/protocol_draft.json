@@ -7,7 +7,8 @@
     "method": "methodological_plan.md",
     "compute": "simulation_compute_plan.md",
     "paper": "paper_figures_submission_plan.md",
-    "handoff": "NEXT_SESSION.md"
+    "handoff": "NEXT_SESSION.md",
+    "serving": "local_gpu_execution_plan.md"
   },
   "precedence": "After a disjoint pilot, freeze a separate hashed protocol. Detailed method/compute plans supersede older rough counts.",
   "simulation": {
@@ -119,7 +120,7 @@
     "temperature": 0.7,
     "top_p": 0.8,
     "top_k": 20,
-    "initial_concurrent_requests": 8,
+    "initial_concurrent_requests": 2,
     "private_contexts_required": true,
     "context_tokens_meaning": "Total prompt plus generated output",
     "max_runtime_prompt_tokens": 3904,
@@ -436,36 +437,37 @@
     "additional_diagnostics": "Meter conventional and deterministic replacement runs; zero LLM calls does not mean zero compute"
   },
   "compute": {
-    "initial_gpu": "NVIDIA RTX 6000 Ada (user reported; inspection pending)",
+    "execution_location": "local_workstation",
+    "initial_gpu": "NVIDIA RTX 5000 Ada Generation",
     "initial_gpu_count": 1,
-    "gpu_hours_estimate": [
+    "advertised_vram_gb": 32,
+    "observed_vram_mib": 32760,
+    "driver_version_observed": "590.48.01",
+    "hardware_verified": true,
+    "hardware_verified_date": "2026-12-01",
+    "hardware_verification": "Host-level nvidia-smi; sandbox query failed but host query succeeded",
+    "gpu_selection": "Discover RTX 5000 UUID at launch; expose only that UUID; exclude Quadro T2000",
+    "legacy_gpu_hours_sensitivity_range": [
       250,
       700
     ],
-    "mixed_requests_per_second_assumption": [
+    "measured_gpu_hours_forecast": null,
+    "mixed_requests_per_second_unmeasured_sensitivity": [
       0.5,
       2.0
     ],
-    "illustrative_l40s_usd_hour": 1.09,
-    "illustrative_rental_usd": [
-      272.5,
-      763.0
-    ],
-    "spend_authorized": true,
-    "actual_quote": null,
-    "approved_spend_limit": null,
-    "concurrency_rule": "ceil(remaining_gpu_hours/(scheduling_utilization*remaining_wall_hours))",
-    "six_day_workers_at_85percent_utilization": [
-      3,
-      6
-    ],
-    "worker_selection": "Use only existing Pod; benchmark actual mixture before concurrency decisions",
-    "hardware_verified": false,
-    "existing_pod_use_authorized": true,
+    "initial_serving_concurrency": 2,
+    "initial_gpu_memory_utilization": 0.7,
+    "initial_simulation_device": "cpu",
+    "worker_selection": "One local GPU, sequential GPU-heavy stages; pilot before increasing request concurrency",
+    "wall_time_rule": "remaining_gpu_hours / measured_available_fraction",
+    "local_gpu_use_authorized": true,
     "additional_paid_resources_authorized": false,
-    "pod_termination_authorized": false,
-    "historical_l40s_quote_not_applicable": true,
-    "authorization_scope": "Existing user-provided Pod only; no resource provisioning or Pod termination"
+    "remote_inference_authorized": false,
+    "rental_price_applicable": false,
+    "electricity_usd_per_kwh": null,
+    "energy_measured_kwh": null,
+    "authorization_scope": "Local RTX 5000 Ada only; preserve other workloads; no cloud provisioning or remote execution"
   },
   "figures": {
     "default_count": 4,
@@ -489,8 +491,9 @@
   ],
   "sources": {
     "conference": "https://icaisc.eu/",
-    "runpod_pricing": "https://www.runpod.io/pricing",
     "vmas": "https://arxiv.org/abs/2207.03530",
-    "temporal_networks": "https://arxiv.org/abs/1108.1780"
-  }
+    "temporal_networks": "https://arxiv.org/abs/1108.1780",
+    "gpu": "https://www.nvidia.com/en-us/products/workstations/rtx-5000/"
+  },
+  "updated_date": "2026-12-01"
 }

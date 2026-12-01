@@ -69,7 +69,7 @@ def summarize_pilot(records, episodes, telemetry, *, workload_rows=(), quoted_us
     """
     reasons = []
     if quoted_usd_per_hour is not None and (not math.isfinite(quoted_usd_per_hour) or quoted_usd_per_hour < 0):
-        raise ValueError('selected Pod price must be nonnegative, or unknown (None)')
+        raise ValueError('optional compute price must be nonnegative, or not applicable (None)')
     ids = [r['request_id'] for r in records]
     if len(ids) != len(set(ids)):
         raise ValueError('duplicate request record would double-count cost')
@@ -175,13 +175,14 @@ def summarize_pilot(records, episodes, telemetry, *, workload_rows=(), quoted_us
             'gpu_name': telemetry.get('gpu_name'), 'peak_vram_bytes': peak_vram,
             'simulator_steps_per_second': telemetry['simulator_steps'] / measured_wall if telemetry.get('simulator_steps') is not None and measured_wall else None,
             'episodes': episode_summaries, 'allocated_gpu_seconds': gpu_seconds,
+            # Legacy schema key retained for old manifests; local runs pass None.
             'selected_pod_usd_per_hour': quoted_usd_per_hour,
             'allocated_gpu_usd': gpu_seconds / 3600 * quoted_usd_per_hour if gpu_seconds is not None and quoted_usd_per_hour is not None else None,
             'workload_projection': projection}
 
 
 def allocate_batch_cost(attempts, batch_gpu_seconds, quoted_usd_per_hour=None):
-    """Allocate measured rental duration to all attempts by declared work weights.
+    """Allocate measured batch GPU duration to all attempts by declared work weights.
 
     Includes policy and infrastructure failures. Weights must be measured and
     supplied by the runner (e.g. request token work); the allocation rule is
@@ -190,7 +191,7 @@ def allocate_batch_cost(attempts, batch_gpu_seconds, quoted_usd_per_hour=None):
     if not attempts or batch_gpu_seconds < 0 or not math.isfinite(batch_gpu_seconds):
         raise ValueError('nonempty attempts and finite batch usage required')
     if quoted_usd_per_hour is not None and (not math.isfinite(quoted_usd_per_hour) or quoted_usd_per_hour < 0):
-        raise ValueError('invalid rental price')
+        raise ValueError('invalid optional compute price')
     if len({a['attempt_id'] for a in attempts}) != len(attempts):
         raise ValueError('duplicate cost attempt')
     weights = [a['allocation_weight'] for a in attempts]

@@ -41,12 +41,12 @@ class VLLMBackend:
     generative = True
     delay = 0.
     def __init__(self, endpoint, model, model_revision, tokenizer_path, tokenizer_revision,
-                 genome=None, concurrency=8, seed=0):
+                 genome=None, concurrency=2, seed=0):
         if not model_revision or not tokenizer_revision:
             raise ValueError('pin model and tokenizer revisions before live requests')
         parsed=urlparse(endpoint)
         if parsed.hostname not in ('localhost','127.0.0.1','::1'):
-            raise ValueError('use a local Pod endpoint or an SSH tunnel; no public unauthenticated endpoint')
+            raise ValueError('use a loopback local model endpoint; no public unauthenticated endpoint')
         from transformers import AutoTokenizer
         self.tokenizer=AutoTokenizer.from_pretrained(tokenizer_path,revision=tokenizer_revision,local_files_only=True)
         self.genome=compile_genome(genome or DEFAULT_GENOME, lambda s:len(self.tokenizer.encode(s)))

@@ -28,7 +28,7 @@ class ModelMutation:
     """Callable matching Search.run(propose=...).
 
     tokenizer is the installed, pinned tokenizer used by serving. cost_allocator
-    receives a retained request record and must return allocated GPU rental
+    receives a retained request record and must return allocated GPU execution
     seconds plus an allocation_basis string. Queue-inclusive wall latency is
     recorded separately and is never relabeled as GPU-active time. Installation
     revision attestation remains a freeze prerequisite outside this adapter.
@@ -36,7 +36,7 @@ class ModelMutation:
     def __init__(self, endpoint, model, model_revision, tokenizer, tokenizer_revision,
                  cost_allocator, *, run_id, seed=0, installation_manifest_sha256=None):
         if urlparse(endpoint).hostname not in ('localhost', '127.0.0.1', '::1'):
-            raise ValueError('use a local Pod endpoint or SSH tunnel')
+            raise ValueError('use a loopback local model endpoint')
         if not all((model, model_revision, tokenizer_revision, run_id)):
             raise ValueError('model/tokenizer revision and run identity required')
         self.endpoint, self.model = endpoint.rstrip('/'), model

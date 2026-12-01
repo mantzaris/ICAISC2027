@@ -1,6 +1,6 @@
 {
   "status": "unvalidated_draft",
-  "hardware": "RTX 6000 Ada (user-reported)",
+  "hardware": "NVIDIA RTX 5000 Ada Generation 32 GB",
   "model": "Qwen/Qwen3-8B",
   "model_revision": null,
   "tokenizer_revision": null,
@@ -10,12 +10,17 @@
   "context_tokens": 4096,
   "runtime_output_tokens": 192,
   "mutation_output_tokens": 1024,
-  "concurrency": 8,
-  "gpu_memory_utilization": 0.65,
+  "concurrency": 2,
+  "gpu_memory_utilization": 0.7,
   "bind_address": "127.0.0.1",
   "port": 8000,
   "persistent_storage_verified": false,
-  "persistent_project_path": null,
-  "actual_hourly_usd": null,
-  "compatibility_verified": false
+  "persistent_project_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm",
+  "compatibility_verified": false,
+  "hardware_verified": true,
+  "observed_vram_mib": 32760,
+  "execution_location": "local_workstation",
+  "initial_simulation_device": "cpu",
+  "device_selection": "Resolve RTX 5000 UUID at launch, expose via CUDA_VISIBLE_DEVICES; exclude Quadro T2000",
+  "rental_price_applicable": false
 }

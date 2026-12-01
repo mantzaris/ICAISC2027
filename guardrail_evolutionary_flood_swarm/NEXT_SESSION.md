@@ -1,8 +1,8 @@
 # Start here for research execution
 
-> Execution update (November 30, 2026): the user authorized the existing **RTX 6000 Ada** Pod only. Historical L40S choices, alternative GPU recommendations, quoted prices and multi-worker calculations below are superseded planning history, not current hardware or provisioning instructions. Hardware, persistent storage, installed software and the actual rate remain unverified until SSH access is restored. Do not create additional paid resources or terminate the Pod. See `progress.md` for current execution status.
+> Hardware update (December 1, 2026): use the locally connected **NVIDIA RTX 5000 Ada Generation 32 GB** only. Host-level `nvidia-smi` verified 32,760 MiB and driver 590.48.01. A separate 4 GB Quadro T2000 is present: select the RTX 5000 by its current UUID, not by an assumed CUDA index. Model compatibility and throughput remain unmeasured. See [local execution plan](local_gpu_execution_plan.md) and [progress](progress.md).
 
-This project now has a tested CPU-reference implementation, research infrastructure, development episode evidence and an incomplete LNCS manuscript. Read **progress.md first**: this original planning handoff is retained as design context. No actual GPU/model pilot, confirmatory results or measured generative gains exist yet. No RunPod jobs have been launched.
+This project now has a tested CPU-reference implementation, research infrastructure, development episode evidence and an incomplete LNCS manuscript. Read **progress.md first**: this original planning handoff is retained as design context. No actual GPU/model pilot, confirmatory results or measured generative gains exist yet. No GPU model jobs have been launched; the local GPU identity is now verified.
 
 ## Read in this order
 
@@ -18,10 +18,10 @@ The new methodological and simulation protocols take precedence over the earlier
 
 - Inspect repository status and applicable instructions. Preserve the existing sibling research projects and all user changes. Work inside this research directory; do not reuse sibling test results to tune the new study.
 - Recheck the current date and official ICAISC deadline. Do not assume the original twenty-two-day window still exists.
-- Establish execution authorization, available RunPod access, actual selected rate, and spending limit when research execution is requested. The planning cost range is not a purchase authorization. Never put credentials into genomes, model prompts, source files, or logs.
+- Use the existing local RTX 5000 Ada 32 GB. Inspect with `scripts/inspect_local_gpu.sh`, select its UUID, and check free VRAM/host memory/disk without disturbing other workloads. Read [local_gpu_execution_plan.md](local_gpu_execution_plan.md). No SSH or cloud provisioning is part of this workflow.
 - Implement the minimal causal simulator, trusted ledger, and one complete generative episode before a large search. Add tests for information leakage, source identity, asynchronous time, duplicate starts, and resource ownership.
 - Implement conventional and fixed-protocol LLM baselines early. A fair comparison is a required deliverable, not something to add after optimizing FULL.
-- Run the 1,000-request pilot and complete representative episodes. Measure calls, latency, memory, simulator throughput, and costs before deciding GPU count or search size.
+- Run the 1,000-request pilot and complete representative episodes. Measure calls, latency, memory, simulator throughput, and costs before revising serving concurrency or search size; the GPU count remains one.
 - Implement GPR-ME, ordinary generative MAP-Elites, scalar evolution, and MAPPO; use disjoint development banks. Verify the two theoretical propositions' implementation assumptions and the temporal-graph bound.
 - Freeze protocol, analysis, split manifests, comparator selection, figure-selection rules, and run matrix before viewing confirmatory outcomes.
 - Execute required suites with immutable job keys and resume-safe records. Complete analysis and produce figures/tables from actual logs. Prepare the manuscript according to supported findings.
@@ -40,7 +40,7 @@ Create a small persistent `progress.md` recording current phase, completed gates
 - Primary targets remain H1 +0.05, H2 +0.02, H3 +0.03, G1 -0.02, and zero executed structural violations, subject to registered uncertainty.
 - Theory consists of the conditional conserved-credit result and a deadline-aware evidence bound. The bound is common across methods only with common fixed mobility.
 - Include five independent searched-policy seeds and separate stress, composition, healthy, and external suites; do not count agents or timesteps as independent trials.
-- The detailed subtotal is 507,936 estimated model requests, with a provisional 650,000-request envelope and 250–700 GPU-hours. Four fixed training episodes per candidate and the matched eight-body scaling reference are included. Replace estimates with the pilot, not undocumented optimistic assumptions.
+- The detailed subtotal is 507,936 estimated model requests, with a provisional 650,000-request envelope; the legacy 250–700 GPU-hour range is not measured on this local GPU. Four fixed training episodes per candidate and the matched eight-body scaling reference are included. Replace estimates with the pilot, not undocumented optimistic assumptions.
 - Deliver four rich figures and two compact tables by default, with explicit negative findings and fidelity limits.
 
 ## Completion test

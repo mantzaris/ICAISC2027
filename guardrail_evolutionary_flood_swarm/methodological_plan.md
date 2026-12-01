@@ -38,7 +38,7 @@ The genome is a restricted typed object. Initial limits are four role definition
 
 Allowed primitives include move to a reachable waypoint, sample, inspect locally available evidence, request corroboration, transmit a typed message, propose a role, request a descendant, retire, and wait. Plans contain current preconditions, expiry, resource requests, evidence references where applicable, and a fallback. A deterministic compiler checks typed fields, size, bounded step counts, and allowed operations. It cannot prove arbitrary natural-language instructions safe or terminating; the executor independently enforces all limits.
 
-The shared model server shares weights only. Logical agents have separate requests and stores. Primary runs emulate local inference availability with a latency distribution calibrated on RunPod; a separate cloud-gateway mode denies inference when the required route is unavailable. Model hardware sharing does not demonstrate on-board 8B inference or physical disconnected deployment.
+The shared model server shares weights only. Logical agents have separate requests and stores. Primary runs emulate local inference availability with a latency distribution calibrated on the local RTX 5000 Ada; a separate simulated gateway-dependent mode denies inference when the required route is unavailable. Model hardware sharing does not demonstrate on-board 8B inference or physical disconnected deployment.
 
 ### Algorithm 1 Asynchronous local execution
 
@@ -182,7 +182,7 @@ Estimate variance and power on a disjoint pilot. The 60-block design is a planni
 
 Report weighted completion and raw on-time valid tasks per 100, unrecovered-run fraction, censored time to recovery, p95 latency among valid completed reports, evidence age, radio KiB per valid report, modeled energy, measured runtime GPU-seconds/cost, and generation/guardrail failures. Display completion beside conditional latency so nonresponses are visible. When there are no valid reports, latency and bytes-per-valid-report are undefined, not zero; retain those episodes in completion and total-cost statistics. Register recovery as restoration of a service-rate threshold for a fixed interval; otherwise report time to next valid report, which is less ambiguous. Never omit non-recovering runs. Label energy as normalized model units unless independently calibrated.
 
-Allocate batch-level GPU rental cost across all attempted episodes, including failures, and publish total batch cost and allocation rule. Incremental cost per extra valid task is interpretable only when extra valid tasks are positive; otherwise report that the method is dominated or that the ratio is undefined. Keep development-search cost separate from deployment inference cost.
+Allocate measured batch-level GPU time across all attempted episodes, including failures, and publish total time and the allocation rule. Local rental cost is not applicable; report electricity cost only with measured energy and a stated tariff, separately from simulated robot energy. Incremental cost per extra valid task is interpretable only when extra valid tasks are positive; otherwise report that the method is dominated or that the ratio is undefined. Keep development-search cost separate from deployment inference cost.
 
 ## Implementation artifacts and correctness gates
 

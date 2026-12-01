@@ -1,7 +1,7 @@
 {
   "date_local": "2026-11-30",
   "timezone": "America/New_York",
-  "status": "incomplete_research_draft",
+  "status": "historical_visual_review_pdf_stale_after_source_update",
   "pages": 12,
   "visual_review": "All 12 pages rendered at 90 dpi and inspected; no clipping or overlaps; fonts embedded; no overfull boxes or undefined references.",
   "template_origin": "Verbatim copy of pre-existing repository sibling metacognitive_collection/paper/template/llncs.cls, version 2.25; original unchanged.",
@@ -17,5 +17,8 @@
     "Required confirmatory and diagnostic matrix",
     "Measured figures 2-4 and practical results table",
     "Final author details, anonymity audit, portal/template recheck"
-  ]
+  ],
+  "current_pdf_matches_current_source": false,
+  "source_update_date": "2026-12-01",
+  "source_update_note": "Local RTX 5000 hardware paragraph changed; original hashes/review below are preserved. Rebuild and render-review before using current source as a PDF."
 }

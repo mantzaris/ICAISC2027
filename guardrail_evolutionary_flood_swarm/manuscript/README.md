@@ -1,5 +1,7 @@
 # Manuscript draft
 
+**December 1 update:** the source now specifies local RTX 5000 Ada 32 GB execution. The retained PDF and historical visual-review hashes predate this edit. Rebuild and inspect the pages before using that PDF; the old audit is not a review of the changed source.
+
 This is a compiling 12-page LNCS research draft, not a completed paper or submission package. It has one conceptual multi-panel figure, native equations and algorithms, two conditional propositions, a planned-methods table, and an evidence-status table. Three measured figure bundles and practical service/cost entries remain unavailable because pilot/freeze/confirmatory/fidelity work is unfinished.
 
 Run from `/home/meow/Documents/repos/ICAISC2027`:
