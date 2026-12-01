@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "launched_immutable_development_descriptor_pilot",
+  "recorded_utc": "2026-12-01T14:16:19.850374+00:00",
+  "session_id": 59066,
+  "run_directory": "work/descriptor_pilot_v1/20261201T141000Z",
+  "launch_log": "work/descriptor-pilot-v1-launch.log",
+  "prospective_commit": "107c66a50d6f842d838fd63c50fec03f1dd7b9b0",
+  "declaration": {
+    "path": "data/manifests/descriptor_pilot_v1/execution.json",
+    "sha256": "e482b8c05174b105a4dbb0f99dd9f9d47267ec955a7a8dcf6f05c5fd0fb76e38"
+  },
+  "captured_configuration": {
+    "path": "work/descriptor_pilot_v1/20261201T141000Z/configuration.json",
+    "sha256": "f5c9f486ce0e3d2d17735dc1c3c9689713597da4060757e8f64bc354dfa91023"
+  },
+  "configuration_semantically_identical": true,
+  "source_manifest": {
+    "path": "work/descriptor_pilot_v1/20261201T141000Z/source_manifest.json",
+    "sha256": "8543b3a6429acc1d3dcaaae7fa685733ac4631d730c7d6511bc6e3d76c791feb"
+  },
+  "source_files_verified": 52,
+  "runtime_module_count": 51,
+  "runtime_modules_identical_to_398_test_capture": true,
+  "installation_verification": {
+    "path": "work/descriptor_pilot_v1/20261201T141000Z/installation_verification.json",
+    "sha256": "b0858f815867e9e0d270fdd376747156f734b5af9a4851939fe67a656bc3b375"
+  },
+  "fresh_storage_admission": {
+    "path": "work/descriptor_pilot_v1/20261201T141000Z/verification_receipts/storage-3ddfe8f09fa14cd3a07ff2272ce73291.json",
+    "sha256": "d7ddae921b29a584898a99b2e0c35663e5c96909cd9966d278d5e973147de976"
+  },
+  "prelaunch_independent_review": {
+    "path": "data/manifests/descriptor_pilot_v1/independent_prelaunch_review.json",
+    "sha256": "2a877964d8bd1d5dac3feb2c3ba048b9835d9605d00605cbce8669f265b3876e"
+  },
+  "automatic_retry": false,
+  "completion_or_descriptor_outcome_claimed": false,
+  "limits": "Active job receipt. No runtime performance, empirical bin feasibility or study completion is inferred. Active logs/costs are not sealed by this receipt."
+}

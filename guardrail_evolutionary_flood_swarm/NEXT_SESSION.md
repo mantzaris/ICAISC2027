@@ -1,3 +1,9 @@
+# Active descriptor continuation — 2026-12-01T14:15:17.350419+00:00
+
+Read the newest `progress.md` and `work/active_continuation_checkpoint.json`. Descriptor session59066 is running from `work/descriptor_pilot_v1/20261201T141000Z`; MAPPO session12968 continues CPU-only. **Do not duplicate either run or launch fixed-LLM tuning concurrently.** Descriptor requires all19 proposals before edge construction; no outcome stopping and no automatic retries. Its exact post-completion commands are in `docs/descriptor_pilot_v1.md`. Fixed tuning now has a separate allocated config but requires descriptor closure/audit and a fresh32GiB disk gate. The manuscript is reviewed at15pages/92file hashes, evidence through closed timing/v5 only. Original study scope remains; all confirmatory hypotheses remain unevaluated.
+
+---
+
 # Latest continuation — 2026-12-01T13:49:28.657529+00:00
 
 Read the newest `progress.md` checkpoint and `work/active_continuation_checkpoint.json`. Timing panel and mutation v5 are closed; do not rerun either. Timing equivalence was not demonstrated, so subsequent policy experiments use measured wall-clock. V5 passes both diversity gates; its19eligible proposals/13distinct genomes await a declared complete descriptor pilot with duplicates retained. No bins/search results exist. Full MAPPO session12968 continues CPU-only. Fixed-LLM144episode tuning is prepared, unlaunched and awaiting explicit reserve allocation. Check live status before starting any GPU client. Current paper update needs final review. All confirmatory results remain unaccessed.
