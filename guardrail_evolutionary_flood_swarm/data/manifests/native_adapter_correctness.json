@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "native_adapter_correctness_checks_passed",
+  "test_count": 6,
+  "test_log": "work/fidelity/native_adapter_tests.log",
+  "test_log_sha256": "452cacb2bcb9dd6f70919232da4cc7bf983de702477be82a13160991918816bd",
+  "source_sha256": {
+    "src/gprme/fidelity_vmas.py": "e501c7da5d3157b2870b77d17c8b91a5b0795651bd7f90127105aefd97637226",
+    "src/gprme/fidelity_gazebo.py": "349d77cc6ff4f0869e12ec9791699bed06dd6ef8e9cdb9dd359fea027c132aea",
+    "scripts/gazebo_world_worker.py": "18088753199578e127658031b95584176d60c3a88274fa0b6f140361de6915df",
+    "tests/test_fidelity_vmas.py": "d1712cf9e2cb3e5071aa4d0580d8351340fa5187055833bd71bf0b64ea568f11",
+    "tests/test_fidelity_gazebo.py": "d77fad40120f6b23837e322b1202f973abe466367dc8a7d79a828f4d7dacd01f"
+  },
+  "scope": [
+    "Actual native VMAS and Gazebo motion with reference integration patched to raise.",
+    "VMAS exact numeric snapshot continuation, shared obstacle route, and stopped failed host.",
+    "Gazebo refuses unsupported hidden-state snapshots and host-failure worlds."
+  ],
+  "fidelity_gate_passed": false,
+  "limits": [
+    "Passing adapter correctness does not override original primitive discrepancies or finite calibration failures.",
+    "Native physical integration and simultaneous control differ from CPU sequential integration/projection."
+  ]
+}

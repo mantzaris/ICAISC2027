@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "prospective_full_episode_development_characterization",
+  "purpose": "Unchanged classical high-level policy and common navigation/controller in actual independent native engines; preserve failed primitive fidelity gates.",
+  "seeds": [
+    4200,
+    4201
+  ],
+  "bodies": 8,
+  "condition": "healthy",
+  "horizon": 180,
+  "engines": [
+    "reference",
+    "vmas",
+    "gazebo"
+  ],
+  "vmas": {
+    "substeps": 1,
+    "collision_force": 100
+  },
+  "gazebo": {
+    "native_dt": 0.01,
+    "wheel_radius": 0.1,
+    "track_width": 0.44
+  },
+  "genome": "configs/pilot_genome.json",
+  "policy": "untuned ClassicalController unchanged in every engine",
+  "rule": "All requested episodes and discrepancies retained; no ranking/fidelity pass inferred from this two-seed development characterization. No heldout data loaded; fixed primitive tolerances remain unmet.",
+  "heldout_events": false,
+  "model_calls": 0,
+  "revision": 2,
+  "declared_utc": "2026-12-01T10:37:56.379756+00:00",
+  "controller_stop_tolerance_m_per_s": 0.001,
+  "reason": "Shared1e-12m/s turn guard blocks Gazebo residual velocities around1e-8m/s; prospective common0.001m/s tolerance, no native velocity zeroing or high-level policy changes.",
+  "prior_report_sha256": {
+    "reference": "f9697ff78f4962cdc041fcb1ad79b807662ee67d19a8ab162b2bbf69bf0cca18",
+    "vmas": "b32e5848d75e30384264c42c115e70ad25f12dc3674e869a5b05564868f71293",
+    "gazebo": "75685715f69e6ab4548312247e73ea3614aebc7e99ed0d4768c36eeb606b1dc1"
+  },
+  "audit_improvement": "Persist every0.1s native/reference physical state with fsync so all derived motion/contact metrics can be recomputed."
+}

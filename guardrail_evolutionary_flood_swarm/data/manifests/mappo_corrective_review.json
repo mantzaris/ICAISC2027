@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "independent_corrective_static_review",
+  "reviewed_utc": "2026-12-01T10:35:34.645755+00:00",
+  "source_sha256": {
+    "src/gprme/mappo.py": "57af830a377198e1467d45ff1d145ca059c8c4f6da9374f85ba7b593274060d3",
+    "scripts/train_mappo.py": "874bb902ccd0222e63825e13383c111730e4e1a11a9a81dde757668ead19c7e8",
+    "tests/test_mappo.py": "998f4a49b3f5ff3e61dd3493f0c8e2f8c77423ee15d916a6ca5fd8757ee8b390"
+  },
+  "findings_addressed": [
+    "MAPPO-R1: timestamped reward increments are discounted at their actual within-interval arrival time; collector reconciles reward at the decision boundary.",
+    "MAPPO-R2: the final actor decision receives remaining team reward through episode end, with zero terminal bootstrap and no fabricated post-death actions."
+  ],
+  "actor_boundary": "No new deployment access to central critic, evaluator truth, unreceived tasks, or pooled actor contexts identified.",
+  "tests_reviewed": [
+    "Analytic semi-Markov GAE example",
+    "1-second versus50-second reward regression",
+    "Final decision receives future team reward without further actor action",
+    "Timestamped reward sum must match actual completion"
+  ],
+  "test_execution_in_this_review": false,
+  "remaining_limitations": [
+    "This review establishes correction of two inspected algorithmic defects, not baseline learning adequacy.",
+    "Optional input hardening remains for nonfinite terminal time/reward and row value/time inputs; collector provides finite generated values.",
+    "The original14400-transition training pilot remains affected historical evidence and must not be merged with corrected training."
+  ]
+}

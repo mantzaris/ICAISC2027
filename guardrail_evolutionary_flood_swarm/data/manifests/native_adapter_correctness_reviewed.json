@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "native_adapter_and_snapshot_review_checks_passed",
+  "test_count": 24,
+  "test_log": "work/fidelity/native_snapshot_reviewed_final_tests.log",
+  "test_log_sha256": "29670963e8189659a1d28bb3558f2ec1d4666eef9a843991b6840bfe548c9f62",
+  "source_sha256": {
+    "src/gprme/fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+    "src/gprme/fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+    "scripts/gazebo_world_worker.py": "18088753199578e127658031b95584176d60c3a88274fa0b6f140361de6915df",
+    "tests/test_fidelity_vmas.py": "03a8b7b78443a48e1dd39e2b176b0af0a37023b5ad6f28ca1b79720eb061991c",
+    "tests/test_fidelity_gazebo.py": "25ac78259fe1716ed31afa4d4a1756aa6523122b6a8406811acc6d5bde6f1586",
+    "src/gprme/snapshot.py": "a3e7034928a96423fd3b3b552c03f43a7d6b5eb77f1b498b28d1a19bedb8a13f",
+    "tests/test_snapshot_probes.py": "385508f85177408c900662a26f268870bb2573a8f024b08bf896f60990d60483"
+  },
+  "scope": [
+    "Actual native VMAS and Gazebo motion with reference integration patched to raise.",
+    "VMAS exact numeric snapshot continuation, shared obstacle route, and stopped failed host.",
+    "Gazebo refuses unsupported hidden-state snapshots and host-failure worlds.",
+    "VMAS exact numeric snapshot continuation from actual overlapping-contact state.",
+    "All installed VMAS Python source hashes plus native version/parameters pinned by backend identity.",
+    "Snapshot envelope rejects missing or altered native backend identity before restoration.",
+    "Gazebo rejects nonfinite/nonpositive/nonintegral native timesteps before process startup.",
+    "Contact fixture proves native force-induced separation and nonzero velocity under exactlyzero actions before exact snapshot continuation; it does not require residual overlap after a native impulse."
+  ],
+  "fidelity_gate_passed": false,
+  "limits": [
+    "Passing adapter correctness does not override original primitive discrepancies or finite calibration failures.",
+    "Native physical integration and simultaneous control differ from CPU sequential integration/projection.",
+    "Input/source-attestation hardening followed full episodes and does not alter their archived registered0.1s dynamics; no performance rerun was needed for these non-behavioral checks."
+  ],
+  "prior_correctness_manifest_sha256": "73b643b6b56cda1f99cf6122b49a116099edad3ef8c37187355322000185d1aa",
+  "preserved_test_fixture_failure": {
+    "path": "work/fidelity/native_adapter_tests_contact_fixture1.log",
+    "sha256": "327e3c2300f7574b6dd156c891c56acf9424ba84d5851e78f1b91682d0f8a3ff",
+    "reason": "Initial0.45m-separated pair resolved overlap in first native step; corrected fixture0.3m separation retains actual contact through snapshot boundary. No engine or tolerance changed."
+  },
+  "native_adapter_tests": 8,
+  "snapshot_probe_tests": 16,
+  "snapshot_test_log": "work/fidelity/native_snapshot_reviewed_final_tests.log",
+  "snapshot_test_log_sha256": "29670963e8189659a1d28bb3558f2ec1d4666eef9a843991b6840bfe548c9f62",
+  "prior_adapter_source_archive": "work/fidelity/adapter_source_before_review_hardening",
+  "independent_source_review": "dynamics agent: no CPU pose copying; retain energy chord and unsupported Gazebo capabilities; add external native snapshot contract and dt validation",
+  "previous_reviewed_manifest_sha256": "0601ba3dcefab813c159508c76e2ba0b6f5a7ccd732b914e73bc8aa1f006bed4",
+  "previous_reviewed_source_archive": "work/fidelity/adapter_source_before_force_assertion",
+  "full_suite_stale_import_note": "Earlier241-test suite began about05:41:30 and retained old contact-fixture code imported before05:41:53 correction. Full-suite failure log05:42:59 remains in work/integration-ready-suite.log. Current24 focused checks pass; parent reruns full suite independently."
+}

@@ -1,0 +1,17 @@
+{
+  "schema":1,
+  "status":"prospective_full_episode_development_characterization",
+  "purpose":"Unchanged classical high-level policy and common navigation/controller in actual independent native engines; preserve failed primitive fidelity gates.",
+  "seeds":[4200,4201],
+  "bodies":8,
+  "condition":"healthy",
+  "horizon":180,
+  "engines":["reference","vmas","gazebo"],
+  "vmas":{"substeps":1,"collision_force":100},
+  "gazebo":{"native_dt":0.01,"wheel_radius":0.1,"track_width":0.44},
+  "genome":"configs/pilot_genome.json",
+  "policy":"untuned ClassicalController unchanged in every engine",
+  "rule":"All requested episodes and discrepancies retained; no ranking/fidelity pass inferred from this two-seed development characterization. No heldout data loaded; fixed primitive tolerances remain unmet.",
+  "heldout_events":false,
+  "model_calls":0
+}

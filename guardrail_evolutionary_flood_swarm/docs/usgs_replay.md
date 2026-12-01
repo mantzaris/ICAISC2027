@@ -21,3 +21,9 @@ PYTHONPATH=src .venv/bin/python scripts/run_usgs_development.py
 ```
 
 The acquisition script verifies and reuses retained URL/hash-matching responses. Development execution writes a new source-keyed directory and refuses to overwrite it. `usgs_data_audit.json` verifies the actual basin/event split and raw/normalized hashes without evaluating reserved events.
+
+## Executed development integration
+
+The two predetermined development streams were replayed through the actual common engine and unchanged classical actor, using an immutable e86e29a core plus the verified replay adapter. Florence produced 15/16 valid tasks and 71 observations with USGS provenance; Ida produced 12/16 and 42. Neither episode encountered unavailable samples. The batch took 19.125 seconds, used no model calls or GPU, and had no source drift. Exact source and event-stream hashes are retained in `data/manifests/usgs_development_replay.json`.
+
+These two successful data-path exercises do not remove missingness bias from the reserved bank, establish independent sensing, or compare controller performance. No reserved event was loaded. Initial pre-import source-copy failures are retained in `work/usgs/`; they executed no episodes and contributed no outcomes.

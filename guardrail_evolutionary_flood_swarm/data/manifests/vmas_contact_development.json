@@ -1,0 +1,1576 @@
+{
+  "schema": 1,
+  "status": "development_calibration_executed",
+  "confirmatory": false,
+  "model_calls": 0,
+  "gpu_work": false,
+  "contract_sha256": "96d54426d860618fff320e18e686a0ad2c1a40a52c2c13ee537b841f427f0149",
+  "runner_sha256": "18b9001ad1eb9f8e22b783bfad80157cce3512955b6f224e58e2d964edb56673",
+  "wall_seconds": 3.3095469899999443,
+  "rows": [
+    {
+      "substeps": 1,
+      "collision_force": 100,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.4999988079071045,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 1.1920928955078125e-06,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-straight_5s.json",
+          "trace_sha256": "4f6be2814929e5c869b6f9a00611151a6c79761ad2c9649471e21497836e6ab4"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 1.0000001192092896,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 1.1920928955078125e-07,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-in_place_turn_2s.json",
+          "trace_sha256": "ffeaa96bfc20ac631fa6f30a9c832a356bece43456a3a14fe2c70ad1506feea7"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9092976450920105,
+              1.416146993637085
+            ],
+            "heading": 1.9999991655349731,
+            "velocity": [
+              -0.19662252068519592,
+              0.45966023206710815
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 2.689190219228392e-07,
+          "heading_error_rad": 8.344650268554688e-07,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-curved_drive_4s.json",
+          "trace_sha256": "e94571d1e05fd73e12fddc7fc1f25a4f42551be3738f4baf69f62591170c04e6"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.999999761581421,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 2.384185791015625e-07,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "64294ffa1e8082bc08471ff63991e84e4cdd380241b8a2548d946b40e1958d7d"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              1.0000001192092896,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 1.1920928955078125e-07,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "119c6f1ec446b948c1aaa3a0a7377df215394f2cc56c0a16ccf56813c2e13d17"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7933331727981567,
+              -5.2744987044661684e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.066394805908203e-07,
+              -2.1855667498016373e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.04333317279815674,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-wall_contact_6s.json",
+          "trace_sha256": "999c66aeaa7b4d67d32df76657d1663f7610c43758da01630dbbf75b12a534a4"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.2018343210220337,
+              4.292427911423147e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.46357885003089905,
+              6.223373929969966e-06
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.09861370921134338,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force100-two_body_contact_5s.json",
+          "trace_sha256": "00b88f23d231799c94c99222463fab4470f203da9030c2738241862121af6443"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 1,
+      "collision_force": 200,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.4999988079071045,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 1.1920928955078125e-06,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-straight_5s.json",
+          "trace_sha256": "4f6be2814929e5c869b6f9a00611151a6c79761ad2c9649471e21497836e6ab4"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 1.0000001192092896,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 1.1920928955078125e-07,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-in_place_turn_2s.json",
+          "trace_sha256": "ffeaa96bfc20ac631fa6f30a9c832a356bece43456a3a14fe2c70ad1506feea7"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9092976450920105,
+              1.416146993637085
+            ],
+            "heading": 1.9999991655349731,
+            "velocity": [
+              -0.19662252068519592,
+              0.45966023206710815
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 2.689190219228392e-07,
+          "heading_error_rad": 8.344650268554688e-07,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-curved_drive_4s.json",
+          "trace_sha256": "e94571d1e05fd73e12fddc7fc1f25a4f42551be3738f4baf69f62591170c04e6"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.999999761581421,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 2.384185791015625e-07,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "64294ffa1e8082bc08471ff63991e84e4cdd380241b8a2548d946b40e1958d7d"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              1.0000001192092896,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 1.1920928955078125e-07,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "119c6f1ec446b948c1aaa3a0a7377df215394f2cc56c0a16ccf56813c2e13d17"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7866350412368774,
+              -5.3037815916923137e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.36606040596961975,
+              -5.854683848838249e-09
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.036664485931396484,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-wall_contact_6s.json",
+          "trace_sha256": "8fa5794cddc99123d7ae20978f4df8eea4380342520f64a00d973e422dc5351d"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.27650687098503113,
+              2.4629993276903406e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              -7.275957614183426e-12
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.09722706675528864,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force200-two_body_contact_5s.json",
+          "trace_sha256": "991ef93030e9addfc3dbb8bac5d4deeb890734fcf9c82f40d34497042f066183"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 1,
+      "collision_force": 400,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.4999988079071045,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 1.1920928955078125e-06,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-straight_5s.json",
+          "trace_sha256": "4f6be2814929e5c869b6f9a00611151a6c79761ad2c9649471e21497836e6ab4"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 1.0000001192092896,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 1.1920928955078125e-07,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-in_place_turn_2s.json",
+          "trace_sha256": "ffeaa96bfc20ac631fa6f30a9c832a356bece43456a3a14fe2c70ad1506feea7"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9092976450920105,
+              1.416146993637085
+            ],
+            "heading": 1.9999991655349731,
+            "velocity": [
+              -0.19662252068519592,
+              0.45966023206710815
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 2.689190219228392e-07,
+          "heading_error_rad": 8.344650268554688e-07,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-curved_drive_4s.json",
+          "trace_sha256": "e94571d1e05fd73e12fddc7fc1f25a4f42551be3738f4baf69f62591170c04e6"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.999999761581421,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 2.384185791015625e-07,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "64294ffa1e8082bc08471ff63991e84e4cdd380241b8a2548d946b40e1958d7d"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              1.0000001192092896,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 1.1920928955078125e-07,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "119c6f1ec446b948c1aaa3a0a7377df215394f2cc56c0a16ccf56813c2e13d17"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.6465280055999756,
+              -5.916210454870452e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -1.457402229309082,
+              -8.556079222898916e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.04226827621459961,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-wall_contact_6s.json",
+          "trace_sha256": "3d8011004ae6e97b8e43292671b0e46490fd1a396cb907d604753e9bab52e439"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.525658369064331,
+              2.023298293352127e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -3.2218093872070312,
+              0.00013150488666724414
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.09445375204085688,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps1-force400-two_body_contact_5s.json",
+          "trace_sha256": "85a064fa00c243c3c96ca963b15f2c8ca46c722ec4f22d36e0d0b1fea85c1adf"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 2,
+      "collision_force": 100,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.4875006675720215,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.012499332427978516,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-straight_5s.json",
+          "trace_sha256": "7a1381589bb34917774d8a0a4b2b7a38832009ab9555be9beacf30be0cea8908"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9874996542930603,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 0.012500345706939697,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-in_place_turn_2s.json",
+          "trace_sha256": "6b5c8748b6eb8de1b2b3882608bfb4a836714445a53406e0a141c8cd6184d359"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9316881895065308,
+              1.3937431573867798
+            ],
+            "heading": 1.9874987602233887,
+            "velocity": [
+              -0.19086137413978577,
+              0.4620822072029114
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 0.03167445490218524,
+          "heading_error_rad": 0.012501239776611328,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-curved_drive_4s.json",
+          "trace_sha256": "b2379a5b43d5f44d7ad4e2d562bf41c269855b24fab453cc53c2bcd048ce835f"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.9996867179870605,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.012500002048909664,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.0003132820129394531,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "ee1999127eec8f00177e0412108f05696e54e216f21dd22050588f8eec30ddd4"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9874996542930603,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.012500345706939697,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "42a094f89bb6ad8153ab9afc7fd2ce25aa922a03c77929f3e208c9c4e959341f"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7933331727981567,
+              -5.2198586786289525e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              4.980480525773601e-07,
+              -2.1855667498016373e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.04759085178375244,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-wall_contact_6s.json",
+          "trace_sha256": "1ade3721915a37deacac67044a56c69d9a7272a8ac7811d454bcda470d607d7a"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.22499999403953552,
+              4.030594936921261e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -8.244696658721296e-08,
+              7.740067667327821e-05
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.06249961256980324,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force100-two_body_contact_5s.json",
+          "trace_sha256": "0d2b1fc7e33c8d5e345e34d01869ae3c1f169207c78cebdb05e60d8ad05a79d0"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 2,
+      "collision_force": 200,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.4875006675720215,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.012499332427978516,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-straight_5s.json",
+          "trace_sha256": "7a1381589bb34917774d8a0a4b2b7a38832009ab9555be9beacf30be0cea8908"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9874996542930603,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 0.012500345706939697,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-in_place_turn_2s.json",
+          "trace_sha256": "6b5c8748b6eb8de1b2b3882608bfb4a836714445a53406e0a141c8cd6184d359"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9316881895065308,
+              1.3937431573867798
+            ],
+            "heading": 1.9874987602233887,
+            "velocity": [
+              -0.19086137413978577,
+              0.4620822072029114
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 0.03167445490218524,
+          "heading_error_rad": 0.012501239776611328,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-curved_drive_4s.json",
+          "trace_sha256": "b2379a5b43d5f44d7ad4e2d562bf41c269855b24fab453cc53c2bcd048ce835f"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.9996867179870605,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.012500002048909664,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.0003132820129394531,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "ee1999127eec8f00177e0412108f05696e54e216f21dd22050588f8eec30ddd4"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9874996542930603,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.012500345706939697,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "42a094f89bb6ad8153ab9afc7fd2ce25aa922a03c77929f3e208c9c4e959341f"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7683331966400146,
+              -5.3291387303033844e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.327231065166416e-07,
+              -2.185567282708689e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.0279160737991333,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-wall_contact_6s.json",
+          "trace_sha256": "f63e17e6329d7b0bbf0103710fe5cb9c30c15ae520f608ea457c23e8c03198cd"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.22680969536304474,
+              2.951094211312011e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.4287797212600708,
+              8.037877705646679e-06
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.050000011920923126,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force200-two_body_contact_5s.json",
+          "trace_sha256": "4a17f89903441f4e0d2f0759d1c71ac42bfeec1bdfc61ba9cbb33541a3c605e1"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 2,
+      "collision_force": 400,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.4875006675720215,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.012499332427978516,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-straight_5s.json",
+          "trace_sha256": "7a1381589bb34917774d8a0a4b2b7a38832009ab9555be9beacf30be0cea8908"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9874996542930603,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 0.012500345706939697,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-in_place_turn_2s.json",
+          "trace_sha256": "6b5c8748b6eb8de1b2b3882608bfb4a836714445a53406e0a141c8cd6184d359"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9316881895065308,
+              1.3937431573867798
+            ],
+            "heading": 1.9874987602233887,
+            "velocity": [
+              -0.19086137413978577,
+              0.4620822072029114
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 0.03167445490218524,
+          "heading_error_rad": 0.012501239776611328,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-curved_drive_4s.json",
+          "trace_sha256": "b2379a5b43d5f44d7ad4e2d562bf41c269855b24fab453cc53c2bcd048ce835f"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.9996867179870605,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.012500002048909664,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.0003132820129394531,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "ee1999127eec8f00177e0412108f05696e54e216f21dd22050588f8eec30ddd4"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9874996542930603,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.012500345706939697,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "42a094f89bb6ad8153ab9afc7fd2ce25aa922a03c77929f3e208c9c4e959341f"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7650318145751953,
+              -5.3435741165230866e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.37128233909606934,
+              -5.6264291004026745e-09
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.01833319664001465,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-wall_contact_6s.json",
+          "trace_sha256": "4b996a5c61143616455c58044b1f3fe4b1cd7d7b62e44dc678c7880ecaa8cff6"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.22736111283302307,
+              2.272624260513112e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000001192092896,
+              -7.275957614183426e-12
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.049400150774394136,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps2-force400-two_body_contact_5s.json",
+          "trace_sha256": "90b82d41d693b0f5d8cf2458c44d1eaa1fdd0e0e2267a6facbe7cf3c362218c7"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 4,
+      "collision_force": 100,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.481255054473877,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.018744945526123047,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-straight_5s.json",
+          "trace_sha256": "e35dda0ce116079a1fd8651bbde0dc8af49585a9caaa9aa8505ba434844e9f3f"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9812493920326233,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 0.01875060796737671,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-in_place_turn_2s.json",
+          "trace_sha256": "af2d74c3878017ee9d60559f903fa747f50b94f1f8d78be5b42755f76dcbef9d"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.942721962928772,
+              1.3824141025543213
+            ],
+            "heading": 1.9812531471252441,
+            "velocity": [
+              -0.18797153234481812,
+              0.46326518058776855
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 0.0474878611472154,
+          "heading_error_rad": 0.01874685287475586,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-curved_drive_4s.json",
+          "trace_sha256": "2508d57bd218cc045d29051bfad6f8559753a8ea4630b4eee14237afbc43f6e4"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.9995325803756714,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.012499995529651642,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.0004674196243286133,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "0bef6edbc2f5ace93daad2761769812c71b0c192b6e8b709955e7a496531255c"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9812493920326233,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.01875060796737671,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "90650c944f72ffb825f4ab8dc3c1d2ced3d51d01af7f519947c5f85fb1ce6290"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7933331727981567,
+              -5.192561403077889e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.22458265095338e-07,
+              -2.1855667498016373e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.04806351661682129,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-wall_contact_6s.json",
+          "trace_sha256": "4f3ee93ac424b44729600cba6f35173fd0c64394b9bb692772cf3ffa1c74366d"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.22499999403953552,
+              3.8841855712234974e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -8.413883278990397e-08,
+              7.653437933186069e-05
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.06470569968222667,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force100-two_body_contact_5s.json",
+          "trace_sha256": "d05e19a616b10d28085e152baa530a1308ad4995606cb120c7f85d31a15d7e6b"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 4,
+      "collision_force": 200,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.481255054473877,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.018744945526123047,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-straight_5s.json",
+          "trace_sha256": "e35dda0ce116079a1fd8651bbde0dc8af49585a9caaa9aa8505ba434844e9f3f"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9812493920326233,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 0.01875060796737671,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-in_place_turn_2s.json",
+          "trace_sha256": "af2d74c3878017ee9d60559f903fa747f50b94f1f8d78be5b42755f76dcbef9d"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.942721962928772,
+              1.3824141025543213
+            ],
+            "heading": 1.9812531471252441,
+            "velocity": [
+              -0.18797153234481812,
+              0.46326518058776855
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 0.0474878611472154,
+          "heading_error_rad": 0.01874685287475586,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-curved_drive_4s.json",
+          "trace_sha256": "2508d57bd218cc045d29051bfad6f8559753a8ea4630b4eee14237afbc43f6e4"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.9995325803756714,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.012499995529651642,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.0004674196243286133,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "0bef6edbc2f5ace93daad2761769812c71b0c192b6e8b709955e7a496531255c"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9812493920326233,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.01875060796737671,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "90650c944f72ffb825f4ab8dc3c1d2ced3d51d01af7f519947c5f85fb1ce6290"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.7683333158493042,
+              -5.301837902038642e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -1.912179868668318e-06,
+              -2.1855774079426737e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.024756312370300293,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-wall_contact_6s.json",
+          "trace_sha256": "3cf165aebc8e1965436c3900171f19ee38e97d4076426b7c163f53acef44fc4d"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.2375001460313797,
+              2.939200021501165e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              1.5291559975594282e-05,
+              5.523311119759455e-05
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.04765585064887451,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force200-two_body_contact_5s.json",
+          "trace_sha256": "951955b968ea86fe75872a37c70e04bff103e6892efc860fdb2744e618807abe"
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "substeps": 4,
+      "collision_force": 400,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              2.481255054473877,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.018744945526123047,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-straight_5s.json",
+          "trace_sha256": "e35dda0ce116079a1fd8651bbde0dc8af49585a9caaa9aa8505ba434844e9f3f"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 20,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9812493920326233,
+            "velocity": [
+              0.0,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 0.01875060796737671,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-in_place_turn_2s.json",
+          "trace_sha256": "af2d74c3878017ee9d60559f903fa747f50b94f1f8d78be5b42755f76dcbef9d"
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.942721962928772,
+              1.3824141025543213
+            ],
+            "heading": 1.9812531471252441,
+            "velocity": [
+              -0.18797153234481812,
+              0.46326518058776855
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "endpoint_error_m": 0.0474878611472154,
+          "heading_error_rad": 0.01874685287475586,
+          "passed": false,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-curved_drive_4s.json",
+          "trace_sha256": "2508d57bd218cc045d29051bfad6f8559753a8ea4630b4eee14237afbc43f6e4"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.9995325803756714,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.012499995529651642,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.0004674196243286133,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-bounded_acceleration_braking_6s.json",
+          "trace_sha256": "0bef6edbc2f5ace93daad2761769812c71b0c192b6e8b709955e7a496531255c"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 40,
+          "endpoint": {
+            "position": [
+              0.9812493920326233,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5000000596046448,
+              0.0
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "endpoint_error_m": 0.01875060796737671,
+          "heading_error_rad": 0.0,
+          "passed": true,
+          "maximum_pre_release_displacement_m": 0.0,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-decision_delay_2s_then_drive_2s.json",
+          "trace_sha256": "90650c944f72ffb825f4ab8dc3c1d2ced3d51d01af7f519947c5f85fb1ce6290"
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 60,
+          "endpoint": {
+            "position": [
+              1.755828857421875,
+              -5.356497467801091e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -0.0003357752866577357,
+              -2.187037040357609e-08
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.018768668174743652,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-wall_contact_6s.json",
+          "trace_sha256": "42e822302b677ef7eade8f59c4cf154477a76aa1a7d485ee8ed0d34f3b1ad302"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 50,
+          "endpoint": {
+            "position": [
+              -0.23744642734527588,
+              2.362141640332993e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.47694283723831177,
+              2.098702680086717e-06
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "maximum_contact_penetration_m": 0.03437533974646961,
+          "passed": true,
+          "trace_path": "work/fidelity/vmas-contact-96d54426d860/steps4-force400-two_body_contact_5s.json",
+          "trace_sha256": "bb9ca504735be83662dd3e96965c863efa2f47acdb5bd8deb457f1001c6302b3"
+        }
+      ],
+      "all_passed": false
+    }
+  ],
+  "selected": null,
+  "selection_rule": "First all-seven-case pass in ascending substeps then collision_force; no tolerance change; retain every trial. If none passes report failure.",
+  "limits": [
+    "Finite development-only calibration uses all seven original primitives and unchanged tolerances.",
+    "Selected contact parameters change the native numerical contact model; CPU exceptional projection is not imposed.",
+    "No heldout events, policy outcomes, full-episode transfer, or real-world outcomes used."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "native_adapter_correctness_checks_passed",
+  "test_count": 7,
+  "test_log": "work/fidelity/native_adapter_tests_final.log",
+  "test_log_sha256": "ec23aadf8d7f07ad38b49f5b6f064fab25252ce8749a0a2bbb786399c363457e",
+  "source_sha256": {
+    "src/gprme/fidelity_vmas.py": "e501c7da5d3157b2870b77d17c8b91a5b0795651bd7f90127105aefd97637226",
+    "src/gprme/fidelity_gazebo.py": "349d77cc6ff4f0869e12ec9791699bed06dd6ef8e9cdb9dd359fea027c132aea",
+    "scripts/gazebo_world_worker.py": "18088753199578e127658031b95584176d60c3a88274fa0b6f140361de6915df",
+    "tests/test_fidelity_vmas.py": "f2318db099a425bdd7239fe8f5fa2ba7b5689e197e142b94b590af272160dbff",
+    "tests/test_fidelity_gazebo.py": "d77fad40120f6b23837e322b1202f973abe466367dc8a7d79a828f4d7dacd01f"
+  },
+  "scope": [
+    "Actual native VMAS and Gazebo motion with reference integration patched to raise.",
+    "VMAS exact numeric snapshot continuation, shared obstacle route, and stopped failed host.",
+    "Gazebo refuses unsupported hidden-state snapshots and host-failure worlds.",
+    "VMAS exact numeric snapshot continuation from actual overlapping-contact state."
+  ],
+  "fidelity_gate_passed": false,
+  "limits": [
+    "Passing adapter correctness does not override original primitive discrepancies or finite calibration failures.",
+    "Native physical integration and simultaneous control differ from CPU sequential integration/projection."
+  ],
+  "prior_correctness_manifest_sha256": "c82303933e7a709d7e37987676bcbd9a97c654a2ab750066a42b70c90b9855a9",
+  "preserved_test_fixture_failure": {
+    "path": "work/fidelity/native_adapter_tests_contact_fixture1.log",
+    "sha256": "327e3c2300f7574b6dd156c891c56acf9424ba84d5851e78f1b91682d0f8a3ff",
+    "reason": "Initial0.45m-separated pair resolved overlap in first native step; corrected fixture0.3m separation retains actual contact through snapshot boundary. No engine or tolerance changed."
+  }
+}

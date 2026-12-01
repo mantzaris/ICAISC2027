@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "passed_independent_artifact_reconciliation",
+  "confirmatory": false,
+  "fidelity_gate_passed": false,
+  "manifest_sha256": {
+    "data/manifests/native_reference_development.json": "f9697ff78f4962cdc041fcb1ad79b807662ee67d19a8ab162b2bbf69bf0cca18",
+    "data/manifests/native_vmas_development.json": "b32e5848d75e30384264c42c115e70ad25f12dc3674e869a5b05564868f71293",
+    "data/manifests/native_gazebo_development.json": "75685715f69e6ab4548312247e73ea3614aebc7e99ed0d4768c36eeb606b1dc1"
+  },
+  "audit_script_sha256": "7467c6ef6236d07bf063933bda35eae0909f50afe597f98bf7af0b5058b40bbf",
+  "checks": 178,
+  "rows": [
+    {
+      "engine": "reference",
+      "seed": 4200,
+      "valid_tasks": 15,
+      "weighted_completion": 0.9642857142857143,
+      "p95_latency_s": 71.8,
+      "wall_seconds": 9.62768525499996,
+      "recorded_0.1s_trajectory_chord_sum_m": 67.96363827205425,
+      "raw_pose_scope": "1Hz persisted; runner-only0.1s summary cannot be independently rederived",
+      "derived": {}
+    },
+    {
+      "engine": "reference",
+      "seed": 4201,
+      "valid_tasks": 12,
+      "weighted_completion": 0.7142857142857143,
+      "p95_latency_s": 83.0,
+      "wall_seconds": 9.264741530998435,
+      "recorded_0.1s_trajectory_chord_sum_m": 98.61230204465876,
+      "raw_pose_scope": "1Hz persisted; runner-only0.1s summary cannot be independently rederived",
+      "derived": {}
+    },
+    {
+      "engine": "vmas",
+      "seed": 4200,
+      "valid_tasks": 15,
+      "weighted_completion": 0.9642857142857143,
+      "p95_latency_s": 71.8,
+      "wall_seconds": 25.507700865004153,
+      "recorded_0.1s_trajectory_chord_sum_m": 61.30868519365053,
+      "raw_pose_scope": "1Hz persisted; runner-only0.1s summary cannot be independently rederived",
+      "derived": {}
+    },
+    {
+      "engine": "vmas",
+      "seed": 4201,
+      "valid_tasks": 12,
+      "weighted_completion": 0.7142857142857143,
+      "p95_latency_s": 83.0,
+      "wall_seconds": 25.296840669005178,
+      "recorded_0.1s_trajectory_chord_sum_m": 98.21529636697127,
+      "raw_pose_scope": "1Hz persisted; runner-only0.1s summary cannot be independently rederived",
+      "derived": {}
+    },
+    {
+      "engine": "gazebo",
+      "seed": 4200,
+      "valid_tasks": 0,
+      "weighted_completion": 0.0,
+      "p95_latency_s": null,
+      "wall_seconds": 25.105391908997262,
+      "recorded_0.1s_trajectory_chord_sum_m": 2.7361010437428142e-08,
+      "raw_pose_scope": "1Hz persisted; runner-only0.1s summary cannot be independently rederived",
+      "derived": {}
+    },
+    {
+      "engine": "gazebo",
+      "seed": 4201,
+      "valid_tasks": 0,
+      "weighted_completion": 0.0,
+      "p95_latency_s": null,
+      "wall_seconds": 25.590184633001627,
+      "recorded_0.1s_trajectory_chord_sum_m": 1.516167681809071e-08,
+      "raw_pose_scope": "1Hz persisted; runner-only0.1s summary cannot be independently rederived",
+      "derived": {}
+    }
+  ],
+  "limits": [
+    "Reconciliation does not validate real hardware or hydrodynamics.",
+    "Two development seeds do not establish method ranking or independent flood generalization.",
+    "Original primitive tolerances and finite native contact calibration remain failed.",
+    "Native physical integration and contact differ from reference; source versions remain separate."
+  ]
+}

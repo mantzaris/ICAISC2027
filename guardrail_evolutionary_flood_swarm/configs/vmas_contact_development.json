@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "prospective_development_grid",
+  "written_utc": "2026-12-01T10:28:47.356463+00:00",
+  "prior_primitive_manifest_sha256": "cc00f6ee78f49bd52d7799b7251301a861427881c065db1982aeed4ea538c4cd",
+  "primitive_script_sha256": "32839323a2254da7b3b8eee5fb478b5397621f3dfa2b8cbaac639ee870368f8e",
+  "substeps": [
+    1,
+    2,
+    4
+  ],
+  "collision_force": [
+    100,
+    200,
+    400
+  ],
+  "cases": [
+    "straight_5s",
+    "in_place_turn_2s",
+    "curved_drive_4s",
+    "bounded_acceleration_braking_6s",
+    "decision_delay_2s_then_drive_2s",
+    "wall_contact_6s",
+    "two_body_contact_5s"
+  ],
+  "selection_rule": "First all-seven-case pass in ascending substeps then collision_force; no tolerance change; retain every trial. If none passes report failure.",
+  "tolerances": "Unchanged original endpoint0.02m heading0.02rad penetration0.05m pre-delay0.0001m.",
+  "reason": "Original native pair penetration exceeded fixed0.05m; evaluate finite disclosed integration/contact grid before any policy transfer."
+}
