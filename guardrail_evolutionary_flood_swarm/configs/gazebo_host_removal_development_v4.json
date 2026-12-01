@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "prospective_native_api_development_check_not_fidelity_gate",
+  "declared_utc": "2026-12-01T14:51:43.457479+00:00",
+  "purpose": "Verify native recursive removal while paused before next .1s physical interval; no pose or velocity injection.",
+  "cases": [
+    "moving_host_removal_with_live_survivor",
+    "single_last_host_removal",
+    "removal_before_first_native_step"
+  ],
+  "tolerances": {
+    "paused_dt_seconds": 0,
+    "paused_simulation_time_change_seconds": 0,
+    "tick_simulation_increment_seconds": 0.1,
+    "clock_absolute_tolerance": 1e-09,
+    "surviving_body_state_difference_vs_absent_host": 1e-09
+  },
+  "model_calls": 0,
+  "gpu_work": false,
+  "native_case_timeout_seconds": 45,
+  "source_sha256": {
+    "scripts/gazebo_world_worker_v4.py": "2d6f5261dedea5c69ac5f1255ad4d9276321819266bf10745a4c23c65b1d5534",
+    "src/gprme/fidelity_gazebo_v4.py": "b74d021bf7d1a7a5b9c7ed38fd53f8a41ab63feebfa2ad2132620cc8c1bf8734",
+    "src/gprme/fidelity_gazebo_v3.py": "87bf7d77e131a7f2734dfba0ee64278c520674c0557fd16c5f6872666413db5a",
+    "scripts/run_gazebo_primitives.py": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+    "scripts/check_gazebo_host_removal_v4.py": "e7bcaf71ad2ec6c2953de1531b6d5ae69cb565c7b55c6338ec5d4c266fb4ded2"
+  },
+  "limits": [
+    "This API-level correctness batch is not selected-policy performance or external fidelity validation.",
+    "All failures retained; no automatic retries.",
+    "Source changes require a new revision before further native checks."
+  ],
+  "case_specs": {
+    "moving_host_removal_with_live_survivor": {
+      "h0": [
+        5,
+        5,
+        0,
+        [
+          8,
+          5
+        ]
+      ],
+      "h1": [
+        6.5,
+        5,
+        1.5707963267948966,
+        [
+          6.5,
+          8
+        ]
+      ],
+      "remove_host": "h1",
+      "remove_tick": 6,
+      "ticks": 80,
+      "control": "same h0 with h1 absent from start",
+      "survivor_must_pass_failed_last_x_by_m": 0.5
+    },
+    "single_last_host_removal": {
+      "h0": [
+        5,
+        5,
+        0,
+        [
+          8,
+          5
+        ]
+      ],
+      "remove_host": "h0",
+      "remove_tick": 6,
+      "ticks": 15
+    },
+    "removal_before_first_native_step": {
+      "h0": [
+        5,
+        5,
+        0,
+        [
+          8,
+          5
+        ]
+      ],
+      "h1": [
+        6.5,
+        5,
+        0,
+        null
+      ],
+      "remove_host": "h1",
+      "remove_tick": 1,
+      "ticks": 20,
+      "control": "same h0 with h1 absent from start"
+    }
+  },
+  "native_dependencies": {
+    "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+    "user_commands_plugin_sha256": "be12ce89ac335f4d1142c8c72d1254ebb445ee5a597bc03d2ee7e1822128709e"
+  }
+}
