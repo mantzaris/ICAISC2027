@@ -1,0 +1,111 @@
+{
+  "aborted_harness_attempt": {
+    "cost_cpu_seconds": null,
+    "cost_status": "unknown; do not interpret as zero",
+    "interpretation": "Harness bootstrap/import failures retained. The corrected full run is a separate attempt, not an overwrite.",
+    "process_stop_receipt": {
+      "bytes": 1361,
+      "path": "work/integrated_regression/aborted_harness_process_receipt.json",
+      "sha256": "eaff3e39ce64ca1a3e54dfe4496f138580b4a54e4ea4f78a30b1d215dfb711db"
+    },
+    "production_fixes": [],
+    "reason": [
+      "Project root absent from sys.path, causing tests.test_timing import discovery error",
+      "Missing __main__ guard recursively reentered entire capture/test driver under multiprocessing spawn"
+    ],
+    "receipt": {
+      "bytes": 42290,
+      "path": "work/integrated_regression/aborted_harness_summary.json",
+      "sha256": "4aaf8d756d43786a8693a523c5e4f4ffb90f5b9bb97f28a3dea4e8ebfe75e0d4"
+    },
+    "retained_bundles": [
+      "work/integrated_regression/20261201T154425865821Z",
+      "work/integrated_regression/20261201T154733958497Z",
+      "work/integrated_regression/20261201T154754217442Z",
+      "work/integrated_regression/20261201T155135259079Z"
+    ]
+  },
+  "actual_model_calls": 0,
+  "actual_policy_performance_experiments": 0,
+  "all_retained_input_copy_hashes_verified": true,
+  "artifacts": {
+    "after.json": {
+      "bytes": 99703,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/after.json",
+      "sha256": "b97bba312a460e50639883098c9488a6ae3a67ac57d2048273c5fe21449af3b2"
+    },
+    "before.json": {
+      "bytes": 99703,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/before.json",
+      "sha256": "b97bba312a460e50639883098c9488a6ae3a67ac57d2048273c5fe21449af3b2"
+    },
+    "declaration.json": {
+      "bytes": 3924,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/declaration.json",
+      "sha256": "b50817ecbc94d932a36eabcb570f5310aa08605697a7d72cb95375f12f46e633"
+    },
+    "discovered.json": {
+      "bytes": 53663,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/discovered.json",
+      "sha256": "76642181b8f1e10e300a5121a6947c019767bcf62d2349ead736e6329e806280"
+    },
+    "raw.log": {
+      "bytes": 54735,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/raw.log",
+      "sha256": "301cddc3cab8f140f9fe193792fc9ad89cb8bb89555868968764fd4098fc0035"
+    },
+    "summary.json": {
+      "bytes": 1647,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/summary.json",
+      "sha256": "ac06f570ea1aa73dedb3cb04269bad1b0d546f49a81356332076a7dc807a8fe6"
+    },
+    "test_result.json": {
+      "bytes": 419,
+      "path": "work/integrated_regression/20261201T155532154084Z-v2/test_result.json",
+      "sha256": "cf81d44b5319b6513276e8a814e247db829ebad73a0c03ecaa46912705cc6141"
+    }
+  },
+  "auxiliary_reference_changes": {},
+  "core_changes": {},
+  "cpu_scope": "RUSAGE_CHILDREN as returned by OS; detached/unwaited descendant CPU not independently attested",
+  "cuda_available": false,
+  "duplicate_executions": 0,
+  "duplicate_ids": {},
+  "errors": [],
+  "evidence_class": "integrated_cpu_correctness_regression_not_policy_performance",
+  "expected_failures": [],
+  "failures": [],
+  "immutable_input_directory": "work/integrated_regression/20261201T155532154084Z-v2/immutable_inputs",
+  "import_only_spawn_check": {
+    "bytes": 86,
+    "path": "work/integrated_regression/harness_v2/import_check.log",
+    "sha256": "c44c613918f9d241574736e4cb76568ff715591bf06805f3cb2a38083fe32d5b"
+  },
+  "input_files": 505,
+  "input_files_by_role": {
+    "auxiliary_reference": 174,
+    "source_test_script_analysis_config": 331
+  },
+  "limits": "Correctness fixtures do not establish study performance, statistical qualification, or actual model quality. Existing descriptor/MAPPO workloads were neither stopped nor included in this regression cost.",
+  "network_scope": "sitecustomize guard inherited by Python subprocesses with PYTHONPATH; native child transports are CPU fixtures",
+  "python_fixture_loopback_connections": 21,
+  "python_network_blocked": [],
+  "returncode": 0,
+  "reviewed_harness_directory": "work/integrated_regression/20261201T155532154084Z-v2/harness",
+  "schema": "gprme.integrated_cpu_regression.v1",
+  "scope": "All unittest discovery tests in stable merged src/tests with referenced scripts, analysis Python and configs captured before and after.",
+  "skipped": [],
+  "source_test_script_analysis_config_unchanged": true,
+  "status": "passed",
+  "supervisor_wall_seconds": 218.2116392129974,
+  "test_executions": 522,
+  "test_runner_cpu_seconds": 123.519404797,
+  "test_wall_seconds": 215.33114048199786,
+  "tested_git_commit": "492083fa7931b9245820015c680533541e32fd9c",
+  "torch_interop_threads": 1,
+  "torch_threads": 1,
+  "unexpected_successes": [],
+  "unique_test_ids": 522,
+  "waited_child_cpu_system_seconds": 6.461239,
+  "waited_child_cpu_user_seconds": 130.310003
+}
