@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "status": "passed_frozen_native_adapter_artifact_reconciliation",
+  "manifest_sha256": "9d720034e231dbb357246e5e06a502bee866c7266a59044117c50bfe0f79d9e3",
+  "audit_script_sha256": "55ad628d70289022a55f2b449ccf8d339df4ed56c160e019d7a37bb0465629fb",
+  "checks": 560849,
+  "rows": [
+    {
+      "scope": "validation",
+      "engine": "reference",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": null,
+      "case": "bounded_straight_arrival",
+      "passed": true,
+      "goal_error_m": 0.009999999999999787
+    },
+    {
+      "scope": "validation",
+      "engine": "reference",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": null,
+      "case": "bounded_quarter_turn_arrival",
+      "passed": true,
+      "goal_error_m": 0.009999999999999787
+    },
+    {
+      "scope": "validation",
+      "engine": "reference",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": null,
+      "case": "bounded_obstacle_route",
+      "passed": true,
+      "goal_error_m": 0.010000000000000769
+    },
+    {
+      "scope": "validation",
+      "engine": "motor_bounded_vmas_v3",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": 0.25,
+      "case": "bounded_straight_arrival",
+      "passed": true,
+      "goal_error_m": 0.010107994079589844
+    },
+    {
+      "scope": "validation",
+      "engine": "motor_bounded_vmas_v3",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": 0.25,
+      "case": "bounded_quarter_turn_arrival",
+      "passed": true,
+      "goal_error_m": 0.010107994079589844
+    },
+    {
+      "scope": "validation",
+      "engine": "motor_bounded_vmas_v3",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": 0.2500000298023224,
+      "case": "bounded_obstacle_route",
+      "passed": true,
+      "goal_error_m": 0.010104074203066197
+    },
+    {
+      "scope": "validation",
+      "engine": "calibrated_gazebo_v3",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": 0.0,
+      "maximum_motor_acceleration": null,
+      "case": "bounded_straight_arrival",
+      "passed": true,
+      "goal_error_m": 0.010091569646923482
+    },
+    {
+      "scope": "validation",
+      "engine": "calibrated_gazebo_v3",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": 0.0,
+      "maximum_motor_acceleration": null,
+      "case": "bounded_quarter_turn_arrival",
+      "passed": true,
+      "goal_error_m": 0.010051808294332503
+    },
+    {
+      "scope": "validation",
+      "engine": "calibrated_gazebo_v3",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": 0.0,
+      "maximum_motor_acceleration": null,
+      "case": "bounded_obstacle_route",
+      "passed": true,
+      "goal_error_m": 0.009851384608581884
+    },
+    {
+      "scope": "episodes",
+      "engine": "reference",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": null,
+      "seed": 4202,
+      "valid_tasks": 11,
+      "weighted_completion": 0.6785714285714286,
+      "trajectory_chord_sum_m": 79.7647217458297
+    },
+    {
+      "scope": "episodes",
+      "engine": "reference",
+      "peak_endpoint_penetration_m": 0.0,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": null,
+      "seed": 4203,
+      "valid_tasks": 12,
+      "weighted_completion": 0.7857142857142857,
+      "trajectory_chord_sum_m": 76.28485275836711
+    },
+    {
+      "scope": "episodes",
+      "engine": "motor_bounded_vmas_v3",
+      "peak_endpoint_penetration_m": 0.0024961922739931697,
+      "recorded_peak_native_micro_pair_penetration_m": 0.002496182918548584,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": 0.2500000298023224,
+      "seed": 4202,
+      "valid_tasks": 12,
+      "weighted_completion": 0.7857142857142857,
+      "trajectory_chord_sum_m": 97.69280057438904
+    },
+    {
+      "scope": "episodes",
+      "engine": "motor_bounded_vmas_v3",
+      "peak_endpoint_penetration_m": 0.0042705605878636255,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0067844390869140625,
+      "recorded_peak_native_micro_obstacle_penetration_m": null,
+      "maximum_motor_acceleration": 0.2500000298023224,
+      "seed": 4203,
+      "valid_tasks": 14,
+      "weighted_completion": 0.9285714285714286,
+      "trajectory_chord_sum_m": 103.97715020295838
+    },
+    {
+      "scope": "episodes",
+      "engine": "calibrated_gazebo_v3",
+      "peak_endpoint_penetration_m": 0.0010593939612011383,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0010959334220318473,
+      "recorded_peak_native_micro_obstacle_penetration_m": 0.0,
+      "maximum_motor_acceleration": null,
+      "seed": 4202,
+      "valid_tasks": 12,
+      "weighted_completion": 0.7857142857142857,
+      "trajectory_chord_sum_m": 101.55814919467628
+    },
+    {
+      "scope": "episodes",
+      "engine": "calibrated_gazebo_v3",
+      "peak_endpoint_penetration_m": 0.0019153564773431442,
+      "recorded_peak_native_micro_pair_penetration_m": 0.0019949078614582283,
+      "recorded_peak_native_micro_obstacle_penetration_m": 0.0,
+      "maximum_motor_acceleration": null,
+      "seed": 4203,
+      "valid_tasks": 9,
+      "weighted_completion": 0.6785714285714286,
+      "trajectory_chord_sum_m": 75.26446024373796
+    }
+  ],
+  "full_fidelity_gate_passed": false,
+  "limits": [
+    "This recomputes recorded outcomes; it does not establish external physical validity or method ranking.",
+    "VMAS motor/contact microstep maxima are instrumented meters, not independently reconstructed force vectors in full episodes; primitive calibration vectors are retained separately.",
+    "Gazebo motor-force compliance remains unmeasured.",
+    "Onlyhealthy2seeds; host-fault/snapshot and real-data fidelity remain unresolved."
+  ]
+}

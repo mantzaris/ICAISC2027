@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "prospective_separate_development_validation_and_policy_transfer",
+  "declared_utc": "2026-12-01T12:28:27.382516+00:00",
+  "engines": [
+    "reference",
+    "motor_bounded_vmas_v3",
+    "calibrated_gazebo_v3"
+  ],
+  "validation_cases": [
+    {
+      "name": "bounded_straight_arrival",
+      "start": [
+        5.0,
+        5.0
+      ],
+      "heading": 0.0,
+      "target": [
+        7.0,
+        5.0
+      ],
+      "seconds": 12.0,
+      "obstacles": false
+    },
+    {
+      "name": "bounded_quarter_turn_arrival",
+      "start": [
+        5.0,
+        5.0
+      ],
+      "heading": 1.5707963267948966,
+      "target": [
+        7.0,
+        5.0
+      ],
+      "seconds": 14.0,
+      "obstacles": false
+    },
+    {
+      "name": "bounded_obstacle_route",
+      "start": [
+        16.0,
+        10.0
+      ],
+      "heading": 0.0,
+      "target": [
+        24.0,
+        10.0
+      ],
+      "seconds": 60.0,
+      "obstacles": true
+    }
+  ],
+  "validation_tolerances": {
+    "final_goal_distance_m": 0.02,
+    "pair_or_obstacle_penetration_m": 0.05,
+    "vmas_commanded_motor_acceleration_m_per_s2": 0.250001,
+    "yaw_command_rad_per_s": 1.0
+  },
+  "transfer_seeds": [
+    4202,
+    4203
+  ],
+  "bodies": 8,
+  "condition": "healthy",
+  "horizon": 180,
+  "genome": "configs/mappo_genome_v3.json",
+  "genome_sha256": "43618190839425c30b8a41d9fae27d1b5274db8a0a14f251463cfa939dd110db",
+  "policy": "ClassicalController default unchanged across all3engines; no selection/tuning from these outcomes",
+  "exact_context_counter": true,
+  "local_model_manifest_sha256": "f1eda5f834aed6ba4b01d0eb1ffb360f795e6ba7a3f080e2bb659a0a24d28be5",
+  "vmas": {
+    "external_microsteps": 4,
+    "native_substeps": 1,
+    "collision_force": 800.0,
+    "motor_acceleration_limit": 0.25,
+    "native_contact_force_uncapped": true,
+    "native_contact_velocity_clamped": false
+  },
+  "gazebo": {
+    "native_dt": 0.01,
+    "physical_track": 0.44,
+    "effective_track": 0.4,
+    "heading_gain": 2.0,
+    "phase": "Each shared0.1s command begins from actual measured heading; integrate yaw and interpolate old-to-endpoint speed inside this interval.",
+    "motor_force_measurement_available": false
+  },
+  "selection": "No tuning/selection; execute all9validationcases and all6completepolicyepisodes even on validationfailure, label failure and retain every outcome.",
+  "limits": [
+    "New validation goals were not used to select primitive calibration parameters; still internal development validation, not real robot or flood validation.",
+    "VMAS bounded-motor adapter differs from its uncapped primitive-calibrated servo; its outcomes are new and cannot inherit that pass.",
+    "Gazebo joint-velocity actuation does not expose motor-force compliance; report unresolved.",
+    "Onlyhealthy2seeds; no host-fault/snapshot or method-rank fidelity claim.",
+    "Original failures and all new cases retained. No heldoutUSGS outcomes."
+  ],
+  "threads": 1,
+  "gpu_work": false,
+  "model_calls": 0
+}

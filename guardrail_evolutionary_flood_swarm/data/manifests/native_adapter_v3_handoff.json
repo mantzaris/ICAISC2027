@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "revisioned_native_validation_and_transfer_complete_limited_scope",
+  "files_sha256": {
+    "src/gprme/fidelity_vmas_v3.py": "f526312aae8809e14f9df5899654abbc09fbf59ce052ae6ab2846e56c36f9ac4",
+    "src/gprme/fidelity_gazebo_v3.py": "87bf7d77e131a7f2734dfba0ee64278c520674c0557fd16c5f6872666413db5a",
+    "scripts/gazebo_world_worker_v3.py": "676a6594f5d128c69e29b3316c332bc74239c78f086fba5de9acc6df897f8229",
+    "scripts/run_native_adapter_validation_v3.py": "eef8ae6d608aa506018f94f706437621b53d8c829d15ec6985dcc62c820e6933",
+    "analysis/audit_native_adapter_validation_v3.py": "55ad628d70289022a55f2b449ccf8d339df4ed56c160e019d7a37bb0465629fb",
+    "tests/test_native_adapters_v3.py": "682299c5f220499af5db65b0d3c54421c83b21ea0c8606e55ee27688a6dc60bb",
+    "configs/native_adapter_validation_v3.json": "504de855f8fe98ab70534ba2f10a475ba644ce4ce86839d9d9bc96fe811defc9",
+    "data/manifests/native_adapter_validation_v3.json": "9d720034e231dbb357246e5e06a502bee866c7266a59044117c50bfe0f79d9e3",
+    "data/manifests/native_adapter_validation_v3_audit.json": "1bce6c59ba70cc06c02701b665d484b3de5dbed5192f4cf318a3dccd228e5238",
+    "docs/native_adapter_validation_v3.md": "aeff48d75a9601e79b63a070d5aa3141e1c5be02e2f449ae89aee6d19546bbe7"
+  },
+  "tests": {
+    "passed": 3,
+    "seconds": 1.875,
+    "log_path": "work/fidelity/native_adapter_tests_v3.log",
+    "log_sha256": "b86a995f060d25c6d580b6ea1c889c9777a12986bbead649a180798a9705da48"
+  },
+  "full_validation_cases": 9,
+  "full_policy_episodes": 6,
+  "all_complete": true,
+  "full_fidelity_gate_passed": false,
+  "independent_raw_audit_sha256": "1bce6c59ba70cc06c02701b665d484b3de5dbed5192f4cf318a3dccd228e5238",
+  "legacy_adapters_changed": false,
+  "frozen_mappo_bundle_changed": false,
+  "limits": [
+    "Internaldevelopment only; no methodranking/externalvalidity.",
+    "Gazebo motorforceunmeasured and exactsnapshot/hostremoval unsupported.",
+    "VMAS full-episode motor/contactmicrostepmaxima are recordedmeters, not a retained per-microstepforcevectorseries."
+  ],
+  "post_run_formatting_only": {
+    "file": "scripts/gazebo_world_worker_v3.py",
+    "executed_sha256": "87aba0a825f9290dbf01ab6005e176acbf916e9e6b17c19a7cfebffeef653d90",
+    "committed_sha256": "676a6594f5d128c69e29b3316c332bc74239c78f086fba5de9acc6df897f8229",
+    "change": "Remove one trailing space; executed worker bytes remain in immutable run workers directory."
+  }
+}
