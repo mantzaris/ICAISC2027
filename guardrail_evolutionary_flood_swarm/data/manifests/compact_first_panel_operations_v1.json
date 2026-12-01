@@ -1,0 +1,24 @@
+{
+  "schema": "gprme.compact_first_panel_operations.v1",
+  "status": "first_compact_candidate_seal_and_all_artifact_hashes_verified",
+  "recorded_utc": "2026-12-01T19:15:17.860273+00:00",
+  "job_result": {
+    "path": "work/compact_search_v1/run0/P0-FULL/evaluation/jobs/e8fbe72ea3166a9e0ea52154fd799959abf7746341ab856c0a77c0e268251d68/result.json",
+    "sha256": "a0bfcf6974a88879368304f3c388c7d1ff79249b290f136e285e68682028c986"
+  },
+  "candidate_directory": "work/compact_search_v1/run0/P0-FULL/evaluation/candidate-0-e8fbe72ea316",
+  "sealed_artifacts_verified": 95,
+  "primary_files": 96,
+  "primary_bytes": 12465852,
+  "physical_costs": {
+    "cpu_seconds": 58.69135558200001,
+    "gpu_seconds": 867.5539330920292,
+    "input_tokens": 585354,
+    "output_tokens": 41458,
+    "requests": 428,
+    "wall_seconds": 867.7793118400295
+  },
+  "performance_or_descriptor_values_used_for_decisions": false,
+  "scope": "Operational integrity/storage check only; all six fixed search budgets and downstream matrices unchanged. No inference rerun. Mutation cost is separate.",
+  "free_bytes": 107162550272
+}
