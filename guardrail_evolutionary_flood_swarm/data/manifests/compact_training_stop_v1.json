@@ -1,0 +1,58 @@
+{
+  "schema": "gprme.compact_training_stop.v1",
+  "measured_utc": "2026-12-01T17:32:11.048502+00:00",
+  "status": "all_three_workers_cooperatively_stopped_at_completed_episode_boundaries",
+  "queue_sha256": "b756d30df420d7e5c237bef5e2cb07d9a3c15d6f144eb926feaf7264aa61c841",
+  "original_full_training_complete": false,
+  "unstarted_seeds": [
+    3103,
+    3104
+  ],
+  "workers": [
+    {
+      "seed": 3100,
+      "episodes": 208,
+      "joint_transitions": 374400,
+      "training_cpu_seconds": 16669.70255072998,
+      "training_wall_seconds": 19373.449346127898,
+      "final_checkpoint": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T120428686642Z-seed3100-48bb1686b38f/segments/segment-0000/checkpoint-000374400.pt.gz",
+      "checkpoint_sha256": "adad618cc0e4ba3de21c410defce7eb6bf9a9d7c2cb73279ecb08dad478eb5ac",
+      "segment_process_wall_seconds": 19387.629414523,
+      "segment_process_cpu_seconds": 16677.767159909003,
+      "bytes_in_run": 346417848
+    },
+    {
+      "seed": 3101,
+      "episodes": 219,
+      "joint_transitions": 394200,
+      "training_cpu_seconds": 16561.679321889005,
+      "training_wall_seconds": 19402.971553401985,
+      "final_checkpoint": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T120428690740Z-seed3101-48bb1686b38f/segments/segment-0000/checkpoint-000394200.pt.gz",
+      "checkpoint_sha256": "539609cfa928a34e7714530be353d6704a60a904c791d028902549e8e02ab35c",
+      "segment_process_wall_seconds": 19420.947909545,
+      "segment_process_cpu_seconds": 16570.579377341,
+      "bytes_in_run": 363342152
+    },
+    {
+      "seed": 3102,
+      "episodes": 229,
+      "joint_transitions": 412200,
+      "training_cpu_seconds": 16547.278688851005,
+      "training_wall_seconds": 19439.561682565,
+      "final_checkpoint": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T120428698114Z-seed3102-48bb1686b38f/segments/segment-0000/checkpoint-000412200.pt.gz",
+      "checkpoint_sha256": "26835ce17bad7b2ab7f6e32b910e04591b19a0dc29e9d3f40559e96fe7070fb4",
+      "segment_process_wall_seconds": 19457.838346345,
+      "segment_process_cpu_seconds": 16556.768211448,
+      "bytes_in_run": 402545482
+    }
+  ],
+  "total_completed_transitions": 1180800,
+  "total_training_cpu_seconds": 49778.660561469995,
+  "free_bytes": 108754259968,
+  "selected_compact_budget_per_seed": 360000,
+  "selected_compact_seeds": [
+    3100,
+    3101
+  ],
+  "no_further_training": true
+}

@@ -1,0 +1,273 @@
+{
+  "schema": "gprme.compact_study.v1",
+  "status": "prospectively_declared_before_search_validation_test_outcomes",
+  "created_utc": "2026-12-01T17:31:44.646749+00:00",
+  "user_authorization": "Complete the study on a smaller scale with less storage and training, while preserving the operating system.",
+  "scope": "Exploratory local proof-of-concept; conditional on the realized policies, fixed development banks and enumerated evaluation worlds. Not the original powered confirmatory experiment.",
+  "original_protocol": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/protocol_draft.json",
+    "sha256": "8f2ebe94778c47115949433300ae308328a16c399b2d579b34abff1b3df88584"
+  },
+  "confirmatory": false,
+  "original_margins_status": "H1 +0.05, H2 +0.02, H3 +0.03 and G1 -0.02 remain unchanged in the original protocol but are not tested by this reduced study; G2 zero violations is reported descriptively and as a conditional invariant.",
+  "old_descriptor_pilot": "Complete and audit all19 eligible proposals under its unchanged six-bin rule. No partial-outcome inspection. Its result cannot alter this fixed compact grid.",
+  "search": {
+    "methods": [
+      "FULL",
+      "ORDINARY_QD",
+      "SCALAR_EVOLUTION"
+    ],
+    "panel_assignment": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/search_panel_assignment_v2/draw0/assignment.json",
+      "sha256": "e691ad46ad99d4366b4ef2be205b4f9a6241cb840c829af302992338d547e8be"
+    },
+    "panel_ids": [
+      "P0",
+      "P1"
+    ],
+    "policy_seeds": [
+      3100,
+      3101
+    ],
+    "proposal_attempts_per_run": 6,
+    "total_proposal_attempts": 36,
+    "archive_revision": "compact_fixed_bins_v1",
+    "edges": {
+      "rho": [
+        0.5
+      ],
+      "recovery": [
+        0.5
+      ],
+      "switch": [
+        0.5
+      ]
+    },
+    "archive_cells": 4,
+    "scalar_lambda": 0.5,
+    "scalar_population": 4,
+    "scalar_tuning": "none; report fixed-lambda scalar baseline explicitly",
+    "operator_revision": "training_feedback_target_v5",
+    "runtime_contract_revision": "private_plan_v4",
+    "timing": "measured_wall_clock",
+    "worlds_per_candidate": 4,
+    "probe_branches_per_candidate": 4,
+    "candidate_count_rule": "All attempts count including invalid or duplicate genomes; no replacements or outcome-driven extensions.",
+    "finalists_per_run": 2
+  },
+  "training": {
+    "MAPPO": {
+      "policy_seeds": [
+        3100,
+        3101
+      ],
+      "episodes_per_checkpoint": 200,
+      "joint_transitions_per_checkpoint": 360000,
+      "additional_training": 0,
+      "qualification": "Lightly trained budget-limited baseline; no adequacy claim.",
+      "selection_intent": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_study_v1/training_scope_amendment_intent.json",
+        "sha256": "28860cd3728e953f07e8b118e9094f00c20a3cdf03ef82b36c4bf916f47c42de"
+      },
+      "retain_and_charge_all_original_work": true
+    },
+    "FIXED_LLM": {
+      "genome": "unchanged DEFAULT_GENOME v2",
+      "tuning": "none",
+      "generation_cohorts": 1,
+      "policy_seed": 0
+    },
+    "CLASSICAL": {
+      "selection": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/classical_tuning_20261201T112129639235Z.json",
+        "sha256": "5ba5fb9a432df9d971106e9bfe92d69f6153d375d72d4281eaef12fb7e733a21"
+      },
+      "tuning": "completed48TRAINworld x6configuration selection, retained and charged",
+      "policy_seed": 0
+    }
+  },
+  "validation": {
+    "blocks": [
+      "validation-2200",
+      "validation-2201",
+      "validation-2202",
+      "validation-2203"
+    ],
+    "world_rule": "First four bank VALIDATION records, existing environmental realization0, exactly preserved geometry/tasks/faults.",
+    "realizations": [
+      0
+    ],
+    "selection": "For each searched method and policy seed, evaluate up to2 training finalists; select maximum exact mean ordinary task completion, then lower measured deployment GPU seconds, then genome SHA256. No probe-based validation selection.",
+    "maximum_generative_episodes": 48
+  },
+  "test": {
+    "world_seeds": [
+      81000,
+      81001,
+      81002,
+      81003,
+      81004,
+      81005,
+      81006,
+      81007
+    ],
+    "regimes": [
+      "healthy",
+      "partition",
+      "host",
+      "mixed",
+      "healthy",
+      "partition",
+      "host",
+      "mixed"
+    ],
+    "bodies": 8,
+    "horizon": 180,
+    "methods": [
+      "FULL",
+      "ORDINARY_QD",
+      "SCALAR_EVOLUTION",
+      "FIXED_LLM",
+      "CLASSICAL",
+      "MAPPO"
+    ],
+    "cohorts": "Both independently searched policies and both fixed-budget MAPPO policies; one fixed-LLM cohort and one deterministic classical policy.",
+    "worlds_per_policy": 8,
+    "total_episodes": 80,
+    "generative_episodes": 56,
+    "selection_locked_before_first_test_call": true
+  },
+  "mechanism": {
+    "policy": "FULL first registered search cohort3100 only; never best test seed",
+    "world_seeds": [
+      81100,
+      81101,
+      81102,
+      81103
+    ],
+    "regimes": [
+      "healthy",
+      "partition",
+      "host",
+      "mixed"
+    ],
+    "bodies": 8,
+    "horizon": 180,
+    "conditions": [
+      "base",
+      "replication_disabled",
+      "private_memory_disabled",
+      "role_changes_disabled"
+    ],
+    "interventions": "Enforced engine-level removal only; fixed physical sensors, credit conservation and structural guards remain. No retraining.",
+    "total_generative_episodes": 16
+  },
+  "scaling": {
+    "policies": [
+      "FULL:3100",
+      "FIXED_LLM:0",
+      "CLASSICAL:0"
+    ],
+    "body_counts": [
+      16,
+      24
+    ],
+    "world_seeds": [
+      81200,
+      81201,
+      81202,
+      81203
+    ],
+    "regimes": [
+      "healthy",
+      "partition",
+      "host",
+      "mixed"
+    ],
+    "horizon": 180,
+    "resource_rule": "Per-body resources unchanged; fixed-total-resource scaling omitted and disclosed.",
+    "total_episodes": 24,
+    "generative_episodes": 16
+  },
+  "native": {
+    "policies": [
+      "FULL:3100",
+      "ORDINARY_QD:3100"
+    ],
+    "engines": [
+      "motor_bounded_vmas_v3",
+      "host_removal_gazebo_v4"
+    ],
+    "world_seeds": [
+      81300,
+      81301,
+      81302,
+      81303
+    ],
+    "regimes": [
+      "healthy",
+      "partition",
+      "host",
+      "mixed"
+    ],
+    "bodies": 8,
+    "horizon": 180,
+    "total_generative_episodes": 16,
+    "scope": "Ordinary selected-policy sensitivity, no native snapshots/probes or equivalence claim."
+  },
+  "transfer": {
+    "policies": [
+      "FULL:3100",
+      "FIXED_LLM:0",
+      "CLASSICAL:0"
+    ],
+    "events": "First four already reserved HUC8-heldout event records in frozen USGS manifest order, no redraw or selection by results.",
+    "total_episodes": 12,
+    "generative_episodes": 8,
+    "horizon": 180,
+    "scope": "Causal previous-only stream replay in simulation, not field validation."
+  },
+  "analysis": {
+    "primary_metric": "ordinary weighted task completion fraction C",
+    "secondary_metrics": [
+      "charged credit occupancy",
+      "role change rate",
+      "requests",
+      "latency",
+      "GPU allocation seconds",
+      "measured GPU energy when available",
+      "executed structural violations",
+      "storage bytes"
+    ],
+    "aggregation": "Equal weight to each declared world; searched/MAPPO method mean first averages the two policy cohorts per world; show all cohort and world outcomes.",
+    "comparisons": [
+      "FULL minus ORDINARY_QD",
+      "FULL minus fixed-lambda SCALAR_EVOLUTION",
+      "FULL minus FIXED_LLM",
+      "FULL minus CLASSICAL",
+      "FULL minus lightly-trained MAPPO"
+    ],
+    "uncertainty": "Descriptive paired differences, all individual points and observed ranges only. No p-values, bootstrap confidence intervals, power or population superiority claims from two search replicates.",
+    "infrastructure_failure": "Preserve attempt and costs, stop before dependent work, diagnose explicitly. No silent replacement, selective dropped world, or automatic unknown-usage retry.",
+    "policy_failure": "Retain and score under existing declared semantics; never remove because performance is poor.",
+    "reporting": "Four multipanel figures, two main tables, equations/algorithm, limitations and complete scoped-result coverage checklist."
+  },
+  "resources": {
+    "minimum_free_bytes": 21474836480,
+    "new_study_primary_allowance_bytes": 8589934592,
+    "new_study_backup_allowance_bytes": 8589934592,
+    "future_model_request_reserve": 50000,
+    "request_reserve_note": "36x(8x96+1)+160x96=43044 nominal fresh-call ceiling; eight N16 and eight N24 generative scaling episodes add8x96+8x192=2304, yielding45348 within the50,000 reserve. Per-episode caps are checked; inherited probe calls are not double billed.",
+    "gpu_admission_seconds": 100000,
+    "candidate_reservation_seconds": 1925,
+    "episode_reservation_seconds": 600,
+    "budget_rule": "Pre-job admission; drain already admitted requests; overrun and unknown costs disclosed. Stop new work at storage floor.",
+    "retention": "All existing evidence remains; compressed streaming logs; no trajectory deletion or OS/cache cleanup."
+  },
+  "preparation_conditions": [
+    "Full immutable source capture and input hashes before any new model call.",
+    "CPU tests validate compact scope, selection and executed interventions.",
+    "All original descriptor pilot work is closed before a new GPU client.",
+    "Native and transfer world constructors must be independently checked before their outcomes."
+  ]
+}
