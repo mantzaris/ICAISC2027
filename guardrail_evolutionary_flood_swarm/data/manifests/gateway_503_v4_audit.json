@@ -1,0 +1,23 @@
+{
+  "status": "passed_independent_raw_gateway_audit",
+  "confirmatory": false,
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/gateway_503/v4-seed100-attempt0",
+  "manifest_sha256": "7671f79dfd39084ab4b16530cfa12b37fca02fccf35e6667e671ad5cf9e3ab4b",
+  "gateway_final_sha256": "507569d655518408734197e3d889488a0bb1b7911caec99a9a440322d1e3742d",
+  "audit_source_sha256": "07c2e9fd8f63d52c13f515b8dfda771bae9cc9be73e114cc131839a913dc2993",
+  "http_attempts": 96,
+  "physical_model_requests": 32,
+  "injected_503": 64,
+  "unknown_model_work": 0,
+  "post_outage_forwarded_requests": 0,
+  "last_request_admission_seconds": 68.62906624000607,
+  "input_tokens": 36635,
+  "output_tokens": 2846,
+  "physics_steps": 1800,
+  "valid_tasks": 0,
+  "denominator": 28,
+  "gpu_seconds": 180.82271137799398,
+  "board_energy_joules": 11854.876,
+  "interpretation": "Declared interruption completed. Fast rejected decisions exhausted unchanged request budgets before the outage ended; no post-outage inference recovery was demonstrated. No GPU/server crash was injected.",
+  "scope": "Every retained nested artifact, hash-chain event, exact request/response byte join, injection interval, physical forward and client outcome, complete usage, fixed task denominator, full physics trace and telemetry."
+}

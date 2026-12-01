@@ -15,7 +15,7 @@
     "top_p": 0.8
   },
   "dtype": "bfloat16",
-  "failure_burst_validated": false,
+  "failure_burst_validated": true,
   "gpu_memory_utilization": 0.7,
   "gpu_name": "NVIDIA RTX 5000 Ada Generation",
   "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
@@ -39,5 +39,7 @@
   },
   "supersedes_scope": "Measured local development launch only; serving_draft.json and protocol_draft.json remain unfrozen study plans.",
   "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
-  "runtime_qualification": "data/manifests/private_plan_v4_qualification_audit.json"
+  "runtime_qualification": "data/manifests/private_plan_v4_qualification_audit.json",
+  "failure_burst_evidence": "data/manifests/gateway_503_v4_audit.json",
+  "failure_burst_scope": "Controlled gateway503 injection and accounting only; no post-outage inference recovery observed"
 }
