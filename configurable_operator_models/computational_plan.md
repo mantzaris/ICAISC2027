@@ -9,6 +9,7 @@ The deliverable is a conference-sized study of paired response distillation for 
 1. Read both plans and inspect the current Git state. Continue on `main`; do not create a feature branch. Preserve unrelated work and the sibling studies.
 2. Use the RunPod connection supplied by the user. Confirm the actual GPU, memory, CPU allocation, persistent mount, and usable disk before choosing batch sizes. Do not put credentials, SSH keys, tokens, or connection files in Git.
 3. Implement the small simulator, operator interface, trace recorder, and comparison methods. Run a bounded development pilot on RunPod.
+   Establish the prior-method lineage first: record each source, retained mechanism, adaptation, and associated comparison. The relational-distillation and probabilistic-tree controls below are required, not optional weak-baseline substitutes.
 4. Freeze configuration ranges, data splits, model revisions, prompts, teacher sampling, hyperparameter budgets, metrics, sample sizes, and decision rules before accessing test results. Save a compact protocol with a hash and commit it on `main`.
 5. Execute independent, restartable stages; retain complete evidence off Git. Report unsuccessful hypotheses and invalid runs as well as successful ones.
 6. Build four empirical figures and the manuscript from measured data. Perform generative audits of claims and figures, supported by executable checks. Commit compact sources and summaries on `main`. The user performs the final push and conference submission.
@@ -128,15 +129,29 @@ Reference sampling estimates the model's actual stochastic output distribution. 
 | --- | --- | --- |
 | R | Configurable stochastic priority/queue rules with sampled delay | No generative actor or teacher; transparent low-cost alternative with all exposed knobs |
 | C | Conditional multinomial action model plus conditional delay model, fitted to the same reference samples | Checks whether a small conventional learned model explains the gain |
-| D | Neural joint action-delay model trained with ordinary distillation | Main matched comparator, equation (1) with `lambda = 0` |
+| D | Neural joint action-delay model trained with ordinary distillation and the same prior/dynamic controls as `P` | Main matched comparator, equation (1) with `lambda = 0`; an application of the controllable-simulation principles |
+| K | Distance-wise relational-distillation adaptation on the same action/delay response representation | Mandatory prior-method comparator; distinguishes signed configuration responses from relational distance matching |
+| BT | Probabilistic decision tree fitted to the same joint action-delay samples | Mandatory compact-model control; tests whether a simple executable model already suffices |
 | P | Identical neural model with paired response distillation | Proposed method |
 | T | Frozen generative operator called directly at decisions | Expensive synthetic reference, not human ground truth |
 
 The generative/no-generative comparison concerns the operator, since all experimental auditing still uses generative AI. A numerical rule model may be sufficient for some uses; report this if it occurs. Do not score a rule model against its own generator and use that result to claim human realism.
 
-Required ablations are `P` versus `D`, a shuffled-pair version of `P`, and record-only versus ledger-conditioned explanations. Keep pair endpoints, data volume, initialization seeds, architecture, and training steps matched for `P` and `D`. Shuffle correspondence within compatible action schemas for the negative control, preserving marginal sample exposure. Use a fitted small decision tree as an additional comparator only if the literature review or pilot shows that it is necessary for a fair nearest-method comparison.
+Required ablations are `P` versus `D`, a shuffled-pair version of `P`, and record-only versus ledger-conditioned explanations. Keep pair endpoints, data volume, initialization seeds, architecture, and training steps matched for `P`, `D`, and `K`. Shuffle correspondence within compatible action schemas for the negative control, preserving marginal sample exposure.
 
-Allocate the same bounded development search to `P` and `D`: at most six configurations each, evaluated on a predeclared score combining joint predictive loss and response error. Select one shared architecture in the pilot; tune ordinary distillation's learning rate and regularization within that architecture. For `P`, explore a small fixed `lambda` grid, such as `{0.1, 0.3, 1.0}`, with two learning-rate settings. Freeze selection and train the three final seeds. No test-driven expansion of the search.
+Allocate the same bounded development search to `P`, `D`, and `K`: at most six configurations each, evaluated on a predeclared score combining joint predictive loss and response error. Select one shared architecture in the pilot; tune ordinary distillation's learning rate and regularization within that architecture. For `P`, explore a small fixed `lambda` grid, such as `{0.1, 0.3, 1.0}`, with two learning-rate settings. Give `K` an equivalent coefficient/rate search. Tune `BT` over at most six depth/minimum-leaf settings. Freeze selection and train the three final seeds for the neural methods. No test-driven expansion of the search.
+
+### Required implementation of the prior-approach comparisons
+
+Implement `K` from the distance-wise mechanism in [Relational Knowledge Distillation](https://arxiv.org/abs/1904.05068), consulting the [authors' project and code links](https://cvlab.postech.ac.kr/research/RKD/). Apply its normalized pair-distance loss to `sqrt(W) * f(p)`, alongside the same joint cross-entropy, so action and delay blocks receive the same weighting as in `P`. Use the same registered configuration pairs with aligned action IDs. Document representation, pair selection, normalization, zero-distance handling, and loss coefficients. This is a domain adaptation of RKD-D; omitting the angle term must be stated rather than presenting it as a reproduction of the full RKD method.
+
+For `BT`, use leaf-level joint action-delay frequencies with development-selected smoothing and the same input facts, candidate identity mapping, and physical masks. The [2026 tree-supervision paper](https://arxiv.org/html/2610.39775v1) motivates testing compact executable models, but its online rule growth, counterfactual recovery retirement, and robot-control task differ from this fitted control. Label `BT` accurately; do not claim to beat that complete published system. Likewise, `D` adopts prior/dynamic controls from [Controllable User Simulation](https://arxiv.org/html/2605.11519v2); it does not reproduce that paper's dialogue benchmark.
+
+Before protocol freeze, compare equation (1) algebraically with finite-difference adaptations of [Sobolev training](https://papers.nips.cc/paper_files/paper/2017/hash/758a06618c69880a6cee5314ee42d52f-Abstract.html). Record equivalent terms and the remaining application-specific changes. An equivalent loss is inherited methodology, not an additional supposedly independent baseline or a novel objective. Preserve the contribution that can be tested: configuration-pair design, joint action/timing representation, executable traces, and civilian evaluation.
+
+Store a small baseline manifest with paper/version, code commit when used, retained components, deviations, data access, training/tuning budget, and applicable claims. Check the adapted losses on small analytical examples and verify that all methods receive the same teacher records. `K` and `BT` require no new teacher calls; keep the 55,000-call ceiling and existing RunPod time envelope, budgeting their fitting in the pilot.
+
+Choose `Bstar` before test access from `R`, `C`, `D`, `K`, and `BT`: retain candidates whose development cross-entropy is at most `CE_D + 0.05` nats, then select the lowest development response error, breaking ties by measured runtime. `D` is always eligible. Save the selection and all scores in the frozen manifest. Show all test comparators, including any that outperform the development-selected one.
 
 The full loss uses joint categorical cross-entropy over at most 8 × 4 action-delay classes, plus the paired marginal response penalty. Equation (2) requires additional inexpensive student forward passes, not fresh teacher sampling. Generate human-readable text after execution for the fixed audit sample; the deployment artifact is a structured ledger even when natural-language rendering is disabled.
 
@@ -174,6 +189,8 @@ Preserve each judge's result, abstention, and disagreement. H2 support requires 
 Use paired comparisons with a fixed 5,000-replicate cluster bootstrap on RunPod. Resample source worlds for synthetic experiments and original day blocks for public replay. Within selected clusters, account for repeated reference draws and average the three student-training seeds; show per-seed sensitivity separately. Preserve pairing across methods and configuration variants. Do not use tokens, within-episode decisions, or repeated generations as independent experimental subjects.
 
 Report effect sizes, 95% two-sided intervals, and the prespecified one-sided bounds used for H1/G1. H1 is the contrast `mean(E_P) - 0.85 * mean(E_D)`; G1 is `CE_P - CE_D < 0.05 nats`. H1 and G1 form a conjunction evaluated in A, so both must pass. Apply the same contrasts separately to B and limit any transfer-benefit claim to its own evidence. For H2 test the explanation-failure-rate difference against `-0.10`; for H3 test the throughput ratio against `10`. If making confirmatory claims for both secondary H2 and H3, apply Holm correction to their two prespecified tests; use the larger of the two auditor-specific p-values for H2's conjunctive test. Report unadjusted effects as well. Display each adapter and the public replay separately rather than hiding failures in a pooled average.
+
+To support improvement over the selected prior-approach comparator, additionally require Hprev: an upper one-sided 97.5% bound below zero for `mean(E_P) - 0.90 * mean(E_Bstar)` and below 0.05 nats for `CE_P - CE_Bstar`, using the same paired world bootstrap in A. The stronger headline is a conjunction of H1, G1, and these two bounds; success on one comparison cannot substitute for another. Report the transfer replication separately. Do not choose a different comparator after seeing test results or infer broad superiority from a win over only `D`.
 
 The 30-world-per-adapter operational study is deliberately modest. Use the disjoint pilot to estimate interval width and choose the final inventory before freeze. The initial plan does not assert adequate power. If the main model difference remains uncertain, report it as uncertain; do not keep adding test cases until significance appears.
 
@@ -214,7 +231,7 @@ python -m operator_models.cli pilot --config configs/development.yaml
 python -m operator_models.cli freeze --config configs/protocol.yaml
 python -m operator_models.cli label --split train --resume
 python -m operator_models.cli label --split development --resume
-python -m operator_models.cli train --methods C,D,P,shuffle --resume
+python -m operator_models.cli train --methods C,D,K,BT,P,shuffle --resume
 python -m operator_models.cli evaluate --protocol configs/protocol.yaml --resume
 python -m operator_models.cli audit --protocol configs/protocol.yaml --resume
 python -m operator_models.cli analyze --protocol configs/protocol.yaml
@@ -233,6 +250,8 @@ Implement four plotting functions corresponding to Figures 1–4 in the research
 Use a generative vision-capable auditor on RunPod to inspect rendered figures for cropped labels, unreadable text, misleading axes, missing conditions, and contradictions with source tables. A code check compares captions and reported numbers with those tables. Rebuild the paper from a clean source package on the Pod; do not rely on untracked local figures or fonts. All four empirical figures must be present even if an optional architecture or anecdotal figure is added.
 
 Before the final manuscript, generative evaluators independently audit every claim against result IDs and the frozen decision rules. Keep a compact claim ledger recording supported, unsupported, and inconclusive statements. Include the absence of human validation and the distinction between public arrival data and synthetic outcomes in the paper itself.
+
+Require the manuscript to contain the prior-work contribution table, the cited baseline objective before its extension, a main comparison table covering `R/C/D/K/BT/P/T`, and a figure explicitly showing ordinary, relational, and tree comparisons. Each improvement statement must identify its comparator, metric, effect size, interval, and evaluation setting. A faster student alone does not establish the added value of paired response distillation; the matched methodological comparisons must support that claim. Use the research plan's introduction and results ordering to keep the extension visible throughout the paper.
 
 | Commit to Git | Retain off Git with checksum manifest |
 | --- | --- |

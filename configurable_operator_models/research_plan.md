@@ -10,6 +10,8 @@ Prepared December 1, 2026 for ICAISC 2027. **Status: prospective research plan; 
 
 The proposed contribution is **paired response distillation**: train on matched observations under different operator configurations, and explicitly preserve the difference between their predicted behaviors. Ordinary imitation can match average decisions while smoothing away the very differences that a test analyst wants to study. A second contribution makes traces executable: explanations refer to measured changes under specified information interventions, with evidence identifiers and replay records.
 
+**Paper emphasis:** build explicitly on existing controllable simulation and distillation methods. Identify what is inherited, what is changed, and which matched experiment establishes the added value. A new civilian setting or a newer language model alone is insufficient evidence of methodological improvement.
+
 The intended improvement is more accurate and less expensive **simulation of configurable behavior**, including imperfect behavior. Maximizing completed jobs is not the training objective: a model that silently turns every profile into an expert would be a poor operator simulator. All experimental interpretation and qualitative assessment use generative AI evaluators, supported by executable measurements; there are no human subjects, human raters, or human adjudicators.
 
 **Keywords:** operator decision modeling; constructive simulation; test and evaluation; human behavior representation; configurable behavior profiles; generative AI; knowledge distillation; counterfactual interventions; decision traceability; uncertainty characterization; scenario ensembles; modular simulation integration.
@@ -52,10 +54,25 @@ Recent work makes a generic “LLM simulates people” paper insufficient. The f
 | [Ceder et al., Teaching a Tree to Recover, 2026](https://arxiv.org/abs/2610.39775) | Distills an LLM supervisor into a compact model using counterfactual replay | Cheap inference and counterfactual distillation alone are established. The distinction here is preserving configurable action-and-delay responses, not learning recovery rules. |
 | [Mooney et al., Are LLM Agents Behaviorally Coherent?, revised 2026](https://arxiv.org/abs/2509.03736) | Tests consistency between agent profiles and behavior | Measure actual behavioral responses rather than accepting fluent persona descriptions. |
 | [Seshadri et al., Lost in Simulation, 2026](https://arxiv.org/abs/2601.17087) | Finds substantial limitations in treating LLM users as human proxies | State explicitly that reference agreement and automated audits establish synthetic-model properties, not fidelity to actual dispatchers. |
+| [Park et al., Relational Knowledge Distillation, 2019](https://arxiv.org/abs/1904.05068) | Distills relationships between examples using distance and angle losses | Require a distance-wise relational-distillation comparator; matching relationships is not new by itself. |
+| [Czarnecki et al., Sobolev Training for Neural Networks, 2017](https://papers.nips.cc/paper_files/paper/2017/hash/758a06618c69880a6cee5314ee42d52f-Abstract.html) | Trains on target derivatives as well as outputs, including policy distillation | Describe equation (1) as an application-specific finite-difference extension; do not claim to invent sensitivity matching. |
 
-The narrow novelty claim is a **joint action-and-delay response-preservation objective, an executable intervention trace, and a controlled portability experiment for civilian operator models**. The equations below are proposed formulations for this application, not claims to have invented distillation, finite differences, or feature occlusion. Before freezing the protocol, inspect the closest papers' full methods and artifacts and search specifically for profile-conditioned behavioral distillation and latency-aware operator simulation. If a materially equivalent method exists, implement it as the main comparator and narrow the contribution.
+The narrow proposed contribution is a **joint action-and-delay application of response-preserving distillation, an executable intervention trace, and a controlled portability experiment for civilian operator models**. The older papers establish the mathematical lineage; the implementation still uses current generative models and the recent controllable-simulation framework. Before freezing the protocol, inspect the closest papers' full methods and artifacts and search specifically for profile-conditioned behavioral distillation and latency-aware operator simulation. If a materially equivalent objective exists, cite it as the foundation and locate the contribution in the supported adaptation and experiments.
 
-Keep this study separate from the repository's sensor-drift and analyst-guided collection projects. Their observations, outcomes, hypotheses, and figures are not evidence for this paper. Small utilities may be reused with their source commit and file hashes recorded.
+### What the study retains and extends
+
+| Inherited approach | Retained capability | Proposed extension to test | Evidence required |
+| --- | --- | --- | --- |
+| Prior and dynamic controls from controllable user simulation | Profiles set before episodes; workload based on the observation prefix | Preserve the magnitude and direction of behavior changes when those controls vary | Ordinary conditional distillation `D` versus proposed `P`, with identical controls and observations |
+| Conventional and relational distillation | A compact student learns from a common frozen teacher dataset | Align configuration-specific changes in named action probabilities and delay CDFs | `P` versus ordinary `D` and relational `K`, with the same student, samples, and search budget |
+| Compact LLM supervision, exemplified by the 2026 tree work | Transfer expensive generative decisions to a cheap executable model | Represent distributions across configurations, including imperfect and slow decisions | A probabilistic tree control `BT` and the neural models on the same cases; do not call `BT` a reproduction of the robotics system |
+| Model explanations and counterfactual checks | Preserve decisions, observations, and intervention definitions | Ground generated trace statements in replayed action-and-time effects | Record-only versus ledger-conditioned explanations, including failure rates and coverage |
+
+The working hypothesis is that semantically aligned response vectors retain useful configuration effects that a generic relational loss may not retain as accurately. This is an empirical question: ordinary cross-entropy or relational distillation may already suffice. Keep causal controls, available information, and modern model versions equally strong in all applicable baselines.
+
+Equation (1) must receive an explicit comparison with finite-difference/Sobolev objectives in the methods section. If they are equivalent under a choice of weights and coordinates, say so. The testable contribution then concerns the selection of operator interventions, action-and-delay representation, trace integration, and measured civilian evaluation benefit—not a new class of optimization objective.
+
+The repository also provides local methodological foundations: [the metacognitive collection study](../metacognitive_collection/research_description.md) uses source/time-linked observations and recorded generative decisions, while [the analyst-guided collection study](../human_guided_collection/research_plan.md) motivates structured, provenance-preserving interventions. Reuse suitable observation-boundary, trace, and replay utilities with source commits and file hashes recorded. This project extends those practices to a learned configurable operator; its hypotheses, datasets, outputs, and figures remain independent evidence. Describe actual code reuse accurately in the paper and anonymize repository links for review.
 
 ## Experimental world and synthetic operators
 
@@ -133,12 +150,15 @@ For a held-out pair, define response error \(E=\|\Delta f_\theta-\Delta f_T\|_W^
 | --- | --- | --- |
 | H1, primary methodological benefit | At least 15% lower mean paired response error | Full model versus identical ordinary distillation on held-out configurations and worlds in A; separate transfer replication in B |
 | G1, fidelity guard | Joint predictive cross-entropy worsens by less than 0.05 nats per decision | Same comparison, scored on independent reference samples |
+| Hprev, improvement over prior approaches | At least 10% lower response error, with less than 0.05 nats predictive-loss degradation | `P` versus the strongest eligible development-selected comparator among `R`, `C`, `D`, `K`, and `BT`; select before test access |
 | H2, trace benefit | At least 10 percentage points lower explanation-failure rate, with at least 80% eligible-case coverage | Ledger-conditioned versus record-only rendering; unsupported claims and missing or abstaining explanations count as failures |
 | H3, practical efficiency | At least 10 times as many complete simulated episodes per wall-clock second in a matched workload | Compact model versus direct generative operator; include trace construction and report offline costs separately |
 | Application check | More accurate estimates of profile-induced service deadline misses | Compare each compact model's profile contrasts with fresh direct-reference rollouts in each environment; report magnitude and uncertainty without assuming improvement |
 | Integration guard | All recorded executed actions and event order reproduce under saved-output replay; no unreported feasibility repairs | Both adapters, with declared numeric tolerances |
 
 For H1, calculate a paired cluster-bootstrap interval for \(\bar E_{\rm full}-0.85\bar E_{\rm ordinary}\). An upper one-sided 97.5% bound below zero supports the target; a lower bound above zero rules out the target at that confidence level; otherwise report it as inconclusive. For G1, use an upper bound below 0.05 nats. The main benefit claim requires both H1 and G1 in A. Train on A only; an unchanged-model replication in B determines whether the benefit transfers. Report raw errors as well, especially when baseline error is already tiny.
+
+The stronger paper claim of improvement over the selected prior-approach comparator additionally requires Hprev: an upper bound below zero for `mean(E_P) - 0.90 * mean(E_Bstar)` and below 0.05 for `CE_P - CE_Bstar`. The computational plan defines the development-only selection rule. Publish every comparator's result; a win over the selected comparator does not establish superiority over every method or over the source papers' original tasks. If H1 passes but Hprev fails, describe an improvement over ordinary distillation only.
 
 Treat H2 and H3 as secondary hypotheses with their own intervals and a prespecified multiplicity adjustment if making confirmatory claims about both. H2 uses all scheduled eligible decisions, counts malformed or missing explanations as failed coverage, and reports both auditors separately. Efficiency has a dedicated repeated timing protocol. A polished anecdote, a favorable average service outcome, or agreement among judges cannot rescue a failed primary comparison.
 
@@ -158,7 +178,7 @@ Produce **four substantial empirical figures**. A schematic does not replace any
 
 | Figure | Panels and axes | Scientific role |
 | --- | --- | --- |
-| 1. Configuration response fidelity | Action-probability curves versus proficiency/workload; delay CDFs; paired-response-error heatmap across unseen settings; full/ordinary/shuffled-pair contrasts | Tests equation (1), including negative and near-zero effects |
+| 1. Configuration response fidelity | Action-probability curves versus proficiency/workload; delay CDFs; paired-response-error heatmap across unseen settings; full/ordinary/relational/tree/shuffled-pair contrasts | Tests equation (1) and improvement over prior approaches, including negative and near-zero effects |
 | 2. Consequences for constructive evaluation | Deadline-miss fraction versus profile in each adapter; predicted versus reference profile effects; burst-load sensitivity; public-arrival replay with separate uncertainty bands | Shows whether improved local fidelity matters to civilian scenario analysis |
 | 3. Trace support and audit reliability | Unsupported-claim rate versus coverage; numeric intervention-replay agreement; corruption-detection confusion matrices for both judges; disagreement by evidence condition | Tests equation (2) and the limitations of automated assessment |
 | 4. Efficiency and portability | Episodes/second versus reference error; offline-plus-online cost versus ensemble size; cross-adapter degradation; per-component time and trace overhead | Establishes the useful operating region instead of reporting an isolated speedup |
@@ -167,9 +187,15 @@ Optional Figure 5 is a reproducible decision example: synchronized arrival/decis
 
 Do not fabricate expected curves or present schematic numbers as results. Plot failed targets, confidence intervals crossing zero, auditor disagreement, and costs if they occur. A useful null-result paper would show where ordinary distillation suffices or where synthetic teachers do not produce stable configurable behavior.
 
+### How to emphasize the advance in the paper
+
+The introduction should move from the strongest relevant prior approaches to the unresolved configuration-response question, then describe the specific extension and its measured effect. Use explicit attribution: retain the prior control framework, adapt established distillation ideas, and test the added operator-specific representation and trace mechanism.
+
+Include a compact contribution table separating inherited components, changes made here, and supporting experiments. In the methods section, place the cited baseline objective immediately before equation (1) and identify the changed term and representation. In the results section, lead with `D`, `K`, and `BT` comparisons and confidence intervals; follow with the ablation, application consequences, trace evaluation, and cost. Figure captions must name the comparator and whether the improvement target passed. In the abstract and conclusion, report only observed improvements, with their conditions and costs. Reserve claims of a new objective or broad superiority for evidence that actually supports them.
+
 ## Scope, handoff, and completion
 
-The conference-sized deliverable is one new loss formulation, one executable trace mechanism, two lightweight adapters for the same domain, five core comparison conditions, a small public-arrival replay, and four empirical figures. No full-city simulation, foundation-model pretraining, large reinforcement-learning campaign, or human evaluation is needed.
+The conference-sized deliverable is one application-specific loss formulation, one executable trace mechanism, two lightweight adapters for the same domain, seven core comparison conditions, a small public-arrival replay, and four empirical figures. The added relational and tree comparisons reuse existing teacher data. No full-city simulation, foundation-model pretraining, large reinforcement-learning campaign, or human evaluation is needed.
 
 The next session should follow [the computational plan](computational_plan.md), obtain the provided RunPod connection, run a bounded pilot, and freeze an executable protocol before collecting test results. All substantive computation—including CPU simulation, inference, training, statistical analysis, and plotting—belongs on RunPod. Local work is limited to source editing, documentation, Git, and small static checks.
 
