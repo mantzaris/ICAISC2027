@@ -16,10 +16,14 @@ def crossed_effect(records, method, comparator, suite, expected_blocks,
     Invalid plans, policy failures, and budget exhaustion remain numeric rows;
     infrastructure failures must first complete their registered retry.
     """
+    records = tuple(records)
     blocks = tuple(expected_blocks)
+    realizations = tuple(realizations)
+    if not realizations or len(set(realizations)) != len(realizations):
+        raise ValueError("distinct nonempty registered realizations required")
     if len(set(blocks)) != len(blocks) or not blocks:
         raise ValueError("distinct nonempty registered blocks required")
-    if method == comparator or resamples < 1:
+    if method == comparator or type(resamples) is not int or resamples < 1 or type(seed) is not int:
         raise ValueError("distinct methods and positive resamples required")
     methods = (method, comparator)
     cube = {}
@@ -38,7 +42,7 @@ def crossed_effect(records, method, comparator, suite, expected_blocks,
             if key not in wanted or key in values:
                 raise ValueError("unexpected or duplicate evaluation row")
             score = row["completion"]
-            if not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 1:
+            if type(score) not in (int, float) or not math.isfinite(score) or not 0 <= score <= 1:
                 raise ValueError("completion must be a finite fraction, including failed-policy rows")
             values[key] = score
         if set(values) != wanted:
@@ -64,6 +68,9 @@ def crossed_effect(records, method, comparator, suite, expected_blocks,
 
 def margin_decision(effect, margin):
     low, high = effect["ci95"]
+    if (any(type(v) not in (int,float) or not math.isfinite(v) for v in (low,high,margin))
+            or not -1 <= low <= high <= 1):
+        raise ValueError("finite ordered fraction-effect interval and margin required")
     if low > margin:
         return "supported"
     if high < margin:
@@ -73,10 +80,11 @@ def margin_decision(effect, margin):
 
 def conjunction(effects, structural_violations, completed_runs, required_runs):
     margins = {"H1": .05, "H2": .02, "H3": .03, "G1": -.02}
-    if set(effects) != set(margins) or completed_runs != required_runs or required_runs < 1:
+    if (type(completed_runs) is not int or type(required_runs) is not int or
+            set(effects) != set(margins) or completed_runs != required_runs or required_runs < 1):
         raise ValueError("all registered hypotheses and all required runs must be complete")
-    if structural_violations < 0:
-        raise ValueError("negative violation count")
+    if type(structural_violations) is not int or structural_violations < 0:
+        raise ValueError("nonnegative integer violation count required")
     decisions = {h: margin_decision(effects[h], margin) for h, margin in margins.items()}
     decisions["G2"] = "supported" if structural_violations == 0 else "failed"
     return {"decisions": decisions, "conjunction_supported": all(v == "supported" for v in decisions.values())}
@@ -101,26 +109,42 @@ def select_comparators(validation_summary):
 
 
 def practical_metrics(rows):
-    """Pooled raw service counts; undefined conditional ratios stay None."""
+    """Pooled descriptive counts with prospective R-type7 conditional quantiles.
+
+    This pooled ratio is distinct from the primary equal-block/seed mean.
+    Recorded historical engine quantiles are never overwritten.
+    """
+    rows=tuple(rows)
     if not rows:
         raise ValueError("nonempty completed episodes required")
-    issued = sum(r["issued_tasks"] for r in rows)
-    valid = sum(r["valid_tasks"] for r in rows)
-    weight = sum(r["issued_weight"] for r in rows)
-    if issued <= 0 or weight <= 0:
-        raise ValueError("nonempty task denominators required")
     for r in rows:
-        if not 0 <= r["valid_tasks"] <= r["issued_tasks"] or not 0 <= r["valid_weight"] <= r["issued_weight"]:
-            raise ValueError("inconsistent service counts")
-        if len(r["valid_latencies"]) != r["valid_tasks"]:
-            raise ValueError("latency list must include every valid report")
-    latencies = [value for r in rows for value in r["valid_latencies"]]
-    return {"episodes": len(rows), "raw_valid_per_100": 100 * valid / issued,
-            "weighted_completion_pooled": sum(r["valid_weight"] for r in rows) / weight,
-            "p95_valid_report_latency": quantile(latencies, .95) if valid else None,
-            "radio_kib_per_valid_report": sum(r["radio_bytes"] for r in rows) / 1024 / valid if valid else None,
-            "runtime_gpu_seconds_per_episode": sum(r["runtime_gpu_seconds"] for r in rows) / len(rows),
-            "structural_violations": sum(r["structural_violations"] for r in rows)}
+        for key in ('issued_tasks','valid_tasks','radio_bytes','structural_violations'):
+            if type(r[key]) is not int or r[key]<0:
+                raise ValueError('nonnegative integer '+key+' required')
+        for key in ('issued_weight','valid_weight','runtime_gpu_seconds'):
+            if type(r[key]) not in (int,float) or not math.isfinite(r[key]) or r[key]<0:
+                raise ValueError('finite nonnegative '+key+' required')
+        if r['issued_tasks']<=0 or r['issued_weight']<=0:
+            raise ValueError('every episode needs positive task denominators')
+        if not 0 <= r['valid_tasks'] <= r['issued_tasks'] or not 0 <= r['valid_weight'] <= r['issued_weight']:
+            raise ValueError('inconsistent service counts')
+        if (r['valid_tasks']==0 and r['valid_weight']!=0) or (r['valid_tasks']==r['issued_tasks'] and r['valid_weight']!=r['issued_weight']):
+            raise ValueError('raw and weighted complete/empty outcomes disagree')
+        if len(r['valid_latencies']) != r['valid_tasks']:
+            raise ValueError('latency list must include every valid report')
+        if any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in r['valid_latencies']):
+            raise ValueError('finite nonnegative valid report latencies required')
+    issued=sum(r['issued_tasks'] for r in rows);valid=sum(r['valid_tasks'] for r in rows)
+    weight=sum(r['issued_weight'] for r in rows)
+    latencies=[value for r in rows for value in r['valid_latencies']]
+    return {'episodes':len(rows),'raw_valid_per_100':100*valid/issued,
+            'weighted_completion_pooled':sum(r['valid_weight'] for r in rows)/weight,
+            'p95_valid_report_latency':quantile(latencies,.95) if valid else None,
+            'quantile_rule':'R_type7; pooled valid reports; descriptive conditional endpoint',
+            'primary_estimand_warning':'pooled task-weight ratio differs from equal-block/seed primary mean',
+            'radio_kib_per_valid_report':sum(r['radio_bytes'] for r in rows)/1024/valid if valid else None,
+            'runtime_gpu_seconds_per_episode':sum(r['runtime_gpu_seconds'] for r in rows)/len(rows),
+            'structural_violations':sum(r['structural_violations'] for r in rows)}
 
 
 def representative_recovery(rows, regime='partition_relay_loss'):

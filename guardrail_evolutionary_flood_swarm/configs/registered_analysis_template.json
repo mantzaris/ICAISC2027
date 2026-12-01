@@ -1,0 +1,22 @@
+{
+  "schema": "gprme.registered_analysis.v1",
+  "status": "draft_incomplete_not_a_freeze",
+  "evidence_class": "registered_analysis",
+  "stage": "confirmatory",
+  "analysis_source_sha256": {},
+  "launcher_sha256": null,
+  "protocol": null,
+  "matrix": null,
+  "comparator_selection": null,
+  "quantile_rule": "R_type7",
+  "bootstrap": {"resamples": 10000, "seed": 7719},
+  "infrastructure_retry": {"maximum_attempts": 2, "rule": "explicit_infrastructure_only_all_attempt_costs"},
+  "endpoint_definitions": {},
+  "limitations": [
+    "The retry ceiling is a draft value requiring prospective registration, not current authorization to rerun any experiment.",
+    "All source pins, policy cohorts, exact scenario blocks, sealed validation selection and already frozen protocol are absent.",
+    "Missing evidence-age and recovery definitions/data remain incomplete endpoints.",
+    "Historical per-episode nearest-rank p95 values remain recorded; new aggregate p95 uses R type7.",
+    "No held-out outcomes were accessed and no protocol was frozen by this implementation."
+  ]
+}

@@ -74,6 +74,23 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(metrics['raw_valid_per_100'], 0)
         self.assertEqual(metrics['runtime_gpu_seconds_per_episode'], 3)
 
+    def test_duplicate_or_empty_nested_realizations_are_rejected(self):
+        for realizations in ((0,0,1),()):
+            with self.assertRaisesRegex(ValueError,'distinct nonempty registered realizations'):
+                crossed_effect(fixture(),'FULL','CLASSICAL','FIXTURE',range(12),{'FULL':range(5),'CLASSICAL':[0]},realizations=realizations,resamples=2)
+
+    def test_invalid_endpoint_values_and_reversed_intervals_fail(self):
+        base=dict(issued_tasks=1,valid_tasks=1,issued_weight=1,valid_weight=1,valid_latencies=[1.],radio_bytes=100,runtime_gpu_seconds=2.,structural_violations=0)
+        for key,value in [('valid_latencies',[-1.]),('valid_latencies',[float('nan')]),('radio_bytes',-1),('runtime_gpu_seconds',-1.),('structural_violations',-1),('issued_tasks',True)]:
+            row=dict(base);row[key]=value
+            with self.assertRaises(ValueError):practical_metrics([row])
+        with self.assertRaises(ValueError):margin_decision({'ci95':[.2,.1]},.05)
+        with self.assertRaises(ValueError):margin_decision({'ci95':[0.,float('nan')]},.05)
+
+    def test_prospective_aggregate_quantile_is_type7(self):
+        row=dict(issued_tasks=2,valid_tasks=2,issued_weight=2,valid_weight=2,valid_latencies=[1.,9.],radio_bytes=100,runtime_gpu_seconds=2.,structural_violations=0)
+        self.assertAlmostEqual(practical_metrics([row])['p95_valid_report_latency'],8.6)
+
 
 if __name__ == '__main__':
     unittest.main()
