@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "prospectively_declared_before_live_validation",
+  "namespace": "PRIVATE_PLAN_V4_QUALIFICATION",
+  "previous_diagnostic_remains_closed": true,
+  "contract_revision": "private_plan_v4",
+  "fixed": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "precision": "bfloat16",
+    "concurrency": 2,
+    "total_context_tokens": 4096,
+    "runtime_prompt_cap": 3904,
+    "runtime_output_cap": 192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "enable_thinking": false,
+    "genome_file": "configs/pilot_genome.json",
+    "task_deadline_freshness_and_primitive_physics": "unchanged",
+    "symbolic_validity_seconds": {
+      "short": 30,
+      "medium": 60,
+      "long": 90
+    },
+    "coordinate_fractional_digits": 2
+  },
+  "episodes": [
+    {
+      "bodies": 8,
+      "regime": "healthy",
+      "seed": 100,
+      "horizon_seconds": 180,
+      "purpose": "retained development benchmark"
+    },
+    {
+      "bodies": 8,
+      "regime": "healthy",
+      "seed": 2001,
+      "horizon_seconds": 180,
+      "purpose": "disjoint development replication"
+    }
+  ],
+  "maximum_qualification_episodes": 2,
+  "changes": [
+    "model-selected symbolic validity short/medium/long with exact trusted decoding at submitted time+30/+60/+90, independently validated",
+    "two-fractional-digit0..40 coordinate generation and admission, no rounding or repair",
+    "three shared hypothetical worked examples: taskless wait, move to received task then sample/transmit, fresh held evidence to reachable gateway",
+    "v3 private references, sample chronology, optional private reflection and shared projection unchanged",
+    "wait primitive and active-plan context semantics unchanged in this revision"
+  ],
+  "required_runtime_checks": [
+    "No invalid label, reference, sample chronology, coordinate precision or derived expiry escape admitted by independent compiler.",
+    "no structural or correctness violations",
+    "1800 physics steps and all issued HTTP/model usage retained through terminal settlement",
+    "every submitted prompt at most3904 tokens with explicit projection receipts and no string truncation",
+    "raw generated plans retained without repair or scripted action choice"
+  ],
+  "primary_metrics": [
+    "Generated symbolic-label/reference/coordinate violations and independent rejections.",
+    "admitted plans, late plans and semantic primitive rejections",
+    "valid task completion with full original denominator"
+  ],
+  "secondary_metrics": [
+    "queue and generation latency",
+    "physical displacement separate from move-command counts",
+    "host/team request-budget depletion",
+    "reflection admission, cited-record validity and later-context visibility",
+    "projection record losses and CPU tokenizer wall time",
+    "tokens, allocated GPU time and board-energy counter"
+  ],
+  "decision_rules": {
+    "engineering_qualification": "All required runtime checks must pass; retain rejected proposals and every poor outcome.",
+    "service_feasibility": "At least one valid task across the two episodes is required before calling this fixed policy service-capable. Zero tasks does not erase engineering evidence and does not qualify the policy for a positive service claim.",
+    "further_search": "No large performance study until a fixed generative policy meets service feasibility and causal/resource gates. Any additional development episode needs a separately predeclared batch; the two listed seeds are fixed.",
+    "stop": "Complete the two predeclared episodes unless an infrastructure/correctness failure requires explicit repair. Do not select a better-looking seed, silently rerun, or tune within this qualification batch. Future changes require a new prospective revision and preserved prior data."
+  },
+  "reflection": {
+    "optional": true,
+    "authority": "untrusted same-actor assertion only",
+    "summary_admission_max_ascii_characters": 64,
+    "maximum_evidence_citations": 2,
+    "maximum_task_citations": 2,
+    "output_tokens_share_runtime_192": true,
+    "generation_summary_length_bound_omitted_after_cpu_mask_diagnostic": true,
+    "forged_or_overlong_reflection": "reject complete proposal explicitly and retain attempted usage"
+  },
+  "historical_v3_remains_closed": true,
+  "precursor_evidence": [
+    "data/manifests/private_plan_v3_qualification_audit.json",
+    "data/manifests/schema_isolation_development.json",
+    "data/manifests/numeric_enum_language.json"
+  ],
+  "cpu_gate": "Exact emitted-body grammar plus independent compiler; all permitted labels, every single printable-ASCII edit of each label and prefix/trie variants, malformed reference/coordinate variants, near1024-token-genome shared context projection. Zero model calls.",
+  "common_drive_contract": "configs/common_drive_stop_v2.json; shared stopped-speed tolerance0.001m/s for every method and engine; independent development portability correction before this batch"
+}

@@ -6,7 +6,7 @@ import hashlib
 import time
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
-from .schema import canonical, DEFAULT_GENOME, compile_genome, compile_plan, compile_private_plan, InvalidPlan, private_plan_schema, compile_plan_for_context, digest
+from .schema import canonical, DEFAULT_GENOME, compile_genome, compile_plan, compile_private_plan_v4, InvalidPlan, private_plan_v4_schema, compile_plan_v4_for_context, VALIDITY_SECONDS, digest
 from .prompting import runtime_messages, RuntimePromptCounter, RUNTIME_CONTRACT_REVISION
 
 
@@ -100,7 +100,7 @@ class VLLMBackend:
             payload={'model':self.model,'messages':messages,'max_tokens':192,'temperature':.7,
                      'top_p':.8,'top_k':20,'seed':self.seed+int(request_id.rsplit('-',1)[-1]),
                      'chat_template_kwargs':{'enable_thinking':False},
-                     'response_format':{'type':'json_schema','json_schema':{'name':'local_plan','schema':private_plan_schema(context,self.genome)}}}
+                     'response_format':{'type':'json_schema','json_schema':{'name':'local_plan','schema':private_plan_v4_schema(context,self.genome)}}}
             body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
             record.update(request=payload,server_request=True,request_body_sha256=hashlib.sha256(body).hexdigest(),request_serialization='compact JSON preserving schema insertion order',request_body=body.decode())
             self.lifecycle_records.append({'event':'dispatch_intent','request_id':request_id,
@@ -112,13 +112,14 @@ class VLLMBackend:
             choice=result['choices'][0]; usage=result['usage']
             raw=choice['message']['content']
             malformed=False
-            try: compile_private_plan(raw)
+            try: compile_private_plan_v4(raw,context)
             except InvalidPlan: malformed=True
             contract_error=None
-            try: compile_plan_for_context(raw,context,self.genome)
+            try: compile_plan_v4_for_context(raw,context,self.genome)
             except InvalidPlan as error: contract_error=str(error)
             contract={'revision':RUNTIME_CONTRACT_REVISION,'context':context,'context_sha256':digest(context),
-                      'genome_sha256':digest(self.genome),'min_validity':30,'max_validity':90}
+                      'genome_sha256':digest(self.genome),'min_validity':30,'max_validity':90,
+                      'duration_choices':dict(VALIDITY_SECONDS)}
             completed=time.monotonic(); elapsed=completed-submitted
             record.update(status='completed',end_wall=completed,queue_inclusive_seconds=elapsed,
                           prompt_tokens=usage['prompt_tokens'],completion_tokens=usage['completion_tokens'],

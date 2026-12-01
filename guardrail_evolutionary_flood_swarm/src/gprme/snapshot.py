@@ -31,6 +31,10 @@ _EXCLUDE = {'world', 'hosts', 'backend', 'runtime_policy', 'network', 'ledger',
 
 def register_snapshot_type(name, cls):
     """Explicit trusted plugin registration; call before decoding that type."""
+    module=importlib.import_module(cls.__module__)
+    path=Path(module.__file__).resolve()
+    if path.parent!=Path(__file__).resolve().parent:
+        raise ValueError('snapshot plugins must be trusted project package modules')
     if name in _TYPES and _TYPES[name] is not cls:
         raise ValueError('conflicting snapshot type')
     _TYPES[name] = cls
@@ -55,16 +59,11 @@ def backend_contract(backend):
 
 
 def source_hashes():
-    files = set()
-    for module in ('engine', 'world', 'network', 'ledger', 'schema', 'runtime_policy',
-                   'serving', 'prompting', 'reflection', 'evidence', 'snapshot', 'inference_journal', 'probes'):
-        path = Path(__file__).with_name(module+'.py')
-        if path.exists(): files.add(path)
-    for cls in _TYPES.values():
-        module = importlib.import_module(cls.__module__)
-        if getattr(module, '__file__', None): files.add(Path(module.__file__))
-    return {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted(files)}
+    # Fixed project module inventory, independent of which safe plugins happened
+    # to be imported before capture. Restore never imports a type named by data.
+    package=Path(__file__).resolve().parent
+    return {str(path):hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(package.glob('*.py'))}
 
 
 def encode(value):
@@ -182,6 +181,8 @@ def capture(engine):
            'source_sha256': source_hashes(), 'genome_sha256': digest(engine.genome),
            'backend': {'name': engine.backend.name, 'generative': engine.backend.generative},
            'backend_contract':backend_contract(engine.backend),
+           'world_backend_contract':(engine.world.backend_identity()
+               if callable(getattr(engine.world,'backend_identity',None)) else None),
            'pending_rule': 'immutable dispatch reference; original simulation availability; no resubmission',
            'parent': getattr(engine, '_snapshot_lineage', None),
            'log_offsets':{key:len(getattr(engine,key)) for key in ('events','requests_log','trajectory')} |
@@ -208,6 +209,10 @@ def restore(snapshot, backend, *, journal=None, expected_genome=None, context_to
         raise ValueError('restore requested a different genome')
     if getattr(backend, 'genome', genome) != genome:
         raise ValueError('branch backend genome differs from snapshot')
+    world_contract=(state['world'].backend_identity()
+        if callable(getattr(state['world'],'backend_identity',None)) else None)
+    if world_contract!=doc['world_backend_contract']:
+        raise ValueError('snapshot native world backend contract mismatch')
     engine = Engine.__new__(Engine)
     engine.__dict__.update(state['engine'])
     if getattr(context_token_counter,'contract_id',None)!=engine.context_counter_id:

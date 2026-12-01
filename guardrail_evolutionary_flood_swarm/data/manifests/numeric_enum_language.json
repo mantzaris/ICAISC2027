@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "zero_model_requests": true,
+  "xgrammar_version": "0.1.25",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "script_sha256": "36671dce7f4371d250041c497fe24534e76860a4dd317ff02eb1dd442659c1a7",
+  "cases": [
+    {
+      "seed": 100,
+      "request": "r-22",
+      "request_body_sha256": "f7b316b465fce89189257ede91af2d8999be3029b4b68bf3c9551ae097a1af6a",
+      "exact_original_output_accepted": true,
+      "enum_min": 59,
+      "enum_max": 118,
+      "exact_property_order": [
+        "expires",
+        "requires",
+        "steps",
+        "fallback",
+        "reflection"
+      ],
+      "variants": [
+        {
+          "wire": "integer",
+          "tested_domain_inclusive": [
+            0,
+            300
+          ],
+          "false_accepts": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ],
+          "false_rejects": []
+        },
+        {
+          "wire": "string",
+          "tested_domain_inclusive": [
+            0,
+            300
+          ],
+          "false_accepts": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ],
+          "false_rejects": []
+        }
+      ],
+      "standalone_numeric_grammar": "root ::= ((\"59\") | (\"60\") | (\"61\") | (\"62\") | (\"63\") | (\"64\") | (\"65\") | (\"66\") | (\"67\") | (\"68\") | (\"69\") | (\"70\") | (\"71\") | (\"72\") | (\"73\") | (\"74\") | (\"75\") | (\"76\") | (\"77\") | (\"78\") | (\"79\") | (\"80\") | (\"81\") | (\"82\") | (\"83\") | (\"84\") | (\"85\") | (\"86\") | (\"87\") | (\"88\") | (\"89\") | (\"90\") | (\"91\") | (\"92\") | (\"93\") | (\"94\") | (\"95\") | (\"96\") | (\"97\") | (\"98\") | (\"99\") | (\"100\") | (\"101\") | (\"102\") | (\"103\") | (\"104\") | (\"105\") | (\"106\") | (\"107\") | (\"108\") | (\"109\") | (\"110\") | (\"111\") | (\"112\") | (\"113\") | (\"114\") | (\"115\") | (\"116\") | (\"117\") | (\"118\"))\n"
+    },
+    {
+      "seed": 2001,
+      "request": "r-36",
+      "request_body_sha256": "82770b91cc2f3755fa7730df9f91b946ed3519956e9c0a2ed00e3cbc2164963e",
+      "exact_original_output_accepted": true,
+      "enum_min": 89,
+      "enum_max": 148,
+      "exact_property_order": [
+        "expires",
+        "requires",
+        "steps",
+        "fallback",
+        "reflection"
+      ],
+      "variants": [
+        {
+          "wire": "integer",
+          "tested_domain_inclusive": [
+            0,
+            300
+          ],
+          "false_accepts": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "false_rejects": []
+        },
+        {
+          "wire": "string",
+          "tested_domain_inclusive": [
+            0,
+            300
+          ],
+          "false_accepts": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "false_rejects": []
+        }
+      ],
+      "standalone_numeric_grammar": "root ::= ((\"89\") | (\"90\") | (\"91\") | (\"92\") | (\"93\") | (\"94\") | (\"95\") | (\"96\") | (\"97\") | (\"98\") | (\"99\") | (\"100\") | (\"101\") | (\"102\") | (\"103\") | (\"104\") | (\"105\") | (\"106\") | (\"107\") | (\"108\") | (\"109\") | (\"110\") | (\"111\") | (\"112\") | (\"113\") | (\"114\") | (\"115\") | (\"116\") | (\"117\") | (\"118\") | (\"119\") | (\"120\") | (\"121\") | (\"122\") | (\"123\") | (\"124\") | (\"125\") | (\"126\") | (\"127\") | (\"128\") | (\"129\") | (\"130\") | (\"131\") | (\"132\") | (\"133\") | (\"134\") | (\"135\") | (\"136\") | (\"137\") | (\"138\") | (\"139\") | (\"140\") | (\"141\") | (\"142\") | (\"143\") | (\"144\") | (\"145\") | (\"146\") | (\"147\") | (\"148\"))\n"
+    }
+  ],
+  "correction": "Earlier offline rejection used the sorted request mapping, which changed grammar property order; exact request_body schemas accept the offending live output. Compare exact body order, never the sorted mapping for token grammar.",
+  "scope": "String enum language is a prospective CPU diagnostic only; no runtime wire-format change or live string-schema test occurred."
+}

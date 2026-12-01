@@ -133,6 +133,16 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(behavioral_digest(parent),behavioral_digest(child))
         parent.close();child.close()
 
+    def test_native_environment_identity_mismatch_rejected(self):
+        from unittest.mock import patch
+        parent=Engine(world(),backend())
+        with patch.object(World,'backend_identity',lambda self:{'fixture_native_version':1},create=True):
+            snap=parent.snapshot()
+            child=restore(snap,backend());child.close()
+        with self.assertRaisesRegex(ValueError,'native world backend contract'):
+            restore(snap,backend())
+        parent.close()
+
     def test_backend_configuration_mismatch_rejected(self):
         parent=Engine(world(),backend());snap=parent.snapshot()
         changed=FixtureBackend(wait_plan,delay=7.)
@@ -262,6 +272,28 @@ class PrivateContractTests(unittest.TestCase):
             self.assertFalse(any(e['kind']=='plan_admitted' for e in engine.events))
             self.assertGreater(engine.prompt_tokens,0)
             engine.close()
+
+    def test_v4_wire_validity_admits_from_submission_time_and_pins_mapping(self):
+        class V4Backend(self.ReflectingBackend):
+            def submit(self,c,rid):
+                response=super().submit(c,rid).result()
+                value=json.loads(response.raw);del value['expires'];value['validity']='medium'
+                response.raw=canonical(value)
+                response.request_contract.update(revision='private_plan_v4',
+                    duration_choices={'short':30,'medium':60,'long':90})
+                if self.tampered:response.request_contract['duration_choices']['medium']=70
+                response.request_contract['context_sha256']=digest(c)
+                future=Future();future.set_result(response);return future
+        service=V4Backend();engine=Engine(world(),service);engine.advance_until(.2)
+        admitted=[e for e in engine.events if e['kind']=='plan_admitted']
+        self.assertTrue(admitted)
+        self.assertAlmostEqual(admitted[0]['plan']['expires'],60.1)
+        self.assertEqual(json.loads(engine.requests_log[0]['raw'])['validity'],'medium')
+        self.assertNotIn('expires',json.loads(engine.requests_log[0]['raw']))
+        engine.close()
+        rejected=Engine(world(),V4Backend(tampered=True));rejected.advance_until(.2)
+        self.assertFalse(any(e['kind']=='plan_admitted' for e in rejected.events))
+        self.assertGreater(rejected.prompt_tokens,0);rejected.close()
 
     def test_budget_tokenizer_runs_at_dispatch_not_each_physics_tick(self):
         class Counter:

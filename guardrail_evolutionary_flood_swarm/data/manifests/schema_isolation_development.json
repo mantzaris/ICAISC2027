@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "status": "completed_schema_isolation",
+  "raw_directory": "work/private_plan_v3/schema-isolation-attempt0",
+  "raw_result_sha256": "80301184907f3c2cd43f9ded9a50cd9e3fa2adf6d1a62ac15f4753c6c99840dd",
+  "configuration_sha256": "ceef48807738f7dfa2cff3f2a9b0e517ae335b0c2d5e3f033addbe4d25623049",
+  "source_commit": "c2a4ab833ba3541d8caa61edba9846df079939ef",
+  "model_http_attempts": 10,
+  "model_responses": 10,
+  "input_tokens": 12670,
+  "output_tokens": 1282,
+  "allocated_gpu_seconds": 35.98297936500603,
+  "gpu_energy_joules": 6523.787,
+  "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+  "cases": [
+    {
+      "index": 0,
+      "group": "exact_sequential",
+      "source_request": "r-22",
+      "request_body_sha256": "f7b316b465fce89189257ede91af2d8999be3029b4b68bf3c9551ae097a1af6a",
+      "expires": 55,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "55 is not one of [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 5.309204026998486
+    },
+    {
+      "index": 1,
+      "group": "exact_sequential",
+      "source_request": "r-36",
+      "request_body_sha256": "82770b91cc2f3755fa7730df9f91b946ed3519956e9c0a2ed00e3cbc2164963e",
+      "expires": 85,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "85 is not one of [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 3.25748191200546
+    },
+    {
+      "index": 2,
+      "group": "unique_schema_name_sequential",
+      "source_request": "r-22",
+      "request_body_sha256": "7d0d6351d41de800b1439180a0179e849c87860f4f4965a29ddb854da2384fce",
+      "expires": 55,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "55 is not one of [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 5.178155387999141
+    },
+    {
+      "index": 3,
+      "group": "unique_schema_name_sequential",
+      "source_request": "r-36",
+      "request_body_sha256": "88db394d2adac2c5ee3c966780db1cd49c8c6cb34ba344e9919f18b056f2afbf",
+      "expires": 85,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "85 is not one of [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 3.150300244000391
+    },
+    {
+      "index": 4,
+      "group": "exact_pair_concurrent",
+      "source_request": "r-22",
+      "request_body_sha256": "f7b316b465fce89189257ede91af2d8999be3029b4b68bf3c9551ae097a1af6a",
+      "expires": 55,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "55 is not one of [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 5.3107527129977825
+    },
+    {
+      "index": 5,
+      "group": "exact_pair_concurrent",
+      "source_request": "r-36",
+      "request_body_sha256": "82770b91cc2f3755fa7730df9f91b946ed3519956e9c0a2ed00e3cbc2164963e",
+      "expires": 85,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "85 is not one of [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 3.3720744109959924
+    },
+    {
+      "index": 6,
+      "group": "unique_schema_name_concurrent",
+      "source_request": "r-22",
+      "request_body_sha256": "9a8ca0b950c429be0f09fa3f17c4a81efa6c6dfd85a4d1510ab4e1eb5533d4b6",
+      "expires": 55,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "55 is not one of [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 5.328149631997803
+    },
+    {
+      "index": 7,
+      "group": "unique_schema_name_concurrent",
+      "source_request": "r-36",
+      "request_body_sha256": "896500706d8d8b9c3a6f14fffecf7e57e9afa465c81661f5be6bcd3b56249c91",
+      "expires": 85,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "85 is not one of [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 3.3720131399968523
+    },
+    {
+      "index": 8,
+      "group": "structured_outputs_json_sequential",
+      "source_request": "r-22",
+      "request_body_sha256": "23ce36249804ec0f37f35194778aa49366e9035dca1e49b935cc5b5bf90990ae",
+      "expires": 55,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "55 is not one of [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 5.199965885003621
+    },
+    {
+      "index": 9,
+      "group": "structured_outputs_json_sequential",
+      "source_request": "r-36",
+      "request_body_sha256": "fe516e198734b580bf75b745e3c7e78d1039d46158fe4d893f854a5071aba118",
+      "expires": 85,
+      "independent_contract_valid": false,
+      "jsonschema_valid": false,
+      "contract_error": "expiry outside integer request-relative validity contract",
+      "jsonschema_errors": [
+        {
+          "message": "85 is not one of [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]",
+          "path": [
+            "expires"
+          ]
+        }
+      ],
+      "wall_seconds": 3.159316035998927
+    }
+  ],
+  "source_trace_sha256": {
+    ".venv/lib/python3.10/site-packages/vllm/entrypoints/openai/protocol.py": "15f1a0de9c28bfb2072a68bab6d66f3349913993118392fb37a18f2197a54eda",
+    ".venv/lib/python3.10/site-packages/vllm/v1/engine/processor.py": "85f46c065ecb1cf8b2923883473146a729c3b0556356b726cc1dfac9df1f6123",
+    ".venv/lib/python3.10/site-packages/vllm/v1/structured_output/request.py": "ae8d8b8a70b7b64695cf2871ec9a89abf424e9b9cbf2ce93111a6142b4b2d11d",
+    ".venv/lib/python3.10/site-packages/vllm/v1/structured_output/backend_xgrammar.py": "760c3a488027464ff530c39cd1c57840a62f9ef9b5156c82995f40a25f3a013f",
+    ".venv/lib/python3.10/site-packages/vllm/v1/structured_output/__init__.py": "a57949bcad40fcc3b00f8a2c504b279085f1e6af53b1bc1b4c7f9c655b0452ef",
+    ".venv/lib/python3.10/site-packages/vllm/v1/structured_output/utils.py": "5701b69e1009cc6c9ed81443883a0741b0e6f5483e6bd761d9c183628ecaeba5",
+    ".venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py": "ea6b7bfe4082349e80042df4801c7ef9e18c80d1c3879eeb6ac6e9c476303574"
+  },
+  "conclusion": "All10 responses violate exact numeric expiry enum. Unique schema name, serial/concurrent dispatch and direct structured_outputs.json did not correct it. Correctly ordered exact-body CPU xgrammar also accepts offending outputs; independent admission rejects. The earlier CPU rejection used a sorted mapping and was a property-order artifact. Numeric and string enum acceptance defects are separately measured in numeric_enum_language.json.",
+  "automatic_retry_allowed": false,
+  "no_generated_actions_executed": true,
+  "correction": "The first offline replay incorrectly compiled the sorted request mapping rather than request_body property order. This does not alter the actual10 HTTP results or independent JSONschema validation."
+}

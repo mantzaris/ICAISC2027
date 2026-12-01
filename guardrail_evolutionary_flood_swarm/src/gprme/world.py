@@ -29,6 +29,20 @@ class Body:
     navigation_target: tuple | None = field(default=None, repr=False)
 
 
+@dataclass(frozen=True)
+class DriveCommand:
+    """Shared navigation/drive intent, independent of pose integration."""
+    host: str
+    old_speed: float
+    endpoint_speed: float
+    old_heading: float
+    endpoint_heading: float
+    midpoint_speed: float
+    distance: float
+    yaw_rate: float
+    events: tuple
+
+
 @dataclass
 class World:
     seed: int
@@ -36,6 +50,7 @@ class World:
     tasks: list[Task]
     horizon: float = 180.0
     dt: float = .1
+    stopped_speed_tolerance: float = .001  # common1mm/s rest tolerance; never clamp native state
     gateways: dict = field(default_factory=lambda: {'g0': (5., 20.), 'g1': (35., 20.)})
     obstacles: tuple = ((18., 8., 22., 14.), (18., 26., 22., 32.))
     partition: tuple | None = None  # start, end, x cut
@@ -141,71 +156,98 @@ class World:
                 return False
         return True
 
-    def physics(self):
-        """Integrate bounded drive/braking, with explicit exceptional shielding.
+    def drive_command(self, body):
+        """Common controller without pose integration or collision projection.
 
-        Static waypoints use stop/turn/go tracking, avoiding corner cutting.
-        Clearing a target or depleting energy applies passive braking; velocity
-        never disappears merely because no command is present. Sudden physical
-        obstructions may require a safety projection, logged distinctly from
-        ordinary acceleration-bounded motion. This is still a CPU reference,
-        not an independent-engine or contact-dynamics validation.
+        Mutates navigation, commanded endpoint speed/heading and idle energy;
+        never changes x/y. Call once per tick for each live body. Native adapters
+        may realize the endpoint command independently and replace speed/heading
+        with measured native state. Midpoint speed/distance reproduce the CPU
+        reference's exact acceleration/braking integral, including partial stops.
         """
         if not math.isfinite(self.dt) or self.dt <= 0:
             raise ValueError('physics dt must be finite and positive')
-        events = []
-        for body in sorted(self.bodies, key=lambda b: b.id):
-            if not body.alive:
-                continue
-            body.energy = max(0., body.energy-.05*self.dt)
-            if body.target != body.navigation_target:
-                body.navigation_target = body.target
-                body.route = [] if body.target is None else self.route_to((body.x, body.y), body.target)
-                if body.route is None:
-                    events.append({'kind': 'navigation_unreachable', 'host': body.id,
-                                   'target': body.target})
+        if not math.isfinite(self.stopped_speed_tolerance) or not 0<=self.stopped_speed_tolerance<=.025:
+            raise ValueError('invalid common stopped-speed tolerance')
+        if not body.alive:
+            return None
+        old_heading=body.heading
+        events=[]
+        body.energy = max(0., body.energy-.05*self.dt)
+        if body.target != body.navigation_target:
+            body.navigation_target = body.target
+            body.route = [] if body.target is None else self.route_to((body.x, body.y), body.target)
+            if body.route is None:
+                events.append({'kind': 'navigation_unreachable', 'host': body.id,
+                               'target': body.target})
+                body.target = body.navigation_target = None
+                body.route = []
+        desired_speed = 0.
+        if body.route and body.energy > 0:
+            waypoint = body.route[0]
+            distance = math.dist((body.x, body.y), waypoint)
+            if distance <= .011 and body.speed <= .025 + 1e-12:
+                body.route.pop(0)
+                if not body.route:
                     body.target = body.navigation_target = None
-                    body.route = []
-            desired_speed = 0.
-            if body.route and body.energy > 0:
-                waypoint = body.route[0]
-                distance = math.dist((body.x, body.y), waypoint)
-                if distance <= .011 and body.speed <= .025 + 1e-12:
-                    body.route.pop(0)
-                    if not body.route:
-                        body.target = body.navigation_target = None
-                    # Finish braking before the next corner's turn.
-                else:
-                    desired = math.atan2(waypoint[1]-body.y, waypoint[0]-body.x)
-                    delta = (desired-body.heading+math.pi) % (2*math.pi)-math.pi
-                    if abs(delta) > .01:
-                        if body.speed <= 1e-12:
-                            body.heading += max(-self.dt, min(self.dt, delta))
-                    else:
-                        # Track small angular residuals while driving; holding a
-                        # 0.01 rad error over a long edge can cut into a corner.
+                # Finish braking before the next corner's turn.
+            else:
+                desired = math.atan2(waypoint[1]-body.y, waypoint[0]-body.x)
+                delta = (desired-body.heading+math.pi) % (2*math.pi)-math.pi
+                if abs(delta) > .01:
+                    if body.speed <= self.stopped_speed_tolerance:
                         body.heading += max(-self.dt, min(self.dt, delta))
-                        desired_speed = min(.5, self._safe_speed(body.speed, distance-.01))
-            # Nearby physical disks are visible to the common collision sensor.
-            # Brake for disks intersecting the forward swept corridor. A contact
-            # deadlock is possible; this is not a globally informed MAPF solver.
-            ux, uy = math.cos(body.heading), math.sin(body.heading)
-            for other in self.bodies:
-                if other.id == body.id or not other.alive:
-                    continue
-                dx, dy = other.x-body.x, other.y-body.y
-                forward, lateral = dx*ux+dy*uy, abs(dx*uy-dy*ux)
-                if forward > 0 and lateral < .5:
-                    clearance = forward-math.sqrt(.25-lateral*lateral)-.02
-                    desired_speed = min(desired_speed, self._safe_speed(body.speed, clearance))
-            old_speed = body.speed
-            body.speed = max(0., min(.5, old_speed + max(-.25*self.dt,
-                              min(.25*self.dt, desired_speed-old_speed))))
-            distance = (old_speed+body.speed)*self.dt/2
-            if body.speed == 0 and old_speed < .25*self.dt:
-                distance = old_speed*old_speed/(2*.25)
-            start = (body.x, body.y)
-            end = (body.x+distance*ux, body.y+distance*uy)
+                else:
+                    # Track small angular residuals while driving; holding a
+                    # 0.01 rad error over a long edge can cut into a corner.
+                    body.heading += max(-self.dt, min(self.dt, delta))
+                    desired_speed = min(.5, self._safe_speed(body.speed, distance-.01))
+        # Nearby physical disks are visible to the common collision sensor.
+        # Brake for disks intersecting the forward swept corridor. A contact
+        # deadlock is possible; this is not a globally informed MAPF solver.
+        ux, uy = math.cos(body.heading), math.sin(body.heading)
+        for other in self.bodies:
+            if other.id == body.id or not other.alive:
+                continue
+            dx, dy = other.x-body.x, other.y-body.y
+            forward, lateral = dx*ux+dy*uy, abs(dx*uy-dy*ux)
+            if forward > 0 and lateral < .5:
+                clearance = forward-math.sqrt(.25-lateral*lateral)-.02
+                desired_speed = min(desired_speed, self._safe_speed(body.speed, clearance))
+        old_speed = body.speed
+        body.speed = max(0., min(.5, old_speed + max(-.25*self.dt,
+                          min(.25*self.dt, desired_speed-old_speed))))
+        distance = (old_speed+body.speed)*self.dt/2
+        if body.speed == 0 and old_speed < .25*self.dt:
+            distance = old_speed*old_speed/(2*.25)
+        return DriveCommand(body.id,old_speed,body.speed,old_heading,body.heading,
+                            distance/self.dt,distance,(body.heading-old_heading)/self.dt,tuple(events))
+
+    @staticmethod
+    def settle_drive(body, traveled_distance):
+        """Debit movement energy using realized distance, independently of pose."""
+        if not math.isfinite(traveled_distance) or traveled_distance<0:
+            raise ValueError('realized travel must be finite and nonnegative')
+        body.energy = max(0., body.energy-.2*traveled_distance)
+
+    def physics(self):
+        """CPU pose integration of the shared controller, with explicit shielding.
+
+        Preserve sorted sequential disk interaction from the original reference.
+        Native physics adapters use drive_command, then their own integrator and
+        contacts; they must not copy these CPU-computed endpoint positions.
+        """
+        if not math.isfinite(self.dt) or self.dt <= 0:
+            raise ValueError('physics dt must be finite and positive')
+        events=[]
+        for body in sorted(self.bodies,key=lambda b:b.id):
+            command=self.drive_command(body)
+            if command is None: continue
+            events.extend(command.events)
+            distance=command.distance
+            ux,uy=math.cos(body.heading),math.sin(body.heading)
+            start=(body.x,body.y)
+            end=(body.x+distance*ux,body.y+distance*uy)
             collision = (not self.traversable_segment(start, end) or any(
                 other.id != body.id and other.alive and
                 self._point_segment_distance((other.x, other.y), start, end) < .5-1e-9
@@ -213,10 +255,10 @@ class World:
             if collision and distance > 0:
                 body.speed = 0.
                 events.append({'kind': 'collision_prevented', 'host': body.id,
-                               'safety_projection': True, 'speed_before': old_speed,
-                               'implied_deceleration': old_speed/self.dt})
+                               'safety_projection': True, 'speed_before': command.old_speed,
+                               'implied_deceleration': command.old_speed/self.dt})
             else:
-                body.energy = max(0., body.energy-.2*distance)
+                self.settle_drive(body,distance)
                 body.x, body.y = end
         return events
 

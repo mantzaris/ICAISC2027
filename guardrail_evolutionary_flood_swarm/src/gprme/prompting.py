@@ -4,7 +4,7 @@ import json
 import time
 from .schema import canonical, compile_runtime_genome, digest
 
-RUNTIME_CONTRACT_REVISION = 'private_plan_v3'
+RUNTIME_CONTRACT_REVISION = 'private_plan_v4'
 RUNTIME_PROMPT_CAP = 3904
 RUNTIME_OUTPUT_CAP = 192
 RUNTIME_SYSTEM = (
@@ -16,12 +16,19 @@ RUNTIME_SYSTEM = (
     'Inspect takes observation IDs. Transmit takes a known peer or gateway then observation IDs; it requires radio contact when executed. '
     'A gateway from the map may be approached before transmitting even if it is not a current neighbor. '
     'Request takes a known peer then a task ID from tasks. Role takes an allowed role. Spawn takes a known host, allowed role and optional observations; it adds no sensor. Retire takes no arguments. '
-    'Move takes two decimal coordinate strings in 0..40. Use real map/task positions, not names or placeholders. '
+    'Move takes two decimal coordinate strings in 0..40, at most two digits after the decimal point. Use actual map/task positions. '
     'Requires contains only observation IDs already in this context, never $sample. '
-    'Choose an integer absolute expiry in the schema range, 30 to 90 seconds after context time; allow queue delay and travel at 0.5 m/s. '
+    'Choose validity short, medium or long: exactly 30, 60 or 90 seconds after submitted context time. Allow queue delay and travel at 0.5 m/s. '
     'Expiry does not extend task deadlines or measurement freshness. Fallback is wait. '
     'Optionally add reflection with a useful short summary (at most64 plain ASCII characters), at most two evidence_ids and two task_ids from this context. It is untrusted memory, not a new measurement; omit it when unnecessary. '
-    'The schema lists admissible references; you choose every action, target and step order. Coordination protocol: '
+    'The schema lists admissible references; you choose every action, target and step order. '
+    'Hypothetical examples illustrate semantics only; use IDs and positions from your actual context. '
+    'Empty tasks and observations: {"validity":"short","requires":[],"steps":[{"op":"wait","args":[]}],"fallback":"wait"}. '
+    'At(4,17), received task T needs a new level sample at(8,18), gateway G at(5,20), with sufficient deadline: '
+    '{"validity":"medium","requires":[],"steps":[{"op":"move","args":["8","18"]},{"op":"sample","args":[]},{"op":"transmit","args":["G","$sample"]}],"fallback":"wait"}. '
+    'Already holding fresh task-matching observation O and in radio contact with its gateway G: '
+    '{"validity":"short","requires":["O"],"steps":[{"op":"transmit","args":["G","O"]}],"fallback":"wait"}. '
+    'Coordination protocol: '
 )
 
 

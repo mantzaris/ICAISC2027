@@ -92,7 +92,7 @@ class Engine:
             self.ledger.reserve(op,h,aid); self.ledger.launch(op); self.ledger.acknowledge(op)
             self.agents[aid]=Agent(aid,h,op,role=self.genome["roles"][0])
         self.emit('initialize',bodies=len(self.hosts),agents=initial,credits=self.ledger.credits,
-                  backend=backend.name,engine='cpu_reference_v1',wall_clock=wall_clock)
+                  backend=backend.name,engine=getattr(world,'native_engine','cpu_reference_v1'),wall_clock=wall_clock)
 
     def emit(self,kind,**values):
         self.events.append(copy.deepcopy({'time':self.now,'kind':kind,**values}))
@@ -239,7 +239,7 @@ class Engine:
         reason=None
         if agent.pending is not None: reason='request_pending'
         elif self.now-agent.last_request<2-1e-9: reason='two_second_debounce'
-        elif self.backend.generative and (self.requests>=self.request_cap or self.host_requests[agent.host]>=12):
+        elif (self.backend.generative or getattr(self.backend,'enforces_request_budget',False)) and (self.requests>=self.request_cap or self.host_requests[agent.host]>=12):
             reason='request_budget_exhausted'
         if reason:
             signature=(tuple(sorted(agent.pending_triggers)),reason)
@@ -404,12 +404,15 @@ class Engine:
         # Stable ID arbitration; completed generation never gets evaluator data.
         for a in sorted(list(self.agents.values()),key=lambda a:a.id):
             if not a.alive: continue
+            if (a.pending is not None and a.pending.done() and
+                    hasattr(a.pending,'available_sim_time') and not a.completion_clock_set):
+                # Immutable journal/replay availability uses simulation time,
+                # independent of physical execution speed or new branch origin.
+                a.ready=max(a.ready,a.pending.available_sim_time)
+                a.completion_clock_set=True
             if a.pending is not None and a.pending.done() and self.wall_clock and not a.completion_clock_set:
                 # After a CPU/host stall, done() alone must not inject a response
                 # into simulation time before its measured wall-clock completion.
-                if hasattr(a.pending,'available_sim_time'):
-                    a.ready=max(a.ready,a.pending.available_sim_time)
-                    a.completion_clock_set=True
                 try:
                     completed=a.pending.result().completed_monotonic
                 except Exception:
@@ -429,15 +432,20 @@ class Engine:
                         raise InvalidPlan('model token cap exceeded; attempted usage retained')
                     if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
                     if getattr(response,'request_contract',None) is not None:
-                        from .schema import compile_plan_for_context
+                        from .schema import compile_plan_for_context,compile_plan_v4_for_context,VALIDITY_SECONDS
                         contract=response.request_contract
-                        if (contract.get('revision')!='private_plan_v3' or
+                        if (contract.get('revision') not in ('private_plan_v3','private_plan_v4') or
                                 contract.get('context_sha256')!=digest(a.pending_context) or
                                 contract.get('context')!=a.pending_context or
                                 contract.get('genome_sha256')!=digest(self.genome) or
                                 contract.get('min_validity')!=30 or contract.get('max_validity')!=90):
                             raise InvalidPlan('completion request contract mismatch')
-                        p=compile_plan_for_context(response.raw,a.pending_context,self.genome)
+                        if contract['revision']=='private_plan_v4':
+                            if contract.get('duration_choices')!=VALIDITY_SECONDS:
+                                raise InvalidPlan('completion duration mapping contract mismatch')
+                            p=compile_plan_v4_for_context(response.raw,a.pending_context,self.genome)
+                        else:
+                            p=compile_plan_for_context(response.raw,a.pending_context,self.genome)
                     else:
                         p=compile_plan(response.raw)
                     if p['expires']<self.now:
@@ -560,7 +568,7 @@ class Engine:
                 else 'policy_failed' if self.policy_errors else 'completed')
         return {'status':status,
                 'evidence_class':'live_development' if self.backend.generative else 'non_generative_development',
-                'engine':'cpu_reference_v1','method':self.backend.name,'world_seed':self.world.seed,
+                'engine':getattr(self.world,'native_engine','cpu_reference_v1'),'method':self.backend.name,'world_seed':self.world.seed,
                 'bodies':len(self.hosts),'weighted_numerator':numerator,'weighted_denominator':weight,
                 'completion':numerator/weight,'valid_tasks':len(self.completed),'issued_tasks':len(self.world.tasks),
                 'raw_per_100':100*len(self.completed)/len(self.world.tasks),

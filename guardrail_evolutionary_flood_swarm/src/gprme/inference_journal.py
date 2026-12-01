@@ -129,6 +129,8 @@ class CompletionJournal:
                     dispatch = self.dispatch_record(ticket)
                     origin = dispatch['wall_origin']
                     available = dispatch['minimum_ready_sim_time']
+                    replay_available=getattr(f,'available_sim_time',None)
+                    if replay_available is not None:available=max(available,replay_available)
                     if dispatch['generative'] and origin is not None:
                         available = max(available, (finished if finished is not None else time.monotonic())-origin)
                     self._append({'event': 'completion', 'ticket': ticket,
@@ -225,6 +227,7 @@ class JournaledBackend:
         self.backend, self.journal, self.branch_id = backend, journal, branch_id
         self.name, self.generative = backend.name, backend.generative
         self.delay = getattr(backend, 'delay', 0.)
+        self.enforces_request_budget=getattr(backend,'enforces_request_budget',False)
         if hasattr(backend, 'genome'):
             self.genome = backend.genome
         self._engine = None
@@ -240,9 +243,12 @@ class JournaledBackend:
         if self._engine is not None and self._engine is not engine:
             raise ValueError('backend cannot be shared by engines')
         self._engine = engine
+        if callable(getattr(self.backend,'attach_engine',None)):self.backend.attach_engine(engine)
     def submit(self, context, request_id):
         ticket = self.branch_id+':'+request_id
         origin = None if self._engine is None else self._engine.wall_start
+        if self.generative and origin is None:
+            raise ValueError('live journal dispatch requires established engine wall origin')
         self.journal.dispatch(ticket, context, request_id, self.branch_id,
                               self.name, self.generative, origin, self.delay)
         self._owned.append(ticket)

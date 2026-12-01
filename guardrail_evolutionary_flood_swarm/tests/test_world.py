@@ -53,6 +53,19 @@ class WorldDynamicsTests(unittest.TestCase):
         self.assertLess(math.dist((body.x, body.y), (10, 20)), .09)
         self.assertAlmostEqual(body.speed, 0, places=12)
 
+    def test_shared_rest_tolerance_turns_residual_but_brakes_real_coasting(self):
+        for speed,turns in ((1e-7,True),(.01,False)):
+            body=Body('h0',5,20,heading=math.pi/2,speed=speed,target=(10,20))
+            world=self.world(body);start=(body.x,body.y);heading=body.heading
+            command=world.drive_command(body)
+            self.assertEqual((body.x,body.y),start)
+            self.assertEqual(body.heading!=heading,turns)
+            self.assertLessEqual(abs(command.yaw_rate),1+1e-12)
+            self.assertLessEqual(abs(command.endpoint_speed-speed),.25*world.dt+1e-12)
+            self.assertEqual(command.endpoint_speed,0)
+            self.assertGreaterEqual(command.distance,0)
+            self.assertAlmostEqual(command.distance,speed*speed/(2*.25),places=12)
+
     def test_static_route_reaches_goal_without_crossing_inflated_obstacle(self):
         body = Body('h0', 5, 10, target=(35, 10))
         world = self.world(body, obstacles=((18., 8., 22., 14.),))

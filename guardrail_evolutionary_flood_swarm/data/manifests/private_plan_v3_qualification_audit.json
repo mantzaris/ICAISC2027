@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "status": "closed_v3_qualification_independently_audited",
+  "analysis_sha256": "2b6abfe9e01fca1999f6a50af2f6e432ec5da9c4b7f402a2f274eaf0ef2c2ee5",
+  "configuration_sha256": "2a315f49010e3fb0d6d2fcd7c4745830d47ef6d3708b5cc8a5f2aeee23dbb8b2",
+  "episodes": [
+    {
+      "seed": 100,
+      "source_commit": "e86e29aafed7edf4cb7cc6c0e9651b48de5e5c61",
+      "manifest_sha256": "08dd1fe5ce9f16a9b4370fc689db442c63083ec6f15b6b1b6012fd038d152c08",
+      "raw_sha256": "dc4522615b281b02fcb51345e2fcb93c560bf21ced1e95b8d3eb60742e63f344",
+      "metrics": {
+        "bodies": 8,
+        "charged_fraction": 0.4999999999999835,
+        "completion": 0.0,
+        "completion_tokens": 11330,
+        "credits": {
+          "A": 8,
+          "F": 8,
+          "P": 0,
+          "Q": 0
+        },
+        "decision_requests": 83,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "live_development",
+        "execution_errors": [],
+        "gpu_energy_joules": 37884.245,
+        "gpu_energy_method": "nvml_counter_delta",
+        "gpu_seconds": 199.95187083400378,
+        "gpu_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "inference_energy_normalized": 11.075500000000007,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "inherited_decision_requests": 0,
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "FIXED_LLM",
+        "model_requests": 83,
+        "model_requests_scope": "physical calls owned by this backend; inherited dispatches excluded",
+        "p95_valid_latency_seconds": null,
+        "physics_steps": 1800,
+        "plan_rejections": 38,
+        "policy_errors": [],
+        "prompt_tokens": 99425,
+        "radio_bytes": 138528,
+        "radio_kib_per_valid_task": null,
+        "raw_per_100": 0.0,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 8,
+        "role_switch_descriptor": 0.0,
+        "shared_projection_tokenization": {
+          "calls": 83,
+          "contract_id": "8f4376335a1c63b96ec77c062ddc15c4f7f507d6b2947a25000c1ef10a020f92",
+          "cpu_wall_seconds": 0.31942227402032586,
+          "scope": "CPU tokenization wall time since engine creation/restore; not model/GPU work",
+          "tokens_counted": 99425
+        },
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 0,
+        "wall_seconds": 199.66801985500206,
+        "weighted_denominator": 28,
+        "weighted_numerator": 0,
+        "world_seed": 100
+      },
+      "events": {
+        "initialize": 1,
+        "context_projected": 83,
+        "request_attempted": 83,
+        "request_submitted": 83,
+        "model_reflection": 51,
+        "plan_admitted": 66,
+        "primitive_executed": 99,
+        "trigger_detected": 206,
+        "trigger_suppressed": 135,
+        "observation": 13,
+        "plan_sample_bound": 13,
+        "plan_reference_resolved": 8,
+        "plan_rejected": 38
+      },
+      "independent_raw_contract_rejections": {
+        "expiry outside integer request-relative validity contract": 6,
+        "reflection summary exceeds64 allowed ASCII characters": 4,
+        "Unterminated string starting at: line 1 column 380 (char 379)": 1,
+        "Unterminated string starting at: line 1 column 415 (char 414)": 1,
+        "Expecting value: line 1 column 380 (char 379)": 1
+      },
+      "admitted_invalid_contracts": 0,
+      "exact_expiry_escapes": [
+        {
+          "request": "r-22",
+          "time": 28.1,
+          "expires": 55,
+          "wire_type": "int",
+          "enum_min": 59,
+          "enum_max": 118,
+          "request_body_sha256": "f7b316b465fce89189257ede91af2d8999be3029b4b68bf3c9551ae097a1af6a"
+        },
+        {
+          "request": "r-26",
+          "time": 38.2,
+          "expires": 60,
+          "wire_type": "int",
+          "enum_min": 69,
+          "enum_max": 128,
+          "request_body_sha256": "3da4865012d4200a7630b4759a3268168c9b42de8cfc569e7056ea823840c92d"
+        },
+        {
+          "request": "r-30",
+          "time": 48.8,
+          "expires": 75,
+          "wire_type": "int",
+          "enum_min": 79,
+          "enum_max": 138,
+          "request_body_sha256": "0c0f3e0ee5c33f487817181d76570832a9bc1611fe5ecc533eda7a4b306ffb2e"
+        },
+        {
+          "request": "r-35",
+          "time": 58.7,
+          "expires": 85,
+          "wire_type": "int",
+          "enum_min": 89,
+          "enum_max": 148,
+          "request_body_sha256": "2fefe81711fece59978d32303235e48f9951c6e15d4de86a42ecfc90fc8d33a9"
+        },
+        {
+          "request": "r-75",
+          "time": 158.6,
+          "expires": 180,
+          "wire_type": "int",
+          "enum_min": 189,
+          "enum_max": 248,
+          "request_body_sha256": "2d85e5c1ab2768e50509dc3f97c8a3a61cb4b5cd4c2b1cf3a084a78a9e434869"
+        },
+        {
+          "request": "r-79",
+          "time": 168.7,
+          "expires": 192,
+          "wire_type": "int",
+          "enum_min": 199,
+          "enum_max": 258,
+          "request_body_sha256": "36e76250c07667134addc1957356e7cd51f3999ec361004cc44deaa143bdfe38"
+        },
+        {
+          "request": "r-83",
+          "time": 179.0,
+          "expires": 200,
+          "wire_type": "int",
+          "enum_min": 209,
+          "enum_max": 269,
+          "request_body_sha256": "347e94899acc07e3c6dcde846449f1f1afb5289ff01c4a5c27e5447df911b18c"
+        }
+      ],
+      "generated_operations": {
+        "move": 72,
+        "sample": 22,
+        "transmit": 81,
+        "wait": 6
+      },
+      "descriptive_plan_patterns": {
+        "taskless_parsed_outputs": 48,
+        "taskless_sample_outputs": 10,
+        "taskless_wait_only_outputs": 0,
+        "moves_to_submitted_position_within_0.1m": 39,
+        "sample_in_plan": 22,
+        "sample_planned_outside_all_known_task_radii": 16,
+        "transmit_before_later_move": 58,
+        "post_sample_transmit_omits_sample_handle": 6
+      },
+      "pattern_limit": "Parsed generated plans only; geometric position is target implied by preceding move or submitted host position, not executed sensor evidence.",
+      "primitive_execution_counts": {
+        "move": 37,
+        "sample": 13,
+        "transmit": 48,
+        "wait": 1
+      },
+      "primitive_and_admission_reasons": {
+        "recipient not currently reachable": 16,
+        "plan expired during execution": 13,
+        "expiry outside integer request-relative validity contract": 4,
+        "reflection summary exceeds64 allowed ASCII characters": 4,
+        "truncated/nonstop model output": 1
+      },
+      "contexts_containing_prior_private_reflection": 74,
+      "maximum_prompt_tokens": 1697,
+      "projection_removed_records": 0,
+      "requests_per_host": {
+        "h0": 11,
+        "h1": 11,
+        "h2": 11,
+        "h3": 10,
+        "h5": 10,
+        "h4": 10,
+        "h6": 10,
+        "h7": 10
+      },
+      "physical_net_displacement_1s_to180s_m": {
+        "h0": 3.169528580370087,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 4.920380769955872,
+        "h4": 6.45960996614147,
+        "h5": 2.240000000000027,
+        "h6": 0.0,
+        "h7": 4.118499278810625
+      },
+      "one_hz_chord_path_sum_m": {
+        "h0": 14.50484511752553,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 8.06232704542938,
+        "h4": 23.816212256683546,
+        "h5": 11.120000000000115,
+        "h6": 0.0,
+        "h7": 7.306486068396923
+      }
+    },
+    {
+      "seed": 2001,
+      "source_commit": "110a6e4bf924275b0946418d6e355bb1f1c04db6",
+      "manifest_sha256": "b8fa20160bc605d52225fa974af3491365b6f79d25fe02c0df51ba08eb8af30c",
+      "raw_sha256": "e01fbcc06d316cb896780c50900535ba6e151303c132f813bc739b5228916f4d",
+      "metrics": {
+        "bodies": 8,
+        "charged_fraction": 0.4999999999999835,
+        "completion": 0.0,
+        "completion_tokens": 11285,
+        "credits": {
+          "A": 8,
+          "F": 8,
+          "P": 0,
+          "Q": 0
+        },
+        "decision_requests": 81,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "live_development",
+        "execution_errors": [],
+        "gpu_energy_joules": 38228.148,
+        "gpu_energy_method": "nvml_counter_delta",
+        "gpu_seconds": 197.71440636199986,
+        "gpu_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "inference_energy_normalized": 10.790500000000002,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "inherited_decision_requests": 0,
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "FIXED_LLM",
+        "model_requests": 81,
+        "model_requests_scope": "physical calls owned by this backend; inherited dispatches excluded",
+        "p95_valid_latency_seconds": null,
+        "physics_steps": 1800,
+        "plan_rejections": 39,
+        "policy_errors": [],
+        "prompt_tokens": 96620,
+        "radio_bytes": 151681,
+        "radio_kib_per_valid_task": null,
+        "raw_per_100": 0.0,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 7,
+        "role_switch_descriptor": 0.0,
+        "shared_projection_tokenization": {
+          "calls": 81,
+          "contract_id": "8f4376335a1c63b96ec77c062ddc15c4f7f507d6b2947a25000c1ef10a020f92",
+          "cpu_wall_seconds": 0.31086509300075704,
+          "scope": "CPU tokenization wall time since engine creation/restore; not model/GPU work",
+          "tokens_counted": 96620
+        },
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 0,
+        "wall_seconds": 197.51618696699734,
+        "weighted_denominator": 28,
+        "weighted_numerator": 0,
+        "world_seed": 2001
+      },
+      "events": {
+        "initialize": 1,
+        "context_projected": 81,
+        "request_attempted": 81,
+        "request_submitted": 81,
+        "model_reflection": 45,
+        "plan_admitted": 63,
+        "primitive_executed": 98,
+        "trigger_detected": 203,
+        "trigger_suppressed": 143,
+        "observation": 16,
+        "plan_sample_bound": 16,
+        "plan_reference_resolved": 11,
+        "plan_rejected": 39
+      },
+      "independent_raw_contract_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 3,
+        "Unterminated string starting at: line 1 column 377 (char 376)": 1,
+        "expiry outside integer request-relative validity contract": 3,
+        "Unterminated string starting at: line 1 column 378 (char 377)": 1
+      },
+      "admitted_invalid_contracts": 0,
+      "exact_expiry_escapes": [
+        {
+          "request": "r-36",
+          "time": 58.1,
+          "expires": 85,
+          "wire_type": "int",
+          "enum_min": 89,
+          "enum_max": 148,
+          "request_body_sha256": "82770b91cc2f3755fa7730df9f91b946ed3519956e9c0a2ed00e3cbc2164963e"
+        },
+        {
+          "request": "r-39",
+          "time": 68.9,
+          "expires": 90,
+          "wire_type": "int",
+          "enum_min": 99,
+          "enum_max": 158,
+          "request_body_sha256": "977081e86c02377495a356360d10b333afbe06c61d3b57ad89494f1ca2af83d7"
+        },
+        {
+          "request": "r-51",
+          "time": 98.2,
+          "expires": 120,
+          "wire_type": "int",
+          "enum_min": 129,
+          "enum_max": 188,
+          "request_body_sha256": "f7748aaf05470b9b4ce12cb93a2fb1037684fa27f397c834dbe3a217a2f5f70f"
+        }
+      ],
+      "generated_operations": {
+        "move": 79,
+        "sample": 29,
+        "transmit": 81,
+        "request": 4
+      },
+      "descriptive_plan_patterns": {
+        "taskless_parsed_outputs": 37,
+        "taskless_sample_outputs": 17,
+        "taskless_wait_only_outputs": 0,
+        "moves_to_submitted_position_within_0.1m": 47,
+        "sample_in_plan": 29,
+        "sample_planned_outside_all_known_task_radii": 27,
+        "transmit_before_later_move": 65,
+        "post_sample_transmit_omits_sample_handle": 6
+      },
+      "pattern_limit": "Parsed generated plans only; geometric position is target implied by preceding move or submitted host position, not executed sensor evidence.",
+      "primitive_execution_counts": {
+        "move": 32,
+        "sample": 16,
+        "transmit": 46,
+        "request": 4
+      },
+      "primitive_and_admission_reasons": {
+        "recipient not currently reachable": 16,
+        "reflection summary exceeds64 allowed ASCII characters": 3,
+        "plan expired during execution": 12,
+        "truncated/nonstop model output": 5,
+        "expiry outside integer request-relative validity contract": 3
+      },
+      "contexts_containing_prior_private_reflection": 68,
+      "maximum_prompt_tokens": 1667,
+      "projection_removed_records": 0,
+      "requests_per_host": {
+        "h0": 11,
+        "h1": 10,
+        "h2": 11,
+        "h3": 11,
+        "h4": 10,
+        "h5": 9,
+        "h6": 10,
+        "h7": 9
+      },
+      "physical_net_displacement_1s_to180s_m": {
+        "h0": 10.285706876185001,
+        "h1": 5.091545371855079,
+        "h2": 0.0,
+        "h3": 4.990000000000006,
+        "h4": 9.327947269995272,
+        "h5": 0.010000000000001563,
+        "h6": 0.0,
+        "h7": 4.236779338090494
+      },
+      "one_hz_chord_path_sum_m": {
+        "h0": 10.792678615903554,
+        "h1": 9.700360646437801,
+        "h2": 0.0,
+        "h3": 4.990000000000007,
+        "h4": 11.356533984135057,
+        "h5": 6.870215423435564,
+        "h6": 0.0,
+        "h7": 10.378888107716362
+      }
+    }
+  ],
+  "conclusion": "Both completed all1800 steps with zero admitted contract escapes and zero valid tasks. Engineering admission checks hold; fixed policy failed predeclared service-feasibility criterion. Live numeric enum escapes are retained and independently rejected; decoder enforcement remains unresolved.",
+  "historical_batch_closed": true,
+  "future_changes_require_new_prospective_revision": true
+}

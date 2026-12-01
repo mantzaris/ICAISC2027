@@ -234,6 +234,11 @@ def compile_plan_for_context(raw, context, genome, min_validity=30, max_validity
         except ValueError as error:raise InvalidPlan(str(error)) from error
     if value['expires'] != int(value['expires']) or value['expires'] not in expiry_choices(context,min_validity,max_validity):
         raise InvalidPlan('expiry outside integer request-relative validity contract')
+    return _validate_private_references(value,context,genome)
+
+
+def _validate_private_references(value,context,genome):
+    refs=context_references(context,genome)
     if any(i not in refs['observations'] for i in value['requires']):
         raise InvalidPlan('precondition absent from submitted private observations')
     sampled=False
@@ -299,6 +304,64 @@ def private_plan_schema(context, genome, min_validity=30, max_validity=90):
     from .reflection import reflection_schema
     result['properties']['reflection']=reflection_schema(context)
     return generation_schema(result)
+
+
+VALIDITY_SECONDS={'short':30,'medium':60,'long':90}
+COORDINATE_V4_PATTERN=r'^([0-9](\.[0-9]{1,2})?|[1-3][0-9](\.[0-9]{1,2})?|40(\.0{1,2})?)$'
+
+
+def compile_private_plan_v4(raw,context):
+    """Typed wire decoding; a model-selected label has a fixed declared meaning.
+
+    This does not repair a proposed numeric deadline. Legacy expires fields,
+    unknown labels and excessive coordinate precision are independently rejected.
+    The caller retains the exact raw proposal alongside this executable value.
+    """
+    try:
+        value=json.loads(raw) if isinstance(raw,str) else json.loads(canonical(raw))
+        if not isinstance(value,dict) or 'expires' in value:
+            raise InvalidPlan('v4 requires symbolic validity, not an expires field')
+        label=value.pop('validity',None)
+        if not isinstance(label,str) or label not in VALIDITY_SECONDS:
+            raise InvalidPlan('unknown or missing symbolic validity')
+        expiry_choices(context)  # Independently require finite nonnegative submitted time.
+        value['expires']=context['time']+VALIDITY_SECONDS[label]
+        result=compile_private_plan(value)
+        for step in result['steps']:
+            if step['op']=='move' and any(re.fullmatch(COORDINATE_V4_PATTERN,x) is None for x in step['args']):
+                raise InvalidPlan('v4 coordinates require 0..40 and at most two fractional digits')
+        return result
+    except (ValueError,TypeError,KeyError) as error:
+        if isinstance(error,InvalidPlan):raise
+        raise InvalidPlan(str(error)) from error
+
+
+def compile_plan_v4_for_context(raw,context,genome):
+    value=compile_private_plan_v4(raw,context)
+    if 'reflection' in value:
+        from .reflection import compile_reflection
+        try:compile_reflection(value['reflection'],context)
+        except ValueError as error:raise InvalidPlan(str(error)) from error
+    return _validate_private_references(value,context,genome)
+
+
+def private_plan_v4_schema(context,genome):
+    """Same causal action language with three labels and bounded coordinates."""
+    result=private_plan_schema(context,genome)
+    result['required']=['validity' if name=='expires' else name for name in result['required']]
+    result['properties']={('validity' if name=='expires' else name):
+        ({'type':'string','enum':list(VALIDITY_SECONDS)} if name=='expires' else value)
+        for name,value in result['properties'].items()}
+    def coordinate_bounds(node):
+        if isinstance(node,dict):
+            properties=node.get('properties',{})
+            if properties.get('op',{}).get('enum')==['move']:
+                properties['args']['items']['pattern']=COORDINATE_V4_PATTERN
+            for value in node.values():coordinate_bounds(value)
+        elif isinstance(node,list):
+            for value in node:coordinate_bounds(value)
+    coordinate_bounds(result)
+    return result
 
 def plan(now, *steps, requires=(), ttl=25):
     return compile_plan({'expires': now + ttl, 'requires': list(requires),

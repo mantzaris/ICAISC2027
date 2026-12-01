@@ -1,0 +1,23 @@
+{
+  "historical_evidence": "Preserve all original six native-comparison runs and original pure extraction100-seed equality evidence. This is a new controller revision, not numerical equivalence to the prior controller.",
+  "portability_limit": "Current frozen MAPPO pilot and v3 qualification sources predate this tolerance; full training/final comparisons must pin the final common controller.",
+  "prior_tolerance_m_per_s": 1e-12,
+  "reason": "Measured native residual speed1e-8..1e-7m/s blocked turning indefinitely despite practical rest.",
+  "rerun_scope": {
+    "engines": [
+      "cpu_reference",
+      "VMAS",
+      "Gazebo"
+    ],
+    "policy": "same frozen conventional development policy",
+    "runs": 6,
+    "world_seeds": [
+      4200,
+      4201
+    ]
+  },
+  "rule": "Common to CPU, VMAS and Gazebo; permit turning below1mm/s. Do not clamp native pose or velocity; retain bounded speed/yaw commands and actual-distance energy.",
+  "schema": 1,
+  "status": "prospective_common_controller_v2_before_matched_native_reruns",
+  "stopped_speed_tolerance_m_per_s": 0.001
+}
