@@ -1,0 +1,153 @@
+{
+  "actual_model_requests": 0,
+  "declaration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/validation_realizations_v1/design.json",
+    "sha256": "cd3e737df3f3fc4051cb5e672923318cf26c18d5687b9abfdd01502640722620"
+  },
+  "design_sha256": "e7500c6a4848246332c96575d3fc5c80e73420eaf0a4642a54dd71dc4ad93d74",
+  "paired_blocks": 12,
+  "pairs": [
+    {
+      "block": "validation-2200",
+      "scenario_sha256": [
+        "4874f8531625e069eab01c32d12aae0be8f3e13a343977fd0c2126c4fe82766d",
+        "b4e3a78c578f7e97ab3c713fdc230e39ac6b87daa351c1cdc61b37adb21dab80"
+      ],
+      "world_seeds": [
+        5003453385948444056,
+        1119963150726425960
+      ]
+    },
+    {
+      "block": "validation-2201",
+      "scenario_sha256": [
+        "4d0ea24f0607031659f9caf14b94bc895c3ba1a55a6554e289300f6c78b35171",
+        "de0154b122f04df2881ee9423ae67ab8413d588a22b5ed88c946d8e1fe68aad1"
+      ],
+      "world_seeds": [
+        6614299962001588301,
+        6917640376746841139
+      ]
+    },
+    {
+      "block": "validation-2202",
+      "scenario_sha256": [
+        "87037cdabae26755e4b8f77c5778c256883eae28511cfb047cfed1ca9be7e078",
+        "32abd3df5fa05179feb5c97c5e8cdaaa6fc483b027fe1c0feb727b5402c5b515"
+      ],
+      "world_seeds": [
+        4837788103199411917,
+        3086888167592212400
+      ]
+    },
+    {
+      "block": "validation-2203",
+      "scenario_sha256": [
+        "7e92b7e0f68072b238eaefcff276aa5215a204301a635fc3e7ce064514622169",
+        "657ba4cbe419c7958b52ed1a2bf958a20f49b5b40213f0381f0fe93740fb3786"
+      ],
+      "world_seeds": [
+        8050819056662954202,
+        6664338310822804728
+      ]
+    },
+    {
+      "block": "validation-2204",
+      "scenario_sha256": [
+        "956e7a82e1bf1071790ffdbb26fc5a9b995f9c0c312d1299e94c03330be03262",
+        "326fc5b40f2ce7454c4aacc1efe717f174ec4e19f794767a21a15e5a0be433b0"
+      ],
+      "world_seeds": [
+        1845327835766448743,
+        2281665829744520722
+      ]
+    },
+    {
+      "block": "validation-2205",
+      "scenario_sha256": [
+        "df9389e1f6c8c4ad70d77058a2a6f014841c771afbe5cb6179f08f7fab901da9",
+        "9e15a2ca3e5ab434295c96982a03398cf38a95d952a22220c81234293a5c776a"
+      ],
+      "world_seeds": [
+        3827413851781235541,
+        2730063037814005586
+      ]
+    },
+    {
+      "block": "validation-2206",
+      "scenario_sha256": [
+        "e6872aad0239ffd946dd702a699ecdd383cd555b18fbec25005c5978f5d7df2a",
+        "0db4ad46291c575f54fc680b9efebaaa7933b5f246a956fe2b85d3c9c35507c0"
+      ],
+      "world_seeds": [
+        9219070512314854931,
+        6143927420915318122
+      ]
+    },
+    {
+      "block": "validation-2207",
+      "scenario_sha256": [
+        "1df047d042f25816e626b77862a95b1b6784a29f9d5d8f8249a32e8d00f8bacb",
+        "908f8edaae2f7d6bdc60fea7120f5e178d31f58b2e5dbc43159e1e1baeeaf010"
+      ],
+      "world_seeds": [
+        7983212702503308672,
+        146768988817973801
+      ]
+    },
+    {
+      "block": "validation-2208",
+      "scenario_sha256": [
+        "4f2ae31b0e966f09e1ffcece0a097a643f6b420b69e64b999191e88841808caf",
+        "a99697b1c2fef1486a31b69444b50247ed6f70504669d5c1328836b1ac9fe591"
+      ],
+      "world_seeds": [
+        7927973916131696339,
+        6900337337399017190
+      ]
+    },
+    {
+      "block": "validation-2209",
+      "scenario_sha256": [
+        "1be351ae6bacd7eb0e5db3bf6b954a155b1e21421909029bd2828cdc61be237a",
+        "6c3c2491d00e5a09722d1138ca4dd7f15a72cfb909d49b29a2826f8c3b75ecfc"
+      ],
+      "world_seeds": [
+        8090826024608662801,
+        1257399197529302048
+      ]
+    },
+    {
+      "block": "validation-2210",
+      "scenario_sha256": [
+        "5b3522c3a8f1e8f45d21aa2d1746b1b5de10bbbc269cc3075525152ece6dc5cf",
+        "69c6c9d974559aacc6faaa63e40adae7b25db0ed4d69f871982ac59358cf60b3"
+      ],
+      "world_seeds": [
+        237681268382619928,
+        2868970576901371384
+      ]
+    },
+    {
+      "block": "validation-2211",
+      "scenario_sha256": [
+        "ef9590369e407767dd268af6bac9df5f0ea2fe16131ccf2208ce5e45f8ac54a6",
+        "72b11ac6e66eee5f5d9dc509374549b57310f460874d29df7f4f13b379225781"
+      ],
+      "world_seeds": [
+        4822122015257157438,
+        1063974474093205149
+      ]
+    }
+  ],
+  "policy_episodes": 0,
+  "realizations_per_block": 2,
+  "registry_file": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/validation_realizations_v1/registry.json",
+    "sha256": "4eaa5dc5e24e70840fab77e8e7e758417fc23ef34e4a357854d5cda19b33a13a"
+  },
+  "registry_sha256": "bed3aeb0ae29f14106e4179668cab8738eb630f10bbaebf4724c73bb1c2c8ddc",
+  "scope": "Construction consistency only; no performance, independence-of-layout, finalist or inferential qualification claim.",
+  "status": "passed_source_bound_environment_registry",
+  "stochastic_keys": "Engine sensor RNG/observation IDs and Network loss/delay/duplication use replaced World.seed; generation/action seeds are not changed."
+}

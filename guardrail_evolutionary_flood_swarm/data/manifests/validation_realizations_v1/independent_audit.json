@@ -1,0 +1,124 @@
+{
+  "actual_model_requests": 0,
+  "analysis_sha256": "2d9b540311517d6e2022e4271e9c6c2052eed92c5a9649f3c6c7b72814462238",
+  "confirmatory_freeze_authorized": false,
+  "distinct_environmental_keys": 24,
+  "input_sha256": {
+    "configs/development_banks.json": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a",
+    "data/manifests/validation_realizations_v1/design.json": "cd3e737df3f3fc4051cb5e672923318cf26c18d5687b9abfdd01502640722620",
+    "data/manifests/validation_realizations_v1/design_source.json": "8d871337784cee386bd26e7c90d80aca9e9ec8d37a8b5dae97bece2429fb9322",
+    "data/manifests/validation_realizations_v1/registry.json": "4eaa5dc5e24e70840fab77e8e7e758417fc23ef34e4a357854d5cda19b33a13a",
+    "data/manifests/validation_realizations_v1/registry_audit.json": "85e28bfba8b8d630e55cbac964fceb1b999a9e2dd2823d3c97b16b3bf8f0198f"
+  },
+  "paired_blocks": 12,
+  "pairs": [
+    {
+      "base_world_sha256": "c2fba4c550fb684101ede587d52e7aa0029794a9e0422a37073a160bb48018ca",
+      "block": "validation-2200",
+      "world_seeds": [
+        5003453385948444056,
+        1119963150726425960
+      ]
+    },
+    {
+      "base_world_sha256": "0bd7616d67474b265a997a1b205a0bcf7abece30d320c821f082f1b21fb6846d",
+      "block": "validation-2201",
+      "world_seeds": [
+        6614299962001588301,
+        6917640376746841139
+      ]
+    },
+    {
+      "base_world_sha256": "9bdf8c79f31a17666598ef13dbbfff152d4faa2497771bb4293716b24fae292c",
+      "block": "validation-2202",
+      "world_seeds": [
+        4837788103199411917,
+        3086888167592212400
+      ]
+    },
+    {
+      "base_world_sha256": "bc5b42d9baa77c7a8baf7f16a6de1aaa52d1092dae4dfff79f6e63a5919fc2af",
+      "block": "validation-2203",
+      "world_seeds": [
+        8050819056662954202,
+        6664338310822804728
+      ]
+    },
+    {
+      "base_world_sha256": "388e74a4b3ac195c4d62e27777a8579c07768dee385a940a2a0eb87d28b331f2",
+      "block": "validation-2204",
+      "world_seeds": [
+        1845327835766448743,
+        2281665829744520722
+      ]
+    },
+    {
+      "base_world_sha256": "c5b2aa20586a7df81efedd7dfd79172c28f62c25bb6fe0766c1fd1d45ef816b6",
+      "block": "validation-2205",
+      "world_seeds": [
+        3827413851781235541,
+        2730063037814005586
+      ]
+    },
+    {
+      "base_world_sha256": "c3726299b8815fb3fe6c8ad36d6de97639a07346ea2e4a0180d27759ecbf4fcb",
+      "block": "validation-2206",
+      "world_seeds": [
+        9219070512314854931,
+        6143927420915318122
+      ]
+    },
+    {
+      "base_world_sha256": "bd882fa2f7dffd7923a5cc989aa998a6af7e0f8137f8efeb91b5c55d44f46de2",
+      "block": "validation-2207",
+      "world_seeds": [
+        7983212702503308672,
+        146768988817973801
+      ]
+    },
+    {
+      "base_world_sha256": "9876eac789fe8d8e22839ed8fdccc3e496861a2b06623dbe325c63b4d31e6847",
+      "block": "validation-2208",
+      "world_seeds": [
+        7927973916131696339,
+        6900337337399017190
+      ]
+    },
+    {
+      "base_world_sha256": "4e951a39b5a8698491fcba0d5dfeda674d3e545885b5f11bc67cff585d2e8d4f",
+      "block": "validation-2209",
+      "world_seeds": [
+        8090826024608662801,
+        1257399197529302048
+      ]
+    },
+    {
+      "base_world_sha256": "d339497ca9905536e0dd911ebaf2335b9bc555fbc3074095254ed61f9dace404",
+      "block": "validation-2210",
+      "world_seeds": [
+        237681268382619928,
+        2868970576901371384
+      ]
+    },
+    {
+      "base_world_sha256": "1e872bf92eb564ab7398f031351e62b06a6dec642d2d814225581135516b27ad",
+      "block": "validation-2211",
+      "world_seeds": [
+        4822122015257157438,
+        1063974474093205149
+      ]
+    }
+  ],
+  "policy_episodes": 0,
+  "schema": 1,
+  "scope": [
+    "Independent SHA256 seed arithmetic, collision checks, unchanged base fields and captured-source/Git joins.",
+    "Base-world reconstruction uses the checksum-verified historical ScenarioBank generator; it is not an independent physical simulator.",
+    "Distinct pseudo-random keys are not independent layouts; all methods will share the two registered environments per fixed block.",
+    "No finalist selection, performance inference, empirical power or source/runtime safety guarantee is supplied."
+  ],
+  "source_commit": "68845b373940a16a8d92269f36c5baa5c1096335",
+  "status": "passed_independent_derivation_and_fixed_base_audit",
+  "validation_performance_accessed": false,
+  "verified_modules": 60
+}
