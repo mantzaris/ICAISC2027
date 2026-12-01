@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "passed_independent_artifact_audit",
+  "manifest": "data/manifests/gazebo_host_removal_development_v4.json",
+  "manifest_sha256": "c6f6e6ff6dcc5c5c677c24f833a9cae140be196b55010371708f2d8d70e9780f",
+  "auditor_sha256": "a1112fec619c06f622ff5313e685b153ea575bb19cfbdea006259d66168efbc7",
+  "source_modules": 56,
+  "native_folders": 5,
+  "native_outer_ticks": 215,
+  "native_microsteps": 2150,
+  "cases": [
+    {
+      "case": "moving_host_removal_with_live_survivor",
+      "ticks": 80,
+      "native_worlds": 2,
+      "removal_tick": 6,
+      "max_survivor_difference": 0.0,
+      "former_failed_x_passage_m": 1.489888025092677
+    },
+    {
+      "case": "single_last_host_removal",
+      "ticks": 15,
+      "native_worlds": 1,
+      "removal_tick": 6,
+      "max_survivor_difference": 0.0,
+      "former_failed_x_passage_m": null
+    },
+    {
+      "case": "removal_before_first_native_step",
+      "ticks": 20,
+      "native_worlds": 2,
+      "removal_tick": 1,
+      "max_survivor_difference": 0.0,
+      "former_failed_x_passage_m": null
+    }
+  ],
+  "full_fidelity_gate_passed": false,
+  "model_calls_by_auditor": 0,
+  "native_runs_by_auditor": 0,
+  "limitations": [
+    "Three development API cases only; no selected-policy fidelity result.",
+    "Gazebo hidden solver snapshot and translational motor-force certification remain unsupported.",
+    "Dependency manifest and UserCommands live hash verified; no retrospective full shared-library process-memory attestation."
+  ],
+  "raw_inventory": "work/fidelity/gazebo-host-removal-v4-independent-inventory.json",
+  "raw_inventory_sha256": "a4efd1ba0518cda8dc5d59ac3723abe42dc26b1a91d85b9f5c03e80e9453f165",
+  "raw_files": 108,
+  "raw_bytes": 3490398
+}

@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "status": "closed_native_api_development_check",
+  "all_cases_passed": true,
+  "full_fidelity_gate_passed": false,
+  "contract_sha256": "d81fcbff6969b977c99f2021703317bac003c9992dc4fbcf7968868ddb93583d",
+  "source_inventory_sha256": "5e5b3bae6b3defc0a3cdc1548e11cfb8b8af6a647a3e2b35543464e27fbdd780",
+  "raw_directory": "work/fidelity/gazebo-host-removal-v4-20261201T145854201537Z",
+  "rows": [
+    {
+      "case": "moving_host_removal_with_live_survivor",
+      "status": "passed",
+      "source_inventory_sha256": "5e5b3bae6b3defc0a3cdc1548e11cfb8b8af6a647a3e2b35543464e27fbdd780",
+      "model_calls": 0,
+      "gpu_work": false,
+      "backend_identities": [
+        {
+          "engine": "gazebo_8.15_dart_host_removal_v4_cpu",
+          "device": "cpu",
+          "native_dt": 0.01,
+          "command_dt": 0.1,
+          "wheel_radius": 0.1,
+          "physical_track": 0.44,
+          "effective_kinematic_track": 0.4,
+          "heading_gain": 2.0,
+          "body_radius": 0.25,
+          "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+          "worker_sha256": "2d6f5261dedea5c69ac5f1255ad4d9276321819266bf10745a4c23c65b1d5534",
+          "geometry_source_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+          "snapshot_supported": false,
+          "host_failure_supported": true,
+          "motor_force_observed": false,
+          "pose_or_velocity_injection": false,
+          "heading_phase": "Reset from measured actual heading at each0.1s shared command boundary; native feedback thereafter.",
+          "host_removal_contract": "recursive_native_model_removal_during_zero_time_paused_updates_before_next_physics_tick",
+          "capability_validation_required": true,
+          "user_commands_plugin_sha256": "be12ce89ac335f4d1142c8c72d1254ebb445ee5a597bc03d2ee7e1822128709e"
+        },
+        {
+          "engine": "gazebo_8.15_dart_host_removal_v4_cpu",
+          "device": "cpu",
+          "native_dt": 0.01,
+          "command_dt": 0.1,
+          "wheel_radius": 0.1,
+          "physical_track": 0.44,
+          "effective_kinematic_track": 0.4,
+          "heading_gain": 2.0,
+          "body_radius": 0.25,
+          "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+          "worker_sha256": "2d6f5261dedea5c69ac5f1255ad4d9276321819266bf10745a4c23c65b1d5534",
+          "geometry_source_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+          "snapshot_supported": false,
+          "host_failure_supported": true,
+          "motor_force_observed": false,
+          "pose_or_velocity_injection": false,
+          "heading_phase": "Reset from measured actual heading at each0.1s shared command boundary; native feedback thereafter.",
+          "host_removal_contract": "recursive_native_model_removal_during_zero_time_paused_updates_before_next_physics_tick",
+          "capability_validation_required": true,
+          "user_commands_plugin_sha256": "be12ce89ac335f4d1142c8c72d1254ebb445ee5a597bc03d2ee7e1822128709e"
+        }
+      ],
+      "ticks": 80,
+      "removal_tick": 6,
+      "failed_host_last_position": [
+        6.5,
+        5.0318746947388755
+      ],
+      "maximum_survivor_difference_vs_absent_control": 0.0,
+      "removal_audit": [
+        {
+          "iteration": 50,
+          "sim_time": 0.5,
+          "paused": true,
+          "dt": 0.0,
+          "presence": {
+            "h1": true
+          }
+        },
+        {
+          "iteration": 50,
+          "sim_time": 0.5,
+          "paused": true,
+          "dt": 0.0,
+          "presence": {
+            "h1": false
+          }
+        }
+      ],
+      "native_run_paths": [
+        "work/fidelity/gazebo-native-v4/8959c5a070634f47b206f652aef9a883",
+        "work/fidelity/gazebo-native-v4/012e20e11dab43b7b821d4869487ee03"
+      ],
+      "wall_seconds": 5.456947455997579,
+      "cpu_seconds_parent": 0.119360066,
+      "cpu_seconds_native_children": 1.434249,
+      "trace_sha256": "eb03cb2246fa37ae10f4e10a2efd2f4f7328d054b86ae01bdfa633e44dcbfedb",
+      "returncode": 0,
+      "native_path_journal": {
+        "path": "work/fidelity/gazebo-host-removal-v4-20261201T145854201537Z/moving_host_removal_with_live_survivor-native-paths.jsonl",
+        "sha256": "7d34a39a3d9d0ccd883089cb39cd9cc9d0e5c7da9561bb123ff7831f28c0d119"
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "single_last_host_removal",
+      "status": "passed",
+      "source_inventory_sha256": "5e5b3bae6b3defc0a3cdc1548e11cfb8b8af6a647a3e2b35543464e27fbdd780",
+      "model_calls": 0,
+      "gpu_work": false,
+      "backend_identities": [
+        {
+          "engine": "gazebo_8.15_dart_host_removal_v4_cpu",
+          "device": "cpu",
+          "native_dt": 0.01,
+          "command_dt": 0.1,
+          "wheel_radius": 0.1,
+          "physical_track": 0.44,
+          "effective_kinematic_track": 0.4,
+          "heading_gain": 2.0,
+          "body_radius": 0.25,
+          "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+          "worker_sha256": "2d6f5261dedea5c69ac5f1255ad4d9276321819266bf10745a4c23c65b1d5534",
+          "geometry_source_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+          "snapshot_supported": false,
+          "host_failure_supported": true,
+          "motor_force_observed": false,
+          "pose_or_velocity_injection": false,
+          "heading_phase": "Reset from measured actual heading at each0.1s shared command boundary; native feedback thereafter.",
+          "host_removal_contract": "recursive_native_model_removal_during_zero_time_paused_updates_before_next_physics_tick",
+          "capability_validation_required": true,
+          "user_commands_plugin_sha256": "be12ce89ac335f4d1142c8c72d1254ebb445ee5a597bc03d2ee7e1822128709e"
+        }
+      ],
+      "ticks": 15,
+      "removal_tick": 6,
+      "failed_host_last_position": [
+        5.0318746947388755,
+        5.0
+      ],
+      "maximum_survivor_difference_vs_absent_control": 0.0,
+      "removal_audit": [
+        {
+          "iteration": 50,
+          "sim_time": 0.5,
+          "paused": true,
+          "dt": 0.0,
+          "presence": {
+            "h0": true
+          }
+        },
+        {
+          "iteration": 50,
+          "sim_time": 0.5,
+          "paused": true,
+          "dt": 0.0,
+          "presence": {
+            "h0": false
+          }
+        }
+      ],
+      "native_run_paths": [
+        "work/fidelity/gazebo-native-v4/2639fa8c224b4b0bb2eea78852adefd8"
+      ],
+      "wall_seconds": 2.2749357569991844,
+      "cpu_seconds_parent": 0.021974717999999976,
+      "cpu_seconds_native_children": 0.34308199999999994,
+      "trace_sha256": "629b1b61e427f26d326053db3c9b2e20bcfa8287c4e442a4de7bccfe8a438542",
+      "returncode": 0,
+      "native_path_journal": {
+        "path": "work/fidelity/gazebo-host-removal-v4-20261201T145854201537Z/single_last_host_removal-native-paths.jsonl",
+        "sha256": "dfdf8e22337d825340739e3637694967d1e35048856257d6f3c13b7d98609cf6"
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "removal_before_first_native_step",
+      "status": "passed",
+      "source_inventory_sha256": "5e5b3bae6b3defc0a3cdc1548e11cfb8b8af6a647a3e2b35543464e27fbdd780",
+      "model_calls": 0,
+      "gpu_work": false,
+      "backend_identities": [
+        {
+          "engine": "gazebo_8.15_dart_host_removal_v4_cpu",
+          "device": "cpu",
+          "native_dt": 0.01,
+          "command_dt": 0.1,
+          "wheel_radius": 0.1,
+          "physical_track": 0.44,
+          "effective_kinematic_track": 0.4,
+          "heading_gain": 2.0,
+          "body_radius": 0.25,
+          "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+          "worker_sha256": "2d6f5261dedea5c69ac5f1255ad4d9276321819266bf10745a4c23c65b1d5534",
+          "geometry_source_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+          "snapshot_supported": false,
+          "host_failure_supported": true,
+          "motor_force_observed": false,
+          "pose_or_velocity_injection": false,
+          "heading_phase": "Reset from measured actual heading at each0.1s shared command boundary; native feedback thereafter.",
+          "host_removal_contract": "recursive_native_model_removal_during_zero_time_paused_updates_before_next_physics_tick",
+          "capability_validation_required": true,
+          "user_commands_plugin_sha256": "be12ce89ac335f4d1142c8c72d1254ebb445ee5a597bc03d2ee7e1822128709e"
+        },
+        {
+          "engine": "gazebo_8.15_dart_host_removal_v4_cpu",
+          "device": "cpu",
+          "native_dt": 0.01,
+          "command_dt": 0.1,
+          "wheel_radius": 0.1,
+          "physical_track": 0.44,
+          "effective_kinematic_track": 0.4,
+          "heading_gain": 2.0,
+          "body_radius": 0.25,
+          "dependency_manifest_sha256": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f",
+          "worker_sha256": "2d6f5261dedea5c69ac5f1255ad4d9276321819266bf10745a4c23c65b1d5534",
+          "geometry_source_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+          "snapshot_supported": false,
+          "host_failure_supported": true,
+          "motor_force_observed": false,
+          "pose_or_velocity_injection": false,
+          "heading_phase": "Reset from measured actual heading at each0.1s shared command boundary; native feedback thereafter.",
+          "host_removal_contract": "recursive_native_model_removal_during_zero_time_paused_updates_before_next_physics_tick",
+          "capability_validation_required": true,
+          "user_commands_plugin_sha256": "be12ce89ac335f4d1142c8c72d1254ebb445ee5a597bc03d2ee7e1822128709e"
+        }
+      ],
+      "ticks": 20,
+      "removal_tick": 1,
+      "failed_host_last_position": [
+        6.5,
+        5.0
+      ],
+      "maximum_survivor_difference_vs_absent_control": 0.0,
+      "removal_audit": [
+        {
+          "iteration": 0,
+          "sim_time": 0.0,
+          "paused": true,
+          "dt": 0.0,
+          "presence": {
+            "h1": true
+          }
+        },
+        {
+          "iteration": 0,
+          "sim_time": 0.0,
+          "paused": true,
+          "dt": 0.0,
+          "presence": {
+            "h1": false
+          }
+        }
+      ],
+      "native_run_paths": [
+        "work/fidelity/gazebo-native-v4/f636755919984d609fbd5f5004e33632",
+        "work/fidelity/gazebo-native-v4/8633ebcd7c544e0389ed066393c01cbd"
+      ],
+      "wall_seconds": 4.663342489999195,
+      "cpu_seconds_parent": 0.04520880299999999,
+      "cpu_seconds_native_children": 0.8700079999999999,
+      "trace_sha256": "95b77fdbebc60013c47ac08e09de8f7d0acd3a125d9c4dfab26c2a9bf0c9da75",
+      "returncode": 0,
+      "native_path_journal": {
+        "path": "work/fidelity/gazebo-host-removal-v4-20261201T145854201537Z/removal_before_first_native_step-native-paths.jsonl",
+        "sha256": "ee54b8d57096c7a189876e774dc9247fa418a5ba8a02b4596957eee50df437b1"
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "wall_seconds": 13.01081585099746,
+  "model_calls": 0,
+  "gpu_work": false,
+  "automatic_retry": false
+}
