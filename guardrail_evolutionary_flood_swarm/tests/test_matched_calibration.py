@@ -1,6 +1,7 @@
 """Deterministic arithmetic fixtures only; no Monte Carlo dataset generation."""
-import importlib.util,json,unittest
+import importlib.util,json,unittest,subprocess,sys,os
 from pathlib import Path
+from historical_source import historical_root
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('matched_calibration',ROOT/'analysis/calibrate_matched_bootstrap.py')
@@ -27,7 +28,15 @@ class MatchedCalibrationTests(unittest.TestCase):
         self.assertEqual(m.summarize(point,ci,.05,1e-12)['supported'],1)
     def test_declared_scenarios_bounded_analytically_without_random_draws(self):
         spec=json.loads((ROOT/'analysis/bootstrap_matched_calibration_v1.json').read_text())
-        m.validate(spec)
+        # This is a completed source-pinned calibration, not a new run under
+        # the compact search implementation. Preserve its original SHA checks.
+        archived=historical_root()
+        self.assertEqual(m.sha(archived/'analysis/calibrate_matched_bootstrap.py'),m.sha(ROOT/'analysis/calibrate_matched_bootstrap.py'))
+        code="import importlib.util,json,pathlib,sys;root=pathlib.Path(sys.argv[1]);s=importlib.util.spec_from_file_location('closed_matched',root/'analysis/calibrate_matched_bootstrap.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.validate(json.loads((root/'analysis/bootstrap_matched_calibration_v1.json').read_text()))"
+        subprocess.run([sys.executable,'-c',code,str(archived)],check=True,capture_output=True,
+            env=dict(os.environ,PYTHONPATH=str(archived/'src'),PYTHONDONTWRITEBYTECODE='1'))
+        if any(m.sha(ROOT/name)!=value for name,value in spec['source_sha256'].items()):
+            with self.assertRaisesRegex(ValueError,'declared source changed'):m.validate(spec)
         for row in spec['scenarios']:
             h=row['halfwidths']
             for loading in (1,abs(row['comparator_shared_loading'])):

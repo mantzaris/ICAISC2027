@@ -102,7 +102,10 @@ class JobStore:
         Only PILOT/TRAIN/DEVELOPMENT_TUNING/VALIDATION/FIXTURE suites bypass confirmatory freeze.
         Explicit infra-failure status is required before any retry.
         """
-        if spec.suite not in {"PILOT", "TRAIN", "DEVELOPMENT_TUNING", "VALIDATION", "FIXTURE"}:
+        if spec.suite.startswith("COMPACT_"):
+            from .compact_scope import require_job_freeze
+            require_job_freeze(protocol,spec)
+        elif spec.suite not in {"PILOT", "TRAIN", "DEVELOPMENT_TUNING", "VALIDATION", "FIXTURE"}:
             if protocol is None or require_frozen(protocol) != spec.protocol_hash:
                 raise ValueError("confirmatory job must bind the frozen protocol")
         with self._locked(spec.key) as directory:

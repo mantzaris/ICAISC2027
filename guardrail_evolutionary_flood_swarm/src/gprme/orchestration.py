@@ -142,8 +142,11 @@ class SearchCoordinator:
         self.operator_contract=deepcopy(operator_contract);once(self.root/'operator_contract.json',operator_contract)
         require(evaluator.job_suite=='TRAIN','Search requires TRAIN job namespace')
         require(evaluator.policy_seed==identity['policy_seed'] and evaluator.source_commit==identity['source_commit'],'evaluator source/policy seed differs')
-        self.edges=validate_edge_artifact(checked(identity['empirical_edges']))
-        from .panel_assignment import validate_search_identity
+        edge_artifact=checked(identity['empirical_edges'])
+        require(('compact_protocol' in identity)==(edge_artifact.get('schema')=='gprme.compact_fixed_edges.v1'),'original and compact edge protocols cannot be mixed')
+        if 'compact_protocol' in identity:require(edge_artifact['compact_protocol']==identity['compact_protocol'],'compact edge scope differs')
+        self.edges=validate_edge_artifact(edge_artifact)
+        from .compact_scope import validate_search_identity
         assignment=validate_search_identity(identity,evaluator.config,operator_contract)
         validate_panel_bank(evaluator.config,identity['bank'],suite='TRAIN',policy_seed=evaluator.policy_seed,registered_panel=assignment['panel'])
         require(evaluator.timing_mode==identity['timing_mode'] and evaluator.method==identity['method'],'evaluator timing/method differs from readiness')
@@ -243,7 +246,7 @@ class SearchCoordinator:
             while len(search.history)<proposal_limit or search.pending is not None:
                 bind_evaluator(self.identity,self.panels.evaluator)
                 if 'panel_assignment' in self.identity:
-                    from .panel_assignment import validate_search_identity
+                    from .compact_scope import validate_search_identity
                     validate_search_identity(self.identity,self.panels.evaluator.config,self.operator_contract)
                 cost=self.physical_costs();require(not cost['unknown'],'unknown physical work blocks another proposal')
                 next_tx=self.root/'proposals'/f'{len(search.history):06d}'
@@ -273,6 +276,9 @@ def derive_empirical_edges(records,bins=6):
             'sampling_unit':'ordered proposal evaluations; repeated canonical genomes explicitly counted, not independent genome draws'}
 
 def validate_edge_artifact(artifact):
+    if artifact.get('schema')=='gprme.compact_fixed_edges.v1':
+        from .compact_scope import fixed_edges
+        return fixed_edges(artifact)
     require(artifact.get('status')=='measured_empirical_edges_frozen','measured pilot edges required before Search')
     expected=derive_empirical_edges(artifact['observations'],artifact['bins'])
     require(expected['edges']==artifact['edges'],'edge values differ from complete empirical observations')

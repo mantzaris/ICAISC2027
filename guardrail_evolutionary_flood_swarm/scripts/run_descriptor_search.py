@@ -65,7 +65,7 @@ def main():
         require([r['proposal_index'] for r in selected]==cfg['eligible_proposal_indices'],'complete ordered proposal set differs')
         validate_panel_bank(panel,cfg['bank'],suite='PILOT',policy_seed=cfg['policy_seed'],common_bank_reference=cfg['common_bank'])
     elif selected_stage=='search':
-        from gprme.panel_assignment import validate_search_identity
+        from gprme.compact_scope import validate_search_identity
         assignment=validate_search_identity(cfg,panel,cfg['operator_contract'])
         validate_panel_bank(panel,cfg['bank'],suite='TRAIN',policy_seed=cfg['policy_seed'],registered_panel=assignment['panel']);validate_edge_artifact(checked(cfg['empirical_edges']))
     if args.stage=='check':print(json.dumps({'status':'offline_gate_checks_passed','actual_model_requests':0,'live_installation_not_yet_checked':True}));return
@@ -131,7 +131,7 @@ def main():
     operator=cfg['operator_contract']
     def mutation_factory(journal,store):return ModelMutation(endpoint,transport['model'],transport['model_revision'],tokenizer,transport['tokenizer_revision'],lambda row:{'gpu_seconds':row['end_wall']-row['start_wall'],'allocation_basis':'exclusive request wall interval; whole mutation stage charged separately'},run_id=out.name,journal_dir=journal,seed=operator['seed'],installation_manifest_sha256=verification['installation_sha256'],operator_revision=cfg['operator_revision'],feedback_provider=store,runtime_contract_revision=cfg['runtime_contract_revision'],emitter_seed=operator.get('target_emitter',{}).get('seed'))
     coordinator=SearchCoordinator(out/'search',cfg,evaluator,mutation_factory,lambda path:GPUTelemetry(cfg['execution_contract']['gpu_uuid'],path),lambda value:compile_runtime_genome(value,count),operator_contract=operator,source_hashes=expected)
-    edges=validate_edge_artifact(checked(cfg['empirical_edges']));search=Search(cfg['method'],panel['panel'],edges,cfg['parent_selection_seed'],scalar_lambda=cfg['scalar_lambda'],population_size=cfg['population_size'],mutation_revision=cfg['operator_revision'])
+    edges=validate_edge_artifact(checked(cfg['empirical_edges']));search=Search(cfg['method'],panel['panel'],edges,cfg['parent_selection_seed'],scalar_lambda=cfg['scalar_lambda'],population_size=cfg['population_size'],mutation_revision=cfg['operator_revision'],archive_revision=cfg.get('archive_revision','empirical_six_bins_v1'))
     search,_=coordinator.run(search,feedback,proposal_limit=cfg['proposal_limit'],seed_genome=seed_genome,explicit_resume=args.resume_sealed)
     print(json.dumps({'status':'search_stopped_at_declared_boundary','proposals':len(search.history),'pending':search.pending is not None,'physical_costs':coordinator.physical_costs()}))
 if __name__=='__main__':

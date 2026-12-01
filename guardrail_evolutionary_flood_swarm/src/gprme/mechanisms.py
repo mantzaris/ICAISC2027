@@ -4,7 +4,7 @@ import copy,hashlib
 from types import SimpleNamespace
 from .schema import canonical,digest,InvalidPlan
 
-ARMS=frozenset({'full','no_episodic_retrieval','no_replication','no_peer_coordination',
+ARMS=frozenset({'full','no_episodic_retrieval','no_private_memory','no_role_changes','no_replication','no_peer_coordination',
                 'no_peer_coordination_cost_retained','evidence_content_shuffle',
                 'zero_modeled_latency','deterministic_actual_latency','deterministic_matched_latency'})
 
@@ -53,6 +53,13 @@ class MechanismState:
     def submitted(self,agent):
         if self.spec.arm=='no_episodic_retrieval':self.epochs[agent.id]=self.sequence
     def retrieval_agent(self,agent):
+        if self.spec.arm=='no_private_memory':
+            # Only the policy's retrieval view is removed. Raw authentic evidence
+            # remains available for audit/execution; live task queue is retained.
+            values=vars(agent).copy()
+            values.update(observations={},assertions=[],sent={})
+            self.count('private_memory_views_removed')
+            return SimpleNamespace(**values)
         if self.spec.arm!='no_episodic_retrieval':return agent
         epoch=self.epochs.get(agent.id,-1);observed=self.observation_receipts.get(agent.id,{})
         assertions=self.assertion_receipts.get(agent.id,{});sent=self.sent_receipts.get(agent.id,{})

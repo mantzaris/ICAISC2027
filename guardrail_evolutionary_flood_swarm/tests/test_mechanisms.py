@@ -99,4 +99,27 @@ class MechanismTests(unittest.TestCase):
         restored=Engine.restore(snapshot,backend,expected_mechanism={'arm':'no_episodic_retrieval','seed':7});self.addCleanup(restored.close)
         self.assertEqual(restored.actor_context(restored.agents['a0'])['observations'],[])
         self.assertEqual(restored.mechanisms.spec,e.mechanisms.spec)
+    def test_compact_memory_removal_retains_raw_evidence_and_live_tasks(self):
+        e=self.engine('no_private_memory');a,first,_=self.observations(e)
+        a.tasks['t0']=e.world.tasks[0];a.assertions.append({'type':'model_reflection','content':'stored'})
+        a.sent['h1:o1']=e.now
+        before=copy.deepcopy((a.observations,a.assertions,a.sent,e.observation_registry))
+        context=e.actor_context(a)
+        self.assertEqual((context['observations'],context['assertions'],context['sent']),([],[],[]))
+        self.assertEqual(len(context['tasks']),1)
+        self.assertEqual((a.observations,a.assertions,a.sent,e.observation_registry),before)
+        self.assertTrue(e._primitive(a,{'op':'inspect','args':['o1']}))
+        self.assertEqual(e.mechanisms.counters['private_memory_views_removed'],1)
+
+    def test_compact_role_guard_prevents_executed_role_change_only(self):
+        e=self.engine('no_role_changes');a=e.agents['a0'];e.now=30.
+        before=(a.role,a.role_since,e.role_changes,e.ledger.snapshot())
+        other=next(r for r in e.genome['roles'] if r!=a.role)
+        with self.assertRaisesRegex(InvalidPlan,'role change disabled'):
+            e._primitive(a,{'op':'role','args':[other]})
+        self.assertEqual((a.role,a.role_since,e.role_changes,e.ledger.snapshot()),before)
+        self.assertTrue(e._primitive(a,{'op':'role','args':[a.role]}))
+        self.assertEqual(e.mechanisms.counters['role_change_disabled'],1)
+        self.assertEqual(e.structural_violations,0)
+
 if __name__=='__main__':unittest.main()

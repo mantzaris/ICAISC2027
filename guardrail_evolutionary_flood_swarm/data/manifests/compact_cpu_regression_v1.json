@@ -1,0 +1,26 @@
+{
+  "schema": "gprme.compact_cpu_regression.v1",
+  "status": "passed_532_unique_cpu_tests",
+  "actual_model_requests": 0,
+  "test_executions": 532,
+  "unique_test_ids": 532,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "source_files": 339,
+  "source_unchanged": true,
+  "raw_directory": "work/compact_cpu_regression_v2",
+  "raw_result_sha256": "1b27149aa02aab4fb03f9560176b869b95d748d54d48d09193b75a1f8c2869ab",
+  "test_log_sha256": "0f82c3a83689a198ff51bff109ec380b5a85dc9f0f1a2da7cd5eba9ae70a65b9",
+  "wall_seconds": 200.42151129400008,
+  "waited_child_cpu_seconds": 118.01911399999999,
+  "first_attempt": {
+    "directory": "work/compact_cpu_regression_v1",
+    "result_sha256": "ab3944a6309cc26a0d7a0d7494035f57f5c430220b00fbe3eb0d7744a6c8de72",
+    "failures": 1,
+    "errors": 2,
+    "cause": "Historical source-bound calibration/native evidence correctly rejected amended main. Tests now validate their verified archived sources and keep current-source rejection."
+  },
+  "additional_preflight": "All six preflight captured search configurations passed offline gates; no requests; work/compact_search_preflight_v1/queue.json",
+  "scope": "CPU implementation checks only; no scientific performance/adequacy claims."
+}

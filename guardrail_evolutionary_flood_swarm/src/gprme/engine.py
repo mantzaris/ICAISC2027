@@ -402,6 +402,10 @@ class Engine:
             allowed=(self.genome or {}).get('roles',['sampler','verifier','relay','analyst'])
             if args[0] not in allowed: raise InvalidPlan('role outside frozen genome')
             if args[0]==a.role: return True
+            if self.mechanisms.spec.arm=='no_role_changes':
+                self.mechanisms.count('role_change_disabled')
+                self.emit('mechanism_role_change_disabled',agent=a.id,requested_role=args[0])
+                raise InvalidPlan('role change disabled by prospective mechanism')
             if self.now-a.role_since<10-1e-9: raise InvalidPlan('minimum live role hold')
             old=a.role; a.role=args[0]; a.role_since=self.now; self.role_changes+=1
             self.emit('role_changed',agent=a.id,previous=old,role=a.role); return True

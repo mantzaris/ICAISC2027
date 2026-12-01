@@ -1,6 +1,7 @@
 """CPU-only capability/ref-capture joins; no model or native physics execution."""
 import copy,importlib.util,json,tempfile,unittest
 from pathlib import Path
+from historical_source import historical_root
 from unittest.mock import patch
 from gprme.native_evaluation import validate_capabilities,reference,document,adapt_world,HOST_REMOVAL_ENGINES
 from gprme.fixed_llm_tuning import checksum
@@ -13,12 +14,20 @@ ROOT=Path(__file__).resolve().parents[1]
 class CapabilityTests(unittest.TestCase):
     def setUp(self):
         self.config=json.loads((ROOT/'configs/selected_native_fidelity_v2.json').read_text());self.bank={'worlds':[{'world':{'host_failure':[2.,'h1']}}]}
+        archived=historical_root()/'src/gprme/native_evaluation.py'
+        self.assertEqual(checksum(archived),checksum(ROOT/'src/gprme/native_evaluation.py'))
+        spec=importlib.util.spec_from_file_location('gprme.historical_native_capability',archived)
+        self.historical=importlib.util.module_from_spec(spec);spec.loader.exec_module(self.historical)
+
     def test_audited_capability_allows_preflight_not_protocol_freeze(self):
-        validate_capabilities(self.config,self.bank,ROOT)
+        self.historical.validate_capabilities(self.config,self.bank,ROOT)
+        # Compact executor amendments do not inherit the old source-bound gate.
+        with self.assertRaisesRegex(ValueError,'capability source changed'):
+            validate_capabilities(self.config,self.bank,ROOT)
         self.assertIsNone(self.config['frozen_protocol']);self.assertIsNone(self.config['selection_manifest'])
     def test_changed_backend_or_missing_receipt_rejected(self):
         c=copy.deepcopy(self.config);c['backend_identities']['host_removal_gazebo_v4']['host_failure_supported']=False
-        with self.assertRaisesRegex(ValueError,'backend differs'):validate_capabilities(c,self.bank,ROOT)
+        with self.assertRaisesRegex(ValueError,'backend differs'):self.historical.validate_capabilities(c,self.bank,ROOT)
         c=copy.deepcopy(self.config);c['host_removal_capability']=None
         with self.assertRaisesRegex(ValueError,'reference required'):validate_capabilities(c,self.bank,ROOT)
     def test_declared_capability_source_change_rejected(self):

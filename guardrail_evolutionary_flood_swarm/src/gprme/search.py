@@ -141,17 +141,23 @@ class Search:
     must reject invalid genomes by raising ValueError. All attempts count.
     Infrastructure errors propagate; they must be recorded/retried by JobStore.
     """
-    def __init__(self, method, fixed_panel, edges, seed, scalar_lambda=0.0, population_size=36, mutation_revision="legacy_v1"):
+    def __init__(self, method, fixed_panel, edges, seed, scalar_lambda=0.0, population_size=36, mutation_revision="legacy_v1", archive_revision="empirical_six_bins_v1"):
         if method not in {"FULL", "ORDINARY_QD", "SCALAR_EVOLUTION"}:
             raise ValueError("unknown searched method")
         if set(fixed_panel) != {"healthy", "partition", "fault", "mixed"} or len(set(fixed_panel.values())) != 4:
             raise ValueError("four distinct balanced worlds required")
         if scalar_lambda < 0 or not math.isfinite(scalar_lambda) or population_size < 1:
             raise ValueError("invalid scalar configuration")
+        if archive_revision not in ("empirical_six_bins_v1", "compact_fixed_bins_v1"):
+            raise ValueError("unknown archive revision")
         for axis in ("rho", "recovery", "switch"):
-            if axis not in edges or len(edges[axis]) != 5:
-                raise ValueError("pilot-derived six-bin edges required for every descriptor")
+            if archive_revision == "empirical_six_bins_v1":
+                if axis not in edges or len(edges[axis]) != 5:
+                    raise ValueError("pilot-derived six-bin edges required for every descriptor")
+            elif axis not in edges or list(edges[axis]) != [.5]:
+                raise ValueError("compact fixed grid requires exactly0.5 on each axis")
             cell(0.0, edges[axis])
+        self.archive_revision = archive_revision
         from .mutation_policy import LEGACY_REVISION, REVISION, EXPLORATION_REVISION
         from .mutation_delta import REVISION as DELTA_REVISION
         from .mutation_emitter import REVISION as TARGET_REVISION
@@ -335,7 +341,7 @@ class Search:
 
     def state_dict(self):
         """Serializable checkpoint; preserve raw proposal history externally."""
-        return {"schema": 1, "method": self.method, "panel": self.panel,
+        return {"schema": 1, "archive_revision": self.archive_revision, "method": self.method, "panel": self.panel,
                 "panel_hash": self.panel_hash, "edges": self.edges,
                 "scalar_lambda": self.scalar_lambda, "population_size": self.population_size,
                 "mutation_revision": self.mutation_revision,
@@ -350,7 +356,7 @@ class Search:
         if state.get("schema") != 1 or canonical_hash(state["panel"]) != state["panel_hash"]:
             raise ValueError("invalid checkpoint schema/panel")
         result = cls(state["method"], state["panel"], state["edges"], 0,
-                     state["scalar_lambda"], state["population_size"], state.get("mutation_revision", "legacy_v1"))
+                     state["scalar_lambda"], state["population_size"], state.get("mutation_revision", "legacy_v1"), state.get("archive_revision", "empirical_six_bins_v1"))
         def tuples(value):
             return tuple(tuples(v) for v in value) if isinstance(value, (list, tuple)) else value
         result.rng.setstate(tuples(state["rng_state"]))
