@@ -1,0 +1,38 @@
+{
+  "reviewed_commit": "3782cacd805187e046be1c5944a194b5ca18b6f7",
+  "reviewed_file_sha256": {
+    "src/gprme/mappo.py": "48137557d23e1a7ce8cb6d6eafae7361726dfe97129816f9546c01f2dbc326a9",
+    "scripts/train_mappo.py": "4eee9a6230c703a86ec11d37782d8d960c6deb39a2fde1cd76e5aa86b1e49ba4",
+    "configs/mappo_development.json": "3cf2d6a4f11e8e2571f1c53b603914a43eb96ac0b219dff553b549354bac17ae",
+    "tests/test_mappo.py": "c899ad08db741497d577b3c32527bc82b37b345fc88d654d1c8801f9b2ccf3a1"
+  },
+  "review_type": "independent static algorithm and collector review before corrective edits",
+  "findings": [
+    {
+      "id": "MAPPO-R1",
+      "priority": "P1",
+      "source": "src/gprme/mappo.py:finish_trajectory",
+      "issue": "Per-second discounting is applied to bootstrap and GAE but interval team rewards are undiscounted cumulative differences. Moving a reward from1s to50s inside the same inter-decision interval leaves its immediate return contribution unchanged.",
+      "required_correction": "Retain timestamped team completion increments and sum gamma**(reward_time-decision_time)*increment within each interval; regression at1s versus50s."
+    },
+    {
+      "id": "MAPPO-R2",
+      "priority": "P1",
+      "source": "src/gprme/mappo.py:finish_trajectory and scripts/train_mappo.py death collection",
+      "issue": "Terminating reward accumulation at actor death/retirement excludes delayed effects on final team completion and changes the advertised team objective; beneficial retirement can lose subsequent credit.",
+      "required_correction": "After the actor stops making decisions, its final action still receives discounted subsequent team increments through episode end; no further actor bootstrap or actor actions are invented."
+    }
+  ],
+  "positive_boundaries": [
+    "Deployment actor uses only its common private context and public map.",
+    "Central pooled actor features and ground-truth team completion are constructed only by the training collector.",
+    "Action enumeration uses received tasks/observations and public gateways, not unreceived tasks or evaluator truth.",
+    "Actual joint physics transitions, actor decisions, CPU process time and wall time are metered separately."
+  ],
+  "limits": [
+    "Static review is not a learning-adequacy result.",
+    "The first retained pilot/checkpoints must be labeled affected by these implementation defects.",
+    "State/action feature hashing collisions, finite action dictionary, training horizon/entropy and baseline convergence still need development adequacy checks.",
+    "Later fixes require fresh tests and a distinct source-version training attempt."
+  ]
+}

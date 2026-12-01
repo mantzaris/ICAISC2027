@@ -163,8 +163,22 @@ class MAPPOController:
         return actions.plans[choice]
 
 
-def finish_trajectory(records,terminal_reward,terminal_time,gamma=.99,lam=.95,death_times=None):
-    """Semi-Markov GAE: seconds between decisions, never one robot=one joint tick."""
+def finish_trajectory(records,terminal_reward,terminal_time,*,reward_events,gamma=.99,lam=.95):
+    """Semi-Markov GAE with timestamped interval rewards.
+
+    A retired/dead actor has no later decision or value bootstrap, but its last
+    action receives the remaining team return: evidence sent before retirement
+    can still complete a task later. Discount reward at its actual delivery time.
+    """
+    if not 0<gamma<=1 or not 0<=lam<=1:
+        raise ValueError('invalid temporal discount')
+    events=list(reward_events)
+    if any(not math.isfinite(t) or not math.isfinite(r) or r<0 or t<0 or t>terminal_time for t,r in events):
+        raise ValueError('invalid timestamped team reward')
+    if [t for t,r in events]!=sorted(t for t,r in events):
+        raise ValueError('team reward events must be chronological')
+    if abs(sum(r for t,r in events)-terminal_reward)>1e-8:
+        raise ValueError('timestamped reward does not reconcile to completion')
     grouped={}
     for r in records:grouped.setdefault(r['agent'],[]).append(r)
     for aid,rows in grouped.items():
@@ -172,14 +186,14 @@ def finish_trajectory(records,terminal_reward,terminal_time,gamma=.99,lam=.95,de
         for i in range(len(rows)-1,-1,-1):
             row=rows[i];last=i==len(rows)-1
             next_time=terminal_time if last else rows[i+1]['time']
-            # A dead actor has no bootstrap. Team reward after death is excluded
-            # by collector-provided terminal reward/time for that actor.
-            end_reward=terminal_reward
-            if last and death_times and aid in death_times:
-                next_time,end_reward=death_times[aid]
-            reward=(end_reward if last else rows[i+1]['reward_before'])-row['reward_before']
-            elapsed=max(0.,next_time-row['time'])
-            discount=gamma**elapsed;next_value=0. if last else rows[i+1]['old_value']
+            if next_time<row['time']:raise ValueError('nonmonotonic actor decisions')
+            expected_before=sum(r for t,r in events if t<=row['time']+1e-8)
+            if abs(expected_before-row['reward_before'])>1e-8:
+                raise ValueError('collector reward/context boundary mismatch')
+            reward=sum((gamma**(t-row['time']))*r for t,r in events
+                       if row['time']+1e-8<t<=next_time+1e-8)
+            elapsed=next_time-row['time'];discount=gamma**elapsed
+            next_value=0. if last else rows[i+1]['old_value']
             delta=reward+discount*next_value-row['old_value']
             advantage=delta+(0. if last else discount*(lam**elapsed)*advantage)
             row['advantage']=advantage;row['return']=advantage+row['old_value']

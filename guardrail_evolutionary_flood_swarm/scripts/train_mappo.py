@@ -42,12 +42,17 @@ def main():
     from gprme.serving import FixtureBackend
     from gprme.mappo import ActorCritic,MAPPOController,encode_context,finish_trajectory,ppo_update
     from gprme.evidence import DurableRecords
+    from gprme.prompting import RuntimePromptCounter
+    from transformers import AutoTokenizer
+    model_manifest=json.loads((PROJECT/'data/manifests/local_model.json').read_text())
+    tokenizer=AutoTokenizer.from_pretrained(model_manifest['local_path'],revision=model_manifest['tokenizer_revision'],local_files_only=True)
+    context_counter=RuntimePromptCounter(tokenizer,genome,model_manifest['tokenizer_revision'])
     torch.set_num_threads(args.threads);torch.manual_seed(args.seed);np.random.seed(args.seed)
     model=ActorCritic(cfg['hidden']);optimizer=torch.optim.Adam(model.parameters(),lr=cfg['learning_rate'],eps=1e-5)
     target=cfg['implementation_pilot_joint_transitions'] if args.pilot else cfg['joint_transitions_per_seed']
     write(out/'manifest.json',{'source':source,'source_digest':digest,'config':cfg,'seed':args.seed,'genome':genome,
         'target_joint_transitions':target,'device':'cpu','threads':args.threads,'torch':torch.__version__,
-        'cuda_visible_devices':'','pilot':args.pilot,'status':'started','utc':stamp})
+        'cuda_visible_devices':'','pilot':args.pilot,'status':'started','utc':stamp,'context_counter_id':context_counter.contract_id})
     curve=DurableRecords(out/'learning_curve.jsonl');batch=[];episodes=0;steps=0;updates=0
     started=time.monotonic();cpu_start=time.process_time();summary=[]
     print(json.dumps({'event':'started','directory':str(out),'target_joint_transitions':target}),flush=True)
@@ -58,7 +63,7 @@ def main():
             d=out/f'episode-{episodes:05}';d.mkdir()
             policy=MAPPOController(model,genome['roles'],seed=args.seed*100000+episodes)
             backend=FixtureBackend(policy.decide);backend.name='MAPPO'
-            engine=Engine(development_world(seed,cfg['bodies'],regime),backend,genome=genome,journal=d/'credits.jsonl')
+            engine=Engine(development_world(seed,cfg['bodies'],regime),backend,genome=genome,journal=d/'credits.jsonl',context_token_counter=context_counter)
             # The centralized training signal is created only in this collector.
             def central():
                 vectors=np.stack([encode_context(engine.actor_context(a)) for a in engine.agents.values() if a.alive])
@@ -69,25 +74,22 @@ def main():
             for attr in ('events','requests_log','trajectory'):
                 r=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,r);recorders.append(r)
             r=DurableRecords(d/'network.jsonl');engine.network.events=r;recorders.append(r)
-            episode_start=time.monotonic();episode_cpu=time.process_time();deaths={}
-            previous={a.id for a in engine.agents.values() if a.alive}
+            episode_start=time.monotonic();episode_cpu=time.process_time();reward_events=[];previous_reward=0.
             try:
                 while engine.now+engine.world.dt<=engine.world.horizon+1e-8:
                     engine.step();steps+=1
-                    alive={a.id for a in engine.agents.values() if a.alive}
-                    if previous-alive:
-                        reward=sum(t.weight for t in engine.world.tasks if t.id in engine.completed)/sum(t.weight for t in engine.world.tasks)
-                        for aid in previous-alive:deaths[aid]=(engine.now,reward)
-                    previous=alive
+                    reward=sum(t.weight for t in engine.world.tasks if t.id in engine.completed)/sum(t.weight for t in engine.world.tasks)
+                    if reward>previous_reward:
+                        reward_events.append((engine.now,reward-previous_reward));previous_reward=reward
                 engine._drain_terminal_requests()
                 metrics=engine.metrics(time.monotonic()-episode_start)
                 if metrics['status']!='completed':raise RuntimeError('training execution failure: '+metrics['status'])
                 batch.extend(finish_trajectory(policy.records,metrics['completion'],engine.now,
-                    gamma=cfg['gamma_per_second'],lam=cfg['gae_lambda_per_second'],death_times=deaths))
+                    gamma=cfg['gamma_per_second'],lam=cfg['gae_lambda_per_second'],reward_events=reward_events))
                 row={'event':'episode','episode':episodes,'joint_transitions':steps,'world_seed':seed,'regime':regime,
                     'metrics':metrics,'decisions':len(policy.records),'cpu_seconds':time.process_time()-episode_cpu,
                     'wall_seconds':time.monotonic()-episode_start}
-                write(d/'metrics.json',row);curve.append(row);summary.append(row)
+                write(d/'metrics.json',row);write(d/'reward_events.json',reward_events);curve.append(row);summary.append(row)
                 print(json.dumps({k:row[k] for k in ('event','episode','joint_transitions','decisions','wall_seconds')}|{'completion':metrics['completion']}),flush=True)
             except BaseException as error:
                 write(d/'failure.json',{'error':str(error),'type':type(error).__name__,'time':engine.now,'steps':steps})

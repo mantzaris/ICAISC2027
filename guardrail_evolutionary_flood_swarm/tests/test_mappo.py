@@ -42,21 +42,26 @@ class MAPPOTests(unittest.TestCase):
         self.assertEqual(one.decide(c),two.decide(c))
         self.assertEqual(one.records[0]['old_logp'],two.records[0]['old_logp'])
         self.assertNotEqual(one.records[0]['old_value'],two.records[0]['old_value'])
-    def test_elapsed_discount_and_death_boundary(self):
+    def test_elapsed_reward_timing_and_post_retirement_credit(self):
         rows=[{'agent':'a','time':1,'reward_before':0.,'old_value':.2},
               {'agent':'a','time':3,'reward_before':.3,'old_value':.1}]
-        finish_trajectory(rows,1.,5,gamma=.5,lam=1.)
-        self.assertAlmostEqual(rows[1]['advantage'],.6)
-        self.assertAlmostEqual(rows[0]['advantage'],.3+.25*.1-.2+.25*.6)
-        dead=[{'agent':'a','time':1,'reward_before':0.,'old_value':.2}]
-        finish_trajectory(dead,1.,5,death_times={'a':(2,.1)})
-        self.assertAlmostEqual(dead[0]['return'],.1)
+        finish_trajectory(rows,1.,5,gamma=.5,lam=1.,reward_events=[(2,.3),(5,.7)])
+        self.assertAlmostEqual(rows[1]['advantage'],.25*.7-.1)
+        self.assertAlmostEqual(rows[0]['advantage'],.5*.3+.25*.1-.2+.25*(.25*.7-.1))
+        early=[{'agent':'a','time':0,'reward_before':0.,'old_value':0.}]
+        late=copy.deepcopy(early)
+        finish_trajectory(early,1.,60,reward_events=[(1,1.)])
+        finish_trajectory(late,1.,60,reward_events=[(50,1.)])
+        self.assertGreater(early[0]['return'],late[0]['return'])
+        # No subsequent decision after retirement: later team benefit remains.
+        self.assertGreater(late[0]['return'],0.)
+        with self.assertRaises(ValueError):finish_trajectory(copy.deepcopy(late),.5,60,reward_events=[(50,1.)])
     def test_real_optimizer_changes_parameters_without_nonfinite_loss(self):
         policy=MAPPOController(self.model,self.roles,seed=15)
         policy.training_state=lambda:(np.zeros(640,dtype=np.float32),0.)
         for i in range(4):
             self.e.now=i*2.;policy.decide(self.context())
-        rows=finish_trajectory(policy.records,.5,10)
+        rows=finish_trajectory(policy.records,.5,10,reward_events=[(9,.5)])
         before=[p.detach().clone() for p in self.model.parameters()]
         result=ppo_update(self.model,torch.optim.Adam(self.model.parameters(),lr=.001),rows,epochs=2)
         self.assertTrue(any(not torch.equal(a,b) for a,b in zip(before,self.model.parameters())))

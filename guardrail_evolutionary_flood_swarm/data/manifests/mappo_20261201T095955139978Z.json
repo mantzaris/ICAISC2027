@@ -1,0 +1,25 @@
+{
+  "status": "completed_implementation_pilot",
+  "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T095955139978Z-seed3100-1f0938eee299",
+  "episodes": 8,
+  "joint_transitions": 14400,
+  "actor_decisions": 9172,
+  "updates": 4,
+  "model_requests": 0,
+  "cpu_seconds": 459.368053588,
+  "wall_seconds": 544.676435895999,
+  "source_digest": "1f0938eee299e1efceb8d2e84890352cf2b7f29d07ac10fce8fa977f9c8d0eab",
+  "final_checkpoint": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T095955139978Z-seed3100-1f0938eee299/checkpoint-000014400.pt",
+  "checkpoint_sha256": "289859d3aa2653e511572c5926cc33fe4601576a4ae0aa1343e5b0604825df07",
+  "mean_training_completion": 0.26785714285714285,
+  "learning_curve": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo/20261201T095955139978Z-seed3100-1f0938eee299/learning_curve.jsonl",
+  "adequate_baseline": false,
+  "seed": 3100,
+  "limitations": [
+    "Development training only; no independent selection/evaluation yet.",
+    "Actor representation uses feature hashing with possible collisions.",
+    "Actual physics transitions, not agent decisions, define the joint transition count."
+  ],
+  "result_sha256": "327e92980688119953805309eefa91f40e3d217ce3b0160249073ba0c2960c89",
+  "learning_curve_sha256": "ed141b99dd07854ec5fdc472276d79cfbe42a9816deecf8b4abfc50e158a398d"
+}
