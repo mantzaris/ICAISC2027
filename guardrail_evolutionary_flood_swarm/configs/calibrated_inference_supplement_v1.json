@@ -1,0 +1,60 @@
+{
+  "schema": "latency_supplement_v1",
+  "namespace": "V4_SERVICE_SATURATION_DEVELOPMENT",
+  "confirmatory": false,
+  "scope": "Actual bounded v4 service measurements only; no Engine admission, actor-state reachability claim, task scoring or heldout input",
+  "requests": 160,
+  "requests_per_bucket": 40,
+  "concurrent_requests": 2,
+  "request_seed": 627030,
+  "bucket_edges": [
+    0,
+    1024,
+    2048,
+    3072,
+    3905
+  ],
+  "context_sources": {
+    "world_seeds": [
+      100,
+      2001
+    ],
+    "bodies": 8,
+    "regime": "healthy",
+    "selection": "all raw submitted private contexts from completed verified v4 qualification episodes, checksum checked; fixed source-path/line order"
+  },
+  "construction": {
+    "covered_bucket": "cycle actual unmodified private projections whose exact pinned prompt length falls in that bucket; retain source line/hash and duplicates",
+    "missing_bucket": "cycle shorter source private projections; add only calibration_service_only_padding with deterministic SHA256 hexadecimal text until exact prompt count lies in target bucket",
+    "padding_target": "floor((lower+upper-1)/2); whole SHA words, bounded search; verify final bucket and <=3904 exactly",
+    "padding_seed": "SHA256(supplement spec seed, request index, source context digest, word index)",
+    "authority": "all original references, map, task/observation records and private-plan schema stay unchanged; added field is synthetic non-authoritative text",
+    "reachability": "padded inputs are service-only fixtures, not claims of reachable private memories under the pilot genome",
+    "order": "round robin buckets in increasing index for40 rounds; assign r-1..r-160 before outputs exist"
+  },
+  "runtime": {
+    "model_contract_spec": "configs/calibrated_inference_v1.json",
+    "model_contract_sha256": "3d34c019d5304c15ae57eb66f8efa3221c8250d9b0b9d4203f87752e20390320",
+    "genome": "configs/pilot_genome.json",
+    "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "sampler": "unchanged VLLMBackend v4; actual outputs at192token cap, two outstanding futures; actual tokens and failures retained",
+    "telemetry": "NVML selected UUID every0.25s across requests and drain; setup outside allocation labeled",
+    "stop": "first transport/setup/correctness failure stops further dispatch; drain issued futures; preserve failed attempt; no automatic retry"
+  },
+  "fit": {
+    "minimum_per_bucket": 20,
+    "pooling": "retain original qualification responses plus each completed supplementary response exactly once; include validator rejects/truncations",
+    "per_sample_class": [
+      "recorded_private",
+      "synthetic_saturation"
+    ],
+    "failure": "do not relax missing-coverage threshold",
+    "queue": "dispatch-to-completion service separate from measured worker queue; no output-length conditioning"
+  },
+  "caveats": [
+    "Repeated real contexts and shared prefixes may benefit prefix/schema caching; retain duplicate/context hashes, no independent-episode inference.",
+    "Synthetic padding varies prompt size but does not reproduce larger-memory reference/schema complexity or private-policy distributions.",
+    "All service measurements are development-only; independent12-world wall/calibrated validation remains required.",
+    "Concurrent host workloads must be recorded by the runner/operator; service calibration does not attest a dedicated uncontended machine."
+  ]
+}

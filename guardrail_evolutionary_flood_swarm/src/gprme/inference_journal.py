@@ -97,7 +97,7 @@ class CompletionJournal:
         self._sequence += 1
         self._previous = sha
 
-    def dispatch(self, ticket, context, request_id, owner, backend_name, generative, origin, delay=0.):
+    def dispatch(self, ticket, context, request_id, owner, backend_name, generative, origin, delay=0., timing=None):
         with self._lock:
             if ticket in self._dispatch:
                 raise ValueError('inference ticket already dispatched; no implicit retries')
@@ -105,7 +105,8 @@ class CompletionJournal:
                           'owner': owner, 'backend': backend_name, 'generative': generative,
                           'context': context, 'context_sha256': digest(context),
                           'submitted_sim_time': context['time'], 'wall_origin': origin,
-                          'minimum_ready_sim_time': context['time']+delay})
+                          'minimum_ready_sim_time': context['time']+delay,
+                          'timing':copy.deepcopy(timing)})
 
     def attach(self, ticket, future):
         barrier=Future()
@@ -131,7 +132,12 @@ class CompletionJournal:
                     available = dispatch['minimum_ready_sim_time']
                     replay_available=getattr(f,'available_sim_time',None)
                     if replay_available is not None:available=max(available,replay_available)
-                    if dispatch['generative'] and origin is not None:
+                    timing=dispatch.get('timing')
+                    if timing is not None:
+                        # Virtual availability is assigned before physical dispatch.
+                        # Actual completion wall time remains in the raw response.
+                        available=timing['available_sim_time']
+                    elif dispatch['generative'] and origin is not None:
                         available = max(available, (finished if finished is not None else time.monotonic())-origin)
                     self._append({'event': 'completion', 'ticket': ticket,
                                   'available_sim_time': available, **value})
@@ -201,6 +207,10 @@ class JournalFuture:
     def available_sim_time(self):
         record = self.journal.completion_record(self.ticket)
         return None if record is None else record['available_sim_time']
+    @property
+    def logical_available_sim_time(self):
+        timing=self.journal.dispatch_record(self.ticket).get('timing')
+        return timing['available_sim_time'] if timing else None
     def result(self):
         self.journal.wait(self.ticket)
         record = self.journal.completion_record(self.ticket)
@@ -228,6 +238,9 @@ class JournaledBackend:
         self.name, self.generative = backend.name, backend.generative
         self.delay = getattr(backend, 'delay', 0.)
         self.enforces_request_budget=getattr(backend,'enforces_request_budget',False)
+        for key in ('timing_mode','latency_kernel_sha256','latency_kernel_measured','latency_calibrated',
+                    'timing_fixture','context_token_counter'):
+            if hasattr(backend,key):setattr(self,key,getattr(backend,key))
         if hasattr(backend, 'genome'):
             self.genome = backend.genome
         self._engine = None
@@ -247,10 +260,12 @@ class JournaledBackend:
     def submit(self, context, request_id):
         ticket = self.branch_id+':'+request_id
         origin = None if self._engine is None else self._engine.wall_start
-        if self.generative and origin is None:
+        if self.generative and origin is None and not hasattr(self,'timing_mode'):
             raise ValueError('live journal dispatch requires established engine wall origin')
+        timing=(self.backend.prepare_submission(context,request_id)
+                if callable(getattr(self.backend,'prepare_submission',None)) else None)
         self.journal.dispatch(ticket, context, request_id, self.branch_id,
-                              self.name, self.generative, origin, self.delay)
+                              self.name, self.generative, origin, self.delay,timing)
         self._owned.append(ticket)
         try:
             future = self.backend.submit(context, request_id)

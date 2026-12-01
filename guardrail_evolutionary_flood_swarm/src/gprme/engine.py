@@ -1,7 +1,8 @@
 """Causal asynchronous CPU reference episode, gated out of confirmatory research.
 
 Only actor_context crosses the model boundary. Truth/scoring and future faults
-stay here. Live generation requires wall-clock mode. Fixture runs are explicitly
+stay here. Live generation requires wall-clock pacing or an explicitly pinned
+virtual inference clock; the latter is a simulation model. Fixture runs are explicitly
 non-generative correctness evidence. Ledger is a trusted centralized reference,
 not a validated decentralized credit transport implementation.
 """
@@ -52,9 +53,23 @@ class Agent:
 
 
 class Engine:
-    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001,context_token_counter=None):
-        if backend.generative and not wall_clock:
-            raise ValueError('live inference requires wall-clock mode until latency pilot is calibrated')
+    def __init__(self,world,backend,*,wall_clock=False,fixed_total=False,journal=None,genome=None,inference_energy_per_token=.0001,context_token_counter=None,timing_mode=None):
+        mode=timing_mode or ('wall_clock' if wall_clock else 'reference')
+        virtual=mode in ('calibrated','zero_latency_diagnostic')
+        if mode not in ('wall_clock','reference','calibrated','zero_latency_diagnostic'):
+            raise ValueError('unknown inference timing mode')
+        if wall_clock!=(mode=='wall_clock'):
+            raise ValueError('wall_clock flag differs from explicit timing mode')
+        if virtual and (not backend.generative or getattr(backend,'timing_mode',None)!=mode):
+            raise ValueError('virtual timing requires matching explicit backend adapter')
+        if getattr(backend,'timing_mode',None) is not None and not virtual:
+            raise ValueError('virtual backend cannot be silently used as wall/reference timing')
+        if mode=='calibrated' and (not getattr(backend,'latency_kernel_sha256',None) or
+                not (getattr(backend,'latency_kernel_measured',False) or getattr(backend,'timing_fixture',False))):
+            raise ValueError('calibrated timing requires pinned measured kernel')
+        if backend.generative and mode=='reference':
+            raise ValueError('live inference requires wall-clock or explicit virtual timing mode')
+        self.timing_mode=mode
         if not world.tasks or len({t.id for t in world.tasks}) != len(world.tasks):
             raise ValueError('episode requires nonempty uniquely identified tasks')
         if not math.isfinite(inference_energy_per_token) or inference_energy_per_token<0:
@@ -93,6 +108,11 @@ class Engine:
             self.agents[aid]=Agent(aid,h,op,role=self.genome["roles"][0])
         self.emit('initialize',bodies=len(self.hosts),agents=initial,credits=self.ledger.credits,
                   backend=backend.name,engine=getattr(world,'native_engine','cpu_reference_v1'),wall_clock=wall_clock)
+        if virtual:
+            self.emit('virtual_clock_initialized',timing_mode=mode,
+                      kernel_sha256=getattr(backend,'latency_kernel_sha256',None),
+                      scope='simulated inference availability; actual model work and wall cost retained',
+                      validation='independent 12-world calibrated-versus-wall validation required')
 
     def emit(self,kind,**values):
         self.events.append(copy.deepcopy({'time':self.now,'kind':kind,**values}))
@@ -401,93 +421,13 @@ class Engine:
             if self.now-at>5:
                 self.ledger.quarantine(op); self.spawns.pop(op)
                 self.emit('spawn_quarantined',operation=op)
+        zero_submissions=[]
         # Stable ID arbitration; completed generation never gets evaluator data.
         for a in sorted(list(self.agents.values()),key=lambda a:a.id):
             if not a.alive: continue
-            if (a.pending is not None and a.pending.done() and
-                    hasattr(a.pending,'available_sim_time') and not a.completion_clock_set):
-                # Immutable journal/replay availability uses simulation time,
-                # independent of physical execution speed or new branch origin.
-                a.ready=max(a.ready,a.pending.available_sim_time)
-                a.completion_clock_set=True
-            if a.pending is not None and a.pending.done() and self.wall_clock and not a.completion_clock_set:
-                # After a CPU/host stall, done() alone must not inject a response
-                # into simulation time before its measured wall-clock completion.
-                try:
-                    completed=a.pending.result().completed_monotonic
-                except Exception:
-                    completed=None
-                completed=time.monotonic() if completed is None else completed
-                if self.wall_start is not None and not hasattr(a.pending,"available_sim_time"):
-                    a.ready=max(a.ready,completed-self.wall_start)
-                a.completion_clock_set=True
-            if a.pending is not None and a.pending.done() and self.now>=a.ready:
-                try:
-                    response=a.pending.result()
-                    self._meter_response(a,response)
-                    self.requests_log.append({'request_id':a.request_id,'ready_time':self.now,'raw':response.raw,
-                                              'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
-                                              'wall_seconds':response.latency_seconds,'generated':response.generated})
-                    if response.prompt_tokens>3904 or response.completion_tokens>192:
-                        raise InvalidPlan('model token cap exceeded; attempted usage retained')
-                    if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
-                    if getattr(response,'request_contract',None) is not None:
-                        from .schema import compile_plan_for_context,compile_plan_v4_for_context,VALIDITY_SECONDS
-                        contract=response.request_contract
-                        if (contract.get('revision') not in ('private_plan_v3','private_plan_v4') or
-                                contract.get('context_sha256')!=digest(a.pending_context) or
-                                contract.get('context')!=a.pending_context or
-                                contract.get('genome_sha256')!=digest(self.genome) or
-                                contract.get('min_validity')!=30 or contract.get('max_validity')!=90):
-                            raise InvalidPlan('completion request contract mismatch')
-                        if contract['revision']=='private_plan_v4':
-                            if contract.get('duration_choices')!=VALIDITY_SECONDS:
-                                raise InvalidPlan('completion duration mapping contract mismatch')
-                            p=compile_plan_v4_for_context(response.raw,a.pending_context,self.genome)
-                        else:
-                            p=compile_plan_for_context(response.raw,a.pending_context,self.genome)
-                    else:
-                        p=compile_plan(response.raw)
-                    if p['expires']<self.now:
-                        self.late_plans+=1; raise InvalidPlan('late plan')
-                    if any(i not in a.observations for i in p['requires']): raise InvalidPlan('unavailable precondition')
-                    # A completed proposal atomically replaces this agent's old
-                    # actuator command; wait/sample/role must not leave stale motion.
-                    if self.actuator_owners.get(a.host)==a.id:
-                        self.hosts[a.host].target=None
-                        self.actuator_owners.pop(a.host,None)
-                    reflection=p.get('reflection')
-                    if reflection is not None:
-                        updated=bool(reflection['summary'])
-                        if updated:
-                            a.assertions.append({'type':'model_reflection','trusted':False,
-                                'actor':a.id,'request':a.request_id,'time':self.now,
-                                'content':reflection['summary'],
-                                'evidence_ids':list(reflection['evidence_ids']),
-                                'task_ids':list(reflection['task_ids'])})
-                        self.emit('model_reflection',agent=a.id,request_id=a.request_id,
-                                  reflection=reflection,memory_updated=updated,trusted=False)
-                    a.plan_generation+=1; a.plan_sample=None
-                    a.plan=p; self.emit('plan_admitted',agent=a.id,request_id=a.request_id,generation=a.plan_generation,plan=p)
-                except InvalidPlan as error: self._reject(a,str(error))
-                except Exception as error:
-                    # This completed future is now accounted as a failure. Clear
-                    # it before propagation so cleanup cannot collect it twice.
-                    a.pending=None
-                    self._inference_error(a,error,'completion')
-                    self._reject(a,'inference request failure: '+type(error).__name__)
-                a.pending=None
-            if a.plan:
-                if a.plan['expires']<self.now: self._reject(a,'plan expired during execution')
-                elif a.plan['steps']:
-                    step=a.plan['steps'][0]
-                    try:
-                        done=self._primitive(a,step)
-                        if done:
-                            a.plan['steps'].pop(0); self.emit('primitive_executed',agent=a.id,op=step['op'],args=step['args'])
-                    except (InvalidPlan,LedgerError) as error: self._reject(a,str(error))
-                if a.plan and not a.plan['steps']:
-                    a.plan=None; a.plan_sample=None; self._trigger(a,'plan_done')
+            self._await_virtual_due(a)
+            self._collect_pending(a)
+            self._execute_plan(a)
             if not a.alive or self.hosts[a.host].energy<=0: continue
             context=self.actor_context(a,apply_budget=False)
             self._observe_triggers(a,context)
@@ -508,6 +448,12 @@ class Engine:
                     self._trigger(a,'plan_rejected')
                 else:
                     self.emit('request_submitted',agent=a.id,request_id=rid,context_hash=digest(context),triggers=causes)
+                    if self.timing_mode=='zero_latency_diagnostic':zero_submissions.append(a)
+        # Zero generation delay retains the same once-per-tick actuator phase.
+        # New plans may replace an old plan here, but execute next normal tick.
+        for a in zero_submissions:
+            self._await_virtual_due(a)
+            self._collect_pending(a)
         # Resource meters and invariants cover all attempted execution.
         self.ledger.assert_invariants()
         assert len([a for a in self.agents.values() if a.alive])<=self.ledger.credits
@@ -518,6 +464,118 @@ class Engine:
             b._last_bytes=self.network.bytes_by_sender[h]
         if self.tick_index%10==0:
             self.trajectory.append({'time':self.now,'bodies':{h:[b.x,b.y,b.heading,b.energy,b.alive] for h,b in self.hosts.items()},'credits':self.ledger.counts()})
+
+    def _await_virtual_due(self,a):
+        if self.timing_mode not in ('calibrated','zero_latency_diagnostic') or a.pending is None:
+            return
+        due=getattr(a.pending,'logical_available_sim_time',None)
+        if due is None:raise ValueError('virtual pending request lacks immutable due time')
+        if self.now+1e-9<due:return
+        # A discrete-event barrier: physics has reached its registered boundary.
+        # Physical waiting changes allocation cost, never logical availability.
+        if not a.pending.done():
+            started=time.monotonic()
+            try:a.pending.result()
+            except Exception as error:
+                # A completed transport error is classified by ordinary collection.
+                # A failed durable seal has no completed JournalFuture to collect.
+                if not a.pending.done():
+                    a.pending=None
+                    self._inference_error(a,error,'virtual_completion_seal')
+                    self._reject(a,'inference completion seal failure: '+type(error).__name__)
+            finally:
+                self.backend.lifecycle_records.append({'event':'virtual_compute_barrier',
+                    'request_id':a.request_id,'sim_time':self.now,'available_sim_time':due,
+                    'started_monotonic':started,'finished_monotonic':time.monotonic(),
+                    'scope':'physical computation wait; not simulated inference delay'})
+
+    def _collect_pending(self,a):
+        if (a.pending is not None and a.pending.done() and
+                hasattr(a.pending,'available_sim_time') and not a.completion_clock_set):
+            # Immutable journal/replay availability uses simulation time,
+            # independent of physical execution speed or new branch origin.
+            a.ready=max(a.ready,a.pending.available_sim_time)
+            a.completion_clock_set=True
+        if a.pending is not None and a.pending.done() and self.wall_clock and not a.completion_clock_set:
+            # After a CPU/host stall, done() alone must not inject a response
+            # into simulation time before its measured wall-clock completion.
+            try:
+                completed=a.pending.result().completed_monotonic
+            except Exception:
+                completed=None
+            completed=time.monotonic() if completed is None else completed
+            if self.wall_start is not None and not hasattr(a.pending,"available_sim_time"):
+                a.ready=max(a.ready,completed-self.wall_start)
+            a.completion_clock_set=True
+        if a.pending is not None and a.pending.done() and self.now>=a.ready:
+            try:
+                response=a.pending.result()
+                self._meter_response(a,response)
+                self.requests_log.append({'request_id':a.request_id,'ready_time':self.now,'raw':response.raw,
+                                          'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
+                                          'wall_seconds':response.latency_seconds,'generated':response.generated})
+                if response.prompt_tokens>3904 or response.completion_tokens>192:
+                    raise InvalidPlan('model token cap exceeded; attempted usage retained')
+                if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
+                if getattr(response,'request_contract',None) is not None:
+                    from .schema import compile_plan_for_context,compile_plan_v4_for_context,VALIDITY_SECONDS
+                    contract=response.request_contract
+                    if (contract.get('revision') not in ('private_plan_v3','private_plan_v4') or
+                            contract.get('context_sha256')!=digest(a.pending_context) or
+                            contract.get('context')!=a.pending_context or
+                            contract.get('genome_sha256')!=digest(self.genome) or
+                            contract.get('min_validity')!=30 or contract.get('max_validity')!=90):
+                        raise InvalidPlan('completion request contract mismatch')
+                    if contract['revision']=='private_plan_v4':
+                        if contract.get('duration_choices')!=VALIDITY_SECONDS:
+                            raise InvalidPlan('completion duration mapping contract mismatch')
+                        p=compile_plan_v4_for_context(response.raw,a.pending_context,self.genome)
+                    else:
+                        p=compile_plan_for_context(response.raw,a.pending_context,self.genome)
+                else:
+                    p=compile_plan(response.raw)
+                if p['expires']<self.now:
+                    self.late_plans+=1; raise InvalidPlan('late plan')
+                if any(i not in a.observations for i in p['requires']): raise InvalidPlan('unavailable precondition')
+                # A completed proposal atomically replaces this agent's old
+                # actuator command; wait/sample/role must not leave stale motion.
+                if self.actuator_owners.get(a.host)==a.id:
+                    self.hosts[a.host].target=None
+                    self.actuator_owners.pop(a.host,None)
+                reflection=p.get('reflection')
+                if reflection is not None:
+                    updated=bool(reflection['summary'])
+                    if updated:
+                        a.assertions.append({'type':'model_reflection','trusted':False,
+                            'actor':a.id,'request':a.request_id,'time':self.now,
+                            'content':reflection['summary'],
+                            'evidence_ids':list(reflection['evidence_ids']),
+                            'task_ids':list(reflection['task_ids'])})
+                    self.emit('model_reflection',agent=a.id,request_id=a.request_id,
+                              reflection=reflection,memory_updated=updated,trusted=False)
+                a.plan_generation+=1; a.plan_sample=None
+                a.plan=p; self.emit('plan_admitted',agent=a.id,request_id=a.request_id,generation=a.plan_generation,plan=p)
+            except InvalidPlan as error: self._reject(a,str(error))
+            except Exception as error:
+                # This completed future is now accounted as a failure. Clear
+                # it before propagation so cleanup cannot collect it twice.
+                a.pending=None
+                self._inference_error(a,error,'completion')
+                self._reject(a,'inference request failure: '+type(error).__name__)
+            a.pending=None
+
+    def _execute_plan(self,a):
+        if a.plan:
+            if a.plan['expires']<self.now: self._reject(a,'plan expired during execution')
+            elif a.plan['steps']:
+                step=a.plan['steps'][0]
+                try:
+                    done=self._primitive(a,step)
+                    if done:
+                        a.plan['steps'].pop(0); self.emit('primitive_executed',agent=a.id,op=step['op'],args=step['args'])
+                except (InvalidPlan,LedgerError) as error: self._reject(a,str(error))
+            if a.plan and not a.plan['steps']:
+                a.plan=None; a.plan_sample=None; self._trigger(a,'plan_done')
 
     def advance_until(self, target):
         """Advance through an exact completed-tick boundary without draining.
@@ -567,7 +625,8 @@ class Engine:
                 else 'infrastructure_failed' if self.infrastructure_errors
                 else 'policy_failed' if self.policy_errors else 'completed')
         return {'status':status,
-                'evidence_class':'live_development' if self.backend.generative else 'non_generative_development',
+                'evidence_class':('synthetic_timing_test_fixture' if getattr(self.backend,'timing_fixture',False) else
+                                  'live_development' if self.backend.generative else 'non_generative_development'),
                 'engine':getattr(self.world,'native_engine','cpu_reference_v1'),'method':self.backend.name,'world_seed':self.world.seed,
                 'bodies':len(self.hosts),'weighted_numerator':numerator,'weighted_denominator':weight,
                 'completion':numerator/weight,'valid_tasks':len(self.completed),'issued_tasks':len(self.world.tasks),
@@ -588,6 +647,13 @@ class Engine:
                 'unannounced_tasks':sum(t.id not in {k for a in self.agents.values() for k in a.tasks} for t in self.world.tasks),
                 'credits':self.ledger.counts(),'physics_steps':self.tick_index,
                 'gpu_seconds':None,'rental_usd':None,'latency_calibrated':False,
+                'timing_mode':self.timing_mode,
+                'latency_kernel_sha256':getattr(self.backend,'latency_kernel_sha256',None),
+                'latency_kernel_fitted':getattr(self.backend,'latency_kernel_measured',False),
+                'timing_scope':('virtual availability model; actual query wall costs retained; independent validation pending'
+                    if self.timing_mode=='calibrated' else 'zero generation delay diagnostic; actuation ticks retained'
+                    if self.timing_mode=='zero_latency_diagnostic' else 'measured wall availability'
+                    if self.wall_clock else 'non-generative reference timing'),
                 'inference_energy_normalized':self.inference_energy,
                 'inference_energy_per_token':self.inference_energy_per_token,
                 'energy_calibrated':False,

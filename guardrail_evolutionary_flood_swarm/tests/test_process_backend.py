@@ -1,6 +1,7 @@
 """Actual spawn/IPC correctness; recorded fixtures are not live-model evidence."""
 from concurrent.futures import ThreadPoolExecutor
 import copy
+import importlib.util
 import os
 import signal
 import threading

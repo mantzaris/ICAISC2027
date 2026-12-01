@@ -1,0 +1,82 @@
+{
+  "schema": "calibrated_inference_protocol_v1",
+  "status": "prospective_fit_and_virtual_clock; independent_validation_pending",
+  "confirmatory": false,
+  "namespace": "V4_LATENCY_CALIBRATION_DEVELOPMENT",
+  "serving_contract": {
+    "revision": "private_plan_v4",
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "context_tokens": 4096,
+    "output_cap": 192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "enable_thinking": false,
+    "endpoint_policy": "loopback_only",
+    "concurrency": 2,
+    "prompting_sha256": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+    "schema_sha256": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70"
+  },
+  "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+  "fit": {
+    "accepted_world_seeds": [
+      100,
+      2001
+    ],
+    "accepted_bodies": 8,
+    "accepted_regime": "healthy",
+    "prompt_bucket_edges": [
+      0,
+      1024,
+      2048,
+      3072,
+      3905
+    ],
+    "minimum_responses_per_bucket": 20,
+    "selection": "all completed compatible runtime HTTP responses including invalid and truncated output; preserve excluded transport failures",
+    "service": "end_wall minus dispatch_wall; includes worker tokenization/schema plus HTTP/server response handling",
+    "observed_queue": "dispatch_wall minus start_wall retained separately; never added to service draw",
+    "draw": "uniform empirical sample by SHA-keyed RNG(kernel hash, scheduler seed, request ID, known prompt bucket)",
+    "uncovered_bucket": "fail before HTTP dispatch; no nearest bucket or output-conditioned extrapolation"
+  },
+  "virtual_queue": {
+    "servers": 2,
+    "assignment": "earliest raw release, stable server index tie-break",
+    "release": "max(submitted simulation time, raw server release) + sampled service",
+    "admission": "ceil(raw completion / physics dt) * physics dt; 1e-10 floating-point boundary tolerance",
+    "barrier": "at assigned tick wait computationally for actual future; never shift registered availability",
+    "zero_diagnostic": "admit at submission clock in a post-submission phase; execute next ordinary actuation tick",
+    "physical_queries": "unchanged pinned real VLLM, max two workers; all actual outputs/errors/terminal costs retained"
+  },
+  "forks": {
+    "pending": "immutable dispatch stores timing/kernel/queue state; descendants read original completion seal without new HTTP call",
+    "resource": "simulated branch inherits prior requests and debits pending usage once; physical parent call charged only to owner"
+  },
+  "validation": {
+    "required_disjoint_worlds": 12,
+    "panel_owner": "root evaluator; fixed separately before paired validation",
+    "forbid_fit_seeds": [
+      100,
+      2001
+    ],
+    "required_modes": [
+      "wall_clock",
+      "calibrated"
+    ],
+    "fixed_kernel": "no fitting or retuning from validation/test/future candidate output",
+    "metrics": [
+      "completion",
+      "valid_tasks",
+      "late_plan_fraction",
+      "request_count",
+      "virtual/observed_queue",
+      "pending_time",
+      "actual_allocation_seconds",
+      "actual_tokens"
+    ],
+    "gate": "fit is unvalidated; latency_calibrated remains false until a separately frozen validation acceptance rule is satisfied"
+  },
+  "scope": "Virtual inference availability is a computational model, not measured real-time deployment. Direct VLLM transport only; spawned-process/IPC mode needs separate fit/validation. Prompt bucket does not model candidate-specific schema complexity, server caching, or temporal dependence; paired validation must expose those limits."
+}
