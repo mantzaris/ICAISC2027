@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "correctness_followup_no_mechanism_experiments",
+  "utc": "2026-12-01T13:39:09.687657+00:00",
+  "previous_commit": "9a0a24e42d0b99f684820eb72d38669526fb9a8f",
+  "findings": [
+    "Nongenerative replacement required enforces_request_budget=True to retain shared per-host/team limits.",
+    "JournaledBackend needed explicit diagnostic capability/accounting forwarding and sealed nongenerative due-time access."
+  ],
+  "source_sha256": {
+    "src/gprme/deterministic_replacement.py": "b35b7a4e53b5aa94a0105e92927848e46d7f297782194295ca76dfc7ed8fcb24",
+    "src/gprme/inference_journal.py": "68555996a8bdd5fde8bf695b4cc10f5f51bd61bc4b9160e2ed4369c14833d83f",
+    "tests/test_deterministic_replacement.py": "b957c4b3c9daab3c9012e4fc4129246157e5c126d440321f5129666a95897255"
+  },
+  "test": "Journaled matched replacement snapshot restores causal due time and reaches exactly12host/team decisions in40s synthetic simulation,11 new owned compositions plus1 inherited receipt; zero physical model calls.",
+  "shared_regression": {
+    "tests": 94,
+    "seconds": 21.26,
+    "result": "passed",
+    "frozen_source_capture": "work/tuning_regressions_frozen_v1/source/capture.json",
+    "log": "work/tuning_regressions_frozen_v1/tests.log",
+    "sha256": "ad667b055a6cec69a96a5f7af433e27db565b12b12991f199f8615f4a49d4fda"
+  },
+  "final_focused": {
+    "tests": 27,
+    "seconds": 1.181,
+    "log": "work/tuning_final_focused_v1.log",
+    "sha256": "7806440c1fb3700b277247b197200a8d98bfb922e1c3461d6cdce4753a088082"
+  },
+  "retained_concurrent_source_failure": "work/tuning_mechanism_shared_regressions_v1.log; one snapshot source mismatch while mutable package changed; immutable rerun passed",
+  "mechanism_experiments_run": 0,
+  "actual_model_requests": 0
+}

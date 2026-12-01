@@ -37,6 +37,7 @@ class CompositionFuture(Future):
 
 class DeterministicReplacementBackend:
     generative=False
+    enforces_request_budget=True
     delay=0.
     name='DETERMINISTIC_GENERATION_REPLACEMENT_V1'
     diagnostic_timing_capability='deterministic_composition_v1'
@@ -98,7 +99,7 @@ class DeterministicReplacementBackend:
         return future
     def close(self):pass
     def snapshot_contract(self):
-        return {'backend':self.name,'generative':False,'diagnostic_timing_capability':self.diagnostic_timing_capability,
+        return {'backend':self.name,'generative':False,'enforces_request_budget':True,'diagnostic_timing_capability':self.diagnostic_timing_capability,
                 'mode':self.timing_mode,'genome_sha256':digest(self.genome),'template':asdict(self.composer.config),
                 'counter_contract_id':self.context_token_counter.contract_id,'output_counter_contract_id':self.output_counter_contract_id,'tokenizer_revision':self.tokenizer_revision,
                 'kernel_sha256':self.latency_kernel_sha256,'serving_contract':self.serving_contract,'seed':self.seed,'dt':self.dt,

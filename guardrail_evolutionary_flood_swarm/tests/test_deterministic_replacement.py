@@ -39,6 +39,20 @@ class ReplacementTests(unittest.TestCase):
         restored.advance_until(.3);self.assertFalse(any(r['kind']=='plan_admitted' for r in restored.events))
         restored.advance_until(.4);self.assertTrue(any(r['kind']=='plan_admitted' for r in restored.events))
         self.assertEqual(restored.metrics()['model_requests'],0);self.assertEqual(restored.inference_energy,0)
+    def test_journaled_replacement_preserves_due_and_shared_request_caps(self):
+        from gprme.inference_journal import JournaledBackend,CompletionJournal
+        journal=CompletionJournal();self.addCleanup(journal.close)
+        raw=self.backend();wrapped=JournaledBackend(raw,journal,'parent')
+        e=self.engine(wrapped);e.world.horizon=40.;e.advance_until(.1)
+        self.assertAlmostEqual(e.agents['a0'].pending.logical_available_sim_time,.4)
+        self.assertTrue(wrapped.enforces_request_budget)
+        branchraw=self.backend();branchwrapped=JournaledBackend(branchraw,journal,'branch')
+        branch=Engine.restore(e.snapshot(),branchwrapped,context_token_counter=branchraw.context_token_counter);self.addCleanup(branch.close)
+        branch.run()
+        self.assertEqual(branch.requests,12);self.assertEqual(branch.host_requests['h0'],12)
+        self.assertEqual(branch.metrics()['model_requests'],0)
+        self.assertEqual(branch.metrics()['deterministic_composition_accounting']['physical_compositions_owned'],11)
+        self.assertTrue(any(r['kind']=='trigger_suppressed' and r['reason']=='request_budget_exhausted' for r in branch.events))
     def test_invalid_output_cap_preserves_real_local_work_without_model_charge(self):
         backend=self.backend('deterministic_actual_latency',output_token_counter=lambda raw:193,output_counter_contract_id='explicit-test-output-counter-193');e=self.engine(backend);context=e.actor_context(e.agents['a0'])
         future=backend.submit(context,'bad')

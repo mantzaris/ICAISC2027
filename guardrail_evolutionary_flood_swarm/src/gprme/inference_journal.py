@@ -262,7 +262,7 @@ class JournalFuture:
     def logical_available_sim_time(self):
         if self.clock=='owner_observation':return self.available_sim_time
         timing=self.journal.dispatch_record(self.ticket).get('timing')
-        return timing['available_sim_time'] if timing else None
+        return timing['available_sim_time'] if timing else (self.available_sim_time if not self.journal.dispatch_record(self.ticket)['generative'] else None)
     def result(self):
         self.journal.wait(self.ticket)
         if self.clock=='owner_observation' and self.journal.collection_record(self.ticket) is None:
@@ -300,7 +300,7 @@ class JournaledBackend:
         self.delay = getattr(backend, 'delay', 0.)
         self.enforces_request_budget=getattr(backend,'enforces_request_budget',False)
         for key in ('timing_mode','latency_kernel_sha256','latency_kernel_measured','latency_calibrated',
-                    'timing_fixture','context_token_counter'):
+                    'timing_fixture','context_token_counter','diagnostic_timing_capability'):
             if hasattr(backend,key):setattr(self,key,getattr(backend,key))
         if hasattr(backend, 'genome'):
             self.genome = backend.genome
@@ -355,6 +355,8 @@ class JournaledBackend:
         method=getattr(self.backend,'restore_state',None)
         if not callable(method): raise ValueError('underlying backend lacks restore_state')
         return method(state)
+    def accounting(self):
+        return self.backend.accounting()
     def fork_evidence(self):
         return {'branch_id': self.branch_id,'inherited_clock':self.inherited_clock,
                 'clock_scope':('observational replay only; owner terminal receipts may suppress active counterfactual actors'
