@@ -1,0 +1,214 @@
+"""Parameter-sharing MAPPO with private actors and a training-only central critic.
+
+The finite action dictionary enumerates executable primitives using received
+records and public map coordinates. It does not rank or select them. All tools
+are represented; typed move/sample/transmit macros are additional actions.
+The critic receives pooled current actor projections only while collecting
+training data; deployment never constructs a critic input. This first local
+implementation needs learning-curve and adequacy validation before comparison.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+import hashlib
+import math
+import numpy as np
+import torch
+from torch import nn
+from .schema import canonical, plan, OPS
+
+CONTEXT_DIM=320
+ACTION_DIM=48
+
+
+def _hash_features(value, dimensions=256):
+    # Fixed feature hashing retains all serialized fields without tail truncation;
+    # collisions are an explicit representation limitation, not private access.
+    text=canonical(value).encode()
+    out=np.zeros(dimensions,dtype=np.float32)
+    for i in range(0,len(text),4):
+        h=hashlib.blake2b(text[i:i+8],digest_size=8).digest()
+        out[int.from_bytes(h[:4],'little')%dimensions] += 1 if h[4]&1 else -1
+    out/=max(1.,math.sqrt(len(text)/4))
+    return out
+
+
+def encode_context(c):
+    f=np.zeros(CONTEXT_DIM,dtype=np.float32)
+    h=c['host']; f[:10]=[c['time']/180,*[v/40 for v in h['position']],h['heading']/math.pi,
+        h['energy']/100,h['requests_remaining']/12,h['charged_local_slots']/4,
+        len(c['tasks'])/24,len(c['observations'])/24,len(c['neighbors'])/26]
+    # Essential measurements/tasks have explicit bounded summaries in addition
+    # to the full-field hashed representation. Action features retain targets.
+    for i,key in enumerate(('tasks','observations','assertions','sent')):
+        f[10+i]=len(c.get(key,[]))/32
+    if c['tasks']:
+        f[16:20]=[min(t['deadline']-c['time'] for t in c['tasks'])/180,
+                  max(t['weight'] for t in c['tasks'])/3,
+                  min(math.dist(h['position'],(t['x'],t['y'])) for t in c['tasks'])/57,
+                  sum(t['sources'] for t in c['tasks'])/(2*len(c['tasks']))]
+    if c['observations']:
+        f[20:23]=[min(c['time']-o['acquired'] for o in c['observations'])/180,
+                  sum(o['value'] for o in c['observations'])/len(c['observations']),
+                  len({o['sensor'] for o in c['observations']})/24]
+    f[64:]=_hash_features(c)
+    return f
+
+
+@dataclass
+class ActionSet:
+    plans: list
+    features: np.ndarray
+
+
+def action_set(c, roles):
+    """Enumerate from private data; expiration/geometry remain executor checks."""
+    now=c['time']; pos=c['host']['position']; entries=[]; seen=set()
+    def add(steps, *, target=None, task=None, observation=None, peer=None, role=None):
+        p=plan(now,*steps,ttl=60)
+        key=canonical(p)
+        if key in seen:return
+        seen.add(key)
+        f=np.zeros(ACTION_DIM,dtype=np.float32)
+        for op,args in steps: f[OPS.index(op)]+=1/4
+        f[9]=len(steps)/4
+        if target is not None:
+            f[10:14]=[target[0]/40,target[1]/40,math.dist(pos,target)/57,math.dist(pos,target)/.5/180]
+        if task is not None:
+            valid=[o for o in c['observations'] if o['acquired']>=task['release']
+                   and now-o['acquired']<=task['max_age'] and o['modality']==task['modality']
+                   and math.dist((o['x'],o['y']),(task['x'],task['y']))<=2]
+            own='s'+c['host']['id'][1:]
+            f[14:23]=[task['release']/180,task['deadline']/180,(task['deadline']-now)/180,
+                task['weight']/3,task['sources']/2,task['max_age']/15,len(valid)/24,
+                len({o['sensor'] for o in valid})/max(1,task['sources']),any(o['sensor']==own for o in valid)]
+        if observation is not None:
+            f[23:29]=[observation['x']/40,observation['y']/40,(now-observation['acquired'])/180,
+                      observation['value'],observation['sensor']=='s'+c['host']['id'][1:],1]
+        if peer is not None:
+            f[29:34]=[peer['position'][0]/40,peer['position'][1]/40,
+                peer['id'] in c['map']['gateways'],math.dist(pos,peer['position'])/12,
+                bool(observation and f'{peer["id"]}:{observation["id"]}' in c['sent'])]
+        if role is not None:f[34+roles.index(role)]=1
+        f[38:]=_hash_features(steps,10)
+        entries.append((p,f))
+    add([('wait',[])])
+    add([('sample',[])])
+    add([('retire',[])])
+    for role in roles:add([('role',[role])],role=role)
+    peers=list(c['neighbors'])
+    hosts=[{'id':c['host']['id'],'position':pos}]+[p for p in peers if p['id'].startswith('h')]
+    for peer in hosts:
+        for role in roles:add([('spawn',[peer['id'],role])],peer=peer,role=role)
+    for peer in peers:
+        for t in c['tasks']:add([('request',[peer['id'],t['id']])],task=t,peer=peer)
+        for o in c['observations']:
+            add([('transmit',[peer['id'],o['id']])],observation=o,peer=peer)
+        if len(c['observations'])>1:
+            add([('transmit',[peer['id'],*[o['id'] for o in c['observations'][:7]]])],peer=peer)
+    for o in c['observations']:add([('inspect',[o['id']])],observation=o)
+    for gid,xy in sorted(c['map']['gateways'].items()):
+        add([('move',list(xy))],target=xy)
+    for t in c['tasks']:
+        xy=[t['x'],t['y']]
+        add([('move',xy)],target=xy,task=t)
+        add([('move',xy),('sample',[])],target=xy,task=t)
+        add([('sample',[]),('transmit',[t['gateway'],'$sample'])],target=xy,task=t)
+        add([('move',xy),('sample',[]),('transmit',[t['gateway'],'$sample'])],target=xy,task=t)
+    return ActionSet([e[0] for e in entries],np.stack([e[1] for e in entries]))
+
+
+class ActorCritic(nn.Module):
+    def __init__(self, hidden=64):
+        super().__init__()
+        self.actor_context=nn.Sequential(nn.Linear(CONTEXT_DIM,hidden),nn.Tanh())
+        self.actor_action=nn.Sequential(nn.Linear(ACTION_DIM,hidden),nn.Tanh())
+        self.actor_score=nn.Sequential(nn.Linear(hidden*2,hidden),nn.Tanh(),nn.Linear(hidden,1))
+        # Agent-specific local features plus current live-team mean and max.
+        self.critic=nn.Sequential(nn.Linear(CONTEXT_DIM*3,hidden),nn.Tanh(),nn.Linear(hidden,hidden),nn.Tanh(),nn.Linear(hidden,1))
+        for module in self.modules():
+            if isinstance(module,nn.Linear):
+                nn.init.orthogonal_(module.weight,math.sqrt(2));nn.init.zeros_(module.bias)
+        nn.init.orthogonal_(self.actor_score[-1].weight,.01)
+        nn.init.orthogonal_(self.critic[-1].weight,1.)
+    def distribution(self,context,actions):
+        x=self.actor_context(context)
+        a=self.actor_action(actions)
+        logits=self.actor_score(torch.cat((x.expand(a.shape[0],-1),a),dim=-1)).squeeze(-1)
+        return torch.distributions.Categorical(logits=logits)
+    def value(self,central):return self.critic(central).squeeze(-1)
+
+
+class MAPPOController:
+    name='MAPPO'
+    generative=False
+    def __init__(self,model,roles,seed=0,deterministic=False):
+        self.model=model;self.roles=list(roles);self.deterministic=deterministic
+        self.generator=torch.Generator(device='cpu').manual_seed(seed)
+        self.records=[];self.training_state=None
+    def decide(self,c):
+        context=encode_context(c);actions=action_set(c,self.roles)
+        device=next(self.model.parameters()).device
+        with torch.no_grad():
+            dist=self.model.distribution(torch.tensor(context,device=device),torch.tensor(actions.features,device=device))
+            probabilities=dist.probs.cpu()
+            choice=int(torch.argmax(probabilities)) if self.deterministic else int(torch.multinomial(probabilities,1,generator=self.generator))
+            logp=float(dist.log_prob(torch.tensor(choice,device=device)))
+            value=0.;central=None
+            if self.training_state is not None:
+                pooled,reward=self.training_state()
+                central=np.concatenate((context,pooled))
+                value=float(self.model.value(torch.tensor(central,device=device)))
+                self.records.append({'agent':c['agent']['id'],'time':c['time'],'reward_before':reward,
+                    'context':context,'actions':actions.features,'choice':choice,'old_logp':logp,'old_value':value,'central':central})
+        return actions.plans[choice]
+
+
+def finish_trajectory(records,terminal_reward,terminal_time,gamma=.99,lam=.95,death_times=None):
+    """Semi-Markov GAE: seconds between decisions, never one robot=one joint tick."""
+    grouped={}
+    for r in records:grouped.setdefault(r['agent'],[]).append(r)
+    for aid,rows in grouped.items():
+        advantage=0.
+        for i in range(len(rows)-1,-1,-1):
+            row=rows[i];last=i==len(rows)-1
+            next_time=terminal_time if last else rows[i+1]['time']
+            # A dead actor has no bootstrap. Team reward after death is excluded
+            # by collector-provided terminal reward/time for that actor.
+            end_reward=terminal_reward
+            if last and death_times and aid in death_times:
+                next_time,end_reward=death_times[aid]
+            reward=(end_reward if last else rows[i+1]['reward_before'])-row['reward_before']
+            elapsed=max(0.,next_time-row['time'])
+            discount=gamma**elapsed;next_value=0. if last else rows[i+1]['old_value']
+            delta=reward+discount*next_value-row['old_value']
+            advantage=delta+(0. if last else discount*(lam**elapsed)*advantage)
+            row['advantage']=advantage;row['return']=advantage+row['old_value']
+    return records
+
+
+def ppo_update(model,optimizer,records,*,epochs=5,clip=.2,entropy=.01,max_grad_norm=.5):
+    if not records:raise ValueError('empty on-policy rollout')
+    device=next(model.parameters()).device
+    adv=np.array([r['advantage'] for r in records]);mean,std=float(adv.mean()),float(adv.std())
+    stats=[]
+    for epoch in range(epochs):
+        optimizer.zero_grad();totals=np.zeros(4)
+        # Accumulate a single full-rollout minibatch without retaining every
+        # variable-size action graph simultaneously. This is one optimizer step.
+        for row in records:
+            context=torch.as_tensor(row['context'],device=device)
+            dist=model.distribution(context,torch.as_tensor(row['actions'],device=device))
+            logp=dist.log_prob(torch.tensor(row['choice'],device=device))
+            ratio=torch.exp(logp-row['old_logp'])
+            advantage=(row['advantage']-mean)/max(std,1e-8)
+            policy=-torch.minimum(ratio*advantage,torch.clamp(ratio,1-clip,1+clip)*advantage)
+            value=model.value(torch.as_tensor(row['central'],device=device))
+            clipped=row['old_value']+torch.clamp(value-row['old_value'],-clip,clip)
+            value_loss=.5*torch.maximum((value-row['return'])**2,(clipped-row['return'])**2)
+            ent=dist.entropy();loss=(policy+.5*value_loss-entropy*ent)/len(records)
+            loss.backward()
+            totals+=np.array([float(policy.detach()),float(value_loss.detach()),float(ent.detach()),float((row['old_logp']-logp).detach())])/len(records)
+        norm=float(nn.utils.clip_grad_norm_(model.parameters(),max_grad_norm))
+        optimizer.step();stats.append({'epoch':epoch,'policy_loss':totals[0],'value_loss':totals[1],
+            'entropy':totals[2],'approx_kl':totals[3],'grad_norm':norm})
+    return stats
