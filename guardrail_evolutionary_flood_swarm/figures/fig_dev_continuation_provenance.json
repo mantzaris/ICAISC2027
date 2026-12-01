@@ -4,7 +4,7 @@
   "native_width_inches": 4.803,
   "panel_data": {
     "path": "data/manifests/fig_dev_continuation_panels.json",
-    "sha256": "47bb3eb4a57df83f9973cb0dcc41f6e74b314a54c29880fe516e44915cfcf42e"
+    "sha256": "1ba7108ad6881c0c31de6fa16a6a13141d99a5ae1dab20d6ba1e37da56da7881"
   },
   "input_sha256": {
     "data/manifests/private_plan_v3_qualification_audit.json": "6b80d25e6b53c0cd20f86a4067e1a5846f224df5f55d5ee3c8ee3fdf654c02ac",
@@ -14,6 +14,7 @@
     "data/manifests/mutation_v2_independent_audit.json": "197060bcf0ec03dba98b613e092f3b459f4c8761e87f8a86c12a41d60bf79340",
     "data/manifests/mutation_delta_v3_independent_audit.json": "f80fbde3f7e671aedcfb56249600788efc83d7c3b9dd1e48ca22d8ab2da1a77b",
     "data/manifests/mutation_exploration_v4_independent_audit.json": "cab99f5f44ac6a9083c9b0aa2bc691442cdaab7acb7726d94f3b480754f0166b",
+    "data/manifests/mutation_target_v5_independent_audit.json": "41a5ad6ea3fbef53b26626cb2131fa748fae2789656cb649ae4e00d77010fe06",
     "data/manifests/process_fidelity_v4_audit.json": "861b202b21ed2727a1860662e82c3ce3196197b1993465fdaabca08bd6ab4742",
     "data/manifests/latency_kernel_v1_audit.json": "167fad80b8332fdd288688e8fdcbfd6ca5a8b936e1847f26b4e1aea4567d84f4",
     "data/manifests/gateway_503_v4_audit.json": "4b89cbfbcefcda834f3548768699eea3b46bd80774f5d4c3c914cff5f359363f",
@@ -21,14 +22,16 @@
     "data/manifests/current_runtime_capacity_v4.json": "aa260d0c3a8ea2d2025743c5b85ad8165c0c496f4dc220e7e1acdb01479f4072",
     "data/manifests/native_adapter_validation_v3.json": "9d720034e231dbb357246e5e06a502bee866c7266a59044117c50bfe0f79d9e3",
     "data/manifests/native_adapter_validation_v3_audit.json": "1bce6c59ba70cc06c02701b665d484b3de5dbed5192f4cf318a3dccd228e5238",
-    "manuscript/continuation_evidence_provenance.json": "fe7e680481c12f94604e63e10d4678b21f93aef406739c290d1d483b1a4b288c"
+    "data/manifests/timing_validation_v1_independent_audit.json": "4cd888e38abd97a02799f7b669b40caf2de8a861632c21e44b2ff72320102a7f",
+    "work/timing_validation_v1/20261201T122920012562Z/analysis.json": "fd21b99fe9a033fa8b9053892e0af3c125e241208582a3df91d343415272ec8d",
+    "manuscript/continuation_evidence_provenance.json": "ac567686e7f6aa2ee18f7e3f174ffbd345b4daef5f9e1dc0fad0531a5545a3fa"
   },
   "outputs": {
-    "figures/fig_dev_continuation.pdf": "dddad7ddf7e3979ded2fb3bc730af6f3d93de664aeccfb16feeb26519e767138",
-    "figures/fig_dev_continuation.png": "0cb0292544d432c273350c2d2c89d25b617add1b8df3bcb1a2f07fa5ff5ffcb4",
-    "figures/fig_dev_continuation.svg": "e2d7add5a64fc6822e97343a692b24cc4a57259a6ea6040dd72036112ed3d6a0"
+    "figures/fig_dev_continuation.pdf": "4b1319ee8f76cd21fd3c3c52f1bbbdc79bf1f45b9ef9329b8bbdea90815b01ff",
+    "figures/fig_dev_continuation.png": "89c775e2559b843fce9f53122e0459c569f313b458f062e13d7950dffb8a6b10",
+    "figures/fig_dev_continuation.svg": "70ceff96c49c6579899154f8c1044f50db929319060d26647671f46bf315dbd0"
   },
-  "plot_source_sha256": "a40430f0dd1c190706a8539d2b7dba129528bff0743772993c25a2e95f4ee095",
+  "plot_source_sha256": "8c84e26e620710e375c6e7db6d930c07274f3d04d4e9b047bbc80cbd8f97bac1",
   "plot_path": "analysis/plot_continuation_evidence.py",
-  "scope": "Development only; revision pairs are reused worlds, conventional points are training selection, mutation targets collapse, process cases are single stochastic realizations."
+  "scope": "Development only; revision pairs are reused worlds, conventional points are training selection, three mutation pilots fail; v5 passes under emitter-controlled target coverage, process cases are single stochastic realizations."
 }

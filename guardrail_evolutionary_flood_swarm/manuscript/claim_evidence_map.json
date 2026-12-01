@@ -37,7 +37,7 @@
       "type": "closed_development_continuation",
       "status": "present_and_visually_reviewed_development_only",
       "file": "figures/fig_dev_continuation.pdf",
-      "claim_scope": "Repeated-world qualification revisions, six conventional training configurations, three failed typed-diversity pilots, and four fresh process cases. No independent method-effect or equivalence claim.",
+      "claim_scope": "Repeated-world qualification, six conventional training configurations, four typed-edit pilots (three failures, then emitter-targeted v5 gate pass), and four fresh process cases. No independent method-effect or equivalence claim.",
       "provenance": "figures/fig_dev_continuation_provenance.json"
     }
   ],
@@ -152,7 +152,7 @@
     },
     {
       "source": "data/manifests/latency_kernel_v1_audit.json",
-      "scope": "340-response empirical fit only, including 160 supplemental calls. Paired timing validation active; global calibration false."
+      "scope": "340-response empirical fit only, including160 supplemental calls. Closed paired screen does not demonstrate completion equivalence; global calibration false."
     },
     {
       "source": "data/manifests/native_adapter_validation_v3_audit.json",
@@ -161,6 +161,22 @@
     {
       "source": "data/manifests/mappo_first_full_checkpoints_audit.json",
       "scope": "Three first full-training checkpoints independently restored with finite parameters/optimizer and complete episode receipts. Full five-seed training incomplete."
+    },
+    {
+      "source": "data/manifests/timing_validation_v1_independent_audit.json",
+      "scope": "All24cases/2147calls retained; calibrated-minus-wall completion mean−0.005952, approximate90%CI[-0.053571,0.047619] exceeds±0.02 equivalence margin. Other gates pass. Equivalence not demonstrated, not proof of nonzero bias. Subsequent policy runs measured-wall."
+    },
+    {
+      "source": "data/manifests/mutation_target_v5_independent_audit.json",
+      "scope": "Fourth pilot passes typed10/12eligible/4variants and text9/12eligible/9variants. Balanced emitter chooses typed targets; each nonidentity target has one distinct replacement. Ordinary-only feedback digest correction disclosed. No candidate runtime/service/search effect."
+    },
+    {
+      "source": "data/manifests/mechanism_budget_followup_v1_audit.json",
+      "scope": "Prospective mechanism code and synthetic correctness checks, including request budgets and causal journal timing. Zero mechanism experiments."
+    },
+    {
+      "source": "data/manifests/fixed_llm_tuning_prepared_v1_audit.json",
+      "scope": "Six-candidate144-episode tuning factorial prepared, unlaunched;13,824maximumcalls require explicit request-reserve allocation. No validation outcomes or chosen comparator."
     }
   ],
   "conference_requirements_source": "docs/conference_requirements.md",
@@ -203,17 +219,17 @@
     }
   ],
   "completed_build_gates": [
-    "Closed-evidence writers verify source-bound input manifests and preserve historical failed attempts.",
-    "Current bounded theory checks rerun after source drift; all previous outcomes reproduced.",
-    "Four figures and two tables rebuilt; every final PDF page reviewed directly or verified byte-identical to an inspected page.",
-    "PDF fonts, references, layout and current source/evidence hashes verified.",
-    "No confirmatory performance claims or submission."
+    "Closed-evidence writers verify source-bound audit inputs and preserve historical failed attempts.",
+    "Four figures and two tables rebuilt with the final independent timing and v5 audit receipts.",
+    "Every PDF page inspected at110dpi across the correction sequence; unchanged final renders are byte-identical to inspected pages.",
+    "All fonts embedded, subset and Unicode mapped; no overfull/underfull boxes or undefined references.",
+    "No confirmatory performance claim or submission."
   ],
   "final_build_status": "reviewed_15_page_development_draft_with_four_figures_two_tables",
   "build_audit": "manuscript/build_audit.json",
   "remaining_submission_gates": [
-    "Close typed mutation/descriptor/bin/search and comparator adequacy gates.",
-    "Complete MAPPO training, fixed-LLM tuning, final selection and timing/selected-method fidelity validation.",
+    "Complete descriptor/bin/search and comparator adequacy gates after the bounded v5 operator gate.",
+    "Complete MAPPO and fixed-LLM tuning, final selection, and selected-method wall-clock/native fidelity validation; the fixed-policy timing-equivalence screen did not pass.",
     "Freeze exact protocol, data, comparators, source and analysis before confirmatory access.",
     "Run registered hypotheses, causal interventions, scaling, controller-bound and selected-method fidelity matrices.",
     "Populate confirmatory figures/table; shorten toward preferred approximately 12 pages; final authors/anonymity/portal check."

@@ -115,6 +115,12 @@
       "attempts": 12,
       "eligible": 4,
       "unique": 1
+    },
+    {
+      "revision": "v5",
+      "attempts": 12,
+      "eligible": 10,
+      "unique": 4
     }
   ],
   "process": [
