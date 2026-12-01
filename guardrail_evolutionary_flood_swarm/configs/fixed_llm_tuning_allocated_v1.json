@@ -1,0 +1,494 @@
+{
+  "schema": "fixed_llm_tuning_v1",
+  "status": "allocated_unlaunched_pending_descriptor_closure_and_fresh_disk_check",
+  "method": "FIXED_LLM",
+  "suite": "DEVELOPMENT_TUNING",
+  "evidence_class": "actual_model_development",
+  "anchor_genome_path": "configs/pilot_genome.json",
+  "anchor_genome_file_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+  "anchor_genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e",
+  "anchor_genome": {
+    "delegation": "Request another physical sensor for two-source tasks.",
+    "memory": [
+      {
+        "limit": 8,
+        "order": "recent",
+        "store": "observations"
+      },
+      {
+        "limit": 8,
+        "order": "deadline",
+        "store": "tasks"
+      },
+      {
+        "limit": 4,
+        "order": "recent",
+        "store": "assertions"
+      }
+    ],
+    "message_priorities": [
+      "fresh_evidence",
+      "corroboration",
+      "task"
+    ],
+    "plan": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+    "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+    "roles": [
+      "sampler",
+      "verifier",
+      "relay",
+      "analyst"
+    ],
+    "triggers": [
+      "new_task",
+      "new_evidence",
+      "contact_change",
+      "plan_done",
+      "plan_expired",
+      "plan_rejected"
+    ],
+    "version": 2
+  },
+  "plan_texts": [
+    "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+    "Choose one known task that can be served before its deadline. Plan the entire evidence route: move within sensing range, sample, then deliver $sample to that task gateway while fresh. Approach the gateway before transmitting when radio contact is absent. Prefer already held fresh matching evidence when available. Use actual task/map coordinates, allow travel and queue time, and avoid unrelated inspect or role changes that delay delivery. Never invent IDs.",
+    "Prioritize urgent high-weight known tasks and fresh undelivered evidence. For two-source tasks request a different physical sensor; copying or replication adds no source. Use a relay only when it can forward evidence to the registered gateway before freshness/deadline limits. Compose short complete sample-to-report or evidence-forwarding plans using reachable peers and actual positions. Move toward a task or gateway when necessary, and do not repeat already recorded sends without a reason. Never invent IDs."
+  ],
+  "candidates": [
+    {
+      "id": "memory-8-8-4-plan-0",
+      "memory_limits": [
+        8,
+        8,
+        4
+      ],
+      "plan_index": 0,
+      "genome": {
+        "delegation": "Request another physical sensor for two-source tasks.",
+        "memory": [
+          {
+            "limit": 8,
+            "order": "recent",
+            "store": "observations"
+          },
+          {
+            "limit": 8,
+            "order": "deadline",
+            "store": "tasks"
+          },
+          {
+            "limit": 4,
+            "order": "recent",
+            "store": "assertions"
+          }
+        ],
+        "message_priorities": [
+          "fresh_evidence",
+          "corroboration",
+          "task"
+        ],
+        "plan": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+        "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+        "roles": [
+          "sampler",
+          "verifier",
+          "relay",
+          "analyst"
+        ],
+        "triggers": [
+          "new_task",
+          "new_evidence",
+          "contact_change",
+          "plan_done",
+          "plan_expired",
+          "plan_rejected"
+        ],
+        "version": 2
+      },
+      "genome_sha256": "944ace48cc7e02cbd89cc17e65950c1e30d841b926b069501400b67c9032706e"
+    },
+    {
+      "id": "memory-8-8-4-plan-1",
+      "memory_limits": [
+        8,
+        8,
+        4
+      ],
+      "plan_index": 1,
+      "genome": {
+        "delegation": "Request another physical sensor for two-source tasks.",
+        "memory": [
+          {
+            "limit": 8,
+            "order": "recent",
+            "store": "observations"
+          },
+          {
+            "limit": 8,
+            "order": "deadline",
+            "store": "tasks"
+          },
+          {
+            "limit": 4,
+            "order": "recent",
+            "store": "assertions"
+          }
+        ],
+        "message_priorities": [
+          "fresh_evidence",
+          "corroboration",
+          "task"
+        ],
+        "plan": "Choose one known task that can be served before its deadline. Plan the entire evidence route: move within sensing range, sample, then deliver $sample to that task gateway while fresh. Approach the gateway before transmitting when radio contact is absent. Prefer already held fresh matching evidence when available. Use actual task/map coordinates, allow travel and queue time, and avoid unrelated inspect or role changes that delay delivery. Never invent IDs.",
+        "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+        "roles": [
+          "sampler",
+          "verifier",
+          "relay",
+          "analyst"
+        ],
+        "triggers": [
+          "new_task",
+          "new_evidence",
+          "contact_change",
+          "plan_done",
+          "plan_expired",
+          "plan_rejected"
+        ],
+        "version": 2
+      },
+      "genome_sha256": "cdc595dea1181bff76d646151646e87cc611356769edcc6cff24ab74dff7572d"
+    },
+    {
+      "id": "memory-8-8-4-plan-2",
+      "memory_limits": [
+        8,
+        8,
+        4
+      ],
+      "plan_index": 2,
+      "genome": {
+        "delegation": "Request another physical sensor for two-source tasks.",
+        "memory": [
+          {
+            "limit": 8,
+            "order": "recent",
+            "store": "observations"
+          },
+          {
+            "limit": 8,
+            "order": "deadline",
+            "store": "tasks"
+          },
+          {
+            "limit": 4,
+            "order": "recent",
+            "store": "assertions"
+          }
+        ],
+        "message_priorities": [
+          "fresh_evidence",
+          "corroboration",
+          "task"
+        ],
+        "plan": "Prioritize urgent high-weight known tasks and fresh undelivered evidence. For two-source tasks request a different physical sensor; copying or replication adds no source. Use a relay only when it can forward evidence to the registered gateway before freshness/deadline limits. Compose short complete sample-to-report or evidence-forwarding plans using reachable peers and actual positions. Move toward a task or gateway when necessary, and do not repeat already recorded sends without a reason. Never invent IDs.",
+        "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+        "roles": [
+          "sampler",
+          "verifier",
+          "relay",
+          "analyst"
+        ],
+        "triggers": [
+          "new_task",
+          "new_evidence",
+          "contact_change",
+          "plan_done",
+          "plan_expired",
+          "plan_rejected"
+        ],
+        "version": 2
+      },
+      "genome_sha256": "d17bb1865dd783371cdb6c1a1a0697e45fde057600e5da4af9c23c52c93adddf"
+    },
+    {
+      "id": "memory-24-24-8-plan-0",
+      "memory_limits": [
+        24,
+        24,
+        8
+      ],
+      "plan_index": 0,
+      "genome": {
+        "delegation": "Request another physical sensor for two-source tasks.",
+        "memory": [
+          {
+            "limit": 24,
+            "order": "recent",
+            "store": "observations"
+          },
+          {
+            "limit": 24,
+            "order": "deadline",
+            "store": "tasks"
+          },
+          {
+            "limit": 8,
+            "order": "recent",
+            "store": "assertions"
+          }
+        ],
+        "message_priorities": [
+          "fresh_evidence",
+          "corroboration",
+          "task"
+        ],
+        "plan": "Choose executable steps for timely evidence delivery. Sample near known tasks, transmit immutable observation IDs through reachable peers, and move toward sensing sites or gateways. Inspect local readings before reporting; never invent IDs.",
+        "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+        "roles": [
+          "sampler",
+          "verifier",
+          "relay",
+          "analyst"
+        ],
+        "triggers": [
+          "new_task",
+          "new_evidence",
+          "contact_change",
+          "plan_done",
+          "plan_expired",
+          "plan_rejected"
+        ],
+        "version": 2
+      },
+      "genome_sha256": "f44c1afb997976c19932e27b1aaf36febdab238bf033071f1541daa3d441cd25"
+    },
+    {
+      "id": "memory-24-24-8-plan-1",
+      "memory_limits": [
+        24,
+        24,
+        8
+      ],
+      "plan_index": 1,
+      "genome": {
+        "delegation": "Request another physical sensor for two-source tasks.",
+        "memory": [
+          {
+            "limit": 24,
+            "order": "recent",
+            "store": "observations"
+          },
+          {
+            "limit": 24,
+            "order": "deadline",
+            "store": "tasks"
+          },
+          {
+            "limit": 8,
+            "order": "recent",
+            "store": "assertions"
+          }
+        ],
+        "message_priorities": [
+          "fresh_evidence",
+          "corroboration",
+          "task"
+        ],
+        "plan": "Choose one known task that can be served before its deadline. Plan the entire evidence route: move within sensing range, sample, then deliver $sample to that task gateway while fresh. Approach the gateway before transmitting when radio contact is absent. Prefer already held fresh matching evidence when available. Use actual task/map coordinates, allow travel and queue time, and avoid unrelated inspect or role changes that delay delivery. Never invent IDs.",
+        "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+        "roles": [
+          "sampler",
+          "verifier",
+          "relay",
+          "analyst"
+        ],
+        "triggers": [
+          "new_task",
+          "new_evidence",
+          "contact_change",
+          "plan_done",
+          "plan_expired",
+          "plan_rejected"
+        ],
+        "version": 2
+      },
+      "genome_sha256": "6c8e3bc169ed88a2ca19be25e5d311800be0f5006d8426dd821b96785a80a566"
+    },
+    {
+      "id": "memory-24-24-8-plan-2",
+      "memory_limits": [
+        24,
+        24,
+        8
+      ],
+      "plan_index": 2,
+      "genome": {
+        "delegation": "Request another physical sensor for two-source tasks.",
+        "memory": [
+          {
+            "limit": 24,
+            "order": "recent",
+            "store": "observations"
+          },
+          {
+            "limit": 24,
+            "order": "deadline",
+            "store": "tasks"
+          },
+          {
+            "limit": 8,
+            "order": "recent",
+            "store": "assertions"
+          }
+        ],
+        "message_priorities": [
+          "fresh_evidence",
+          "corroboration",
+          "task"
+        ],
+        "plan": "Prioritize urgent high-weight known tasks and fresh undelivered evidence. For two-source tasks request a different physical sensor; copying or replication adds no source. Use a relay only when it can forward evidence to the registered gateway before freshness/deadline limits. Compose short complete sample-to-report or evidence-forwarding plans using reachable peers and actual positions. Move toward a task or gateway when necessary, and do not repeat already recorded sends without a reason. Never invent IDs.",
+        "replication": "Spawn only for useful concurrent local analysis; a child adds no sensor.",
+        "roles": [
+          "sampler",
+          "verifier",
+          "relay",
+          "analyst"
+        ],
+        "triggers": [
+          "new_task",
+          "new_evidence",
+          "contact_change",
+          "plan_done",
+          "plan_expired",
+          "plan_rejected"
+        ],
+        "version": 2
+      },
+      "genome_sha256": "a94362bbce9537cca0cc68b2c24421201fcf65da30948b6aa67cc41f3563ccc0"
+    }
+  ],
+  "bank_path": "configs/development_banks.json",
+  "bank_file_sha256": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a",
+  "world_ids": [
+    "development_tuning-2100",
+    "development_tuning-2101",
+    "development_tuning-2102",
+    "development_tuning-2103",
+    "development_tuning-2104",
+    "development_tuning-2105",
+    "development_tuning-2106",
+    "development_tuning-2107",
+    "development_tuning-2108",
+    "development_tuning-2109",
+    "development_tuning-2110",
+    "development_tuning-2111"
+  ],
+  "generation_seeds": [
+    4100,
+    4101
+  ],
+  "realization_ids": [
+    0
+  ],
+  "grid_order": "world then generation seed then cyclic candidate order offset by world_index+generation_index; all144rows required",
+  "selection": {
+    "primary": "arithmetic mean of per-world priority-weighted completion after averaging both generation seeds",
+    "ties": [
+      "lower summed measured allocated GPU seconds",
+      "canonical genome sha256"
+    ],
+    "partial_matrix_selection": false,
+    "headline_comparator_selection": false
+  },
+  "execution": {
+    "engine": "cpu_reference_v1",
+    "timing_mode": "measured_wall_clock",
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "concurrency": 2,
+    "context_tokens": 4096,
+    "runtime_prompt_cap": 3904,
+    "runtime_output_cap": 192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "enable_thinking": false,
+    "runtime_contract_revision": "private_plan_v4",
+    "common_drive_contract": "configs/common_drive_stop_v2.json",
+    "endpoint": "http://127.0.0.1:8000"
+  },
+  "episode_count": 144,
+  "maximum_runtime_calls": 13824,
+  "episode_wall_hours_lower_bound": 7.2,
+  "budget_note": "This complete factorial alone exceeds the legacy12000-request combined serving-pilot/tuning allowance. Allocate13824 maximum calls explicitly from the existing142064-request reserve before launch; prior costs remain charged separately. No automatic retry/replacement calls.7.2hours excludes setup, terminal drains and failures.",
+  "request_reserve_allocation": {
+    "source": "existing_request_reserve",
+    "id": "fixed_llm_tuning_v1",
+    "requests": 13824,
+    "ledger_path": "configs/development_request_reserve_v1.json",
+    "ledger_sha256": "c84c48990caeb7c163c02a739df2040b6f0f5f915a875ae93d4b396e52b6266a",
+    "automatic_retry_requests": 0
+  },
+  "gpu_admission_budget_seconds": 51840.0,
+  "episode_reservation_seconds": 360.0,
+  "minimum_free_bytes": 25803358208,
+  "raw_storage": "fsynced independent gzip-member records; all original records and explicit tail inspection retained",
+  "automatic_infrastructure_retry": false,
+  "automatic_launch": false,
+  "validation_world_access": false,
+  "confirmatory": false,
+  "bank_scope_amendment": "This fixed-prompt factorial uses the already disjoint DEVELOPMENT_TUNING2100..2111 bank, not common TRAIN2300..2347. Final selection worlds2200..2211 remain unread. The bank descriptive note permits48training worlds but does not require them; this exact tuning scope is declared before outcomes.",
+  "fairness_scope": "All candidates share model/runtime/system prompt/permissions/physical resources/exact budget projection. Only plan text and allowed memory limits vary; the original v4seed is an unchanged candidate. Fixed protocol has generation seeds, not fictional training replicates. Six candidates are a bounded adequacy trial, not proof tuning has converged.",
+  "allocated_amendment": {
+    "declared_utc": "2026-12-01T14:09:57.195093+00:00",
+    "original_configuration_path": "configs/fixed_llm_tuning_v1.json",
+    "original_configuration_sha256": "2a6e0a78fe1a99919ab3972fadcf9e4fac638be92dafab066410988d89999fe2",
+    "resource_audit_path": "data/manifests/fixed_llm_tuning_resource_audit_v1.json",
+    "resource_audit_sha256": "b805fdb7ef88549de8bdafb06fafb907242734b34dee7c846e24035da5ddde2b",
+    "changed_existing_fields": [
+      "status",
+      "request_reserve_allocation",
+      "gpu_admission_budget_seconds",
+      "minimum_free_bytes"
+    ],
+    "scientific_grid_or_runtime_changes": false,
+    "automatic_launch": false,
+    "scope": "Prospective resource allocation only; original six candidates,144rows,paired seeds,model/runtime contract and ordinary-only selection unchanged."
+  },
+  "storage_admission_policy": {
+    "minimum_filesystem_reserve_bytes": 21474836480,
+    "next_episode_primary_allowance_bytes": 16777216,
+    "next_episode_backup_allowance_bytes": 16777216,
+    "mappo_growth_allowance_during_full_gpu_budget_bytes": 4294967296,
+    "observed_mappo_current_bytes": 442419126,
+    "observed_mappo_queue_start_utc": "2026-12-01T12:04:28.587804+00:00",
+    "resource_snapshot_utc": "2026-12-01T14:04:49.099245+00:00",
+    "observed_elapsed_seconds": 7220.511441,
+    "observed_growth_bytes_per_second": 61272.54691237322,
+    "observed_rate_times_51840_seconds_bytes": 3176368831.9374275,
+    "observed_rate_times_51840_seconds_plus25percent_bytes": 3970461039.9217844,
+    "growth_allowance_derivation": "Round the observed aggregate3-worker primary-growth rate over51840s, inflated25percent, upward to4GiB. This is a prospective buffer, not a proven future growth bound.",
+    "per_episode_guard_derivation": "20GiB reserve +4GiB MAPPO full-stage growth buffer +16MiB next episode primary +16MiB next episode backup =24.03125GiB.",
+    "whole_batch_tuning_primary_allowance_bytes": 1073741824,
+    "whole_batch_tuning_backup_allowance_bytes": 1073741824,
+    "future_full_mappo_lossless_archive_allowance_bytes": 6442450944,
+    "fresh_whole_batch_minimum_free_bytes": 34359738368,
+    "whole_batch_guard_derivation": "20GiB reserve +4GiB concurrent MAPPO growth +1GiB tuning primary +1GiB tuning backup +6GiB future full lossless MAPPO archive =32GiB.",
+    "admission_guards_not_hard_bounds": true,
+    "large_backup_schedule": "Do not begin the future full MAPPO archive concurrently with tuning; retain closed evidence and schedule/archive-verify at a separately checked boundary.",
+    "full_training_end_storage_still_unproven": true
+  },
+  "launch_prerequisites": {
+    "status": "unfulfilled_no_launch",
+    "descriptor_stage_must_be_closed_and_audited": true,
+    "descriptor_actual_storage_and_cost_settled": false,
+    "fresh_whole_batch_disk_check_completed": false,
+    "fresh_check_must_be_at_or_after_descriptor_closure": true,
+    "required_fresh_check": "Verify ledger/resource/original-config SHA256; account for actual descriptor evidence and backups already included in free bytes, pending backup obligations and active MAPPO growth; require at least32GiB free and revise the forecast prospectively if rates increased. Retain timestamped receipt before source-bundle capture/launch.",
+    "enforcement_scope": "Existing runner enforces minimum_free_bytes per episode. Descriptor closure,32GiB whole-batch preflight and cross-file reference checks are explicit coordinator prerequisites, not falsely claimed as automatic checks in the unchanged runner.",
+    "no_concurrent_gpu_stage": true,
+    "no_automatic_launch": true
+  }
+}

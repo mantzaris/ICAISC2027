@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "configuration_and_references_verified_not_launch_ready",
+  "checked_utc": "2026-12-01T14:09:57.300639+00:00",
+  "configuration_path": "configs/fixed_llm_tuning_allocated_v1.json",
+  "configuration_sha256": "0837f52eb673ccdeb88e85a7a66243dd7afcda09738d33339004d9fac6ecfdc8",
+  "original_configuration_sha256": "2a6e0a78fe1a99919ab3972fadcf9e4fac638be92dafab066410988d89999fe2",
+  "changed_existing_fields": [
+    "gpu_admission_budget_seconds",
+    "minimum_free_bytes",
+    "request_reserve_allocation",
+    "status"
+  ],
+  "factorial_candidate_genomes_unchanged": true,
+  "complete_grid_rows": 144,
+  "actual_model_calls": 0,
+  "worlds_constructed": 0,
+  "launch_ready": false,
+  "unfulfilled_prerequisites": [
+    "descriptor closure and cost/storage audit",
+    "fresh whole-batch disk and pending-backup assessment",
+    "verified immutable capture and installation check",
+    "explicit coordinator launch scheduling"
+  ],
+  "checks": [
+    "original existing fields differ only in declared four resource/status fields",
+    "all three referenced files match exact SHA256",
+    "production validate_design accepts144rows and unchanged six candidates",
+    "production require_allocation accepts13824calls and51840GPU s",
+    "24.03125GiB episode guard and32GiB whole-batch preflight arithmetic",
+    "4GiB growth allowance exceeds observed14.4h growth plus25percent"
+  ]
+}
