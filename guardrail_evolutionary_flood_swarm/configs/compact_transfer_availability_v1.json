@@ -1,0 +1,33 @@
+{
+  "schema": "gprme.compact_transfer_availability.v1",
+  "status": "prospectively_declared_before_policy_evaluation",
+  "created_utc": "2026-12-01T17:59:58.901649+00:00",
+  "compact_protocol": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/compact_study_v1.json",
+    "sha256": "64027e7e55a66ecfbf86b0b2b3ae91717b82760540fed6f784bc295b03f5b946"
+  },
+  "dataset": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/usgs_data_manifest.json",
+    "sha256": "89616acd7780becd50fa6030efbc1eec578244a0777ceba39d44a87d35a5caa5"
+  },
+  "event_order": [
+    "ext-red-river-2009",
+    "ext-cumberland-2010",
+    "ext-souris-2011",
+    "ext-colorado-2013"
+  ],
+  "availability": {
+    "ext-red-river-2009": true,
+    "ext-cumberland-2010": false,
+    "ext-souris-2011": true,
+    "ext-colorado-2013": true
+  },
+  "missing_events": {
+    "ext-cumberland-2010": "unavailable_retained_without_substitution"
+  },
+  "matrix_rule": "Retain all12 preselected method/event rows. Nine execute; three Cumberland rows record data_unavailable before policy construction, with no completion score and zero model calls. No replacement or new data query.",
+  "analysis_rule": "Report3/4event coverage and averages conditional on the3available events, alongside every missing row. Never impute zero or treat unavailable rows as measured policy failures.",
+  "actual_model_requests": 0,
+  "heldout_policy_results_accessed": false,
+  "effect_on_original_compact_scope": "First four event identities unchanged; evidence availability reconciled before freeze.12declared rows remain,9executable episodes. Resource reserve remains an upper allowance."
+}

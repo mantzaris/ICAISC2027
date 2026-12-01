@@ -1,0 +1,36 @@
+{
+  "schema": "gprme.compact_evaluation_preflight.v1",
+  "status": "cpu_preparation_and_35_affected_tests_passed",
+  "actual_model_requests": 0,
+  "heldout_policy_episodes": 0,
+  "heldout_streams_opened": false,
+  "world_records": 32,
+  "baseline_policies": 4,
+  "native_dependency_files": 2052,
+  "preflight_bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_preflight_v1/bundle.json",
+    "sha256": "dda8427b6056cd7f93ad529db0a5b5f9a02c2c9db71cb9cbd9244daa20a8da7d"
+  },
+  "test_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_study_v1/evaluation-and-analysis-final-tests.log",
+    "sha256": "80bdd9489a42b689e37a07a6bf3ab325b5cd7f77c5a06951eebd58f4dbdd3968"
+  },
+  "tested_and_parsed_sources": {
+    "src/gprme/compact_evaluation.py": "82a2a17e3f7d423013a44798f2d2bbb2e1d5e63c8a713bff0770ac7a0b5d3e41",
+    "scripts/prepare_compact_evaluation.py": "e5a4b3bb6d2949ebdff007f4747971a836cf90e7f8369ae9214330b8c64e67ab",
+    "scripts/run_compact_evaluation.py": "2348ce342f5a52f7648698328099cd6889b174ba156f9ad96503cf8a197a8abf",
+    "analysis/analyze_compact_study_v1.py": "a7a349c2b827134b3dccafe22d59ff79461e2f461016a56f7b547a8b65846854",
+    "analysis/render_compact_figures_v1.py": "ebbf7d4c710a82cf134675a1e4290b79833a8613b0c6aa099110588ad50415fa",
+    "configs/compact_transfer_availability_v1.json": "5f6dbb88dde71dce504e7da5bf2f1794f8e835425a0d3b2f3cdd0c8aeaaa6a38",
+    "tests/test_compact_evaluation.py": "3bedd013203f2029f6408704068a20c54c4a71fb3547099d980a65f094f982d1",
+    "tests/test_compact_analysis.py": "241428fda84cf42f2334e74f77238b1719f3b3ae31b431477ba248eb8b452753"
+  },
+  "tests": 35,
+  "new_unique_test_cases": 7,
+  "prior_full_cpu_regression": {
+    "path": "data/manifests/compact_cpu_regression_v1.json",
+    "sha256": "d71d19abb9e0d3675a10f6e2dc4ebe4c72351911370c93ff7b414fe8772eed55"
+  },
+  "capture_scope": "Worker and baseline/world preflight captured first. Final preparer additionally pins and automatically invokes the analysis/figure scripts; final immutable production capture follows this commit.",
+  "missing_data_rule": "Original first four USGS event identities retained. Cumberland already unavailable in frozen acquisition metadata; three method/event rows explicitly unscored, no replacement."
+}
