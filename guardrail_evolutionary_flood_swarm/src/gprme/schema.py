@@ -116,11 +116,12 @@ def generation_schema(schema):
 
 
 def plan_schema_for_context(now):
-    """Set the common prospective 10–90 second validity window at request time.
+    """Attach advisory numeric expiry bounds to the request's JSON schema.
 
-    This constrains proposal format/admissibility; it selects no action, role,
-    target, evidence ID or policy. The executor still rejects expired responses
-    at actual completion and independently checks every primitive/precondition.
+    The installed decoder has emitted an expiry outside these bounds; schema
+    compilation is not proof they are enforced. compile_plan checks a finite
+    expiry and Engine checks actual arrival/execution time, but neither checks
+    this request-relative 10–90 interval. No action or argument is selected here.
     """
     if type(now) not in (int, float) or not math.isfinite(now) or now < 0:
         raise ValueError('finite nonnegative local context time required')

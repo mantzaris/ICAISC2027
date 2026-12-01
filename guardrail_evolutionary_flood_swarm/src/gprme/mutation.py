@@ -62,32 +62,44 @@ class ModelMutation:
         record['request_body']=body.decode()
         started = time.monotonic()
         record.update(origin='vllm', start_wall=started)
+        phase = 'transport'
         try:
             request = Request(self.endpoint + '/v1/chat/completions', data=body, headers={'Content-Type': 'application/json'})
             with urlopen(request, timeout=180) as response:
                 output = json.load(response)
             record['response'] = output
-            record['status'] = 'completed'
-        except Exception as error:
-            record.update(status='infrastructure_failure', error=str(error), end_wall=time.monotonic())
+            record['end_wall'] = time.monotonic()
             record['wall_seconds'] = record['end_wall'] - started
-            self.raw_records.append(record)
+            phase = 'parse_response'
+            choice, usage = output['choices'][0], output['usage']
+            raw = choice['message']['content']
+            record.update(prompt_tokens=usage['prompt_tokens'], completion_tokens=usage['completion_tokens'],
+                          finish_reason=choice['finish_reason'], raw_completion=raw)
+            phase = 'allocate_cost'
+            accounting = self.cost_allocator(record)
+            gpu_seconds = accounting['gpu_seconds']
+            if not math.isfinite(gpu_seconds) or gpu_seconds < 0 or not accounting.get('allocation_basis'):
+                record['status'] = 'accounting_error'
+                raise ValueError('measured GPU cost allocation required')
+            record['accounting'] = accounting
+            invalid = choice['finish_reason'] != 'stop' or usage['prompt_tokens'] > 3072 or usage['completion_tokens'] > 1024
+            if invalid:
+                raw = {'invalid_mutation': 'truncated or token-budget violation', 'request_id': request_id}
+            record['status'] = 'completed'
+            return {'raw': raw, 'gpu_seconds': gpu_seconds, 'request_id': request_id, 'metadata': record}
+        except Exception as error:
+            classification = ('correctness_failed' if isinstance(error, AssertionError)
+                              else 'infrastructure_failed' if isinstance(error, (OSError, TimeoutError, ConnectionError))
+                              else 'execution_failed')
+            record.update(status=record.get('status', classification.replace('_failed', '_failure')),
+                          failure_classification=classification, failure_phase=phase,
+                          failure_type=type(error).__name__, error=str(error))
             raise
-        record['end_wall'] = time.monotonic()
-        record['wall_seconds'] = record['end_wall'] - started
-        # Retain malformed server envelopes and failed metering as well.
-        self.raw_records.append(record)
-        choice, usage = output['choices'][0], output['usage']
-        raw = choice['message']['content']
-        record.update(prompt_tokens=usage['prompt_tokens'], completion_tokens=usage['completion_tokens'],
-                      finish_reason=choice['finish_reason'], raw_completion=raw)
-        accounting = self.cost_allocator(record)
-        gpu_seconds = accounting['gpu_seconds']
-        if not math.isfinite(gpu_seconds) or gpu_seconds < 0 or not accounting.get('allocation_basis'):
-            record['status'] = 'accounting_error'
-            raise ValueError('measured GPU cost allocation required')
-        record['accounting'] = accounting
-        invalid = choice['finish_reason'] != 'stop' or usage['prompt_tokens'] > 3072 or usage['completion_tokens'] > 1024
-        if invalid:
-            raw = {'invalid_mutation': 'truncated or token-budget violation', 'request_id': request_id}
-        return {'raw': raw, 'gpu_seconds': gpu_seconds, 'request_id': request_id, 'metadata': record}
+        finally:
+            # DurableRecords takes an immutable copy. Append only after all
+            # available usage/accounting fields, or failure details, are known.
+            # This terminal record is not a substitute for a dispatch WAL.
+            record.setdefault('end_wall', time.monotonic())
+            record.setdefault('wall_seconds', record['end_wall'] - started)
+            record['settled_wall'] = time.monotonic()
+            self.raw_records.append(record)

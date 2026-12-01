@@ -1,0 +1,79 @@
+{
+  "applied_source_sha256": {
+    "src/gprme/schema.py": "036ec93606e61ea800b0ca8a06416657b577dce60ad3e1d1d7d83355f8ddd3aa",
+    "src/gprme/serving.py": "a6c230ac942417f818c4ca113d84f8b3c8b390cf03a596d7aec58c3229a85d2a"
+  },
+  "claims": "Prompt guidance only. Model selects every primitive/argument/step. Numeric schema bounds are not independently enforced by runtime admission. Historical counterfactual latency slack is not predicted task completion.",
+  "development_only": true,
+  "episode": {
+    "bodies": 8,
+    "horizon_seconds": 180,
+    "regime": "healthy",
+    "seed": 100
+  },
+  "fixed": {
+    "concurrency": 2,
+    "model": "Qwen/Qwen3-8B",
+    "pilot_genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "precision": "BF16",
+    "prompt_cap": 3904,
+    "runtime_output_cap": 192,
+    "schema_expiry_offsets": [
+      10,
+      90
+    ],
+    "task_deadlines_and_freshness": "unchanged",
+    "total_context_tokens": 4096
+  },
+  "name": "timing_and_task_context_guidance_v1",
+  "parent_episode": "work/local_pilot/episode-n8-healthy-seed100-attempt3",
+  "predeclared_extra_episodes": 1,
+  "preflight": {
+    "added_tokens": 45,
+    "method": "Installed pinned tokenizer.json with archived chat_template via Jinja; matched archived runtime prompt token count and prior dense-context count",
+    "model_requests": 0,
+    "new_archived_r1": 757,
+    "new_dense_fixture": 3782,
+    "old_archived_r1": 712,
+    "old_dense_fixture": 3737,
+    "prompt_plus_output_cap": 3974,
+    "remaining_prompt_tokens": 122
+  },
+  "primary_diagnostics": [
+    "late plans / settled runtime responses",
+    "generated request arguments citing task IDs absent from request-time private tasks / generated request primitives"
+  ],
+  "replacements": [
+    {
+      "new": "If tasks is empty, choose wait; never invent tasks. Choose task IDs only from tasks. When farther than 2 m from a chosen task, move there before sampling. Samples must follow its release; corroboration needs distinct physical sensors.",
+      "old": "Sampling must occur within 2 m of the task after its release; corroboration needs distinct physical sensors."
+    },
+    {
+      "new": "Choose absolute expiry between current time plus 30 and current time plus 90 seconds, allowing about 17 seconds for inference and queueing plus travel at 0.5 m/s. Plan expiry never extends task deadlines or evidence freshness.",
+      "old": "Choose absolute expiry between current time plus 10 and current time plus 90 seconds, allowing travel at 0.5 m/s and inference delay."
+    }
+  ],
+  "risks": [
+    "wait completes immediately and plan_done can spend request budget faster when inference shortens",
+    "30-second guidance can be ignored; it is not a new executor constraint",
+    "stale private context, movement time, 15-second evidence freshness and task deadlines can still prevent completion",
+    "two prompt changes form one development package, so this is not a causal ablation of either instruction"
+  ],
+  "schema": 1,
+  "secondary_diagnostics": [
+    "private-empty-task contexts and chosen steps",
+    "actual E2E and worker queue distribution",
+    "request budget depletion time by host",
+    "primitive execution and physical displacement",
+    "weighted completion including zero",
+    "prompt/output token use and terminal drain"
+  ],
+  "source_sha256": {
+    "configs/pilot_genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+    "src/gprme/engine.py": "12cc7fa2ded1ac54c04ea88bddede5daf47abe6cd7666b4db56eaedcf108b5e0",
+    "src/gprme/schema.py": "ac2364bbc8af369e63053befe6f7067d611ba9c442b2c2b456fb24da22d886e8",
+    "src/gprme/serving.py": "5fd1abbd04a2cc92ef8644ff4440ccc79a82f6e93036a676beb4087f77e7a6ab"
+  },
+  "status": "applied_before_one_predeclared_development_diagnostic",
+  "stop_rule": "One complete extra eight-body development episode only after all existing representative episodes and classical feasibility checks; retain result regardless of task success. No further prompt tuning within this diagnostic."
+}

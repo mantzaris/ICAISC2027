@@ -1,0 +1,130 @@
+{
+  "artifact_sha256": {
+    "configs/prompt_timing_task_context_development.json": "9c1e6480deb63cf4c68f01ad105f9e3f992e7d06c376983e636a8dbc93d1beb1",
+    "work/timing_prompt_revision/numeric_bounds_documentation.patch": "6f0e595613590f990f6a212fedb9ad4892e70a275912a3651fc57e83f8a0fdd7",
+    "work/timing_prompt_revision/preflight_applied.json": "85527f4075def25c8d9c50af6d574aa99f7217bceb68ea055af804d47fa27291",
+    "work/timing_prompt_revision/preflight_applied.py": "00fb4135e376c0274be0e0189ebdee83949661886d681161e196bc2b2520fe16",
+    "work/timing_prompt_revision/prompt_only.patch": "add7ed894266a62e8432710e51c2d044b34a4c7d59b2e5c438b1b64f17996d0f",
+    "work/timing_prompt_revision/retained_episode_diagnosis.json": "1f2c24f4ba6de0af2e9ec597ce88bfec9561e5834128bd26f45a814cf5376265"
+  },
+  "base_episode": "work/local_pilot/episode-n8-healthy-seed100-attempt3",
+  "base_episode_artifact_sha256": {
+    "events.jsonl.gz": "533f072f5d8ba4fa003ea3af438277a4cc5acf7776f25bdec8c4cb345b924722",
+    "manifest.json": "55aba2fd16127e56998c456864f11e801de085e8378005436169d2e0f906572d",
+    "metrics.json": "7d34c313de3092920c3a715b409d50b7f1f711a721802cf20e06b8cda995daa5",
+    "model_raw.jsonl.gz": "0d75161822c942c06ff56eab6aa3329916b31ce77cabbc558f23e31bc1970b15"
+  },
+  "config": "configs/prompt_timing_task_context_development.json",
+  "confirmatory": false,
+  "development_basis": {
+    "e2e_seconds": {
+      "max": 16.65563205899889,
+      "min": 2.8833848249996663,
+      "n": 96,
+      "nearest_rank_p95": 15.727281020997907,
+      "upper_median": 14.742123413001536
+    },
+    "historical_30_second_slack_min": 13.34436794100111,
+    "host_worker_queue_seconds": {
+      "max": 12.960081991997868,
+      "min": 0.002724482001212891,
+      "n": 96,
+      "nearest_rank_p95": 12.115901163997478,
+      "upper_median": 10.978523310001037
+    },
+    "rejection_reasons": {
+      "late plan": 74,
+      "plan expired during execution": 1,
+      "unknown task/peer": 16
+    },
+    "request_primitives": 94,
+    "taskless_contexts": 51,
+    "unknown_task_request_primitives": 56,
+    "validity_exactly_10": 59,
+    "validity_seconds": {
+      "max": 88.0,
+      "min": 8.0,
+      "n": 96,
+      "nearest_rank_p95": 54.0,
+      "upper_median": 10.0
+    },
+    "worker_seconds": {
+      "max": 4.823828335000144,
+      "min": 1.3396351569972467,
+      "n": 96,
+      "nearest_rank_p95": 4.617237894999562,
+      "upper_median": 3.6586132809970877
+    }
+  },
+  "expiry_prompt_guidance_offsets_seconds": [
+    30,
+    90
+  ],
+  "expiry_schema_offsets_seconds": [
+    10,
+    90
+  ],
+  "historical_slack_caveat": "Arithmetic on old latencies only, not a counterfactual rollout or task-success prediction.",
+  "numeric_counterexamples": [
+    {
+      "context_time": 97.2,
+      "expires": 105.2,
+      "request_body_sha256": "d041c36b649e344ce4be2c12ce86f900b9ac9aca713eaa63d61c3c2e0eaadfc5",
+      "request_id": "r-62",
+      "schema": {
+        "maximum": 187.2,
+        "minimum": 107.2,
+        "type": "number"
+      }
+    }
+  ],
+  "numeric_expiry_bounds_independently_enforced": false,
+  "predeclared_extra_episodes": 1,
+  "prompt_preflight": {
+    "archived_request": {
+      "actual_revised_tokens": 757,
+      "episode": "work/local_pilot/episode-n8-healthy-seed100-attempt3",
+      "id": "r-1",
+      "recorded_old_tokens": 712,
+      "reproduced_old_tokens": 712
+    },
+    "dense_fixture": {
+      "actual_revised_tokens": 3782,
+      "assertions": 4,
+      "context_sha256": "eec28ca36ace112985499f7c7c3965f533c3b62c4006f218f9c86e66cf5894b8",
+      "input_receipts": 64,
+      "neighbors": 25,
+      "observations": 8,
+      "prompt_headroom": 122,
+      "reproduced_old_tokens": 3737,
+      "selected_receipts": 32,
+      "tasks": 8,
+      "total_with_output192": 3974
+    },
+    "limitations": [
+      "finite stress fixture, not a universal bound",
+      "longer genomes/IDs/maps need their own prompt checks",
+      "no model output or improvement is inferred"
+    ],
+    "method": "Pinned tokenizer.json and installed chat template rendered by ImmutableSandboxedEnvironment; exact archived local token count reproduced before counting revised actual source prompt.",
+    "model_requests": 0,
+    "source_sha256": {
+      "configs/pilot_genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "configs/prompt_timing_task_context_development.json": "9c1e6480deb63cf4c68f01ad105f9e3f992e7d06c376983e636a8dbc93d1beb1",
+      "src/gprme/engine.py": "12cc7fa2ded1ac54c04ea88bddede5daf47abe6cd7666b4db56eaedcf108b5e0",
+      "src/gprme/schema.py": "036ec93606e61ea800b0ca8a06416657b577dce60ad3e1d1d7d83355f8ddd3aa",
+      "src/gprme/serving.py": "a6c230ac942417f818c4ca113d84f8b3c8b390cf03a596d7aec58c3229a85d2a",
+      "work/timing_prompt_revision/preflight_applied.py": "00fb4135e376c0274be0e0189ebdee83949661886d681161e196bc2b2520fe16"
+    },
+    "status": "applied_source_tokenizer_preflight_passed",
+    "tokenizer_files_sha256": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "raw_diagnosis": "work/timing_prompt_revision/retained_episode_diagnosis.json",
+  "schema": 1,
+  "schema_behavior_changed": false,
+  "status": "prospective_one_episode_development_revision_preflight_passed"
+}
