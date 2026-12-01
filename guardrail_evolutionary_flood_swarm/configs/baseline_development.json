@@ -1,0 +1,28 @@
+{
+  "status": "prospective_development_not_confirmatory",
+  "purpose": "Tune conventional comparator on 12 development worlds before selection validation",
+  "created_utc": "2026-12-01",
+  "worlds": [
+    {"seed": 2100, "regime": "healthy"}, {"seed": 2101, "regime": "partition"},
+    {"seed": 2102, "regime": "host"}, {"seed": 2103, "regime": "mixed"},
+    {"seed": 2104, "regime": "healthy"}, {"seed": 2105, "regime": "partition"},
+    {"seed": 2106, "regime": "host"}, {"seed": 2107, "regime": "mixed"},
+    {"seed": 2108, "regime": "healthy"}, {"seed": 2109, "regime": "partition"},
+    {"seed": 2110, "regime": "host"}, {"seed": 2111, "regime": "mixed"}
+  ],
+  "selection_world_seeds": [2200,2201,2202,2203,2204,2205,2206,2207,2208,2209,2210,2211],
+  "bodies": 8,
+  "horizon": 180,
+  "configurations": [
+    {"allocation": "distance_priority", "priority_power": 1.0, "assignment_spread": 0.0},
+    {"allocation": "distance_priority", "priority_power": 0.0, "assignment_spread": 0.0},
+    {"allocation": "distance_priority", "priority_power": 2.0, "assignment_spread": 0.0},
+    {"allocation": "deadline", "priority_power": 1.0, "assignment_spread": 0.0},
+    {"allocation": "slack", "priority_power": 1.0, "assignment_spread": 0.0},
+    {"allocation": "distance_priority", "priority_power": 1.0, "assignment_spread": 10.0}
+  ],
+  "selection": "Highest mean priority-weighted valid completion, then lower mean CPU process seconds, then canonical config hash",
+  "runtime_information": "Common private actor context and pilot genome, same enforcer and primitives; no completion oracle",
+  "costs": "All 72 episode attempts, process seconds, wall seconds, event bytes; zero LLM calls",
+  "failure_rule": "Policy failure remains outcome; assertions abort, retain partial evidence; no automatic retries"
+}
