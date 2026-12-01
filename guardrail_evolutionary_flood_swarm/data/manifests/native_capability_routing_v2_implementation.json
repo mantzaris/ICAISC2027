@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "implemented_cpu_fixtures_passed_independent_static_review_cleared",
+  "recorded_utc": "2026-12-01T15:20:06.633837+00:00",
+  "actual_model_calls": 0,
+  "native_performance_episodes": 0,
+  "full_fidelity_gate_passed": false,
+  "source_sha256": {
+    "src/gprme/native_evaluation.py": "500679313508acdab7f1a34e2123e95e3dcacd2b3731104bb6623a17c3ec0c54",
+    "scripts/run_native_fidelity.py": "26c9f19fd15d6bd2f6ab671be1a92f649b3fa0cd3eb882d2339f05a4fc67cc79",
+    "configs/selected_native_fidelity_v2.json": "c9c313eefe184eed4fa3ad624063259c8fb7648c980640dfc4e93fe8adff2dff",
+    "data/manifests/native_host_removal_v4_capability.json": "d647089f78b2d6625013c1b7abcc86014a0fceb106c7fffc8c2c55a6c646e1f5",
+    "tests/test_native_capability_v2.py": "7bf1dba9801a6e4203be65b32e817e72c20544529d7fc4d8c1223c5fe248bf7d",
+    "docs/native_host_removal_v4.md": "68440acbf58ed91674ff3e46ebe988862605173d016470d28e104fd7103cc4d2"
+  },
+  "tests": {
+    "unique_cases": 23,
+    "initial_discovery_executions": 40,
+    "initial_log": {
+      "path": "work/native-capability-v2-tests.log",
+      "sha256": "c4aeb999445e4aecc22c6787bd66356459000de3a5652acbef3533496f7d19ef"
+    },
+    "corrected_six_case_log": {
+      "path": "work/native-capability-v2-six-tests.log",
+      "sha256": "483ffeb1b020226e4287d0e67eda5d3344db5138e4f51f0a1a31a90333a7cd79"
+    },
+    "corrected_six_case_seconds": 0.344,
+    "explanation": "Initial import exposed17existing tests twice; no claim of40unique cases."
+  },
+  "offline_check": {
+    "path": "work/native-capability-v2-offline-check.json",
+    "sha256": "67ee1734e5af6460dcdeceeef0ee7af5b58d2a4b4af307fd1db2fe8f25e5d3c3"
+  },
+  "historical_config_sha256": "c24dd7c964fadc3e264bbb1b455a60e5f3bf714bd7082a56da456d95a2dddb30",
+  "original_full_protocol_gate_preserved": true,
+  "independent_review": {
+    "reviewer": "paper_verification",
+    "reviewed_utc": "2026-12-01T15:23:04.986482+00:00",
+    "scope": "Reference-origin capture containment, nativev2 explicit routing, preservedv3/refusal, independent full freeze gate, runtime adapter identity and WAL settlement",
+    "new_experiments_by_reviewer": 0,
+    "blockers": []
+  }
+}

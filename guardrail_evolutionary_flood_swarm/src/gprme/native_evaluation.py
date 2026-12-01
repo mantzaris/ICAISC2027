@@ -18,12 +18,26 @@ from .protocol import require_frozen
 from .request_evidence import reconcile_request_evidence
 
 ENGINES=('motor_bounded_vmas_v3','calibrated_gazebo_v3')
+HOST_REMOVAL_ENGINES=('motor_bounded_vmas_v3','host_removal_gazebo_v4')
+
+def engine_pair(config):
+    schema=config.get('schema')
+    require(schema in ('selected_native_fidelity_v1','selected_native_fidelity_v2'),'unknown native evaluation schema')
+    return HOST_REMOVAL_ENGINES if schema=='selected_native_fidelity_v2' else ENGINES
 FEATURES={'turning_obstacles','sensing','relay_removal','delayed_decisions'}
 
 
 def reference(root,ref):
     require(isinstance(ref,dict) and set(ref)=={'path','sha256'},'exact file reference required')
-    root=Path(root).resolve();path=(root/ref['path']).resolve()
+    root=Path(root).resolve();requested=Path(ref['path'])
+    if requested.is_absolute() and root not in requested.resolve().parents:
+        mapping=root/'reference_origin.json'
+        require(mapping.is_file(),'absolute reference is outside declared root')
+        origin=json.loads(mapping.read_text())
+        require(set(origin)=={'schema','project_root'} and origin['schema']=='gprme.immutable_input_origin.v1','captured reference origin invalid')
+        try:requested=requested.resolve().relative_to(Path(origin['project_root']).resolve())
+        except ValueError:raise ValueError('absolute reference escapes captured original project')
+    path=(root/requested).resolve()
     require(root in path.parents and path.is_file(),'reference must be inside declared root')
     require(checksum(path)==ref['sha256'],'referenced bytes changed: '+ref['path'])
     return path
@@ -57,8 +71,8 @@ def world_from_record(record):
 
 
 def validate_inputs(config,root,*,fixture=False):
-    require(config.get('schema')=='selected_native_fidelity_v1','unknown native evaluation schema')
-    require(config['engines']==list(ENGINES),'native engine pair changed')
+    engines=engine_pair(config)
+    require(config['engines']==list(engines),'native engine pair changed')
     require(config['timing_mode']=='measured_wall_clock','native generative comparison requires measured wall timing')
     require(config.get('snapshots') is False and config.get('probes') is False,'ordinary-only native runner')
     require(config.get('automatic_retry') is False,'no implicit native retry')
@@ -129,7 +143,7 @@ def validate_inputs(config,root,*,fixture=False):
     rows=[]
     for wi,world in enumerate(worlds):
         for pi,policy in enumerate(policies):
-            for engine in (ENGINES if (wi+pi)%2==0 else tuple(reversed(ENGINES))):
+            for engine in (engines if (wi+pi)%2==0 else tuple(reversed(engines))):
                 rows.append({'world_id':world['id'],'method':policy['method'],'policy_seed':policy['policy_seed'],
                     'generation_seed':policy['generation_seed'],'engine':engine,'genome_sha256':policy['genome_sha256']})
     generative=[r for r in rows if r['method'] in ('FULL','ORDINARY_QD')]
@@ -150,11 +164,30 @@ def frozen_native_protocol(config,root,rows):
     return protocol
 
 
-def validate_capabilities(config,bank):
-    # Gate every row before the first transport/backend is constructed.
-    require(all(x['world']['host_failure'] is None for x in bank['worlds']),
-        'Gazebo physical host removal unsupported; cannot execute original relay-removal suite')
-    require(set(config['backend_identities'])==set(ENGINES),'frozen native backend identities required')
+def validate_capabilities(config,bank,root=None):
+    # Capability evidence permits preparation only; full protocol and selected
+    # policy/world/resource/installation gates remain independent requirements.
+    engines=engine_pair(config)
+    if engines==ENGINES:
+        require(all(x['world']['host_failure'] is None for x in bank['worlds']),
+            'Gazebo physical host removal unsupported in preserved v3; cannot execute original relay-removal suite')
+    else:
+        require(root is not None,'capability evidence root required')
+        capability=document(root,config.get('host_removal_capability'))
+        require(capability.get('schema')=='gprme.native_host_removal_capability.v1' and capability.get('status')=='independently_audited_api_and_lifecycle_capability','reviewed host-removal capability required')
+        require(capability['full_selected_fidelity_passed'] is False,'development capability cannot substitute selected-policy fidelity')
+        api_audit=document(root,capability['api_audit']);api=document(root,capability['api_outcome'])
+        life_audit=document(root,capability['lifecycle_audit']);life=document(root,capability['lifecycle_outcome'])
+        require(api_audit['status']=='passed_independent_artifact_audit' and api_audit['manifest_sha256']==capability['api_outcome']['sha256'] and api['all_cases_passed'] and len(api['rows'])==3,'complete audited native API cases required')
+        require(life_audit['status']=='passed_independent_lifecycle_artifact_audit' and life_audit['manifest_sha256']==capability['lifecycle_outcome']['sha256'] and life['all_cases_passed'] and life_audit['total_physics_ticks']==180,'complete audited three-engine lifecycle cases required')
+        contract=document(root,capability['lifecycle_contract'])
+        require(life['contract_sha256']==capability['lifecycle_contract']['sha256'],'lifecycle executed contract differs')
+        require(capability['runtime_source_sha256']=={k:v for k,v in contract['source_sha256'].items() if k.startswith('src/gprme/')},'capability source inventory differs from executed lifecycle contract')
+        for name,expected in capability['runtime_source_sha256'].items():
+            require(checksum(Path(__file__).with_name(Path(name).name))==expected,'executed native capability source changed: '+name)
+        require(capability['backend_identities']=={k:v for k,v in contract['backend_identities'].items() if k!='reference'},'capability backend identity differs from executed contract')
+        require(config['backend_identities']==capability['backend_identities'],'frozen native backend differs from audited capability')
+    require(set(config['backend_identities'])==set(engines),'frozen native backend identities required')
 
 
 def verify_native_files(root,manifest):
@@ -209,6 +242,10 @@ def adapt_world(record,engine,worker_path):
     if engine==ENGINES[0]:
         from .fidelity_vmas_v3 import MotorBoundedVmasWorld
         return MotorBoundedVmasWorld.from_world(base)
+    if engine==HOST_REMOVAL_ENGINES[1]:
+        from .fidelity_gazebo_v4 import HostRemovalGazeboWorld
+        return HostRemovalGazeboWorld.from_world(base,worker_path=worker_path)
+    require(engine==ENGINES[1],'unknown native engine')
     from .fidelity_gazebo_v3 import CalibratedGazeboWorld
     return CalibratedGazeboWorld.from_world(base,worker_path=worker_path)
 
@@ -235,7 +272,7 @@ class NativeEvaluationRunner:
         self.fixture=fixture;self.selection,self.bank,self.rows=validate_inputs(config,inputs,fixture=fixture)
         self.protocol=None if fixture else frozen_native_protocol(config,inputs,self.rows)
         if not fixture:
-            validate_capabilities(config,self.bank)
+            validate_capabilities(config,self.bank,inputs)
             require(type(config['request_allocation']['requests']) is int and config['request_allocation']['requests']>=6912,'explicit native request allocation required')
             require(type(config['gpu_admission_seconds']) in (int,float) and math.isfinite(config['gpu_admission_seconds']) and config['gpu_admission_seconds']>0,'finite GPU admission ceiling required')
             require(type(config['minimum_free_bytes']) is int and config['minimum_free_bytes']>=20*1024**3 and type(config['episode_reservation_seconds']) in (int,float) and math.isfinite(config['episode_reservation_seconds']) and config['episode_reservation_seconds']>=180,'finite native disk/GPU admission guard required')

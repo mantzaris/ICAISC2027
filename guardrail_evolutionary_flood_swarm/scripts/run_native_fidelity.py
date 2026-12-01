@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gated native ordinary matrix. Default check never starts a native/model job."""
-import argparse,hashlib,importlib.util,json,os,signal,subprocess,sys
+import argparse,hashlib,importlib.util,json,os,shutil,signal,subprocess,sys
 from pathlib import Path
 
 def project_root():
@@ -44,20 +44,23 @@ def prepare(config_path,bundle,installation,*,fixture=False):
         if not fixture:
             declared_installation=reference(ROOT,config.get('installation'))
             if sha(installation)!=sha(declared_installation):raise ValueError('CLI installation differs from frozen design')
-            protocol=frozen_native_protocol(config,ROOT,rows);validate_capabilities(config,bank)
+            protocol=frozen_native_protocol(config,ROOT,rows);validate_capabilities(config,bank,ROOT)
             if protocol.get('native_runner_sha256')!=sha(__file__):raise ValueError('frozen native runner differs')
         # Recursively capture every exact reference, including selection proofs,
         # exclusion banks, checkpoints and dependency inventories. Avoid loops.
+        write(bundle/'inputs/reference_origin.json',{'schema':'gprme.immutable_input_origin.v1','project_root':str(ROOT)})
         captured=set();pending=list(references(config))
         while pending:
             ref=pending.pop();source=reference(ROOT,ref)
-            if ref['path'] in captured:continue
-            copy_exact(source,bundle/'inputs'/ref['path']);captured.add(ref['path'])
+            relative=source.relative_to(ROOT)
+            if str(relative) in captured:continue
+            if shutil.disk_usage(bundle).free-source.stat().st_size<20*1024**3:raise RuntimeError('capture cannot preserve20GiB reserve')
+            copy_exact(source,bundle/'inputs'/relative);captured.add(str(relative))
             if source.suffix=='.json':pending.extend(references(read(source)))
         from gprme.source_bundle import capture_source
         capture_source(ROOT,bundle/'source')
         for dest,source in [('configuration.json',config_path),('installation.json',installation),('run_native_fidelity.py',Path(__file__)),
-                            ('workers/gazebo_world_worker_v3.py',ROOT/'scripts/gazebo_world_worker_v3.py'),('workers/run_gazebo_primitives.py',ROOT/'scripts/run_gazebo_primitives.py')]:
+                            ('workers/gazebo_world_worker_v3.py',ROOT/'scripts/gazebo_world_worker_v3.py'),('workers/gazebo_world_worker_v4.py',ROOT/'scripts/gazebo_world_worker_v4.py'),('workers/run_gazebo_primitives.py',ROOT/'scripts/run_gazebo_primitives.py')]:
             copy_exact(source,bundle/dest)
         files={str(p.relative_to(bundle)):sha(p) for p in bundle.rglob('*') if p.is_file() and p.name!='preparation_attempt.json'}
         manifest={'schema':1,'status':'prepared_no_execution','fixture':fixture,'runner_sha256':sha(__file__),
@@ -85,11 +88,11 @@ def main():
     from gprme.native_evaluation import validate_inputs,validate_capabilities,frozen_native_protocol,document,verify_native_files,NativeEvaluationRunner,make_backend,adapt_world
     if args.stage=='check':
         try:
-            selection,bank,rows=validate_inputs(config,inputs);frozen_native_protocol(config,inputs,rows);validate_capabilities(config,bank)
+            selection,bank,rows=validate_inputs(config,inputs);frozen_native_protocol(config,inputs,rows);validate_capabilities(config,bank,inputs)
             status={'status':'offline_design_complete_not_launch_approval','rows':len(rows)}
         except (ValueError,KeyError,TypeError) as error:status={'status':'blocked_missing_or_unsupported_inputs','reason':str(error)}
         print(json.dumps({**status,'actual_model_calls':0,'native_steps':0,'launch_ready':False},indent=2));return
-    selection,bank,rows=validate_inputs(config,inputs);protocol=frozen_native_protocol(config,inputs,rows);validate_capabilities(config,bank)
+    selection,bank,rows=validate_inputs(config,inputs);protocol=frozen_native_protocol(config,inputs,rows);validate_capabilities(config,bank,inputs)
     if protocol.get('native_runner_sha256')!=sha(__file__):raise ValueError('frozen native runner differs')
     native_manifest=document(inputs,config['native_environment_manifest']);verify_native_files(ROOT,native_manifest)
     from gprme.installation import verify_installation
@@ -109,7 +112,7 @@ def main():
     tokenizer=AutoTokenizer.from_pretrained(installation['model_path'],local_files_only=True,revision=e['tokenizer_revision'])
     for policy in selection['policies']:compile_runtime_genome(policy['genome'],lambda text:len(tokenizer.encode(text,add_special_tokens=False)))
     runner=NativeEvaluationRunner(out,config,inputs,lambda policy:make_backend(policy,e,installation['model_path'],inputs),
-        lambda row,engine:adapt_world(row,engine,bundle/'workers/gazebo_world_worker_v3.py'),source_commit=manifest['source_commit'],bundle_sha256=sha(bundle/'bundle.json'),
+        lambda row,engine:adapt_world(row,engine,bundle/'workers'/('gazebo_world_worker_v4.py' if engine=='host_removal_gazebo_v4' else 'gazebo_world_worker_v3.py')),source_commit=manifest['source_commit'],bundle_sha256=sha(bundle/'bundle.json'),
         gpu_uuid=installation['gpu_uuid'],telemetry_factory=GPUTelemetry)
     signal.signal(signal.SIGUSR1,lambda signum,frame:setattr(runner,'stop_requested',True))
     result=runner.run(resume_sealed=args.resume_sealed)
