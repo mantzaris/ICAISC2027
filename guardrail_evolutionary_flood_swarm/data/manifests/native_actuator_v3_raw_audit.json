@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "all_retained_native_microstep_gates_recomputed",
+  "checks": 111326,
+  "inputs_sha256": {
+    "data/manifests/vmas_microstep_development_v3.json": "365531fc6700f829a036ab116ac8c96f643ffa47dc48da2e0111813fe5ab1d8d",
+    "data/manifests/gazebo_actuator_development_v3.json": "d26dc7f4cc1476df4f4de4678099f7bb813c82384966fbdc7fd3c82eb8fa423a"
+  },
+  "script_sha256": "f17ffa7308f664cd18a938f212f26c69a69cee10400c594a37b9dcdb37fd82d6",
+  "summary": {
+    "vmas": {
+      "trials": [
+        {
+          "parameters": {
+            "native_microsteps": 4,
+            "collision_force": 400
+          },
+          "all_passed": false
+        },
+        {
+          "parameters": {
+            "native_microsteps": 4,
+            "collision_force": 800
+          },
+          "all_passed": true
+        },
+        {
+          "parameters": {
+            "native_microsteps": 4,
+            "collision_force": 1600
+          },
+          "all_passed": true
+        },
+        {
+          "parameters": {
+            "native_microsteps": 10,
+            "collision_force": 400
+          },
+          "all_passed": false
+        },
+        {
+          "parameters": {
+            "native_microsteps": 10,
+            "collision_force": 800
+          },
+          "all_passed": false
+        },
+        {
+          "parameters": {
+            "native_microsteps": 10,
+            "collision_force": 1600
+          },
+          "all_passed": true
+        }
+      ],
+      "selected": {
+        "native_microsteps": 4,
+        "collision_force": 800
+      },
+      "case_count": 42
+    },
+    "gazebo": {
+      "trials": [
+        {
+          "parameters": {
+            "heading_feedback_gain_per_s": 2.0
+          },
+          "all_passed": true
+        },
+        {
+          "parameters": {
+            "heading_feedback_gain_per_s": 4.0
+          },
+          "all_passed": true
+        }
+      ],
+      "selected": 2.0,
+      "case_count": 14
+    }
+  },
+  "independent_validation": false,
+  "limits": [
+    "Independent computation from retained raw records, not a new physical validation set.",
+    "All source failures, physical discrepancies and actuator force spikes remain retained."
+  ]
+}

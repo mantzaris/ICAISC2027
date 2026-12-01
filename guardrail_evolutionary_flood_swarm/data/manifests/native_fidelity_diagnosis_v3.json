@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "read_only_diagnosis_proposal_not_executed",
+  "utc": "2026-12-01T12:07:27.070544+00:00",
+  "native_reruns": 0,
+  "source_changes": false,
+  "tolerances_changed": false,
+  "heldout_data_inspected": false,
+  "paths_sha256": {
+    "docs/native_fidelity_repair_proposal_v3.md": "b4599f88c63cb9d0b388da1b436b4402f7bf2232d39f823c4d27fc2b970e0fff",
+    "data/manifests/vmas_contact_development.json": "8f2c603f7975460b25895b8652fc9da40346fac7ea6c5b862f16ad32feaaa8bd",
+    "data/manifests/gazebo_primitive_validation.json": "3b42373812a3aa43ebc1b0f6509525d0f79290a09ee726b1560bc18cf59b5187",
+    "configs/fidelity_primitive_validation.json": "756a14cfce0b63b4e77f1d844146d000fd1aed0681ff97674d19e6291a5a762a",
+    "cache/fidelity_packages/vmas/simulator/dynamics/diff_drive.py": "673ac7fde3c15698a322b4d390f0071e183c1a4c8c296392d13205e1dd302ccd",
+    "cache/fidelity_packages/vmas/simulator/core.py": "39dcb2fdec5e8aaa3e7db9741314130c383d4757b40db027f011c65fabd7cbe9",
+    "scripts/run_vmas_primitives.py": "32839323a2254da7b3b8eee5fb478b5397621f3dfa2b8cbaac639ee870368f8e",
+    "scripts/calibrate_vmas_development.py": "18b9001ad1eb9f8e22b783bfad80157cce3512955b6f224e58e2d964edb56673",
+    "scripts/run_gazebo_primitives.py": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+    "scripts/gazebo_world_worker.py": "18088753199578e127658031b95584176d60c3a88274fa0b6f140361de6915df",
+    "src/gprme/fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+    "src/gprme/fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b"
+  },
+  "exact_cause": "VMAS DiffDrive one-step endpoint force law is held across internal native substeps; analytically predicted initial yaw deficits match retained outcomes.",
+  "physical_model_inference": "Gazebo sustained yaw gain1.1 implies effective track0.400m; inner-wheel-edge contact explanation remains unverified without native contact/joint instrumentation.",
+  "awaits": "Root review and prospective experiment authorization after common source capture.",
+  "independent_review": "Dynamics agrees with the causal boundary; requested shortest-angle handling, native endpoint feedback and commanded-force-versus-contact-impulse audit. Calibration cases do not become independent validation."
+}

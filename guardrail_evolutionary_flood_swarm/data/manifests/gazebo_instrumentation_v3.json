@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "executed_original_native_actuator_instrumentation",
+  "calibration": false,
+  "confirmatory": false,
+  "model_calls": 0,
+  "gpu_work": false,
+  "config_sha256": "ed0c46f124d90c8aa3fb80cac2b0c001e564bde3d922bc3fdb37e886bb738d22",
+  "runner_sha256": "8e46b7dcaf4451a132f1a00c1854007958a65a831c8f05619b8e621b3c9e3a21",
+  "original_source_sha256": {
+    "original_primitive_script": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+    "dependency_manifest": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f"
+  },
+  "rows": [
+    {
+      "case": "straight_5s",
+      "native_steps": 500,
+      "wall_seconds": 1.9251532389971544,
+      "command": [
+        0.5,
+        0.0
+      ],
+      "late_mean_body_yaw_rad_s": 1.0634088766671234e-14,
+      "late_mean_wheel_velocities_rad_s": [
+        5.000000000000178,
+        5.000000000000178
+      ],
+      "max_measured_wheel_command_error_rad_s": 8.57980353430321e-13,
+      "late_measured_wheel_center_track_m": 0.44,
+      "inferred_effective_rolling_track_m": null,
+      "native_contact_locations_available": false,
+      "contact_limit": "Installed Python Link/Joint APIs expose poses/twists/joint velocities, not contact points. Inner-edge explanation remains an inference.",
+      "trace_path": "work/fidelity/gazebo-instrumentation-v3-ed0c46f124d9-8e46b7dcaf44/straight_5s-trace.jsonl",
+      "trace_sha256": "253b1930e1878640c604b4c8f5e56f0229dffb0eeb43f40684ae8e19daf990d8",
+      "sdf_path": "work/fidelity/gazebo-instrumentation-v3-ed0c46f124d9-8e46b7dcaf44/straight_5s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "in_place_turn_2s",
+      "native_steps": 200,
+      "wall_seconds": 1.866332401004911,
+      "command": [
+        0.0,
+        0.5
+      ],
+      "late_mean_body_yaw_rad_s": 0.5499804427308517,
+      "late_mean_wheel_velocities_rad_s": [
+        -1.0999999990179954,
+        1.0999999990179963
+      ],
+      "max_measured_wheel_command_error_rad_s": 1.016840833756305e-09,
+      "late_measured_wheel_center_track_m": 0.44,
+      "inferred_effective_rolling_track_m": 0.40001422361715205,
+      "native_contact_locations_available": false,
+      "contact_limit": "Installed Python Link/Joint APIs expose poses/twists/joint velocities, not contact points. Inner-edge explanation remains an inference.",
+      "trace_path": "work/fidelity/gazebo-instrumentation-v3-ed0c46f124d9-8e46b7dcaf44/in_place_turn_2s-trace.jsonl",
+      "trace_sha256": "74fbd1934d58d4c901c0bb2967bc25b42aa8a4342b3c9d32e4c333df823573a1",
+      "sdf_path": "work/fidelity/gazebo-instrumentation-v3-ed0c46f124d9-8e46b7dcaf44/in_place_turn_2s.sdf",
+      "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "wall_seconds": 4.487350298993988,
+  "limits": [
+    "Development calibration, not independent validation or policy rank transfer.",
+    "Original instantaneous-velocity primitives do not certify the common full-controller acceleration/force bound.",
+    "Every original failure and all new trial raw records must be retained.",
+    "Wheel joint and native body measurements support effective kinematic gain; contact point geometry is not directly measured."
+  ]
+}

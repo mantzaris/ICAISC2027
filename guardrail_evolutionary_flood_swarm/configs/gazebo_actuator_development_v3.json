@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "prospective_supported_native_actuator_calibration",
+  "declared_utc": "2026-12-01T12:18:12.364650+00:00",
+  "revision": "gazebo_native_actuator_v3",
+  "instrumentation_manifest_sha256": "ab6ef00f44c55c5fc41026a40cdc3318c9e02e6e75c1de900b65e7d46e5e72eb",
+  "original_source_sha256": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+  "native_dt_seconds": 0.01,
+  "effective_rolling_track_m": 0.4,
+  "physical_track_m": 0.44,
+  "wheel_radius_m": 0.1,
+  "heading_feedback_gains_per_s": [
+    2.0,
+    4.0
+  ],
+  "vmax_m_per_s": 0.5,
+  "yaw_command_limit_rad_per_s": 1.0,
+  "cases": [
+    "straight_5s",
+    "in_place_turn_2s",
+    "curved_drive_4s",
+    "bounded_acceleration_braking_6s",
+    "decision_delay_2s_then_drive_2s",
+    "wall_contact_6s",
+    "two_body_contact_5s"
+  ],
+  "tolerances": {
+    "unobstructed_endpoint_error_m": 0.02,
+    "heading_error_rad": 0.02,
+    "contact_penetration_m": 0.05,
+    "delay_position_before_release_m": 0.0001
+  },
+  "geometry_changed": false,
+  "desired_heading_phase": "At each native pre-step, integrate original desired yaw schedule from the actual initial heading. Apply gain times shortest-angle setpoint-minus-native heading to desired yaw, clipped to shared1rad/s bound. This is actuator feedback, never pose or velocity injection.",
+  "selection": "First all7case pass in ascending feedback gain; run bothtrials and retain every outcome. If none passes stop.",
+  "limits": [
+    "Development calibration on reused primitive cases, not independent validation.",
+    "Effective kinematic track is supported by measured wheel/body velocity; actual native contact locations are unavailable.",
+    "Original instantaneousvelocity primitives do not establish global actuator acceleration fidelity.",
+    "No heldout events or policy outcomes used."
+  ],
+  "threads": 1,
+  "model_calls": 0,
+  "gpu_work": false
+}

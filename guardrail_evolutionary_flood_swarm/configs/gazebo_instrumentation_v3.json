@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "declared_utc": "2026-12-01T12:12:37.844487+00:00",
+  "status": "prospective_development_not_executed",
+  "threads": 1,
+  "gpu_work": false,
+  "model_calls": 0,
+  "original_contract_sha256": "756a14cfce0b63b4e77f1d844146d000fd1aed0681ff97674d19e6291a5a762a",
+  "original_tolerances": {
+    "unobstructed_endpoint_error_m": 0.02,
+    "heading_error_rad": 0.02,
+    "contact_penetration_m": 0.05,
+    "delay_position_before_release_m": 0.0001
+  },
+  "reference_pose_injection": false,
+  "limits": [
+    "Development calibration, not independent validation or policy rank transfer.",
+    "Original instantaneous-velocity primitives do not certify the common full-controller acceleration/force bound.",
+    "Every original failure and all new trial raw records must be retained."
+  ],
+  "revision": "gazebo_native_instrumentation_v3",
+  "native_dt_seconds": 0.01,
+  "cases": [
+    "straight_5s",
+    "in_place_turn_2s"
+  ],
+  "nominal_track_m": 0.44,
+  "wheel_radius_m": 0.1,
+  "geometry_changed": false,
+  "mapping_changed": false,
+  "source_pin": {
+    "original_primitive_script": "68f29d998aeceb599e52f3b5681d15aa91f1bbc22532102c1f00e939057b761f",
+    "dependency_manifest": "f152fdd4ce87f430afc74dc66b9d531eb5d8e640542f8693eabd7df6f1faf83f"
+  },
+  "measurement": "Every native step: command, measured wheel joint velocity and native body twist/pose; wheel poses where API available. Record contact observation capability honestly.",
+  "hypothesis": "Sustained gain near1.1 may arise from effective0.40m wheel contact track, rather than erroneous joint velocity application. A geometric cause is unproven without native contact locations.",
+  "calibration_rule": "No calibration in this stage. Root must receive measured wheel/body diagnostic before any subsequent predeclared finite actuator calibration."
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "native_development_calibration_complete_full_adapter_validation_pending",
+  "paths_sha256": {
+    "configs/vmas_microstep_development_v3.json": "1db46fa8b31495ed7cd4f3a929a1038cf1973af41b2380fad5fa1a732f929e9b",
+    "configs/gazebo_instrumentation_v3.json": "ed0c46f124d90c8aa3fb80cac2b0c001e564bde3d922bc3fdb37e886bb738d22",
+    "configs/gazebo_actuator_development_v3.json": "cf0afd65d73f10af8e86d805e609760a230b69d163b287b513bd29447255b5d5",
+    "scripts/run_vmas_microstep_development.py": "95704da5a0f41cb0704a4788cf2f8ef63a6553ba91b7079ca5e09d4d94f63771",
+    "scripts/instrument_gazebo_native.py": "8e46b7dcaf4451a132f1a00c1854007958a65a831c8f05619b8e621b3c9e3a21",
+    "scripts/calibrate_gazebo_actuator.py": "987ff47013130c1cc3f4aa3ee687f05b24042ecea0f3aeb2ed3ab19d1e68abaa",
+    "analysis/audit_native_actuator_v3.py": "f17ffa7308f664cd18a938f212f26c69a69cee10400c594a37b9dcdb37fd82d6",
+    "tests/test_native_microstep_development.py": "5a5fa6640252344ad3249442dd4362195889f562d45fd1961cc9e8bfd89a671e",
+    "docs/native_fidelity_repair_proposal_v3.md": "b4599f88c63cb9d0b388da1b436b4402f7bf2232d39f823c4d27fc2b970e0fff",
+    "docs/native_actuator_development_v3.md": "55e8e2327a7512e009c97485cfb2cfeedabe4cb4ff1362fd2c6de145685ff020",
+    "data/manifests/native_fidelity_diagnosis_v3.json": "d8a9e96359623de7f75b842118f9c84a7f97ec2117f2460b44cdb71c6efac62b",
+    "data/manifests/vmas_microstep_development_v3.json": "365531fc6700f829a036ab116ac8c96f643ffa47dc48da2e0111813fe5ab1d8d",
+    "data/manifests/gazebo_instrumentation_v3_failed_attempt.json": "6a9111cb147a9f768ce737f06a859ed8013230c4f39c9beccbf5fa2f7503e33c",
+    "data/manifests/gazebo_instrumentation_v3.json": "ab6ef00f44c55c5fc41026a40cdc3318c9e02e6e75c1de900b65e7d46e5e72eb",
+    "data/manifests/gazebo_actuator_development_v3.json": "d26dc7f4cc1476df4f4de4678099f7bb813c82384966fbdc7fd3c82eb8fa423a",
+    "data/manifests/native_actuator_v3_raw_audit.json": "cb70a0b95e18638234caff0a10c7475bb7fc3d717f9dc86f11cadaaf0914b768"
+  },
+  "focused_tests": {
+    "count": 2,
+    "passed": true,
+    "seconds": 1.445,
+    "log": "work/fidelity/native_microstep_tests_v3.log",
+    "log_sha256": "e19c53d2e017606586d04d7e5d91840d6f8b9689a507ee6a55ab495f4139dd85"
+  },
+  "raw_audit_log_sha256": "cb70a0b95e18638234caff0a10c7475bb7fc3d717f9dc86f11cadaaf0914b768",
+  "full_world_adapters_changed": false,
+  "frozen_mappo_bundle_changed": false,
+  "independent_validation": false,
+  "original_failures_preserved": true
+}

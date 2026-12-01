@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "declared_utc": "2026-12-01T12:12:37.844487+00:00",
+  "status": "prospective_development_not_executed",
+  "threads": 1,
+  "gpu_work": false,
+  "model_calls": 0,
+  "original_contract_sha256": "756a14cfce0b63b4e77f1d844146d000fd1aed0681ff97674d19e6291a5a762a",
+  "original_tolerances": {
+    "unobstructed_endpoint_error_m": 0.02,
+    "heading_error_rad": 0.02,
+    "contact_penetration_m": 0.05,
+    "delay_position_before_release_m": 0.0001
+  },
+  "reference_pose_injection": false,
+  "limits": [
+    "Development calibration, not independent validation or policy rank transfer.",
+    "Original instantaneous-velocity primitives do not certify the common full-controller acceleration/force bound.",
+    "Every original failure and all new trial raw records must be retained."
+  ],
+  "revision": "vmas_native_microstep_v3",
+  "outer_dt_seconds": 0.1,
+  "native_microsteps": [
+    4,
+    10
+  ],
+  "native_substeps": 1,
+  "collision_force": [
+    400,
+    800,
+    1600
+  ],
+  "cases": [
+    "straight_5s",
+    "in_place_turn_2s",
+    "curved_drive_4s",
+    "bounded_acceleration_braking_6s",
+    "decision_delay_2s_then_drive_2s",
+    "wall_contact_6s",
+    "two_body_contact_5s"
+  ],
+  "source_pin": {
+    "original_primitive_script": "32839323a2254da7b3b8eee5fb478b5397621f3dfa2b8cbaac639ee870368f8e",
+    "vmas_core": "39dcb2fdec5e8aaa3e7db9741314130c383d4757b40db027f011c65fabd7cbe9",
+    "vmas_diffdrive": "673ac7fde3c15698a322b4d390f0071e183c1a4c8c296392d13205e1dd302ccd"
+  },
+  "native_actuation": "Recompute native DiffDrive force/torque from actual native state at every native microstep; command held through original0.1s tick. No native pose/velocity replacement.",
+  "selection": "First all-seven-case pass in ascending native_microsteps then collision_force, including microstep maximum penetration and unchanged endpoint tolerances. Record all6trials regardless of first pass.",
+  "force_audit": "Record commanded force, commanded torque, measured native velocity, total native force and contact contribution at every microstep. Report norms/accelerations and >0.25m/s2 commanded acceleration counts; do not conflate contact impulse with actuator force or claim global actuator fidelity."
+}

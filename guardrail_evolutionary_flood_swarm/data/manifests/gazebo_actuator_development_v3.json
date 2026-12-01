@@ -1,0 +1,700 @@
+{
+  "schema": 1,
+  "status": "executed_native_actuator_development_calibration",
+  "independent_validation": false,
+  "confirmatory": false,
+  "model_calls": 0,
+  "gpu_work": false,
+  "rows": [
+    {
+      "heading_feedback_gain_per_s": 2.0,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "gain": 2.0,
+          "native_steps": 500,
+          "wall_seconds": 1.9373458759946516,
+          "endpoint": {
+            "position": [
+              2.4845387730175825,
+              1.6367467101430185e-14
+            ],
+            "height": 0.19999524240483357,
+            "heading": -1.6596719362905896e-14,
+            "velocity": [
+              0.5000087891828541,
+              -2.633976241606533e-15
+            ],
+            "angular_velocity": -1.2997888343898372e-13,
+            "wheel_velocity": [
+              4.99999999999995,
+              5.00000000000007
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -1.5296940503159445e-14,
+            "heading_error": 1.509903313490213e-14,
+            "actuator_yaw_command": 3.019806626980426e-14,
+            "wheel_command": [
+              4.99999999999994,
+              5.0000000000000595
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "endpoint_error_m": 0.015461226982417475,
+          "heading_error_rad": 1.6431300764452317e-14,
+          "maximum_actuator_yaw_command_rad_s": 1.1013412404281553e-13,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/straight_5s-trace.jsonl",
+          "trace_sha256": "52ab28751e8ee3d65925a6445f0783a8fdd4301410c741c9a768561a3d27ec34",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/straight_5s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "gain": 2.0,
+          "native_steps": 200,
+          "wall_seconds": 1.8357042130010086,
+          "endpoint": {
+            "position": [
+              -4.8937475877239584e-08,
+              2.3904318680902125e-07
+            ],
+            "height": 0.19999959893636707,
+            "heading": 0.9998994665872186,
+            "velocity": [
+              -3.739810946918015e-07,
+              -4.0121978354572236e-13
+            ],
+            "angular_velocity": 0.5001853034053568,
+            "wheel_velocity": [
+              -1.0004095447928254,
+              1.0004095447928263
+            ],
+            "desired_twist": [
+              0.0,
+              0.5
+            ],
+            "desired_heading": 0.9950000000000008,
+            "native_heading_before": 0.994897613553165,
+            "heading_error": 0.00010238644683591147,
+            "actuator_yaw_command": 0.5002047728936718,
+            "wheel_command": [
+              -1.0004095457873436,
+              1.0004095457873436
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "endpoint_error_m": 2.440010690653794e-07,
+          "heading_error_rad": 0.00010053341278126737,
+          "maximum_actuator_yaw_command_rad_s": 0.5086527325548378,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/in_place_turn_2s-trace.jsonl",
+          "trace_sha256": "dbf0be45f2ce35939b6d6b26299c0a7d8dd0dd011b2b3663e3d32cf4c961af31",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/in_place_turn_2s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "curved_drive_4s",
+          "gain": 2.0,
+          "native_steps": 400,
+          "wall_seconds": 1.905238637002185,
+          "endpoint": {
+            "position": [
+              0.8982195698355594,
+              1.4061352093336408
+            ],
+            "height": 0.19998810762679017,
+            "heading": 1.9999718923919714,
+            "velocity": [
+              -0.2057870638927527,
+              0.4557059420886044
+            ],
+            "angular_velocity": 0.5000244804865795,
+            "wheel_velocity": [
+              3.999886591774246,
+              6.000113408224229
+            ],
+            "desired_twist": [
+              0.5,
+              0.5
+            ],
+            "desired_heading": 1.9949999999999795,
+            "native_heading_before": 1.994971647586434,
+            "heading_error": 2.8352413545373878e-05,
+            "actuator_yaw_command": 0.5000567048270907,
+            "wheel_command": [
+              3.9998865903458185,
+              6.0001134096541815
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "endpoint_error_m": 0.014931563714351122,
+          "heading_error_rad": 2.8107608028626885e-05,
+          "maximum_actuator_yaw_command_rad_s": 0.5593289138032889,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/curved_drive_4s-trace.jsonl",
+          "trace_sha256": "cd23b80a337be39cdd57b4dd218b64fc57e95a781af547880d10f0d3aa1007f3",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/curved_drive_4s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "gain": 2.0,
+          "native_steps": 600,
+          "wall_seconds": 1.924695972003974,
+          "endpoint": {
+            "position": [
+              2.000000024717813,
+              -6.483026416247549e-14
+            ],
+            "height": 0.19999953800267622,
+            "heading": -2.873813111260321e-14,
+            "velocity": [
+              0.012499966465691213,
+              -6.84896950768905e-16
+            ],
+            "angular_velocity": 5.331690867070811e-14,
+            "wheel_velocity": [
+              0.12499999999988239,
+              0.12500000000011688
+            ],
+            "desired_twist": [
+              0.012499999999999956,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -2.9271300201853745e-14,
+            "heading_error": 2.930988785010413e-14,
+            "actuator_yaw_command": 5.861977570020827e-14,
+            "wheel_command": [
+              0.12499999999988232,
+              0.12500000000011677
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "endpoint_error_m": 2.4717813129711638e-08,
+          "heading_error_rad": 2.886579864025407e-14,
+          "maximum_actuator_yaw_command_rad_s": 5.417888360170764e-13,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/bounded_acceleration_braking_6s-trace.jsonl",
+          "trace_sha256": "ffd2a61f6695aae9c1bfb4edcb9d1e7024ae6fca4d034220d8392c284d366ce4",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/bounded_acceleration_braking_6s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "gain": 2.0,
+          "native_steps": 400,
+          "wall_seconds": 1.8984566389990505,
+          "endpoint": {
+            "position": [
+              0.9832808733317969,
+              -6.980722473877637e-14
+            ],
+            "height": 0.19999954780653653,
+            "heading": -1.4619236515230263e-14,
+            "velocity": [
+              0.5000000203864079,
+              -5.086694974967627e-15
+            ],
+            "angular_velocity": 2.1414865415316438e-13,
+            "wheel_velocity": [
+              4.999999999999932,
+              5.0000000000000675
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -1.6760723073355262e-14,
+            "heading_error": 1.687538997430238e-14,
+            "actuator_yaw_command": 3.375077994860476e-14,
+            "wheel_command": [
+              4.999999999999932,
+              5.0000000000000675
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "endpoint_error_m": 0.016719126668203077,
+          "heading_error_rad": 1.4654943925052066e-14,
+          "maximum_pre_release_displacement_m": 1.6020471199585645e-19,
+          "maximum_actuator_yaw_command_rad_s": 5.24913446042774e-13,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/decision_delay_2s_then_drive_2s-trace.jsonl",
+          "trace_sha256": "56f5e7ee3e5b67ab228e2959a5ea7ec486ce5dc309a16d4c35b10956f058a80a",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/decision_delay_2s_then_drive_2s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "wall_contact_6s",
+          "gain": 2.0,
+          "native_steps": 600,
+          "wall_seconds": 1.9527351560027455,
+          "endpoint": {
+            "position": [
+              1.7519290704495873,
+              7.398846494088753e-11
+            ],
+            "height": 0.19997592481779092,
+            "heading": -1.0159207396944254e-11,
+            "velocity": [
+              -0.0010073932828566202,
+              3.461578536977809e-12
+            ],
+            "angular_velocity": -1.0343326722949678e-12,
+            "wheel_velocity": [
+              4.999999991812129,
+              4.999999991893321
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -1.0148819988264605e-11,
+            "heading_error": 1.0148770712703481e-11,
+            "actuator_yaw_command": 2.0297541425406962e-11,
+            "wheel_command": [
+              4.999999999959404,
+              5.000000000040595
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "maximum_contact_penetration_m": 0.004509730166828874,
+          "maximum_actuator_yaw_command_rad_s": 8.469331902460908e-10,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/wall_contact_6s-trace.jsonl",
+          "trace_sha256": "0444fe866325f12716c6ad75ff2b758b11137ac50e04056395d4d107a597ab2c",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/wall_contact_6s.sdf",
+          "sdf_sha256": "e72fdf7487d7716ce088d0e978a974f324b53b2dc58ad28e5397cf27bf5dde2c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "gain": 2.0,
+          "native_steps": 500,
+          "wall_seconds": 2.024410218000412,
+          "endpoint": {
+            "position": [
+              -0.24568014991656012,
+              -2.83588087845457e-15
+            ],
+            "height": 0.1999959716544533,
+            "heading": -4.811909717519858e-15,
+            "velocity": [
+              -0.00048527545527689986,
+              -9.23738500866036e-17
+            ],
+            "angular_velocity": -2.1259861925465823e-14,
+            "wheel_velocity": [
+              4.999999987757065,
+              4.999999987757099
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -4.599332038691051e-15,
+            "heading_error": 4.440892098500626e-15,
+            "actuator_yaw_command": 8.881784197001252e-15,
+            "wheel_command": [
+              4.999999999999982,
+              5.000000000000018
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "maximum_contact_penetration_m": 0.011258173291189166,
+          "maximum_actuator_yaw_command_rad_s": 9.85878045867139e-14,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/two_body_contact_5s-trace.jsonl",
+          "trace_sha256": "e13dc4463dc829d356cae9014c63b04bab2b8f30aca4be4824ea7c9d825f8e4d",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain2/two_body_contact_5s.sdf",
+          "sdf_sha256": "581221f25933877c610b949352abd7980d66cefec43e5f604e2be183a38e35a1",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "all_passed": true
+    },
+    {
+      "heading_feedback_gain_per_s": 4.0,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "gain": 4.0,
+          "native_steps": 500,
+          "wall_seconds": 1.9132074139997712,
+          "endpoint": {
+            "position": [
+              2.484538773025013,
+              1.319126171270349e-12
+            ],
+            "height": 0.1999952424048334,
+            "heading": 2.406971068147969e-11,
+            "velocity": [
+              0.5000087891828513,
+              1.2491995744326306e-11
+            ],
+            "angular_velocity": -9.029550763649139e-11,
+            "wheel_velocity": [
+              5.0000000001997895,
+              4.999999999800231
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": 2.4972665741444495e-11,
+            "heading_error": -2.497246853749857e-11,
+            "actuator_yaw_command": -9.988987414999428e-11,
+            "wheel_command": [
+              5.00000000019978,
+              4.99999999980022
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "endpoint_error_m": 0.015461226974986975,
+          "heading_error_rad": 2.4069635173873394e-11,
+          "maximum_actuator_yaw_command_rad_s": 1.340918487358067e-10,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/straight_5s-trace.jsonl",
+          "trace_sha256": "60f7a4e3ba886ca501d69686f64fc353173fbbbe09cd2290bbbda8513ac8016f",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/straight_5s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "in_place_turn_2s",
+          "gain": 4.0,
+          "native_steps": 200,
+          "wall_seconds": 1.8608799309949973,
+          "endpoint": {
+            "position": [
+              -5.04770720273514e-08,
+              2.391315146400114e-07
+            ],
+            "height": 0.19999959893636737,
+            "heading": 0.9999935799432549,
+            "velocity": [
+              -3.742266096596654e-07,
+              -4.005564807478444e-13
+            ],
+            "angular_velocity": 0.5000064679437812,
+            "wheel_velocity": [
+              -1.0000518768948887,
+              1.0000518768948905
+            ],
+            "desired_twist": [
+              0.0,
+              0.5
+            ],
+            "desired_heading": 0.9950000000000008,
+            "native_heading_before": 0.9949935152638173,
+            "heading_error": 6.4847361835873585e-06,
+            "actuator_yaw_command": 0.5000259389447343,
+            "wheel_command": [
+              -1.0000518778894687,
+              1.0000518778894687
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "endpoint_error_m": 2.444009330883997e-07,
+          "heading_error_rad": 6.420056744893543e-06,
+          "maximum_actuator_yaw_command_rad_s": 0.5168599044894684,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/in_place_turn_2s-trace.jsonl",
+          "trace_sha256": "acdfdc9d48a5d7894c674b7e873fd2a430deb19561df10d91f1b76c8d0c5ea58",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/in_place_turn_2s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "curved_drive_4s",
+          "gain": 4.0,
+          "native_steps": 400,
+          "wall_seconds": 1.9070818789987243,
+          "endpoint": {
+            "position": [
+              0.8966474951286952,
+              1.4096998916053785
+            ],
+            "height": 0.19998810713624562,
+            "heading": 1.9999916655421448,
+            "velocity": [
+              -0.20579603584727288,
+              0.4557010434807567
+            ],
+            "angular_velocity": 0.5000011600625494,
+            "wheel_velocity": [
+              3.9999332329556974,
+              6.0000667670427745
+            ],
+            "desired_twist": [
+              0.5,
+              0.5
+            ],
+            "desired_heading": 1.9949999999999795,
+            "native_heading_before": 1.9949916539408854,
+            "heading_error": 8.346059094055391e-06,
+            "actuator_yaw_command": 0.5000333842363762,
+            "wheel_command": [
+              3.999933231527247,
+              6.000066768472752
+            ]
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "endpoint_error_m": 0.014198023489928383,
+          "heading_error_rad": 8.334457855418975e-06,
+          "maximum_actuator_yaw_command_rad_s": 0.6162598914505022,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/curved_drive_4s-trace.jsonl",
+          "trace_sha256": "b3efa496db4be376c4be6412de5d4cdd6a993df9630f2642989c394d0cbce324",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/curved_drive_4s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "gain": 4.0,
+          "native_steps": 600,
+          "wall_seconds": 1.9428368820008473,
+          "endpoint": {
+            "position": [
+              2.0000000247111216,
+              7.041497735365964e-14
+            ],
+            "height": 0.19999953800267609,
+            "heading": -2.119137276760742e-14,
+            "velocity": [
+              0.012499966465691204,
+              -5.510369665816864e-16
+            ],
+            "angular_velocity": 7.89427438915049e-14,
+            "wheel_velocity": [
+              0.12499999999982546,
+              0.1250000000001737
+            ],
+            "desired_twist": [
+              0.012499999999999956,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -2.1980800208710766e-14,
+            "heading_error": 2.1760371282653068e-14,
+            "actuator_yaw_command": 8.704148513061227e-14,
+            "wheel_command": [
+              0.12499999999982547,
+              0.12500000000017364
+            ]
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "endpoint_error_m": 2.4711121593512923e-08,
+          "heading_error_rad": 2.1316282072803006e-14,
+          "maximum_actuator_yaw_command_rad_s": 1.0818013151947525e-12,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/bounded_acceleration_braking_6s-trace.jsonl",
+          "trace_sha256": "3e4f8400f01dee7e294ac25c9df9da2de0b5b3f18f38d83a05bba441f85dd89d",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/bounded_acceleration_braking_6s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "gain": 4.0,
+          "native_steps": 400,
+          "wall_seconds": 1.8906038109998917,
+          "endpoint": {
+            "position": [
+              0.9832808733252322,
+              1.6069679777423655e-14
+            ],
+            "height": 0.19999954780653662,
+            "heading": 1.7297217218437768e-13,
+            "velocity": [
+              0.5000000203863928,
+              9.21890300745551e-14
+            ],
+            "angular_velocity": -4.591006712691699e-13,
+            "wheel_velocity": [
+              5.000000000001421,
+              4.999999999998579
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": 1.7756317887972354e-13,
+            "heading_error": -1.7763568394002505e-13,
+            "actuator_yaw_command": -7.105427357601002e-13,
+            "wheel_command": [
+              5.000000000001421,
+              4.999999999998579
+            ]
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "endpoint_error_m": 0.016719126674767826,
+          "heading_error_rad": 1.7275070263167436e-13,
+          "maximum_pre_release_displacement_m": 1.6020471199585645e-19,
+          "maximum_actuator_yaw_command_rad_s": 1.099564883588755e-12,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/decision_delay_2s_then_drive_2s-trace.jsonl",
+          "trace_sha256": "3df5a33980a44e8a0789bad324eb6cb4b77cb19b17b093a823c37d26d3a307e3",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/decision_delay_2s_then_drive_2s.sdf",
+          "sdf_sha256": "d6e50a11116adf756364fd4ed734316f8476517bf73c1e11094c931ea4eb1529",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "wall_contact_6s",
+          "gain": 4.0,
+          "native_steps": 600,
+          "wall_seconds": 1.9301434669978335,
+          "endpoint": {
+            "position": [
+              1.7519290704495851,
+              7.98545051838127e-11
+            ],
+            "height": 0.19997592481779353,
+            "heading": -1.0961386272139042e-11,
+            "velocity": [
+              -0.0010073932828736038,
+              3.7331367707945024e-12
+            ],
+            "angular_velocity": -1.1116979588879323e-12,
+            "wheel_velocity": [
+              4.9999999917651206,
+              4.999999991940323
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": -1.0950221738875101e-11,
+            "heading_error": 1.0950351736482844e-11,
+            "actuator_yaw_command": 4.3801406945931376e-11,
+            "wheel_command": [
+              4.999999999912397,
+              5.000000000087603
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "maximum_contact_penetration_m": 0.004509730166827097,
+          "maximum_actuator_yaw_command_rad_s": 1.8283525804463352e-09,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/wall_contact_6s-trace.jsonl",
+          "trace_sha256": "f8a513702762ded4bfcd2cd8cbd7738dc2766ad0305cd12a156b96994e9d1f27",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/wall_contact_6s.sdf",
+          "sdf_sha256": "e72fdf7487d7716ce088d0e978a974f324b53b2dc58ad28e5397cf27bf5dde2c",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "two_body_contact_5s",
+          "gain": 4.0,
+          "native_steps": 500,
+          "wall_seconds": 2.048979284001689,
+          "endpoint": {
+            "position": [
+              -0.24568014991658405,
+              1.28789785450844e-14
+            ],
+            "height": 0.19999597165445368,
+            "heading": 5.988501277095227e-14,
+            "velocity": [
+              -0.0004852754552855706,
+              3.1790953165690926e-14
+            ],
+            "angular_velocity": 5.422270287490936e-14,
+            "wheel_velocity": [
+              4.99999998775756,
+              4.99999998775661
+            ],
+            "desired_twist": [
+              0.5,
+              0.0
+            ],
+            "desired_heading": 0.0,
+            "native_heading_before": 5.934276534366401e-14,
+            "heading_error": -5.950795411990839e-14,
+            "actuator_yaw_command": -2.3803181647963356e-13,
+            "wheel_command": [
+              5.000000000000476,
+              4.999999999999523
+            ]
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "maximum_contact_penetration_m": 0.011258173291188889,
+          "maximum_actuator_yaw_command_rad_s": 2.540190280342358e-13,
+          "trace_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/two_body_contact_5s-trace.jsonl",
+          "trace_sha256": "01848559ae552e20d9472b571e3b3d6df13bb1e2c92acd8a3d233fde2022d6bf",
+          "sdf_path": "work/fidelity/gazebo-actuator-v3-cf0afd65d73f/gain4/two_body_contact_5s.sdf",
+          "sdf_sha256": "581221f25933877c610b949352abd7980d66cefec43e5f604e2be183a38e35a1",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "all_passed": true
+    }
+  ],
+  "wall_seconds": 31.761425303004216,
+  "config_sha256": "cf0afd65d73f10af8e86d805e609760a230b69d163b287b513bd29447255b5d5",
+  "runner_sha256": "987ff47013130c1cc3f4aa3ee687f05b24042ecea0f3aeb2ed3ab19d1e68abaa",
+  "selected_gain": 2.0,
+  "limits": [
+    "Development calibration on reused primitive cases, not independent validation.",
+    "Effective kinematic track is supported by measured wheel/body velocity; actual native contact locations are unavailable.",
+    "Original instantaneousvelocity primitives do not establish global actuator acceleration fidelity.",
+    "No heldout events or policy outcomes used."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "retained_failed_instrumentation_attempt",
+  "utc": "2026-12-01T12:15:17.498642+00:00",
+  "directory": "work/fidelity/gazebo-instrumentation-v3-ed0c46f124d9",
+  "source_sha256": "3029e6da88f8a7a88369b35ae1f3b3503ab0adc6779e72aef2b1c812ca7e63da",
+  "contract_sha256": "ed0c46f124d90c8aa3fb80cac2b0c001e564bde3d922bc3fdb37e886bb738d22",
+  "log_sha256": "368da6f335df05fcd7cb98b8fffccdcd7c8d8fe53b8110b3bd2c27de9affdbbf",
+  "cause": "gz.math7 type registration not imported before native Pose3 measurement; Python binding conversion aborted callback.",
+  "completed_cases": 0,
+  "native_steps_unknown": true,
+  "outcomes_used_for_calibration": false,
+  "fix": "Import existing installed gz.math7 type registration, unchanged physical configuration. New source-hash path preserves failed attempt."
+}

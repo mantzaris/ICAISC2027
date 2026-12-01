@@ -1,0 +1,2075 @@
+{
+  "schema": 1,
+  "status": "executed_native_microstep_development_grid",
+  "confirmatory": false,
+  "independent_validation": false,
+  "gpu_work": false,
+  "model_calls": 0,
+  "rows": [
+    {
+      "native_microsteps": 4,
+      "collision_force": 400,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 200,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              2.500005006790161,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 1.4901161193847656e-06
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-straight_5s.jsonl",
+          "trace_sha256": "6280ca568ec0a9a35b40b75c0864008381ce7b2735879770f117d8bc51ad355e",
+          "endpoint_error_m": 5.0067901611328125e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 80,
+          "native_seconds": 2.0,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9999993443489075,
+            "velocity": [
+              0.0,
+              0.0
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": -4.6566128730773926e-08,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 0.0,
+            "maximum_actuator_torque_Nm": 0.6250000596046448,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 0,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-in_place_turn_2s.jsonl",
+          "trace_sha256": "081f8b88fc90ba01f0b5bded9b9516a9e2c80952c4402b417a5c40e7797d83de",
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 6.556510925292969e-07
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 160,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9092965126037598,
+              1.4161460399627686
+            ],
+            "heading": 2.0000030994415283,
+            "velocity": [
+              -0.20522789657115936,
+              0.4559366703033447
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              -0.22860467433929443,
+              -0.10118931531906128
+            ],
+            "actuator_torque": -4.6566128730773926e-08,
+            "total_native_force": [
+              -0.22860467433929443,
+              -0.10118931531906128
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.2499987493259022
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 19.99987182238516,
+            "maximum_actuator_torque_Nm": 0.6250000596046448,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-curved_drive_4s.jsonl",
+          "trace_sha256": "9c70c2ef7a9dba9225b3376b5b1734c793b8f3e9ad139d46ae431ca18317b60c",
+          "endpoint_error_m": 1.2125792292216164e-06,
+          "heading_error_rad": 3.0994415283203125e-06
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 240,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              2.0000011920928955,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 1.0000020265579224,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 41,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-bounded_acceleration_braking_6s.jsonl",
+          "trace_sha256": "b2bb939be930fb7381162e2331cb1500c85ec0b85c237566bfdd240b0848b3e7",
+          "endpoint_error_m": 1.1920928955078125e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 160,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9999993443489075,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 1.4901161193847656e-06
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-decision_delay_2s_then_drive_2s.jsonl",
+          "trace_sha256": "136746489fd624b75e236ad432793241e8ff076b6ec5bd3de87b2d42eba242b5",
+          "endpoint_error_m": 6.556510925292969e-07,
+          "heading_error_rad": 0.0,
+          "maximum_pre_release_displacement_m": 0.0
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 240,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.7933330535888672,
+              -5.2745040335366866e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              1.6987323760986328e-06,
+              -2.1855624865452228e-08
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              19.99993324279785,
+              8.742247814552684e-07
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              -2.2737367544323206e-13
+            ],
+            "contact_force": [
+              -19.99993324279785,
+              -8.742250088289438e-07
+            ],
+            "actuator_acceleration_norm": 19.99993324279787
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 19.99993324279787,
+            "actuator_acceleration_over_0_25_count": 100,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-wall_contact_6s.jsonl",
+          "trace_sha256": "ab09bc605aa49b5df0523139c0d63df3c397331cb0f0748a1be9d2ae8c022cd2",
+          "maximum_contact_penetration_m": 0.04333305358886719
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 200,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              -0.22499999403953552,
+              7.569265289930627e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -9.285281521442812e-08,
+              0.00015958191943354905
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              20.0000057220459,
+              -0.006047268398106098
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.00033600814640522003
+            ],
+            "contact_force": [
+              -20.0000057220459,
+              0.006383276544511318
+            ],
+            "actuator_acceleration_norm": 20.00000663628199
+          },
+          "expected_analytic_endpoint": null,
+          "passed": false,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.00000663628199,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 20.000006740701068,
+            "actuator_acceleration_over_0_25_count": 278,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force400-two_body_contact_5s.jsonl",
+          "trace_sha256": "5141a20617dd3c0f68c7d0d84c49334cf437b0eab253be41535817fbedfefd70",
+          "maximum_contact_penetration_m": 0.05000000227270096
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "native_microsteps": 4,
+      "collision_force": 800,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 200,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              2.500005006790161,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 1.4901161193847656e-06
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-straight_5s.jsonl",
+          "trace_sha256": "6280ca568ec0a9a35b40b75c0864008381ce7b2735879770f117d8bc51ad355e",
+          "endpoint_error_m": 5.0067901611328125e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 80,
+          "native_seconds": 2.0,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9999993443489075,
+            "velocity": [
+              0.0,
+              0.0
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": -4.6566128730773926e-08,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 0.0,
+            "maximum_actuator_torque_Nm": 0.6250000596046448,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 0,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-in_place_turn_2s.jsonl",
+          "trace_sha256": "081f8b88fc90ba01f0b5bded9b9516a9e2c80952c4402b417a5c40e7797d83de",
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 6.556510925292969e-07
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 160,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9092965126037598,
+              1.4161460399627686
+            ],
+            "heading": 2.0000030994415283,
+            "velocity": [
+              -0.20522789657115936,
+              0.4559366703033447
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              -0.22860467433929443,
+              -0.10118931531906128
+            ],
+            "actuator_torque": -4.6566128730773926e-08,
+            "total_native_force": [
+              -0.22860467433929443,
+              -0.10118931531906128
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.2499987493259022
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 19.99987182238516,
+            "maximum_actuator_torque_Nm": 0.6250000596046448,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-curved_drive_4s.jsonl",
+          "trace_sha256": "9c70c2ef7a9dba9225b3376b5b1734c793b8f3e9ad139d46ae431ca18317b60c",
+          "endpoint_error_m": 1.2125792292216164e-06,
+          "heading_error_rad": 3.0994415283203125e-06
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 240,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              2.0000011920928955,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 1.0000020265579224,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 41,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-bounded_acceleration_braking_6s.jsonl",
+          "trace_sha256": "b2bb939be930fb7381162e2331cb1500c85ec0b85c237566bfdd240b0848b3e7",
+          "endpoint_error_m": 1.1920928955078125e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 160,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9999993443489075,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 1.4901161193847656e-06
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-decision_delay_2s_then_drive_2s.jsonl",
+          "trace_sha256": "136746489fd624b75e236ad432793241e8ff076b6ec5bd3de87b2d42eba242b5",
+          "endpoint_error_m": 6.556510925292969e-07,
+          "heading_error_rad": 0.0,
+          "maximum_pre_release_displacement_m": 0.0
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 240,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.7683331966400146,
+              -5.38379723025173e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.50115885289415e-07,
+              -2.1855665721659534e-08
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              19.999982833862305,
+              8.742266572880908e-07
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              1.9073486328125e-06,
+              0.0
+            ],
+            "contact_force": [
+              -19.999980926513672,
+              -8.742266572880908e-07
+            ],
+            "actuator_acceleration_norm": 19.999982833862322
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 19.99998092651369,
+            "actuator_acceleration_over_0_25_count": 100,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-wall_contact_6s.jsonl",
+          "trace_sha256": "1ff3fd2efc31649697032ddb18637ef4281e6b60977c301be13015cc391ea8ec",
+          "maximum_contact_penetration_m": 0.01833319664001465
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 200,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              -0.23749999701976776,
+              5.445782880997285e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -5.3644907183070245e-08,
+              0.00010913315054494888
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              20.00000762939453,
+              -0.004147015977650881
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              1.9073486328125e-06,
+              0.0002183099277317524
+            ],
+            "contact_force": [
+              -20.0000057220459,
+              0.004365325905382633
+            ],
+            "actuator_acceleration_norm": 20.0000080593379
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.0000080593379,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 20.00000619844751,
+            "actuator_acceleration_over_0_25_count": 278,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force800-two_body_contact_5s.jsonl",
+          "trace_sha256": "ca4b5b50845d4d281ea1c05a8e1be39149260304946cd8de4d91ff53923fbab4",
+          "maximum_contact_penetration_m": 0.02500000596045915
+        }
+      ],
+      "all_passed": true
+    },
+    {
+      "native_microsteps": 4,
+      "collision_force": 1600,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 200,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              2.500005006790161,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 1.4901161193847656e-06
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-straight_5s.jsonl",
+          "trace_sha256": "6280ca568ec0a9a35b40b75c0864008381ce7b2735879770f117d8bc51ad355e",
+          "endpoint_error_m": 5.0067901611328125e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 80,
+          "native_seconds": 2.0,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9999993443489075,
+            "velocity": [
+              0.0,
+              0.0
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": -4.6566128730773926e-08,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 0.0,
+            "maximum_actuator_torque_Nm": 0.6250000596046448,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 0,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-in_place_turn_2s.jsonl",
+          "trace_sha256": "081f8b88fc90ba01f0b5bded9b9516a9e2c80952c4402b417a5c40e7797d83de",
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 6.556510925292969e-07
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 160,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9092965126037598,
+              1.4161460399627686
+            ],
+            "heading": 2.0000030994415283,
+            "velocity": [
+              -0.20522789657115936,
+              0.4559366703033447
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              -0.22860467433929443,
+              -0.10118931531906128
+            ],
+            "actuator_torque": -4.6566128730773926e-08,
+            "total_native_force": [
+              -0.22860467433929443,
+              -0.10118931531906128
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.2499987493259022
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 19.99987182238516,
+            "maximum_actuator_torque_Nm": 0.6250000596046448,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-curved_drive_4s.jsonl",
+          "trace_sha256": "9c70c2ef7a9dba9225b3376b5b1734c793b8f3e9ad139d46ae431ca18317b60c",
+          "endpoint_error_m": 1.2125792292216164e-06,
+          "heading_error_rad": 3.0994415283203125e-06
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 240,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              2.0000011920928955,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 1.0000020265579224,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 41,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-bounded_acceleration_braking_6s.jsonl",
+          "trace_sha256": "b2bb939be930fb7381162e2331cb1500c85ec0b85c237566bfdd240b0848b3e7",
+          "endpoint_error_m": 1.1920928955078125e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 160,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9999993443489075,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -1.4901161193847656e-06,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 1.4901161193847656e-06
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.000001907348633,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-decision_delay_2s_then_drive_2s.jsonl",
+          "trace_sha256": "136746489fd624b75e236ad432793241e8ff076b6ec5bd3de87b2d42eba242b5",
+          "endpoint_error_m": 6.556510925292969e-07,
+          "heading_error_rad": 0.0,
+          "maximum_pre_release_displacement_m": 0.0
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 240,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.7558332681655884,
+              -5.438451822215029e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -2.0116567611694336e-06,
+              -2.1855779408497256e-08
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              20.00008201599121,
+              8.742312047615997e-07
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              -20.00008201599121,
+              -8.742312047615997e-07
+            ],
+            "actuator_acceleration_norm": 20.00008201599123
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 20.00008201599123,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 20.00008201599123,
+            "actuator_acceleration_over_0_25_count": 100,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-wall_contact_6s.jsonl",
+          "trace_sha256": "5ea2484e18b343debe2cd9a4b8f78e848b194b72d6448f101364adf09e64a8c6",
+          "maximum_contact_penetration_m": 0.005833268165588379
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 200,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              -0.24752254784107208,
+              4.750708467327058e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              -0.30180519819259644,
+              0.00014682806795462966
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              7.916356563568115,
+              -0.0013778696302324533
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -24.155851364135742,
+              0.004495252855122089
+            ],
+            "contact_force": [
+              -32.07220792770386,
+              0.005873122485354543
+            ],
+            "actuator_acceleration_norm": 7.916356683479636
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 39.99772262573281,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 39.99772113561669,
+            "actuator_acceleration_over_0_25_count": 278,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n4-force1600-two_body_contact_5s.jsonl",
+          "trace_sha256": "e185703888d8dda3c9e5d822afad1e48a144fdd37a5363ed1a1ac7da4d7026f9",
+          "maximum_contact_penetration_m": 0.024998575448985205
+        }
+      ],
+      "all_passed": true
+    },
+    {
+      "native_microsteps": 10,
+      "collision_force": 400,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 500,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              2.500009775161743,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-straight_5s.jsonl",
+          "trace_sha256": "a59ef775d0fd4d98475d464a006135535af854b04118f086d1836de09df02b1a",
+          "endpoint_error_m": 9.775161743164062e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 200,
+          "native_seconds": 2.0,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9999992251396179,
+            "velocity": [
+              0.0,
+              0.0
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 0.0,
+            "maximum_actuator_torque_Nm": 1.5625,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 0,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-in_place_turn_2s.jsonl",
+          "trace_sha256": "cf261a1db1cd8322f27b4af9e18bf2bbb302f7ae261d3e21ddd6c45f74a69b0c",
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 7.748603820800781e-07
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 400,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9092987179756165,
+              1.4161463975906372
+            ],
+            "heading": 1.9999983310699463,
+            "velocity": [
+              -0.20693519711494446,
+              0.45516732335090637
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              -0.2278410941362381,
+              -0.10289717465639114
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -0.2278410941362381,
+              -0.10289717465639114
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.24999878545598173
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 49.99995025611395,
+            "maximum_actuator_torque_Nm": 1.5625,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 58,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-curved_drive_4s.jsonl",
+          "trace_sha256": "f75d4e9ac5754e5b45fe426a7c78de52de933ba9cb1bef27b17dac5e04a5648c",
+          "endpoint_error_m": 1.3637268668623776e-06,
+          "heading_error_rad": 1.6689300537109375e-06
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 600,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.9999985694885254,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 2.500002861022949,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 41,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-bounded_acceleration_braking_6s.jsonl",
+          "trace_sha256": "5adc71d4cad44b0d90ed6e67fcc44c823f3cbffb1abff7ea8d774c5eb82a402c",
+          "endpoint_error_m": 1.430511474609375e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 400,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9999992251396179,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-decision_delay_2s_then_drive_2s.jsonl",
+          "trace_sha256": "558220ccef22d82e610a396824a7b96f852e89bc462e1ed0933034e2f33b6c38",
+          "endpoint_error_m": 7.748603820800781e-07,
+          "heading_error_rad": 0.0,
+          "maximum_pre_release_displacement_m": 0.0
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 600,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.8683289289474487,
+              -4.946685194795464e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              1.8138031009584665e-05,
+              -2.185491077000279e-08
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              49.99809265136719,
+              2.1854864371562144e-06
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -9.5367431640625e-05,
+              -4.547473508864641e-12
+            ],
+            "contact_force": [
+              -49.99818801879883,
+              -2.1854909846297232e-06
+            ],
+            "actuator_acceleration_norm": 49.99809265136724
+          },
+          "expected_analytic_endpoint": null,
+          "passed": false,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 49.99818801879888,
+            "actuator_acceleration_over_0_25_count": 251,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-wall_contact_6s.jsonl",
+          "trace_sha256": "ed05b5f0a91b967ba3da119750ec3f2c68327ef5066d00ffa8e4c19f059cbe72",
+          "maximum_contact_penetration_m": 0.11832892894744873
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 500,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              -0.1874997913837433,
+              0.0003007511841133237
+            ],
+            "heading": 0.0,
+            "velocity": [
+              7.144435016925854e-07,
+              0.0007814549608156085
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              49.99991989135742,
+              -0.07611565291881561
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -7.62939453125e-06,
+              0.0020298436284065247
+            ],
+            "contact_force": [
+              -49.99992752075195,
+              0.07814549654722214
+            ],
+            "actuator_acceleration_norm": 49.999977827342875
+          },
+          "expected_analytic_endpoint": null,
+          "passed": false,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.00000000000019,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 49.99998858798949,
+            "actuator_acceleration_over_0_25_count": 698,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force400-two_body_contact_5s.jsonl",
+          "trace_sha256": "105f009940029c7c4aeac0d5970a7cf4e1650bbe9fdb5237fb1905376acf5d24",
+          "maximum_contact_penetration_m": 0.1249999592281188
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "native_microsteps": 10,
+      "collision_force": 800,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 500,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              2.500009775161743,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-straight_5s.jsonl",
+          "trace_sha256": "a59ef775d0fd4d98475d464a006135535af854b04118f086d1836de09df02b1a",
+          "endpoint_error_m": 9.775161743164062e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 200,
+          "native_seconds": 2.0,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9999992251396179,
+            "velocity": [
+              0.0,
+              0.0
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 0.0,
+            "maximum_actuator_torque_Nm": 1.5625,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 0,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-in_place_turn_2s.jsonl",
+          "trace_sha256": "cf261a1db1cd8322f27b4af9e18bf2bbb302f7ae261d3e21ddd6c45f74a69b0c",
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 7.748603820800781e-07
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 400,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9092987179756165,
+              1.4161463975906372
+            ],
+            "heading": 1.9999983310699463,
+            "velocity": [
+              -0.20693519711494446,
+              0.45516732335090637
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              -0.2278410941362381,
+              -0.10289717465639114
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -0.2278410941362381,
+              -0.10289717465639114
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.24999878545598173
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 49.99995025611395,
+            "maximum_actuator_torque_Nm": 1.5625,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 58,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-curved_drive_4s.jsonl",
+          "trace_sha256": "f75d4e9ac5754e5b45fe426a7c78de52de933ba9cb1bef27b17dac5e04a5648c",
+          "endpoint_error_m": 1.3637268668623776e-06,
+          "heading_error_rad": 1.6689300537109375e-06
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 600,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.9999985694885254,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 2.500002861022949,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 41,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-bounded_acceleration_braking_6s.jsonl",
+          "trace_sha256": "5adc71d4cad44b0d90ed6e67fcc44c823f3cbffb1abff7ea8d774c5eb82a402c",
+          "endpoint_error_m": 1.430511474609375e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 400,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9999992251396179,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-decision_delay_2s_then_drive_2s.jsonl",
+          "trace_sha256": "558220ccef22d82e610a396824a7b96f852e89bc462e1ed0933034e2f33b6c38",
+          "endpoint_error_m": 7.748603820800781e-07,
+          "heading_error_rad": 0.0,
+          "maximum_pre_release_displacement_m": 0.0
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 600,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.8058325052261353,
+              -5.2198494415733876e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.7211145758628845e-06,
+              -2.1855449006125127e-08
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              49.999427795410156,
+              2.1855448721908033e-06
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              -49.999427795410156,
+              -2.1855448721908033e-06
+            ],
+            "actuator_acceleration_norm": 49.999427795410206
+          },
+          "expected_analytic_endpoint": null,
+          "passed": false,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 49.999427795410206,
+            "actuator_acceleration_over_0_25_count": 251,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-wall_contact_6s.jsonl",
+          "trace_sha256": "4f889336bf780de91dbf14a71683deb475402dea3b3688458390b587f46fad7d",
+          "maximum_contact_penetration_m": 0.055832505226135254
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 500,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              -0.21875,
+              0.00010244559234706685
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.24117922395817e-07,
+              0.0002291721320943907
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              49.999916076660156,
+              -0.02240503579378128
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -3.0517578125e-05,
+              0.000512177124619484
+            ],
+            "contact_force": [
+              -49.99994659423828,
+              0.022917212918400764
+            ],
+            "actuator_acceleration_norm": 49.999921096524616
+          },
+          "expected_analytic_endpoint": null,
+          "passed": false,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.00000000000019,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 49.99995520693711,
+            "actuator_acceleration_over_0_25_count": 698,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force800-two_body_contact_5s.jsonl",
+          "trace_sha256": "9404d13d1e078cea5d2b50f8cd4073cdc107348ee80c4b41d0667a0d8c34556a",
+          "maximum_contact_penetration_m": 0.06249996117052792
+        }
+      ],
+      "all_passed": false
+    },
+    {
+      "native_microsteps": 10,
+      "collision_force": 1600,
+      "cases": [
+        {
+          "case": "straight_5s",
+          "native_steps": 500,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              2.500009775161743,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.5,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-straight_5s.jsonl",
+          "trace_sha256": "a59ef775d0fd4d98475d464a006135535af854b04118f086d1836de09df02b1a",
+          "endpoint_error_m": 9.775161743164062e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "in_place_turn_2s",
+          "native_steps": 200,
+          "native_seconds": 2.0,
+          "endpoint": {
+            "position": [
+              0.0,
+              0.0
+            ],
+            "heading": 0.9999992251396179,
+            "velocity": [
+              0.0,
+              0.0
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            0,
+            0,
+            1.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 0.0,
+            "maximum_actuator_torque_Nm": 1.5625,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 0,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-in_place_turn_2s.jsonl",
+          "trace_sha256": "cf261a1db1cd8322f27b4af9e18bf2bbb302f7ae261d3e21ddd6c45f74a69b0c",
+          "endpoint_error_m": 0.0,
+          "heading_error_rad": 7.748603820800781e-07
+        },
+        {
+          "case": "curved_drive_4s",
+          "native_steps": 400,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9092987179756165,
+              1.4161463975906372
+            ],
+            "heading": 1.9999983310699463,
+            "velocity": [
+              -0.20693519711494446,
+              0.45516732335090637
+            ],
+            "angular_velocity": 0.5,
+            "mass": 1.0,
+            "actuator_force": [
+              -0.2278410941362381,
+              -0.10289717465639114
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              -0.2278410941362381,
+              -0.10289717465639114
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.24999878545598173
+          },
+          "expected_analytic_endpoint": [
+            0.9092974268256817,
+            1.4161468365471424,
+            2.0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 49.99995025611395,
+            "maximum_actuator_torque_Nm": 1.5625,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 58,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-curved_drive_4s.jsonl",
+          "trace_sha256": "f75d4e9ac5754e5b45fe426a7c78de52de933ba9cb1bef27b17dac5e04a5648c",
+          "endpoint_error_m": 1.3637268668623776e-06,
+          "heading_error_rad": 1.6689300537109375e-06
+        },
+        {
+          "case": "bounded_acceleration_braking_6s",
+          "native_steps": 600,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.9999985694885254,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.01250000111758709,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            2.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 2.500002861022949,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 41,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-bounded_acceleration_braking_6s.jsonl",
+          "trace_sha256": "5adc71d4cad44b0d90ed6e67fcc44c823f3cbffb1abff7ea8d774c5eb82a402c",
+          "endpoint_error_m": 1.430511474609375e-06,
+          "heading_error_rad": 0.0
+        },
+        {
+          "case": "decision_delay_2s_then_drive_2s",
+          "native_steps": 400,
+          "native_seconds": 4.0,
+          "endpoint": {
+            "position": [
+              0.9999992251396179,
+              0.0
+            ],
+            "heading": 0.0,
+            "velocity": [
+              0.5,
+              0.0
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              0.0,
+              0.0
+            ],
+            "actuator_acceleration_norm": 0.0
+          },
+          "expected_analytic_endpoint": [
+            1.0,
+            0,
+            0
+          ],
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 0.0,
+            "actuator_acceleration_over_0_25_count": 1,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-decision_delay_2s_then_drive_2s.jsonl",
+          "trace_sha256": "558220ccef22d82e610a396824a7b96f852e89bc462e1ed0933034e2f33b6c38",
+          "endpoint_error_m": 7.748603820800781e-07,
+          "heading_error_rad": 0.0,
+          "maximum_pre_release_displacement_m": 0.0
+        },
+        {
+          "case": "wall_contact_6s",
+          "native_steps": 600,
+          "native_seconds": 6.0,
+          "endpoint": {
+            "position": [
+              1.774582862854004,
+              -5.3564289004270904e-08
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.767853508586995e-06,
+              -2.1855449006125127e-08
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              49.99942398071289,
+              2.1855448721908033e-06
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0
+            ],
+            "contact_force": [
+              -49.99942398071289,
+              -2.1855448721908033e-06
+            ],
+            "actuator_acceleration_norm": 49.99942398071294
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.0,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 49.99942398071294,
+            "actuator_acceleration_over_0_25_count": 251,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-wall_contact_6s.jsonl",
+          "trace_sha256": "90eaf1b3fbb395a29c299d9e0c44adba50ae322ddbc7f31cbe6aeab145859e8f",
+          "maximum_contact_penetration_m": 0.024582862854003906
+        },
+        {
+          "case": "two_body_contact_5s",
+          "native_steps": 500,
+          "native_seconds": 5.0,
+          "endpoint": {
+            "position": [
+              -0.234375,
+              6.594025035155937e-05
+            ],
+            "heading": 0.0,
+            "velocity": [
+              5.192266598896822e-07,
+              0.00013796186249237508
+            ],
+            "angular_velocity": 0.0,
+            "mass": 1.0,
+            "actuator_force": [
+              49.99995040893555,
+              -0.013507971540093422
+            ],
+            "actuator_torque": 0.0,
+            "total_native_force": [
+              0.0,
+              0.0002882154658436775
+            ],
+            "contact_force": [
+              -49.99995040893555,
+              0.0137961870059371
+            ],
+            "actuator_acceleration_norm": 49.99995223359027
+          },
+          "expected_analytic_endpoint": null,
+          "passed": true,
+          "force_audit": {
+            "maximum_actuator_force_N": 50.00000000000019,
+            "maximum_actuator_torque_Nm": 0.0,
+            "maximum_native_contact_force_N": 49.999955041619906,
+            "actuator_acceleration_over_0_25_count": 698,
+            "common_global_actuator_bound_certified": false
+          },
+          "trace_path": "work/fidelity/vmas-microstep-v3-1db46fa8b314/n10-force1600-two_body_contact_5s.jsonl",
+          "trace_sha256": "b2cac6af593726b14d626a32442c9e073b6f40b62b04ac0ecbdacaf9267ba8d4",
+          "maximum_contact_penetration_m": 0.03124999165556519
+        }
+      ],
+      "all_passed": true
+    }
+  ],
+  "selected": {
+    "native_microsteps": 4,
+    "collision_force": 800
+  },
+  "cpu_seconds": 12.686894106,
+  "wall_seconds": 16.72567242399964,
+  "config_sha256": "1db46fa8b31495ed7cd4f3a929a1038cf1973af41b2380fad5fa1a732f929e9b",
+  "runner_sha256": "95704da5a0f41cb0704a4788cf2f8ef63a6553ba91b7079ca5e09d4d94f63771",
+  "source_pin": {
+    "original_primitive_script": "32839323a2254da7b3b8eee5fb478b5397621f3dfa2b8cbaac639ee870368f8e",
+    "vmas_core": "39dcb2fdec5e8aaa3e7db9741314130c383d4757b40db027f011c65fabd7cbe9",
+    "vmas_diffdrive": "673ac7fde3c15698a322b4d390f0071e183c1a4c8c296392d13205e1dd302ccd"
+  },
+  "limits": [
+    "Development calibration, not independent validation or policy rank transfer.",
+    "Original instantaneous-velocity primitives do not certify the common full-controller acceleration/force bound.",
+    "Every original failure and all new trial raw records must be retained.",
+    "All measured poses, velocities, contact forces and actuator force spikes are retained; no projection or velocity repair."
+  ]
+}
