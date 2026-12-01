@@ -145,13 +145,14 @@ class GPUTelemetry:
     inject a reader_factory with an explicitly synthetic origin, never GPU data.
     """
     def __init__(self, gpu_uuid, raw_path=None, interval=.25, extra_sample=None,
-                 *, reader_factory=NVMLReader):
+                 *, reader_factory=NVMLReader, record_factory=DurableRecords):
         if not isinstance(gpu_uuid, str) or not gpu_uuid.startswith('GPU-'):
             raise ValueError('explicit NVIDIA GPU UUID required')
         if not isinstance(interval, (int, float)) or not math.isfinite(interval) or interval <= 0:
             raise ValueError('positive finite sampling interval required')
         self.gpu_uuid, self.raw_path, self.interval = gpu_uuid, raw_path, interval
         self.extra_sample, self.reader_factory = extra_sample, reader_factory
+        self.record_factory=record_factory
         self.samples = []
         self.reader = self.thread = None
         self.wall_start = self.wall_end = None
@@ -164,7 +165,7 @@ class GPUTelemetry:
         if self.wall_start is not None or self.stopped:
             raise RuntimeError('telemetry instances cannot be restarted')
         if self.raw_path is not None:
-            self.samples = DurableRecords(self.raw_path)
+            self.samples = self.record_factory(self.raw_path)
         try:
             try:
                 self.reader = self.reader_factory(self.gpu_uuid)

@@ -20,6 +20,7 @@ from .search import Evaluation,EpisodeScore,ProbeScore
 from .telemetry import GPUTelemetry
 from .world import development_world
 from .mutation_policy import policy_error_count
+from .record_io import FORMATS,layout,stream_path
 
 
 def write_new(path,value):
@@ -37,6 +38,8 @@ class PanelEvaluator:
     def __init__(self,root,configuration,backend_factory,*,method,policy_seed,source_commit,gpu_uuid=None,job_suite="TRAIN",timing_mode=None):
         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)
         self.config=configuration;self.backend_factory=backend_factory
+        self.record_format=configuration.get("record_format","jsonl");layout(self.record_format)
+        self.recorder=FORMATS[self.record_format][1]
         self.method,self.policy_seed,self.source_commit=method,policy_seed,source_commit
         if job_suite not in ("TRAIN","PILOT"):raise ValueError("evaluation suite must be TRAIN or PILOT")
         self.job_suite=job_suite
@@ -59,6 +62,7 @@ class PanelEvaluator:
             self.probes[role]=tuple(ProbeSpec(x['id'],at,tuple(Task(**t) for t in x['tasks']),x['cut_x']) for x in entries)
 
     def _record_backend(self,raw,directory):
+        write_new(directory/'record_manifest.json',layout(self.record_format))
         sinks=[]
         try:
             for field,name in (('raw_records','model_raw.jsonl'),('lifecycle_records','model_lifecycle.jsonl')):
@@ -68,8 +72,19 @@ class PanelEvaluator:
                     while isinstance(getattr(type(owner),field,None),property) and getattr(type(owner),field).fset is None:
                         if not hasattr(owner,'backend'):raise ValueError('read-only record view has no transport owner')
                         owner=owner.backend
-                    sink=DurableRecords(directory/name);sinks.append(sink);setattr(owner,field,sink)
+                    sink=self.recorder(stream_path(directory,name[:-6]));sinks.append(sink);setattr(owner,field,sink)
                     if getattr(raw,field) is not sink:raise ValueError('backend record view does not reach transport sink')
+        except BaseException:
+            for sink in sinks:sink.close()
+            raise
+        return sinks
+
+    def _record_engine(self,engine,directory):
+        sinks=[]
+        try:
+            for attr in ('events','requests_log','trajectory'):
+                sink=self.recorder(stream_path(directory,attr),getattr(engine,attr));setattr(engine,attr,sink);sinks.append(sink)
+            sink=self.recorder(stream_path(directory,'network_events'),engine.network.events);engine.network.events=sink;sinks.append(sink)
         except BaseException:
             for sink in sinks:sink.close()
             raise
@@ -119,7 +134,7 @@ class PanelEvaluator:
         try:
             if engine.backend.generative:
                 if not self.gpu_uuid:raise ValueError('real model evaluator requires selected UUID telemetry')
-                telemetry=GPUTelemetry(self.gpu_uuid,directory/'telemetry.jsonl',extra_sample=lambda:{'sim_time':engine.now,'sim_steps':engine.tick_index})
+                telemetry=GPUTelemetry(self.gpu_uuid,stream_path(directory,'telemetry'),extra_sample=lambda:{'sim_time':engine.now,'sim_steps':engine.tick_index},record_factory=self.recorder)
                 telemetry.start()
             if snapshot_at is not None:
                 engine.advance_until(snapshot_at);snapshot=engine.snapshot();snapshot.write(directory/'snapshot.json')
@@ -189,9 +204,7 @@ class PanelEvaluator:
                     counter=getattr(raw,'context_token_counter',None)
                     engine=Engine(development_world(scenario['seed'],8,scenario['regime']),wrapped,
                         genome=genome,**self._engine_timing(raw),journal=d/'ledger.jsonl',context_token_counter=counter)
-                    for attr in ('events','requests_log','trajectory'):
-                        sink=DurableRecords(d/(attr+'.jsonl'));setattr(engine,attr,sink);sinks.append(sink)
-                    sink=DurableRecords(d/'network_events.jsonl');engine.network.events=sink;sinks.append(sink)
+                    sinks.extend(self._record_engine(engine,d))
                     metrics,_,costs,snapshot=self._measure(engine,d,60 if role=='partition' else 120 if role=='mixed' else None)
                     if metrics['status']=='policy_failed':policy_failures.append({'world':world_id,'kind':'ordinary','policy_errors':policy_error_count(metrics)})
                     episodes.append(EpisodeScore(world_id,metrics['completion'],engine.charged_integral,
@@ -210,7 +223,10 @@ class PanelEvaluator:
                                 branch_backend=JournaledBackend(braw,journal,f'{role}:probe-{cut_id}',inherited_clock='causal_availability')
                                 branch=fork_probe(snapshot,branch_backend,probe_spec,journal=bd/'ledger.jsonl',expected_genome=genome,
                                     context_token_counter=getattr(braw,'context_token_counter',None),
-                                    record_paths={key:bd/(key+'.jsonl') for key in ('events','requests_log','trajectory','network_events')})
+                                    record_paths=None)
+                                # Preserve the exact restored prefix plus probe intervention
+                                # before attaching an explicitly selected lossless writer.
+                                bsinks.extend(self._record_engine(branch,bd))
                                 bm,bp,bc,_=self._measure(branch,bd)
                                 if bm['status']=='policy_failed':policy_failures.append({'world':world_id,'kind':'probe','cut_id':cut_id,'policy_errors':policy_error_count(bm)})
                                 probes.append(ProbeScore(world_id,int(probe_spec.snapshot_time),cut_id,bp['completion'],

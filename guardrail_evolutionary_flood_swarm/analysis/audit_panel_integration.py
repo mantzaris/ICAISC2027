@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """Independent terminal evidence audit; never runs a model, engine or probe."""
-import argparse,collections,hashlib,importlib,importlib.util,json,math,sys
+import argparse,collections,gzip,hashlib,importlib,importlib.util,json,math,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)
 def digest(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path):return json.loads(Path(path).read_text())
-def rows(path):return [json.loads(line) for line in Path(path).read_text().splitlines()]
+def rows(path):
+    path=Path(path);names=('events','requests_log','trajectory','network_events','model_raw','model_lifecycle','telemetry')
+    manifest=path.parent/'record_manifest.json'
+    if manifest.exists() and path.name.endswith('.jsonl') and path.name[:-6] in names:
+        value=read(manifest);suffix={"jsonl":".jsonl","gzip_members_v1":".jsonl.gz"}[value['format']]
+        require(value=={'schema':1,'format':value['format'],'streams':{name:name+suffix for name in names}},'invalid explicit stream layout')
+        path=path.parent/value['streams'][path.name[:-6]]
+    opener=gzip.open if path.suffix=='.gz' else open
+    with opener(path,'rt') as stream:return [json.loads(line) for line in stream]
+
 def require(condition,message):
     if not condition:raise AssertionError(message)
 def near(a,b,message):require(math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-7),message)

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from gprme.compressed_evidence import CompressedDurableRecords,recover_compressed
 
 class CompressedEvidenceTests(unittest.TestCase):
@@ -27,4 +28,13 @@ class CompressedEvidenceTests(unittest.TestCase):
             p=Path(d)/'raw';sink=CompressedDurableRecords(p);sink.append({'first':1});sink.close()
             raw=bytearray(p.read_bytes());raw[-8]^=1;p.write_bytes(raw)
             with self.assertRaises(ValueError):recover_compressed(p)
+    def test_uncertain_fsync_poison_blocks_later_appends_without_in_memory_success(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'raw.jsonl.gz';sink=CompressedDurableRecords(p)
+            with patch('gprme.compressed_evidence.os.fsync',side_effect=OSError('synthetic fsync failure')):
+                with self.assertRaisesRegex(OSError,'synthetic fsync'):sink.append({'possible_durable_record':1})
+            self.assertEqual(list(sink),[]);size=p.stat().st_size
+            with self.assertRaisesRegex(RuntimeError,'poisoned'):sink.append({'must_not_follow_uncertain_write':2})
+            self.assertEqual(p.stat().st_size,size);sink.close()
+            self.assertEqual(recover_compressed(p)['records'],[{'possible_durable_record':1}])
 if __name__=='__main__':unittest.main()

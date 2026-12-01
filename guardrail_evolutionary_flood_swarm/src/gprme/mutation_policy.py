@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from .schema import canonical,compile_genome
+from .record_io import read_records,stream_path
 
 LEGACY_REVISION='legacy_v1'
 REVISION='training_feedback_edit_v2'
@@ -21,7 +22,7 @@ REJECTION_CLASSES=('reflection','reference','unreachable','expired','sensor_peri
 def digest(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
 def file_digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path):return json.loads(Path(path).read_text())
-def rows(path):return [json.loads(line) for line in Path(path).read_text().splitlines()]
+def rows(path):return read_records(path)
 def require(value,message):
     if not value:raise ValueError(message)
 def family_for(index):
@@ -103,7 +104,9 @@ class TrainingFeedbackStore:
         require(complete['result_sha256']==file_digest(job/'result.json') and result['metrics']==evaluation,'feedback JobStore seal')
         require(result['outcome'] in ('completed','policy_failure') and result['attempt']==declaration['attempt'],'feedback recognized terminal outcome')
         require((result['outcome']=='policy_failure')==bool(result.get('policy_failure')),'feedback policy-failure classification differs')
-        required={'candidate.json','partition/snapshot.json'}|{role+'/'+name for role in ROLES for name in ('metrics.json','events.jsonl','network_events.jsonl')}
+        required={'candidate.json','partition/snapshot.json'}|{role+'/metrics.json' for role in ROLES}
+        required|={str(stream_path(candidate/role,name).relative_to(candidate)) for role in ROLES for name in ('events','network_events')}
+        required|={role+'/record_manifest.json' for role in ROLES if (candidate/role/'record_manifest.json').exists()}
         require(required<=set(evaluation['artifacts']),'feedback required artifact not sealed')
         for name,artifact in evaluation['artifacts'].items():
             p=(candidate/name).resolve();require(candidate in p.parents,'artifact escapes candidate directory')

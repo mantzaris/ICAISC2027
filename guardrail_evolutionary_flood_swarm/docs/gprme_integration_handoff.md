@@ -1,8 +1,10 @@
 # GPR-ME integration handoff
 
+Current-status note: the original audit below is preserved as history. Its missing snapshot, fork, dispatch-WAL and orchestration implementations have since been added. Actual executed search, successful mutation diversity and measured empirical archive edges remain separate evidence gates; they are not closed by this implementation. See the subsequent-status section and `docs/search_orchestration_design.md` for the present boundary.
+
 Read-only source audit, 2026-12-01, commit `c8db11b85fd468b12cb7a5015b37a76683b872b4`. Written during the local mixed serving pilot; no runtime edits or experiment launches accompany this audit. This document is an implementation handoff, not evidence of an executed evolutionary search or recovery probe.
 
-## Current executable boundary
+## Historical executable boundary at the audited commit
 
 | Component | Implemented behavior | Missing integration |
 | --- | --- | --- |
@@ -14,9 +16,9 @@ Read-only source audit, 2026-12-01, commit `c8db11b85fd468b12cb7a5015b37a76683b8
 | `mutation.ModelMutation.__call__` | Makes actual bounded local model proposals, invokes a required cost allocator, and returns the callback shape expected by `Search.run`. | No durable full-search orchestrator joins mutation, ordinary episodes, forks, telemetry and `jobs.JobStore` attempts. |
 | `jobs.JobStore.begin` / `finish` / `infrastructure_failure` | Immutable job identity, attempt locking, completed-result checksums and explicit infrastructure retry. | Not wired to the Engine/search lifecycle; it cannot restore simulator state or validate snapshot evidence. |
 
-The current 1,000-request runtime/reflection/mutation workload exercises serving. It neither supplies this missing evaluator nor estimates a recovery descriptor. The CPU reference is also not the planned VMAS/Gazebo implementation.
+At this audit, the 1,000-request runtime/reflection/mutation workload exercised serving. It neither supplies this missing evaluator nor estimates a recovery descriptor. The CPU reference is also not the planned VMAS/Gazebo implementation.
 
-## Required state and unresolved semantics
+## Historical state requirements and unresolved semantics
 
 The method requires preserving memories, in-flight packets, generation requests, credits and physical state, then adding a fixed nonempty probe workload and counting **only probe tasks** for recovery (methodological plan, paragraph beginning “For c_f”). Ordinary work must remain and continue consuming resources. The current `Engine.metrics` counts all `world.tasks`; assigning its `completion` to `ProbeScore.completion` would be wrong.
 
@@ -33,7 +35,7 @@ Two design decisions precede an honest generative fork:
 1. **Pending inference:** `Agent.pending` is a live `Future`; `VLLMBackend` owns a thread pool and real completion timestamps. Specify how both branches inherit an already-issued request's context, response, availability time and cost. Draining at the snapshot changes the state; resubmitting introduces extra stochastic work; sharing a mutable future/backend permits one branch to close another's service. A completion journal with immutable results and explicit branch-relative availability is needed. Timing mode and attribution of shared pre-fork requests must be registered, not inferred from convenient test fixtures. Calibrated simulated inference is not yet implemented (`Engine.__init__` rejects live non-wall-clock generation).
 2. **Probe interventions:** freeze actual probe tasks, cut generators and exact snapshot tick phase independently of candidate performance. `World.partition` currently encodes one time interval and one vertical x-cut. `Network.tick` applies link checks at transmission; an already in-flight packet is not rechecked against a new partition. Preserve that behavior or prospectively specify a different cut rule, with tests. “fault” is a panel role in `Search`, whereas `development_world` uses `sensor`/`host` regimes; a manifest must make the mapping explicit.
 
-## Smallest defensible implementation sequence
+## Historical implementation sequence
 
 1. Add a versioned domain-state codec plus restore constructor and explicit `advance_until` boundary. First prove round-trip identity and deterministic continuation with non-generative fixtures, including queued packets and uncertain credits. This is useful and bounded work, but closes only the simulator-codec gate.
 2. Add an immutable inference-request/completion journal and the registered fork/timing/cost rule. Exercise requests queued, running, completed-but-uncollected, late and failed at the snapshot. Real backend provenance and terminal drain must survive all branches. This is not a small serialization adapter.
@@ -56,7 +58,7 @@ Two design decisions precede an honest generative fork:
 
 ## Adjacent concrete accounting issue
 
-The audit found that `ModelMutation.__call__` appended its response record before parsed usage and cost allocation, so `evidence.DurableRecords.append` froze an incomplete snapshot; its transport catch-all also mislabeled arbitrary exceptions as infrastructure failures. After the base timed episodes completed, a narrow correction moved terminal append into `finally`, after available usage/accounting or error details, and preserved assertion/programming/infrastructure classification while propagating exceptions. Seven real durable-file regression tests plus four existing mutation tests passed. This resolves terminal-settlement ordering and classification; it does **not** supply a durable dispatch WAL, recover unknown in-flight model work, authorize retries, or provide full-search cost allocation. Those integration gates remain open. The mutation hash below records this post-audit correction; other rows retain the originally audited state.
+The audit found that `ModelMutation.__call__` appended its response record before parsed usage and cost allocation, so `evidence.DurableRecords.append` froze an incomplete snapshot; its transport catch-all also mislabeled arbitrary exceptions as infrastructure failures. After the base timed episodes completed, a narrow correction moved terminal append into `finally`, after available usage/accounting or error details, and preserved assertion/programming/infrastructure classification while propagating exceptions. Seven real durable-file regression tests plus four existing mutation tests passed. That correction resolved terminal-settlement ordering and classification; at that point it did **not** supply a durable dispatch WAL, recover unknown in-flight model work, authorize retries, or provide full-search cost allocation. Those integration gates remain open. The mutation hash below records this post-audit correction; other rows retain the originally audited state.
 
 Audited source SHA-256 values (commit above is the primary source reference):
 
@@ -71,3 +73,26 @@ Audited source SHA-256 values (commit above is the primary source reference):
 | world.py | `155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04` |
 | serving.py | `5fd1abbd04a2cc92ef8644ff4440ccc79a82f6e93036a676beb4087f77e7a6ab` |
 | evidence.py | `1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad` |
+
+## Subsequent implementation status, 2026-12-01
+
+Full versioned Engine snapshots, immutable completion journals, causal pending-request inheritance, registered probe interventions and `PanelEvaluator` now exist. The separately audited real v3 integration executed one identity mutation, four ordinary episodes and four30-second forks:393 runtime calls plus the mutation, with all ordinary/probe scores zero. It establishes the measured adapter path, not useful mutation, archive coverage or method efficacy. Its immutable source and exact accounting remain in `data/manifests/panel_integration_independent_audit.json`.
+
+`ModelMutation` now requires a fresh `journal_dir`, persists submitted/dispatch-intent/terminal events, exact HTTP bodies and unique attempt IDs, and settles usage/cost before freezing the terminal record. `audit_mutation_journal` preserves unresolved or missing-usage work as requiring inspection; it never silently retries or calls unknown work free. The earlier dispatch-WAL implementation gap is closed. Closed full-genomev2 and deltav3/v4 pilots failed their typed diversity gates; all outputs and charges are retained. The still-prospective target-emitterv5 adds disclosed typed target coverage and an ordinary-only model-facing feedback digest, with complete audit provenance retained outside the prompt.
+
+Commits f9998d1, a4dca4a,04bf976 and a2b8713 added the prospective v5 operator, explicit calibrated evaluator binding, policy-failed TRAIN feedback and sealed-only descriptor/Search orchestration. `scripts/run_descriptor_search.py` defaults to a blocked no-launch declaration. It requires source/model/runtime/bank/readiness receipts, successful independently audited mutation diversity, a disjoint ordered descriptor pilot and genuine empirical noncollapsed edges before Search. Checkpoints preserve RNG, feedback, selected parents, immutable proposal/WAL/evaluation seals and all observed physical cost. Unknown work blocks continuation; no automatic replay or invented edges are allowed. The GPU limit is an explicitly disclosed pre-candidate admission cap permitting one already-admitted candidate overrun, not a claimed hard allocation ceiling.
+
+Calibrated timing support is implemented but its fit remains globally unvalidated. A scoped measured timing screen and selected-method wall-clock plan are required before that lane can launch. Synthetic timing fixtures cannot become empirical edge evidence through relabelling. Actual descriptor/Search runs and the complete study remain unexecuted; the default template lists the unmet gates.
+
+The separate prospective storage adaptation selects `record_format='gzip_members_v1'` in panel configuration, records explicit per-stage `.jsonl.gz` paths, preserves exact restored log prefixes, and updates feedback/stage-auditor readers. An uncertain compressed write poisons the sink. Historical files are neither converted nor deleted. Actual four-world/four-fork synthetic prefix tests and CRC/truncation/telemetry tests pass; these do not establish new storage timing equivalence or actual model performance. See `docs/panel_compressed_streams.md`. The v5 pinned-tokenizer preflight was refreshed after reader changes and all six exact production request-body hashes remained unchanged.
+
+Source hashes observed for this handoff update (historical hashes above remain historical):
+
+| File under `src/gprme/` | SHA-256 |
+| --- | --- |
+| mutation.py | `07ea50a432240ac0ca96cb98cc950d9b80df181fab42d6a11c77d648999339e3` |
+| evaluation.py | `7d948918cf5f30d5fee8b971ae76e111a25c1880fb6f8d57650f25f7a8204637` |
+| orchestration.py | `29570537ddfedc59dc882d13b6100abc6c5d874c2540194405fec3d61a09e61b` |
+| record_io.py | `f5b734210680b12c2efcc2095334308d93e053e3b87eb72ebd6e3532619e9657` |
+| compressed_evidence.py | `18db1d537b93425fbb43de8dbb99adae507787385e15585e4ff1b9cb6f97a56a` |
+| telemetry.py | `678b36d33aeb6d6d7d503e84e7c8807b537491d67d4ea6d1d6c30dc73c0d0068` |

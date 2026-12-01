@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "ordinary_prefix_retention_tests_passed",
+  "actual_model_requests": 0,
+  "actual_http_requests": 0,
+  "test_count": 6,
+  "exit_code": 0,
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "test_panel_compression.PanelCompressionTests.test_ordinary_attachment_retains_initialize_startup_and_network_prefix",
+    "test_compressed_evidence",
+    "test_training_policy_outcome"
+  ],
+  "source_sha256": {
+    "src/gprme/evaluation.py": "7d948918cf5f30d5fee8b971ae76e111a25c1880fb6f8d57650f25f7a8204637",
+    "src/gprme/record_io.py": "f5b734210680b12c2efcc2095334308d93e053e3b87eb72ebd6e3532619e9657",
+    "src/gprme/compressed_evidence.py": "18db1d537b93425fbb43de8dbb99adae507787385e15585e4ff1b9cb6f97a56a",
+    "tests/test_panel_compression.py": "6a23b0295eda8a1065b333970b637bc7bef0c5f8f27b3945f12a2816bfdfba08",
+    "tests/test_compressed_evidence.py": "c123537e6c4c9da4f263bce45c1f6b3fcc73474809edb2718a7f30c993770be6"
+  },
+  "test_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/ordinary-prefix-retention-tests.log",
+    "sha256": "f20d691b1693d98d85eb0da2ac3abb6b01a3118a998adcb437b0923ba38e7413"
+  },
+  "scope": "Root-requested prospective correction after the78-test frozen storage validation. Real Engine initialization/startup/request/network prefixes survive ordinary sink attachment in both formats. No historical prefix reconstruction; the preceding78-test artifact remains bound to its earlier frozen source."
+}

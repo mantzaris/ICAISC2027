@@ -17,13 +17,23 @@ from .evidence import DurableRecords,encode
 
 class CompressedDurableRecords(DurableRecords):
     def __init__(self,path,records=()):
-        list.__init__(self);self.path=Path(path);self.stream=self.path.open('xb');self.lock=threading.Lock()
+        list.__init__(self);self.path=Path(path);self.stream=self.path.open('xb');self.lock=threading.Lock();self.poisoned=False
         for record in records:self.append(record)
     def append(self,record):
         snapshot=copy.deepcopy(record)
         frame=gzip.compress(encode(snapshot).encode('utf-8'),compresslevel=6,mtime=0)
         with self.lock:
-            self.stream.write(frame);self.stream.flush();os.fsync(self.stream.fileno());list.append(self,snapshot)
+            if self.poisoned:raise RuntimeError('compressed evidence sink is poisoned after an uncertain append')
+            try:self.stream.write(frame);self.stream.flush();os.fsync(self.stream.fileno())
+            except BaseException:
+                self.poisoned=True
+                raise
+            list.append(self,snapshot)
+    def close(self):
+        with self.lock:
+            if not self.stream.closed:
+                try:self.stream.flush();os.fsync(self.stream.fileno())
+                finally:self.stream.close()
 
 
 def recover_compressed(path):

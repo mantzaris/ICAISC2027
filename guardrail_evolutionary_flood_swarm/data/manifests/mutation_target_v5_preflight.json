@@ -122,19 +122,22 @@
   "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
   "source_sha256": {
     "src/gprme/mutation.py": "07ea50a432240ac0ca96cb98cc950d9b80df181fab42d6a11c77d648999339e3",
-    "src/gprme/mutation_policy.py": "1b53ec6aee5e89eb29067e9113cd2c65732512852127288994b961fe229bb1fd",
+    "src/gprme/mutation_policy.py": "8ec9d28bae32b7b79f82c24a37b24f59d5570ada8ec94e460acbb6c5b80c4c7c",
     "src/gprme/mutation_delta.py": "f79ff0ef09846097d40cc24e0b2fffa36169af05f931a7cbc4bb61af7a2fa332",
     "src/gprme/mutation_emitter.py": "c16f1a31207f407d8262e78dad8497e5e05ffa8410de16e8d997598f6fec0440",
+    "src/gprme/record_io.py": "f5b734210680b12c2efcc2095334308d93e053e3b87eb72ebd6e3532619e9657",
+    "src/gprme/compressed_evidence.py": "18db1d537b93425fbb43de8dbb99adae507787385e15585e4ff1b9cb6f97a56a",
+    "src/gprme/evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
     "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
     "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
     "configs/mutation_target_v5_development.json": "74c17c37d04dc702a689ff29d057fb950cb11e4dbd038dce933d69981cdf1003",
     "scripts/run_mutation_target.py": "dcae77432460d1ecfa8f6940ee406dbecc43974b612e6cb8a3e862a70aa2b5c7",
     "tests/test_mutation_emitter.py": "feb2e10eb98456793180f986d47fbcb5b773fe405ffc599de4c3885e98e3e0b8",
-    "analysis/preflight_mutation_target.py": "8a2977a5793613a0c09d6c7448ef233356ce502535b8a246214c106ee9ee53af"
+    "analysis/preflight_mutation_target.py": "fcfde607bcfcdad5a620745ae6de915a3c33e8dc26bc176478d3842880481122"
   },
   "synthetic_records": {
-    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation-target-v5-ordinary-digest-preflight-raw.json",
-    "sha256": "b409d98eff24cffadbd1b9b9aebb2322bc8dd85d107789dc519220cea2e5f481"
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mutation-target-v5-compressed-reader-preflight-raw.json",
+    "sha256": "0a495ee396adc77fa1208d7cf54c7ceb9ffbc5196fdf342f4a8128ecd2c45022"
   },
   "limitations": [
     "Synthetic CPU fixtures establish executable scope and format, not model diversity.",
