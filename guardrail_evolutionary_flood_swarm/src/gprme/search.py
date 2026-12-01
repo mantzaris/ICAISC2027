@@ -141,7 +141,7 @@ class Search:
     must reject invalid genomes by raising ValueError. All attempts count.
     Infrastructure errors propagate; they must be recorded/retried by JobStore.
     """
-    def __init__(self, method, fixed_panel, edges, seed, scalar_lambda=0.0, population_size=36):
+    def __init__(self, method, fixed_panel, edges, seed, scalar_lambda=0.0, population_size=36, mutation_revision="legacy_v1"):
         if method not in {"FULL", "ORDINARY_QD", "SCALAR_EVOLUTION"}:
             raise ValueError("unknown searched method")
         if set(fixed_panel) != {"healthy", "partition", "fault", "mixed"} or len(set(fixed_panel.values())) != 4:
@@ -152,6 +152,10 @@ class Search:
             if axis not in edges or len(edges[axis]) != 5:
                 raise ValueError("pilot-derived six-bin edges required for every descriptor")
             cell(0.0, edges[axis])
+        from .mutation_policy import LEGACY_REVISION, REVISION
+        if mutation_revision not in (LEGACY_REVISION, REVISION):
+            raise ValueError("unsupported mutation operator revision")
+        self.mutation_revision = mutation_revision
         self.method, self.panel = method, dict(fixed_panel)
         self.panel_hash = canonical_hash(self.panel)
         self.edges = {k: tuple(v) for k, v in edges.items()}
@@ -174,6 +178,9 @@ class Search:
         return sorted(unique.values(), key=lambda c: c.quality_key)[:n]
 
     def run(self, propose: Callable, compile_genome: Callable, evaluate: Callable, candidates=64, seed_genome=None):
+        declared_revision = getattr(propose, "operator_revision", self.mutation_revision)
+        if declared_revision != self.mutation_revision:
+            raise ValueError("Search and mutation adapter require the same explicit operator revision")
         if candidates < 0 or not isinstance(candidates, int):
             raise ValueError("nonnegative candidate budget required")
         if self.pending is not None:
@@ -201,11 +208,40 @@ class Search:
                      "metadata": deepcopy(proposal.get("metadata", {}))}
             try:
                 genome = compile_genome(proposal["raw"])
+                if self.mutation_revision != "legacy_v1":
+                    from .schema import compile_runtime_genome
+                    genome = compile_runtime_genome(genome)
                 digest = canonical_hash(genome)
             except (ValueError, TypeError) as error:
                 event.update(status="invalid_genome", error=str(error))
                 self.history.append(event)
                 continue
+            if self.mutation_revision != "legacy_v1":
+                from .mutation_policy import assess_edit, family_for, validate_feedback
+                from .schema import DEFAULT_GENOME
+                selected_parent = parent if parent is not None else DEFAULT_GENOME
+                metadata = proposal.get("metadata", {})
+                contract = metadata.get("mutation_contract", {})
+                try:
+                    if (metadata.get("operator_revision") != self.mutation_revision or
+                            contract.get("revision") != self.mutation_revision or
+                            contract.get("family") != family_for(index) or
+                            contract.get("parent_sha256") != canonical_hash(selected_parent)):
+                        raise ValueError("proposal mutation contract differs from selected parent/family/revision")
+                    feedback = metadata["training_feedback"]
+                    validate_feedback(feedback, canonical_hash(selected_parent), contract["runtime_contract_revision"])
+                    if canonical_hash(feedback) != contract.get("feedback_sha256"):
+                        raise ValueError("proposal feedback digest mismatch")
+                except (ValueError, KeyError) as error:
+                    event.update(status="invalid_mutation_contract", error=str(error))
+                    self.history.append(event)
+                    raise ValueError("metered proposal failed mutation contract") from error
+                disposition = assess_edit(selected_parent, genome, family_for(index))
+                event["proposal_disposition"] = disposition
+                if disposition["status"] != "eligible":
+                    event.update(status=disposition["status"], genome_hash=digest)
+                    self.history.append(event)
+                    continue
             try:
                 result = evaluate(deepcopy(genome), dict(self.panel))
                 metrics = result.descriptors(self.panel)
@@ -264,6 +300,7 @@ class Search:
         return {"schema": 1, "method": self.method, "panel": self.panel,
                 "panel_hash": self.panel_hash, "edges": self.edges,
                 "scalar_lambda": self.scalar_lambda, "population_size": self.population_size,
+                "mutation_revision": self.mutation_revision,
                 "rng_state": self.rng.getstate(), "history": deepcopy(self.history),
                 "total_gpu_seconds": self.total_gpu_seconds, "pending": deepcopy(self.pending),
                 "archive": [{"cell": list(key), "candidate": asdict(c)} for key, c in self.archive.items()],
@@ -274,7 +311,7 @@ class Search:
         if state.get("schema") != 1 or canonical_hash(state["panel"]) != state["panel_hash"]:
             raise ValueError("invalid checkpoint schema/panel")
         result = cls(state["method"], state["panel"], state["edges"], 0,
-                     state["scalar_lambda"], state["population_size"])
+                     state["scalar_lambda"], state["population_size"], state.get("mutation_revision", "legacy_v1"))
         def tuples(value):
             return tuple(tuples(v) for v in value) if isinstance(value, (list, tuple)) else value
         result.rng.setstate(tuples(state["rng_state"]))

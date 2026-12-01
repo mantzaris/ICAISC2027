@@ -11,7 +11,8 @@ import time
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical, generation_schema
+from .schema import DEFAULT_GENOME, GENOME_SCHEMA, canonical, generation_schema, compile_runtime_genome
+from .mutation_policy import (LEGACY_REVISION, REVISION, family_for, assess_edit, mutation_messages)
 from .search import canonical_hash
 from .evidence import DurableRecords, recover
 
@@ -26,11 +27,20 @@ class ModelMutation:
     revision attestation remains a freeze prerequisite outside this adapter.
     """
     def __init__(self, endpoint, model, model_revision, tokenizer, tokenizer_revision,
-                 cost_allocator, *, run_id, journal_dir, seed=0, installation_manifest_sha256=None):
+                 cost_allocator, *, run_id, journal_dir, seed=0, installation_manifest_sha256=None,
+                 operator_revision=LEGACY_REVISION, feedback_provider=None, runtime_contract_revision=None):
         if urlparse(endpoint).hostname not in ('localhost', '127.0.0.1', '::1'):
             raise ValueError('use a loopback local model endpoint')
         if not all((model, model_revision, tokenizer_revision, run_id)):
             raise ValueError('model/tokenizer revision and run identity required')
+        if operator_revision not in (LEGACY_REVISION, REVISION):
+            raise ValueError('unsupported mutation operator revision')
+        if operator_revision == REVISION and (feedback_provider is None or not runtime_contract_revision
+                or not callable(getattr(tokenizer, 'encode', None))
+                or feedback_provider.contract_revision != runtime_contract_revision):
+            raise ValueError('versioned mutation requires matching TRAIN feedback provider and exact tokenizer')
+        self.operator_revision = operator_revision
+        self.feedback_provider, self.runtime_contract_revision = feedback_provider, runtime_contract_revision
         self.endpoint, self.model = endpoint.rstrip('/'), model
         self.model_revision, self.tokenizer_revision = model_revision, tokenizer_revision
         self.tokenizer, self.cost_allocator = tokenizer, cost_allocator
@@ -44,6 +54,8 @@ class ModelMutation:
             self.lifecycle_records=DurableRecords(directory/'lifecycle.jsonl');self._owned_sinks.append(self.lifecycle_records)
             self.raw_records=DurableRecords(directory/'terminal.jsonl');self._owned_sinks.append(self.raw_records)
             metadata={'schema':1,'run_id':run_id,'model':model,'model_revision':model_revision,
+                'operator_revision':operator_revision,'runtime_contract_revision':runtime_contract_revision,
+                'mutation_policy_source_sha256':hashlib.sha256(Path(__file__).with_name('mutation_policy.py').read_bytes()).hexdigest(),
                 'tokenizer_revision':tokenizer_revision,'seed':seed,'endpoint':self.endpoint,
                 'installation_manifest_sha256':installation_manifest_sha256,
                 'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -66,11 +78,27 @@ class ModelMutation:
             {'role': 'system', 'content': 'Mutate this typed civilian sensing coordination protocol. Return one complete JSON genome. Preserve immutable tool permissions and physical-body/sensor counts. Only software-agent instructions can change. Use local evidence and delivered messages; never invent observations. At most four roles, eight triggers, three typed private-store selection clauses and four executable runtime plan steps. Trigger names and message priority classes must come from the schema. Memory limits change retrieval only, never physical evidence identities. Your output is a genome, not a runtime plan.'},
             {'role': 'user', 'content': canonical({'parent': parent, 'proposal_index': index})}
         ]
+        metadata = {'operator_revision': self.operator_revision}
+        if self.operator_revision == REVISION:
+            try:
+                parent = compile_runtime_genome(parent, token_count=lambda value: len(self.tokenizer.encode(value, add_special_tokens=False)))
+                feedback = self.feedback_provider.for_parent(parent)
+                messages = mutation_messages(parent, index, feedback, self.runtime_contract_revision)
+                metadata.update(mutation_contract={'revision': REVISION, 'family': family_for(index),
+                    'parent_sha256': canonical_hash(parent), 'feedback_sha256': canonical_hash(feedback),
+                    'runtime_contract_revision': self.runtime_contract_revision}, training_feedback=feedback)
+            except Exception as error:
+                record = {'request_id':request_id,'attempt_id':attempt_id,'kind':'mutation','server_request':False,
+                    'status':'local_feedback_failure','failure_type':type(error).__name__,'error':str(error),**metadata}
+                self.raw_records.append(record)
+                self.lifecycle_records.append({'event':'terminal','request_id':request_id,'attempt_id':attempt_id,
+                    'monotonic':time.monotonic(),'record':record,'record_sha256':canonical_hash(record)})
+                raise
         prompt = self.tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, enable_thinking=False)
         if len(prompt) > 3072:
             # Consumes a candidate proposal but not an unmade server request.
             record = {'request_id': request_id, 'attempt_id':attempt_id, 'kind': 'mutation', 'status': 'local_prompt_limit',
-                      'prompt_tokens': len(prompt), 'completion_tokens': 0, 'server_request': False}
+                      'prompt_tokens': len(prompt), 'completion_tokens': 0, 'server_request': False, **metadata}
             self.raw_records.append(record)
             self.lifecycle_records.append({'event':'terminal','request_id':request_id,'attempt_id':attempt_id,
                 'monotonic':time.monotonic(),'record':record,'record_sha256':canonical_hash(record)})
@@ -85,7 +113,7 @@ class ModelMutation:
                   'model_revision_requested': self.model_revision,
                   'tokenizer_revision_requested': self.tokenizer_revision,
                   'installation_manifest_sha256': self.installation_manifest_sha256,
-                  'revision_verified_by_adapter': False}
+                  'revision_verified_by_adapter': False, **metadata}
         body=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
         record['request_body']=body.decode()
         record['request_body_sha256']=hashlib.sha256(body).hexdigest()
@@ -97,7 +125,7 @@ class ModelMutation:
             self.lifecycle_records.append({'event':'dispatch_intent','request_id':request_id,'attempt_id':attempt_id,
                 'monotonic':time.monotonic(),'endpoint':self.endpoint,'request_body':body.decode(),
                 'request_body_sha256':record['request_body_sha256'],'model_revision':self.model_revision,
-                'tokenizer_revision':self.tokenizer_revision,'installation_manifest_sha256':self.installation_manifest_sha256})
+                'tokenizer_revision':self.tokenizer_revision,'installation_manifest_sha256':self.installation_manifest_sha256, **metadata})
             record['server_request']=True
             with urlopen(request, timeout=180) as response:
                 output = json.load(response)
@@ -119,6 +147,12 @@ class ModelMutation:
             invalid = choice['finish_reason'] != 'stop' or usage['prompt_tokens'] > 3072 or usage['completion_tokens'] > 1024
             if invalid:
                 raw = {'invalid_mutation': 'truncated or token-budget violation', 'request_id': request_id}
+            if self.operator_revision == REVISION:
+                try:
+                    child = compile_runtime_genome(raw, token_count=lambda value: len(self.tokenizer.encode(value, add_special_tokens=False)))
+                    record['proposal_disposition'] = assess_edit(parent, child, family_for(index))
+                except (ValueError, TypeError) as error:
+                    record['proposal_disposition'] = {'status':'invalid_genome','family':family_for(index),'error':str(error)}
             record['status'] = 'completed'
             return {'raw': raw, 'gpu_seconds': gpu_seconds, 'request_id': request_id, 'metadata': record}
         except Exception as error:
@@ -173,7 +207,8 @@ def audit_mutation_journal(directory):
     pending=sorted(set(dispatch)-set(settled))
     unknown=[]
     for aid,row in records.items():
-        if row.get('server_request') and 'response' not in row:unknown.append(aid)
+        if row.get('server_request') and ('response' not in row or
+                any(key not in row for key in ('prompt_tokens','completion_tokens'))):unknown.append(aid)
     return {'status':'requires_inspection' if pending or unknown or set(submitted)!=set(settled) else 'settled',
         'submitted_attempts':len(submitted),'http_dispatch_intents':len(dispatch),'terminal_records':len(records),
         'unsettled_dispatch_attempts':pending,'upstream_work_unknown_attempts':sorted(unknown),

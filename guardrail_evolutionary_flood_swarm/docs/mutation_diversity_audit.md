@@ -1,5 +1,7 @@
 # Mutation diversity audit and prospective revision proposal
 
+Implementation update: the original proposal below led to the explicit, not-yet-run operator in `docs/mutation_v2_contract.md` and `configs/mutation_diversity_v2_development.json`. The latter fixes the final pre-call gate and documents the fixed role vocabulary. Historical audit results below are unchanged.
+
 The closed 1,000-request mixed serving pilot contained 100 mutation calls. Independent reanalysis includes all 100, binds each parent to its exact submitted HTTP body, and compiles the raw response with the retained pilot compiler. All 100 compiled; 33 exactly copied the parent, 67 differed, and there were 19 distinct canonical genomes including the parent. None changed the typed fields: version, roles, triggers, memory or message priorities. Changes were confined to delegation (67 calls), plan instructions (45) and replication instructions (3). These counts overlap. One nonidentity variant occurred 42 times; the unchanged parent occurred 33 times.
 
 Canonical character Levenshtein distance is exact, not an embedding or semantic similarity estimate. It ranges from 0 to 448; the dominant nonidentity variant has distance 339 and primarily moves existing text between delegation and plan fields. The bit-vector distance implementation is checked against an independent dynamic-programming implementation on 81 small string pairs. Nineteen distinct JSON genomes establish textual variation only; no service benefit or meaningful behavioral diversity was evaluated by this mixed serving workload.

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "mutation_v2_cpu_preflight_passed",
+  "actual_model_requests": 0,
+  "actual_http_requests": 0,
+  "operator_revision": "training_feedback_edit_v2",
+  "cases": [
+    {
+      "case": "registered_parent",
+      "family": "typed",
+      "genome_tokens": 167,
+      "prompt_tokens": 1007,
+      "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
+      "messages_sha256": "47bd208c489c7542adb11484df57f5dac71dccf2f076fd0ee324942bf3f3c40b"
+    },
+    {
+      "case": "registered_parent",
+      "family": "text",
+      "genome_tokens": 167,
+      "prompt_tokens": 1005,
+      "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
+      "messages_sha256": "f65040e8460bda9e01b83b64c9f2d02ff4cd37c04d14b592d6392acdf1759516"
+    },
+    {
+      "case": "near_maximum_genome",
+      "family": "typed",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2595,
+      "feedback_sha256": "25cdc3adab91be169f75f598b4c57da36f15a7ea285de6799cce49a42378f740",
+      "messages_sha256": "3f369a580ca4d7fd4fbbce37e9ac74c63f639e48ebd54958be4d7b830e68c5e5"
+    },
+    {
+      "case": "near_maximum_genome",
+      "family": "text",
+      "genome_tokens": 1024,
+      "prompt_tokens": 2593,
+      "feedback_sha256": "25cdc3adab91be169f75f598b4c57da36f15a7ea285de6799cce49a42378f740",
+      "messages_sha256": "6aad40f0dd1d5f01fd92553b1e1e69be1cbaf631b71e3dea92d5f22fe2c21ef9"
+    }
+  ],
+  "grammar_registered_parent_accepted": true,
+  "feedback_sha256": "4e7c546e69e448c55cc433500ae5ca75f539ac3354de440b80103a97803996c4",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "source_sha256": {
+    "src/gprme/mutation.py": "75884794c56d7f4c27d635e86d493f36ef3d58402226eb25c1c22131942d28c1",
+    "src/gprme/mutation_policy.py": "45c1615c0a371dc89870a584596789c75fc89002c3bf118a136b721600cc23b9",
+    "src/gprme/search.py": "c49c21714a8a5c3292ff49481d0e43923e05aa4a16f540e3e61a6cfa902b42a3",
+    "src/gprme/schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+    "configs/mutation_diversity_v2_development.json": "09b86cb76fb017c6288cad5bc6086c04a58a11e0b4b73a729ff164219059fd24",
+    "analysis/preflight_mutation_v2.py": "4d1153c8e4b5f175a1f5d1dfa5dd42601b707881d31dc4ccff184b97b5f5a5c7"
+  },
+  "limitation": "Synthetic near-limit genome and bounded feedback probe; every actual dispatch independently checks exact3072-token prompt cap, without truncation. This is not model diversity or efficacy evidence."
+}
