@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "status": "closed_v4_qualification_independently_audited",
+  "confirmatory": false,
+  "actual_new_model_requests": 0,
+  "analysis_sha256": "828d9999c228333e0bbc2019e9a5497533d5194a91698c9341283367700ea3e7",
+  "service_auditor_sha256": "c53bb4247a7d6127c50f50e56b46724c2cb070db41b9cc5d67f5454655850200",
+  "configuration_sha256": "e395fcefd702d0e5464d464ebc8249f3e16c5c29962861ea76e24ee911228583",
+  "episodes": [
+    {
+      "seed": 100,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/private_plan_v4/qualification-seed100-attempt0",
+      "source_commit": "f384e38032253ce2efc16786ce8738c821c2254c",
+      "source_digest": "9a9a2187832b4a73aa381e98bf4f5cd498f7047f4a72fd99c026cb74d1afde9e",
+      "manifest_sha256": "689bbf8f3ee8e6286f47d4a342f0d5eb7b791b23ae5fd0b2a9e2f6578512de2c",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "metrics": {
+        "bodies": 8,
+        "charged_fraction": 0.4999999999999835,
+        "completion": 0.21428571428571427,
+        "completion_tokens": 8098,
+        "credits": {
+          "A": 8,
+          "F": 8,
+          "P": 0,
+          "Q": 0
+        },
+        "decision_requests": 92,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "live_development",
+        "execution_errors": [],
+        "gpu_energy_joules": 30302.35,
+        "gpu_energy_method": "nvml_counter_delta",
+        "gpu_seconds": 180.4033687419942,
+        "gpu_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "inference_energy_normalized": 12.743399999999996,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "inherited_decision_requests": 0,
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "FIXED_LLM",
+        "model_requests": 92,
+        "model_requests_scope": "physical calls owned by this backend; inherited dispatches excluded",
+        "p95_valid_latency_seconds": 46.5,
+        "physics_steps": 1800,
+        "plan_rejections": 35,
+        "policy_errors": [],
+        "prompt_tokens": 119336,
+        "radio_bytes": 147374,
+        "radio_kib_per_valid_task": 35.97998046875,
+        "raw_per_100": 25.0,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 0,
+        "role_switch_descriptor": 0.0,
+        "shared_projection_tokenization": {
+          "calls": 92,
+          "contract_id": "7ebb3b9348cc800a0e33a90d050abeaa060f3a72b26876d188624fefcddb27a0",
+          "cpu_wall_seconds": 0.3506625830268604,
+          "scope": "CPU tokenization wall time since engine creation/restore; not model/GPU work",
+          "tokens_counted": 119336
+        },
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 4,
+        "wall_seconds": 180.07303768699785,
+        "weighted_denominator": 28,
+        "weighted_numerator": 6,
+        "world_seed": 100
+      },
+      "independent_task_proofs": [
+        {
+          "task": {
+            "id": "t0",
+            "release": 20.0,
+            "deadline": 67.0,
+            "x": 13.0,
+            "y": 22.0,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15.0,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          "completion_time": 55.8,
+          "trusted_evidence": [
+            {
+              "id": "od39bf144ad6724c4",
+              "sensor": "s2",
+              "acquired": 54.2,
+              "age_at_delivery": 1.5999999999999943,
+              "distance_to_task": 0.20536146868982635,
+              "absolute_error": 0.0183996471982264
+            }
+          ]
+        },
+        {
+          "task": {
+            "id": "t4",
+            "release": 61.0,
+            "deadline": 143.0,
+            "x": 32.0,
+            "y": 22.0,
+            "sources": 1,
+            "weight": 1,
+            "max_age": 15.0,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          "completion_time": 105.5,
+          "trusted_evidence": [
+            {
+              "id": "o93a5fa6c0ae63be8",
+              "sensor": "s3",
+              "acquired": 104.2,
+              "age_at_delivery": 1.2999999999999972,
+              "distance_to_task": 0.009999999999992818,
+              "absolute_error": 0.03867301587158545
+            }
+          ]
+        },
+        {
+          "task": {
+            "id": "t8",
+            "release": 59.0,
+            "deadline": 111.0,
+            "x": 32.0,
+            "y": 22.0,
+            "sources": 1,
+            "weight": 1,
+            "max_age": 15.0,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          "completion_time": 105.5,
+          "trusted_evidence": [
+            {
+              "id": "o93a5fa6c0ae63be8",
+              "sensor": "s3",
+              "acquired": 104.2,
+              "age_at_delivery": 1.2999999999999972,
+              "distance_to_task": 0.009999999999992818,
+              "absolute_error": 0.03867301587158545
+            }
+          ]
+        },
+        {
+          "task": {
+            "id": "t10",
+            "release": 85.0,
+            "deadline": 162.0,
+            "x": 32.0,
+            "y": 22.0,
+            "sources": 1,
+            "weight": 1,
+            "max_age": 15.0,
+            "gateway": "g1",
+            "modality": "level"
+          },
+          "completion_time": 105.5,
+          "trusted_evidence": [
+            {
+              "id": "o93a5fa6c0ae63be8",
+              "sensor": "s3",
+              "acquired": 104.2,
+              "age_at_delivery": 1.2999999999999972,
+              "distance_to_task": 0.009999999999992818,
+              "absolute_error": 0.03867301587158545
+            }
+          ]
+        }
+      ],
+      "service_reconstruction": {
+        "trusted_acquisitions": 10,
+        "joined_evidence_transmissions": 39,
+        "delivered_evidence_messages": 38
+      },
+      "independent_raw_contract_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 13
+      },
+      "independent_nonreflection_contract_rejections": {},
+      "wire_errors": {},
+      "validity_choices": {
+        "short": 64,
+        "medium": 28
+      },
+      "admitted_invalid_contracts": 0,
+      "admitted_plans": 79,
+      "generated_operations": {
+        "move": 51,
+        "sample": 51,
+        "transmit": 101
+      },
+      "descriptive_plan_patterns": {
+        "taskless_parsed_outputs": 46,
+        "taskless_wait_only_outputs": 0,
+        "taskless_sample_outputs": 18,
+        "moves_to_submitted_position_within_0.1m": 9,
+        "samples_in_plans": 51,
+        "sample_planned_outside_all_known_task_radii": 18,
+        "transmit_before_later_move": 16,
+        "post_sample_transmit_omits_handle": 0
+      },
+      "primitive_execution_counts": {
+        "move": 11,
+        "sample": 10,
+        "transmit": 39
+      },
+      "rejection_reasons": {
+        "recipient not currently reachable": 14,
+        "physical sensor period shared by descendants": 1,
+        "reflection summary exceeds64 allowed ASCII characters": 13,
+        "plan expired during execution": 7
+      },
+      "reflections_accepted": 6,
+      "contexts_containing_prior_private_reflection": 26,
+      "maximum_prompt_tokens": 1909,
+      "projection_removed_records": 0,
+      "requests_per_host": {
+        "h0": 12,
+        "h1": 12,
+        "h2": 12,
+        "h3": 12,
+        "h4": 8,
+        "h5": 12,
+        "h6": 12,
+        "h7": 12
+      },
+      "hosts_at_12_request_budget": [
+        "h0",
+        "h1",
+        "h2",
+        "h3",
+        "h5",
+        "h6",
+        "h7"
+      ],
+      "physical_net_displacement_1s_to180s_m": {
+        "h0": 4.1237121462599555,
+        "h1": 4.588075218109424,
+        "h2": 13.147114494199093,
+        "h3": 5.091946742279001,
+        "h4": 3.4794324920286233,
+        "h5": 4.450563466398956,
+        "h6": 0.0,
+        "h7": 4.4621359549995825
+      },
+      "one_hz_chord_path_sum_m": {
+        "h0": 4.124766523192227,
+        "h1": 4.588075218109424,
+        "h2": 23.03395755148485,
+        "h3": 12.30651800608234,
+        "h4": 3.4794324920286233,
+        "h5": 14.258327143505124,
+        "h6": 0.0,
+        "h7": 4.462135954999583
+      },
+      "queue_inclusive_latency_seconds": {
+        "min": 2.1814869810041273,
+        "median": 8.802657135998743,
+        "p95_type7": 14.875305675847267,
+        "max": 16.658583159005502
+      },
+      "telemetry_window": [
+        39122.465439443,
+        39302.868808185
+      ],
+      "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf"
+    },
+    {
+      "seed": 2001,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/private_plan_v4/qualification-seed2001-attempt0",
+      "source_commit": "0b15a9c868683bf6a7b9e0b3befad37d63be0084",
+      "source_digest": "9a9a2187832b4a73aa381e98bf4f5cd498f7047f4a72fd99c026cb74d1afde9e",
+      "manifest_sha256": "00ebb30dd1a5b502e833b2147162b79b7ddd742ed7cf38c73732e163f5f40c1c",
+      "genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "metrics": {
+        "bodies": 8,
+        "charged_fraction": 0.4999999999999835,
+        "completion": 0.10714285714285714,
+        "completion_tokens": 7457,
+        "credits": {
+          "A": 8,
+          "F": 8,
+          "P": 0,
+          "Q": 0
+        },
+        "decision_requests": 88,
+        "energy_calibrated": false,
+        "engine": "cpu_reference_v1",
+        "evidence_class": "live_development",
+        "execution_errors": [],
+        "gpu_energy_joules": 27319.275,
+        "gpu_energy_method": "nvml_counter_delta",
+        "gpu_seconds": 180.29776042400044,
+        "gpu_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "inference_energy_normalized": 12.369699999999998,
+        "inference_energy_per_token": 0.0001,
+        "infrastructure_errors": [],
+        "inherited_decision_requests": 0,
+        "issued_tasks": 16,
+        "late_plans": 0,
+        "latency_calibrated": false,
+        "method": "FIXED_LLM",
+        "model_requests": 88,
+        "model_requests_scope": "physical calls owned by this backend; inherited dispatches excluded",
+        "p95_valid_latency_seconds": 18.7,
+        "physics_steps": 1800,
+        "plan_rejections": 28,
+        "policy_errors": [],
+        "prompt_tokens": 116240,
+        "radio_bytes": 164466,
+        "radio_kib_per_valid_task": 160.611328125,
+        "raw_per_100": 6.25,
+        "rental_usd": null,
+        "requests_pending_at_horizon": 0,
+        "role_switch_descriptor": 0.0,
+        "shared_projection_tokenization": {
+          "calls": 88,
+          "contract_id": "7ebb3b9348cc800a0e33a90d050abeaa060f3a72b26876d188624fefcddb27a0",
+          "cpu_wall_seconds": 0.3458344079554081,
+          "scope": "CPU tokenization wall time since engine creation/restore; not model/GPU work",
+          "tokens_counted": 116240
+        },
+        "status": "completed",
+        "structural_violations": 0,
+        "unannounced_tasks": 0,
+        "unfinished_requests": 0,
+        "valid_tasks": 1,
+        "wall_seconds": 180.01443021500017,
+        "weighted_denominator": 28,
+        "weighted_numerator": 3,
+        "world_seed": 2001
+      },
+      "independent_task_proofs": [
+        {
+          "task": {
+            "id": "t6",
+            "release": 3.0,
+            "deadline": 75.0,
+            "x": 8.0,
+            "y": 18.0,
+            "sources": 1,
+            "weight": 3,
+            "max_age": 15.0,
+            "gateway": "g0",
+            "modality": "level"
+          },
+          "completion_time": 21.7,
+          "trusted_evidence": [
+            {
+              "id": "o193e7d05e0b9f39b",
+              "sensor": "s0",
+              "acquired": 12.1,
+              "age_at_delivery": 9.6,
+              "distance_to_task": 0.19809927531123084,
+              "absolute_error": 0.009034248903611874
+            }
+          ]
+        }
+      ],
+      "service_reconstruction": {
+        "trusted_acquisitions": 5,
+        "joined_evidence_transmissions": 30,
+        "delivered_evidence_messages": 28
+      },
+      "independent_raw_contract_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 10
+      },
+      "independent_nonreflection_contract_rejections": {},
+      "wire_errors": {},
+      "validity_choices": {
+        "short": 48,
+        "medium": 40
+      },
+      "admitted_invalid_contracts": 0,
+      "admitted_plans": 78,
+      "generated_operations": {
+        "move": 50,
+        "sample": 50,
+        "transmit": 93
+      },
+      "descriptive_plan_patterns": {
+        "taskless_parsed_outputs": 21,
+        "taskless_wait_only_outputs": 0,
+        "taskless_sample_outputs": 10,
+        "moves_to_submitted_position_within_0.1m": 3,
+        "samples_in_plans": 50,
+        "sample_planned_outside_all_known_task_radii": 10,
+        "transmit_before_later_move": 8,
+        "post_sample_transmit_omits_handle": 0
+      },
+      "primitive_execution_counts": {
+        "move": 6,
+        "sample": 5,
+        "transmit": 30
+      },
+      "rejection_reasons": {
+        "recipient not currently reachable": 13,
+        "physical sensor period shared by descendants": 1,
+        "reflection summary exceeds64 allowed ASCII characters": 10,
+        "plan expired during execution": 4
+      },
+      "reflections_accepted": 8,
+      "contexts_containing_prior_private_reflection": 32,
+      "maximum_prompt_tokens": 1774,
+      "projection_removed_records": 0,
+      "requests_per_host": {
+        "h0": 12,
+        "h1": 12,
+        "h2": 10,
+        "h3": 12,
+        "h4": 9,
+        "h5": 9,
+        "h6": 12,
+        "h7": 12
+      },
+      "hosts_at_12_request_budget": [
+        "h0",
+        "h1",
+        "h3",
+        "h6",
+        "h7"
+      ],
+      "physical_net_displacement_1s_to180s_m": {
+        "h0": 4.113105625617661,
+        "h1": 4.588075218109424,
+        "h2": 12.518264836910273,
+        "h3": 5.089210174484761,
+        "h4": 3.4703044573860913,
+        "h5": 3.9919288614350616,
+        "h6": 0.0,
+        "h7": 3.426389657643723
+      },
+      "one_hz_chord_path_sum_m": {
+        "h0": 4.113105625617661,
+        "h1": 4.588075218109424,
+        "h2": 12.518264836910275,
+        "h3": 5.980009999989983,
+        "h4": 3.4703044573860913,
+        "h5": 4.0232974201014,
+        "h6": 0.0,
+        "h7": 13.262135954999518
+      },
+      "queue_inclusive_latency_seconds": {
+        "min": 2.426726976998907,
+        "median": 10.501418414998625,
+        "p95_type7": 13.836794156301403,
+        "max": 14.09083980700234
+      },
+      "telemetry_window": [
+        39568.206121727,
+        39748.503882151
+      ],
+      "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf"
+    }
+  ],
+  "engineering_gate_passed": true,
+  "service_feasibility_passed": true,
+  "limitations": [
+    "Two fixed development seeds, no efficacy or superiority inference.",
+    "Task reconstruction uses exact trusted-observation/queue/delivery records; continuous contact physics and packet fate are not independently rerun.",
+    "Descriptive generated plan geometry uses requested targets, not executed measurements.",
+    "GPU seconds are allocated wall intervals, not per-kernel active time.",
+    "Shared drive-stop v2 correction was applied before this batch; v3/v4 outcome differences are not isolated prompt-treatment estimates."
+  ],
+  "historical_batch_closed": true
+}
