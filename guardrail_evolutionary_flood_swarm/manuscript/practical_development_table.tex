@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{Measured local development attempts, including failed behavior. E$N$-$i$ denotes a full $N$-body episode revision; M denotes a mixed-request workload. Source gives ten characters of the runtime-source manifest hash (full hashes retained). Admit. counts admitted plans; tasks are valid/issued. Mixed actor admissions and tasks are n/a. Request p95 includes client waiting, not valid-report delay. Allocation and board energy cover measured intervals only.}\label{tab:results}
+\small
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r c r r@{\hspace{10pt}}r@{}}
+\toprule
+Run & Source & Calls & Admit. & Tasks & \shortstack{Req. p95\\(s)} & \shortstack{Alloc.\\(s)} & kJ \\
+\midrule
+E8-0 & \texttt{b3799e8494} & 96 & 0 & 0/16 & 9.22 & 180.1 & 19.30 \\
+E8-1 & \texttt{46eb5fd985} & 42 & 6 & 0/16 & 49.49 & 225.7 & 18.45 \\
+E8-2 & \texttt{ecd38bb68c} & 91 & 20 & 0/16 & 20.45 & 196.2 & 37.03 \\
+E8-3 & \texttt{7fdbddaee0} & 96 & 22 & 0/16 & 15.65 & 180.3 & 34.27 \\
+E8-4 & \texttt{ccbf32867d} & 96 & 38 & 0/16 & 16.33 & 180.2 & 34.28 \\
+E16-0 & \texttt{7fdbddaee0} & 126 & 17 & 0/16 & 28.33 & 204.4 & 40.25 \\
+E24-0 & \texttt{7fdbddaee0} & 140 & 15 & 0/16 & 38.48 & 213.9 & 42.28 \\
+M10-0 & \texttt{86c552942a} & 10 & n/a & n/a & 5.65 & 19.9 & 3.32 \\
+M1000-0 & \texttt{86c552942a} & 1000 & n/a & n/a & 6.84 & 1963.7 & 386.88 \\
+\bottomrule
+\end{tabular*}
+\end{table}

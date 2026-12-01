@@ -1,0 +1,179 @@
+{
+  "status": "incomplete_research_manuscript",
+  "date_local": "2026-12-01",
+  "timezone": "America/New_York",
+  "protocol_status": "draft_not_frozen",
+  "confirmatory_results_accessed": false,
+  "required_default": {
+    "main_figures": 4,
+    "main_tables": 2
+  },
+  "figures": [
+    {
+      "planned_id": "Figure 1",
+      "type": "conceptual_method",
+      "status": "present_and_visually_reviewed_conceptual",
+      "file": "figures/fig01_method.pdf",
+      "claim_scope": "Conceptual architecture and intended search; empty archive is schematic, not measured recovery."
+    },
+    {
+      "planned_id": "Figure 2",
+      "type": "development_theory_verification",
+      "status": "present_and_visually_reviewed_development_only",
+      "file": "figures/fig_dev_theory.pdf",
+      "claim_scope": "Bounded correctness and independent temporal oracle checks only; no method superiority.",
+      "provenance": "figures/fig_dev_theory_provenance.json"
+    },
+    {
+      "planned_id": "Figure 3",
+      "type": "development_serving_measurements",
+      "status": "present_and_visually_reviewed_development_only",
+      "file": "figures/fig_dev_serving.pdf",
+      "claim_scope": "Local mixed-request timing, token counts, memory and board power; no full-study forecast without row-specific workload evidence.",
+      "provenance": "figures/fig_dev_serving_provenance.json"
+    },
+    {
+      "planned_id": "Figure 4",
+      "type": "development_generated_execution_diagnostics",
+      "status": "present_and_visually_reviewed_development_only",
+      "file": "figures/fig_dev_execution.pdf",
+      "claim_scope": "Versioned same-world interface changes and fleet-size diagnostics, including failures; not independent method replicates.",
+      "provenance": "figures/fig_dev_execution_provenance.json"
+    }
+  ],
+  "tables": [
+    {
+      "planned_id": "Table 1",
+      "status": "present_design_only",
+      "scope": "Six planned methods and intended matched resources; does not imply completed training/search."
+    },
+    {
+      "planned_id": "Table 2",
+      "status": "present_measured_development_only",
+      "required_fields": [
+        "run/version",
+        "actual model requests",
+        "admitted plans where actor admission exists",
+        "valid/issued tasks where tasks are scored",
+        "request p95 latency seconds",
+        "observed allocation seconds",
+        "selected-board energy kJ"
+      ],
+      "not_applicable": "Mixed schema-only request exercise has no actor plan admission or task score; these cells are n/a, not zero.",
+      "missing_confirmatory_table": "Registered method-comparative service, conditional valid-report latency, unrecovered-run fraction and structural-violation denominators remain unmeasured.",
+      "source": "data/manifests/local_pilot_analysis.json",
+      "generated_source": "manuscript/practical_development_table.tex"
+    }
+  ],
+  "hypotheses": {
+    "H1": {
+      "status": "unevaluated",
+      "margin": 0.05
+    },
+    "H2": {
+      "status": "unevaluated",
+      "margin": 0.02
+    },
+    "H3": {
+      "status": "unevaluated",
+      "margin": 0.03
+    },
+    "G1": {
+      "status": "unevaluated",
+      "margin": -0.02
+    },
+    "G2": {
+      "status": "unevaluated",
+      "margin": 0
+    }
+  },
+  "development_evidence": [
+    {
+      "source": "data/manifests/theory_checks.json",
+      "scope": "Finite centralized authorization abstraction and 12 tiny temporal graphs; no service claim."
+    },
+    {
+      "source": "data/manifests/temporal_layout_checks.json",
+      "scope": "Additional prescribed-trajectory oracle checks; no controller rollout or C/U contrast."
+    },
+    {
+      "source": "data/manifests/local_episode_preliminary_audit.json",
+      "scope": "Initial same-world development interface revisions; not independent replicates or comparative methods."
+    },
+    {
+      "source": "data/manifests/local_mixed_pilot_audit.json",
+      "scope": "Completed 800/100/100 mixed serving workload; 38 reflection validator failures including one truncation; no actor service evaluation or full-study forecast."
+    },
+    {
+      "source": "data/manifests/local_pilot_analysis.json",
+      "scope": "Nine disjoint measured intervals, 1697 requests, all seven generative episodes zero valid tasks. Changing revisions and worlds are not independent method replicates."
+    },
+    {
+      "source": "data/manifests/final_prompt_diagnostic_audit.json",
+      "scope": "Single predeclared prompt-only development case. Fewer late plans, no improvement in unknown-task-reference rate, zero task service before/after; not a causal ablation."
+    },
+    {
+      "source": "data/manifests/classical_feasibility_audit.json",
+      "scope": "Untuned conventional controller achieves 14/16, 14/16, 15/16 on the development worlds. Different actual inference/request accounting; not a fair tuned method comparison."
+    },
+    {
+      "source": "data/manifests/server_counter_reconciliation.json",
+      "scope": "Independent retained server counters reconcile all local requests and tokens; does not add task outcomes."
+    }
+  ],
+  "conference_requirements_source": "docs/conference_requirements.md",
+  "missing_confirmatory_figure_set": [
+    {
+      "planned_id": "Figure 2",
+      "type": "service_comparison",
+      "status": "missing",
+      "required_evidence": [
+        "frozen comparator selection",
+        "paired confirmatory H1/H2/H3/G1 estimates and uncertainty",
+        "registered operating conditions",
+        "independent external events"
+      ],
+      "available_development_evidence_is_substitute": false
+    },
+    {
+      "planned_id": "Figure 3",
+      "type": "mechanisms_and_recovery",
+      "status": "missing",
+      "required_evidence": [
+        "frozen representative/failure selection",
+        "actual matched recovery trajectories and event IDs",
+        "mechanism intervention runs",
+        "registered common-mobility C/U comparison"
+      ],
+      "development_bound_fixture_source": "data/manifests/temporal_layout_checks.json",
+      "available_development_evidence_is_substitute": false
+    },
+    {
+      "planned_id": "Figure 4",
+      "type": "cost_scaling_fidelity",
+      "status": "missing",
+      "required_evidence": [
+        "method-comparative runtime and search cost",
+        "matched 8/16/24-body suites and budgets",
+        "process and independent VMAS/Gazebo transfer"
+      ],
+      "available_development_evidence_is_substitute": false
+    }
+  ],
+  "completed_build_gates": [
+    "Complete independent audit of final retained pilot/episode attempts; keep failed revisions in cost accounting.",
+    "Refresh temporal evidence after schema drift or bind historical checked source explicitly.",
+    "Update generated live evidence text from final audited inputs and any development diagnostic figure.",
+    "Rebuild manuscript, render and inspect every page, check fonts/references/layout, refresh build_audit hashes.",
+    "Keep missing confirmatory evidence and incomplete study status explicit; no submission."
+  ],
+  "final_build_status": "reviewed_14_page_development_draft_with_four_figures_two_tables",
+  "build_audit": "manuscript/build_audit.json",
+  "remaining_submission_gates": [
+    "Complete research feasibility and missing implementation semantics/costs",
+    "Freeze protocol, comparator selection, and analysis before confirmatory access",
+    "Run registered comparisons, interventions, and independent-engine fidelity",
+    "Populate missing confirmatory figures and method-comparative table",
+    "Shorten toward preferred approximately 12 pages; final authors/anonymity/portal check; no submission authorized"
+  ]
+}

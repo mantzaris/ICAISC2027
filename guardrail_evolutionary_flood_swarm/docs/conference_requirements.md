@@ -1,0 +1,11 @@
+# ICAISC 2027 author requirements verified December 1, 2026
+
+Checked in America/New_York. Intended event: the 26th International Conference on Artificial Intelligence and Soft Computing, Zakopane, June 20-24, 2027.
+
+The official conference page still gives **December 22, 2026** for paper submission, notification from February 28, 2027, and March 25, 2027 for camera-ready files. It does not state a deadline timezone or cutoff hour. Initial submissions are full papers, preferably approximately twelve pages; this is not a verified hard maximum. Review is double-blind: submit an anonymized PDF and non-anonymized source files, removing identifying acknowledgements, websites, and self-reference wording. Accepted camera-ready papers must use LaTeX. The final archive includes sources, figures, required templates/fonts, PDF, and signed consent; an author must present the accepted paper. [Official conference instructions](https://icaisc.eu/)
+
+Springer's linked proceedings instructions ask for template fonts, editable equations/tables, vector diagrams, legible figures, and alternative text for non-text content. Its authors page supplies the authoritative instructions and template. [Springer author instructions](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27852130/data/Instructions%20for%20Authors%20PDF), [Springer downloads](https://link.springer.com/series/558/information-for-authors-and-editors)
+
+The conference-linked Springer Nature Overleaf template identifies `llncs.cls` version 2.25, dated September 3, 2026, and uses `newtxtext` plus `newtxmath`. The project's unchanged class has that version; the manuscript now uses those font packages and supplies `\Description` text for its conceptual figure. This confirms the current published version, not byte-for-byte equivalence to a newly downloaded archive. [Springer Nature template](https://www.overleaf.com/latex/templates/springer-lecture-notes-in-computer-science/kzwwpvhwnvfj)
+
+The rebuilt manuscript remains an incomplete research draft. Author identities, non-anonymous sources, a final anonymity audit, measured result figures, and the submission package are pending. No portal login, upload, submission, payment, or consent signature was performed. The listed rules must be rechecked before the user submits.

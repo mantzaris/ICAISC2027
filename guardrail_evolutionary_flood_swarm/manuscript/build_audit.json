@@ -1,24 +1,232 @@
 {
-  "date_local": "2026-11-30",
+  "date_local": "2026-12-01",
   "timezone": "America/New_York",
-  "status": "historical_visual_review_pdf_stale_after_source_update",
-  "pages": 12,
-  "visual_review": "All 12 pages rendered at 90 dpi and inspected; no clipping or overlaps; fonts embedded; no overfull boxes or undefined references.",
-  "template_origin": "Verbatim copy of pre-existing repository sibling metacognitive_collection/paper/template/llncs.cls, version 2.25; original unchanged.",
+  "status": "current_pdf_rendered_reviewed_development_only",
+  "pages": 14,
+  "current_pdf_matches_current_source": true,
+  "visual_review": "All 14 pages individually inspected at 110 dpi. After table/caption corrections, changed pages were inspected again; all other final page images are byte-identical to their inspected versions. No clipping, overlaps, overfull or underfull boxes, or undefined references.",
+  "render_directory": "work/paper/review-current-2026-12-01",
+  "render_dpi": 110,
+  "page_sha256": {
+    "page-01.png": "e8bdd2ddf3105c6a769135de476304348786a2ead30191d47971b4a4250fa0b8",
+    "page-02.png": "7313ab8645ac5efb08fa5476def9580776c614137632f6a2e58f86be741bbea0",
+    "page-03.png": "0eb0746804a95174d11374f8f43962ba887261c120d839e2089362aea17ed6cf",
+    "page-04.png": "73164acf92bda8c35bbc33a84b0c290e97c71f228a428eadea2ab99156320f40",
+    "page-05.png": "29fd1f72a7da07e555730243922f390493a4de744e5907203328925dd982fe85",
+    "page-06.png": "5096ec132316d3cf833c047a66fe2c8b1d17946853115646defb534f1613058d",
+    "page-07.png": "6023d507a06dd8b2769f5b5fb8fd9d5ffc4acb5baa21a9fb2a98cae74595a865",
+    "page-08.png": "5817ee766882f4663cec673288cddc657edcb74b8670cddcaf42591d4606e99e",
+    "page-09.png": "bc18150e60951fe4e3df8846a361de8674234a78ea96a8a5ef708c5cab957986",
+    "page-10.png": "c4d6870ba9bd62581aa68d76ad9c54dac2fcb7432f1d8d486ab01229f9c75bdb",
+    "page-11.png": "3bbb3c601e76d71f5442ce66dbf6f9caf63c66511563e1383a7c4c056f4ef3aa",
+    "page-12.png": "bd3fa8c1497f2f6c271abae719169e0d9459fb6e6fee76d3f31c390107f14de0",
+    "page-13.png": "4f67fa24475921a47f598d4169ccbf66629aa3f21145026d94fcea3f862c17a6",
+    "page-14.png": "2c9b8a6cc7ddc2c269cd44eb871b7d1e6901b20845d030b53888f0c4557fe752"
+  },
+  "page_review_notes": {
+    "1": "Title, incomplete-draft banner, negative-result abstract and introduction clear; no overflow.",
+    "2": "Related-work boundaries, local information and native quality equation readable.",
+    "3": "Implementation limitations and full asynchronous algorithm fit without clipping.",
+    "4": "Conceptual figure labels readable at text width; caption and ownership text fit.",
+    "5": "Recovery equations and complete search algorithm remain legible.",
+    "6": "Conditional propositions, assumptions, native equations and proofs fit without clipping.",
+    "7": "Bounded evidence scope and exceptional braking/safety-projection limits explicit.",
+    "8": "All four actual verification panels and caption legible; no causal performance claim.",
+    "9": "Native methods table header spacing corrected; all margins and bootstrap rules readable.",
+    "10": "Historical scope, initial failed revisions and measured serving prose fit.",
+    "11": "Serving distributions, tokens, memory/power panels and caveats legible; native labels preserved.",
+    "12": "Native measured table has separated columns, source hashes, admissions, n/a mixed rows, and all failed runs; prompt diagnostic/classical caveats explicit.",
+    "13": "Execution panels preserve zero task outcomes and sampled motion; caption spacing corrected; limitations clear.",
+    "14": "Remaining submission requirements, verified deadline and all eleven references readable."
+  },
+  "review_lineage": {
+    "initial_complete_review": "work/paper/review-final14-2026-12-01",
+    "second_review": "work/paper/review-final-verified-2026-12-01",
+    "second_changed_pages": [
+      9,
+      12,
+      13
+    ],
+    "final_changed_pages": [
+      12
+    ],
+    "unchanged_pages_verified_by": "SHA256 of complete 110 dpi rendered PNG bytes"
+  },
+  "fonts": {
+    "all_embedded": true,
+    "all_subset": true,
+    "all_unicode_mapped": true,
+    "font_records": 23,
+    "report": "work/paper/review-current-2026-12-01/fonts.txt"
+  },
+  "latex_warnings": [
+    "amsmath: Unable to redefine math accent \\vec; unused by this manuscript"
+  ],
+  "artifact_counts": {
+    "figures": 4,
+    "tables": 2,
+    "equations": 5,
+    "algorithms": 2,
+    "conditional_propositions": 2
+  },
+  "native_figure_width_inches": 4.803,
+  "development_figure_minimum_font_points": 8,
+  "native_table_rows": {
+    "planned_methods": 6,
+    "measured_development_intervals": 9
+  },
+  "author_requirements": "docs/conference_requirements.md",
+  "format_updates": [
+    "Unchanged LNCS class version 2.25 with current Springer Nature newtxtext/newtxmath fonts",
+    "Four vector multi-panel figures with alternative text",
+    "Native equations, algorithms and two native tables",
+    "Condensed 16-page integration to 14 pages without reducing figure labels"
+  ],
+  "preferred_length_status": "14 pages exceeds preferred approximately 12 pages; no official hard cap established. Further length editing remains a submission gate.",
   "sha256": {
-    "manuscript/main.tex": "9205c890971a52b114b2500a9490b626215aca0bff264dd6ecab4727cae3af4d",
+    "analysis/plot_development_results.py": "ca1e07a6d545d0b6cf8877df7875211c97d61a11d265130a9e2b6bf7d95caa03",
+    "analysis/plot_development_theory.py": "c22456d55c8e55eb76871c2e568bed07dae53aaea9c8146ddfa6f3c9cdd7766b",
+    "analysis/write_paper_evidence.py": "2d391d811e9151ed908ff8162f8fd598005c1f2ce0c690a8fd7b14e1c5cbcc2c",
+    "data/manifests/classical_feasibility.json": "8a33d13b81ebb7ede97247047d8df7b95172c33ab22e17339eecce3acd6ffd55",
+    "data/manifests/classical_feasibility_audit.json": "3141a4b28f1b5073c8dc93f99bc0255471ba3c7437cde00d06ca17374181d999",
+    "data/manifests/development_figure_visual_audit.json": "932b7f34b49e3ad12bc5c0e80afe8ef077db437b74a60c4c933bb2d30748f734",
+    "data/manifests/fig_dev_theory_panels.json": "eb3afe7352f9f0958ef5eae6af78e2b6c4aee96253ec473c70985ba8077fc218",
+    "data/manifests/final_prompt_diagnostic_audit.json": "b1f66402fb7b3d4613541cbc26b80e0a8731ff4f67d4d8827bcce4f95a421140",
+    "data/manifests/local_episode_preliminary_audit.json": "861f4073cac2f553233aa8694226704cb49d9a027c631e421a5d4bd1a9d267f2",
+    "data/manifests/local_mixed_pilot_audit.json": "f0c57f5b6d65b05e353719c78f02b1363eb60bd519b5170efcd7dac44ccdd28f",
+    "data/manifests/local_pilot_analysis.json": "1eb347358165fa50f5bb33bf5dda299d4f11ee5ee897fef01f5267ebcbd95451",
+    "data/manifests/local_pilot_analysis_episodes.csv": "1c586f4213903497205e87891dc1a58ba80ab49660eeb93186bcf3fc41175ee5",
+    "data/manifests/local_pilot_analysis_requests.csv": "6f53094785a654df76ab9e1019e890ed6aa39617a363cb14e6c4ada2a4cdf368",
+    "data/manifests/local_pilot_analysis_table.csv": "a035e1d2362740a7c48737a42572db352cf0e4808688b3ef288e1f5a866b6226",
+    "data/manifests/local_pilot_analysis_telemetry.csv": "b00afee04eeb21162e274ff015ecb9a4ceaf01dc3e7073c787a73265f2fa0e32",
+    "data/manifests/reference_evidence_reaudit.json": "4af3fd8c9d3003d4b5bd8afad8c8748099f0740d6f763c09a518f2f08324db48",
+    "data/manifests/server_counter_reconciliation.json": "4e82f44cb95c1ed0e823a671835313270b92d264f13c6ae3e88665e3600d226b",
+    "data/manifests/temporal_layout_checks.json": "885835ec5a7918297c66c8fa5a406673462888da17bf02ca5b0f3a6d2c9969dd",
+    "data/manifests/theory_checks.json": "443f99f0dde02ebad9ea7bd45e0de5786bf1afea5a40be0189d29a9cd54457bc",
+    "docs/conference_requirements.md": "9f9aa8d0d286d57835b15205b0b2dc4d35fff502e878ba6a6bb218d655c73ebc",
+    "figures/fig01_method.pdf": "d0bf38b4ea2c72a9c38922a9f970030c4ae901a830787a28edff3333c670e5b7",
+    "figures/fig01_method.png": "54d02269cf40f4e7e4618d2d62225a972c528c1a35369b17c51252dbd5cb8e14",
+    "figures/fig01_method.svg": "def3f828d9faed5049cf9effb56b84afc4edb0b184ce22f96a81aa44ac9c9a86",
+    "figures/fig01_provenance.json": "05a155d62c94df76450b6ce56e1296d6e6b46315a907db1b58e530f5264a5559",
+    "figures/fig_dev_execution.pdf": "5a12ca313f581a4933d6513a5d1efc04d307f0a9f25ecb1714bbf2b58fbfb814",
+    "figures/fig_dev_execution.png": "016b22849e5e4b295e168963ec09d626b4a22398aac811ab89bc96293a3a8190",
+    "figures/fig_dev_execution.svg": "01f673eba599dce074ae2b35810b9eb3a51f8814cf49f55a3c481618f82f3e46",
+    "figures/fig_dev_execution_provenance.json": "b97176d552cd213339b046cabea027921ab2f0c322f21371254a62b7dbf291ca",
+    "figures/fig_dev_serving.pdf": "ce0f9ad4251542c5ebed80ab03f23d24ecaf46437dcba534e50b17e72ea04ddc",
+    "figures/fig_dev_serving.png": "e9a7dc7017bd27334a458a2ffbbf5aade40af5bf5655cf0aa70a6e15f10595a7",
+    "figures/fig_dev_serving.svg": "16d5abaeddb5e92d4f8e2144b1fdb8d9ba9388bf5de13d7aede3eefb31288fe8",
+    "figures/fig_dev_serving_provenance.json": "32f94d9e4329481cccf02f1fca6bf9b9a23418d5a6200a6f2ffc386579adfeba",
+    "figures/fig_dev_theory.pdf": "30bfa180e34083f672cc702d682524a945b902c2604dceacade233a10f850291",
+    "figures/fig_dev_theory.png": "e830ce99ec0e3f933e8f8df8543f7cada56498851db4599a36df69162bf3cbb3",
+    "figures/fig_dev_theory.svg": "2e447b2c9097421a670c1d69ae545205eda9c9396860e6fc2f19a809c2157617",
+    "figures/fig_dev_theory_provenance.json": "6014096eea8627bda0812c605031f3430040b349b6ac0d8574bf144b094e52cb",
+    "manuscript/build.sh": "1aa6398aae107bc2ebb759d409ab9b41e652ba619d0ae8afed8f4d63d47f364e",
+    "manuscript/claim_evidence_map.json": "5e29a51a11758346bb491976d5231b092dc5677603bed2cb3a7807633f1d9ff0",
+    "manuscript/classical_feasibility_checks.tex": "e3d19c0a00cd7c04a3a777454b05c5c8af9d4230292ba3d9a9989ac1266e54bf",
+    "manuscript/development_checks.tex": "5fed3e3c39febda5de68fa6bf90ceb53b570a59eb2cedfb95f03377a6f34a790",
+    "manuscript/development_evidence_provenance.json": "69ffead46edebe33b849b2255612629b0d8c71475fa5b93f5f7d8d15dc9f7eb6",
+    "manuscript/draft.pdf": "449de6e4ab4662d88a7974ada8fb87297cc363d459a3a8f8a189a548869155ec",
+    "manuscript/evidence_provenance.json": "98663b3e08cd2b7afec3bfb9e40b0ea634504ed76fb70d6d292540b8dc748822",
+    "manuscript/figure_evidence_checks.json": "2246803ce8ac2abd9fab57964af0ac905a5db89be4981fa7b67d4137e8e062ad",
+    "manuscript/final_development_evidence_provenance.json": "fa4f5b36831ea3606ed864acd6344a520148ce43c2e214755d98eec3bc64e2d7",
+    "manuscript/final_episode_checks.tex": "488ca650427a79e4da9e93fd1181345562dca5a54fdd03571f34e15dd83047e0",
+    "manuscript/local_episode_checks.tex": "3a52872b9021d9f59a7302fde9c9816f1c59730e33e36576a267fc67803058b8",
+    "manuscript/local_episode_evidence_provenance.json": "e1b36f03044c14be482f1230c74581ffc777bd975739b2a161902936da61df17",
+    "manuscript/main.tex": "3d1260777f36e01a457616fa2930b2c71e45a27accdcdf3e3fc0fdcd6b54d166",
+    "manuscript/mixed_pilot_checks.tex": "f010e9064741038de3b402a75a0e60b2b21a78a33b7bded1224810a9dcac073b",
+    "manuscript/mixed_pilot_evidence_provenance.json": "7ce555b48378ebdcb9ed149652f0840c04c87409405b2cf6d0a4d2aee9ff8a56",
+    "manuscript/practical_development_table.tex": "cceda563caf60b9f8f56a141dbbd1946b7ab29efec69099df22d452b02a4bb83",
     "manuscript/template/llncs.cls": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2",
-    "manuscript/draft.pdf": "8b0a145de479ad5db58dd9074f0430e2a0470bfe169f6e689843f6c8df7d41ff",
-    "figures/fig01_method.pdf": "d0bf38b4ea2c72a9c38922a9f970030c4ae901a830787a28edff3333c670e5b7"
+    "manuscript/theory_results.tex": "ecbb9e3c65d8f0b2c5fb994b68b177e95d21ca85af39fc0036af94a35352cc40",
+    "manuscript/verify_figure_evidence.py": "5e175159331a4fbf9a57b20f2ec441e79bdef7b9a7cc313dff7703407c9106ef",
+    "manuscript/verify_reviewed_build.py": "ec2b9dc4d662e099aff892753c881a7f53b10ea96d7acfccc9d83335b5cbfc67",
+    "manuscript/write_development_evidence.py": "8441520915cfffc4581d5bdefe005ed971c77993ebc94a03d945554e26b6a9d6",
+    "manuscript/write_final_development_evidence.py": "b881f189740a311a8870d9fc077e7dc65133796d84fcde6df5d0da4d7dc0ce12",
+    "manuscript/write_local_episode_evidence.py": "d5c98c846bc32d42c761f7278f178a53e52770beea400ffe986549025fb356df",
+    "manuscript/write_mixed_pilot_evidence.py": "927f2757a14f72878a1bef7f4df38f2781234c4b5198d229cf78199aa3452d81",
+    "work/local_pilot/final_analysis.json": "7c3c4a193ff8a9b24327936b35fb005ad1adf0ee92084433e29b3d41d43c2fb0"
   },
   "remaining": [
-    "GPU pilot and measured model/simulator benchmark",
-    "Protocol freeze and baseline training",
-    "Required confirmatory and diagnostic matrix",
-    "Measured figures 2-4 and practical results table",
-    "Final author details, anonymity audit, portal/template recheck"
+    "Broader pilot feasibility: reflection validation/truncation, burst coverage and row-specific workload profiles",
+    "Complete missing runtime reflection/commitment/resource-request and startup/transfer cost semantics",
+    "Feasible trained/searched baselines, comparator selection and protocol freeze",
+    "Registered confirmatory comparisons, mechanism interventions, common-trajectory C/U comparison, external data and process/engine fidelity",
+    "Missing confirmatory figure set and method-comparative service/cost table",
+    "Final author details, anonymity, length editing and portal/template recheck; no submission"
   ],
-  "current_pdf_matches_current_source": false,
-  "source_update_date": "2026-12-01",
-  "source_update_note": "Local RTX 5000 hardware paragraph changed; original hashes/review below are preserved. Rebuild and render-review before using current source as a PDF."
+  "scope": "Development evidence only: 1697 measured requests across nine intervals, seven generative episodes with zero valid tasks, separate untuned classical feasibility; all H1/H2/H3/G1/G2 unevaluated.",
+  "historical_reviews": [
+    {
+      "date_local": "2026-11-30",
+      "timezone": "America/New_York",
+      "status": "historical_visual_review_pdf_stale_after_source_update",
+      "pages": 12,
+      "visual_review": "All 12 pages rendered at 90 dpi and inspected; no clipping or overlaps; fonts embedded; no overfull boxes or undefined references.",
+      "template_origin": "Verbatim copy of pre-existing repository sibling metacognitive_collection/paper/template/llncs.cls, version 2.25; original unchanged.",
+      "sha256": {
+        "manuscript/main.tex": "9205c890971a52b114b2500a9490b626215aca0bff264dd6ecab4727cae3af4d",
+        "manuscript/template/llncs.cls": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2",
+        "manuscript/draft.pdf": "8b0a145de479ad5db58dd9074f0430e2a0470bfe169f6e689843f6c8df7d41ff",
+        "figures/fig01_method.pdf": "d0bf38b4ea2c72a9c38922a9f970030c4ae901a830787a28edff3333c670e5b7"
+      },
+      "remaining": [
+        "GPU pilot and measured model/simulator benchmark",
+        "Protocol freeze and baseline training",
+        "Required confirmatory and diagnostic matrix",
+        "Measured figures 2-4 and practical results table",
+        "Final author details, anonymity audit, portal/template recheck"
+      ],
+      "current_pdf_matches_current_source": false,
+      "source_update_date": "2026-12-01",
+      "source_update_note": "Local RTX 5000 hardware paragraph changed; original hashes/review below are preserved. Rebuild and render-review before using current source as a PDF."
+    },
+    {
+      "date_local": "2026-12-01",
+      "timezone": "America/New_York",
+      "status": "reviewed_pdf_stale_after_implementation_update",
+      "pages": 11,
+      "visual_review": "All 11 pages rendered at 110 dpi and inspected individually; no clipping or overlaps; fonts embedded; no overfull boxes or undefined references.",
+      "render_directory": "work/paper/review-2026-12-01",
+      "render_dpi": 110,
+      "page_sha256": {
+        "page-01.png": "24d8e69c7d6f104a8c4a271dfd79e92f7cc5b3ab247c6b82277de2bd1d792fe0",
+        "page-02.png": "3d9faed7964cd84504868ea16123334bf079298af4534fda3bbee472159b7080",
+        "page-03.png": "593511cfabe1b7702fd6d4c7393ebec4a26915270bfcdc81099b24be645ebc41",
+        "page-04.png": "7e2c80e8dd4fb596a5e7f2b9053a8b1f6e57046b912dfc2d35b8845fb190a323",
+        "page-05.png": "57f601f2f23d970b46399181a69a1b66d4a2ced02300237ecb42d061cc3aabc9",
+        "page-06.png": "2b4e0cc26f5761ee63ee601954b2ed166f4a99dc02680bd38b7ddc26f9f4568d",
+        "page-07.png": "238ca372b7f67a5dd2f9dcdb40985dd758bcb0154ba25937894b6df3fc2c08de",
+        "page-08.png": "16a8b367f57d2ed7a2d33ee58091b20c21b1b246e575022a447cb093fb22cbdd",
+        "page-09.png": "cb132522be5ee803dffd3f273f6d69f975945d0b132299337aac7e2ceb6ef72e",
+        "page-10.png": "fcedeb747effccbc0a471d62cd5ba11e9b56fe4389cf759b5cd109ebbe28e9f9",
+        "page-11.png": "ee9c086f1df67c81fe2c7d0df54fb0b849104cb7b35528ac8ffa138fa4b43237"
+      },
+      "latex_warnings": [
+        "amsmath: Unable to redefine math accent \\vec; unused by this manuscript"
+      ],
+      "current_pdf_matches_current_source": false,
+      "author_requirements": "docs/conference_requirements.md",
+      "format_updates": [
+        "Current Springer Nature template fonts: newtxtext/newtxmath",
+        "Conceptual figure alternative text via \\Description"
+      ],
+      "sha256": {
+        "manuscript/main.tex": "4f85800cd46b49a9bbd987b05fcf86159ec1103f1c377b1117a483841276ab72",
+        "manuscript/template/llncs.cls": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2",
+        "manuscript/draft.pdf": "178a7de896e74ba0a0b0dccee8395ad838073a38e26368d561c1d7f37f1057ae",
+        "manuscript/theory_results.tex": "ac469c15eb37e61d0883c239f0c35d59b80e1ff91ae955132ae8d003913ed7cb",
+        "manuscript/evidence_provenance.json": "98663b3e08cd2b7afec3bfb9e40b0ea634504ed76fb70d6d292540b8dc748822",
+        "figures/fig01_method.pdf": "d0bf38b4ea2c72a9c38922a9f970030c4ae901a830787a28edff3333c670e5b7"
+      },
+      "remaining": [
+        "GPU pilot and measured model/simulator benchmark",
+        "Protocol freeze and baseline training",
+        "Required confirmatory and diagnostic matrix",
+        "Measured figures 2-4 and practical results table",
+        "Final author details, anonymity audit, portal/template recheck"
+      ],
+      "source_update_date": "2026-12-01",
+      "source_update_note": "Executable genome, dynamics, evidence retention, and larger development temporal checks added. Rebuild/review after live serving evidence is settled; retained PDF/hashes describe the earlier reviewed draft."
+    }
+  ]
 }

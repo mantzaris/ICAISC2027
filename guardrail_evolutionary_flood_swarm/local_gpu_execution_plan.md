@@ -1,5 +1,7 @@
 # Local GPU execution plan for the generative swarm study
 
+> December 1 measured update: pinned local BF16 serving and the 1,000-request workload have run. All seven live generative episodes completed zero tasks. Current measurements, limitations and stopped-server state are in [progress.md](progress.md); the full study forecast and protocol freeze remain incomplete. The plan below remains a prospective execution contract, not a claim that all gates passed.
+
 Updated December 1, 2026. Use the locally connected **NVIDIA RTX 5000 Ada Generation 32 GB**. This replaces the previous remote execution plan. Read [progress.md](progress.md) for implemented work and [simulation_compute_plan.md](simulation_compute_plan.md) for the scientific workload. No new experiments were run during this hardware migration.
 
 ## Verified hardware and device selection

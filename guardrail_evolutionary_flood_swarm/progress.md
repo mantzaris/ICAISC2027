@@ -1,148 +1,121 @@
 # Research execution progress
 
-## Current state
+## Current state — December 1, 2026
 
-**Research incomplete. The pinned local BF16 server and required 1,000-request mixed workload have run; protocol remains DRAFT.** Updated December 1, 2026.
+**Implementation and local-pilot milestone completed; research incomplete and protocol still DRAFT.** Work remains on `main`; no branch/worktree, push, cloud inference, or submission occurred. All project work is inside `guardrail_evolutionary_flood_swarm/`.
 
-The 1,000-request workload completed 800 runtime, 100 reflection and 100 mutation calls in 1,963.738331857 seconds, with CPU physics advancing during all 1,000 calls. No HTTP request failed. The reflection validator rejected 38 outputs, including one truncation; all runtime/mutation outputs passed their respective compilers, which does not establish useful execution. Sampled peak VRAM was 24,455,020,544 bytes and selected-board NVML counter energy was 386,880.424 J. These values are one repeated-context development workload, not a study-wide forecast or independent policy comparison. The compact audit is being finalized; raw evidence is in `work/local_pilot/mixed-1000-attempt0`.
+The pinned local Qwen3-8B BF16 server executed **1,697 actual requests**: 687 across seven generative episodes, plus a 10-request smoke and the required 1,000-request mixed workload. All seven generative episodes completed 1,800 physics steps but **zero of 16 tasks**. Generated primitives did execute; this is a failed development policy, not a scripted-controller substitution or a failed registered hypothesis. The conventional feasibility check completed 14/16, 14/16 and 15/16 tasks on the same three development worlds with the same pilot genome. It is untuned and does not establish a fair comparative effect.
 
-The three earlier eight-body generative attempts remain retained, including their zero-task/zero-displacement outcomes. Representative episodes under the final serving configuration are next. The current environment passes 163 tests. Full-state recovery probes/search integration, tuned baselines/MAPPO, inference failure bursts, external replay, independent physics validation, row-specific forecasts and confirmatory runs remain incomplete. No test-bank performance has been accessed.
+The full current project-environment suite passes **170 tests**. Seven focused analysis tests, final raw-evidence/provenance audits, historical re-audit, installed-decoder acceptance checks and server-counter reconciliation also pass. No confirmatory bank was accessed; H1/H2/H3/G1/G2 remain unevaluated.
 
-## December 1 continuation milestone
+**No model server or experiment is running.** API PID 566875 was identity-checked and stopped; verification at 2026-12-01 07:38:22 UTC found no compute processes and RTX memory back at 11 MiB. The Quadro desktop allocation was preserved. See `data/manifests/local_shutdown.json`. The final manuscript is **14 pages**, with four multi-panel development figures, two native tables, five equations, two algorithms and two conditional propositions. Every page was visually reviewed at 110 dpi; all fonts are embedded and no overfull/underfull boxes or undefined references remain. `manuscript/verify_reviewed_build.py` verifies 61 source/evidence/PDF hashes and all 14 page-image hashes. PDF SHA-256: `449de6e4ab4662d88a7974ada8fb87297cc363d459a3a8f8a189a548869155ec`. Fourteen pages exceeds the conference’s preferred approximately twelve; this remains a submission-length gate, not an invented hard-limit violation.
 
-### Live serving established; first policy failure retained
+## Measured local evidence
 
-The pinned BF16 Qwen server is ready locally on 127.0.0.1:8000. PyTorch 2.8.0+cu128 BF16 matrix checks passed on the RTX alone. vLLM 0.11.0 required a small documented UUID-compatibility patch (source/backups/script hashes in `data/manifests/vllm_uuid_patch.json`) and relative `VLLM_RPC_BASE_PATH=cache/tmp` to fit Linux Unix-socket limits. Both failed startup attempts remain in `work/local_gpu_setup`; no model/dtype/context/concurrency reduction occurred. Current server PID 489648, engine PID 490054, launch log `server-20261201T055110096490Z.log`; use identity-checked `scripts/local_server.py status/stop` rather than signaling an unverified PID.
+The 1,000-request workload used 800 runtime, 100 reflection and 100 mutation requests, two concurrent HTTP requests, and independent concurrent CPU physics. It completed in **1,963.738 s (32.729 min)**. All requests overlapped advancing physics; measured physics rate was 9.9988 steps/s. There were no HTTP failures, **38 reflection-validator rejections including one truncation**, and no runtime/mutation compiler rejections. Compilation is not actor admission or semantic correctness. Overall request latency was mean 3.914 s, median 3.617 s and type-7 p95 6.838 s. Sampled peak device memory was **24,455,020,544 bytes (22.775 GiB)**; board-counter energy was **386,880.424 J**.
 
-First complete actual-model episode: `work/local_pilot/episode-n8-healthy-seed100-attempt0`, 1,800 physics steps, 96 HTTP completions, 65,081 prompt / 5,355 output tokens. **All 96 plans were rejected; no primitive or task completed.** Independent audit distinguishes 89 grammar-invalid outputs, one late plan, six unavailable-precondition rejections. Mean end-to-end latency 7.490 s includes mean worker queue 5.563 s; mean HTTP stage 1.922 s. Selected-board energy 19,303.013 J from NVML counter over the sampled interval; GPU allocation wall interval 180.100 s is not GPU kernel-active time or host electricity. Raw artifacts and exact-hash source snapshots are retained; `data/manifests/local_episode_attempt0_audit.json` independently reconciles hashes/counts. This is a failed development policy/interface attempt, not a confirmatory comparison.
+This is one serving workload that cycles 91 private contexts from the preceding eight-body episode. Prompt reuse/prefix caching can make it optimistic for novel search or probe prompts. Runtime outputs in this mixed workload were not executed. Reflection checks cover structure, length and reference membership, not factual entailment or a completed runtime reflection mechanism. The broader feasibility gate remains incomplete because of reflection truncation, unexecuted inference-failure bursts and missing row-specific workload profiles.
 
-Before the next attempt, the generation schema now has per-primitive argument counts, numeric coordinates, bounded references, and request-local expiry 10–90 s after context time. HTTP JSON preserves schema property order (operation before arguments), and the prompt explains tool semantics without symbolic example placeholders. The model still chooses every action/target; no scripted-controller fallback exists. Pilot genome 8/8/4 records with 32 recent receipts was chosen prospectively from tokenizer stress checks; revised prompt maximum 3,703 tokens leaves 201 below 3,904 in tested fixtures. All prior measurements are retained. Reflection and mutation use the same ordered serialization going forward. These are development revisions that must be applied consistently and frozen before any confirmatory run.
+| Run | Actual requests | Admitted plans | Valid tasks | Measured GPU s | Board kJ |
+|---|---:|---:|---:|---:|---:|
+| E8-0: initial interface | 96 | 0 | 0/16 | 180.100 | 19.303 |
+| E8-1: stricter grammar | 42 | 6 | 0/16 | 225.728 | 18.448 |
+| E8-2: faster masking/sample handle | 91 | 20 | 0/16 | 196.180 | 37.026 |
+| E8-3: compact JSON server | 96 | 22 | 0/16 | 180.278 | 34.266 |
+| E8-4: predeclared prompt diagnostic | 96 | 38 | 0/16 | 180.173 | 34.284 |
+| E16-0: mixed faults | 126 | 17 | 0/16 | 204.430 | 40.249 |
+| E24-0: mixed faults | 140 | 15 | 0/16 | 213.882 | 42.282 |
 
-The 151-test project-environment suite passed after the schema correction. A subsequent source-snapshot addition exposed two relocated-project fixture failures; the runner now copies its own actual script path, and all 151 tests passed on rerun before the next episode. Actual xgrammar compilation/admission checks use synthetic inputs. Exact current-source snapshots are captured before subsequent episode/pilot execution. The first implementation milestone is commit `a529144`; no push.
+These episodes use per-body budgets; fixed-total scaling remains unrun. E8 rows are successive development revisions on healthy seed 100, not independent replicates. E16 uses mixed seed 101; E24 uses mixed seed 102, so these rows do not estimate a scaling effect. The first three E8 attempts had zero sampled travel. Later aggregate sampled travel was 3.99 m (E8-3), 3.65 m (E8-4), zero (E16-0), and 0.48 m (E24-0); trajectory chords are lower bounds on actual paths. A completed move command can target the current position. Rejection events during execution are not a mutually exclusive partition of issued requests.
 
+Across **all nine measured stages**, including failed policies and terminal drains: **3,364.435133593 GPU allocation seconds (56.0739 min)**, **616,054.063 J (616.054 kJ)** selected-board counter energy, **1,552,143 prompt tokens** and **183,396 output tokens**. Both ready server launches' counters independently reconcile these totals and all 15 length-truncated responses. Allocation seconds are collector wall intervals, not GPU-active kernel time. Unsampled setup/idle intervals and whole-system electricity are excluded; modeled robot/token energy remains uncalibrated. No rental price was invented. The 650,000-request envelope remains a planning value; neither it nor the old 250–700-hour sensitivity range is a measured RTX forecast.
 
-- Compiled version 2 trigger scheduling, private memory selection, and message priorities now affect execution. Legacy v1 evidence remains untouched; explicit migration rejects undefined free-text semantics. See `docs/executable_genome.md`.
-- Shared CPU low-level navigation uses visibility-graph obstacle routes and integrated bounded braking; 100 seeded route regressions pass. Abrupt collision safety projections remain explicitly logged exceptions, and multi-body deadlocks/independent-engine fidelity remain open.
-- Evidence streams fsync each complete record, including model context before enqueue and HTTP dispatch intent before sending. Interrupted UTF-8/JSON tails are recoverable with an explicit invalid-line count. This is crash evidence retention, not automatic episode resume or an external backup.
-- Future assertions/programming errors retain their correct classifications and drain other issued work. Local prompt caps are policy failures. Actual HTTP attempts are distinguished from decision submissions.
-- Extended temporal bound check: 24 contact graphs, 207,061 directed contacts, 96 task comparisons with an independent time-expanded oracle; all matched. Original 12 tiny-graph evidence remains unchanged. New compact manifest: `data/manifests/temporal_layout_checks.json`.
-- Current host inspection: RTX UUID `GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf`, 32,760 MiB, driver 590.48.01; Quadro excluded. Available host RAM about 83 GiB, initial disk about 64 GiB. Weights total 16,397,461,266 bytes, upstream revision `b968826d9c46dd6066d109eabc6255188de91218`; see `data/manifests/local_model.json`.
-- First dependency install rejected a truncated `nvidia-cufft-cu12` download on checksum mismatch. Retained log `work/local_gpu_setup/install.log`. A pinned pip 26.3 retry succeeded; no checksum override, system package changes or driver changes. Logs and caches remain ignored.
-- Prospective mixed workload in `configs/local_pilot.json`: 800 runtime, 100 reflection, 100 mutation requests at two HTTP requests, concurrent independent CPU physics, plus separate actual-model 8/16/24-body episodes. Reflection workload validates references only and does not establish runtime reflection/commitment mechanisms. A mixed throughput cannot replace missing row-specific workload forecasts.
-- Local launcher owns only its recorded PID/start-time/argv, selects GPU UUID, hashes all model files, uses loopback, and archives immutable installation snapshots. Current launch job/log: `work/local_gpu_setup/launch-attempt1.log`; inspect `server.json` for PID only once launch exists. No external services, branches, worktrees, push or submission.
+Principal evidence: `data/manifests/local_pilot_analysis.json` and its four panel/table CSVs; full audited join at `work/local_pilot/final_analysis.json`; `local_mixed_pilot_audit.json`; `server_counter_reconciliation.json`; `classical_feasibility{,_audit}.json`; `final_prompt_diagnostic_audit.json`. Input hashes, source versions and raw paths are recorded there.
 
-These entries describe a verified implementation milestone; live request and final manuscript updates will be appended with measured evidence.
+## Final prompt diagnostic and stop rule
 
+Commit `2d050b2` predeclared exactly one additional eight-body episode in `configs/prompt_timing_task_context_development.json`, before its start. Only two runtime prompt passages changed: task-local references/waiting when taskless/moving before sampling, and longer expiry guidance based on measured eight-body delay. Model, precision, context, concurrency, output cap, genome, world, executor, deadlines and evidence freshness were unchanged. The separate mutation-accounting fix is unused by runtime episodes.
 
-Repository: `/home/meow/Documents/repos/ICAISC2027`, branch `main`. No branches/worktrees created, no reset, no push, no submission. Initial HEAD `3c505ec`; only this project was untracked. Sibling projects and unrelated changes were preserved. Required plans and README were read; no applicable AGENTS.md was found in repository/ancestors.
+Late plans changed from **74/96 to 58/96**. Unknown-task request primitives changed from **56/94 (59.57%) to 47/78 (60.26%)**; that rate did not improve. Both episodes completed zero tasks. The revised run had 36 sample bindings and seven causal `$sample` resolutions. All hosts exhausted 12 calls, with final submissions between 150.8 and 165.5 s. These are descriptive results from one development world and a two-instruction package, not a causal ablation or confidence interval.
 
-## Committed milestones
+The +30-second prompt instruction was ignored by 74 revised proposals. It is guidance, not a new admission rule. The unchanged schema carries +10..+90 numeric metadata, but an earlier output escaped that minimum; numeric schema compilation does not prove enforcement. Runtime independently checks finite expiry and actual-time validity, not this relative range. The revised run had no output outside the unchanged schema range. Installed grammar checks accept wait-only and move→sample→transmit(`$sample`) plans and reject an invalid sample argument, with zero model calls. The decoder did not force request primitives or four-step plans.
 
-- `cc063e8`: original plans, ignore rules, authorized hardware correction, access gate.
-- `5ad8abf`: causal CPU-reference runtime, conventional controller, real-model transports, search/statistical/job infrastructure and verification.
-- `8d24d75`: caught-failure evidence retention, non-retryable correctness classification, twelve complete reference runs and independent evidence audit. **Latest verified implementation/results commit.**
-- The manuscript, conceptual figure, scientific audits and this handoff are committed in the subsequent documentation milestone. Resolve the latest project commit from the root with `git log -1 --oneline -- guardrail_evolutionary_flood_swarm` rather than expecting a self-referential hash inside its own commit.
+The fixed stop rule is complete: **no more tuning/reruns within this diagnostic**. See `docs/prompt_diagnostic_outcome.md`. The revised dense tokenizer fixture uses 3,782 prompt tokens (3,974 with output cap), leaving 122 tokens of tested headroom; this is not a guarantee for every future evolved genome/context.
 
-## Historical completed evidence (before the December 1 continuation)
+## Implemented and still incomplete
 
-- **74 automated tests pass** on Python 3.10.13. Tests include actor information isolation, immutable provenance, physical sensor identity, asynchronous futures, stale-plan rejection, actuator ownership, remote startup, request/token accounting, depleted-energy controls, durable credits, temporal bounds, search resume, crossed bootstrap, job idempotency, pilot accounting, and caught failure retention.
-- Two spawn-isolated actor processes verify private histories and exact serialized local decisions. This is a small IPC check, not the registered 4/8-body process/fault/model suite.
-- Conserved-credit abstraction: **16,104 states** across B=1..4, two hosts, no invariant violation in the abstraction. The deliberately faulty timeout-refund variant produces a counterexample. The production reference ledger is centralized/single-writer; distributed host guarantees remain assumptions.
-- Temporal evidence bound: twelve tiny graphs agree with an independent exhaustive-path oracle. Larger fixed-mobility suite remains undone.
-- **Twelve complete CPU-reference development episodes:** 8/16/24 bodies × healthy/mixed conditions × seeds 0/1, 180 simulated seconds and 1,800 steps each (21,600 steps total). Untuned deterministic conventional controller only. Raw evidence arithmetic independently checked. No performance hypothesis tested, no test-bank access.
-- One additional full 8-body episode verifies the CLI failure-handling fix's normal success path; not an independent scientific replicate.
-- LNCS draft `manuscript/draft.pdf`: **12 pages**, all pages rendered/visually inspected, embedded fonts, no undefined references/overfull boxes. Methods, native algorithms/equations, conditional propositions, actual bounded verification, one conceptual multi-panel figure, two design/status tables. **Not a submission-ready paper.** Empirical Figures 2–4 and the practical service/cost table remain absent.
-- Closest-work audit identifies QED and SMBO/SMBO-Dec as important predecessors. Novelty is narrowed to counterfactual partition-recoverability coordinates for generative evidence-coordination protocols; no generic claim to invent recovery-oriented swarm QD.
+Implemented and tested: executable typed genome-v2 scheduling/retrieval/message priorities; private request snapshots; shared obstacle routing and bounded ordinary braking/coasting; explicit collision-stop exceptions; fixed physical sensor identities; bounded software credits; plan-local trusted sample handles; fsynced evidence/submission/dispatch streams; precise failure classification; independent final accounting; pinned process/file/model provenance; and sampled GPU telemetry. `ModelMutation` now appends complete terminal usage/allocation/failure records rather than mutating a previously frozen record. Its dispatch WAL and full search orchestration remain open.
 
-## Exact local resume commands
+The larger temporal implementation check covers 24 contact graphs, 207,061 directed contacts and 96 source/task comparisons, all matching an independent oracle. The historical 16,104-state credit abstraction and 12 tiny temporal fixtures remain unchanged. Neither establishes deployed distributed safety, an independent physics validation, or registered controller completion versus bound results.
 
-Run repository commands from `/home/meow/Documents/repos/ICAISC2027`:
+Before any large or confirmatory run:
 
-```bash
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 -m unittest discover -s guardrail_evolutionary_flood_swarm/tests -q
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 guardrail_evolutionary_flood_swarm/scripts/validate_project.py
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 guardrail_evolutionary_flood_swarm/analysis/check_reference_evidence.py
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 guardrail_evolutionary_flood_swarm/analysis/theory_checks.py --output guardrail_evolutionary_flood_swarm/data/manifests/theory_checks.json
-python3 guardrail_evolutionary_flood_swarm/analysis/plot_method.py
-bash guardrail_evolutionary_flood_swarm/manuscript/build.sh
-```
+1. Resolve the actual generative policy's semantic/reference and latency failures on disjoint development data; account for request budgets and finite freshness. Reconcile reflection output budgets and demonstrate the planned inference-failure burst. An unexecuted gateway draft is retained at `work/gateway_503_draft/`; it is not validation.
+2. Implement and test complete engine snapshots/restoration/forks with pending inference, network queues, credits, randomness, private memory and **probe-only** denominators. Integrate actual LLM mutation, four ordinary episodes and four recovery continuations with archive search. See `docs/gprme_integration_handoff.md` for concrete functions, gaps and invariant tests.
+3. Finish runtime reflection/commitments and resource/energy accounting; tune a strong conventional and fixed-LLM baseline and implement/train MAPPO on disjoint banks. The feasible current conventional controller is not the final tuned comparator.
+4. Acquire/hash event-based USGS data and splits; implement independent VMAS/Gazebo and separate-process validation. Collision projections and multi-body deadlocks remain reference-model limitations.
+5. Measure search/probe/mutation/training/fidelity workload rows, assess feasibility/power, and freeze source/environment/data hashes, comparator selection, bins, lambda, matrix, costs and analysis **before test access**.
+6. Execute and analyze the registered matrix and interventions. Planned confirmatory service/mechanism/comparative cost/fidelity evidence is absent. The four current figures document design and development checks, not those missing effects.
 
-These entry points were executed successfully. Rebuilding the PDF can change creation metadata/hash; refresh `manuscript/build_audit.json` after a new rendered visual review. The evidence audit reads the retained raw batch and validates actual runtime source hashes against a retained commit (initial batch corresponds to `5ad8abf`).
+## Environment and retained failures
 
-To create/reuse a new development-only batch with the current source:
+Only RTX UUID `GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf` was exposed to CUDA. Hardware: RTX 5000 Ada, 32,760 MiB, driver 590.48.01. Quadro UUID `GPU-3f5529e2-cb0a-d0ae-42ef-900bb3b35e04` was not used. No driver reinstall or reboot occurred.
 
-```bash
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src python3 guardrail_evolutionary_flood_swarm/scripts/run_reference_checks.py
-```
+Pinned model/tokenizer revision: `Qwen/Qwen3-8B`, `b968826d9c46dd6066d109eabc6255188de91218`. All 16,397,461,266 model bytes were upstream-verified and rehashed before launches. Environment: project `.venv`, Python 3.10.13, vLLM 0.11.0, PyTorch 2.8.0+cu128, Transformers 4.57.1. Complete lock: `configs/local_gpu_requirements.lock`. Serving stayed BF16, two requests, 4,096 total context, 0.70 memory utilization and CPU physics. See `configs/serving_local_development.json` and immutable installation history.
 
-Source changes receive a new batch key. Correctness/programming failures are not retryable infrastructure. Unresolved attempts require inspection; an explicit `--retry-infrastructure` permits only a recorded infrastructure failure. Never delete failed evidence to rerun. This runner is not the full experimental orchestrator.
+Retained setup failures: checksum-rejected truncated dependency download; vLLM UUID handling failure; excessive Unix-socket path. The project-only two-file UUID backport is reproducible and hash-checked; relative `VLLM_RPC_BASE_PATH=cache/tmp` fixes the socket path. Failed startup logs remain under `work/local_gpu_setup`. No failed source/episode was overwritten. A measured generic-string grammar-mask bottleneck was removed while independent compiler bounds remained; optional JSON whitespace was disabled through effective **engine-level** xgrammar configuration. These development changes remain separate source versions.
 
-## Raw evidence and job locations
+## Storage, jobs and Git
 
-Use the local project filesystem; no remote project path is needed. Local ignored evidence is retained:
+Raw live runs: `work/local_pilot/episode-n8-healthy-seed100-attempt{0,1,2,3,4}`, `episode-n16-mixed-seed101-attempt0`, `episode-n24-mixed-seed102-attempt0`, `mixed-10-attempt0`, and `mixed-1000-attempt0`. Matched classical feasibility lives under the source-keyed `work/classical_feasibility/` directory named by its manifest. Every run retains its exact source/genome/installation evidence; original failed attempts remain present.
 
-- Batch ID `856474dda47d619a`: `guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/`.
-- Episode directories: `n{8,16,24}-{healthy,mixed}-seed{0,1}-attempt0`, each containing source hashes, metrics, journal, compressed events/network/trajectories/completions, and runner output.
-- Post-fix episode: `guardrail_evolutionary_flood_swarm/work/cli_failure_fix_smoke/`.
-- Paper build/render intermediates: `guardrail_evolutionary_flood_swarm/work/paper/`.
-- Compact tracked evidence: `data/manifests/{theory_checks,reference_checks,reference_evidence_audit,validation_status,pilot_status}.json`.
+Completed tool session IDs: model launch 3474; mixed smoke 66978; mixed1,000 74920; E8-2 81007; E8-3 58459; E16-0 29525; E24-0 37001; E8-4 59146; classical feasibility 95589. Final server PID 566875 and earlier server PID 489648 are stopped historical identifiers: never signal a PID without its recorded start-time/argv check. The terminal source snapshots and run IDs, not transient tool sessions, are the durable resume identities.
 
-All source, selected figures/PDF, compact summaries and provenance stay in this project. Raw logs are ignored, preserved, and need a verified backup where available; do not assume ignored files are backed up by Git. No background local or remote jobs remain at handoff. Initial smoke tests exposed syntax/timing/provenance bugs; these were corrected before the recorded batch. The scientific implementation audit records resolved and remaining issues.
+All **679 files / 73,149,072 source bytes** in the selected live/setup/diagnostic/classical/historical evidence sets have a verified second copy: `work/verified_backups/local-evidence-20261201T074848749821Z.tar.gz` (7,102,576 bytes). Archive SHA-256: `acfd8542a89dcc8cc82ce9b5d6aeb05dda85298c8a7996c9e48a2a0b29961215`. Every member was read back and checked. See `data/manifests/local_evidence_backup.json` for the detailed inventory hash. This is a **same-filesystem** backup, not off-device disaster protection; weights/environment/caches are excluded. No originals were deleted. Approximately 39 GiB of disk remained after execution; model weights and environment remain ignored.
 
-## Historical local GPU migration (before live serving)
+The original 74-test/12-episode evidence retains its source hashes and manifests. Re-auditing with today's generator correctly failed its source guard; the repaired auditor now loads the exact hash-matched nine-file historical package from retained Git, without changing current runtime or the original audit. All twelve re-audits pass in `reference_evidence_reaudit.json`; snapshots are under `work/historical_source/`.
 
-On December 1, 2026 the user replaced remote execution with their local **NVIDIA RTX 5000 Ada Generation 32 GB**. Host-level `nvidia-smi` verified **32,760 MiB**, driver **590.48.01**, and 11 MiB used at inspection. A **Quadro T2000 4,096 MiB** was also visible; do not use it for this study. Device indexes can change: discover the RTX 5000 UUID before setting `CUDA_VISIBLE_DEVICES` for each model/training process.
+Verified continuation milestones include `a529144`, `6e35364`, `b418736`, `2badb01`, `c8db11b`, `b3d4a01`, `2d050b2`, and `b30adf6`; final evidence/manuscript commits are recorded by the project Git log below. The source-snapshot fixture failure following `6e35364` was corrected by `b418736` before later model episodes. Use `git log --oneline -- guardrail_evolutionary_flood_swarm` for final commit identities. No history rewrite or push. Source-code whitespace checks pass; standard generated CSV CRLF and SVG path whitespace were preserved byte-for-byte so their audited hashes remain valid.
 
-The initial sandboxed GPU query failed to communicate with the driver; the permitted host-level query succeeded. This is not evidence of a broken driver or permission to reinstall drivers/reboot. Model execution, CUDA/PyTorch compatibility, available RAM/disk and full serving throughput remain unverified. No training or inference was launched during the migration.
+## Exact offline verification and regeneration
 
-Run the read-only local inspector from the repository root:
+Run from `/home/meow/Documents/repos/ICAISC2027`:
 
 ```bash
-bash guardrail_evolutionary_flood_swarm/scripts/inspect_local_gpu.sh
+project_dir=guardrail_evolutionary_flood_swarm
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$project_dir/src" CUDA_VISIBLE_DEVICES=""
+"$project_dir/.venv/bin/python" -m unittest discover -s "$project_dir/tests" -q
+"$project_dir/.venv/bin/python" "$project_dir/scripts/validate_project.py"
+"$project_dir/.venv/bin/python" "$project_dir/analysis/check_reference_evidence.py"
+"$project_dir/.venv/bin/python" "$project_dir/analysis/audit_classical_feasibility.py"
+"$project_dir/.venv/bin/python" "$project_dir/analysis/audit_prompt_diagnostic.py"
+"$project_dir/.venv/bin/python" "$project_dir/analysis/check_retained_plan_grammar.py"
+"$project_dir/.venv/bin/python" "$project_dir/analysis/reconcile_server_counters.py"
+python3 "$project_dir/manuscript/verify_reviewed_build.py"
 ```
 
-The previous SSH blocker is obsolete. No credentials or remote access are required. Follow [local_gpu_execution_plan.md](local_gpu_execution_plan.md): one model, two initial concurrent requests, 4,096-token total context, CPU physics first, and sequential memory-heavy GPU stages. Cloud services are outside the current execution scope.
+The complete exact nine-run analysis command is retained as `resume_command` in `data/manifests/local_pilot_analysis.json`. It writes full analysis to `work/local_pilot/final_analysis.json` and compact panel/table data to `data/manifests/local_pilot_analysis*`. Then regenerate figures and the draft:
 
-The earlier CPU batch elapsed time remains **156.523 s**, with **149.785 s** summed episode runtime; those measurements and provenance are unchanged. Project GPU model jobs and requests remain **zero**. The 507,936-request subtotal and 650,000 envelope are unchanged workload estimates. The old 250–700 GPU-hour range is not an RTX 5000 measurement. Local rental pricing is not applicable; electricity/energy are unmeasured. Historical missing-evidence manifests remain dated records, not a completed pilot.
+```bash
+"$project_dir/.venv/bin/python" "$project_dir/analysis/plot_development_theory.py"
+"$project_dir/.venv/bin/python" "$project_dir/analysis/plot_development_results.py"
+bash "$project_dir/manuscript/build.sh"
+```
 
-The manuscript source hardware paragraph has been updated. The retained `draft.pdf` and its original build/visual-review hashes describe the earlier source revision; `manuscript/build_audit.json` explicitly marks that PDF stale. Rebuild and visually inspect before using the PDF. Historical implementation and reference-run hashes remain intact.
+A rebuild can change PDF metadata/hash. Render and visually inspect every page, then refresh the build audit; do not reuse a previous visual-review claim for new bytes. The current generation fixtures and old raw source are development evidence, not a frozen protocol.
 
+For future **separately predeclared** live work, first inspect the current GPU and recorded server state:
 
-Migration validation: all **74 existing automated tests passed**; source syntax, workload arithmetic, shell syntax and document links passed. The twelve retained reference episodes were re-audited with unchanged evidence values/hashes; the historical manifest was preserved. No model weights were downloaded and no GPU experiment was started.
+```bash
+bash "$project_dir/scripts/inspect_local_gpu.sh"
+"$project_dir/.venv/bin/python" "$project_dir/scripts/local_server.py" status
+"$project_dir/.venv/bin/python" "$project_dir/scripts/local_server.py" start
+```
 
-## Remaining work, in gate order
+The launcher discovers/isolates the RTX UUID, checks memory, rehashes model files, tests BF16, and refuses an occupied port or existing matching server. `scripts/run_local_stage.sh` supports `smoke`, `mixed`, `n8`, `n16`, `n24` with an explicit new attempt label; existing outputs are refused. Its smoke/mixed workload intentionally replays attempt2 contexts. Do not rerun the completed one-shot prompt diagnostic as an undeclared tuning loop. Stop only through the identity-checked launcher when finished.
 
-1. Inspect the local RTX 5000, host resources and workloads; select its UUID and pin the actual environment/model/tokenizer revisions. Preserve unrelated jobs and desktop GPU headroom.
-2. Complete the prototype contract: executable genome scheduling/retrieval/message rules, faithful dynamics/navigation, full energy/resource-request accounting, reflection/commitment behavior, durable streaming of raw evidence through abrupt process loss. Current CLI preserves caught failures; generic JobStore and episode runner are not fully integrated.
-3. Execute a real generative episode and the 1,000-request mixed serving pilot with concurrent physics plus 8/16/24-body episodes/burst conditions. Actual live transport exists but is untested; no calibrated replay latency mode is claimed. Benchmark actual RTX hardware and record row-specific costs before any concurrency revision.
-4. Integrate full-state recovery probes and LLM mutations with archive search; tune conventional/fixed-LLM and implement/train MAPPO on disjoint development data. Implement VMAS/Gazebo/process adapters, independent event-based USGS manifest, fidelity checks and theory larger-layout suite.
-5. Assess feasibility/power on pilot data only. Freeze protocol, all source/environment/data hashes, comparator selection, bin edges, lambda, exact matrix, costs, analysis and figure selection before confirmatory performance access. Generic freeze gates already reject the draft.
-6. Run the complete registered matrix with immutable attempts, cost reconciliation and retained failures. Analyze actual results and produce empirical Figures 2–4 plus the practical table. Revise claims to supported/failed hypotheses, then finalize and re-inspect the manuscript.
+## Manuscript and conference
 
-See `docs/implementation_audit.md` for exact distinctions between intended methods and implemented behavior. The external replay, MAPPO, generative search/probes, physical fidelity, calibrated cost/latency, and all H1/H2/H3/G1/G2 conclusions remain **unevaluated**. Zero violations in the development fixtures is not the registered G2 result.
+Four figures now cover conceptual design, bounded verification, serving performance, and generated-policy execution; two tables cover planned method matching and measured development attempts. Native equations/algorithms and all prospective margins remain. These do not substitute for the missing registered comparison. The manuscript is an incomplete research draft, not a submission package.
 
-## Conference
-
-Official https://icaisc.eu/ rechecked November 30, 2026: **December 22, 2026** paper deadline; full papers preferably approximately twelve pages; Springer LNAI formatting; double-blind review; anonymized PDF together with non-anonymized sources. This is the Artificial Intelligence and Soft Computing conference in Zakopane, not the similarly named smart-cities conference. No submission performed. Author details and final package remain later work.
-
-## Decoder and compound-plan correction before the mixed pilot
-
-The second same-world development attempt, `work/local_pilot/episode-n8-healthy-seed100-attempt1`, completed 42 actual requests and 1,800 physics steps, with 35,109 prompt / 3,395 output tokens. Six plans executed six samples and two requests; all completed move targets were current positions, so actual displacement remained zero. Twenty-seven responses were late and one was truncated; no task completed. The independent joined audit is `data/manifests/local_episode_preliminary_audit.json`. Both attempts total 138 requests, 405.828 measured allocation seconds and 37,751.420 J of selected-board counter energy; these are development failures, not independent method replicates.
-
-A CPU-only diagnosis using retained response text and checksum-reconstructed HTTP schema order found about 4.1 seconds of token-mask work per 75-token output from generic-string length constraints. Omitting those decoder-only bounds reduced the measured CPU work to about 0.0034 seconds. Exact compiler/admission bounds remain enforced; numeric coordinates, argument counts, tool permissions and output caps are unchanged. Unsupported generation-only `uniqueItems` was also omitted for mutation compatibility, while duplicate genome rules still fail compilation. See `data/manifests/decoder_mask_diagnostic.json` and `analysis/decoder_mask_diagnostic.py`. This isolated diagnostic is not itself a measured end-to-end speedup. New requests retain exact serialized HTTP bodies as well as their hashes.
-
-The common executor now supports a plan-local `$sample` return-value reference. Only a trusted sample acquired earlier by the same actor in the same admitted plan can resolve it. Binding clears at all plan boundaries; inherited observations retain their original physical identity and do not inherit bindings. The model still selects whether, where and when to sample/transmit; no scripted controller is substituted. This permits a generated sample→transmit sequence without inventing an ID or waiting for a second model request. Seven causal tests cover reference ownership and lifetime. Full current project-environment suite: 161 passing tests. Revised prompt stress maximum is 3,737 tokens; 4,096 total context and BF16/two-request settings remain unchanged.
-
-## Compact JSON serving milestone (before mixed workload)
-
-Third 8-body development attempt `episode-n8-healthy-seed100-attempt2` completed 91 actual HTTP requests / 1,800 physics steps, 89,992 prompt / 11,542 output tokens. Twenty admitted plans executed primitives, but all bodies still had zero displacement and zero task completions. There were 53 late plans and 13 truncated model outputs: 10 triggered in-simulation rejection events and 3 arrived during terminal drain. The three retained attempts sum to 229 requests, 602.008645563 measured GPU allocation seconds and 74,777.410 J of selected-board counter energy. See the independently hash-checked `local_episode_preliminary_audit.json`; these are revisions of the same development world, not independent replicates.
-
-Repeated optional JSON whitespace consumed output caps in the third attempt. Installed vLLM 0.11 V1 reads this option only from engine configuration, so the launcher now sets `--structured-outputs-config '{"backend":"xgrammar","disable_any_whitespace":true}'`; the live process and immutable installation attestation must agree. No ineffective request flag is used. Meaningful whitespace inside JSON strings remains permitted (verified against installed xgrammar). BF16, two requests, 4,096 context and 0.70 memory utilization are unchanged; runtime admission, expiry bounds and task freshness rules are unchanged. The old owned server was identity-stopped and a fresh model-rehashed launch is retained at `work/local_gpu_setup/launch-attempt4.log`. The full project-environment suite passes **163 tests** before mixed-pilot execution. The refreshed larger-layout manifest still records all 96 oracle comparisons matching.
-
-## Representative fleet runs and one predeclared prompt diagnostic
-
-The compact-JSON serving revision completed 8/16/24-body live episodes, each with 1,800 physics steps and zero valid tasks. Paths are `episode-n8-healthy-seed100-attempt3`, `episode-n16-mixed-seed101-attempt0`, and `episode-n24-mixed-seed102-attempt0` under `work/local_pilot`. Actual HTTP counts were 96, 126 and 140; late-plan counts were 74, 93 and 101. Measured GPU allocation intervals were 180.278444851, 204.430070036 and 213.882130973 s, including terminal drain; board counter energies were 34,266.175, 40,248.791 and 42,281.693 J. These are individual development worlds, not scaling-effect estimates.
-
-The next and final policy revision in this continuation is predeclared in `configs/prompt_timing_task_context_development.json`: exactly one further eight-body diagnostic, measuring late plans and request primitives referring to task IDs absent from private context. The reference is 74/96 late plans and 56/94 generated request primitives with unknown task IDs. Two prompt replacements ask for waiting when no task is known, task-local references, moving before sampling where needed, and +30..+90-second expiry guidance with about 17 seconds allowed for measured eight-body queue/inference. The model still chooses all primitives/arguments. The schema's +10..+90 numeric metadata is unchanged and is **advisory**: an observed decoder output escaped its numeric minimum. The executor independently checks finite expiry and actual-time validity, not that request-relative interval. Task deadlines/freshness are unchanged. Preflight: 3,782 dense-context prompt tokens, 3,974 with output cap, leaving 122 prompt tokens. No additional policy tuning follows this diagnostic, regardless of outcome.
-
-A separate unused-by-episode `ModelMutation` bug was fixed: durable terminal records now include final usage/allocation or failure details before their immutable append. Assertions/programming errors no longer become routine transport failures. A dispatch WAL and end-to-end search adapter remain unfinished. Eleven mutation tests and the full **170-test** project-environment suite pass. A three-world conventional feasibility check with the same pilot genome is running separately; it is untuned development evidence, not a fair method comparison. Full-source recovery/probe requirements are documented in `docs/gprme_integration_handoff.md`.
+Official ICAISC 2027 instructions were rechecked December 1: deadline **December 22, 2026**, approximately twelve pages preferred (no verified hard cap), double-blind anonymized PDF plus non-anonymized sources, Springer LNAI and LaTeX camera-ready. Deadline timezone/cutoff was not stated. See `docs/conference_requirements.md`. Author details, final length/anonymity, completed scientific evidence and submission packaging remain later gates. No submission occurred.

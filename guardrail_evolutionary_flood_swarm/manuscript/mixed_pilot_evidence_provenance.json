@@ -1,0 +1,60 @@
+{
+  "status": "completed_1000_request_workload_broader_pilot_gate_incomplete",
+  "confirmatory": false,
+  "source": "data/manifests/local_mixed_pilot_audit.json",
+  "source_sha256": "f0c57f5b6d65b05e353719c78f02b1363eb60bd519b5170efcd7dac44ccdd28f",
+  "primary_run_id": "mixed-1000-attempt0",
+  "runtime_source_manifest_sha256": "86c552942a04fd95ebe97325d1589e376230df2fc57255525df9bb5de0298a2e",
+  "analysis_source_sha256_at_audit": "576952ae812158ae9199fc32820a98abe0fd9964b223bc9e9cfb1ac62cfd1aad",
+  "provenance": {
+    "artifact_sha256": {
+      "genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+      "installation.json": "dbb2492efd7f4721697467c7ae9a5203fa88267cb9cf668ef622292606fffd09",
+      "lifecycle.jsonl": "8791a8aab5d53a903e36f26b34a934d87610aae3669c6b0ca9605c64c7259f17",
+      "model.json": "f1eda5f834aed6ba4b01d0eb1ffb360f795e6ba7a3f080e2bb659a0a24d28be5",
+      "requests.jsonl": "1f80789ddb177cafbb43b10e71bf1201879712bb1dfd8eba5f750f464fb1530e",
+      "runtime_terminal.jsonl": "a166b15b8ba051ebc177f6980f9264aa2a5f6e38260e2fe6d8cd950caea9ca54",
+      "summary.json": "daa496f1b7ecf815e0d262a17a1eee410cd83c01402e1f99d7f6eeb360379b6b",
+      "telemetry.jsonl": "aae88389e92023f0ddd2f72a8e363c15e14629f73c9d443adc3d9c1d1277ab9d",
+      "telemetry_summary.json": "2fde593ca634f7711805d740dd8d427cc5f74d05fef6109da16d88a2fbd30e4f"
+    },
+    "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/mixed-1000-attempt0",
+    "manifest_sha256": "2f02abcab2acff480da177b959acf46bdce954e74fb599b85192acdf8997141d",
+    "source_episode_manifest_sha256": "1fb1cb02e56a8dc3a626375e113eea8383e72cafd56f2149166fb28c412c5018",
+    "source_sha256": {
+      "scripts/run_local_pilot.py": "a8c6b56706d113d87664cda1cc2ce9a2369228ebde51ffbaf246f436873f8575",
+      "src/gprme/__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+      "src/gprme/cli.py": "a4ed0988a4794fab855e190edd24eed3ae232044018b9a562eebcb5e16af3853",
+      "src/gprme/controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+      "src/gprme/engine.py": "12cc7fa2ded1ac54c04ea88bddede5daf47abe6cd7666b4db56eaedcf108b5e0",
+      "src/gprme/evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+      "src/gprme/installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+      "src/gprme/jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+      "src/gprme/ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+      "src/gprme/mutation.py": "bf038995ab63f5f56b0e6f53f3f1bfee2c2b63dc93e7939360f082d408a0d572",
+      "src/gprme/network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+      "src/gprme/pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+      "src/gprme/process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+      "src/gprme/protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+      "src/gprme/runtime_policy.py": "92498db9b971b26fd852b3ac71e985373ad7f9b87f4bff6084467502137c5925",
+      "src/gprme/schema.py": "ac2364bbc8af369e63053befe6f7067d611ba9c442b2c2b456fb24da22d886e8",
+      "src/gprme/search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+      "src/gprme/serving.py": "5fd1abbd04a2cc92ef8644ff4440ccc79a82f6e93036a676beb4087f77e7a6ab",
+      "src/gprme/statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+      "src/gprme/telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+      "src/gprme/temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+      "src/gprme/world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04"
+    },
+    "status": "completed_workload"
+  },
+  "aggregations": {
+    "input_tokens": "sum requests.*.known_prompt_tokens_all_attempts",
+    "output_tokens": "sum requests.*.known_completion_tokens_all_attempts",
+    "p95_latency_order": [
+      "runtime",
+      "reflection",
+      "mutation"
+    ],
+    "memory_units": "peak_vram_bytes / 2**30"
+  }
+}

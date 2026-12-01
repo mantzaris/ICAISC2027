@@ -1,48 +1,28 @@
-# Start here for research execution
+# Continue from the measured local pilot
 
-> Hardware update (December 1, 2026): use the locally connected **NVIDIA RTX 5000 Ada Generation 32 GB** only. Host-level `nvidia-smi` verified 32,760 MiB and driver 590.48.01. A separate 4 GB Quadro T2000 is present: select the RTX 5000 by its current UUID, not by an assumed CUDA index. Model compatibility and throughput remain unmeasured. See [local execution plan](local_gpu_execution_plan.md) and [progress](progress.md).
+Read [progress.md](progress.md) first. The local Qwen3-8B BF16 setup and 1,000-request mixed workload are complete, with 170 passing core tests and independently audited evidence. **The research remains incomplete; protocol is DRAFT and no confirmatory results were inspected.**
 
-This project now has a tested CPU-reference implementation, research infrastructure, development episode evidence and an incomplete LNCS manuscript. Read **progress.md first**: this original planning handoff is retained as design context. No actual GPU/model pilot, confirmatory results or measured generative gains exist yet. No GPU model jobs have been launched; the local GPU identity is now verified.
+Seven real generative episodes at 8/16/24 bodies completed zero of 16 tasks each. The matched-genome, untuned conventional feasibility check completed 14/16, 14/16 and 15/16. The last prompt diagnostic is closed by its predeclared one-run stop rule: late plans decreased, unknown-task reference rate did not improve, and task completion stayed zero. Preserve all failures; do not portray these revisions as independent replicates or registered effects.
 
-## Read in this order
+The server is stopped. Only the connected RTX 5000 Ada UUID was used; the Quadro remained untouched. All nine measured live stages total 1,697 requests, 3,364.435 allocation seconds and 616.054 kJ of GPU-board counter energy. Setup/idle gaps and host electricity are excluded. A verified same-filesystem raw-evidence archive exists; it is not an off-device backup. Exact paths, process/session IDs, hashes, regeneration commands and costs are in progress.md.
 
-1. [Research direction](research_plan.md) for the application, motivation, and scope.
-2. [Methodological protocol](methodological_plan.md) for equations, algorithms, theoretical claims, baselines, and analysis.
-3. [Simulation and compute protocol](simulation_compute_plan.md) for numerical settings, exact run matrix, gates, and cost assumptions.
-4. [Figures and submission plan](paper_figures_submission_plan.md) for four rich figures, two tables, manuscript structure, and result-dependent claims.
-5. [Machine-readable planning manifest](protocol_draft.json) for initial values and workload arithmetic.
+## Next implementation gate
 
-The new methodological and simulation protocols take precedence over the earlier rough implementation/compute details. The JSON file is a **draft**, not a frozen preregistration or runnable implementation. Freeze a separate version after the disjoint pilot, using actual model revisions, datasets, timings, and spending limits.
+Read [GPR-ME integration handoff](docs/gprme_integration_handoff.md), [prompt diagnostic outcome](docs/prompt_diagnostic_outcome.md), and the updated [implementation audit](docs/implementation_audit.md). Implement a full engine snapshot/restore/fork boundary, including pending model requests, network fragments, credit ownership, private stores, randomness, and probe-only scoring. Search bookkeeping checkpoints are not engine snapshots. Prove identity restoration and branch isolation before attaching real mutations and four recovery continuations to archive insertion.
 
-## First execution steps
+Also resolve generative task/reference and expiry failures, reflection output budgets, inference-failure bursts, full resource accounting, and all-genome context feasibility. The current CPU gateway draft is unexecuted; it does not close the outage gate. The `ModelMutation` terminal settlement fix is verified, but a durable dispatch WAL and full search cost/orchestration remain incomplete.
 
-- Inspect repository status and applicable instructions. Preserve the existing sibling research projects and all user changes. Work inside this research directory; do not reuse sibling test results to tune the new study.
-- Recheck the current date and official ICAISC deadline. Do not assume the original twenty-two-day window still exists.
-- Use the existing local RTX 5000 Ada 32 GB. Inspect with `scripts/inspect_local_gpu.sh`, select its UUID, and check free VRAM/host memory/disk without disturbing other workloads. Read [local_gpu_execution_plan.md](local_gpu_execution_plan.md). No SSH or cloud provisioning is part of this workflow.
-- Implement the minimal causal simulator, trusted ledger, and one complete generative episode before a large search. Add tests for information leakage, source identity, asynchronous time, duplicate starts, and resource ownership.
-- Implement conventional and fixed-protocol LLM baselines early. A fair comparison is a required deliverable, not something to add after optimizing FULL.
-- Run the 1,000-request pilot and complete representative episodes. Measure calls, latency, memory, simulator throughput, and costs before revising serving concurrency or search size; the GPU count remains one.
-- Implement GPR-ME, ordinary generative MAP-Elites, scalar evolution, and MAPPO; use disjoint development banks. Verify the two theoretical propositions' implementation assumptions and the temporal-graph bound.
-- Freeze protocol, analysis, split manifests, comparator selection, figure-selection rules, and run matrix before viewing confirmatory outcomes.
-- Execute required suites with immutable job keys and resume-safe records. Complete analysis and produce figures/tables from actual logs. Prepare the manuscript according to supported findings.
+Then tune strong classical/fixed-LLM baselines, implement MAPPO, acquire/hash USGS event splits, validate independent VMAS/Gazebo/process execution, and measure workload rows. Only then assess feasibility/power and freeze the exact source/environment/data/analysis/matrix before confirmatory access. Do not infer a full-study forecast from the repeated-context pilot; the 650,000-call envelope and old 250–700-hour range remain provisional.
 
-## Files and directories to create during implementation
+## Rules that persist
 
-Use `src/` for simulator/agents/ledger/search/baselines, `configs/` for versioned configurations, `tests/` for meaningful invariants and causal checks, `data/manifests/` for source/split hashes, `protocol/` for frozen protocols, `runs/` for execution manifests and metrics, `analysis/` for aggregation, `figures/` for reproducible figure bundles, and `manuscript/` for LaTeX. These are proposed locations, not existing executables. Keep bulky raw artifacts out of ordinary Git history and retain their hashes.
+- Work directly on `main`, inside this project; preserve siblings and existing history. Explicitly stage verified milestones. Do not push, create branches/worktrees, or submit.
+- Use local RTX 5000 Ada only, discovered by UUID. No cloud/SSH, Quadro compute, driver reinstall or reboot. The launcher isolates the correct card and preserves unrelated workloads.
+- Keep BF16, two requests and 4,096 total context as the measured starting configuration. Document and apply future serving changes fairly before freeze; reduce concurrency before considering precision changes.
+- Keep private causal information, asynchronous physics, fixed physical sensors, bounded software replication, and model-selected executable plans. No scripted fallback masquerading as generation.
+- Keep raw attempts, failures and checksums. Never overwrite completed run directories. Current code must not silently reinterpret historical worlds; use the recorded source loader.
+- H1 +0.05, H2 +0.02, H3 +0.03, G1 -0.02 and G2 remain prospective. Development zero violations and zero service are neither confirmed nor failed registered hypotheses.
 
-Create a small persistent `progress.md` recording current phase, completed gates, exact resume command once it exists, running job IDs, artifact locations, budget used/remaining, failures, and next action. Do not claim that a command is available until implemented and tested. Keep a job ledger rather than relying on chat memory to resume work.
+## Paper state
 
-## Scientific decisions to preserve
-
-- Physical bodies and sensors remain fixed; only bounded software agents replicate.
-- Shared GPU weights do not imply shared agent context. Every request must be causally local.
-- The proposed novelty is recovery-guided protocol search, not generic LLM swarms or credit conservation.
-- Primary targets remain H1 +0.05, H2 +0.02, H3 +0.03, G1 -0.02, and zero executed structural violations, subject to registered uncertainty.
-- Theory consists of the conditional conserved-credit result and a deadline-aware evidence bound. The bound is common across methods only with common fixed mobility.
-- Include five independent searched-policy seeds and separate stress, composition, healthy, and external suites; do not count agents or timesteps as independent trials.
-- The detailed subtotal is 507,936 estimated model requests, with a provisional 650,000-request envelope; the legacy 250–700 GPU-hour range is not measured on this local GPU. Four fixed training episodes per candidate and the matched eight-body scaling reference are included. Replace estimates with the pilot, not undocumented optimistic assumptions.
-- Deliver four rich figures and two compact tables by default, with explicit negative findings and fidelity limits.
-
-## Completion test
-
-Research is complete only when the frozen required runs, theory checks, fidelity validation, cost accounting, and analysis are finished; the figures/tables regenerate from recorded inputs; and the manuscript states what the results support. If work is blocked or the budget/deadline prevents completion, leave a precise resume state and identify incomplete claims. Never synthesize successful results, hide failed runs, or call a simulation a field deployment.
+The reviewed draft is 14 pages, with four honest development figures, two tables, native equations/algorithms and explicit missing-evidence claims. All pages were visually inspected; the source/PDF/render hash verifier passes. Fourteen pages exceeds the conference’s preferred approximately twelve, so length remains a submission gate. Read `manuscript/build_audit.json` for current PDF/source hashes and the page review. It is not ready for submission. The official December 22, 2026 deadline was rechecked; about twelve pages are preferred, double-blind review applies, and final author/package information remains pending. Rebuilding requires a new all-page visual review.
