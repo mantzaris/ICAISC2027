@@ -1,0 +1,31 @@
+{
+  "schema": "gprme.descriptor_audit_loader_repair.v1",
+  "recorded_utc": "2026-12-01T18:56:31.298254+00:00",
+  "failure": "Frozen snapshot decoder omitted explicit import of captured mechanisms module; MechanismState was not registered.",
+  "change": "Import mechanisms from the same hash-isolated trusted package before decoding. Unknown types remain rejected.",
+  "experimental_sources_or_evidence_changed": false,
+  "actual_model_requests": 0,
+  "closed_snapshots_censused": 38,
+  "missing_types": [
+    "MechanismSpec",
+    "MechanismState"
+  ],
+  "regression_tests_passed": 12,
+  "failed_audit_log": {
+    "path": "work/compact_search_v1/run0/original_descriptor_audit.log",
+    "sha256": "a5dd198cef9fa760d35ec05d0dfe438f39cac0febe7cfe6e6155fe89321f1346"
+  },
+  "repaired_auditor_sha256": "2fdfe5fb566f2270f8e4788baae07faf4cb1023ddba65ce0bb57a7e74d76f367",
+  "test_log": {
+    "path": "work/compact_study_v1/descriptor-audit-loader-tests.log",
+    "sha256": "e6742da211b83648b4a13b292c886fcca161f6b4d06f1ddbf0e2b27a24d326cf"
+  },
+  "retry_scope": "CPU audit only; original19candidate152stage experiment is complete and never repeated. Search queue did not dispatch any mutation or candidate before this prerequisite failed. Reporting run0 stopped by exact-process watchdog; retained as failed.",
+  "status": "complete_closed_pilot_audit_passed_after_trusted_type_loader_fix",
+  "independent_audit": {
+    "path": "data/manifests/descriptor_pilot_v1/independent_audit.json",
+    "sha256": "9c456ffbd35c0d4b2d86b1ca4e1f585da4be797a0e9a3e6b72680be45a87fef4"
+  },
+  "confirmed_stages": 152,
+  "old_descriptor_grid_status": "descriptor_edges_collapsed"
+}

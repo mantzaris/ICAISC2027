@@ -44,7 +44,10 @@ def frozen_modules(directory):
     name='_descriptor_audit_frozen_'+digest({'inventory':inventory,'directory':str(directory.resolve())})
     spec=importlib.util.spec_from_file_location(name,directory/'__init__.py',submodule_search_locations=[str(directory)])
     package=importlib.util.module_from_spec(spec);sys.modules[name]=package;spec.loader.exec_module(package)
-    return {part:importlib.import_module(name+'.'+part) for part in ('world','snapshot','schema','prompting')}
+    # Snapshot decoding must register trusted mechanism types from this same
+    # captured package, without importing a type named by untrusted data.
+    return {part:importlib.import_module(name+'.'+part)
+            for part in ('world','snapshot','schema','prompting','mechanisms')}
 
 
 def recompute_service(events,network,world,tasks,genome):

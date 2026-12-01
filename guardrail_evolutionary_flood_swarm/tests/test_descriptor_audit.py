@@ -78,12 +78,25 @@ class FrozenAuditImportTests(unittest.TestCase):
             root=Path(folder);packages=[]
             for index in (1,2):
                 p=root/str(index);p.mkdir();(p/'__init__.py').write_text('')
-                for part in ('world','snapshot','schema','prompting'):
+                for part in ('world','snapshot','schema','prompting','mechanisms'):
                     (p/(part+'.py')).write_text('VALUE='+str(index)+'\n')
                 packages.append(p)
             left=audit.frozen_modules(packages[0]);right=audit.frozen_modules(packages[1])
             self.assertEqual(left['world'].VALUE,1);self.assertEqual(right['world'].VALUE,2)
             self.assertNotEqual(left['world'].__name__,right['world'].__name__)
+
+    def test_frozen_mechanism_state_roundtrip_uses_its_own_registered_types(self):
+        frozen=audit.frozen_modules(ROOT/'src/gprme')
+        state=frozen['mechanisms'].MechanismState(
+            spec=frozen['mechanisms'].MechanismSpec(arm='full',seed=91),
+            counters={'explicit_unit_fixture':3})
+        decoded=frozen['snapshot'].decode(frozen['snapshot'].encode(state))
+        self.assertIs(type(decoded),frozen['mechanisms'].MechanismState)
+        self.assertIs(type(decoded.spec),frozen['mechanisms'].MechanismSpec)
+        self.assertEqual(decoded.spec.seed,91)
+        self.assertEqual(decoded.counters,{'explicit_unit_fixture':3})
+        with self.assertRaisesRegex(ValueError,'unregistered snapshot type'):
+            frozen['snapshot'].decode({'$type':'not_a_trusted_plugin','state':{}})
 
 
 class TransportAuditTests(unittest.TestCase):
