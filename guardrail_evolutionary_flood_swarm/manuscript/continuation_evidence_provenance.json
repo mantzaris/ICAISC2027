@@ -1,0 +1,34 @@
+{
+  "status": "closed_development_evidence_only",
+  "confirmatory": false,
+  "input_sha256": {
+    "data/manifests/private_plan_v3_qualification_audit.json": "6b80d25e6b53c0cd20f86a4067e1a5846f224df5f55d5ee3c8ee3fdf654c02ac",
+    "data/manifests/private_plan_v4_qualification_audit.json": "7cc77cbb7ab607186f16971d892ef67a1ca61c0bc28b54cff6fff9a0074794aa",
+    "data/manifests/classical_tuning_20261201T112129639235Z.json": "5ba5fb9a432df9d971106e9bfe92d69f6153d375d72d4281eaef12fb7e733a21",
+    "data/manifests/classical_tuning_20261201T112129639235Z_audit.json": "f95cf58c7c85d6f33374cd18a1131bba607cae0a20b846221fdab858009707a4",
+    "data/manifests/mutation_v2_independent_audit.json": "197060bcf0ec03dba98b613e092f3b459f4c8761e87f8a86c12a41d60bf79340",
+    "data/manifests/mutation_delta_v3_independent_audit.json": "f80fbde3f7e671aedcfb56249600788efc83d7c3b9dd1e48ca22d8ab2da1a77b",
+    "data/manifests/mutation_exploration_v4_independent_audit.json": "cab99f5f44ac6a9083c9b0aa2bc691442cdaab7acb7726d94f3b480754f0166b",
+    "data/manifests/process_fidelity_v4_audit.json": "861b202b21ed2727a1860662e82c3ce3196197b1993465fdaabca08bd6ab4742",
+    "data/manifests/latency_kernel_v1_audit.json": "167fad80b8332fdd288688e8fdcbfd6ca5a8b936e1847f26b4e1aea4567d84f4",
+    "data/manifests/gateway_503_v4_audit.json": "4b89cbfbcefcda834f3548768699eea3b46bd80774f5d4c3c914cff5f359363f",
+    "data/manifests/panel_integration_independent_audit.json": "bc343f397b5cf5352dc0a881229b9e847b390351db6abfdbb1aa7b15a50838a0",
+    "data/manifests/current_runtime_capacity_v4.json": "aa260d0c3a8ea2d2025743c5b85ad8165c0c496f4dc220e7e1acdb01479f4072",
+    "data/manifests/native_adapter_validation_v3.json": "9d720034e231dbb357246e5e06a502bee866c7266a59044117c50bfe0f79d9e3",
+    "data/manifests/native_adapter_validation_v3_audit.json": "1bce6c59ba70cc06c02701b665d484b3de5dbed5192f4cf318a3dccd228e5238"
+  },
+  "panel_data": {
+    "path": "data/manifests/fig_dev_continuation_panels.json",
+    "sha256": "47bb3eb4a57df83f9973cb0dcc41f6e74b314a54c29880fe516e44915cfcf42e"
+  },
+  "writer_sha256": "5daaae232237c35aa695f06607986626acf57ee82405a5ca83c9727b4d41bdab",
+  "outputs": {
+    "manuscript/continuation_checks.tex": "119ffac5a2d1d1db345a74969be772686f9f6c6d4160f44edfe8b9dd1763b5e7",
+    "manuscript/continuation_table.tex": "108fc1b71b629e1d15359a1c10691666aa4c54cec3f71fe47f45ef9eb493ddb2"
+  },
+  "limitations": [
+    "No confirmatory outcomes or active learning-curve performance used.",
+    "Training selection, repeated qualification worlds and single process realizations are explicitly distinct.",
+    "Historical all-zero integration remains; later work never rewrites old outcomes."
+  ]
+}

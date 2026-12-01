@@ -8,6 +8,8 @@ python3 "$project/manuscript/write_development_evidence.py"
 python3 "$project/manuscript/write_local_episode_evidence.py"
 python3 "$project/manuscript/write_mixed_pilot_evidence.py"
 python3 "$project/manuscript/write_final_development_evidence.py"
+python3 "$project/manuscript/write_continuation_evidence.py"
+MPLCONFIGDIR="$PWD/$project/work/mpl" "$project/.venv/bin/python" "$project/analysis/plot_continuation_evidence.py"
 python3 "$project/manuscript/verify_figure_evidence.py"
 export TEXINPUTS="$PWD/$project/manuscript/template:${TEXINPUTS:-}"
 for pass in 1 2; do

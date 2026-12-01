@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "closed_inventory_through_sampling_mutation_v4",
+  "confirmatory": false,
+  "physical_calls_by_this_analysis": 0,
+  "stages": [
+    {
+      "stage": "historical_serving_and_seven_failed_episodes",
+      "source": "local_pilot_analysis.json",
+      "physical_model_calls": 1697,
+      "allocated_gpu_seconds": 3364.435133593004,
+      "board_energy_joules": 616054.0629999998,
+      "scope": "Nine disjoint historical intervals; includes mixed 10/1000 workloads and all seven failed generative episodes."
+    },
+    {
+      "stage": "v3_qualification",
+      "source": "private_plan_v3_qualification_audit.json",
+      "physical_model_calls": 164,
+      "allocated_gpu_seconds": 397.66627719600365,
+      "board_energy_joules": 76112.39300000001,
+      "scope": "Two complete qualification episodes. The v4 responses later reused for latency fitting are counted only here."
+    },
+    {
+      "stage": "v4_qualification",
+      "source": "private_plan_v4_qualification_audit.json",
+      "physical_model_calls": 180,
+      "allocated_gpu_seconds": 360.70112916599464,
+      "board_energy_joules": 57621.625,
+      "scope": "Two complete qualification episodes. The v4 responses later reused for latency fitting are counted only here."
+    },
+    {
+      "stage": "schema_isolation",
+      "source": "schema_isolation_development.json",
+      "physical_model_calls": 10,
+      "allocated_gpu_seconds": 35.98297936500603,
+      "board_energy_joules": 6523.787,
+      "scope": "Ten diagnostic model calls, including all contract-invalid outputs; no task execution."
+    },
+    {
+      "stage": "mutation_rollout_probe_integration",
+      "source": "panel_integration_independent_audit.json",
+      "physical_model_calls": 394,
+      "allocated_gpu_seconds": 969.0274038659918,
+      "board_energy_joules": 190682.52800000002,
+      "scope": "One identity mutation plus four ordinary and four probe runs. Inherited pending responses are not recounted."
+    },
+    {
+      "stage": "controlled_gateway_outage",
+      "source": "gateway_503_v4_audit.json",
+      "physical_model_calls": 32,
+      "allocated_gpu_seconds": 180.82271137799398,
+      "board_energy_joules": 11854.876,
+      "scope": "96 HTTP attempts: 32 physical model forwards and 64 injected 503 responses. Injected failures remain in the measured allocation and energy."
+    },
+    {
+      "stage": "four_live_process_cases",
+      "source": "process_fidelity_v4_audit.json",
+      "physical_model_calls": 277,
+      "allocated_gpu_seconds": 722.609435280996,
+      "board_energy_joules": 99449.28700000001,
+      "scope": "Four fresh direct/process cases; recorded replays and independent audits make no model calls."
+    },
+    {
+      "stage": "mutation_v2",
+      "source": "mutation_v2_independent_audit.json",
+      "physical_model_calls": 24,
+      "allocated_gpu_seconds": 161.15853219099517,
+      "board_energy_joules": 33269.587,
+      "scope": "All 24 outputs charged, including identities, invalid proposals and cosmetic edits. Typed diversity gate failed."
+    },
+    {
+      "stage": "mutation_delta_v3",
+      "source": "mutation_delta_v3_independent_audit.json",
+      "physical_model_calls": 24,
+      "allocated_gpu_seconds": 33.2323819939993,
+      "board_energy_joules": 6248.037,
+      "scope": "All 24 outputs charged, including identities, invalid proposals and cosmetic edits. Typed diversity gate failed."
+    },
+    {
+      "stage": "mutation_exploration_v4",
+      "source": "mutation_exploration_v4_independent_audit.json",
+      "physical_model_calls": 24,
+      "allocated_gpu_seconds": 34.546897058004106,
+      "board_energy_joules": 6361.015,
+      "scope": "All 24 outputs charged, including identities, invalid proposals and cosmetic edits. Typed diversity gate failed."
+    },
+    {
+      "stage": "latency_service_supplement",
+      "source": "latency_kernel_v1_audit.json",
+      "physical_model_calls": 160,
+      "allocated_gpu_seconds": 234.88380142300593,
+      "board_energy_joules": 46021.11,
+      "scope": "160 additional service calls only. The other 180 fit responses belong to v4 qualification above. Allocation uses collector window, not the inner request-stage stopwatch."
+    }
+  ],
+  "totals": {
+    "physical_model_calls": 2986,
+    "allocated_gpu_seconds": 6495.066682510995,
+    "board_energy_joules": 1150198.308
+  },
+  "excluded": [
+    "Active 24-case timing panel and all later GPU stages.",
+    "CPU-only conventional tuning, MAPPO training, native checks, replays, audits and rendering: no model calls; host CPU costs are reported separately.",
+    "Unobserved server setup/idle and any work outside these explicit intervals: unknown, not zero."
+  ],
+  "interpretation": "Sum of disjoint stage allocation windows on the selected RTX GPU, not active kernel time. Device-wide measured board energy excludes host electricity. This inventory is not a task-performance or method comparison.",
+  "input_sha256": {
+    "data/manifests/local_pilot_analysis.json": "1eb347358165fa50f5bb33bf5dda299d4f11ee5ee897fef01f5267ebcbd95451",
+    "data/manifests/private_plan_v3_qualification_audit.json": "6b80d25e6b53c0cd20f86a4067e1a5846f224df5f55d5ee3c8ee3fdf654c02ac",
+    "data/manifests/private_plan_v4_qualification_audit.json": "7cc77cbb7ab607186f16971d892ef67a1ca61c0bc28b54cff6fff9a0074794aa",
+    "data/manifests/schema_isolation_development.json": "98e882f4513269a4a029d7a59af1d8650f98721c653cb492eb8daa36c9bc5f7a",
+    "data/manifests/panel_integration_independent_audit.json": "bc343f397b5cf5352dc0a881229b9e847b390351db6abfdbb1aa7b15a50838a0",
+    "data/manifests/gateway_503_v4_audit.json": "4b89cbfbcefcda834f3548768699eea3b46bd80774f5d4c3c914cff5f359363f",
+    "data/manifests/process_fidelity_v4_audit.json": "861b202b21ed2727a1860662e82c3ce3196197b1993465fdaabca08bd6ab4742",
+    "data/manifests/mutation_v2_independent_audit.json": "197060bcf0ec03dba98b613e092f3b459f4c8761e87f8a86c12a41d60bf79340",
+    "data/manifests/mutation_delta_v3_independent_audit.json": "f80fbde3f7e671aedcfb56249600788efc83d7c3b9dd1e48ca22d8ab2da1a77b",
+    "data/manifests/mutation_exploration_v4_independent_audit.json": "cab99f5f44ac6a9083c9b0aa2bc691442cdaab7acb7726d94f3b480754f0166b",
+    "data/manifests/latency_kernel_v1_audit.json": "167fad80b8332fdd288688e8fdcbfd6ca5a8b936e1847f26b4e1aea4567d84f4"
+  },
+  "analysis_sha256": "efbb2de72fdaf39e1fc8cdf136cd5f6c97090971bc75ce4f4a316b47a8d90c54"
+}

@@ -1,3 +1,11 @@
+# Latest active handoff — 2026-12-01T13:12:42.791349+00:00
+
+Read the top of `progress.md` and `work/active_continuation_checkpoint.json`; earlier states below are historical. Full MAPPO session12968 and paired timing session27213 are running. **Do not duplicate either queue or launch another GPU stage.** The 15-page development manuscript is now rebuilt and reviewed; use `python3 manuscript/verify_reviewed_build.py` to check its 83 bound file hashes. The study and all confirmatory claims remain incomplete.
+
+After timing closes, inspect its declared final analysis, preserve failed/inconclusive gates, and independently audit costs. Only then run reviewed, committed mutation v5 from a freshly verified source snapshot; it includes a disclosed ordinary-only feedback digest correction. No descriptor edges or search results exist yet. Preserve the 20 GiB reserve, raw failures, all checkpoints and verified archives. Exact active paths and counts are in the top progress checkpoint.
+
+---
+
 # Active study continuation — December1,2026
 
 This is an active-job handoff, not study completion. Read the latest top checkpoint in `progress.md` first; historical states below are superseded.

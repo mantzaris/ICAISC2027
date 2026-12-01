@@ -24,13 +24,13 @@ def panel(y, label):
 
 panel(12,'A  Fixed bodies and private local contexts')
 box(35,70,315,170,'Platform A',('Sensor + radio','Private memory','Typed local plan','One actuator'))
-box(465,70,290,128,'Frozen model',('Separate requests','Weights only'))
+box(465,70,290,128,'Frozen model',('Separate requests','Shared serving'))
 box(840,70,320,170,'Platform B',('Fixed sensor B','Agent B + child','Same sensor identity','Physics continues'))
 arrow(350,112,465,112); arrow(840,112,755,112)
 arrow(840,218,350,218); text(595,252,'Delivered messages only',27,anchor='middle')
 text(600,288,'No evaluator truth or future failures in actor contexts.',26,'bold','#9c423e','middle')
 panel(328,'B  Offline evolution with a recovery coordinate')
-box(35,392,205,112,'Mutation',('Typed genome','Fixed model'))
+box(35,392,205,112,'Mutation',('Protocol','Fixed model'))
 box(275,392,205,112,'Rollouts',('4 fixed worlds','Quality C'))
 box(515,392,205,112,'Cut probes',('2 snapshots','4 × 30 s'))
 box(755,392,200,112,'Archive',('ρ and R','Quality ties'))
@@ -57,6 +57,6 @@ for ext in ('pdf','png'):
     command = ['inkscape',str(p),f'--export-filename={OUT / (p.stem + "." + ext)}']
     if ext=='png': command.append('--export-width=2400')
     subprocess.run(command,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-manifest = {'kind':'conceptual_method_schematic','measured_results':False,'source':'analysis/plot_method.py','input_plans':['methodological_plan.md','paper_figures_submission_plan.md'],'caption':'All panels are conceptual. The empty archive is illustrative, not a measured search. The evidence cut is a mathematical example, not a simulated outcome.','sha256':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (p,OUT/'fig01_method.pdf',OUT/'fig01_method.png')}}
+manifest = {'kind':'conceptual_method_schematic','measured_results':False,'source':'analysis/plot_method.py','source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'input_plans':['methodological_plan.md','paper_figures_submission_plan.md'],'caption':'All panels are conceptual. The empty archive is illustrative, not a measured search. The evidence cut is a mathematical example, not a simulated outcome.','sha256':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (p,OUT/'fig01_method.pdf',OUT/'fig01_method.png')}}
 (OUT/'fig01_provenance.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps(manifest,indent=2))

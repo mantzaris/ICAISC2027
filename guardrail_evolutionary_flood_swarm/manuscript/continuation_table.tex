@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Selected closed development stages. Costs include rejected and identity outputs within each stage. The outage row has 96 HTTP attempts: 32 model forwards and 64 injected failures. Task entries are descriptive, use different stage definitions, and are not method-effect estimates. Earlier seven failed episodes, mixed 1,000 serving workload, v3 qualification and expiry diagnostics remain in the reproducibility archive. CPU conventional tuning and active MAPPO training are reported separately.}\label{tab:results}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}X r r r l@{}}
+\toprule
+Stage & Model calls & GPU s & kJ & Task / gate result \\
+\midrule
+V4 qualification & 180 & 360.7 & 57.62 & 4/16; 1/16 \\
+Four-world / four-probe & 394 & 969.0 & 190.68 & all eight scores 0 \\
+Direct / process cases & 277 & 722.6 & 99.45 & 4; 2; 4; 5 of 16 \\
+Controlled HTTP503 & 32 & 180.8 & 11.85 & 0/16 \\
+Three mutation pilots & 72 & 228.9 & 45.88 & typed gates fail \\
+Service supplement & 160 & 234.9 & 46.02 & no task execution \\
+\bottomrule
+\end{tabularx}
+\end{table}

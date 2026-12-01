@@ -2,14 +2,15 @@
   "kind": "conceptual_method_schematic",
   "measured_results": false,
   "source": "analysis/plot_method.py",
+  "source_sha256": "b5217ee07fef8e48c72546260a5550075ed6e8c570ef9d2e5912d7c936d2b561",
   "input_plans": [
     "methodological_plan.md",
     "paper_figures_submission_plan.md"
   ],
   "caption": "All panels are conceptual. The empty archive is illustrative, not a measured search. The evidence cut is a mathematical example, not a simulated outcome.",
   "sha256": {
-    "fig01_method.svg": "def3f828d9faed5049cf9effb56b84afc4edb0b184ce22f96a81aa44ac9c9a86",
-    "fig01_method.pdf": "d0bf38b4ea2c72a9c38922a9f970030c4ae901a830787a28edff3333c670e5b7",
-    "fig01_method.png": "54d02269cf40f4e7e4618d2d62225a972c528c1a35369b17c51252dbd5cb8e14"
+    "fig01_method.svg": "559d916a82958f68e508066a4092099cec8fef4ffda08fe0a93b39e177f6bf3f",
+    "fig01_method.pdf": "b741db147eb8f009607fbdb4ec1ce74d2d10710604e73cb83c518c25cf275ae4",
+    "fig01_method.png": "bb4fc7414f9e902681299266f552ebe723cf5f6af92a91ebf2fe5f65ddc29b67"
   }
 }

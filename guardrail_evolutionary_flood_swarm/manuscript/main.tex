@@ -4,6 +4,7 @@
 \usepackage[varvw]{newtxmath}
 \usepackage{graphicx,amsmath,booktabs,tabularx,microtype}
 \usepackage{algorithm,algpseudocode}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\method}{GPR-ME}
 \newcommand{\missing}{\textit{unmeasured}}
@@ -16,10 +17,10 @@
 \begin{document}
 \raggedbottom
 \maketitle
-\begin{center}\fbox{\parbox{0.91\textwidth}{\textbf{Incomplete research draft -- not ready for submission.} Methods and hypotheses below specify the intended study. The mixed 1,000-request workload is complete; broader feasibility gates, protocol freeze, confirmatory experiments, and fidelity validation remain incomplete. No empirical superiority or field-validation claim is made.}}
+\begin{center}\fbox{\parbox{0.91\textwidth}{\textbf{Incomplete research draft -- not ready for submission.} Methods and hypotheses below specify the intended study. Local serving, qualification and conventional tuning are complete. Full MAPPO training and timing validation are active; native development checks are closed, while mutation diversity, search, protocol freeze and confirmatory comparisons remain incomplete. No empirical superiority or field-validation claim is made.}}
 \end{center}
 \begin{abstract}
-Civilian flood monitoring requires fresh evidence from independent sensors to reach gateways despite communication failures. Generative Partition-Recoverability MAP-Elites (\method) proposes to evolve local generative protocols using ordinary completion quality within an archive indexed by charged software capacity and counterfactual recovery after communication cuts. A frozen language model generates local executable plans; software descendants share physical resources and retain observation identities. We formalize conditional authorization conservation and a deadline-aware evidence bound. The prospective evaluation compares ordinary quality-diversity search, scalar evolution, a fixed generative protocol, MAPPO, and conventional control. A local 1,000-request serving workload completed, but all seven generative development episodes achieved zero valid tasks. A separate conventional feasibility check confirms realized task opportunities. These checks do not evaluate searched protocols or registered margins. Confirmatory comparisons, complete cost accounting, and transfer remain pending.
+Civilian flood monitoring requires fresh evidence from independent sensors to reach gateways despite communication failures. Generative Partition-Recoverability MAP-Elites (\method) proposes to evolve local generative protocols using ordinary completion quality within an archive indexed by charged software capacity and counterfactual recovery after communication cuts. A frozen language model generates local executable plans; software descendants share physical resources and retain observation identities. We formalize conditional authorization conservation and a deadline-aware evidence bound. The prospective evaluation compares ordinary quality-diversity search, scalar evolution, a fixed generative protocol, MAPPO, and conventional control. A 1,000-request serving workload completed. Seven early generative episodes and a later two-episode interface revision yielded no tasks; the next qualification revision completed 4/16 and 1/16. Conventional tuning completed 288 episodes, while three mutation pilots failed typed diversity. These are development outcomes, not searched-policy comparisons. Full MAPPO training and timing validation are active. Separate native development checks have completed; confirmatory margins and selected-method transfer remain unevaluated.
 
 \keywords{Quality-diversity \and Generative agents \and Swarm coordination \and Evidence provenance \and Fault recovery}
 \end{abstract}
@@ -34,7 +35,7 @@ QED uses environmental diversity for resilient repertoires~\cite{qed}; SMBO and 
 
 \section{Problem and Execution Model}
 \subsection{Bodies, agents, and evidence}
-Let $N$ physical bodies each host a fixed sensor and a trusted actuator/radio executor. Several software agents may reside on one body. Each agent owns a private memory, evidence references, commitments, role, and current plan. A shared inference server shares immutable model weights only. Its request builder exposes local observations, delivered messages, and permitted inherited state, excluding evaluator truth, future faults, and unreceived information.
+Let $N$ physical bodies each host a fixed sensor and a trusted actuator/radio executor. Several software agents may reside on one body. Each agent owns private memory, evidence references, a role, and a current plan; negotiated commitments remain an unimplemented extension. Agents have no shared conversational memory; requests share immutable model weights and serving resources, including scheduling and prefix caching. Its request builder exposes local observations, delivered messages, and permitted inherited state, excluding evaluator truth, future faults, and unreceived information.
 
 Task $j$ specifies release $r_j$, deadline $d_j$, location, modality, source count $k_j$, age limit $a_j$, weight $w_j>0$, and reporting gateway. Tasks are generated independently of the controller. Newly released requests reach agents through modeled communication or local sensing events. Every issued task remains in the scoring denominator, including requests that no agent receives.
 
@@ -48,28 +49,27 @@ Raw completed tasks per 100 issued are reported separately. A five-point weighte
 \subsection{Executable generation and causal time}
 Qwen3-8B weights and tokenizer use one pinned immutable snapshot. The local development server is vLLM 0.11.0 with a recorded device-UUID compatibility patch, unchanged kernels and BF16 precision. Limits are 4,096 prompt-plus-output tokens, 192 runtime output tokens, and 1,024 mutation output tokens. Any pre-freeze revision must use disjoint development evidence.
 
-The executable version-2 genome has at most four roles, eight allowlisted triggers, three typed private-store retrieval clauses, and a permutation of three message priorities. Startup, four-step plan limits, within-class message order, credit-control traffic, and resource caps remain common. Primitives cover motion, sampling, inspection, corroboration requests, typed messages, role changes, descendant requests, retirement, and waiting. Plans carry expiry, preconditions, steps, evidence references, and a fallback. Separate resource-request fields and full commitment/reflection semantics remain unfinished. The independent compiler rejects invalid structures; trusted executors recheck permissions and resources. A plan-local \texttt{\$sample} handle references that plan's acquired observation without creating a sensor identity. Generation schemas omit costly string-length and unsupported uniqueness constraints; independent admission retains those bounds. Decoding is not a safety guarantee.
+The executable version-2 genome has at most four roles, eight allowlisted triggers, three typed private-store retrieval clauses, and a permutation of three message priorities. Startup, four-step plan limits, within-class message order, credit-control traffic, and resource caps remain common. Primitives cover motion, sampling, inspection, corroboration requests, typed messages, role changes, descendant requests, retirement, and waiting. Plans carry expiry, preconditions, steps, evidence references, and a fallback. Optional cited model reflections enter only the originating agent's untrusted assertions; factual entailment and negotiated commitments are not established. Separate resource-request fields remain unfinished. The current mutation language fixes role definitions while allowing typed scheduling/retrieval/priority and instruction changes. The independent compiler rejects invalid structures; trusted executors recheck permissions and resources. A plan-local \texttt{\$sample} handle references that plan's acquired observation without creating a sensor identity. Generation schemas omit costly string-length and unsupported uniqueness constraints; independent admission retains those bounds. Decoding is not a safety guarantee.
 
-Requests snapshot causal local state. Physics, sensing, and delivery continue during inference; late or stale plans can be rejected. One pending request per agent, a two-second trigger debounce, and shared descendant budgets bound deliberation. Algorithm~\ref{alg:runtime} states the intended ordering.
+Requests snapshot causal local state. Physics, sensing, and delivery continue during inference; late or stale plans can be rejected. One pending request per agent, a two-second trigger debounce, and shared descendant budgets bound deliberation. In calibrated mode, a pinned empirical service draw assigns each request to a two-server virtual queue. Its logical completion boundary is fixed before generation; the actual model result is awaited computationally at that boundary without shifting simulated availability. This discrete-event model is distinct from measured wall-clock deployment and requires its own validation. Algorithm~\ref{alg:runtime} states the intended ordering.
 
-\begin{algorithm}[H]
+\begin{algorithm}[!tb]
 \caption{Asynchronous local execution contract}\label{alg:runtime}
 \begin{algorithmic}[1]
-\Require Frozen genome, local agent stores, trusted executor, physical and network state
-\For{each integration tick in registered event order}
- \State Advance physics with previously admitted controls
- \State Complete sensing; deliver only packets whose arrival time has passed
- \State Update private evidence and commitments from those local events
- \For{each completed model request}
-  \State Parse plan; recheck expiry, preconditions, provenance, and resources
-  \State Admit or record rejection and apply the defined fallback
+\Require Frozen genome, private stores, trusted executor, physical/network state
+\For{each integration tick}
+ \State Advance clock; apply due host faults; advance prior motion controls
+ \State Announce released tasks; deliver eligible packets; process child startup
+ \State Quarantine unresolved launches when their registered timeout elapses
+ \For{each live agent in stable identifier order}
+  \State Collect only causally available response; validate and admit or reject
+  \State Execute at most one current-plan primitive under trusted checks
+  \If{agent remains live, a trigger is ready, and budgets permit}
+   \State Build its post-execution private context; submit one request
+  \EndIf
  \EndFor
- \State Arbitrate one actuator authority and bounded radio service per body
- \For{each eligible agent with a decision event and available shared budget}
-  \State Snapshot its causal context and enqueue at most one request
- \EndFor
- \State Execute admitted primitives; reserve durably before child launch
- \State Record evidence, decisions, request times, messages, and credit transitions
+ \State In zero-latency diagnostic, collect new plans; execute next normal tick
+ \State Check credit/resource invariants; meter and retain all attempted work
 \EndFor
 \end{algorithmic}
 \end{algorithm}
@@ -105,7 +105,7 @@ Four continuations define a search descriptor, not a rare-event reliability esti
 
 A nominal $6\times6$ archive retains the greatest ordinary quality within each cell. Bin edges come from a common disjoint pilot genome panel and are frozen before search comparisons. Collapsed quantile edges must be reported and addressed before claiming 36 effective cells. Ties favor lower measured training cost, then stable genome hash. Invalid mutations consume proposal budget. The starting budget is 64 proposals per method/seed; any development revision precedes test access.
 
-\begin{algorithm}[H]
+\begin{algorithm}[!tb]
 \caption{Generative Partition-Recoverability MAP-Elites}\label{alg:search}
 \begin{algorithmic}[1]
 \Require Frozen grammar, model, training panel, probe bank, validation bank, archive edges
@@ -113,7 +113,7 @@ A nominal $6\times6$ archive retains the greatest ordinary quality within each c
 \For{each budgeted candidate proposal}
  \State Select a parent uniformly from occupied cells, or use a common seed
  \State Request and meter one typed genome mutation
- \If{compilation fails} \State Record invalid proposal; continue \EndIf
+ \If{compilation or admissibility fails, or child is unchanged} \State Record invalid proposal; continue \EndIf
  \State Evaluate four fixed-panel ordinary episodes; compute $\widehat C,\rho$
  \State Fork the two registered snapshots twice each; compute $R$
  \State Locate cell $b=(\rho,R)$ under frozen bin rules
@@ -154,7 +154,7 @@ Fix physical trajectories and contact opportunities $X$. Construct a relaxed tim
 Each successful task has $k_j$ valid observations from distinct physical sensors. Each observation follows an actual acquisition, storage, and transport history reaching the gateway by deadline. The relaxed graph contains every such history and may contain additional ones. Therefore $I_j=1$ implies $z_j=1$. Summation with positive weights yields the result. \qed
 \end{proof}
 
-Sensor-ID bitsets can implement forward propagation. If the state representation omits acquisition times, relaxing freshness is safe for an upper bound; imposing a deadline-time age check could incorrectly remove evidence that arrived fresh earlier. Temporal discretization must not discard feasible actual paths. Twelve tiny graphs are checked against exhaustive path enumeration, including wrong-order links and insufficient independent sensors. A separate fixed-mobility suite supplies a common $U$ across controllers. A bound conditional on a freely chosen trajectory is not a common optimum. Primary comparisons use $C$, never $C/U$.
+Sensor-ID bitsets can implement forward propagation. If the state representation omits acquisition times, relaxing freshness is safe for an upper bound; imposing a deadline-time age check could incorrectly remove evidence that arrived fresh earlier. Temporal discretization must not discard feasible actual paths. Twelve tiny graphs are checked against exhaustive path enumeration, including wrong-order links and insufficient independent sensors. A separate fixed-mobility controller suite is still required to supply a common $U$ across methods. A bound conditional on a freely chosen trajectory is not a common optimum. Primary comparisons use $C$, never $C/U$.
 
 \subsection{Executed bounded checks}
 \input{guardrail_evolutionary_flood_swarm/manuscript/theory_results.tex}
@@ -175,7 +175,7 @@ Figure~\ref{fig:theory} summarizes these bounded development checks.
 \subsection{Environment and fair baselines}
 The provisional environment has eight differential-drive carriers in $40\times40$ m, 180-second episodes, 0.1-second steps, and 0.5 m/s maximum speed. It issues 12--24 tasks with 45--90-second deadlines and a 15-second freshness limit. Radio service is 2 KiB/s per body, with 12 m range and 512-byte fragments. These values are uncalibrated engineering assumptions. A common deterministic visibility-graph planner uses clearance and stop--turn--go tracking. Ordinary motion and braking integrate the acceleration bound, including after target removal or energy depletion. Exceptional collision-prevention projections may stop abruptly; their events and implied deceleration are separately logged. Thus acceleration is not unconditionally bounded, and contact deadlock remains possible.
 
-All methods use the same causal actor information, executable primitives, physical bodies, low-level controller, and deterministic enforcer (Table~\ref{tab:methods}). MAPPO~\cite{mappo} may use centralized critic information during training but must execute local actors. Conventional control retains its cheaper inference latency; forcing LLM-like delay on it is diagnostic only. VMAS~\cite{vmas} and an independent Gazebo adapter are planned fidelity targets. A standard-library reference implementation is not a substitute for those engine comparisons.
+All methods use the same causal actor information, executable primitives, physical bodies, low-level controller, and deterministic enforcer (Table~\ref{tab:methods}). MAPPO~\cite{mappo} may use centralized critic information during training but must execute local actors. Conventional control retains its cheaper inference latency; forcing LLM-like delay on it is diagnostic only. Native VMAS~\cite{vmas} and Gazebo adapters now have retained development trials. Primitive calibration does not establish bounded-actuator or full-policy transfer; matched independent validation remains required.
 
 \begin{table}[t]
 \caption{Planned methods and resource matching. All use the same physical task and trusted execution interface; this is a design table, not evidence that each method has been trained.}\label{tab:methods}
@@ -202,24 +202,28 @@ Comparators are selected only by development validation. H1 compares FULL with t
 Average nested realizations within each block/seed. A 10,000-resample crossed bootstrap resamples blocks jointly across methods and seeds independently per method, unless matched searches are preregistered; equal seed numbers alone do not justify pairing. Display two-sided 95\% intervals. A target passes only when its 2.5th-percentile lower bound exceeds its margin; crossing is inconclusive. Sample-size decisions use development variance before test access.
 
 \subsection{Mechanisms, cost, and fidelity}
-Mechanism arms remove memory, replication, or communication; shuffle message meaning while preserving transport/provenance framing; or remove modeled inference delay. Deterministic generation replacements retain the selected genome and interfaces under actual and latency-matched timing. No-communication compensation requires a separate arm. Policy failures remain outcomes.
+Prospective mechanism arms suppress episodic retrieval while retaining live tasks, plans and trusted provenance; disable replication or peer coordination while preserving external task/report delivery; or remove modeled inference delay. Evidence-content shuffling causally permutes equal-byte authentic records with their provenance attached; it makes no free-text meaning claim and requires a coverage audit. Explicitly non-generative deterministic replacements retain the selected genome and production interfaces under diagnostic CPU-composition and matched virtual-service timing; they receive no fabricated model calls or GPU charges. Communication-budget compensation is a separate arm. Policy failures remain outcomes. These amended interventions are unexecuted.
 
-Scaling evaluates 8/16/24 bodies under per-body and fixed budgets; fixed-total runs retain eight initial agents, $B=16$, and 96 requests. Separate-process replay tests isolation, then fresh generation tests stochastic execution. Matched VMAS/Gazebo transfer uses unchanged protocols. These registered comparisons remain missing.
+Scaling evaluates 8/16/24 bodies under per-body and fixed budgets; fixed-total runs retain eight initial agents, $B=16$, and 96 requests. Separate-process replay tests isolation, then fresh generation tests stochastic execution. Matched VMAS/Gazebo transfer uses unchanged protocols. The four-case process development gate has executed; the selected-method mechanism, scaling and native-transfer matrices remain uncompleted.
 
-Cost includes rejected requests, failed episodes, tuning, and mutations, separating development/search from runtime. Local execution uses the verified RTX 5000 Ada (32,760 MiB, driver 590.48.01), Qwen3-8B BF16, two concurrent requests, and CPU physics. Actual requests establish serving compatibility. GPU allocation time and board energy are measured; host electricity and unobserved startup/idle intervals are not. The provisional 650,000-request envelope and legacy 250--700 GPU-hour range are not forecasts for this device. Reflection failures and missing burst/profile coverage must be resolved before large runs. The complete draft protocol and evidence manifests accompany this manuscript.
+Cost includes rejected requests, failed episodes, tuning, and mutations, separating development/search from runtime. Local execution uses the verified RTX 5000 Ada (32,760 MiB, driver 590.48.01), Qwen3-8B BF16, two concurrent requests, and CPU physics. Actual requests establish serving compatibility. GPU allocation time and board energy are measured; host electricity and unobserved startup/idle intervals are not. The original 650,000-request envelope is superseded by source-bound current-policy scenarios of 602--794 GPU hours for the original matrix, before remaining development. These extrapolations are neither lower bounds nor qualified forecasts for every method/scale. Failed mutation diversity and remaining fidelity gates still block confirmatory launch. The complete draft protocol and evidence manifests accompany this manuscript.
 
 \section{Evidence Status and Planned Results}
 The CPU reference implements private state, executable version-2 protocols, asynchronous plans, shared navigation, provenance scoring, and a centralized trusted credit ledger. Fsynced append-only streams retain events, trajectories, model outputs, submission contexts, and pre-transmission dispatch intents. Interrupted records require inspection; automatic episode resumption is not claimed. Prompt-policy rejection, transport failure, programming defects, and invariant assertions have separate classifications.
 
-The earlier 74-test checkpoint and twelve conventional reference episodes retain their historical hashes and development-only scope. Actual Qwen episodes now provide interface evidence. None establishes the registered hypotheses, a distributed deployment, or VMAS/Gazebo fidelity. Baseline feasibility, splits, comparator selection, complete cost accounting, and analysis must be frozen before confirmatory access.
+The earlier 74-test checkpoint and twelve conventional reference episodes retain their historical hashes and development-only scope. Actual Qwen episodes now provide interface evidence. None establishes the registered hypotheses, a distributed deployment, or VMAS/Gazebo fidelity. Completed conventional tuning and partial generative feasibility do not resolve baseline adequacy. Exact comparators, data splits, analyses and the full matrix must be frozen before confirmatory access.
 
-\subsection{Initial Live Interface Checks}
-\input{guardrail_evolutionary_flood_swarm/manuscript/local_episode_checks.tex}
+\subsection{Retained Early Failures}
+The initial seven generative episodes at 8/16/24 bodies all completed zero tasks.
+Together with smoke and mixed-serving workloads, the historical cohort contains
+1,697 model calls, 3,364.435 allocated GPU seconds and 616.054 kJ of board energy.
+Repeated worlds and source revisions are retained explicitly. These costs and
+failures remain in the archive; later service does not retroactively validate them.
 
 \subsection{Measured Mixed Serving Workload}
 \input{guardrail_evolutionary_flood_swarm/manuscript/mixed_pilot_checks.tex}
 
-Figure~\ref{fig:serving} reports the measured workload. The reflection requests test serving and validation; a validated runtime reflection/commitment mechanism remains unfinished.
+Figure~\ref{fig:serving} reports the measured workload. Those reflection requests test serving and structural/citation checks. Later runtime reflections remain untrusted; full commitment semantics are unfinished.
 
 \begin{figure}[!tb]
 \centering
@@ -230,18 +234,15 @@ Figure~\ref{fig:serving} reports the measured workload. The reflection requests 
 \end{figure}
 
 
-\subsection{Executed Behavior and Realized Task Opportunities}
-\input{guardrail_evolutionary_flood_swarm/manuscript/final_episode_checks.tex}
-
-\input{guardrail_evolutionary_flood_swarm/manuscript/practical_development_table.tex}
-
-\input{guardrail_evolutionary_flood_swarm/manuscript/classical_feasibility_checks.tex}
+\subsection{Closed Continuation Evidence}
+\input{guardrail_evolutionary_flood_swarm/manuscript/continuation_checks.tex}
+\input{guardrail_evolutionary_flood_swarm/manuscript/continuation_table.tex}
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[width=\textwidth]{guardrail_evolutionary_flood_swarm/figures/fig_dev_execution.pdf}
-\Description{Four-panel execution diagnostic for seven versioned development episodes. Panel A separates requests, admissions, and plans with completed primitives. Panel B counts completed primitives. Panel C separates rejection causes during simulation. Panel D shows zero valid tasks in every episode alongside measured nonzero snapshot-to-snapshot travel in some later revisions. The panel retains all failed runs.}
-\caption{Generated development execution; source revisions are in Table~\ref{tab:results}. (A) Nested counts of requests, admissions, and plans with completed primitives. (B) Completed primitives; move completion does not imply travel. (C) In-simulation rejection events; terminal-drain truncations remain separately metered in the audit. (D) Valid-task fractions and summed travel between recorded snapshots. Fleet sizes have different development worlds; these are not independent method replicates or a scaling comparison. All seven episodes yield zero valid tasks.}
+\includegraphics[width=\textwidth]{guardrail_evolutionary_flood_swarm/figures/fig_dev_continuation.pdf}
+\Description{Four-panel closed development figure. Panel A shows zero weighted completion in v3 and nonzero completion in v4 on two reused qualification worlds. Panel B shows six conventional training configuration means across 48 worlds. Panel C shows typed eligible and unique mutation counts, all below unchanged gates. Panel D shows direct and process valid-task counts for one paired development world at each of two body counts. No confidence interval or confirmatory method effect is inferred.}
+\caption{Closed development evidence. (A) Successive interface revisions on reused worlds, not an isolated causal treatment. (B) Six training configurations; D denotes distance/priority allocation, the number its weight exponent, and spread its visible-neighbor allocation penalty. No final selection-world outcomes are included. (C) Typed eligible/distinct counts; dashed/dotted thresholds are 8/4. All three pilots fail. (D) One fresh stochastic realization per direct/process mode at each body count; differences do not establish equivalence or a process effect.}
 \label{fig:execution}
 \end{figure}
 
@@ -249,6 +250,7 @@ The planned confirmatory service, mechanism, cost, and fidelity figures remain a
 
 Positive H1 with inconclusive H2 would support utility without establishing the recovery descriptor's advantage. Failed H3, healthy regression, weak generation-replacement effects, or engine rank reversals must narrow the eventual claims. Development interface failures are not failed registered hypotheses.
 
+\FloatBarrier
 \section{Limitations and Completion Requirements}
 This study uses logical decentralization on shared inference hardware. It does not establish onboard 8B inference, calibrated flood hydrodynamics or robot energy, deployment safety, or field operation. Provenance preserves identity, not freedom from sensor bias. Four recovery forks may yield a noisy coordinate; archive-bin collapse, search budget, and generation variability require feasibility checks. Fixed panels cannot prevent overfitting, so separate validation and fresh probes remain essential.
 

@@ -34,11 +34,11 @@
     },
     {
       "planned_id": "Figure 4",
-      "type": "development_generated_execution_diagnostics",
+      "type": "closed_development_continuation",
       "status": "present_and_visually_reviewed_development_only",
-      "file": "figures/fig_dev_execution.pdf",
-      "claim_scope": "Versioned same-world interface changes and fleet-size diagnostics, including failures; not independent method replicates.",
-      "provenance": "figures/fig_dev_execution_provenance.json"
+      "file": "figures/fig_dev_continuation.pdf",
+      "claim_scope": "Repeated-world qualification revisions, six conventional training configurations, three failed typed-diversity pilots, and four fresh process cases. No independent method-effect or equivalence claim.",
+      "provenance": "figures/fig_dev_continuation_provenance.json"
     }
   ],
   "tables": [
@@ -51,18 +51,16 @@
       "planned_id": "Table 2",
       "status": "present_measured_development_only",
       "required_fields": [
-        "run/version",
-        "actual model requests",
-        "admitted plans where actor admission exists",
-        "valid/issued tasks where tasks are scored",
-        "request p95 latency seconds",
-        "observed allocation seconds",
-        "selected-board energy kJ"
+        "stage",
+        "physical model calls",
+        "allocated GPU seconds",
+        "selected-board energy kJ",
+        "descriptive task or gate result"
       ],
-      "not_applicable": "Mixed schema-only request exercise has no actor plan admission or task score; these cells are n/a, not zero.",
+      "not_applicable": "The service supplement does not execute tasks; the outage row counts 32 model forwards, while all 96 HTTP attempts remain in its audit.",
       "missing_confirmatory_table": "Registered method-comparative service, conditional valid-report latency, unrecovered-run fraction and structural-violation denominators remain unmeasured.",
-      "source": "data/manifests/local_pilot_analysis.json",
-      "generated_source": "manuscript/practical_development_table.tex"
+      "source": "manuscript/continuation_evidence_provenance.json",
+      "generated_source": "manuscript/continuation_table.tex"
     }
   ],
   "hypotheses": {
@@ -119,6 +117,50 @@
     {
       "source": "data/manifests/server_counter_reconciliation.json",
       "scope": "Independent retained server counters reconcile all local requests and tokens; does not add task outcomes."
+    },
+    {
+      "source": "data/manifests/private_plan_v4_qualification_audit.json",
+      "scope": "Minimum fixed-policy service feasibility passed on two reused development worlds; no treatment effect."
+    },
+    {
+      "source": "data/manifests/panel_integration_independent_audit.json",
+      "scope": "Four ordinary and four probe scores all zero; 394 physical calls including identity mutation. Physical causal availability differs from exact observed-parent replay."
+    },
+    {
+      "source": "data/manifests/process_fidelity_v4_audit.json",
+      "scope": "All four live cases independently causally reexecuted using observed collection timing; one case per mode/body count cannot establish equivalence."
+    },
+    {
+      "source": "data/manifests/gateway_503_v4_audit.json",
+      "scope": "64 injected failures and 32 real forwards; budget exhausted before outage end, so post-outage recovery untested."
+    },
+    {
+      "source": "data/manifests/classical_tuning_20261201T112129639235Z_audit.json",
+      "scope": "Six configurations across 48 training worlds; final selection validation untouched."
+    },
+    {
+      "source": "data/manifests/mutation_v2_independent_audit.json",
+      "scope": "Typed diversity failed; all outputs and costs retained."
+    },
+    {
+      "source": "data/manifests/mutation_delta_v3_independent_audit.json",
+      "scope": "Typed diversity failed despite delta format; all outputs and costs retained."
+    },
+    {
+      "source": "data/manifests/mutation_exploration_v4_independent_audit.json",
+      "scope": "Typed diversity failed despite higher sampling entropy; all outputs and costs retained."
+    },
+    {
+      "source": "data/manifests/latency_kernel_v1_audit.json",
+      "scope": "340-response empirical fit only, including 160 supplemental calls. Paired timing validation active; global calibration false."
+    },
+    {
+      "source": "data/manifests/native_adapter_validation_v3_audit.json",
+      "scope": "Nine declared primitive transfer checks and six healthy development episodes; selected-method rankings and full fidelity untested."
+    },
+    {
+      "source": "data/manifests/mappo_first_full_checkpoints_audit.json",
+      "scope": "Three first full-training checkpoints independently restored with finite parameters/optimizer and complete episode receipts. Full five-seed training incomplete."
     }
   ],
   "conference_requirements_source": "docs/conference_requirements.md",
@@ -161,19 +203,19 @@
     }
   ],
   "completed_build_gates": [
-    "Complete independent audit of final retained pilot/episode attempts; keep failed revisions in cost accounting.",
-    "Refresh temporal evidence after schema drift or bind historical checked source explicitly.",
-    "Update generated live evidence text from final audited inputs and any development diagnostic figure.",
-    "Rebuild manuscript, render and inspect every page, check fonts/references/layout, refresh build_audit hashes.",
-    "Keep missing confirmatory evidence and incomplete study status explicit; no submission."
+    "Closed-evidence writers verify source-bound input manifests and preserve historical failed attempts.",
+    "Current bounded theory checks rerun after source drift; all previous outcomes reproduced.",
+    "Four figures and two tables rebuilt; every final PDF page reviewed directly or verified byte-identical to an inspected page.",
+    "PDF fonts, references, layout and current source/evidence hashes verified.",
+    "No confirmatory performance claims or submission."
   ],
-  "final_build_status": "reviewed_14_page_development_draft_with_four_figures_two_tables",
+  "final_build_status": "reviewed_15_page_development_draft_with_four_figures_two_tables",
   "build_audit": "manuscript/build_audit.json",
   "remaining_submission_gates": [
-    "Complete research feasibility and missing implementation semantics/costs",
-    "Freeze protocol, comparator selection, and analysis before confirmatory access",
-    "Run registered comparisons, interventions, and independent-engine fidelity",
-    "Populate missing confirmatory figures and method-comparative table",
-    "Shorten toward preferred approximately 12 pages; final authors/anonymity/portal check; no submission authorized"
+    "Close typed mutation/descriptor/bin/search and comparator adequacy gates.",
+    "Complete MAPPO training, fixed-LLM tuning, final selection and timing/selected-method fidelity validation.",
+    "Freeze exact protocol, data, comparators, source and analysis before confirmatory access.",
+    "Run registered hypotheses, causal interventions, scaling, controller-bound and selected-method fidelity matrices.",
+    "Populate confirmatory figures/table; shorten toward preferred approximately 12 pages; final authors/anonymity/portal check."
   ]
 }

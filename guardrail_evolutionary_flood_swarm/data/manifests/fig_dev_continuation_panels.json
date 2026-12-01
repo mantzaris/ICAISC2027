@@ -1,0 +1,162 @@
+{
+  "qualification": [
+    {
+      "revision": "v3",
+      "seed": 100,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "requests": 83
+    },
+    {
+      "revision": "v3",
+      "seed": 2001,
+      "completion": 0.0,
+      "valid_tasks": 0,
+      "requests": 81
+    },
+    {
+      "revision": "v4",
+      "seed": 100,
+      "completion": 0.21428571428571427,
+      "valid_tasks": 4,
+      "requests": 92
+    },
+    {
+      "revision": "v4",
+      "seed": 2001,
+      "completion": 0.10714285714285714,
+      "valid_tasks": 1,
+      "requests": 88
+    }
+  ],
+  "classical": [
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 1.0,
+        "assignment_spread": 10.0
+      },
+      "config_sha256": "6d076d8895820701721987cce46b3ebfaa9454a9e79fbc3808dd7f46679afdb3",
+      "episodes": 48,
+      "mean_completion": 0.8474702380952382,
+      "mean_cpu_seconds": 10.81616472185417
+    },
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 2.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "59087fbb72575fb71b4b03069b1e8ef058fb3ddfdf9143b1162f5439dc5a3c31",
+      "episodes": 48,
+      "mean_completion": 0.755952380952381,
+      "mean_cpu_seconds": 11.020212494583332
+    },
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 0.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "89ba54794774e8a04838b3ff3dae6bcd90cad4cc69f21834b49c5b641efaf713",
+      "episodes": 48,
+      "mean_completion": 0.7529761904761907,
+      "mean_cpu_seconds": 11.211989491541665
+    },
+    {
+      "config": {
+        "allocation": "deadline",
+        "priority_power": 1.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "732caba06cf7a1ffb2033396728b5784008c239d8f8cf7ab8052dc668f1624ab",
+      "episodes": 48,
+      "mean_completion": 0.7455357142857145,
+      "mean_cpu_seconds": 9.859209058875003
+    },
+    {
+      "config": {
+        "allocation": "distance_priority",
+        "priority_power": 1.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "ea7be72eeab1c53d059a507469c285c0e28b4881b9639b0eaaf782aaeefe6469",
+      "episodes": 48,
+      "mean_completion": 0.7410714285714288,
+      "mean_cpu_seconds": 10.974053058333334
+    },
+    {
+      "config": {
+        "allocation": "slack",
+        "priority_power": 1.0,
+        "assignment_spread": 0.0
+      },
+      "config_sha256": "14265ab1a4e448676ac1ee45b3bad467f2ab94fbe376a9e10e16d289e0f4a981",
+      "episodes": 48,
+      "mean_completion": 0.6904761904761906,
+      "mean_cpu_seconds": 8.780258237770823
+    }
+  ],
+  "typed_mutation": [
+    {
+      "revision": "v2",
+      "attempts": 12,
+      "eligible": 5,
+      "unique": 1
+    },
+    {
+      "revision": "v3",
+      "attempts": 12,
+      "eligible": 4,
+      "unique": 1
+    },
+    {
+      "revision": "v4",
+      "attempts": 12,
+      "eligible": 4,
+      "unique": 1
+    }
+  ],
+  "process": [
+    {
+      "bodies": 4,
+      "completion": 0.2857142857142857,
+      "gpu_energy_joules": 18304.591,
+      "gpu_seconds": 180.01087818800443,
+      "mode": "direct",
+      "requests": 48,
+      "seed": 2026120104,
+      "valid_tasks": 4
+    },
+    {
+      "bodies": 4,
+      "completion": 0.14285714285714285,
+      "gpu_energy_joules": 19593.556,
+      "gpu_seconds": 180.9252059079954,
+      "mode": "process",
+      "requests": 47,
+      "seed": 2026120104,
+      "valid_tasks": 2
+    },
+    {
+      "bodies": 8,
+      "completion": 0.14285714285714285,
+      "gpu_energy_joules": 31840.346,
+      "gpu_seconds": 180.01117877700017,
+      "mode": "direct",
+      "requests": 92,
+      "seed": 2026120108,
+      "valid_tasks": 4
+    },
+    {
+      "bodies": 8,
+      "completion": 0.25,
+      "gpu_energy_joules": 29710.794,
+      "gpu_seconds": 181.66217240799597,
+      "mode": "process",
+      "requests": 90,
+      "seed": 2026120108,
+      "valid_tasks": 5
+    }
+  ]
+}

@@ -241,10 +241,10 @@
       "oracle_matches": true
     }
   ],
-  "runtime_cpu_wall_seconds": 0.716427207000379,
+  "runtime_cpu_wall_seconds": 0.5383629580028355,
   "source_sha256": {
     "analysis/theory_checks.py": "efea92063e8e69c1a84512daf9c9ef56686478fd5d7e74334d40d67e76f2c9ad",
-    "src/gprme/ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+    "src/gprme/ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
     "src/gprme/temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e"
   },
   "limits": [

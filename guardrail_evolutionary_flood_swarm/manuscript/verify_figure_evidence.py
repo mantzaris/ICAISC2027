@@ -20,10 +20,11 @@ conceptual_path = ROOT / 'figures/fig01_provenance.json'
 conceptual = json.loads(conceptual_path.read_text())
 if conceptual['measured_results'] is not False:
     raise ValueError('conceptual figure scope changed')
+check(conceptual['source'], conceptual['source_sha256'])
 for name, digest in conceptual['sha256'].items():
     check(ROOT / 'figures' / name, digest)
 check(conceptual_path, hashlib.sha256(conceptual_path.read_bytes()).hexdigest())
-for name in ('theory', 'serving', 'execution'):
+for name in ('theory', 'serving', 'continuation'):
     path = ROOT / f'figures/fig_dev_{name}_provenance.json'
     data = json.loads(path.read_text())
     if data['confirmatory'] is not False or data['minimum_font_points'] < 8:
@@ -40,7 +41,7 @@ for name in ('theory', 'serving', 'execution'):
     else:
         for panel in panels.values():
             check(panel['path'], panel['sha256'])
-    plot = 'analysis/plot_development_theory.py' if name == 'theory' else 'analysis/plot_development_results.py'
+    plot = data.get('plot_path') or ('analysis/plot_development_theory.py' if name == 'theory' else 'analysis/plot_development_results.py')
     check(plot, data['plot_source_sha256'])
     check(path, hashlib.sha256(path.read_bytes()).hexdigest())
 report = {'status': 'verified_current_figure_sources_and_exports',
