@@ -1,0 +1,993 @@
+{
+  "cases": [
+    {
+      "admitted_plans": 35,
+      "bodies": 4,
+      "case": "direct-n4-attempt0",
+      "causal_reexecution": {
+        "completions": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 48,
+          "sha256": "1c698917eca3a1856f1cd8a0273f4844902e7aa47f1c9ab4be173a2e98669eca"
+        },
+        "events": {
+          "exact_value_equality": true,
+          "exclusion": "initialize transport metadata only",
+          "rows": 354,
+          "sha256": "2cdddd7facab36bf4d7c240e43f93ab379e401a9aa09815f110067a0b3e73eeb"
+        },
+        "network": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 923,
+          "sha256": "5dc4dbd7a6c656dc0a1ef6a64668280bf35bd860e514bebf5143ca3c99d8e076"
+        },
+        "trajectory": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 180,
+          "sha256": "c076e9446201ab611eb77dbe677b87dbd211aa75cce42e486d7a9fd37efce3cb"
+        }
+      },
+      "completion": 0.2857142857142857,
+      "cost": {
+        "end": 40193.673781028,
+        "energy_method": "nvml_counter_delta",
+        "gpu_energy_joules": 18304.591,
+        "gpu_seconds": 180.01087818800443,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+        "peak_vram_bytes": 24824119296,
+        "samples": 706,
+        "start": 40013.66290284
+      },
+      "executed_primitives": {
+        "move": 4,
+        "request": 3,
+        "sample": 4,
+        "transmit": 10
+      },
+      "gpu_energy_joules": 18304.591,
+      "gpu_seconds": 180.01087818800443,
+      "late_plans": 0,
+      "latency_seconds": {
+        "parent_end_to_end": {
+          "max": 9.19585340800404,
+          "n": 48,
+          "p50": 4.983157697995921,
+          "p95": 8.650140340150392
+        },
+        "process_completion_ipc": {
+          "max": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "process_global_queue": {
+          "max": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "process_startup_and_dispatch_ipc_excluding_queue": {
+          "max": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "worker_queue": {
+          "max": 5.355379663997155,
+          "n": 48,
+          "p50": 1.3016621935021249,
+          "p95": 4.592554315449159
+        },
+        "worker_service": {
+          "max": 6.093091758004448,
+          "n": 48,
+          "p50": 2.586477446497156,
+          "p95": 5.902871552401121
+        }
+      },
+      "lifecycle_counts": {
+        "dispatch_intent": 48,
+        "submitted": 48
+      },
+      "manifest_sha256": "f9d7060b861a84d1e8dd004b9c0f11978158afe35e0315da985159a4fbd9863e",
+      "mode": "direct",
+      "observation_delays": [
+        {
+          "observed_tick": 32.6,
+          "physical_first_tick": 32.5,
+          "request": "r-21"
+        },
+        {
+          "observed_tick": 61.5,
+          "physical_first_tick": 61.4,
+          "request": "r-34"
+        }
+      ],
+      "observed_worker_service_peak": 2,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/direct-n4-attempt0",
+      "physics_steps": 1800,
+      "plan_rejections": 15,
+      "private_child_history_joins": 0,
+      "proposed_primitives": {
+        "move": 42,
+        "request": 3,
+        "sample": 42,
+        "transmit": 54
+      },
+      "raw_context_body_usage_wal_joins": 48,
+      "request_join_sha256": "3aae13ae6a87dbe7a6a7923acda2dd4cf44b5c8b63440aa6800a0bb3854ef7a6",
+      "request_validation": {
+        "truncated": 0,
+        "validator_rejected": 13,
+        "wire_shape_rejected": 13
+      },
+      "requests": 48,
+      "runner_sha256": "a87484d86dfd5388bb9cb907021b5be2bd6e5b4635ccc33dcfb463d38e9abb37",
+      "sampled_motion": {
+        "hosts": {
+          "h0": {
+            "endpoint_displacement_m": 4.1131056433205595,
+            "sampled_chord_sum_lower_bound_m": 4.1136103539747415
+          },
+          "h1": {
+            "endpoint_displacement_m": 4.588134995931977,
+            "sampled_chord_sum_lower_bound_m": 4.596324389212482
+          },
+          "h2": {
+            "endpoint_displacement_m": 13.363889556706708,
+            "sampled_chord_sum_lower_bound_m": 16.524812451982218
+          },
+          "h3": {
+            "endpoint_displacement_m": 5.094488382466822,
+            "sampled_chord_sum_lower_bound_m": 8.207101079013727
+          }
+        },
+        "initial_time_seconds": 0,
+        "last_sample_seconds": 180.0,
+        "sampling_seconds": 1,
+        "scope": "1 Hz pose chords plus initial pose; lower bound on traveled path, not exact physical path length",
+        "total_sampled_chord_sum_lower_bound_m": 33.441848274183165
+      },
+      "seed": 2026120104,
+      "service_evidence": {
+        "delivered_evidence_messages": 10,
+        "joined_evidence_transmissions": 10,
+        "trusted_acquisitions": 4
+      },
+      "source_sha256": {
+        "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+        "banks.py": "3c4ac487800bb892c7dd44f1fe298e6fe097b9c2aa35d58bb9566dbf85495fa2",
+        "baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+        "cli.py": "e2973387727baba3e4080afc97c0780261f0f25ff35d74491d642675ea9774f0",
+        "compressed_evidence.py": "990ceb5e9b7cd1316f699b2865ffdea08e225b7ed2a34c67e132c2d98ecfeb86",
+        "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+        "engine.py": "26061aab22c3b2fb4bc5c4b0e27b6c2da1259f311c35499aeb5f45afbc751eb9",
+        "evaluation.py": "0e449f4f162c9c11db8d2da177e4ddb3bed2d3ecf1a75aa7f2f7168107d3642b",
+        "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+        "fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+        "fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+        "gateway.py": "3563706157018bd8b4cd1ce77d218b0b4d5f78625c43074c6fd9e35fcde4cec2",
+        "inference_journal.py": "0c7855db68fefacbb7853391ba544ea824927ac4db5be472cd6b8b19a0752d68",
+        "installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+        "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+        "ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
+        "mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2",
+        "mutation.py": "e1152c2719acb3e39b2c72c0b5eacf98f4761244d8447b2501322d1dc2090272",
+        "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+        "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+        "probes.py": "61aa8d9244185aa0e8b42538a6808d27ba43eaef3487e1376018ecbb1b5a18de",
+        "process_backend.py": "089b5100e92010abcd2116e8623a20b756169c2d3033f63ec1bb92e897089786",
+        "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+        "prompting.py": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+        "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+        "reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+        "replay.py": "12d195106aa8e30bb82307553c049eb41d8533ecd18c11572e1ea999bc932686",
+        "runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+        "schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+        "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+        "serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+        "snapshot.py": "a3e7034928a96423fd3b3b552c03f43a7d6b5eb77f1b498b28d1a19bedb8a13f",
+        "source_bundle.py": "bb7b2f28cd6ab11bbe6b2c119bdc0ae08f45d075544bb4bf88ce2018c737080e",
+        "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+        "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+        "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+        "world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af"
+      },
+      "status": "passed",
+      "tokens": {
+        "completion_tokens": 4793,
+        "prompt_tokens": 60327
+      },
+      "valid_tasks": 4,
+      "verified_artifacts": 55,
+      "weighted_denominator": 28,
+      "weighted_numerator": 8
+    },
+    {
+      "admitted_plans": 33,
+      "bodies": 4,
+      "case": "process-n4-attempt0",
+      "causal_reexecution": {
+        "completions": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 47,
+          "sha256": "e13d5dfc0120b53d5945e72b2d30c74f77dc745e2d81a1ee11a8d407ac1dc09b"
+        },
+        "events": {
+          "exact_value_equality": true,
+          "exclusion": "initialize transport metadata only",
+          "rows": 340,
+          "sha256": "79d75ded6e54931a092b146f24e7e0d23751dbfef762d1af31e6c13ba114fe03"
+        },
+        "network": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 915,
+          "sha256": "726c669bf21058822a718c65d8c9cc5dc8b0e29d9e110cd2f2fc0068d7ac7384"
+        },
+        "trajectory": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 180,
+          "sha256": "e9083576c2df3db42f09db85f8af7d05db1ef80affe8db270645bc1e14d0f827"
+        }
+      },
+      "completion": 0.14285714285714285,
+      "cost": {
+        "end": 40589.698768942,
+        "energy_method": "nvml_counter_delta",
+        "gpu_energy_joules": 19593.556,
+        "gpu_seconds": 180.9252059079954,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+        "peak_vram_bytes": 24824119296,
+        "samples": 709,
+        "start": 40408.773563034
+      },
+      "executed_primitives": {
+        "move": 5,
+        "sample": 4,
+        "transmit": 12
+      },
+      "gpu_energy_joules": 19593.556,
+      "gpu_seconds": 180.9252059079954,
+      "late_plans": 0,
+      "latency_seconds": {
+        "parent_end_to_end": {
+          "max": 13.763562025000283,
+          "n": 47,
+          "p50": 5.440832363005029,
+          "p95": 11.643387861499649
+        },
+        "process_completion_ipc": {
+          "max": 0.11434757000097306,
+          "n": 47,
+          "p50": 0.014708057999087032,
+          "p95": 0.046647083496645717
+        },
+        "process_global_queue": {
+          "max": 6.86603744400054,
+          "n": 47,
+          "p50": 2.292540968002868,
+          "p95": 6.74803139049618
+        },
+        "process_startup_and_dispatch_ipc_excluding_queue": {
+          "max": 4.321800121993874,
+          "n": 47,
+          "p50": 0.0012476500050979666,
+          "p95": 4.268547216100705
+        },
+        "worker_queue": {
+          "max": 0.034266256996488664,
+          "n": 47,
+          "p50": 0.0016622030016151257,
+          "p95": 0.01843174079986056
+        },
+        "worker_service": {
+          "max": 6.600317490003363,
+          "n": 47,
+          "p50": 2.593150208995212,
+          "p95": 6.460144178302289
+        }
+      },
+      "lifecycle_counts": {
+        "actor_closed": 4,
+        "actor_ready": 4,
+        "actor_started": 4,
+        "dispatch_intent": 47,
+        "ipc_completed": 47,
+        "ipc_dispatch": 47,
+        "submitted": 94,
+        "worker_completion_clock": 47
+      },
+      "manifest_sha256": "29915cd06a1910ff33392ac5e8eb7a6cc0dd15697ed15705cf02ee42e4033001",
+      "mode": "process",
+      "observation_delays": [],
+      "observed_worker_service_peak": 2,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/process-n4-attempt0",
+      "physics_steps": 1800,
+      "plan_rejections": 17,
+      "private_child_history_joins": 47,
+      "proposed_primitives": {
+        "move": 35,
+        "sample": 35,
+        "transmit": 49
+      },
+      "raw_context_body_usage_wal_joins": 47,
+      "request_join_sha256": "5e2eb90f3133d5437392ffb894d5c39d438a97cbb3c157b0a98dceb696fe9837",
+      "request_validation": {
+        "truncated": 4,
+        "unparseable_json": 4,
+        "validator_rejected": 14,
+        "wire_shape_rejected": 14
+      },
+      "requests": 47,
+      "runner_sha256": "a87484d86dfd5388bb9cb907021b5be2bd6e5b4635ccc33dcfb463d38e9abb37",
+      "sampled_motion": {
+        "hosts": {
+          "h0": {
+            "endpoint_displacement_m": 4.113105625617661,
+            "sampled_chord_sum_lower_bound_m": 4.11310562561766
+          },
+          "h1": {
+            "endpoint_displacement_m": 4.687443178432277,
+            "sampled_chord_sum_lower_bound_m": 20.872814206426362
+          },
+          "h2": {
+            "endpoint_displacement_m": 10.295515553882494,
+            "sampled_chord_sum_lower_bound_m": 16.071544072932053
+          },
+          "h3": {
+            "endpoint_displacement_m": 5.255181327968967,
+            "sampled_chord_sum_lower_bound_m": 5.849869717880958
+          }
+        },
+        "initial_time_seconds": 0,
+        "last_sample_seconds": 180.0,
+        "sampling_seconds": 1,
+        "scope": "1 Hz pose chords plus initial pose; lower bound on traveled path, not exact physical path length",
+        "total_sampled_chord_sum_lower_bound_m": 46.90733362285703
+      },
+      "seed": 2026120104,
+      "service_evidence": {
+        "delivered_evidence_messages": 12,
+        "joined_evidence_transmissions": 12,
+        "trusted_acquisitions": 4
+      },
+      "source_sha256": {
+        "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+        "banks.py": "3c4ac487800bb892c7dd44f1fe298e6fe097b9c2aa35d58bb9566dbf85495fa2",
+        "baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+        "cli.py": "e2973387727baba3e4080afc97c0780261f0f25ff35d74491d642675ea9774f0",
+        "compressed_evidence.py": "990ceb5e9b7cd1316f699b2865ffdea08e225b7ed2a34c67e132c2d98ecfeb86",
+        "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+        "engine.py": "26061aab22c3b2fb4bc5c4b0e27b6c2da1259f311c35499aeb5f45afbc751eb9",
+        "evaluation.py": "0e449f4f162c9c11db8d2da177e4ddb3bed2d3ecf1a75aa7f2f7168107d3642b",
+        "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+        "fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+        "fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+        "gateway.py": "3563706157018bd8b4cd1ce77d218b0b4d5f78625c43074c6fd9e35fcde4cec2",
+        "inference_journal.py": "0c7855db68fefacbb7853391ba544ea824927ac4db5be472cd6b8b19a0752d68",
+        "installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+        "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+        "ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
+        "mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2",
+        "mutation.py": "e1152c2719acb3e39b2c72c0b5eacf98f4761244d8447b2501322d1dc2090272",
+        "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+        "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+        "probes.py": "61aa8d9244185aa0e8b42538a6808d27ba43eaef3487e1376018ecbb1b5a18de",
+        "process_backend.py": "089b5100e92010abcd2116e8623a20b756169c2d3033f63ec1bb92e897089786",
+        "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+        "prompting.py": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+        "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+        "reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+        "replay.py": "12d195106aa8e30bb82307553c049eb41d8533ecd18c11572e1ea999bc932686",
+        "runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+        "schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+        "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+        "serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+        "snapshot.py": "a3e7034928a96423fd3b3b552c03f43a7d6b5eb77f1b498b28d1a19bedb8a13f",
+        "source_bundle.py": "bb7b2f28cd6ab11bbe6b2c119bdc0ae08f45d075544bb4bf88ce2018c737080e",
+        "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+        "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+        "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+        "world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af"
+      },
+      "status": "passed",
+      "tokens": {
+        "completion_tokens": 4827,
+        "prompt_tokens": 59205
+      },
+      "valid_tasks": 2,
+      "verified_artifacts": 55,
+      "weighted_denominator": 28,
+      "weighted_numerator": 4
+    },
+    {
+      "admitted_plans": 76,
+      "bodies": 8,
+      "case": "direct-n8-attempt0",
+      "causal_reexecution": {
+        "completions": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 92,
+          "sha256": "bbee1cd9530d9c7be0bbd20b6f282cbe15306d60121a2042c77a9faaf62de66b"
+        },
+        "events": {
+          "exact_value_equality": true,
+          "exclusion": "initialize transport metadata only",
+          "rows": 738,
+          "sha256": "b206f4b88c7b2f1fd9af0056f8aff1b0c3bac3c1f5b5eb25737937a1fbfd1740"
+        },
+        "network": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 1491,
+          "sha256": "9445d7ef899a6c4bdbc25ad53c4b355ede5cdc06fb125aca9df75d373d04fb11"
+        },
+        "trajectory": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 180,
+          "sha256": "4307a71d0c15233e50cd181f76c757671534e7ddd61d0514db115b13c477406f"
+        }
+      },
+      "completion": 0.14285714285714285,
+      "cost": {
+        "end": 40796.997861105,
+        "energy_method": "nvml_counter_delta",
+        "gpu_energy_joules": 31840.346,
+        "gpu_seconds": 180.01117877700017,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+        "peak_vram_bytes": 24824119296,
+        "samples": 702,
+        "start": 40616.986682328
+      },
+      "executed_primitives": {
+        "move": 13,
+        "sample": 13,
+        "transmit": 35
+      },
+      "gpu_energy_joules": 31840.346,
+      "gpu_seconds": 180.01117877700017,
+      "late_plans": 0,
+      "latency_seconds": {
+        "parent_end_to_end": {
+          "max": 17.891536905000976,
+          "n": 92,
+          "p50": 12.067175141502958,
+          "p95": 16.719453980447724
+        },
+        "process_completion_ipc": {
+          "max": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "process_global_queue": {
+          "max": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "process_startup_and_dispatch_ipc_excluding_queue": {
+          "max": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "worker_queue": {
+          "max": 15.164717441999528,
+          "n": 92,
+          "p50": 8.750725693000277,
+          "p95": 12.05114602439717
+        },
+        "worker_service": {
+          "max": 6.6882804820052115,
+          "n": 92,
+          "p50": 2.5835751774975506,
+          "p95": 6.386418097952264
+        }
+      },
+      "lifecycle_counts": {
+        "dispatch_intent": 92,
+        "submitted": 92
+      },
+      "manifest_sha256": "f97f3d045fd2d563c7a99960c749d274ba9cd08879bc523f09688f37e73c2eaa",
+      "mode": "direct",
+      "observation_delays": [
+        {
+          "observed_tick": 41.3,
+          "physical_first_tick": 41.2,
+          "request": "r-29"
+        },
+        {
+          "observed_tick": 129.4,
+          "physical_first_tick": 129.3,
+          "request": "r-78"
+        },
+        {
+          "observed_tick": 155.1,
+          "physical_first_tick": 155.0,
+          "request": "r-89"
+        },
+        {
+          "observed_tick": 156.5,
+          "physical_first_tick": 156.4,
+          "request": "r-90"
+        }
+      ],
+      "observed_worker_service_peak": 2,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/direct-n8-attempt0",
+      "physics_steps": 1800,
+      "plan_rejections": 35,
+      "private_child_history_joins": 0,
+      "proposed_primitives": {
+        "move": 61,
+        "sample": 61,
+        "transmit": 105
+      },
+      "raw_context_body_usage_wal_joins": 92,
+      "request_join_sha256": "36e0898209dc5c960dbddfd6372dc8f677fd31806b9f15d958d6eab4708529ce",
+      "request_validation": {
+        "truncated": 2,
+        "unparseable_json": 1,
+        "validator_rejected": 16,
+        "wire_shape_rejected": 16
+      },
+      "requests": 92,
+      "runner_sha256": "a87484d86dfd5388bb9cb907021b5be2bd6e5b4635ccc33dcfb463d38e9abb37",
+      "sampled_motion": {
+        "hosts": {
+          "h0": {
+            "endpoint_displacement_m": 4.1237121462599555,
+            "sampled_chord_sum_lower_bound_m": 4.124766523192227
+          },
+          "h1": {
+            "endpoint_displacement_m": 4.588075218109424,
+            "sampled_chord_sum_lower_bound_m": 4.588075218109424
+          },
+          "h2": {
+            "endpoint_displacement_m": 10.297600745881107,
+            "sampled_chord_sum_lower_bound_m": 17.864568789909335
+          },
+          "h3": {
+            "endpoint_displacement_m": 0.990000000000002,
+            "sampled_chord_sum_lower_bound_m": 0.990000000000002
+          },
+          "h4": {
+            "endpoint_displacement_m": 3.4834860389045255,
+            "sampled_chord_sum_lower_bound_m": 3.4865571461445857
+          },
+          "h5": {
+            "endpoint_displacement_m": 3.6440134945575884,
+            "sampled_chord_sum_lower_bound_m": 9.10832095795607
+          },
+          "h6": {
+            "endpoint_displacement_m": 0.0,
+            "sampled_chord_sum_lower_bound_m": 0.0
+          },
+          "h7": {
+            "endpoint_displacement_m": 4.991675350283287,
+            "sampled_chord_sum_lower_bound_m": 24.387894258526018
+          }
+        },
+        "initial_time_seconds": 0,
+        "last_sample_seconds": 180.0,
+        "sampling_seconds": 1,
+        "scope": "1 Hz pose chords plus initial pose; lower bound on traveled path, not exact physical path length",
+        "total_sampled_chord_sum_lower_bound_m": 64.55018289383766
+      },
+      "seed": 2026120108,
+      "service_evidence": {
+        "delivered_evidence_messages": 34,
+        "joined_evidence_transmissions": 35,
+        "trusted_acquisitions": 13
+      },
+      "source_sha256": {
+        "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+        "banks.py": "3c4ac487800bb892c7dd44f1fe298e6fe097b9c2aa35d58bb9566dbf85495fa2",
+        "baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+        "cli.py": "e2973387727baba3e4080afc97c0780261f0f25ff35d74491d642675ea9774f0",
+        "compressed_evidence.py": "990ceb5e9b7cd1316f699b2865ffdea08e225b7ed2a34c67e132c2d98ecfeb86",
+        "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+        "engine.py": "26061aab22c3b2fb4bc5c4b0e27b6c2da1259f311c35499aeb5f45afbc751eb9",
+        "evaluation.py": "0e449f4f162c9c11db8d2da177e4ddb3bed2d3ecf1a75aa7f2f7168107d3642b",
+        "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+        "fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+        "fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+        "gateway.py": "3563706157018bd8b4cd1ce77d218b0b4d5f78625c43074c6fd9e35fcde4cec2",
+        "inference_journal.py": "0c7855db68fefacbb7853391ba544ea824927ac4db5be472cd6b8b19a0752d68",
+        "installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+        "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+        "ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
+        "mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2",
+        "mutation.py": "e1152c2719acb3e39b2c72c0b5eacf98f4761244d8447b2501322d1dc2090272",
+        "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+        "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+        "probes.py": "61aa8d9244185aa0e8b42538a6808d27ba43eaef3487e1376018ecbb1b5a18de",
+        "process_backend.py": "089b5100e92010abcd2116e8623a20b756169c2d3033f63ec1bb92e897089786",
+        "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+        "prompting.py": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+        "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+        "reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+        "replay.py": "12d195106aa8e30bb82307553c049eb41d8533ecd18c11572e1ea999bc932686",
+        "runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+        "schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+        "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+        "serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+        "snapshot.py": "a3e7034928a96423fd3b3b552c03f43a7d6b5eb77f1b498b28d1a19bedb8a13f",
+        "source_bundle.py": "bb7b2f28cd6ab11bbe6b2c119bdc0ae08f45d075544bb4bf88ce2018c737080e",
+        "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+        "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+        "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+        "world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af"
+      },
+      "status": "passed",
+      "tokens": {
+        "completion_tokens": 8846,
+        "prompt_tokens": 122478
+      },
+      "valid_tasks": 4,
+      "verified_artifacts": 55,
+      "weighted_denominator": 28,
+      "weighted_numerator": 4
+    },
+    {
+      "admitted_plans": 79,
+      "bodies": 8,
+      "case": "process-n8-attempt0",
+      "causal_reexecution": {
+        "completions": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 90,
+          "sha256": "6e2935f1df75e97d566e5c8c21764267de8fe6d95d89328960f42752d21757b2"
+        },
+        "events": {
+          "exact_value_equality": true,
+          "exclusion": "initialize transport metadata only",
+          "rows": 738,
+          "sha256": "d2728f697d61ea738df7e16ebd85b93fd036dd12d116faf9246a26572e9f1342"
+        },
+        "network": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 1487,
+          "sha256": "d98fe71f5e12f10d2aa8402a2fb73d31745c6d47a352fb9be88c25e4540667e2"
+        },
+        "trajectory": {
+          "exact_value_equality": true,
+          "exclusion": null,
+          "rows": 180,
+          "sha256": "7f15926a1b957e25c774e1ea4365c9b1df313216ba5ba7507ef01131a3248c15"
+        }
+      },
+      "completion": 0.25,
+      "cost": {
+        "end": 42205.741699816,
+        "energy_method": "nvml_counter_delta",
+        "gpu_energy_joules": 29710.794,
+        "gpu_seconds": 181.66217240799597,
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "installation_sha256": "fc09669d1a02cda2dcf2500a8743e523d7985efc8b76e76839c25548a1bfde84",
+        "peak_vram_bytes": 25254035456,
+        "samples": 619,
+        "start": 42024.079527408
+      },
+      "executed_primitives": {
+        "move": 13,
+        "sample": 13,
+        "transmit": 37
+      },
+      "gpu_energy_joules": 29710.794,
+      "gpu_seconds": 181.66217240799597,
+      "late_plans": 0,
+      "latency_seconds": {
+        "parent_end_to_end": {
+          "max": 25.339115804999892,
+          "n": 90,
+          "p50": 12.024843706003594,
+          "p95": 16.40863652689877
+        },
+        "process_completion_ipc": {
+          "max": 0.5453157430019928,
+          "n": 90,
+          "p50": 0.0165788150006847,
+          "p95": 0.10031809475367479
+        },
+        "process_global_queue": {
+          "max": 18.91973264599801,
+          "n": 90,
+          "p50": 8.716878839499259,
+          "p95": 12.436438913051823
+        },
+        "process_startup_and_dispatch_ipc_excluding_queue": {
+          "max": 4.217118631000631,
+          "n": 90,
+          "p50": 0.0014351179997902364,
+          "p95": 3.8175279321989364
+        },
+        "worker_queue": {
+          "max": 0.009537311001622584,
+          "n": 90,
+          "p50": 0.0017871985000965651,
+          "p95": 0.0030110522999166277
+        },
+        "worker_service": {
+          "max": 6.494001808998291,
+          "n": 90,
+          "p50": 2.552889859995048,
+          "p95": 6.191372349099401
+        }
+      },
+      "lifecycle_counts": {
+        "actor_closed": 8,
+        "actor_ready": 8,
+        "actor_started": 8,
+        "dispatch_intent": 90,
+        "ipc_completed": 90,
+        "ipc_dispatch": 90,
+        "submitted": 180,
+        "worker_completion_clock": 90
+      },
+      "manifest_sha256": "11b76170ebd8415907990bf32020e470bc9aae35435c3229788396fe5f0bd4be",
+      "mode": "process",
+      "observation_delays": [
+        {
+          "observed_tick": 124.2,
+          "physical_first_tick": 124.1,
+          "request": "r-71"
+        },
+        {
+          "observed_tick": 129.6,
+          "physical_first_tick": 129.5,
+          "request": "r-74"
+        },
+        {
+          "observed_tick": 145.4,
+          "physical_first_tick": 145.3,
+          "request": "r-82"
+        },
+        {
+          "observed_tick": 173.8,
+          "physical_first_tick": 173.7,
+          "request": "r-90"
+        }
+      ],
+      "observed_worker_service_peak": 2,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/process-n8-attempt0",
+      "physics_steps": 1800,
+      "plan_rejections": 31,
+      "private_child_history_joins": 90,
+      "proposed_primitives": {
+        "move": 55,
+        "sample": 55,
+        "transmit": 97
+      },
+      "raw_context_body_usage_wal_joins": 90,
+      "request_join_sha256": "9fc9c4c4063b97fab8d94c30bcb39f443d9f113ed8959bb1f584386dc71d7369",
+      "request_validation": {
+        "truncated": 1,
+        "unparseable_json": 1,
+        "validator_rejected": 11,
+        "wire_shape_rejected": 11
+      },
+      "requests": 90,
+      "runner_sha256": "2aa84c2e115f535ef54f7f4ae7176568961598edf66e0bea25f925a4179a429c",
+      "sampled_motion": {
+        "hosts": {
+          "h0": {
+            "endpoint_displacement_m": 4.113105625617661,
+            "sampled_chord_sum_lower_bound_m": 4.113105625617661
+          },
+          "h1": {
+            "endpoint_displacement_m": 4.588075218109424,
+            "sampled_chord_sum_lower_bound_m": 4.588075218109424
+          },
+          "h2": {
+            "endpoint_displacement_m": 10.297580066563587,
+            "sampled_chord_sum_lower_bound_m": 17.88733973323828
+          },
+          "h3": {
+            "endpoint_displacement_m": 5.0911468763116,
+            "sampled_chord_sum_lower_bound_m": 10.748631575753716
+          },
+          "h4": {
+            "endpoint_displacement_m": 3.4703044573860913,
+            "sampled_chord_sum_lower_bound_m": 3.4703044573860913
+          },
+          "h5": {
+            "endpoint_displacement_m": 3.644014582145664,
+            "sampled_chord_sum_lower_bound_m": 9.108322679352751
+          },
+          "h6": {
+            "endpoint_displacement_m": 0.0,
+            "sampled_chord_sum_lower_bound_m": 0.0
+          },
+          "h7": {
+            "endpoint_displacement_m": 4.990079002867038,
+            "sampled_chord_sum_lower_bound_m": 14.98627828433366
+          }
+        },
+        "initial_time_seconds": 0,
+        "last_sample_seconds": 180.0,
+        "sampling_seconds": 1,
+        "scope": "1 Hz pose chords plus initial pose; lower bound on traveled path, not exact physical path length",
+        "total_sampled_chord_sum_lower_bound_m": 64.9020575737916
+      },
+      "seed": 2026120108,
+      "service_evidence": {
+        "delivered_evidence_messages": 35,
+        "joined_evidence_transmissions": 37,
+        "trusted_acquisitions": 13
+      },
+      "source_sha256": {
+        "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+        "banks.py": "3c4ac487800bb892c7dd44f1fe298e6fe097b9c2aa35d58bb9566dbf85495fa2",
+        "baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+        "cli.py": "e2973387727baba3e4080afc97c0780261f0f25ff35d74491d642675ea9774f0",
+        "compressed_evidence.py": "990ceb5e9b7cd1316f699b2865ffdea08e225b7ed2a34c67e132c2d98ecfeb86",
+        "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+        "engine.py": "26061aab22c3b2fb4bc5c4b0e27b6c2da1259f311c35499aeb5f45afbc751eb9",
+        "evaluation.py": "0e449f4f162c9c11db8d2da177e4ddb3bed2d3ecf1a75aa7f2f7168107d3642b",
+        "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+        "fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+        "fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+        "gateway.py": "3563706157018bd8b4cd1ce77d218b0b4d5f78625c43074c6fd9e35fcde4cec2",
+        "inference_journal.py": "0c7855db68fefacbb7853391ba544ea824927ac4db5be472cd6b8b19a0752d68",
+        "installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+        "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+        "ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
+        "mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2",
+        "mutation.py": "e1152c2719acb3e39b2c72c0b5eacf98f4761244d8447b2501322d1dc2090272",
+        "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+        "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+        "probes.py": "61aa8d9244185aa0e8b42538a6808d27ba43eaef3487e1376018ecbb1b5a18de",
+        "process_backend.py": "089b5100e92010abcd2116e8623a20b756169c2d3033f63ec1bb92e897089786",
+        "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+        "prompting.py": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+        "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+        "reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+        "replay.py": "12d195106aa8e30bb82307553c049eb41d8533ecd18c11572e1ea999bc932686",
+        "runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+        "schema.py": "feec8ba921ff51b64ff241572024044a639bae9b7d3b563a2e70ac0d81fdca70",
+        "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+        "serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+        "snapshot.py": "a3e7034928a96423fd3b3b552c03f43a7d6b5eb77f1b498b28d1a19bedb8a13f",
+        "source_bundle.py": "bb7b2f28cd6ab11bbe6b2c119bdc0ae08f45d075544bb4bf88ce2018c737080e",
+        "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+        "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+        "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+        "world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af"
+      },
+      "status": "passed",
+      "tokens": {
+        "completion_tokens": 8060,
+        "prompt_tokens": 122418
+      },
+      "valid_tasks": 5,
+      "verified_artifacts": 58,
+      "weighted_denominator": 28,
+      "weighted_numerator": 7
+    }
+  ],
+  "confirmatory": false,
+  "model_calls_by_auditor": 0,
+  "provenance": {
+    "auditor_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/audit_process_gate.py",
+    "auditor_sha256": "39bb358a717da950cc7bd5beb7f649aa348920c385d30ced04bb51d152b690e2",
+    "derived_bank_sha256": "49a5c1ab251ca87e1e76be58c95b4defdf4e64ea12b15bf2d79006f87608b94f",
+    "deriver_sha256": "b048431bf7034170031e740da7b4a9f385163bc2974b750ac36f0c9c7938eaa6",
+    "frozen_capture_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/private_plan_v4/frozen_source/capture.json",
+    "frozen_capture_sha256": "4e7d8b0d7d7a0406d7041800544eb7f5019808c293cfa8b867e315f9c0e31c2e",
+    "panel_auditor_sha256": "c64b95c5dd9603961aa9f9a154035e619e27b95e797d4698edee7d9f9c0bc4c2",
+    "repair_declaration_sha256": "f6c4c47924f4133fd81f90bf81829cbde447daf729b65c1eb819bbea07d383a6",
+    "source_inventory_sha256": "9a9a2187832b4a73aa381e98bf4f5cd498f7047f4a72fd99c026cb74d1afde9e"
+  },
+  "publication_cases": [
+    {
+      "bodies": 4,
+      "completion": 0.2857142857142857,
+      "gpu_energy_joules": 18304.591,
+      "gpu_seconds": 180.01087818800443,
+      "mode": "direct",
+      "requests": 48,
+      "seed": 2026120104,
+      "valid_tasks": 4
+    },
+    {
+      "bodies": 4,
+      "completion": 0.14285714285714285,
+      "gpu_energy_joules": 19593.556,
+      "gpu_seconds": 180.9252059079954,
+      "mode": "process",
+      "requests": 47,
+      "seed": 2026120104,
+      "valid_tasks": 2
+    },
+    {
+      "bodies": 8,
+      "completion": 0.14285714285714285,
+      "gpu_energy_joules": 31840.346,
+      "gpu_seconds": 180.01117877700017,
+      "mode": "direct",
+      "requests": 92,
+      "seed": 2026120108,
+      "valid_tasks": 4
+    },
+    {
+      "bodies": 8,
+      "completion": 0.25,
+      "gpu_energy_joules": 29710.794,
+      "gpu_seconds": 181.66217240799597,
+      "mode": "process",
+      "requests": 90,
+      "seed": 2026120108,
+      "valid_tasks": 5
+    }
+  ],
+  "recorded_replays": [
+    {
+      "case": "replay-n4-attempt0",
+      "energy_scope": "no telemetry collected for CPU-only recorded replay; not an assumed zero",
+      "gpu_energy_joules": null,
+      "manifest_sha256": "5eca81f88e587f4af512349ca9cbe4d9eb399feb18880b5e44b40d13971de923",
+      "model_calls": 0,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/replay-n4-attempt0",
+      "status": "passed",
+      "terminal_state_equal": true,
+      "verified_artifacts": 60,
+      "wall_seconds_including_adapter_setup": 9.089425031008432
+    },
+    {
+      "case": "replay-n8-attempt0",
+      "energy_scope": "no telemetry collected for CPU-only recorded replay; not an assumed zero",
+      "gpu_energy_joules": null,
+      "manifest_sha256": "724ff15e4d8d057520c33848226f9aacb40c2a9caca521d3fd9888b2e447b966",
+      "model_calls": 0,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/replay-n8-attempt0",
+      "status": "failed",
+      "terminal_state_equal": false,
+      "verified_artifacts": 60,
+      "wall_seconds_including_adapter_setup": 6.088801686993975
+    },
+    {
+      "case": "replay-n8-observed-attempt0",
+      "energy_scope": "no telemetry collected for CPU-only recorded replay; not an assumed zero",
+      "gpu_energy_joules": null,
+      "manifest_sha256": "1c0870443cde7ac5061f4ff61473d5b68ec6f6c0a6dace8b107a030812bb42d7",
+      "model_calls": 0,
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/process_fidelity_v4/replay-n8-observed-attempt0",
+      "status": "passed",
+      "terminal_state_equal": true,
+      "verified_artifacts": 63,
+      "wall_seconds_including_adapter_setup": 19.375219066998397
+    }
+  ],
+  "schema": "process_fidelity_v4_independent_audit_v1",
+  "scope": [
+    "Four prospectively declared development cases; one healthy world at each size. No efficacy, stochastic trajectory equivalence, or noninferiority claim.",
+    "Record/hash/schema/token/WAL/history/concurrency/energy and gateway-score arithmetic independently recomputed. Causal actor contexts and full traces additionally re-executed with the same frozen enforcer and observed collection times; this is not independent physics validation.",
+    "Original failed physical-time N8 replay retained. Derived observed-time replay changes eligibility only; original contexts, outputs, costs, and physical timestamps remain unchanged.",
+    "Historical physical-availability forks are causal counterfactuals, not necessarily exact observed-parent continuations. Future main-source receipt and process fixes were absent from all four frozen live cases.",
+    "GPU allocation intervals include worker startup, IPC, and drain; exclude prior server/environment/tokenizer setup and idle gaps. Board-counter energy is selected-device energy, not host electricity or utilization-active time.",
+    "Two overlapping worker service intervals is directly audited; server internal scheduling/utilization is not inferred. Durable WAL content/ACK ordering is source-bound; disk fsync duration is not independently timestamped."
+  ],
+  "status": "passed",
+  "total_live_costs": {
+    "completion_tokens": 26526,
+    "gpu_energy_joules": 99449.28700000001,
+    "gpu_seconds": 722.609435280996,
+    "peak_vram_bytes": 25254035456,
+    "prompt_tokens": 364428,
+    "requests": 277
+  }
+}
