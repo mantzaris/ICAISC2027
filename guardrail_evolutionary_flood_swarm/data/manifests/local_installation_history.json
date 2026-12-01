@@ -36,6 +36,18 @@
       "recorded_utc": "20261201T055258642509Z",
       "sha256": "56b6edde12ed306103b975a0a5b520d33dbd9e96d210db0c7bd4ae4eaf7c876e",
       "status": "local_server_ready"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T064023046771Z-5baa3970ccb10a09.json",
+      "recorded_utc": "20261201T064023046771Z",
+      "sha256": "5baa3970ccb10a09c7b5c699e7840b01fa3f1dd424e87b50eb47287ad6e8e45c",
+      "status": "cuda_smoke_verified_server_starting"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_gpu_setup/installations/20261201T064109242155Z-b5feeadf3638343c.json",
+      "recorded_utc": "20261201T064109242155Z",
+      "sha256": "b5feeadf3638343cc2b2cdce6c7513949483ff175c7ef5fc04fe5bae9c494813",
+      "status": "local_server_ready"
     }
   ]
 }

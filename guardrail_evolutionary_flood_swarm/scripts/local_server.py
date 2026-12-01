@@ -17,7 +17,7 @@ STATE=PROJECT/'work/local_gpu_setup/server.json'
 MODEL=PROJECT/'data/manifests/local_model.json'
 INSTALL=PROJECT/'data/manifests/local_installation.json'
 sys.path.insert(0,str(PROJECT/'src'))
-from gprme.installation import verify_model_files, publish_installation, process_identity, atomic_json, verify_compatibility_patch
+from gprme.installation import verify_model_files, publish_installation, process_identity, atomic_json, verify_compatibility_patch, STRUCTURED_OUTPUTS_CONFIG
 
 def save(path, value):
     atomic_json(path,value)
@@ -77,7 +77,8 @@ def main():
           '--tokenizer',model['local_path'],'--served-model-name',model['model'],'--dtype','bfloat16',
           '--max-model-len','4096','--max-num-seqs','2','--gpu-memory-utilization','0.70',
           '--max-num-batched-tokens','4096','--host','127.0.0.1','--port','8000',
-          '--disable-log-requests']
+          '--disable-log-requests','--structured-outputs-config',
+          json.dumps(STRUCTURED_OUTPUTS_CONFIG,separators=(',',':'))]
     if args.eager: argv.append('--enforce-eager')
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     log_path=PROJECT/'work/local_gpu_setup'/f'server-{stamp}.log'
@@ -96,7 +97,8 @@ def main():
                   'requirements_path':str(PROJECT/'configs/local_gpu_requirements.lock'),
                   'gpu_uuid':uuid,'gpu_name':name,'gpu_total_mib':float(total),'driver_version':driver,
                   'dtype':'bfloat16','context_tokens':4096,'concurrency':2,'gpu_memory_utilization':.7,
-                  'launch':state,'remote_inference':False}
+                  'launch':state,'remote_inference':False,
+                  'structured_outputs_config':STRUCTURED_OUTPUTS_CONFIG}
     publish_installation(PROJECT,installation)
     print(json.dumps(state,indent=2),flush=True)
     for _ in range(600):

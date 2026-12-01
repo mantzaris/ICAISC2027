@@ -8,6 +8,10 @@ from urllib.parse import urlparse
 from urllib.request import urlopen
 
 
+# vLLM0.11 V1 reads this engine-level setting, not the per-request field.
+STRUCTURED_OUTPUTS_CONFIG = {'backend': 'xgrammar', 'disable_any_whitespace': True}
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
@@ -137,7 +141,8 @@ def verify_installation(path, endpoint, model, model_revision, tokenizer_revisio
         raise ValueError('installation does not record a ready local server')
     expected = {'model': model, 'model_revision': model_revision,
                 'tokenizer_revision': tokenizer_revision, 'dtype': 'bfloat16',
-                'context_tokens': 4096, 'concurrency': 2, 'remote_inference': False}
+                'context_tokens': 4096, 'concurrency': 2, 'remote_inference': False,
+                'structured_outputs_config': STRUCTURED_OUTPUTS_CONFIG}
     if any(installation.get(key) != value for key, value in expected.items()):
         raise ValueError('installation model/revision/serving configuration mismatch')
     if Path(tokenizer_path).resolve() != Path(installation['model_path']).resolve():
@@ -184,6 +189,12 @@ def verify_installation(path, endpoint, model, model_revision, tokenizer_revisio
                         '--host': '127.0.0.1', '--port': '8000'}
     if any(_option(argv, key) != value for key, value in expected_options.items()):
         raise ValueError('live server options differ from pinned launch')
+    try:
+        structured=json.loads(_option(argv,'--structured-outputs-config'))
+    except (ValueError,TypeError) as error:
+        raise ValueError('live structured-output configuration missing or invalid') from error
+    if structured != STRUCTURED_OUTPUTS_CONFIG:
+        raise ValueError('live structured-output whitespace/backend configuration mismatch')
     parsed = urlparse(endpoint)
     if parsed.scheme != 'http' or parsed.hostname not in ('127.0.0.1', 'localhost') or parsed.port != 8000 or parsed.path not in ('', '/') or parsed.query or parsed.fragment or parsed.username or parsed.password:
         raise ValueError('endpoint must address the attested loopback server')

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from gprme.installation import (publish_installation, sha256, verify_installation,
-                                verify_model_files, verify_compatibility_patch)
+                                verify_model_files, verify_compatibility_patch, STRUCTURED_OUTPUTS_CONFIG)
 
 
 class InstallationTests(unittest.TestCase):
@@ -28,11 +28,13 @@ class InstallationTests(unittest.TestCase):
         argv = ['python', '-m', 'vllm.entrypoints.openai.api_server', '--model', str(model_dir),
                 '--tokenizer', str(model_dir), '--served-model-name', model['model'], '--dtype', 'bfloat16',
                 '--max-model-len', '4096', '--max-num-seqs', '2', '--gpu-memory-utilization', '0.70',
-                '--host', '127.0.0.1', '--port', '8000']
+                '--host', '127.0.0.1', '--port', '8000',
+                '--structured-outputs-config',json.dumps(STRUCTURED_OUTPUTS_CONFIG)]
         identity = {'cmdline': argv, 'start_ticks': '123'}
         installation = {'status': 'local_server_ready', 'model': model['model'], 'model_revision': 'abc',
                         'tokenizer_revision': 'abc', 'dtype': 'bfloat16', 'context_tokens': 4096,
                         'concurrency': 2, 'remote_inference': False, 'model_path': str(model_dir),
+                        'structured_outputs_config':copy.deepcopy(STRUCTURED_OUTPUTS_CONFIG),
                         'model_manifest_path': str(manifest_path), 'model_manifest_sha256': sha256(manifest_path),
                         'model_file_verification': verify_model_files(manifest_path),
                         'requirements_path': str(lock), 'requirements_sha256': sha256(lock),
@@ -127,3 +129,18 @@ class InstallationTests(unittest.TestCase):
                 with Path(target).open('a') as stream: stream.write('changed')
                 with self.assertRaisesRegex(ValueError, 'compatibility patch.*checksum mismatch'):
                     self.verify(path, install, identity)
+
+
+    def test_record_and_live_structured_output_config_must_both_match(self):
+        for component in ('manifest','argv'):
+            with self.subTest(component=component),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);path,install,identity=self.fixture(root)
+                changed=copy.deepcopy(install)
+                disabled={'backend':'xgrammar','disable_any_whitespace':False}
+                if component=='manifest':changed['structured_outputs_config']=disabled
+                else:
+                    argv=changed['launch']['argv'];argv[argv.index('--structured-outputs-config')+1]=json.dumps(disabled)
+                publish_installation(root,changed)
+                current_identity=changed['launch']['process_identity']
+                with self.assertRaisesRegex(ValueError,'configuration mismatch'):
+                    self.verify(path,changed,current_identity)

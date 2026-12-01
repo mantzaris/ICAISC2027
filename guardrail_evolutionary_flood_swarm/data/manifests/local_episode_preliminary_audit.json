@@ -1,10 +1,10 @@
 {
   "all_attempt_totals": {
-    "actual_requests": 138,
-    "completion_tokens": 8750,
-    "gpu_counter_energy_joules": 37751.42,
-    "observed_allocated_gpu_seconds": 405.82831552599964,
-    "prompt_tokens": 100190
+    "actual_requests": 229,
+    "completion_tokens": 20292,
+    "gpu_counter_energy_joules": 74777.41,
+    "observed_allocated_gpu_seconds": 602.0086455630008,
+    "prompt_tokens": 190182
   },
   "analysis_source_sha256": "74e687ea661a99048060a470b038de51c80767a3164f8e0e134f2009e844d17e",
   "confirmatory": false,
@@ -740,10 +740,384 @@
       "wall_seconds": 225.6753924529985,
       "weighted_completion": 0.0,
       "world_seed": 100
+    },
+    {
+      "admitted_plans": 20,
+      "admitted_primitive_counts": {
+        "move": 13,
+        "request": 20,
+        "sample": 20,
+        "transmit": 20,
+        "wait": 7
+      },
+      "behavior_outcome": "generated_primitives_completed",
+      "body_count": 8,
+      "complete_180s_physics": true,
+      "completed_primitive_counts": {
+        "move": 6,
+        "request": 5,
+        "sample": 20,
+        "transmit": 5,
+        "wait": 4
+      },
+      "completion_tokens": 11542,
+      "event_counts": {
+        "initialize": 1,
+        "observation": 20,
+        "plan_admitted": 20,
+        "plan_rejected": 78,
+        "plan_sample_bound": 20,
+        "primitive_executed": 40,
+        "request_attempted": 91,
+        "request_submitted": 91,
+        "trigger_detected": 148,
+        "trigger_suppressed": 48
+      },
+      "generated_primitive_counts": {
+        "move": 60,
+        "request": 75,
+        "sample": 78,
+        "transmit": 78,
+        "wait": 21
+      },
+      "infrastructure_errors": [],
+      "issued_requests": 91,
+      "issued_tasks": 16,
+      "late_plans": 53,
+      "model_requests": 91,
+      "motion_measurement": "polyline length between recorded trajectory snapshots; lower bound on full integrated path length",
+      "physics_steps": 1800,
+      "plans_with_completed_primitive": 20,
+      "policy_errors": [],
+      "prompt_tokens": 89992,
+      "provenance": {
+        "artifact_sha256": {
+          "completions.jsonl.gz": "d937ec40654ff399c329adb353d5ed19c4d9ccccc439de7c9a2f9239cfb2287c",
+          "completions.stream.jsonl": "9a724e90593ac9a10867025684143f95f3bf331906f478c700e2a5279aaf9691",
+          "credits.jsonl": "8d9eaa485617c89d19c014bcc5815c7d17ce98d0c25e4c3d2d38720a927a2819",
+          "events.jsonl.gz": "4985614509c5ea785db1c6998f6beb877abcef9113a6308e98c8ee466b0c4b57",
+          "events.stream.jsonl": "b04463f4276b297879f4f6198c3f7e09898aa320b129196eefa67714f88a6520",
+          "genome.json": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
+          "installation.json": "1d075dc83aa4db1d3f1354f0c561eefa7358547aab9de20af130deea53726cf9",
+          "installation_verification.json": "3b45b9734991ead3069ae93981de8c1f510e7d8bab9bbd0930d5d6b599fd66a9",
+          "metrics.json": "2e153ef98cd4542ab5243d1ad5c8f2ff966e616f3c245b06c54cc0a0769a31e6",
+          "model_lifecycle.stream.jsonl": "c52e513c32e4d5778b0be27ffa0ad4e5c6065edfdc129bf5392beecdff4b621d",
+          "model_raw.jsonl.gz": "bf2bc12a35311af808d1fe336455bbb88f39f081adf6fdd3b25c747b5d15192d",
+          "model_raw.stream.jsonl": "7f25ad92b7f144410b1bcee8985b14f5533dcfdaeb8b8c79dfd6f0a64d4fbf2a",
+          "network.jsonl.gz": "9d74374b5c553189b69c0b70101ca7e8828d032de9f23ef38d0b04cb78a82349",
+          "network.stream.jsonl": "31fdfef9be687b257bca8dd7bdffb4bdd6f4357ac9654182c083ae4405ec3692",
+          "telemetry.json": "c83036493c0b0190c6644a7031373ad48e599db53e1a2bfa8d2936196f8dd274",
+          "telemetry.stream.jsonl": "4b32b290fe6417ebd5a4505cc5f0fcb4a03c70dd8aa3ba29bd93b9ddce29f12e",
+          "trajectories.jsonl.gz": "f68f1b1e1c1cc8251c7770117b30a9da4fda3004cbf1172c846c82cd6b57769e",
+          "trajectories.stream.jsonl": "578dd493af5ff3a8cd3bce682f82877b39330716ef8bd1030e950eb3033f78cf"
+        },
+        "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/local_pilot/episode-n8-healthy-seed100-attempt2",
+        "manifest_sha256": "1fb1cb02e56a8dc3a626375e113eea8383e72cafd56f2149166fb28c412c5018",
+        "source_sha256": {
+          "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+          "cli.py": "a4ed0988a4794fab855e190edd24eed3ae232044018b9a562eebcb5e16af3853",
+          "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+          "engine.py": "12cc7fa2ded1ac54c04ea88bddede5daf47abe6cd7666b4db56eaedcf108b5e0",
+          "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+          "installation.py": "7d2d47a12d0bfb6d47e01f223e44dc1c210ab964fef4fd162a1c30945c4b5415",
+          "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+          "ledger.py": "7d1dac4ec59c539b0c7af749256ce648e1a11b90b099a86c1aeb9d0709cf6767",
+          "mutation.py": "bf038995ab63f5f56b0e6f53f3f1bfee2c2b63dc93e7939360f082d408a0d572",
+          "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+          "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+          "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+          "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+          "runtime_policy.py": "92498db9b971b26fd852b3ac71e985373ad7f9b87f4bff6084467502137c5925",
+          "schema.py": "ac2364bbc8af369e63053befe6f7067d611ba9c442b2c2b456fb24da22d886e8",
+          "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+          "serving.py": "5fd1abbd04a2cc92ef8644ff4440ccc79a82f6e93036a676beb4087f77e7a6ab",
+          "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+          "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+          "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+          "world.py": "155131e9a3a1336a22d440610b06b66d66e8713e2e57d2ccc0cc49c7ea26ad04"
+        },
+        "status": "completed"
+      },
+      "raw_directory_bytes": 3740254,
+      "regime": "healthy",
+      "rejection_reasons": {
+        "late plan": 53,
+        "truncated/nonstop model output": 10,
+        "unknown task/peer": 15
+      },
+      "requests": {
+        "mutation": {
+          "attempts": 0,
+          "completed": 0,
+          "completion_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "end_to_end_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "failed": 0,
+          "grammar_invalid": 0,
+          "http_elapsed_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "known_completion_tokens_all_attempts": 0,
+          "known_prompt_tokens_all_attempts": 0,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "reported_rejected": 0,
+          "server_requests": 0,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          }
+        },
+        "reflection": {
+          "attempts": 0,
+          "completed": 0,
+          "completion_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "end_to_end_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "failed": 0,
+          "grammar_invalid": 0,
+          "http_elapsed_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "known_completion_tokens_all_attempts": 0,
+          "known_prompt_tokens_all_attempts": 0,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "reported_rejected": 0,
+          "server_requests": 0,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 0,
+          "worker_queue_seconds": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          }
+        },
+        "runtime": {
+          "attempts": 91,
+          "completed": 91,
+          "completion_tokens": {
+            "max": 192,
+            "mean": 126.83516483516483,
+            "n": 91,
+            "p50": 137.0,
+            "p95": 192.0,
+            "sum": 11542
+          },
+          "end_to_end_seconds": {
+            "max": 21.91377576800005,
+            "mean": 16.396261497110064,
+            "n": 91,
+            "p50": 17.05885748199944,
+            "p95": 20.450382372500826,
+            "sum": 1492.0597962370157
+          },
+          "failed": 0,
+          "grammar_invalid": 13,
+          "http_elapsed_seconds": {
+            "max": 6.548802623001393,
+            "mean": 4.254720865670586,
+            "n": 91,
+            "p50": 4.562778221999906,
+            "p95": 6.390394337000544,
+            "sum": 387.17959877602334
+          },
+          "known_completion_tokens_all_attempts": 11542,
+          "known_prompt_tokens_all_attempts": 89992,
+          "output_cap_violations": 0,
+          "outstanding_requests": {
+            "max": null,
+            "mean": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "sum": null
+          },
+          "pre_http_seconds": {
+            "max": 16.642492651000794,
+            "mean": 12.141540631439476,
+            "n": 91,
+            "p50": 12.673442494997289,
+            "p95": 15.370611026501138,
+            "sum": 1104.8801974609923
+          },
+          "prompt_cap_violations": 0,
+          "prompt_tokens": {
+            "max": 1483,
+            "mean": 988.9230769230769,
+            "n": 91,
+            "p50": 968.0,
+            "p95": 1369.5,
+            "sum": 89992
+          },
+          "reported_rejected": 0,
+          "server_requests": 91,
+          "server_requests_with_unknown_usage": 0,
+          "truncated": 13,
+          "worker_queue_seconds": {
+            "max": 16.639825876998657,
+            "mean": 12.137406020340746,
+            "n": 91,
+            "p50": 12.670372385000519,
+            "p95": 15.36623449000217,
+            "sum": 1104.503947851008
+          }
+        }
+      },
+      "run_id": "episode-n8-healthy-seed100-attempt2",
+      "runtime_source_manifest_sha256": "ecd38bb68cda0f3adaa231df534d9da98c14b2162fd2f4ad5f49fbd018b81b25",
+      "sampled_travel_distance_m": {
+        "h0": 0.0,
+        "h1": 0.0,
+        "h2": 0.0,
+        "h3": 0.0,
+        "h4": 0.0,
+        "h5": 0.0,
+        "h6": 0.0,
+        "h7": 0.0
+      },
+      "source_commit": "2badb0150cd63283b9cc303f0b4d5e5be1a62447",
+      "source_version": "ecd38bb68c",
+      "status": "completed",
+      "structural_violations": 0,
+      "telemetry": {
+        "allocated_gpu_seconds": 196.1803300370011,
+        "allocation_time_definition": "collector wall interval on one selected GPU; not utilization-active time or unobserved server lifetime",
+        "callback_error_samples": 0,
+        "counter_energy_joules": 37025.99,
+        "counter_reset_detected": false,
+        "counter_samples": 664,
+        "counter_wall_interval": [
+          22071.415221531,
+          22267.589849559
+        ],
+        "energy_method": "nvml_counter_delta",
+        "energy_scope": "selected physical GPU including unrelated workloads; excludes host-system electricity",
+        "energy_wall_interval": [
+          22071.415221531,
+          22267.589849559
+        ],
+        "gpu_energy_joules": 37025.99,
+        "gpu_name": "NVIDIA RTX 5000 Ada Generation",
+        "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+        "measurement_error_samples": 0,
+        "measurement_origins": [
+          "nvml"
+        ],
+        "memory_samples": 664,
+        "memory_total_bytes": 34351349760,
+        "peak_vram_bytes": 24496963584,
+        "peak_vram_definition": "sampled maximum device-wide used memory; shorter peaks may be missed",
+        "power_estimate_complete_sample_span": true,
+        "power_estimate_covered_seconds": 196.1746280280022,
+        "power_estimate_interval_count": 663,
+        "power_estimate_joules_observed_intervals": 38174.335583311695,
+        "sampled_wall_seconds": 196.1746280280022,
+        "samples": 664,
+        "wall_end": 22267.591197048,
+        "wall_start": 22071.410867011
+      },
+      "valid_tasks": 0,
+      "wall_seconds": 196.08612972000265,
+      "weighted_completion": 0.0,
+      "world_seed": 100
     }
   ],
   "limits": [
-    "Two sequential development revisions on the same eight-body seed; not independent replicates or a performance comparison.",
+    "Three sequential development revisions on the same eight-body seed; not independent replicates or a performance comparison.",
     "All observed attempt costs included; unsampled server/setup time is outside these measurement intervals.",
     "No mixed 1000-request pilot or 16/24-body evidence yet included."
   ],
