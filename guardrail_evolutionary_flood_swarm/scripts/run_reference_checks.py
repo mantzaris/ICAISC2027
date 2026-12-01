@@ -10,7 +10,11 @@ import subprocess
 import sys
 import time
 import platform
+import argparse
 
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--retry-infrastructure',action='store_true')
+args=parser.parse_args()
 project=Path('guardrail_evolutionary_flood_swarm')
 source={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((project/'src/gprme').glob('*.py'))}
 source_hash=hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest()
@@ -31,6 +35,12 @@ for bodies in (8,16,24):
                     saved=json.loads(manifest.read_text())
                     if saved['status']=='completed' and saved['source_file_sha256']==source:
                         break
+                    if saved['status'] in ('correctness_failed','execution_failed'):
+                        raise RuntimeError(f'Non-retryable episode failure: {out}; inspect and version correction')
+                    if saved['status']!='infrastructure_failed' or not args.retry_infrastructure:
+                        raise RuntimeError(f'Unresolved attempt: {out}; inspect before explicit infrastructure retry')
+                else:
+                    raise RuntimeError(f'Unresolved partial attempt: {out}; preserve and inspect')
                 attempt+=1
             if not out.exists():
                 cmd=[sys.executable,'-m','gprme.cli','episode','--backend','classical','--bodies',str(bodies),'--regime',regime,'--seed',str(seed),'--out',str(out)]
@@ -40,6 +50,9 @@ for bodies in (8,16,24):
                 if result.returncode:
                     rows.append({'bodies':bodies,'regime':regime,'seed':seed,'status':'infrastructure_failed','path':str(out)})
                     print(stem,'FAILED',flush=True); continue
+            manifest_record=json.loads((out/'manifest.json').read_text())
+            if manifest_record['source_file_sha256']!=source:
+                raise RuntimeError('Source changed during batch; keep this attempt and start a stable batch')
             metrics=json.loads((out/'metrics.json').read_text())
             rows.append({'bodies':bodies,'regime':regime,'seed':seed,'attempt':attempt,'path':str(out),'metrics_sha256':hashlib.sha256((out/'metrics.json').read_bytes()).hexdigest(),**metrics})
             print(stem,'completed',f"C={metrics['completion']:.3f}",f"steps={metrics['physics_steps']}",flush=True)

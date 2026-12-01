@@ -49,6 +49,9 @@ def main(argv=None):
               'model_revision_verified':False,'confirmatory':False}
     write_json(args.out/'manifest.json',manifest)
     engine=None
+    backend=None
+    metrics=None
+    failure=None
     try:
         if args.backend=='classical':
             backend=FixtureBackend(ClassicalController().decide)
@@ -58,24 +61,46 @@ def main(argv=None):
         engine=Engine(development_world(args.seed,args.bodies,args.regime),backend,wall_clock=args.backend=='vllm',
                       fixed_total=args.fixed_total,journal=args.out/'credits.jsonl')
         metrics=engine.run()
-        for name,records in [('events',engine.events),('network',engine.network.events),
-                             ('trajectories',engine.trajectory),('completions',engine.requests_log),
-                             ('model_raw',getattr(backend,'raw_records',[]))]:
-            with gzip.open(args.out/(name+'.jsonl.gz'),'wt') as stream:
-                for record in records:
-                    stream.write(json.dumps(record,sort_keys=True,allow_nan=False,default=lambda x:asdict(x) if is_dataclass(x) else str(x))+'\n')
-        write_json(args.out/'metrics.json',metrics)
-        manifest.update(status=metrics['status'],finished_utc=datetime.now(timezone.utc).isoformat())
+    except Exception as error:
+        failure=error
+        # Correctness/programming failures are never automatically eligible for
+        # infrastructure retry. Preserve all available evidence before rethrow.
+        status='correctness_failed' if isinstance(error,AssertionError) else ('infrastructure_failed' if isinstance(error,(OSError,TimeoutError,ConnectionError)) else 'execution_failed')
+        manifest.update(status=status,failure={'type':type(error).__name__,'message':str(error)},retry_eligible=False)
+        if engine:
+            if isinstance(error,AssertionError): engine.structural_violations+=1
+            engine.emit('episode_aborted',failure_type=type(error).__name__,reason=str(error),classification=status)
+    finally:
+        if engine:
+            try: engine.close()
+            except Exception as close_error:
+                manifest['cleanup_failure']={'type':type(close_error).__name__,'message':str(close_error)}
+                if failure is None:
+                    failure=close_error
+                    manifest.update(status='execution_failed',retry_eligible=False)
+            if metrics is None:
+                try: metrics=engine.metrics()
+                except Exception as metric_error:
+                    manifest['partial_metrics_failure']=type(metric_error).__name__
+            for name,records in [('events',engine.events),('network',engine.network.events),
+                                 ('trajectories',engine.trajectory),('completions',engine.requests_log),
+                                 ('model_raw',getattr(backend,'raw_records',[]))]:
+                with gzip.open(args.out/(name+'.jsonl.gz'),'wt') as stream:
+                    for record in records:
+                        stream.write(json.dumps(record,sort_keys=True,allow_nan=False,default=lambda x:asdict(x) if is_dataclass(x) else str(x))+'\n')
+        elif backend:
+            backend.close()
+        if metrics is not None:
+            if failure is not None: metrics['status']=manifest['status']
+            write_json(args.out/'metrics.json',metrics)
+            if failure is None: manifest['status']=metrics['status']
+        manifest['finished_utc']=datetime.now(timezone.utc).isoformat()
+        manifest['raw_evidence_durability']='caught errors and normal exit preserved; abrupt OS/process loss requires future streaming integration'
         manifest['artifact_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.out.iterdir()) if p.is_file() and p.name!='manifest.json'}
         write_json(args.out/'manifest.json',manifest)
-        print(json.dumps(metrics,sort_keys=True,allow_nan=False))
-        return 0 if metrics['status']=='completed' else 2
-    except Exception as error:
-        manifest.update(status='infrastructure_failed',failure={'type':type(error).__name__,'message':str(error)})
-        write_json(args.out/'manifest.json',manifest)
-        raise
-    finally:
-        if engine: engine.close()
+    if failure is not None: raise failure
+    print(json.dumps(metrics,sort_keys=True,allow_nan=False))
+    return 0 if metrics['status']=='completed' else 2
 
 
 if __name__=='__main__':

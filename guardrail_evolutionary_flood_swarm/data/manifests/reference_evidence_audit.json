@@ -1,0 +1,236 @@
+{
+  "status": "passed",
+  "episodes": 12,
+  "scope": "raw task/evidence arithmetic and runtime source provenance; no independent transport-path reconstruction",
+  "source_report_sha256": "0187af9540979cd00abab809b7f9a8c85a404078bca7bb73cd256d7854998a49",
+  "checks": [
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n8-healthy-seed0-attempt0",
+      "valid_tasks": 12,
+      "numerator": 20,
+      "denominator": 28,
+      "manifest_sha256": "7ddd57e9ef7f67f524d006f1f4d4d6a62711dacfc1abc6c0b6a474bde347e53d",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n8-healthy-seed1-attempt0",
+      "valid_tasks": 13,
+      "numerator": 25,
+      "denominator": 28,
+      "manifest_sha256": "dca2cff0fd5ed8dcdbf51ce22d44d4274d38c2c6ab0b57fc931b761a907d6a1d",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n8-mixed-seed0-attempt0",
+      "valid_tasks": 12,
+      "numerator": 20,
+      "denominator": 28,
+      "manifest_sha256": "40b6c878d27118a82f4ccc94d17edafc9f40607dc04503457fdea353c74f2a8c",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n8-mixed-seed1-attempt0",
+      "valid_tasks": 13,
+      "numerator": 25,
+      "denominator": 28,
+      "manifest_sha256": "e77d788ec8792d064e5aebe23a060763de303461abe9390e05d76f804519d317",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n16-healthy-seed0-attempt0",
+      "valid_tasks": 11,
+      "numerator": 21,
+      "denominator": 28,
+      "manifest_sha256": "b2bedbfbb5a6c7650f2e162d375a793c1d345aed43f927aaf194fbd15212bcfa",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n16-healthy-seed1-attempt0",
+      "valid_tasks": 11,
+      "numerator": 21,
+      "denominator": 28,
+      "manifest_sha256": "5ea0fa892983f70874420c175b1dfdd562f9b7d85307dc893921256fcaea0b0b",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n16-mixed-seed0-attempt0",
+      "valid_tasks": 11,
+      "numerator": 21,
+      "denominator": 28,
+      "manifest_sha256": "20c318dc2965cfe623506746413bbcbb9882466d75a92a6c2ed324ee21a366d4",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n16-mixed-seed1-attempt0",
+      "valid_tasks": 11,
+      "numerator": 21,
+      "denominator": 28,
+      "manifest_sha256": "8e915a744d4f44a07e960c86b3c4f0b9243ae110aee1c3338b15303d475c74b2",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n24-healthy-seed0-attempt0",
+      "valid_tasks": 11,
+      "numerator": 21,
+      "denominator": 28,
+      "manifest_sha256": "39d11fdbb2f1b6493b4d034639c0c1dd7b4fd3a0c8b0c0346ab84e84198284f7",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n24-healthy-seed1-attempt0",
+      "valid_tasks": 12,
+      "numerator": 24,
+      "denominator": 28,
+      "manifest_sha256": "bf89f5b9e8ed148a22af273a995c17241c684dc443664c8f150068dfc2e3ed30",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n24-mixed-seed0-attempt0",
+      "valid_tasks": 11,
+      "numerator": 21,
+      "denominator": 28,
+      "manifest_sha256": "6d0e4e56ef68d8939438ebe3744fef81a9181412bd4be481b2dca9e67629d019",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    },
+    {
+      "path": "guardrail_evolutionary_flood_swarm/work/reference_checks/856474dda47d619a/n24-mixed-seed1-attempt0",
+      "valid_tasks": 12,
+      "numerator": 24,
+      "denominator": 28,
+      "manifest_sha256": "bbce586bf9b02d3b0397975ce3749bb9cca91e29c24c92a9260af446fe0f01b3",
+      "runtime_matches_commit": "5ad8abf12242842fcfcd53238440372f99b616b6",
+      "matched_runtime_files": [
+        "__init__.py",
+        "cli.py",
+        "controllers.py",
+        "engine.py",
+        "ledger.py",
+        "network.py",
+        "schema.py",
+        "serving.py",
+        "world.py"
+      ]
+    }
+  ]
+}
