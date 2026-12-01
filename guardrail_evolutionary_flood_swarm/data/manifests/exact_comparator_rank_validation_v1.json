@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "passed_synthetic_exact_comparator_rank_validation",
+  "evidence_class": "synthetic_correctness_only",
+  "tests": 44,
+  "elapsed_seconds": 36.588,
+  "test_command": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:tests .venv/bin/python -m unittest test_aggregate test_selection test_replicate_factors test_statistics -v",
+  "source_sha256": {
+    "src/gprme/aggregate.py": "fa1d8ab5b1e9acf1bb0dd7a16fa0a8580601e71777ae961a6909d24b4479fc54",
+    "src/gprme/statistics.py": "3eab10670bd04021fcfdf3a8ad3c245b15f987f27ac3e815cac4c336c78879c5",
+    "src/gprme/panel_assignment.py": "cb2e3b4fa1651057c19155b6baa8f80a099474ce63ce99c22260032a325f5b84",
+    "src/gprme/selection.py": "71a91a28998689c0774cfeae6bdb598ca862bb2d48c97b44df77fe8e24ff1a59",
+    "tests/test_aggregate.py": "a3e194c399d1c44451bea3a2305efbf495b801b82c5a4bc40f226ee5fca119f0",
+    "tests/test_selection.py": "368f65c9f350b1ff6214b179cf47d4415126fec7c9473ce33c7723e6653a2509",
+    "tests/test_replicate_factors.py": "e7f8d44c1280a1c7aa6557dfbfa0b35e113eda5a4a051b8afd71434f0a66f745",
+    "tests/test_statistics.py": "e8a18e96a08fd537debb5a3eead1ad0d8eb766c524c6758dddc98681a3e2d852",
+    "docs/registered_aggregate_analysis.md": "5c59afa24b052e3a2915315f0c78c8d3077ec34eb8281eeae8c54d6f75086e92"
+  },
+  "test_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/exact_comparator_fraction_tests.log",
+    "sha256": "3fce1eddfee919720bb8558d744ab41fd33400f56cc59a4280860989fba50007"
+  },
+  "adversarial_tie": {
+    "ordinary_qd_ratios": [
+      "0",
+      "0",
+      "0",
+      "5/12"
+    ],
+    "scalar_ratios": [
+      "0",
+      "0",
+      "1/12",
+      "1/3"
+    ],
+    "exact_equal_mean": "5/48",
+    "float_display_order": "ORDINARY_QD greater by binary64 roundoff",
+    "selected_rule": "lower ordinary deployment GPU cost chooses SCALAR_EVOLUTION"
+  },
+  "scope": "Exact headline-comparator ranking only; raw integer-weight fractions. Recorded float display retained. No confidence-interval/margin arithmetic changes. All historical evidence unchanged.",
+  "actual_model_requests": 0,
+  "study_outcomes_accessed": false,
+  "empirical_power_gate_satisfied": false
+}

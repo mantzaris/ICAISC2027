@@ -148,6 +148,27 @@ class AggregateTests(unittest.TestCase):
         f.reseal_result(directory,lambda r:r['metrics']['analysis_provenance'].update(realization=99))
         with self.assertRaisesRegex(ValueError,'provenance'):analyze(f.plan,f.index,fixture=True)
 
+    def test_headline_comparator_rational_tie_uses_cost_not_float_noise(self):
+        f=self.fixture();index=json.loads(f.validation_index.read_text())
+        for path in index['job_directories'].values():
+            directory=Path(path);spec=json.loads((directory/'spec.json').read_text())
+            method=spec['method'];position=(0 if spec['block'].endswith('b0') else 2)+spec['realization']
+            valid=([0,0,0,5] if method=='ORDINARY_QD' else [0,0,1,4] if method=='SCALAR_EVOLUTION' else [0,0,0,0])[position]
+            gpu=3. if method=='ORDINARY_QD' else 1. if method=='SCALAR_EVOLUTION' else 2.
+            def edit(result):
+                result['metrics'].update(completion=valid/12,weighted_numerator=valid,weighted_denominator=12,
+                    valid_tasks=valid,issued_tasks=12,valid_latencies_seconds=list(range(1,valid+1)))
+                result['costs']['gpu_seconds']=gpu
+            f.reseal_result(directory,edit)
+            events=[json.loads(line) for line in (directory/'attempts.jsonl').read_text().splitlines()]
+            events[-1]['costs']['gpu_seconds']=gpu
+            (directory/'attempts.jsonl').write_text(''.join(canonical(e)+'\n' for e in events))
+        receipt=selection_receipt(f.validation_plan,f.validation_index,fixture=True)
+        self.assertGreater(receipt['summary']['ORDINARY_QD']['completion'],receipt['summary']['SCALAR_EVOLUTION']['completion'])
+        for method in ('ORDINARY_QD','SCALAR_EVOLUTION'):
+            self.assertEqual(receipt['summary'][method]['completion_exact'],{'numerator':5,'denominator':48})
+        self.assertEqual(receipt['selected']['H1'],'SCALAR_EVOLUTION')
+
     def test_complete_policy_hash_joins_actual_metrics_beyond_genome(self):
         f=self.fixture()
         f.rewrite_matrix(lambda m:m['methods']['FULL'].update(deployment_policy_sha256={'0':'e'*64}))

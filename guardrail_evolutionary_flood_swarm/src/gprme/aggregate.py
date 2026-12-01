@@ -5,6 +5,7 @@ separate explicit lane and never produce confirmatory evidence. Physical/source
 provenance is checked against registered receipts, not inferred from filenames.
 """
 from dataclasses import asdict,fields
+from fractions import Fraction
 import hashlib,json,math
 from pathlib import Path
 from statistics import fmean
@@ -298,11 +299,24 @@ def selection_receipt(plan_path,index_path,*,fixture=False):
     summary={}
     for method in COMPARATORS:
         selected=[r for r in rows if r['method']==method]
+        ratios=[]
+        for row in selected:
+            numerator,denominator=row['valid_weight'],row['issued_weight']
+            need(all(number(v) and int(v)==v for v in (numerator,denominator)),'integer raw task-weight sums required for exact comparator rank')
+            ratios.append(Fraction(int(numerator),int(denominator)))
+        exact=sum(ratios,Fraction())/len(ratios)
         summary[method]={'suite':'VALIDATION_STRESS','completion':fmean(r['completion'] for r in selected),
+                         'completion_exact':{'numerator':exact.numerator,'denominator':exact.denominator},
                          'gpu_seconds':fmean(r['runtime_gpu_seconds'] for r in selected)}
+    # Preserve displayed recorded means and registered cost/method tie rules.
+    # Rank the exact integer-weight ratios so binary64 noise cannot break a tie.
+    select_comparators(summary) # Historical completeness/finite-value validation.
+    key=lambda method:(-Fraction(summary[method]['completion_exact']['numerator'],summary[method]['completion_exact']['denominator']),summary[method]['gpu_seconds'],method)
+    selected={'H1':min(COMPARATORS,key=key),'H3':min(('CLASSICAL','MAPPO'),key=key)}
     return {'schema':'gprme.comparator_selection.v1','evidence_class':plan['evidence_class'],
             'input_plan':reference(plan_path),'input_index':reference(index_path),
-            'analysis_source_sha256':analysis_sources(),'summary':summary,'selected':select_comparators(summary),
+            'analysis_source_sha256':analysis_sources(),'summary':summary,'selected':selected,
+            'selection_arithmetic':'exact mean of integer-weight completion ratios; displayed recorded means retained',
             'cost_tie_rule':'lower mean deployment allocation per required episode, including infrastructure attempts; then method ID',
             'averaging':'nested realizations, policy/generation cohorts and validation stress blocks equally weighted (balanced matrix)',
             'replicate_factors':matrix.get('replicate_factors'),
