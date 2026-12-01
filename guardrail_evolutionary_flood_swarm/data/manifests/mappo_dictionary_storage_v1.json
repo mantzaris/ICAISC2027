@@ -1,0 +1,109 @@
+{
+  "status": "executed_independent_development_storage_validation",
+  "declaration_sha256": "3ed8cd401adb77945f4c52f57f420747616f0a1d9743f5cdfb926f957b4f6818",
+  "dictionary_manifest_sha256": "15f0b73cc4382078fda2d7e5eb208908bcbb7b2e77156c117523ce07d58df85e",
+  "rows": [
+    {
+      "stream": "events",
+      "training_records": 10567,
+      "validation_records": 11341,
+      "gzip_members": {
+        "bytes": 1779646,
+        "cpu_seconds": 1.372384256,
+        "wall_seconds": 11.923140362996492,
+        "path": "work/mappo_dictionary_storage_v1/events.gzip_members",
+        "sha256": "4d356accab3fb50167202091a5d8c213aaba64fbcfa5364918742014a55b2b92"
+      },
+      "dictionary_frames": {
+        "bytes": 796031,
+        "cpu_seconds": 1.7142183709999999,
+        "wall_seconds": 11.241604809998535,
+        "path": "work/mappo_dictionary_storage_v1/events.dictionary_frames",
+        "sha256": "071862ff441e40bd32a4780b931a25715e553d368b891461790ce75001b26ee7"
+      }
+    },
+    {
+      "stream": "requests_log",
+      "training_records": 1279,
+      "validation_records": 1362,
+      "gzip_members": {
+        "bytes": 273469,
+        "cpu_seconds": 0.15674165600000034,
+        "wall_seconds": 1.383806508994894,
+        "path": "work/mappo_dictionary_storage_v1/requests_log.gzip_members",
+        "sha256": "d1fe2b55629439438291b31a60f4ce35d6caa5ab9b291d33b27c1227e0dd9fd7"
+      },
+      "dictionary_frames": {
+        "bytes": 74613,
+        "cpu_seconds": 0.2139440370000001,
+        "wall_seconds": 1.4006334069999866,
+        "path": "work/mappo_dictionary_storage_v1/requests_log.dictionary_frames",
+        "sha256": "cc7972f08bf8130ed2b2c8b5f7c7ed1cde36fc60e210802461117c7e06d89aa0"
+      }
+    },
+    {
+      "stream": "network",
+      "training_records": 3077,
+      "validation_records": 2888,
+      "gzip_members": {
+        "bytes": 310861,
+        "cpu_seconds": 0.29182439800000015,
+        "wall_seconds": 2.912825592997251,
+        "path": "work/mappo_dictionary_storage_v1/network.gzip_members",
+        "sha256": "8307f854b153a647ac45aed00e7353d4f199c4e2e4799a88c82a87a2d91a92d2"
+      },
+      "dictionary_frames": {
+        "bytes": 118842,
+        "cpu_seconds": 0.44001146300000027,
+        "wall_seconds": 2.9240002630031086,
+        "path": "work/mappo_dictionary_storage_v1/network.dictionary_frames",
+        "sha256": "9cd30013e5974cc3d81352e512fba5473f9d01b5009693a745da8a79e4bb71a0"
+      }
+    },
+    {
+      "stream": "trajectory",
+      "training_records": 180,
+      "validation_records": 180,
+      "gzip_members": {
+        "bytes": 73217,
+        "cpu_seconds": 0.07286818300000064,
+        "wall_seconds": 0.9472292639984516,
+        "path": "work/mappo_dictionary_storage_v1/trajectory.gzip_members",
+        "sha256": "851d890ee1a1c4d72b5c58ae9e14f3c9ebfe8d3ccbfecd3bc0fc833c7622c633"
+      },
+      "dictionary_frames": {
+        "bytes": 64884,
+        "cpu_seconds": 0.04540501300000077,
+        "wall_seconds": 0.18917171599605354,
+        "path": "work/mappo_dictionary_storage_v1/trajectory.dictionary_frames",
+        "sha256": "a4b7edf275f06e858b887c084d847900b6e9cab727623df7418364dc4233a6b7"
+      }
+    },
+    {
+      "stream": "training_decisions",
+      "training_records": 639,
+      "validation_records": 640,
+      "gzip_members": {
+        "bytes": 226578,
+        "cpu_seconds": 0.09105645200000012,
+        "wall_seconds": 0.6098597020027228,
+        "path": "work/mappo_dictionary_storage_v1/training_decisions.gzip_members",
+        "sha256": "3ba2e3583b07c0056ac02fba10bed924468c6197f4abb5946bcda4681dae1d31"
+      },
+      "dictionary_frames": {
+        "bytes": 149234,
+        "cpu_seconds": 0.1115340610000004,
+        "wall_seconds": 0.5970875310013071,
+        "path": "work/mappo_dictionary_storage_v1/training_decisions.dictionary_frames",
+        "sha256": "47e69fbbdb8cacb72b9a4aafef00aa6b8834369745352205e1b2156dbad51660"
+      }
+    }
+  ],
+  "model_calls": 0,
+  "gpu_work": false,
+  "limits": [
+    "Dictionaries learned from episode0 and validated on episode1; receipt sample uses separate first/second halves.",
+    "All decoded JSON records exactly equal original validation records; no existing raw file is edited or removed.",
+    "Future compression and CPU rates depend on policy/event distributions; this is an empirical forecast basis, not a fixed guarantee."
+  ]
+}

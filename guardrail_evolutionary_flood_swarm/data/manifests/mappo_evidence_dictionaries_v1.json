@@ -1,0 +1,56 @@
+{
+  "format": "GPRZ1",
+  "compression_level": 6,
+  "config_sha256": "3ed8cd401adb77945f4c52f57f420747616f0a1d9743f5cdfb926f957b4f6818",
+  "dictionaries": {
+    "events": {
+      "path": "data/dictionaries/mappo_v1/events.bin",
+      "sha256": "e7d42f6d3c9bc6a192a32e017f2e5fbc7d91be6c67440b9976deac1385011a8a",
+      "bytes": 32768,
+      "training_source_sha256": "4e0dc469f1e85d6248790d7d8102ce5ad4a0a1db39e330f043049a5914af47dd",
+      "validation_source_sha256": "4d356accab3fb50167202091a5d8c213aaba64fbcfa5364918742014a55b2b92",
+      "training_records": 10567,
+      "validation_records": 11341
+    },
+    "requests_log": {
+      "path": "data/dictionaries/mappo_v1/requests_log.bin",
+      "sha256": "5fea1081922781a9575dbfdf43800e2ac63423a0154a38936c0c9e50199e37f2",
+      "bytes": 32768,
+      "training_source_sha256": "3295476046a001b538c7754ce6b5a28437d1a80710923c16cda740f989fd1510",
+      "validation_source_sha256": "d1fe2b55629439438291b31a60f4ce35d6caa5ab9b291d33b27c1227e0dd9fd7",
+      "training_records": 1279,
+      "validation_records": 1362
+    },
+    "network": {
+      "path": "data/dictionaries/mappo_v1/network.bin",
+      "sha256": "35e3aedfc40a086ec5283fc273d706f54d30c374f5fd72445278e27ad5a444e5",
+      "bytes": 32768,
+      "training_source_sha256": "02d2a8f24d790bc77b52b1550b5a75e2b1eb6692ddb059e32d1854937d3be33b",
+      "validation_source_sha256": "8307f854b153a647ac45aed00e7353d4f199c4e2e4799a88c82a87a2d91a92d2",
+      "training_records": 3077,
+      "validation_records": 2888
+    },
+    "trajectory": {
+      "path": "data/dictionaries/mappo_v1/trajectory.bin",
+      "sha256": "58225fa5a27555f73e3df7340f3cfff8aa6bcfeb6e969d2b2227207dd2b19f4e",
+      "bytes": 32768,
+      "training_source_sha256": "8a12d0a862dc14d8a26b594e393a81e86079edd17060172fcc3e1d2f7a7bba8c",
+      "validation_source_sha256": "851d890ee1a1c4d72b5c58ae9e14f3c9ebfe8d3ccbfecd3bc0fc833c7622c633",
+      "training_records": 180,
+      "validation_records": 180
+    },
+    "training_decisions": {
+      "path": "data/dictionaries/mappo_v1/training_decisions.bin",
+      "sha256": "a3f6e91c42062adf44ef875793615a7e8d9a4ceed5de3ed6c6f1d27602697270",
+      "bytes": 32768,
+      "training_source_sha256": "9e1aac355be8dcde123c1eebd6da7e4621729212579e262cc24cd01a4ea38112",
+      "validation_source_sha256": "9e1aac355be8dcde123c1eebd6da7e4621729212579e262cc24cd01a4ea38112",
+      "training_records": 639,
+      "validation_records": 640
+    }
+  },
+  "script_sha256": "cc4f7f6daaf9ec32e4ae3a7bf30781e97ef68eb880d969b7b4f3bb2ee7c07992",
+  "implementation_sha256": "1a63df18971af2edecf9d84c93fb4340159d9d40068566c3ba1a26b2617bfb28",
+  "status": "fixed_dictionaries_built_and_lossless_validation_passed",
+  "algorithm_changes": false
+}

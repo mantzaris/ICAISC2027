@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "utc": "2026-12-01T12:01:49.792634+00:00",
+  "status": "prepared_verified_not_production_captured_or_launched",
+  "full_training_started": false,
+  "production_bundle_captured": false,
+  "files_sha256": {
+    "src/gprme/mappo.py": "115f8af92e818e96ea2ea72f3f8d1b92544cab02fd3499adf472fd9a53e97ea2",
+    "src/gprme/dictionary_evidence.py": "7fe30dcd6db87d570100854b303b5a9962231af160e7ab32fbad222795bf34de",
+    "scripts/train_mappo.py": "70ee72849f35a61d0050aaeac4ef3f51628f89ddc99964c3867c21b2306790a0",
+    "scripts/launch_mappo_full.py": "3ee015e77d5c957bf94753544e2873a4bf4b9a5905db64499f279a4ac272332b",
+    "scripts/profile_mappo.py": "b4c768593e8851b53cb90d2a970e5e69890f9a8fefb300a5c2c3c8a8d4f2b1a9",
+    "scripts/profile_mappo_dictionary_storage.py": "cc4f7f6daaf9ec32e4ae3a7bf30781e97ef68eb880d969b7b4f3bb2ee7c07992",
+    "scripts/audit_mappo_performance.py": "e74a35e437513a10de93cd3a9981eeb8def7895af91d74914fbdadffaf98bc51",
+    "tests/test_mappo.py": "7c94a4f0752a3b6a3d6417cd5941cd058faa7644454d3c57f6580a60de2ac0d8",
+    "tests/test_mappo_queue.py": "aeabd432d55070256e8dbcf0422ade5e5e7816812e46a326c85861a5897bee2b",
+    "tests/test_dictionary_evidence.py": "57f1c95aaa16bbd77430c678fb98e0e5f7ec7fc5ca373a68f1ae3c396be0a47e",
+    "configs/mappo_performance_v3.json": "ec469af10c63cdecccfa79f333fe4971be392f6bbb566b722bf343602f09b8ae",
+    "configs/mappo_performance_v4.json": "1b375435740d757501370c5201ecc8016bf4d6de419265c1ac4826faf30f65c7",
+    "configs/mappo_full_v5.json": "2bc3b208159104c0939eccc08fe3fd242dd41c79fa890ef94ee180e8e08a8fef",
+    "configs/mappo_profile_v3.json": "8565fc2711121f2a5a13a4cd53bcfdf2ba5b4f8425814fa81168d3a77991c4bb",
+    "configs/mappo_dictionary_storage_v1.json": "3ed8cd401adb77945f4c52f57f420747616f0a1d9743f5cdfb926f957b4f6818",
+    "data/manifests/mappo_actor_representation_v3.json": "93fb3a4c103d00f76ff8140241f4c6ecde6eb0eb7254c40db3e8e09e697dff3c",
+    "data/manifests/mappo_profile_v3.json": "b65739f15a4798711166db60262b8350b013dd33f2dfaca81432c3c0499617b9",
+    "data/manifests/mappo_performance_20261201T110202253444Z.json": "c808dada522d3a100ba2066d4f6f52fcee39f3aafbcd43146931f56040610aba",
+    "data/manifests/mappo_performance_20261201T110431102376Z.json": "64d46086317ab7a8a0e0966f7a1130db227113febe3b533b8863e3d29a52a597",
+    "data/manifests/mappo_storage_profile.json": "beff772528399031769c651caaf8e45d0256ab9cd66a45d319f4f03b6d355184",
+    "data/manifests/mappo_evidence_dictionaries_v1.json": "15f0b73cc4382078fda2d7e5eb208908bcbb7b2e77156c117523ce07d58df85e",
+    "data/manifests/mappo_dictionary_storage_v1.json": "f928bbb37f401db6fbb02411fb942e6c123dab34b946ae4e227552b9ad8c53ec",
+    "data/manifests/mappo_performance_audit_forecast.json": "e04bac946b820f1fef9cfc7d79e7d2a08a2f59a204bd6197efcad6cad9b67de4",
+    "docs/mappo_performance_and_full_plan.md": "6c1ab9ceee108a304ebe3c65fe4b9678a476420338f1fdc41f7869a9976ca395",
+    "data/dictionaries/mappo_v1/events.bin": "e7d42f6d3c9bc6a192a32e017f2e5fbc7d91be6c67440b9976deac1385011a8a",
+    "data/dictionaries/mappo_v1/network.bin": "35e3aedfc40a086ec5283fc273d706f54d30c374f5fd72445278e27ad5a444e5",
+    "data/dictionaries/mappo_v1/requests_log.bin": "5fea1081922781a9575dbfdf43800e2ac63423a0154a38936c0c9e50199e37f2",
+    "data/dictionaries/mappo_v1/training_decisions.bin": "a3f6e91c42062adf44ef875793615a7e8d9a4ceed5de3ed6c6f1d27602697270",
+    "data/dictionaries/mappo_v1/trajectory.bin": "58225fa5a27555f73e3df7340f3cfff8aa6bcfeb6e969d2b2227207dd2b19f4e"
+  },
+  "existing_common_inputs_sha256": {
+    "configs/development_banks.json": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a",
+    "configs/mappo_genome_v3.json": "43618190839425c30b8a41d9fae27d1b5274db8a0a14f251463cfa939dd110db"
+  },
+  "focused_tests": {
+    "passed": 20,
+    "seconds": 6.336,
+    "mappo": 11,
+    "queue": 5,
+    "dictionary": 4,
+    "log_path": "work/mappo_full_ready_tests.log",
+    "log_sha256": "f40038c23c3760c3d8a614e2f1ba288ca4030c6b008a4b7bc2f995d6a11bc76f",
+    "queue_scope": "Real captured launcher with tiny fixture children; no full training."
+  },
+  "measured_pilot": {
+    "path": "work/mappo/20261201T110202253444Z-seed3100-e64e9ce6aeaf",
+    "actual_joint_transitions": 3600,
+    "actual_updates": 1,
+    "actor_decisions": 2641,
+    "actual_pause_resume": true,
+    "terminal_only_rows_affected": 0,
+    "adequate_baseline": false
+  },
+  "dictionary_benchmark_implementation": {
+    "archived_path": "work/mappo_dictionary_storage_v1/measured_implementation.py",
+    "archived_sha256": "1a63df18971af2edecf9d84c93fb4340159d9d40068566c3ba1a26b2617bfb28",
+    "current_path": "src/gprme/dictionary_evidence.py",
+    "current_sha256": "7fe30dcd6db87d570100854b303b5a9962231af160e7ab32fbad222795bf34de",
+    "change": "Durability hardening closes failed initialization and poisons uncertain writes; frame encoding unchanged.",
+    "partial_tail_scope": "A corrupted length prefix can resemble truncation; recovery requires inspection."
+  },
+  "resource_forecast": {
+    "manifest": "data/manifests/mappo_performance_audit_forecast.json",
+    "sha256": "e04bac946b820f1fef9cfc7d79e7d2a08a2f59a204bd6197efcad6cad9b67de4",
+    "primary_gib": 9.033581556413512,
+    "primary_plus_full_byte_copy_backup_gib": 18.067163112827025,
+    "cpu_hours": 112.56963478597496,
+    "three_worker_two_wave_hours": [
+      45.02785391438998,
+      52.07491119263905
+    ],
+    "reserve_gib": 20,
+    "max_workers": 3,
+    "full_budget_per_seed": 2001600
+  },
+  "reviewed_fixes": [
+    "Captured launcher discovers nearest project ancestor containing src/gprme.",
+    "Exception path requests SIGUSR1 only from owned Popen children and waits for terminal statuses.",
+    "Full configuration describes dictionary raw storage and CPU-only bounded concurrency.",
+    "Setup failures journaled before manifest publication.",
+    "Terminal/inactive-only responses masked before GAE and normalization; normal invalid actions retained."
+  ],
+  "remaining": [
+    "Root independent review and commit.",
+    "Common source barrier and a single verified immutable production bundle.",
+    "Explicit root launch and eventual full five-seed budget/validation; baseline adequacy unproven."
+  ]
+}

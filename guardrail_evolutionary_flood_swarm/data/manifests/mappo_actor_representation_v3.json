@@ -1,0 +1,11 @@
+{
+  "status": "actor_representation_frozen_before_optimization",
+  "function_sha256": {
+    "_hash_features": "fe0083fb9e8de2fa8ab69c654f6356bb521e9bc74fab622b42c05e2fef23d9bc",
+    "encode_context": "b04a60209b3be180354563b68a5f1ca5dfe6f07d31604d73cdb783fbdd2ac251",
+    "action_set": "0f43e5aadef9402b7830d41560af4aefc475c81643459ca3bef662473dc5199a"
+  },
+  "previous_source_sha256": "57af830a377198e1467d45ff1d145ca059c8c4f6da9374f85ba7b593274060d3",
+  "previous_source_path": "work/mappo_representation_before_v3.py",
+  "rule": "These three actor/action feature functions must remain byte-identical; critic input is separately amended."
+}

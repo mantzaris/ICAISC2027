@@ -1,0 +1,161 @@
+{
+  "status": "pilot_independently_reconciled_resource_forecast_not_launch_approval",
+  "checks": 64,
+  "pilot_directory": "work/mappo/20261201T110202253444Z-seed3100-e64e9ce6aeaf",
+  "pilot_manifest_sha256": "8fe460146d6cddef14eda6a6ea8f41c2bda9570ace012a6c8f03c4b1a7c4cb45",
+  "pilot_result_sha256": "eac75a54ee7e04208de67d90f9ede9911df8f99842f94f4efb0848ac0581875a",
+  "source_digest": "e64e9ce6aeafc076a2304619848f88468092345f4161744c9009e530ac1044bc",
+  "storage_profile_sha256": "beff772528399031769c651caaf8e45d0256ab9cd66a45d319f4f03b6d355184",
+  "dictionary_validation_sha256": "f928bbb37f401db6fbb02411fb942e6c123dab34b946ae4e227552b9ad8c53ec",
+  "audit_script_sha256": "e74a35e437513a10de93cd3a9981eeb8def7895af91d74914fbdadffaf98bc51",
+  "episodes": [
+    {
+      "episode": 0,
+      "world_seed": 2300,
+      "regime": "healthy",
+      "decisions": 1279,
+      "terminal_only_mask_affected_rows": 0,
+      "completion": 0.10714285714285714,
+      "cpu_seconds": 51.036142485000006,
+      "wall_seconds": 62.489097621997644,
+      "critic": {
+        "cache_hits": 429,
+        "calls": 1279,
+        "cpu_wall_seconds": 18.01520774295932,
+        "phase": "first_actual_decision_per_physics_tick",
+        "pool_builds": 850,
+        "token_budget_applied_to_critic": false,
+        "views_encoded": 12869
+      }
+    },
+    {
+      "episode": 1,
+      "world_seed": 2301,
+      "regime": "partition",
+      "decisions": 1362,
+      "terminal_only_mask_affected_rows": 0,
+      "completion": 0.32142857142857145,
+      "cpu_seconds": 66.195419179,
+      "wall_seconds": 79.32804566199775,
+      "critic": {
+        "cache_hits": 517,
+        "calls": 1362,
+        "cpu_wall_seconds": 24.113349802173616,
+        "phase": "first_actual_decision_per_physics_tick",
+        "pool_builds": 845,
+        "token_budget_applied_to_critic": false,
+        "views_encoded": 13314
+      }
+    }
+  ],
+  "actual_joint_transitions": 3600,
+  "actual_updates": 1,
+  "actual_actor_decisions": 2641,
+  "resume_pending_decisions": 1279,
+  "terminal_only_rows_affected": 0,
+  "common_train_bank_sha256": "90ea6471343c65f029aae9bd068959a00a353480dc0fcdf20d01c183277c928a",
+  "forecast_full_seeds": 5,
+  "complete_episodes_per_seed": 1112,
+  "actual_joint_transitions_per_seed": 2001600,
+  "total_joint_transitions": 10008000,
+  "checkpoint_strategy": "Every10completed PPOupdates plus final:56perseed/280total; pending rollout checkpoints only on explicit controlled stop; no evidence deletion.",
+  "storage_projection": {
+    "gzip_members": {
+      "categories_bytes": {
+        "raw_streams": 13240892580,
+        "raw_stream_breakdown": {
+          "events": 9570906160,
+          "requests_log": 1473455600,
+          "network": 1784698840,
+          "trajectory": 411831980
+        },
+        "training_decision_receipts": 2599267414,
+        "ledger_journals": 1940292660,
+        "episode_metadata": 13071560,
+        "learning_curves": 8962720,
+        "completed_update_checkpoints": 291129160,
+        "checkpoint_metadata": 336280,
+        "source_snapshots": 2498700,
+        "shared_dictionary_copies": 0,
+        "fixed_run_metadata_allowance": 327680,
+        "automatic_pending_rollout_checkpoints": 0
+      },
+      "primary_bytes": 18096778754,
+      "primary_gib": 16.85393858066527,
+      "primary_plus_full_byte_copy_backup_bytes": 36193557507,
+      "primary_plus_full_byte_copy_backup_gib": 33.70787716133054,
+      "controlled_stop_pending_checkpoint_measured_bytes_each": 4929100,
+      "normal_checkpoint_count": 280
+    },
+    "dictionary_frames": {
+      "categories_bytes": {
+        "raw_streams": 5730307248,
+        "raw_stream_breakdown": {
+          "events": 4281041287,
+          "requests_log": 402016107,
+          "network": 682289447,
+          "trajectory": 364960408
+        },
+        "training_decision_receipts": 1711989131,
+        "ledger_journals": 1940292660,
+        "episode_metadata": 13071560,
+        "learning_curves": 8962720,
+        "completed_update_checkpoints": 291129160,
+        "checkpoint_metadata": 336280,
+        "source_snapshots": 2498700,
+        "shared_dictionary_copies": 819200,
+        "fixed_run_metadata_allowance": 327680,
+        "automatic_pending_rollout_checkpoints": 0
+      },
+      "primary_bytes": 9699734338,
+      "primary_gib": 9.033581556413512,
+      "primary_plus_full_byte_copy_backup_bytes": 19399468676,
+      "primary_plus_full_byte_copy_backup_gib": 18.067163112827025,
+      "controlled_stop_pending_checkpoint_measured_bytes_each": 4929100,
+      "normal_checkpoint_count": 280
+    }
+  },
+  "cost_projection": {
+    "gzip_members": {
+      "cpu_seconds": 402173.4882892533,
+      "cpu_hours": 111.71485785812592,
+      "wall_seconds": 476540.6804008018,
+      "wall_hours": 132.37241122244495,
+      "three_worker_perfect_packing_lower_bound_hours": [
+        37.238285952708644,
+        44.124137074148315
+      ],
+      "three_worker_five_whole_seed_two_wave_hours": [
+        44.68594314325037,
+        52.94896448897798
+      ]
+    },
+    "dictionary_frames": {
+      "cpu_seconds": 405250.68522950984,
+      "cpu_hours": 112.56963478597496,
+      "wall_seconds": 468674.2007337514,
+      "wall_hours": 130.18727798159762,
+      "three_worker_perfect_packing_lower_bound_hours": [
+        37.52321159532499,
+        43.39575932719921
+      ],
+      "three_worker_five_whole_seed_two_wave_hours": [
+        45.02785391438998,
+        52.07491119263905
+      ]
+    }
+  },
+  "peak_single_worker_rss_bytes": 967778304,
+  "free_filesystem_bytes_at_audit": 41383231488,
+  "full_training_started": false,
+  "planned_max_concurrent_workers": 3,
+  "full_configuration_sha256": "2bc3b208159104c0939eccc08fe3fd242dd41c79fa890ef94ee180e8e08a8fef",
+  "limits": [
+    "Rates measured on only2initial episodes and1update; evolving policies/regimes can change decisions, runtime and storage.",
+    "Dictionary byte ratios measured on separate episode1; receipt dictionary validation uses second half of existing episode0sample.",
+    "Wall-time projection uses current host contention; three-worker/two-wave division is not a throughput measurement.",
+    "Core cost projection excludes sparse checkpoint serialization and one-time startup; both measured pilot segments including startup/checkpoints are separately retained.",
+    "Full byte-copy backup is a conservative explicit second-copy allowance, not a claim of off-device backup.",
+    "No full run may start until root resource gate and CPU/memory ceilings are cleared."
+  ]
+}

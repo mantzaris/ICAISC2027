@@ -1,0 +1,571 @@
+{
+  "status": "executed_same_state_critic_microprofile",
+  "source_sha256": {
+    "__init__.py": "b7e120a88c3fb0bfb780f958261e3e59a5a1e4feb02128aa8ee3a6048e3a0f4e",
+    "baselines.py": "cadb746b782d992813125bfe620fdd4a27865dbfbd7256ded5febcabfab9ef3d",
+    "cli.py": "e2973387727baba3e4080afc97c0780261f0f25ff35d74491d642675ea9774f0",
+    "compressed_evidence.py": "990ceb5e9b7cd1316f699b2865ffdea08e225b7ed2a34c67e132c2d98ecfeb86",
+    "controllers.py": "6bd7624421f8c710a33bcc46be2dcdca7a19a7baec71406a4f5e7a4237356aa1",
+    "engine.py": "26061aab22c3b2fb4bc5c4b0e27b6c2da1259f311c35499aeb5f45afbc751eb9",
+    "evaluation.py": "0e449f4f162c9c11db8d2da177e4ddb3bed2d3ecf1a75aa7f2f7168107d3642b",
+    "evidence.py": "1d150612b5afe410fcd46234a430169ad501ded33a5fe625b9a07242e8ce5cad",
+    "fidelity_gazebo.py": "c2bae41990e69f1f8bb581adcb5495eab385610de616a299ae98c675b4a2811b",
+    "fidelity_vmas.py": "4e6bde5694bc88194c5ed838e9e497d340749daf58ee1aad2efb77e48023c059",
+    "gateway.py": "3563706157018bd8b4cd1ce77d218b0b4d5f78625c43074c6fd9e35fcde4cec2",
+    "inference_journal.py": "0c7855db68fefacbb7853391ba544ea824927ac4db5be472cd6b8b19a0752d68",
+    "installation.py": "e98173892d0b5cac7cdc82d252a8f956b1fdf921c8b3e7f287189df923142c9a",
+    "jobs.py": "749385dafa70a6f95705d0f641e8253f2b899f4e96c15ac26d026030dc18fd2e",
+    "ledger.py": "92833f0f95cc3d344df0d5c173351f1f00be8108838294336f8b700ad88cf6e5",
+    "mappo.py": "57af830a377198e1467d45ff1d145ca059c8c4f6da9374f85ba7b593274060d3",
+    "mutation.py": "e1152c2719acb3e39b2c72c0b5eacf98f4761244d8447b2501322d1dc2090272",
+    "network.py": "b9664574ae711beb5e85bc7559f7eb7a97243ca2ab122408f6ab70e1e96a702d",
+    "pilot.py": "db9be87751f5eedb347cc8cd34fc659458730b944bcdca8e7391dfeb3fdedddf",
+    "probes.py": "61aa8d9244185aa0e8b42538a6808d27ba43eaef3487e1376018ecbb1b5a18de",
+    "process_backend.py": "089b5100e92010abcd2116e8623a20b756169c2d3033f63ec1bb92e897089786",
+    "process_check.py": "7e93121a523c32fe4e86c89f404f9a2cb4a3790ac56436dfb8ed362d37e7d054",
+    "prompting.py": "13b071bcbfe5312c5b30c93c134b3c9f215d16f6b23016984ef62868fb6a7563",
+    "protocol.py": "43d3a96d74f20087c627085a7d04bf866f8a8ddfff6e1c64f2008cb3f08b70d3",
+    "reflection.py": "96a3c496163b4c1d89598fe0af16b3b15a696e4c8f2867a770758033ee8344a8",
+    "replay.py": "12d195106aa8e30bb82307553c049eb41d8533ecd18c11572e1ea999bc932686",
+    "runtime_policy.py": "a41ffb0deee88a87d7a3b91763471c710b57514eff265f9a8df048a379321fa6",
+    "schema.py": "a0593c265eb91616c13e96852eac9e73e5b1f9e96bbbaf89a9f78b76d5b2e558",
+    "search.py": "fdd7731a75a31f07fa2f9a7f5d5243cd30d12d8911ab42d6ad2d94f6ae1e0893",
+    "serving.py": "95cb3b7ebe236e7c98226bcc7bc2b4f7e9f66f6e93d54d11b87bceabd4d16ff4",
+    "snapshot.py": "a3e7034928a96423fd3b3b552c03f43a7d6b5eb77f1b498b28d1a19bedb8a13f",
+    "source_bundle.py": "bb7b2f28cd6ab11bbe6b2c119bdc0ae08f45d075544bb4bf88ce2018c737080e",
+    "statistics.py": "c34c13ced77d00c79aeca8d99b031652d68d0099f9a2f5050e8788dc566d8628",
+    "telemetry.py": "a575537d8b7e87ef44086982b5bea16886650e9a3c150e81fb68a772ad3e3da7",
+    "temporal.py": "9f42b4b9cefa4c234b52cd27d20bae9dcff5909382a839be53615f408f48203e",
+    "world.py": "1faa274f69fc3efd6542b7182cc0fa5f865bf519e56e5236f5d7e5949918a0af"
+  },
+  "source_snapshot": "work/mappo_profile_v3/source",
+  "config_sha256": "8565fc2711121f2a5a13a4cd53bcfdf2ba5b4f8425814fa81168d3a77991c4bb",
+  "script_sha256": "b4c768593e8851b53cb90d2a970e5e69890f9a8fefb300a5c2c3c8a8d4f2b1a9",
+  "counter_contract": "d6b6f8f7bee7581baa00f355a0276324344e030041afa7eddcde24c3c4cd7c6c",
+  "rows": [
+    {
+      "mode": "budgeted_per_call",
+      "wall_seconds": 1.3199257029991713,
+      "cpu_seconds": 1.3194115380000007,
+      "counter_calls": 256,
+      "pooled_sha256": "4905abe0995a636af484af08a0368738dafadf76208cea51704df9835245983e",
+      "profile_sha256": "c6c63c7bf6fc4e8d8994f8fc51249cf5b6f28b012e71ecf026657694b4b95c98",
+      "top_cumulative": [
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/profile_mappo.py",
+          "line": 24,
+          "function": "central",
+          "primitive_calls": 32,
+          "calls": 32,
+          "total_seconds": 0.000419229,
+          "cumulative_seconds": 1.319872122
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/profile_mappo.py",
+          "line": 27,
+          "function": "<listcomp>",
+          "primitive_calls": 32,
+          "calls": 32,
+          "total_seconds": 0.0026425800000000003,
+          "cumulative_seconds": 1.3171770340000002
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/engine.py",
+          "line": 103,
+          "function": "actor_context",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.005020532,
+          "cumulative_seconds": 1.083794997
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 58,
+          "function": "project_context",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.001222638,
+          "cumulative_seconds": 0.9201820860000001
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/prompting.py",
+          "line": 58,
+          "function": "__call__",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0198564,
+          "cumulative_seconds": 0.7894661730000001
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py",
+          "line": 1546,
+          "function": "apply_chat_template",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0027179500000000002,
+          "cumulative_seconds": 0.748256095
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py",
+          "line": 2855,
+          "function": "__call__",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.002003935,
+          "cumulative_seconds": 0.6773262050000001
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py",
+          "line": 2953,
+          "function": "_call_one",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.001209168,
+          "cumulative_seconds": 0.6751424330000001
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py",
+          "line": 3071,
+          "function": "encode_plus",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0013848480000000002,
+          "cumulative_seconds": 0.6737484
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_fast.py",
+          "line": 603,
+          "function": "_encode_plus",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0024412130000000002,
+          "cumulative_seconds": 0.671502083
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/.venv/lib/python3.10/site-packages/transformers/tokenization_utils_fast.py",
+          "line": 512,
+          "function": "_batch_encode_plus",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.003018106,
+          "cumulative_seconds": 0.6643051480000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'encode_batch' of 'tokenizers.Tokenizer' objects>",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.6467037200000001,
+          "cumulative_seconds": 0.6467037200000001
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/mappo.py",
+          "line": 35,
+          "function": "encode_context",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.006154459,
+          "cumulative_seconds": 0.230739457
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/mappo.py",
+          "line": 23,
+          "function": "_hash_features",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.162804119,
+          "cumulative_seconds": 0.21918969100000002
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/copy.py",
+          "line": 128,
+          "function": "deepcopy",
+          "primitive_calls": 20488,
+          "calls": 86408,
+          "total_seconds": 0.072932404,
+          "cumulative_seconds": 0.129515767
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 19,
+          "function": "select",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.001917456,
+          "cumulative_seconds": 0.10358354900000001
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/copy.py",
+          "line": 227,
+          "function": "_deepcopy_dict",
+          "primitive_calls": 264,
+          "calls": 4368,
+          "total_seconds": 0.015621148000000001,
+          "cumulative_seconds": 0.10191164000000001
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1217,
+          "function": "asdict",
+          "primitive_calls": 2112,
+          "calls": 2112,
+          "total_seconds": 0.0017509510000000002,
+          "cumulative_seconds": 0.098575854
+        }
+      ]
+    },
+    {
+      "mode": "prebudget_per_call",
+      "wall_seconds": 0.3897723509944626,
+      "cpu_seconds": 0.3897679390000004,
+      "counter_calls": 0,
+      "pooled_sha256": "4905abe0995a636af484af08a0368738dafadf76208cea51704df9835245983e",
+      "profile_sha256": "52dff0f3ac5a7d3636e6bcb086b847b2b9db0193ce97c10bd63f7ef151dc5dce",
+      "top_cumulative": [
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/profile_mappo.py",
+          "line": 24,
+          "function": "central",
+          "primitive_calls": 32,
+          "calls": 32,
+          "total_seconds": 0.000419479,
+          "cumulative_seconds": 0.38970048700000004
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/profile_mappo.py",
+          "line": 27,
+          "function": "<listcomp>",
+          "primitive_calls": 32,
+          "calls": 32,
+          "total_seconds": 0.0021255930000000003,
+          "cumulative_seconds": 0.38679751500000004
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/mappo.py",
+          "line": 35,
+          "function": "encode_context",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.005167001,
+          "cumulative_seconds": 0.230490136
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/mappo.py",
+          "line": 23,
+          "function": "_hash_features",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.16360940300000001,
+          "cumulative_seconds": 0.220706961
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/engine.py",
+          "line": 103,
+          "function": "actor_context",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0034305150000000003,
+          "cumulative_seconds": 0.15418178600000002
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 19,
+          "function": "select",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0017439430000000002,
+          "cumulative_seconds": 0.101491967
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1217,
+          "function": "asdict",
+          "primitive_calls": 2112,
+          "calls": 2112,
+          "total_seconds": 0.0017100470000000001,
+          "cumulative_seconds": 0.09673167
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1241,
+          "function": "_asdict_inner",
+          "primitive_calls": 2112,
+          "calls": 22336,
+          "total_seconds": 0.035087251,
+          "cumulative_seconds": 0.09416281300000001
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 47,
+          "function": "<listcomp>",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.000547115,
+          "cumulative_seconds": 0.059297146
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 48,
+          "function": "<listcomp>",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.000371002,
+          "cumulative_seconds": 0.038352641
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/schema.py",
+          "line": 10,
+          "function": "canonical",
+          "primitive_calls": 512,
+          "calls": 512,
+          "total_seconds": 0.0006512520000000001,
+          "cumulative_seconds": 0.034103850000000005
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/json/__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "primitive_calls": 512,
+          "calls": 512,
+          "total_seconds": 0.0016130830000000002,
+          "cumulative_seconds": 0.033452598
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/json/encoder.py",
+          "line": 182,
+          "function": "encode",
+          "primitive_calls": 512,
+          "calls": 512,
+          "total_seconds": 0.00121897,
+          "cumulative_seconds": 0.031235238000000002
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/json/encoder.py",
+          "line": 204,
+          "function": "iterencode",
+          "primitive_calls": 512,
+          "calls": 512,
+          "total_seconds": 0.029648826000000003,
+          "cumulative_seconds": 0.029648826000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'digest' of '_blake2.blake2b' objects>",
+          "primitive_calls": 118720,
+          "calls": 118720,
+          "total_seconds": 0.027462268,
+          "cumulative_seconds": 0.027462268
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/copy.py",
+          "line": 128,
+          "function": "deepcopy",
+          "primitive_calls": 20224,
+          "calls": 20224,
+          "total_seconds": 0.018662256000000002,
+          "cumulative_seconds": 0.026330733000000002
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/engine.py",
+          "line": 105,
+          "function": "<listcomp>",
+          "primitive_calls": 256,
+          "calls": 256,
+          "total_seconds": 0.0017257190000000001,
+          "cumulative_seconds": 0.014787988
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1205,
+          "function": "_is_dataclass_instance",
+          "primitive_calls": 24448,
+          "calls": 24448,
+          "total_seconds": 0.005231411,
+          "cumulative_seconds": 0.013981661000000001
+        }
+      ]
+    },
+    {
+      "mode": "prebudget_cached_tick",
+      "wall_seconds": 0.013365273000090383,
+      "cpu_seconds": 0.013356818000000104,
+      "counter_calls": 0,
+      "pooled_sha256": "4905abe0995a636af484af08a0368738dafadf76208cea51704df9835245983e",
+      "profile_sha256": "042d1d6cbdb1f8c9b95f50fbca4f6669106fffac21ef0e9eae5e7e0230c69548",
+      "top_cumulative": [
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/profile_mappo.py",
+          "line": 24,
+          "function": "central",
+          "primitive_calls": 32,
+          "calls": 32,
+          "total_seconds": 2.5034e-05,
+          "cumulative_seconds": 0.013337908
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/profile_mappo.py",
+          "line": 27,
+          "function": "<listcomp>",
+          "primitive_calls": 1,
+          "calls": 1,
+          "total_seconds": 8.586600000000001e-05,
+          "cumulative_seconds": 0.013225844
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/mappo.py",
+          "line": 35,
+          "function": "encode_context",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 0.000201115,
+          "cumulative_seconds": 0.0078052220000000005
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/mappo.py",
+          "line": 23,
+          "function": "_hash_features",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 0.005495010000000001,
+          "cumulative_seconds": 0.007436795
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/engine.py",
+          "line": 103,
+          "function": "actor_context",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 0.00013341400000000002,
+          "cumulative_seconds": 0.005334756
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 19,
+          "function": "select",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 6.9157e-05,
+          "cumulative_seconds": 0.0033894570000000002
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1217,
+          "function": "asdict",
+          "primitive_calls": 66,
+          "calls": 66,
+          "total_seconds": 5.8756000000000005e-05,
+          "cumulative_seconds": 0.003215916
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1241,
+          "function": "_asdict_inner",
+          "primitive_calls": 66,
+          "calls": 698,
+          "total_seconds": 0.0011642620000000001,
+          "cumulative_seconds": 0.003123167
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 47,
+          "function": "<listcomp>",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 2.0273e-05,
+          "cumulative_seconds": 0.001982465
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/runtime_policy.py",
+          "line": 48,
+          "function": "<listcomp>",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 1.3235000000000001e-05,
+          "cumulative_seconds": 0.001266959
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/schema.py",
+          "line": 10,
+          "function": "canonical",
+          "primitive_calls": 16,
+          "calls": 16,
+          "total_seconds": 2.671e-05,
+          "cumulative_seconds": 0.001242547
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/json/__init__.py",
+          "line": 183,
+          "function": "dumps",
+          "primitive_calls": 16,
+          "calls": 16,
+          "total_seconds": 5.7318e-05,
+          "cumulative_seconds": 0.001215837
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/json/encoder.py",
+          "line": 182,
+          "function": "encode",
+          "primitive_calls": 16,
+          "calls": 16,
+          "total_seconds": 5.7914e-05,
+          "cumulative_seconds": 0.001130993
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/json/encoder.py",
+          "line": 204,
+          "function": "iterencode",
+          "primitive_calls": 16,
+          "calls": 16,
+          "total_seconds": 0.0010599370000000002,
+          "cumulative_seconds": 0.0010599370000000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'digest' of '_blake2.blake2b' objects>",
+          "primitive_calls": 3710,
+          "calls": 3710,
+          "total_seconds": 0.000907151,
+          "cumulative_seconds": 0.000907151
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/copy.py",
+          "line": 128,
+          "function": "deepcopy",
+          "primitive_calls": 632,
+          "calls": 632,
+          "total_seconds": 0.00060508,
+          "cumulative_seconds": 0.000851671
+        },
+        {
+          "file": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mappo_profile_v3/source/gprme/engine.py",
+          "line": 105,
+          "function": "<listcomp>",
+          "primitive_calls": 8,
+          "calls": 8,
+          "total_seconds": 5.7261000000000006e-05,
+          "cumulative_seconds": 0.0005001960000000001
+        },
+        {
+          "file": "/home/meow/.pyenv/versions/3.10.13/lib/python3.10/dataclasses.py",
+          "line": 1205,
+          "function": "_is_dataclass_instance",
+          "primitive_calls": 764,
+          "calls": 764,
+          "total_seconds": 0.00019019700000000002,
+          "cumulative_seconds": 0.00047834600000000004
+        }
+      ]
+    }
+  ],
+  "heldout_access": false,
+  "model_calls": 0,
+  "gpu_work": false,
+  "limits": [
+    "Same fixed actual private state and32repeated calls per mode; not an end-to-end training-speed estimate.",
+    "Prebudget critic is a declared training-only amendment; equality with budgeted critic is not assumed.",
+    "Prebudget cached output verified bit-identical to uncached prebudget pool for this fixed phase."
+  ]
+}

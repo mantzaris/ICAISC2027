@@ -1,0 +1,18 @@
+{
+  "status": "measured_actual_pilot_storage_profile",
+  "pilot_directory": "work/mappo/20261201T110202253444Z-seed3100-e64e9ce6aeaf",
+  "checkpoint_sha256": "a32f2fa3d7220b5a68bccb1ebc1eb8b26208b496dee581a49f84a7dcb0678aea",
+  "training_receipt_sample_records": 1279,
+  "training_receipt_sample_bytes": 451790,
+  "training_receipt_cpu_seconds": 0.2725874709999996,
+  "training_receipt_wall_seconds": 1.502242948001367,
+  "training_receipt_sha256": "9e1aac355be8dcde123c1eebd6da7e4621729212579e262cc24cd01a4ea38112",
+  "backup_actual_source_bytes": 5465560,
+  "backup_archive_bytes": 3323148,
+  "backup_archive_sha256": "65cf765caea4b26ee30ca44c1896f71e6e9c61c6bf886e29e13745b97fb7aed6",
+  "limits": [
+    "Receipt profile reconstructs request correspondence from unique actual actor/time pairs in episode0 only; it is a new derived storage measurement, not modification of old raw files.",
+    "Backup compression measured on actual two pilot episodes; future compressibility is uncertain.",
+    "No new policy rollout, optimization, model calls, GPU allocation or heldout access."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "prospective_microprofile",
+  "declared_utc": "2026-12-01T10:54:58.761213+00:00",
+  "seed": 2300,
+  "state_after_simulation_seconds": 60,
+  "bodies": 8,
+  "repetitions_per_mode": 32,
+  "modes": [
+    "budgeted_per_call",
+    "prebudget_per_call",
+    "prebudget_cached_tick"
+  ],
+  "policy": "ClassicalController only to generate actual received private records; no optimizer or learned evaluation",
+  "new_training_config_sha256": "ec469af10c63cdecccfa79f333fe4971be392f6bbb566b722bf343602f09b8ae",
+  "model_calls": 0,
+  "device": "cpu"
+}

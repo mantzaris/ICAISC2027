@@ -1,0 +1,20 @@
+{
+  "status": "prospective_lossless_storage_measurement",
+  "declared_utc": "2026-12-01T11:24:48.888427+00:00",
+  "pilot": "work/mappo/20261201T110202253444Z-seed3100-e64e9ce6aeaf",
+  "dictionary_training_episode": 0,
+  "validation_episode": 1,
+  "dictionary_max_bytes": 32768,
+  "compression_level": 6,
+  "format": "GPRZ1:SHA256dictionary header; independent zlib stream per JSON record; compressed/raw lengths+CRC32; fsync each frame",
+  "streams": [
+    "events",
+    "requests_log",
+    "network",
+    "trajectory",
+    "training_decisions"
+  ],
+  "training_decisions_special_split": "Only episode0 receipt sample available: dictionary from first half, validation on second half.",
+  "algorithm_changes": false,
+  "existing_evidence": "Untouched; all new files are independent derived validation artifacts."
+}
