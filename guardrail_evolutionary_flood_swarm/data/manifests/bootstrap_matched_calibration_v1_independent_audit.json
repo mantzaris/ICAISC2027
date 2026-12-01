@@ -1,0 +1,90 @@
+{
+  "actual_model_requests": 0,
+  "analysis_sha256": "c225adf6a81fbf35308378a6ad70ff772b898041bdb5459042f402b1c11243b8",
+  "compact_receipt_sha256": "b824dc9efcf60fbdbbf8bc6558b60f113bd8476fe81d05ffb49cd9e9715ac009",
+  "cpu_seconds": 1.558311494,
+  "empirical_power_gate_satisfied": false,
+  "finite_five_policy_interval_qualified": false,
+  "limits": [
+    "Audit recomputes existing arrays and summary arithmetic; it is not an additional independent calibration sample.",
+    "The independent implementation uses the same pinned Python/NumPy numerical environment and retains all eight scenarios.",
+    "Synthetic counts do not establish empirical study power, general coverage guarantees or a justified interval replacement."
+  ],
+  "maximum_absolute_arithmetic_difference": 3.3306690738754696e-16,
+  "new_datasets_generated": 0,
+  "policy_episodes": 0,
+  "raw_result_sha256": "f7adc8997984fa17f4c94d51cf4ad4d117cf60dfe5879c9cda18d5214cc094a8",
+  "retained_datasets_reconciled": 1600,
+  "scenarios": [
+    {
+      "alternative_support": 200,
+      "boundary_support": 0,
+      "coverage": 200,
+      "datasets": 200,
+      "id": "exact_common_panel",
+      "maximum_absolute_arithmetic_difference": 0.0
+    },
+    {
+      "alternative_support": 200,
+      "boundary_support": 8,
+      "coverage": 187,
+      "datasets": 200,
+      "id": "common_panel_dominant",
+      "maximum_absolute_arithmetic_difference": 3.3306690738754696e-16
+    },
+    {
+      "alternative_support": 53,
+      "boundary_support": 19,
+      "coverage": 169,
+      "datasets": 200,
+      "id": "moderate_nonshared_policy",
+      "maximum_absolute_arithmetic_difference": 2.7755575615628914e-16
+    },
+    {
+      "alternative_support": 32,
+      "boundary_support": 20,
+      "coverage": 168,
+      "datasets": 200,
+      "id": "high_nonshared_policy",
+      "maximum_absolute_arithmetic_difference": 3.3306690738754696e-16
+    },
+    {
+      "alternative_support": 78,
+      "boundary_support": 17,
+      "coverage": 166,
+      "datasets": 200,
+      "id": "unequal_shared_loading",
+      "maximum_absolute_arithmetic_difference": 2.220446049250313e-16
+    },
+    {
+      "alternative_support": 24,
+      "boundary_support": 15,
+      "coverage": 165,
+      "datasets": 200,
+      "id": "opposite_shared_loading",
+      "maximum_absolute_arithmetic_difference": 2.220446049250313e-16
+    },
+    {
+      "alternative_support": 83,
+      "boundary_support": 13,
+      "coverage": 174,
+      "datasets": 200,
+      "id": "rare_independent_policy",
+      "maximum_absolute_arithmetic_difference": 2.220446049250313e-16
+    },
+    {
+      "alternative_support": 35,
+      "boundary_support": 14,
+      "coverage": 178,
+      "datasets": 200,
+      "id": "policy_only_matched_difference",
+      "maximum_absolute_arithmetic_difference": 3.3306690738754696e-16
+    }
+  ],
+  "schema": 1,
+  "source_commit": "a13ea7f5c1acff50b064fafe51f0bab838db0dde",
+  "status": "passed_independent_retained_array_and_type7_reconciliation",
+  "translated_summaries_reconciled": 64,
+  "wall_seconds": 1.5665410880028503,
+  "weight_sha256": "6aee8d39744815159a4dff1b9e0a7eac7c27ead93bafd547ec768e9ff0d6f544"
+}

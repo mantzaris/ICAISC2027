@@ -1,0 +1,620 @@
+{
+  "schema": "gprme.matched_bootstrap_calibration_receipt.v1",
+  "status": "completed_synthetic_sensitivity",
+  "evidence_class": "synthetic_matched_factor_sensitivity_not_empirical_power",
+  "source_commit": "a13ea7f5c1acff50b064fafe51f0bab838db0dde",
+  "declaration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/declaration.json",
+    "sha256": "9c8b3688d72ecfce389b9e792e4dfa1a40c47e5c792faefa553dd683cb340d4a"
+  },
+  "terminal_result": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/result.json",
+    "sha256": "f7adc8997984fa17f4c94d51cf4ad4d117cf60dfe5879c9cda18d5214cc094a8"
+  },
+  "run_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1_run0.log",
+    "sha256": "0fd620a417e0d27bdc48926f11669a61699b847fb9b38bcfb0c8574d100548cb"
+  },
+  "source_sha256": {
+    "analysis/calibrate_matched_bootstrap.py": "3be80b0171c438b199bd3c6b6fc7f577cde2cf2bfd6454a456157c23e4b32817",
+    "src/gprme/search.py": "c1826d309826ccd48d3d576b64fb145e48b0622360e7ff28b6bfda5dfc98772a",
+    "src/gprme/statistics.py": "3eab10670bd04021fcfdf3a8ad3c245b15f987f27ac3e815cac4c336c78879c5"
+  },
+  "source_hashes_unchanged": true,
+  "numerical_environment": {
+    "python": "3.10.13",
+    "numpy": "2.2.6",
+    "random_module_sha256": "ce80a2471965e64ae93caea14490f16850432e65dce87f15edfe25b6f562f8d1"
+  },
+  "weight_sha256": "6aee8d39744815159a4dff1b9e0a7eac7c27ead93bafd547ec768e9ff0d6f544",
+  "arithmetic_verification": [
+    {
+      "fixture": "nonconstant",
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "optimized_ci95": [
+        0.077244875,
+        0.08732512500000002
+      ],
+      "optimized_effect": 0.08234999999999992,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.077244875,
+          0.08732512500000009
+        ],
+        "comparator": "ORDINARY_QD",
+        "effect": 0.08235000000000003,
+        "method": "FULL",
+        "method_means": {
+          "FULL": 0.49900000000000005,
+          "ORDINARY_QD": 0.41665
+        },
+        "one_sided_97_5_lower": 0.077244875,
+        "policy_seeds": {
+          "FULL": 5,
+          "ORDINARY_QD": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "matched_registered_search_panel",
+        "suite": "SYNTHETIC_MATCHED"
+      }
+    },
+    {
+      "fixture": "shared_factor_cancellation",
+      "maximum_absolute_difference": 2.220446049250313e-16,
+      "optimized_ci95": [
+        0.03,
+        0.030000000000000027
+      ],
+      "optimized_effect": 0.02999999999999986,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.02999999999999997,
+          0.030000000000000138
+        ],
+        "comparator": "ORDINARY_QD",
+        "effect": 0.030000000000000082,
+        "method": "FULL",
+        "method_means": {
+          "FULL": 0.49900000000000005,
+          "ORDINARY_QD": 0.469
+        },
+        "one_sided_97_5_lower": 0.02999999999999997,
+        "policy_seeds": {
+          "FULL": 5,
+          "ORDINARY_QD": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "matched_registered_search_panel",
+        "suite": "SYNTHETIC_MATCHED"
+      }
+    },
+    {
+      "fixture": "margin_boundary",
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "optimized_ci95": [
+        0.05000000000000004,
+        0.05000000000000006
+      ],
+      "optimized_effect": 0.04999999999999993,
+      "production": {
+        "blocks": 60,
+        "bootstrap_seed": 7719,
+        "ci95": [
+          0.050000000000000044,
+          0.050000000000000044
+        ],
+        "comparator": "ORDINARY_QD",
+        "effect": 0.050000000000000044,
+        "method": "FULL",
+        "method_means": {
+          "FULL": 0.55,
+          "ORDINARY_QD": 0.5
+        },
+        "one_sided_97_5_lower": 0.050000000000000044,
+        "policy_seeds": {
+          "FULL": 5,
+          "ORDINARY_QD": 5
+        },
+        "realizations_per_block_seed": 2,
+        "resamples": 10000,
+        "seed_resampling": "matched_registered_search_panel",
+        "suite": "SYNTHETIC_MATCHED"
+      }
+    }
+  ],
+  "elapsed_wall_seconds": 6.343776098001399,
+  "process_cpu_seconds": 6.335353269,
+  "completed_scenarios": 8,
+  "independent_datasets_per_scenario": 200,
+  "total_independent_generated_datasets": 1600,
+  "scenarios": [
+    {
+      "id": "exact_common_panel",
+      "simulation_seed": 661000,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/exact_common_panel.json",
+        "sha256": "959dbb64e6bc1b71c01bd9104a46f82bb2e19b6cdd95e6b0a4980620f1f36e77"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/exact_common_panel.npz",
+        "sha256": "949167d4646b1a7d9c8bde667a49e8dd62863158421519a7e4f07a109b40c866"
+      },
+      "score_array_sha256": [
+        "81749a2cab105b6bcfa4c29d32b413006499ac99239f3c05c95a71467963f01b",
+        "81749a2cab105b6bcfa4c29d32b413006499ac99239f3c05c95a71467963f01b"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 200,
+        "coverage_rate": 1.0,
+        "coverage_rate_mc95_wilson": [
+          0.9811546736227335,
+          1.0
+        ],
+        "supported": 0,
+        "support_rate": 0.0,
+        "support_rate_mc95_wilson": [
+          1.734723475976807e-18,
+          0.018845326377266575
+        ],
+        "target_ruled_out": 0,
+        "inconclusive": 200,
+        "mean_interval_width": 0.0,
+        "mean_effect_bias": 0.0
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 200,
+        "coverage_rate": 1.0,
+        "coverage_rate_mc95_wilson": [
+          0.9811546736227335,
+          1.0
+        ],
+        "supported": 200,
+        "support_rate": 1.0,
+        "support_rate_mc95_wilson": [
+          0.9811546736227335,
+          1.0
+        ],
+        "target_ruled_out": 0,
+        "inconclusive": 0,
+        "mean_interval_width": 0.0,
+        "mean_effect_bias": 0.0
+      }
+    },
+    {
+      "id": "common_panel_dominant",
+      "simulation_seed": 661001,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/common_panel_dominant.json",
+        "sha256": "5eeea81e8d35143c3ff125368e8b17898ab9a97c3c1da170f85d937ee01d5a7b"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/common_panel_dominant.npz",
+        "sha256": "7665a92d27e5257b07eca1c463e6f1baf27ee87992d3563722692a5e7426f6a7"
+      },
+      "score_array_sha256": [
+        "1ec721914333db4ab0f0c6825101a0dea57c72a5928455bf9aef33a97ac47d1e",
+        "4c069797f29b90d2c99b3b3b09a35bf7101dbf96c9b324f3e4f9c6744caa43a3"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 187,
+        "coverage_rate": 0.935,
+        "coverage_rate_mc95_wilson": [
+          0.8919809207009312,
+          0.961623645350847
+        ],
+        "supported": 8,
+        "support_rate": 0.04,
+        "support_rate_mc95_wilson": [
+          0.020405632066152306,
+          0.07693206820093293
+        ],
+        "target_ruled_out": 5,
+        "inconclusive": 187,
+        "mean_interval_width": 0.010788807937127215,
+        "mean_effect_bias": 0.0003289642103231152
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 187,
+        "coverage_rate": 0.935,
+        "coverage_rate_mc95_wilson": [
+          0.8919809207009312,
+          0.961623645350847
+        ],
+        "supported": 200,
+        "support_rate": 1.0,
+        "support_rate_mc95_wilson": [
+          0.9811546736227335,
+          1.0
+        ],
+        "target_ruled_out": 0,
+        "inconclusive": 0,
+        "mean_interval_width": 0.010788807937127215,
+        "mean_effect_bias": 0.0003289642103231152
+      }
+    },
+    {
+      "id": "moderate_nonshared_policy",
+      "simulation_seed": 661002,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/moderate_nonshared_policy.json",
+        "sha256": "00e140a30fdf782f0436a939664f209a5ddba3bd4ec3ec610bc5ce67c5bddda1"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/moderate_nonshared_policy.npz",
+        "sha256": "1b609f8c6346b8e39414ed4c0301b2f046eb940a46190ea6bd3fcecb7f5abd20"
+      },
+      "score_array_sha256": [
+        "bb52afb02e015b6ffce23afa1b8b1c495debfe4775c61c8c2425fe467563da3b",
+        "0353ceb3df450664fffea442e3341e3500f7e9715f11ccc405b8c174df048b6e"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 169,
+        "coverage_rate": 0.845,
+        "coverage_rate_mc95_wilson": [
+          0.7883930940765792,
+          0.8886036307231068
+        ],
+        "supported": 19,
+        "support_rate": 0.095,
+        "support_rate_mc95_wilson": [
+          0.06166310271738653,
+          0.1436016116481994
+        ],
+        "target_ruled_out": 12,
+        "inconclusive": 169,
+        "mean_interval_width": 0.0959709569631021,
+        "mean_effect_bias": -0.0012417413696200314
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 169,
+        "coverage_rate": 0.845,
+        "coverage_rate_mc95_wilson": [
+          0.7883930940765792,
+          0.8886036307231068
+        ],
+        "supported": 53,
+        "support_rate": 0.265,
+        "support_rate_mc95_wilson": [
+          0.2086815414710911,
+          0.3301757619262242
+        ],
+        "target_ruled_out": 2,
+        "inconclusive": 145,
+        "mean_interval_width": 0.0959709569631021,
+        "mean_effect_bias": -0.0012417413696200314
+      }
+    },
+    {
+      "id": "high_nonshared_policy",
+      "simulation_seed": 661003,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/high_nonshared_policy.json",
+        "sha256": "12ce140f359823ee512389d8e473eb5d895d0f0ba13d5bacc5f6ea1dded21711"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/high_nonshared_policy.npz",
+        "sha256": "397c07fb7563778e264bd85b547f4ca2d8addcf0b6bd7481a3f90f758fd5a2e2"
+      },
+      "score_array_sha256": [
+        "1672d8fa7e8e4c06dd2e03c6a221c3b5ff5ed35ba0408afed101bc46153f44b2",
+        "bdb12afd46d1669903a78f471bdfdd8df8e262863c63f3acc8fe70de9249f3a0"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 168,
+        "coverage_rate": 0.84,
+        "coverage_rate_mc95_wilson": [
+          0.7828592983793289,
+          0.8843258796841297
+        ],
+        "supported": 20,
+        "support_rate": 0.1,
+        "support_rate_mc95_wilson": [
+          0.06567044866909588,
+          0.1494058124327174
+        ],
+        "target_ruled_out": 12,
+        "inconclusive": 168,
+        "mean_interval_width": 0.21370227383541632,
+        "mean_effect_bias": 0.0031200330704300437
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 168,
+        "coverage_rate": 0.84,
+        "coverage_rate_mc95_wilson": [
+          0.7828592983793289,
+          0.8843258796841297
+        ],
+        "supported": 32,
+        "support_rate": 0.16,
+        "support_rate_mc95_wilson": [
+          0.1156741203158702,
+          0.21714070162067106
+        ],
+        "target_ruled_out": 6,
+        "inconclusive": 162,
+        "mean_interval_width": 0.21370227383541632,
+        "mean_effect_bias": 0.0031200330704300437
+      }
+    },
+    {
+      "id": "unequal_shared_loading",
+      "simulation_seed": 661004,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/unequal_shared_loading.json",
+        "sha256": "73f35eeadc8ce5739aeae8afa8d520703976d5ea4b5aeede88658a90dbef5bfe"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/unequal_shared_loading.npz",
+        "sha256": "dd444ccdd25febf157488d1d2978b3a399f4f2d32a8606e311fd436e90c79010"
+      },
+      "score_array_sha256": [
+        "e9844534e7017a6c708f626fe3b07195465e96575e64a60aace9ff9f20ebdd4e",
+        "5f98f3c0f6b49d074da3c9ee8cf605cb88b1fd026050992d379bea4e9515c75f"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 166,
+        "coverage_rate": 0.83,
+        "coverage_rate_mc95_wilson": [
+          0.7718411637168737,
+          0.8757209208741302
+        ],
+        "supported": 17,
+        "support_rate": 0.085,
+        "support_rate_mc95_wilson": [
+          0.05374575017747561,
+          0.13189587071565567
+        ],
+        "target_ruled_out": 17,
+        "inconclusive": 166,
+        "mean_interval_width": 0.08085931957026961,
+        "mean_effect_bias": 0.0013771114055530927
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 166,
+        "coverage_rate": 0.83,
+        "coverage_rate_mc95_wilson": [
+          0.7718411637168737,
+          0.8757209208741302
+        ],
+        "supported": 78,
+        "support_rate": 0.39,
+        "support_rate_mc95_wilson": [
+          0.3250834313746962,
+          0.4590625404283025
+        ],
+        "target_ruled_out": 1,
+        "inconclusive": 121,
+        "mean_interval_width": 0.08085931957026961,
+        "mean_effect_bias": 0.0013771114055530927
+      }
+    },
+    {
+      "id": "opposite_shared_loading",
+      "simulation_seed": 661005,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/opposite_shared_loading.json",
+        "sha256": "a0ced2fc36ed731a2f0f9013d84496dac58e5504b233634a1876366fc3f9f105"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/opposite_shared_loading.npz",
+        "sha256": "83e6349e08a191d7cdc2bd1dbcdda2fefc15e5f5af32fea31b7f9c4f6b7817d0"
+      },
+      "score_array_sha256": [
+        "bb439fd4049be9cf41e4b64a956ced3c48ef4486e49ef4906e42c26ebdb6192d",
+        "da3988c7b223729d962aa7080820b7e0f8b9beecbb6fb25818038d76f9f8ee2f"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 165,
+        "coverage_rate": 0.825,
+        "coverage_rate_mc95_wilson": [
+          0.7663556885175099,
+          0.8713948493372666
+        ],
+        "supported": 15,
+        "support_rate": 0.075,
+        "support_rate_mc95_wilson": [
+          0.04597491718438201,
+          0.12004361023629456
+        ],
+        "target_ruled_out": 20,
+        "inconclusive": 165,
+        "mean_interval_width": 0.27568759836132706,
+        "mean_effect_bias": -0.001809499735676526
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 165,
+        "coverage_rate": 0.825,
+        "coverage_rate_mc95_wilson": [
+          0.7663556885175099,
+          0.8713948493372666
+        ],
+        "supported": 24,
+        "support_rate": 0.12,
+        "support_rate_mc95_wilson": [
+          0.08197992706375512,
+          0.17234252098296743
+        ],
+        "target_ruled_out": 13,
+        "inconclusive": 163,
+        "mean_interval_width": 0.27568759836132706,
+        "mean_effect_bias": -0.001809499735676526
+      }
+    },
+    {
+      "id": "rare_independent_policy",
+      "simulation_seed": 661006,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/rare_independent_policy.json",
+        "sha256": "16369814331ccd28081cc256c2861b263c5619c8daae59f9cb6cd2f648ee7bec"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/rare_independent_policy.npz",
+        "sha256": "fcf634a819c682b9dbe69c4897311f4ca16ebebad72f7ca5f1766c8752fe8aa0"
+      },
+      "score_array_sha256": [
+        "fa193dcab077e8800e25eb9588ddc4fba69bea70028cae3c24a74959bf3260c1",
+        "59b72e567a7271728786f7774a835cadc9cd1ed3a34562be368c96558ca99160"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 174,
+        "coverage_rate": 0.87,
+        "coverage_rate_mc95_wilson": [
+          0.8163364812775159,
+          0.9097179772033067
+        ],
+        "supported": 13,
+        "support_rate": 0.065,
+        "support_rate_mc95_wilson": [
+          0.03837635464915299,
+          0.10801907929906895
+        ],
+        "target_ruled_out": 13,
+        "inconclusive": 174,
+        "mean_interval_width": 0.13360294651510551,
+        "mean_effect_bias": -0.00368767962380509
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 174,
+        "coverage_rate": 0.87,
+        "coverage_rate_mc95_wilson": [
+          0.8163364812775159,
+          0.9097179772033067
+        ],
+        "supported": 83,
+        "support_rate": 0.415,
+        "support_rate_mc95_wilson": [
+          0.34894285449757567,
+          0.4842608509865596
+        ],
+        "target_ruled_out": 10,
+        "inconclusive": 107,
+        "mean_interval_width": 0.13360294651510551,
+        "mean_effect_bias": -0.00368767962380509
+      }
+    },
+    {
+      "id": "policy_only_matched_difference",
+      "simulation_seed": 661007,
+      "per_dataset_records": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/policy_only_matched_difference.json",
+        "sha256": "4346cfe10aa3bae0c1c5e0efddda9f193a483b6dab3ed6ade97ed23bcb71a0b4"
+      },
+      "raw_scores": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/bootstrap_matched_calibration_v1/run0/policy_only_matched_difference.npz",
+        "sha256": "34bd5e22aa3c5bb4315176f71a22e594a341e50beef21aaf4469d50ab0916328"
+      },
+      "score_array_sha256": [
+        "e0054c7af11ef3b012d16b62b0f013cbd4a35a2cf84e313c47cca1a45e05606a",
+        "9cd0d2c46fda0f25abde9150c5053d53a81ca90cac61046918f962c3dcb3461d"
+      ],
+      "all_four_margin_translations_have_identical_counts": true,
+      "boundary_null": {
+        "datasets": 200,
+        "covered": 178,
+        "coverage_rate": 0.89,
+        "coverage_rate_mc95_wilson": [
+          0.839073090026985,
+          0.926227555398747
+        ],
+        "supported": 14,
+        "support_rate": 0.07,
+        "support_rate_mc95_wilson": [
+          0.042152171828342806,
+          0.11405480885610647
+        ],
+        "target_ruled_out": 8,
+        "inconclusive": 178,
+        "mean_interval_width": 0.22186549386659532,
+        "mean_effect_bias": 0.002064579746033297
+      },
+      "alternative_plus_0_03": {
+        "datasets": 200,
+        "covered": 178,
+        "coverage_rate": 0.89,
+        "coverage_rate_mc95_wilson": [
+          0.839073090026985,
+          0.926227555398747
+        ],
+        "supported": 35,
+        "support_rate": 0.175,
+        "support_rate_mc95_wilson": [
+          0.12860515066273331,
+          0.23364431148248993
+        ],
+        "target_ruled_out": 6,
+        "inconclusive": 159,
+        "mean_interval_width": 0.22186549386659532,
+        "mean_effect_bias": 0.002064579746033297
+      }
+    }
+  ],
+  "failures": [],
+  "mc_precision": {
+    "independent_datasets_per_scenario": 200,
+    "maximum_standard_error": 0.035355339059327376,
+    "standard_error_at_nominal_0_025": 0.011039701082909808,
+    "standard_error_at_nominal_0_95": 0.015411035007422441,
+    "interval": "95% Wilson per binomial simulation rate; no simultaneous claim",
+    "translations_and_fixed_weights_are_not_additional_independent_datasets": true
+  },
+  "interpretation": {
+    "finite_five_policy_interval_qualified": false,
+    "empirical_power_gate_satisfied": false,
+    "confirmatory_freeze_authorized": false,
+    "nominal_coverage": 0.95,
+    "scenarios_with_mc95_coverage_upper_below_nominal": [
+      "moderate_nonshared_policy",
+      "high_nonshared_policy",
+      "unequal_shared_loading",
+      "opposite_shared_loading",
+      "rare_independent_policy",
+      "policy_only_matched_difference"
+    ],
+    "original_independent_calibration_unchanged": true,
+    "estimator_changed_after_outcomes": false,
+    "additional_datasets_or_selective_scenario_retention": false,
+    "scope": "Bounded prospective synthetic sensitivity only, conditional on specified generator/seed/estimator. No general finite-sample theorem or empirical study power estimate."
+  },
+  "actual_model_requests": 0,
+  "policy_episodes": 0,
+  "held_out_outcomes_accessed": false,
+  "limitations": [
+    "This separate paired-factor study does not replace or amend the original independent-factor calibration or its finite-five-policy coverage failures.",
+    "No empirical outcomes, fitted variances, actual TRAIN-panel draws, validation/held-out outcomes, model calls or performance episodes are used. Empirical power/sample-size gates remain open.",
+    "Only five shared search units are resampled. Passing any scenario cannot qualify finite-five-policy intervals or confirmatory freeze.",
+    "Two hundred independent datasets per scenario have maximum Monte Carlo standard error3.54percentage points; Wilson intervals quantify simulation uncertainty only.",
+    "Four margins and two effect shifts reuse each dataset and the same fixed production bootstrap weights. They are translations, not1600independent datasets per scenario.",
+    "No joint cross-hypothesis distribution is defined, so no conjunction power or G2 probability is estimated.",
+    "Eight bounded scenarios are prospective sensitivity assumptions, not estimates from the descriptor proposals or selected policies.",
+    "No extra datasets, selective retention, interval replacement or retuning follows outcomes. Runtime cap leaves explicit unrun scenarios; all failures and raw arrays remain in ignored work storage.",
+    "Coverage uses inclusive endpoints at true effect; the existing8ULP convention changes only margin classification.",
+    "Coordinator review and exact source/declaration commit precede draws; this is internal review under continuing user authorization, not a fresh permission request."
+  ]
+}
