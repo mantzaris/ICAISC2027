@@ -1,0 +1,47 @@
+{
+  "status": "prepared_and_cpu_reviewed_not_executed",
+  "manifest_sha256": "5f4217c82a3182f7a00502074794ca544ba36890e7434269a2d5cf349ac86fb2",
+  "workload_sha256": "6d7dfd0757dfa3e41c7c1c1c9b21cf7dd6052b102c56736e2436464ae3fa26a9",
+  "request_count": 160,
+  "buckets": {
+    "prompt_0_1023": {
+      "count": 40,
+      "token_min": 967,
+      "token_max": 1021,
+      "classes": {
+        "recorded_private": 40
+      },
+      "distinct_contexts": 9
+    },
+    "prompt_1024_2047": {
+      "count": 40,
+      "token_min": 1106,
+      "token_max": 1800,
+      "classes": {
+        "recorded_private": 40
+      },
+      "distinct_contexts": 40
+    },
+    "prompt_2048_3071": {
+      "count": 40,
+      "token_min": 2559,
+      "token_max": 2573,
+      "classes": {
+        "synthetic_saturation": 40
+      },
+      "distinct_contexts": 40
+    },
+    "prompt_3072_3904": {
+      "count": 40,
+      "token_min": 3488,
+      "token_max": 3504,
+      "classes": {
+        "synthetic_saturation": 40
+      },
+      "distinct_contexts": 40
+    }
+  },
+  "source_bundle_capture": "work/latency_supplement_v1/frozen_source/capture.json",
+  "source_bundle_capture_sha256": "e881270547f7e50e91c70fb571a30ac44e4540da36fe3bbfbae18d4ac966f87c",
+  "actual_model_calls": 0
+}

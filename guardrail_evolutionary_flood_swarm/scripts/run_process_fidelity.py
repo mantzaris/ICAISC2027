@@ -100,6 +100,8 @@ def main(argv=None):
     parser.add_argument('--installation-manifest',type=Path)
     parser.add_argument('--paired-direct',type=Path)
     parser.add_argument('--replay-audit',type=Path)
+    parser.add_argument('--derived-bank',type=Path)
+    parser.add_argument('--replay-repair-declaration',type=Path)
     parser.add_argument('--bodies',type=int,choices=[4,8],required=True)
     parser.add_argument('--seed',type=int,required=True)
     args=parser.parse_args(argv)
@@ -118,9 +120,31 @@ def main(argv=None):
     write(args.output/'manifest.json',manifest)
     write(args.output/'genome.json',genome)
     try:
+        repair=None;deriver=None
+        if args.replay_repair_declaration is not None:
+            import importlib.util
+            repair=json.loads(args.replay_repair_declaration.read_text())
+            if (repair['schema']!='observational_replay_repair_v1' or repair['world']!=world or
+                    repair['repaired_runner_sha256']!=manifest['runner_sha256'] or
+                    repair['frozen_source_sha256']!={Path(k).name:v for k,v in manifest['source_sha256'].items()}):
+                raise ValueError('declared replay repair differs from unchanged frozen runtime')
+            helper=PROJECT/'scripts/derive_observational_bank.py'
+            if hashlib.sha256(helper.read_bytes()).hexdigest()!=repair['deriver_sha256']:
+                raise ValueError('replay derivation source differs from declaration')
+            module_spec=importlib.util.spec_from_file_location('observational_bank_deriver',helper)
+            deriver=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(deriver)
+            shutil.copy2(args.replay_repair_declaration,args.output/'replay_repair_declaration.json')
+            shutil.copy2(helper,args.output/'derive_observational_bank.py')
+            manifest['replay_repair_declaration_sha256']=hashlib.sha256(args.replay_repair_declaration.read_bytes()).hexdigest()
         if args.mode=='replay':
             if args.bank is None:raise ValueError('immutable completion bank required')
             document=json.loads(args.bank.read_text())
+            if document.get('schema')=='recorded_process_bank_v2_observed':
+                if repair is None or document!=deriver.derive(repair['original_direct_directory'],repair):
+                    raise ValueError('derived replay bank does not recompute from original physical/collection evidence')
+                manifest['source_bank_lineage']=document['derivation']
+                shutil.copy2(args.bank,args.output/'validated_completion_bank.json')
+            elif repair is not None:raise ValueError('repair declaration requires explicitly derived observed bank')
             if document['world']!=world or document['genome_sha256']!=digest(genome):
                 raise ValueError('replay bank world/genome mismatch')
             configuration=document.get('serving_configuration')
@@ -148,15 +172,32 @@ def main(argv=None):
                 bank_path=args.paired_direct/'completion_bank.json'
                 bank_sha=hashlib.sha256(bank_path.read_bytes()).hexdigest()
                 bank_doc=json.loads(bank_path.read_text())
+                replay_bank_sha=bank_sha
+                runner_match=(paired.get('runner_sha256')==manifest['runner_sha256'] and replay.get('runner_sha256')==manifest['runner_sha256'])
+                if args.derived_bank is not None:
+                    if repair is None:raise ValueError('derived bank requires explicit repair declaration')
+                    derived=json.loads(args.derived_bank.read_text())
+                    if (derived!=deriver.derive(args.paired_direct,repair) or
+                            repair['original_direct_manifest_sha256']!=hashlib.sha256((args.paired_direct/'manifest.json').read_bytes()).hexdigest() or
+                            derived['derivation']['original_bank_sha256']!=bank_sha or
+                            replay.get('replay_repair_declaration_sha256')!=manifest.get('replay_repair_declaration_sha256')):
+                        raise ValueError('derived bank/original paired run/repair receipt mismatch')
+                    replay_bank_sha=hashlib.sha256(args.derived_bank.read_bytes()).hexdigest()
+                    runner_match=(paired.get('runner_sha256')==repair['original_runner_sha256'] and
+                                  replay.get('runner_sha256')==manifest['runner_sha256'])
+                    manifest['source_bank_lineage']=derived['derivation']
+                    manifest['validated_derived_bank_sha256']=replay_bank_sha
+                    shutil.copy2(args.derived_bank,args.output/'validated_completion_bank.json')
+                elif repair is not None:raise ValueError('live repaired gate requires explicit derived bank')
                 sources=lambda value:{Path(k).name:v for k,v in value.items()}
                 if (paired['mode']!='live-direct' or paired['status']!='completed' or paired['world']!=world or
                     paired['genome_sha256']!=digest(genome) or paired['artifact_sha256']['completion_bank.json']!=bank_sha or
                     bank_doc['serving_configuration']!=configuration or
                     sources(paired['source_sha256'])!=sources(manifest['source_sha256']) or
                     sources(replay['source_sha256'])!=sources(manifest['source_sha256']) or
-                    paired.get('runner_sha256')!=manifest['runner_sha256'] or replay.get('runner_sha256')!=manifest['runner_sha256'] or
+                    not runner_match or
                     replay['mode']!='replay' or replay['status']!='passed' or replay.get('model_calls')!=0 or
-                    not replay.get('terminal_state_equal') or replay['source_bank_sha256']!=bank_sha):
+                    not replay.get('terminal_state_equal') or replay['source_bank_sha256']!=replay_bank_sha):
                     raise ValueError('paired direct/replay evidence or frozen-source configuration mismatch')
                 manifest['paired_direct_manifest_sha256']=hashlib.sha256((args.paired_direct/'manifest.json').read_bytes()).hexdigest()
                 manifest['replay_manifest_sha256']=hashlib.sha256((args.replay_audit/'manifest.json').read_bytes()).hexdigest()
