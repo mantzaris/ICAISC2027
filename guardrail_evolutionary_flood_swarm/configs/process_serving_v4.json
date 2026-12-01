@@ -1,0 +1,7 @@
+{
+  "endpoint": "http://127.0.0.1:8000",
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/models/Qwen3-8B-b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}

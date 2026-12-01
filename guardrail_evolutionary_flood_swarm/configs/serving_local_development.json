@@ -27,7 +27,7 @@
   "requirements_lock": "configs/local_gpu_requirements.lock",
   "requirements_sha256": "7deb748ad1124fc55ef6bab4a4922fa2b49797600e4ff3e164f7f398b7538cf7",
   "row_specific_forecast_complete": false,
-  "runtime_contract": "private_plan_v3",
+  "runtime_contract": "private_plan_v4",
   "runtime_genome": "configs/pilot_genome.json",
   "runtime_genome_sha256": "2dc4b7ad0da3eeeafbb48d4ad76e05429e5b196aecee0fe61a87a4942d669bdc",
   "schema": 1,
@@ -38,5 +38,6 @@
     "disable_any_whitespace": true
   },
   "supersedes_scope": "Measured local development launch only; serving_draft.json and protocol_draft.json remain unfrozen study plans.",
-  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "runtime_qualification": "data/manifests/private_plan_v4_qualification_audit.json"
 }

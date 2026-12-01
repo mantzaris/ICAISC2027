@@ -153,6 +153,8 @@ def main(argv=None):
                     paired['genome_sha256']!=digest(genome) or paired['artifact_sha256']['completion_bank.json']!=bank_sha or
                     bank_doc['serving_configuration']!=configuration or
                     sources(paired['source_sha256'])!=sources(manifest['source_sha256']) or
+                    sources(replay['source_sha256'])!=sources(manifest['source_sha256']) or
+                    paired.get('runner_sha256')!=manifest['runner_sha256'] or replay.get('runner_sha256')!=manifest['runner_sha256'] or
                     replay['mode']!='replay' or replay['status']!='passed' or replay.get('model_calls')!=0 or
                     not replay.get('terminal_state_equal') or replay['source_bank_sha256']!=bank_sha):
                     raise ValueError('paired direct/replay evidence or frozen-source configuration mismatch')
