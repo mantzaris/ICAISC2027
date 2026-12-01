@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "passed_independent_lifecycle_artifact_audit",
+  "manifest": "data/manifests/native_host_lifecycle_validation_v4.json",
+  "manifest_sha256": "7cebc54ef3280e17ca570893c7f323cc2fa647aa56ce55921d9bd439318de3a5",
+  "auditor_sha256": "fc5228a0b7b0d8ae70ab1a40467e213f03f5a1364b75a624ffa536dcf72ac6fe",
+  "shared_native_auditor_sha256": "a1112fec619c06f622ff5313e685b153ea575bb19cfbdea006259d66168efbc7",
+  "rows": [
+    {
+      "engine": "reference",
+      "physics_ticks": 60,
+      "scripted_requests": 5,
+      "failed_host_prefailure_requests": 2,
+      "failed_host_observations": 1,
+      "discarded_queued_fragments": 9,
+      "final_credits": {
+        "F": 0,
+        "P": 0,
+        "A": 1,
+        "Q": 3
+      }
+    },
+    {
+      "engine": "motor_bounded_vmas_v3",
+      "physics_ticks": 60,
+      "scripted_requests": 5,
+      "failed_host_prefailure_requests": 2,
+      "failed_host_observations": 1,
+      "discarded_queued_fragments": 9,
+      "final_credits": {
+        "F": 0,
+        "P": 0,
+        "A": 1,
+        "Q": 3
+      }
+    },
+    {
+      "engine": "host_removal_gazebo_v4",
+      "physics_ticks": 60,
+      "scripted_requests": 5,
+      "failed_host_prefailure_requests": 2,
+      "failed_host_observations": 1,
+      "discarded_queued_fragments": 9,
+      "final_credits": {
+        "F": 0,
+        "P": 0,
+        "A": 1,
+        "Q": 3
+      }
+    }
+  ],
+  "total_physics_ticks": 180,
+  "actual_model_calls": 0,
+  "native_runs_by_auditor": 0,
+  "full_fidelity_gate_passed": false,
+  "limitations": [
+    "Scripted six-second correctness fixture, not selected-policy transfer or inference-timing validation.",
+    "Hosted software death is supported by quarantine, absence of later actions and executed source assertions; raw per-tick agent.alive fields were not serialized.",
+    "No actual terminal-drained response occurred in these traces; all five requests per engine completed before horizon. Drain ordering is source-pinned, not stress-tested by this fixture."
+  ],
+  "raw_inventory": "work/fidelity/native-host-lifecycle-v4-independent-inventory.json",
+  "raw_inventory_sha256": "e57348ef3fa831ea7e98a13ac307745172507a7c0916e646a0bb980d8e1df797",
+  "raw_files": 95,
+  "raw_bytes": 1849698
+}
