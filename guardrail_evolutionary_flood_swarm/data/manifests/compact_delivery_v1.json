@@ -1,0 +1,36 @@
+{
+  "schema": "gprme.compact_delivery.v1",
+  "status": "exported_package_every_member_verified_and_extracted_integrity_check_passed",
+  "created_utc": "2026-12-02T10:07:42.328858+00:00",
+  "source_commit": "82b58d78fc7596cc2c50255cc8e56ad2e74bfab6",
+  "pdf": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-compact-study.pdf",
+    "bytes": 323452,
+    "sha256": "9ff89e75e136d0d2a31ec09da4824302a457db83b5414c23f2a01f1c6bc4cc35"
+  },
+  "source_package": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-compact-study-sources.zip",
+    "bytes": 5804086,
+    "sha256": "fc0c28f8b2d48e39b5855a564de1735844aa4d80eafa18ed92816194ade9b5a1",
+    "files": 729,
+    "uncompressed_bytes": 12156052
+  },
+  "source_package_manifest_sha256": "2e8ad4304f71497a78821f2ccbd899b7c095ee13ce307b59a31ed595248b68ac",
+  "extracted_package_verification": {
+    "status": "reviewed_compact_artifact_bindings_verified",
+    "pages": 12,
+    "figures": 4,
+    "tables": 2,
+    "local_evidence_checked": false,
+    "pdf_sha256": "9ff89e75e136d0d2a31ec09da4824302a457db83b5414c23f2a01f1c6bc4cc35",
+    "note": "Hash verification preserves a recorded manual review; it is not a new visual or raw-data audit."
+  },
+  "portable_paper_rebuild": "data/manifests/compact_portable_rebuild_v1.json",
+  "raw_evidence_and_weights_excluded": true,
+  "final_primary_backup_receipt": "data/manifests/closed_evidence_backup_20261202T093525906942Z.json",
+  "final_paper_source_backup_receipt": "data/manifests/closed_evidence_backup_20261202T100347065574Z.json",
+  "no_push": true,
+  "no_submission": true,
+  "no_further_training": true,
+  "free_disk_bytes": 104838643712
+}
