@@ -1,0 +1,72 @@
+{
+  "schema": "gprme.selfcontained_portable_rebuild.v1",
+  "status": "single_document_text_and_all_13_page_images_reproduced",
+  "verified_utc": "2026-12-02T16:51:42.152068+00:00",
+  "portable_pdf": {
+    "path": "work/selfcontained_delivery_v1/paper/paper.pdf",
+    "sha256": "67961a0fcf525b2380485a2a06da63033711bd0e62b251a41bb080444f0d35ab"
+  },
+  "reviewed_pdf": {
+    "path": "manuscript/compact_selfcontained_v4/paper.pdf",
+    "sha256": "56496dc4242514ea1a58a7af4a77cb0b68380e2686c43fe3af386fc567ebd89a"
+  },
+  "page_count": 13,
+  "extracted_text_identical": true,
+  "all_page_images_identical": true,
+  "render_sha256": {
+    "page-01.png": "c7ea47a3429e6c57d455b72d56675e6c1272b7df2287b56d138cb73217141c36",
+    "page-02.png": "382d30aa36c231976330bef9bf204e3bbb7b38e83bd13da0f89a6b5b4e6332b2",
+    "page-03.png": "a1dfe8b97ab3dbe65958923c08fc98d5560c5abaee7ab45a261cf6916bd6d9bf",
+    "page-04.png": "f2780f0d6b405fc7f7cd1317b2684c19af8e40859f5d5082d70c8854313a20e1",
+    "page-05.png": "f248d491aa88545d35b25b8ef47242475c9b12c1faa0e358c80fa016e13b42f9",
+    "page-06.png": "a6fb13b3c38cddab450883b1e717ca59d0afaa9f28b8d06fa51dfb4ea1607ef9",
+    "page-07.png": "c878e0240e7dad1055ec9f8fb289277d5f8c1ad4d68762ee46d08290403ffdb7",
+    "page-08.png": "01a7e7420719b36d3c67cce1c163f5b935d253b0a0e5b593b599dff3c2cdb842",
+    "page-09.png": "a1e195f79c69232a2baf1dd6794f2ebfc423ffa978cb0c1ab0d79d2999ec39f7",
+    "page-10.png": "f2bcab70d6bc4037e66d09fb5336091615ccc5121fe09ae4137ef9fb203a01ae",
+    "page-11.png": "a03e96d177f09469d187b22a05d4e8fbe57ecb9a11b0f89dfb2c37f187d1ba26",
+    "page-12.png": "b2342acbd416d6073f735fe68637a5183e9eef7642e132d8e430e06fcb8c9351",
+    "page-13.png": "694aae5dce06cc8a964e299fdcfaae9867f812f55882cfed3c400ef4d1b81194"
+  },
+  "portable_inputs": [
+    {
+      "path": "work/selfcontained_delivery_v1/paper/figures/figure1_episode_storyboard.pdf",
+      "sha256": "f014e07bef72f2ee0ea5b6d71e47eaca51c9136f8b407cf06f760fb3bba70b5e"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/figures/figure2_design_search.pdf",
+      "sha256": "aa631ef8a33c3497c2cf12255eb5b6df4bcff779a7e8b5ee2c3f35f991a8eb85"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/figures/figure3_comparison.pdf",
+      "sha256": "4c0576fe3e6965f7ab24d5d995b0d7be252321e42ad11935e9f629503ebe5fe9"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/figures/figure4_mechanisms.pdf",
+      "sha256": "89a0a0482616bb77769a6e2d439fb8cdcef1c7cbe214e562da657fd391e4f3a9"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/figures/figure5_scope_transfer_cost.pdf",
+      "sha256": "e329792287bcb04257067f45f6990c35d837db5c0ae9a4248da983895d752e33"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/llncs.cls",
+      "sha256": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/main.tex",
+      "sha256": "fccd1a5115eb4507712593067695e504acc4a19bbf0aafae181a22fa929b1c0d"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/paper.tex",
+      "sha256": "305f2c9253edc38e0a921a10a948eda0724288ff67ab9e2185c3a2d906f12d29"
+    },
+    {
+      "path": "work/selfcontained_delivery_v1/paper/results.tex",
+      "sha256": "bd82757f42498a875b518d5dc73422a0c683fcf4b776e8b15fce61a4675e2394"
+    }
+  ],
+  "wall_seconds": 5.557641567022074,
+  "actual_new_model_calls": 0,
+  "new_training_transitions": 0
+}

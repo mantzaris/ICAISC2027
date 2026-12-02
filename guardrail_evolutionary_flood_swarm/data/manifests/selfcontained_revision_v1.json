@@ -1,0 +1,65 @@
+{
+  "schema": "gprme.selfcontained_revision.v1",
+  "status": "single_document_integrated_visually_reviewed_reproduced_and_backed_up",
+  "completed_utc": "2026-12-02T16:53:19.228323+00:00",
+  "paper": {
+    "path": "manuscript/compact_selfcontained_v4/paper.pdf",
+    "sha256": "56496dc4242514ea1a58a7af4a77cb0b68380e2686c43fe3af386fc567ebd89a"
+  },
+  "title": "Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring",
+  "pages": 13,
+  "figures": 5,
+  "tables": 2,
+  "supplement_required": false,
+  "storyboard_page": 2,
+  "search_figure_page": 9,
+  "visual_review": {
+    "path": "manuscript/compact_selfcontained_v4/visual_review.json",
+    "sha256": "eba366883c357224e36bb1557d339b95ae37b68bd4db1cd2e976fffc5eb0a055"
+  },
+  "verifier": {
+    "path": "manuscript/compact_selfcontained_v4/verify.py",
+    "sha256": "b41dfeb09b9c57fcd3c402f5fe36948d3a024f56d1138d65862444ca2d4e710a"
+  },
+  "portable_rebuild": {
+    "path": "data/manifests/selfcontained_portable_rebuild_v1.json",
+    "sha256": "7025d4bef23ea623da76ca369c44a8ab00fc5ffb5657b7ee49a9d95cb24b404d"
+  },
+  "figure_manifest": {
+    "path": "figures/compact_selfcontained_v5/figure_manifest.json",
+    "sha256": "7083f56582d429fa181e9b503b2e7c940e2fa8c824dfda1287a69e6470d91e7e"
+  },
+  "unchanged_audited_results": {
+    "path": "data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "unchanged_episode_evidence": {
+    "path": "data/manifests/episode_storyboard_v1.json",
+    "sha256": "ab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148"
+  },
+  "backup": {
+    "path": "data/manifests/closed_evidence_backup_20261202T165249184379Z.json",
+    "sha256": "4a4e0015c19a9a6e372fdd3755d606c97c267b0e4900d1d8c0881b7c5151856b"
+  },
+  "backup_archive_sha256": "2a9654307866bff6065cbc1d9c9c707021f96b3d5f6fcd5bd6e00b6b4f28cc77",
+  "backup_archive_bytes": 7075927,
+  "backup_files": 89,
+  "official_rules": {
+    "url": "https://icaisc.eu/",
+    "checked_date": "2026-12-02",
+    "preferred_length": "around 12 pages",
+    "hard_maximum_found": false,
+    "explicit_research_supplement_policy_found": false,
+    "interpretation": "No permission for a separate supplement is inferred from the absence of a published policy."
+  },
+  "all_five_figure_images_unchanged": true,
+  "numeric_result_macros_unchanged": true,
+  "new_model_calls": 0,
+  "new_training_transitions": 0,
+  "new_simulations": 0,
+  "free_disk_bytes_after_backup": 104459018240,
+  "branch": "main",
+  "prior_commit": "5f21d2e326e008f5386656716201c8e0bd064921",
+  "no_push": true,
+  "no_submission": true
+}

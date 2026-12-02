@@ -1,3 +1,21 @@
+# Single self-contained paper completed — 2026-12-02T16:52:49.139594+00:00
+
+The user's requested single PDF is `manuscript/compact_selfcontained_v4/paper.pdf`, 13 pages including references, SHA `56496dc4242514ea1a58a7af4a77cb0b68380e2686c43fe3af386fc567ebd89a`. It integrates all five figures and two tables, retaining six equations, two algorithms, two conditional propositions and all twelve bibliography entries. The proposal-aligned title is unchanged. The actual-episode storyboard remains Figure 1 on page 2; the former supplementary search plots are now Figure 2 on page 9. Core comparison, mechanisms and transfer/cost figures are Figures 3–5 on pages 10–12. There is no external supplement pointer. All five figure PDF/PNG bytes and numerical result macros are unchanged; the latter change only their figure reference. The sole copy-edit adds a space before the storyboard caption's seconds unit. The search caption retains the earlier supplement's search/training-adequacy limitation.
+
+All 13 rendered pages were individually visually inspected: no clipping, overlap, unresolved reference or overfull box. Fonts are embedded and original template sizing is retained. The portable one-document LaTeX rebuild reproduces all page-image hashes and extracted text in 5.56 wall seconds. This is a presentation-only revision, with zero new model calls, training transitions or simulations. Prior study results, methods, protocols, source captures, raw evidence, earlier paper versions and the former supplement remain unchanged.
+
+Official ICAISC 2027 instructions were rechecked December 2, 2026 at https://icaisc.eu/: initial full papers are preferably around 12 pages, with an anonymized PDF and non-anonymized sources; no explicit research-supplement policy or hard page maximum is published there. This is not a claim of guaranteed acceptance of any particular length. The single integrated paper removes any dependency on separate supplementary material. Deadline remains December 22, 2026 with no stated timezone/cutoff. Nothing was submitted.
+
+Review and rebuild bindings: `manuscript/compact_selfcontained_v4/visual_review.json` and `data/manifests/selfcontained_portable_rebuild_v1.json`. Build and all reviewed pages: `work/compact_paper/selfcontained-v4-build1/`. Portable source/build: `work/selfcontained_delivery_v1/`. Final completion and backup references: `data/manifests/selfcontained_revision_v1.json`. Verify with:
+
+```bash
+python3 manuscript/compact_selfcontained_v4/verify.py --local
+```
+
+Omit `--local` in the source package. No experiment or training job needs restarting. All new work stays on main with explicit project-only staging; nothing is pushed or submitted. Historical notes below are retained.
+
+---
+
 # Recorded episode storyboard integrated and reviewed — 2026-12-02T12:06:23.414639+00:00
 
 The user chose the actual episode storyboard. The current paper is `manuscript/compact_storyboard_v3/paper.pdf`,12pages, SHA`ea9bb89490a2683dc599aee2c1823e874d1e18121f588452e892ec811df9a4f6`. Figure1 on page2 shows the selected host-failure episode; the proposal-aligned title is unchanged. Four main figures and two tables remain. The original search/design figure is retained unchanged as Supplementary FigureS1 in `manuscript/compact_storyboard_v3/supplement.pdf` (one page, SHAf8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762). No quantitative plot, aggregate table, policy, selection rule or experiment was changed.

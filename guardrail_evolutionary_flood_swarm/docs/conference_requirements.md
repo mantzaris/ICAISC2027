@@ -1,4 +1,4 @@
-# ICAISC 2027 author requirements verified December 1, 2026
+# ICAISC 2027 author requirements verified December 2, 2026
 
 Checked in America/New_York. Intended event: the 26th International Conference on Artificial Intelligence and Soft Computing, Zakopane, June 20-24, 2027.
 
@@ -8,4 +8,6 @@ Springer's linked proceedings instructions ask for template fonts, editable equa
 
 The conference-linked Springer Nature Overleaf template identifies `llncs.cls` version 2.25, dated September 3, 2026, and uses `newtxtext` plus `newtxmath`. The project's unchanged class has that version; the manuscript now uses those font packages and supplies `\Description` text for its conceptual figure. This confirms the current published version, not byte-for-byte equivalence to a newly downloaded archive. [Springer Nature template](https://www.overleaf.com/latex/templates/springer-lecture-notes-in-computer-science/kzwwpvhwnvfj)
 
-The rebuilt manuscript remains an incomplete research draft. Author identities, non-anonymous sources, a final anonymity audit, measured result figures, and the submission package are pending. No portal login, upload, submission, payment, or consent signature was performed. The listed rules must be rechecked before the user submits.
+The user-authorized reduced exploratory study is complete. Its current reviewed paper is `manuscript/compact_selfcontained_v4/paper.pdf`: 13 pages including references, all five figures and both tables in one document. On December 2 the published 2027 conference instructions did not explicitly permit or forbid a separate research supplement; they state a preference for around 12 pages and no hard maximum. A site-restricted search also found no explicit 2027 research-supplement policy. This absence is not evidence that separate supplements are accepted. The current revision therefore requires none. The integrated length preserves template typography and all scientific content; conference acceptance of a particular length is not guaranteed. [Official conference instructions](https://icaisc.eu/)
+
+Author identities, non-anonymized source preparation and the final submission/anonymity check remain with the authors. No portal login, upload, submission, payment, or consent signature was performed. The listed rules must be rechecked before submission.

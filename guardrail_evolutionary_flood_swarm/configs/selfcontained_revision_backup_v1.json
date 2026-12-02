@@ -1,0 +1,18 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "minimum_free_bytes": 21474836480,
+  "scope": "Single-PDF presentation revision: new reviewed sources, all five unchanged figures, build/render records, portable rebuild and continuity documents; earlier evidence/backups retained.",
+  "closed_inputs": [
+    "manuscript/compact_selfcontained_v4",
+    "figures/compact_selfcontained_v5",
+    "data/manifests/selfcontained_portable_rebuild_v1.json",
+    "work/compact_paper/selfcontained-v4-build1",
+    "work/selfcontained_delivery_v1",
+    "README.md",
+    "manuscript/README.md",
+    "docs/conference_requirements.md",
+    "progress.md",
+    "NEXT_SESSION.md",
+    "work/active_continuation_checkpoint.json"
+  ]
+}

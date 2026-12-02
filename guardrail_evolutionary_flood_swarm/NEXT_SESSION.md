@@ -1,3 +1,11 @@
+# Self-contained revision complete — 2026-12-02T16:52:49.139594+00:00
+
+Use `manuscript/compact_selfcontained_v4/paper.pdf`: one reviewed 13-page document containing all five figures, two tables, methods, results, limitations and references. The user explicitly requested no dependence on a separate supplement. The previous supplementary search figure is now Figure 2 inside the paper. The selected recorded-episode storyboard remains Figure 1 on page 2; the proposal-aligned title and all results are unchanged. Earlier PDF/supplement versions remain preserved.
+
+All 13 page images and text are reproduced from the portable LaTeX source. Review/check: `python3 manuscript/compact_selfcontained_v4/verify.py --local`; omit `--local` in a package. Current completion/backup/export receipts are `data/manifests/selfcontained_revision_v1.json` and `data/manifests/selfcontained_delivery_v1.json`. Official conference rules prefer around 12 pages and contain no explicit research-supplement allowance; no hard maximum was found. See `docs/conference_requirements.md`. No research training, inference or simulation was repeated. No active experiment job needs restarting, and no question remains pending. Authorship, push and submission remain with the user.
+
+---
+
 # Storyboard revision complete — 2026-12-02T12:06:23.414639+00:00
 
 The user's chosen recorded-episode storyboard is integrated as Figure1 on page2 of `manuscript/compact_storyboard_v3/paper.pdf`. The proposal-aligned main title remains, and the paper is12pages with4main figures/2tables. The prior search figure is unchanged in the1-page `manuscript/compact_storyboard_v3/supplement.pdf`. All main and supplementary pages were visually reviewed and reproduced from portable sources. No figure-choice question remains pending; earlier notes below are historical.

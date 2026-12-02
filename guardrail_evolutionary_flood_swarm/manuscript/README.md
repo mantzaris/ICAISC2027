@@ -1,3 +1,11 @@
+# Current self-contained paper
+
+The latest reviewed manuscript is [compact_selfcontained_v4/paper.pdf](compact_selfcontained_v4/paper.pdf): one 13-page PDF containing all five figures, two tables, methods, measured results, limitations and references. Figure 1 remains the selected recorded-episode storyboard; Figure 2 now integrates the former supplementary search plots. All figure images and numerical results are unchanged, with consistent internal references. The proposal-aligned title remains.
+
+All 13 pages were visually reviewed. A portable LaTeX rebuild reproduces every rendered page and the extracted text. Verify with `python3 manuscript/compact_selfcontained_v4/verify.py --local` from the project directory (omit `--local` in a source package). No new model inference, simulation or training ran. ICAISC prefers around 12 pages; its published instructions do not explicitly settle research-supplement acceptance. This paper does not require a separate supplement. Earlier versions below remain historical.
+
+---
+
 # Current illustrated paper
 
 The latest reviewed12-page manuscript is [compact_storyboard_v3/paper.pdf](compact_storyboard_v3/paper.pdf). It retains the proposal-aligned title and now opens with the user's chosen recorded-episode storyboard as Figure1 on page2. The original search plots are preserved unchanged in [the one-page supplement](compact_storyboard_v3/supplement.pdf). All numerical results, two tables and three other main figures are unchanged. See [the review receipt](compact_storyboard_v3/visual_review.json) and verify with `python3 manuscript/compact_storyboard_v3/verify.py --local` from the project directory.

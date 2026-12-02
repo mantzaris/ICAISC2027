@@ -1,0 +1,176 @@
+{
+  "schema": "gprme.selfcontained_manuscript_visual_review.v1",
+  "status": "all_13_pages_visually_reviewed_single_document",
+  "reviewed_utc": "2026-12-02T16:51:36.586767+00:00",
+  "reviewer": "Codex root agent inspecting every actual PNG render with view_image",
+  "pdf": {
+    "path": "manuscript/compact_selfcontained_v4/paper.pdf",
+    "sha256": "56496dc4242514ea1a58a7af4a77cb0b68380e2686c43fe3af386fc567ebd89a"
+  },
+  "pages": 13,
+  "figures": 5,
+  "tables": 2,
+  "equations": 6,
+  "algorithms": 2,
+  "conditional_propositions": 2,
+  "bibliography_entries": 12,
+  "manual_page_review": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "figure_pages": {
+    "1": 2,
+    "2": 9,
+    "3": 10,
+    "4": 11,
+    "5": 12
+  },
+  "table_pages": {
+    "1": 6,
+    "2": 10
+  },
+  "render_directory": "work/compact_paper/selfcontained-v4-build1/render",
+  "render_sha256": {
+    "page-01.png": "c7ea47a3429e6c57d455b72d56675e6c1272b7df2287b56d138cb73217141c36",
+    "page-02.png": "382d30aa36c231976330bef9bf204e3bbb7b38e83bd13da0f89a6b5b4e6332b2",
+    "page-03.png": "a1dfe8b97ab3dbe65958923c08fc98d5560c5abaee7ab45a261cf6916bd6d9bf",
+    "page-04.png": "f2780f0d6b405fc7f7cd1317b2684c19af8e40859f5d5082d70c8854313a20e1",
+    "page-05.png": "f248d491aa88545d35b25b8ef47242475c9b12c1faa0e358c80fa016e13b42f9",
+    "page-06.png": "a6fb13b3c38cddab450883b1e717ca59d0afaa9f28b8d06fa51dfb4ea1607ef9",
+    "page-07.png": "c878e0240e7dad1055ec9f8fb289277d5f8c1ad4d68762ee46d08290403ffdb7",
+    "page-08.png": "01a7e7420719b36d3c67cce1c163f5b935d253b0a0e5b593b599dff3c2cdb842",
+    "page-09.png": "a1e195f79c69232a2baf1dd6794f2ebfc423ffa978cb0c1ab0d79d2999ec39f7",
+    "page-10.png": "f2bcab70d6bc4037e66d09fb5336091615ccc5121fe09ae4137ef9fb203a01ae",
+    "page-11.png": "a03e96d177f09469d187b22a05d4e8fbe57ecb9a11b0f89dfb2c37f187d1ba26",
+    "page-12.png": "b2342acbd416d6073f735fe68637a5183e9eef7642e132d8e430e06fcb8c9351",
+    "page-13.png": "694aae5dce06cc8a964e299fdcfaae9867f812f55882cfed3c400ef4d1b81194"
+  },
+  "bound_inputs": [
+    {
+      "path": "analysis/analyze_compact_study_v2.py",
+      "sha256": "c21c79ffdd79fc42703f61ef0eb6d88c6841c9dc03ddf0886750f7ed4218508d"
+    },
+    {
+      "path": "analysis/render_episode_storyboard_v1.py",
+      "sha256": "ebaa796a86f984cea88fcc561652e9c2416d103146ce1fceafeb7b31692aa5b1"
+    },
+    {
+      "path": "data/manifests/compact_resource_census_v1.json",
+      "sha256": "55038f2135affcd722d4f75de03a17c0b394c78d8d9c27078e4b78f54794b1b7"
+    },
+    {
+      "path": "data/manifests/compact_study_results_v1.json",
+      "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+    },
+    {
+      "path": "data/manifests/episode_storyboard_v1.json",
+      "sha256": "ab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure1_episode_storyboard.pdf",
+      "sha256": "f014e07bef72f2ee0ea5b6d71e47eaca51c9136f8b407cf06f760fb3bba70b5e"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure1_episode_storyboard.png",
+      "sha256": "7f44b90498711af92f30933f450189115125f5da642b0613c3bbe8d60028fa33"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure2_design_search.pdf",
+      "sha256": "aa631ef8a33c3497c2cf12255eb5b6df4bcff779a7e8b5ee2c3f35f991a8eb85"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure2_design_search.png",
+      "sha256": "3b71d81472d4ba34cf0a3577bdcf0f1f82c978416f4052052b932e9ee421a821"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure3_comparison.pdf",
+      "sha256": "4c0576fe3e6965f7ab24d5d995b0d7be252321e42ad11935e9f629503ebe5fe9"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure3_comparison.png",
+      "sha256": "07790bb59ea2bdaad86157bf08947665e4a19f9b9009774e9624d53321313e4a"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure4_mechanisms.pdf",
+      "sha256": "89a0a0482616bb77769a6e2d439fb8cdcef1c7cbe214e562da657fd391e4f3a9"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure4_mechanisms.png",
+      "sha256": "9248a3383f61f04b4cb198d36b4555642fbc476ceda5de6173e16ccf283e710c"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure5_scope_transfer_cost.pdf",
+      "sha256": "e329792287bcb04257067f45f6990c35d837db5c0ae9a4248da983895d752e33"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure5_scope_transfer_cost.png",
+      "sha256": "ba442be26a92154beb78bee82deeab904e116ecfac2fbdc472bc814985cb2d7c"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/figure_manifest.json",
+      "sha256": "7083f56582d429fa181e9b503b2e7c940e2fa8c824dfda1287a69e6470d91e7e"
+    },
+    {
+      "path": "figures/compact_selfcontained_v5/tables.json",
+      "sha256": "3685a8c9e48ba1f26c75c21fe62541eec5471420662068f7c9d631899f736a7a"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/README.md",
+      "sha256": "80c528eb4e49365a609922ffba6575b3e3a4a6030c8112065a61a194e3eaf120"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/build_receipt.json",
+      "sha256": "8bbdfd01ce92e1d4ecebfacc18fefa9d7814648f2ac6c6434a92d39de276d03e"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/main.tex",
+      "sha256": "fccd1a5115eb4507712593067695e504acc4a19bbf0aafae181a22fa929b1c0d"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/result_provenance.json",
+      "sha256": "60a8e73f98330d9fe7730019ddc3e6ebaa9d5c491a692ab1b7d6e248674fd81c"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/results.tex",
+      "sha256": "bd82757f42498a875b518d5dc73422a0c683fcf4b776e8b15fce61a4675e2394"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/verify.py",
+      "sha256": "b41dfeb09b9c57fcd3c402f5fe36948d3a024f56d1138d65862444ca2d4e710a"
+    },
+    {
+      "path": "manuscript/compact_selfcontained_v4/write_results.py",
+      "sha256": "43ce75d4376cf14c95afacba7bb481a554be62a1a77a277075550bb7903cf119"
+    },
+    {
+      "path": "manuscript/template/llncs.cls",
+      "sha256": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2"
+    }
+  ],
+  "checks": [
+    "All 13 pages visually inspected: no clipped, overlapping or illegible labels, tables or text.",
+    "All five figure PDF/PNG images are byte-identical to prior reviewed images.",
+    "All numerical result macros are identical; only Supplementary Fig. S1 becomes an internal figure reference.",
+    "No supplement pointer, unresolved reference or preview placeholder remains in extracted text.",
+    "Two tables, six equations, two algorithms, two conditional propositions and all twelve references retained.",
+    "One continuous document with consistent figure numbering and no separate supplement required.",
+    "Story event timings and cautious explanatory interpretation remain unchanged."
+  ],
+  "latex_warnings": [
+    "Package amsmath Warning: Unable to redefine math accent \\vec."
+  ],
+  "actual_new_model_calls": 0,
+  "new_training_transitions": 0,
+  "new_simulations": 0
+}
