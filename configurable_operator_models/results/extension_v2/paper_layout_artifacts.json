@@ -1,0 +1,55 @@
+{
+  "all_entries_verified": true,
+  "backup_verification": "sha256_verified_archive_dependencies_and_all_four_packages",
+  "bytes": 28582612,
+  "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-self-contained-paper-844336b7947a.tar.gz",
+  "entries": 102,
+  "file": "capability-self-contained-paper-844336b7947a.tar.gz",
+  "packages": {
+    "capability-anonymous-source.zip": {
+      "bytes": 216927,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-844336b7947a/capability-anonymous-source.zip",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-anonymous-source.zip",
+      "sha256": "38215968b73fea680cd8ab28c6a9407a35abe1bc35878453cc6c37b4d68e202a"
+    },
+    "capability-anonymous.pdf": {
+      "bytes": 369813,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-844336b7947a/capability-anonymous.pdf",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-anonymous.pdf",
+      "sha256": "880cc0dd88cca1843dd806bc33c0c5870a1ae157fdf65aaa1c33a403c0f178b0"
+    },
+    "capability-identified-source.zip": {
+      "bytes": 217319,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-844336b7947a/capability-identified-source.zip",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-identified-source.zip",
+      "sha256": "7e5a57e8cf068fa5b6b43d8ff73dcf7a301238632e4f8fbee8dd79a86a026701"
+    },
+    "capability-identified.pdf": {
+      "bytes": 372890,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-844336b7947a/capability-identified.pdf",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-identified.pdf",
+      "sha256": "5602794a04e5cc822aff6a794fa649bf8cb92b01f0679e7d2f8309840ea3cf58"
+    }
+  },
+  "protocol_hash": "74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7",
+  "required_prior_archives": [
+    {
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-extension-v2-de600c784441.tar.gz",
+      "file": "capability-extension-v2-de600c784441.tar.gz",
+      "sha256": "fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94"
+    },
+    {
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/study-complete-v1.tar.gz",
+      "file": "study-complete-v1.tar.gz",
+      "purpose": "Frozen student checkpoints, training/development records, original source dependencies and all preserved first-study evidence. Restore this before overlaying the extension archive.",
+      "sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773"
+    }
+  ],
+  "scope": "self-contained-paper presentation supplement; original scientific records and decisions are unchanged.",
+  "sha256": "8114d736b05198ccbe3a5c1e9912a39b9c9ec3a3eda40020075a4b4d9886df3a",
+  "source_commit": "844336b7947ab746a9e1147b556d4ebc5724fc79",
+  "timestamp": "2026-12-02T17:06:43.086281+00:00",
+  "working_path": "/workspace/operator_models_archives/capability-self-contained-paper-844336b7947a.tar.gz",
+  "durable_verified_at_utc": "2026-12-02T17:09:05.084574+00:00",
+  "storage_note": "Project checkout about 13 MB; public model cache empty; only 44 MB of extra TeX fonts installed. Scientific evidence and checkpoints retained outside Git."
+}

@@ -26,8 +26,12 @@ anonymous. The directory migration preserved the old rendered text exactly
 before font, heading and declaration changes. Scientific findings and figure
 bytes are unchanged. Details: [paper layout](docs/paper_format.md).
 
-Presentation source commit and verified durable package/archive hashes are in
+Presentation source commit: `844336b7947ab746a9e1147b556d4ebc5724fc79`.
+The 28,582,612-byte supplement has 102 individually verified entries; its
+durable copy, both base archives and all four current PDF/source packages pass
+SHA256 verification. Paths and hashes are in
 [paper_layout_artifacts.json](results/extension_v2/paper_layout_artifacts.json).
+Backup-verification metadata follow the archived presentation source snapshot.
 The earlier storyboard revision is `0b6fe3779015c9bb6dd0fa970b6d2571bc5df6be`;
 its immutable supplement remains recorded in
 [presentation_artifacts.json](results/extension_v2/presentation_artifacts.json).
