@@ -18,6 +18,13 @@
 \institute{Anonymous institution}
 \begin{document}
 \raggedbottom
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.75}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \maketitle
 \ifCompactReady\else
 \begin{center}\fbox{\parbox{.92\textwidth}{\textbf{Incomplete layout preview.} Experiments are running. Result fields and figure boxes contain no measured findings. This file is not the completed study or a submission manuscript.}}\end{center}
@@ -28,13 +35,13 @@ Flood-monitoring teams must deliver fresh, independently sourced evidence despit
 \end{abstract}
 
 \section{Introduction and Related Work}
-A useful monitoring report must contain the right measurements, from enough independent sensors, at the right gateway before its deadline. Replicating software may improve coordination but cannot manufacture independent physical evidence. This creates a concrete test of language-generated behavior: textual plans must alter executed sensing, motion and delivery under communication and inference delay.
+Flood-monitoring tasks require fresh evidence from independent physical sensors at gateways before deadlines. Software replication may improve coordination but cannot create independent observations. We test whether counterfactual communication-partition recovery helps select executable local protocols within a small quality-diversity budget.
 
-MAP-Elites archives quality across behavioral descriptors~\cite{mapelites}, and Evolution through Large Models combines language-model mutation with evolutionary search~\cite{elm}. LLM2Swarm explores generated controllers and direct local language-model interaction~\cite{llm2swarm}; LLM-Foraging places tactical language decisions above conventional control~\cite{foraging}. SwarmBench evaluates restricted perception and local communication~\cite{swarmbench}. These precedents establish the major ingredients. Our question is whether \emph{counterfactual communication-partition recovery} is a useful archive coordinate for typed evidence-coordination protocols when ordinary completion remains the within-cell objective.
+MAP-Elites archives quality across behavioral descriptors~\cite{mapelites}; Evolution through Large Models uses language-model mutation~\cite{elm}. LLM2Swarm explores generated controllers and direct local LLM interaction~\cite{llm2swarm}, LLM-Foraging places tactical language decisions above conventional control~\cite{foraging}, and SwarmBench tests restricted perception and communication~\cite{swarmbench}. These works establish the ingredients; we examine a recovery descriptor for typed evidence coordination while retaining ordinary completion as the within-cell objective.
 
-Recovery-oriented swarm repertoires are also established. QED uses environmental diversity~\cite{qed}; SMBO and SMBO-Dec adapt repertoire controllers after disturbances~\cite{smbo}. We select protocols offline using fixed saved-state continuations, rather than adapting an archive online. We compare an ordinary behavioral descriptor and a fixed scalar alternative, not QED or SMBO implementations; no superiority over those methods is implied. Credit conservation~\cite{budget} and temporal reachability~\cite{temporal} supply conditional correctness principles, not evidence of a generative performance advantage.
+QED evolves resilient repertoires through environmental diversity~\cite{qed}; SMBO and SMBO-Dec adapt repertoire controllers after disturbances~\cite{smbo}. Our selection is offline, using saved-state continuations. We compare ordinary QD and scalar evolution, not those implementations. Credit conservation~\cite{budget} and temporal reachability~\cite{temporal} provide conditional correctness principles, not evidence of a generative advantage.
 
-The study deliberately limits its empirical claim. Local resource measurements motivated a smaller design before search, selection or held-out outcomes were examined. The original larger protocol remains archived, including its untested margins. This paper reports the reduced design, all its enumerated outcomes and retained development costs. It asks what this implementation does within a small budget, not whether two searches establish an algorithm's population performance.
+Local resource measurements motivated the reduced design before search, selection or held-out outcomes were examined. The original protocol and untested margins remain archived. We report every enumerated outcome and retained development costs, conditioning interpretation on the realized policies and worlds.
 
 \section{Execution and Scoring}
 \subsection{Private agents, fixed sensors and asynchronous plans}
@@ -44,7 +51,7 @@ The version-2 genome specifies up to four roles, eight allowed triggers, three r
 
 The 0.1-second outer loop advances physics, applies due faults and delivers eligible communication before processing agents in stable identifier order. It admits only causally available responses, executes at most one primitive per agent, then submits requests permitted by triggers and resource limits. Each agent has at most one pending request and a two-second debounce. Physics and communication continue during generation. Late, stale or infeasible plans may fail; such failures remain in denominators and cost records. Negotiated commitments and calibrated robot energy are outside the implementation.
 
-\begin{algorithm}[t]
+\begin{algorithm}[!htbp]
 \caption{Trusted asynchronous execution}\label{alg:runtime}
 \begin{algorithmic}[1]
 \Require Frozen genome, private stores, physical/network state, credit supply
@@ -111,7 +118,7 @@ This is a descriptor from four probes, not a rare-event reliability estimate. \m
 
 Before descriptor outcomes were read, the compact grid was fixed at 0.5 on each axis, giving four cells. Six attempts per method/cohort replace the original 64. Invalid or unchanged proposals consume an attempt and are not replaced. Scalar evolution retains up to four genomes under $\widehat C+0.5R$; the weight is fixed and untuned. Its retention pressure may be weak if few distinct candidates are produced. Within-cell quality ties use measured training GPU allocation, then stable genome hash.
 
-\begin{algorithm}[t]
+\begin{algorithm}[!htbp]
 \caption{Compact offline search and selection}\label{alg:search}
 \begin{algorithmic}[1]
 \Require Sealed panel, frozen model/operator, fixed grid, six-attempt budget
@@ -137,7 +144,7 @@ The fixed LLM uses the unchanged default genome, one generation cohort and no tu
 
 MAPPO~\cite{mappo} uses a shared 64-unit actor, a training-only pooled-current-context critic and a finite private-information action dictionary covering the primitive families and move/sample/transmit macros. Adam uses learning rate $5\!\times\!10^{-4}$, five PPO epochs, clip 0.2, entropy 0.01 and gradient norm 0.5. Discount and GAE factors per simulated second are 0.99 and 0.95; updates follow two episodes. Rewards are increments in team weighted completion, without teacher or shaping. Deployment samples the actor and does not construct critic input. Fixed feature hashing can lose distinctions. Exactly 200 episodes/360,000 joint transitions from each of the first two seeds are selected by budget, not reward. These are lightly trained baselines, not an adequate-training claim. The stopped three-seed queue actually spent 1,180,800 transitions; unused and excess work is retained and charged.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \caption{Prospectively reduced experiment. All ordinary horizons are 180 seconds. H/P/F/M denote healthy, partition, host failure and mixed.}\label{tab:design}
 \centering\small
 \begin{tabularx}{\textwidth}{lXX}
@@ -171,7 +178,7 @@ Gauge replay uses the first four reserved event identities in a frozen USGS acqu
 \subsection{Local compute, freezing and independent audit}
 One pinned Qwen3-8B snapshot\footnote{Model/tokenizer revision \texttt{b968826d9c46dd6066d109eabc6255188de91218}.}~\cite{qwen} runs BF16 in vLLM 0.11 on a local RTX 5000 Ada with 32,760 MiB. The server admits two concurrent requests, 4096 total context tokens, 192 runtime output tokens and 1024 mutation output tokens. Runtime sampling uses temperature 0.7, top-$p$ 0.8 and top-$k$ 20 with thinking disabled. Physics and MAPPO are CPU-only; the model weights are never trained. A local device-UUID compatibility patch is captured with the environment.
 
-Measured wall-clock inference determines response availability. A preceding 12-world timing screen did not demonstrate equivalence of a calibrated shortcut, so that shortcut is not used here. Serialized immutable bundles pin source, configuration, worlds, model/tokenizer, baselines, native dependencies and analysis. Append-only request journals record dispatch before transmission and terminal settlement; incomplete infrastructure attempts halt dependent work rather than trigger automatic replacement. Policy errors remain measured outcomes. An independent reader reconstructs gateway task evidence, charged occupancy, role changes, request ownership, token charges and board-energy counters from retained records. Search auditing separately reconciles request/artifact hashes, descriptor arithmetic and archive transitions. It does not regenerate model outputs.
+Measured wall-clock inference determines response availability. A preceding 12-world timing screen did not demonstrate equivalence of a calibrated shortcut, so that shortcut is not used here. Serialized immutable bundles pin source, configuration, worlds, model/tokenizer, baselines, native dependencies and analysis. Append-only request journals record dispatch before transmission and terminal settlement; incomplete infrastructure attempts halt dependent work rather than trigger automatic replacement. Policy errors remain measured outcomes. An independent reader reconstructs gateway task evidence, charged occupancy, role changes, request ownership, token charges and board-energy counters from retained records. Search auditing reconciles request/artifact hashes, descriptors and archive transitions. A post-closure repair distinguished reference clocks from physical timestamps without changing scores or estimands; no model outputs were regenerated.
 
 Methods execute in a fixed order on the same model server. Shared prefix caching, request scheduling, hardware state and host load may affect response latency, and latency affects executed behavior. Matched generation seeds neither create identical request streams nor isolate policy effects from these timing factors. These measurements describe the realized executions.
 
@@ -182,47 +189,47 @@ Lossless compressed streams and checkpoints remain on local disk with verified s
 The prior bounded centralized ledger explorer covered 16,104 reachable states for one to four credits on two hosts, with zero invariant violations. A faulty timeout-refund rule produced a three-transition counterexample. Temporal reachability matched exhaustive enumeration on 12 tiny graphs and an independent time-expanded oracle on 96 task checks across 24 prescribed-trajectory graphs with 207,061 contacts. These are bounded correctness checks, not controller-performance or distributed-implementation proofs. The amended runtime passed 532 unique CPU tests, followed by 35 affected evaluation/analysis checks including seven new cases. Scripted native lifecycle checks covered 180 ticks across three engines with no model calls; selected-policy results below are distinct evidence.
 
 \CompactSearchResults
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering\resultfigure{figure1_design_search}{5.9cm}
 \Description{Four panels show the executed information flow, all six search trajectories, retained archive or population counts, and the original versus compact declared resource scope. Invalid attempts remain counted; dashed lines identify the second registered cohort.}
-\caption{Executed system and compact search. Training quality is ordinary completion, not recovery. Retained counts use a four-cell archive or four-member scalar population. The training budget chart shows selected checkpoint budgets; all 1,180,800 actually spent MAPPO transitions remain charged.}\label{fig:search}
+\caption{Executed system and compact search. Solid/dashed lines denote the first/second cohort. Retained counts use a four-cell archive or four-member scalar population. The training budget chart shows selected checkpoint budgets; all 1,180,800 actually spent MAPPO transitions remain charged.}\label{fig:search}
 \end{figure}
 
 \subsection{Core comparison}
 \CompactCoreResults
-\begin{table}[t]
+\begin{table}[!htbp]
 \caption{All core outcomes aggregated by (\ref{eq:estimand}). $n_p/n_e$: policies/episodes; $C$: mean completion; $\Delta$: GPR-ME minus comparator; req.: mean model calls/episode; GPU: mean allocation seconds/episode. Values are descriptive.}\label{tab:core}
 \centering\small\CompactCoreTable
 \end{table}
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering\resultfigure{figure2_comparison}{5.1cm}
 \Description{Core completion means and all eight world points, a heat map of paired GPR-ME-minus-comparator differences, and every policy-cohort mean. No error bars denote uncertainty.}
-\caption{Eight core worlds, all realized policies. World points average the two searched or MAPPO cohorts; fixed LLM and classical are singletons. H/P/F/M identify the four regimes. Observed dispersion is not a confidence interval.}\label{fig:core}
+\caption{Eight core worlds, all realized policies. World points average the two searched or MAPPO cohorts; fixed LLM and classical are singletons. H/P/F/M identify the four regimes. Panel (b) is GPR-ME minus comparator. Dispersion is not a confidence interval.}\label{fig:core}
 \end{figure}
 
 \subsection{Mechanism removals}
 \CompactMechanismResults
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering\resultfigure{figure3_mechanisms}{5.9cm}
 \Description{Every paired mechanism-world result, changes from the same-world base, counts of worlds with recorded removals, and actual model requests versus GPU allocation. Memory removal counts views, including empty views.}
-\caption{Engine-enforced removals without retraining, on the first GPR-ME cohort and four fixed worlds. Exercise coverage distinguishes unused removals from observed behavioral effects. Private evidence remains authentic and auditable.}\label{fig:mechanism}
+\caption{Engine-enforced removals without retraining, on the first GPR-ME cohort and four fixed worlds. Exercise coverage distinguishes unused removals from observed behavioral effects. Memory counts include empty retrieval views; private evidence remains auditable.}\label{fig:mechanism}
 \end{figure}
 
 \subsection{Scaling, native engines, gauge replay and costs}
 \CompactTransferResults
+
 \CompactCostResults
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering\resultfigure{figure4_scope_transfer_cost}{6.1cm}
 \Description{Per-body-resource scaling, native-engine paired method differences, three available gauge events with Cumberland explicitly unavailable, and GPU allocation by compact-study stage. Historical development costs are reported separately in the text.}
-\caption{Bounded transfer and compute scope. Scaling is 16/24 bodies with per-body resources; native sensitivity lacks reference-engine equivalence. Gauge replay uses synthetic geometry and causal temporal forcing, with 3/4 event coverage. Allocation hours are not kernel-active hours.}\label{fig:transfer}
+\caption{Bounded transfer and compute scope. Colors in (a) and (c) denote the same methods; (b) pairs each world and shows GPR-ME minus ordinary QD. Scaling uses 16/24 bodies with per-body resources; native sensitivity lacks reference-engine equivalence. Gauge replay uses synthetic geometry and causal temporal forcing, with 3/4 event coverage. Allocation hours are not kernel-active hours.}\label{fig:transfer}
 \end{figure}
 
-\FloatBarrier
 \section{Limitations and Conclusions}
 \CompactConclusion
-Two search cohorts, six attempts, a fixed four-cell grid and one generation realization per world provide a small exploratory comparison. They cannot establish population superiority, stable archive illumination, calibrated rare-event recovery or the original confirmatory margins. Fixed scalar weight and untuned fixed LLM weaken baseline coverage; MAPPO's 360,000-transition checkpoints do not establish adequate training. Classical tuning uses more candidate configurations and a larger training panel, and the comparison does not equalize all development compute. An apparent advantage over any one baseline must be read within these limits.
+Two cohorts, six attempts, four cells and one generation realization per world cannot establish population superiority, stable illumination, rare-event reliability or the original margins. Fixed scalar weight, untuned fixed LLM and lightly trained MAPPO limit baseline coverage. Classical tuning uses more candidate configurations and training worlds; development compute is not equalized. Nevertheless, classical and MAPPO clearly scored higher in this realized matrix.
 
-Private contexts share a centralized model server, physical-resource executors and ledger. This is not onboard 8B inference or an independently deployed swarm. Native engine sensitivity does not certify force accuracy, collision safety or reference equivalence. Replay assumes observation-time availability, uses a single temporal signal and lacks one preselected event. The safety claims are conditional resource/provenance invariants, not operational flood-response guidance. All failures and unused training are retained. The contribution is a reproducible, resource-bounded test of executed generative coordination and its limits, with explicit paths from raw evidence to every reported result.
+Private contexts share a centralized server, executors and ledger; this is not onboard 8B inference or an independently deployed swarm. Native sensitivity does not certify force accuracy, collision safety or reference equivalence. Gauge replay assumes observation-time availability, uses one temporal signal and lacks one event. Safety claims concern conditional software-resource and evidence invariants, not flood-response readiness. All failures and unused training remain retained. The contribution is a reproducible test of executed generative coordination and its observed limitations.
 
 \begin{thebibliography}{13}
 \bibitem{mapelites} Mouret, J.-B., Clune, J.: Illuminating search spaces by mapping elites. arXiv:1504.04909 (2015).

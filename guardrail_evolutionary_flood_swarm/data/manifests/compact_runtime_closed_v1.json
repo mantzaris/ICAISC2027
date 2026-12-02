@@ -1,0 +1,24 @@
+{
+  "schema": "gprme.compact_runtime_closed.v1",
+  "observed_utc": "2026-12-02T09:57:12.239450+00:00",
+  "status": "owned_experiment_and_model_processes_absent_in_host_namespace",
+  "owned_pids_absent": {
+    "877759": true,
+    "878054": true,
+    "1790493": true,
+    "1734970": true,
+    "1792840": true
+  },
+  "server_process_matches": false,
+  "server_stop_requested_utc": "2026-12-02T09:29:33.852352+00:00",
+  "gpu_compute_query_output": "",
+  "gpu_query_exit_code": 0,
+  "remaining_training_required": false,
+  "actions": "Read-only final verification; the earlier identity-checked launcher already stopped the owned API. No unrelated process changed.",
+  "host_server_status": {
+    "path": "work/compact_finalization_v1/server_status.json",
+    "sha256": "deadc6eef92757d2561f3e70eb8a0339ed7a619de08122ffa453116b4498bd44"
+  },
+  "free_disk_bytes": 104897695744,
+  "minimum_reserve_bytes": 21474836480
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "gprme.compact_study_completion.v1",
+  "completed_utc": "2026-12-02T10:05:08.910444+00:00",
+  "status": "authorized_reduced_exploratory_study_complete_audited_reviewed_and_backed_up",
+  "compact_study_complete": true,
+  "original_confirmatory_study_complete": false,
+  "original_confirmatory_margins_tested": false,
+  "scope": "User-authorized smaller study; all predeclared compact outcomes are accounted for, with no unavailable-data substitution or further training.",
+  "counts": {
+    "paired_search_cohorts": 2,
+    "search_methods": 3,
+    "search_attempts": 36,
+    "evaluated_candidate_panels": 27,
+    "distinct_evaluated_genomes": 22,
+    "validation_episodes": 32,
+    "evaluation_rows": 148,
+    "executed_evaluation_episodes": 145,
+    "prospectively_unavailable_rows": 3,
+    "core_episodes": 80,
+    "mechanism_episodes": 16,
+    "scaling_episodes": 24,
+    "native_episodes": 16,
+    "gauge_episodes": 9,
+    "final_pdf_pages": 12,
+    "multipanel_figures": 4,
+    "native_tables": 2,
+    "equations": 6,
+    "algorithms": 2,
+    "conditional_propositions": 2
+  },
+  "main_findings": {
+    "core_mean_completion": {
+      "GPR_ME": 0.20535714285714285,
+      "ORDINARY_QD": 0.203125,
+      "SCALAR": 0.21651785714285715,
+      "FIXED_LLM": 0.23214285714285715,
+      "CLASSICAL": 0.75,
+      "MAPPO_360k": 0.5602678571428571
+    },
+    "interpretation": "No demonstrated recovery-guided illumination or generative advantage. Both QD archives occupy one cell per cohort; classical and MAPPO score substantially higher in this realized matrix.",
+    "replication_and_role_change_interventions_exercised": false,
+    "inference": "Descriptive realized policies/worlds only; no population superiority, confidence intervals or adequate-training claim."
+  },
+  "resources": {
+    "compact_model_requests": 25091,
+    "compact_gpu_allocation_seconds": 49535.44446371122,
+    "gpu_energy_joules_all_windows": 8624465.657999994,
+    "primary_inventory_bytes": 1444166383,
+    "primary_inventory_files": 6861,
+    "primary_inventory_scope": "Sealed compact search/evaluation bundles, first frozen figures and referenced native raw artifacts; excludes this later census, paper, backups, environments, models, caches and prior study evidence.",
+    "excluded_costs": "GPU setup/loaded-server idle outside measurement windows; CPU/host energy; all original development and training costs are reported separately. Board readings can include other work on the same physical GPU."
+  },
+  "training": "Reused two 200-episode/360000-transition checkpoints. All 1180800 historical transitions and unused checkpoints remain retained and separately charged. No new MAPPO training.",
+  "post_closure_repair": "Version2 of the independent auditor distinguishes non-generative reference-clock responses from LLM physical timestamps. Strict generative causality, scoring, selection and all experiment bytes unchanged. Original error/source/log retained.",
+  "review": "All twelve final page renders and four final publication figures visually inspected. Portable source rebuild has identical extracted text and twelve page images. Numerical publication tables equal the frozen renderer.",
+  "raw_evidence": "All compact raw evidence is retained locally and covered by the all-experiment backup; final source, paper, review, intermediate compact builds, audit repair and stopped server log have a separate final verified backup. Same filesystem only, originals retained.",
+  "final_artifact_references": [
+    {
+      "path": "manuscript/compact/compact_study.pdf",
+      "sha256": "9ff89e75e136d0d2a31ec09da4824302a457db83b5414c23f2a01f1c6bc4cc35"
+    },
+    {
+      "path": "manuscript/compact/visual_review.json",
+      "sha256": "cb974460fe58fe0ec6fb85e3738829266da1b9eac85760b96bdd58d627f274ce"
+    },
+    {
+      "path": "manuscript/compact/verify_reviewed_build.py",
+      "sha256": "ff8122e4e8831fee107c19b238035d1260b4eb3006e15e91b169015c3e706424"
+    },
+    {
+      "path": "data/manifests/compact_study_results_v1.json",
+      "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+    },
+    {
+      "path": "data/manifests/compact_resource_census_v1.json",
+      "sha256": "55038f2135affcd722d4f75de03a17c0b394c78d8d9c27078e4b78f54794b1b7"
+    },
+    {
+      "path": "data/manifests/compact_runtime_closed_v1.json",
+      "sha256": "71424c34c68957c1aba2cf807253b4fb21cd9e6c860ddb64520b8d50beb000f2"
+    },
+    {
+      "path": "data/manifests/compact_portable_rebuild_v1.json",
+      "sha256": "7bc2f54f0d5a8b3bbab025a76995f219821d53b461493410e8927c5b6f1ec9aa"
+    },
+    {
+      "path": "data/manifests/compact_analysis_clock_repair_v2.json",
+      "sha256": "4eae830c3d4ce775218fb4acd3f6e052ffa4dbb7b8f818cf9fb546e370ab4c20"
+    },
+    {
+      "path": "data/manifests/compact_selected_inputs_v1/preservation.json",
+      "sha256": "867a0551ae53d722cea7063cbfcdf5522643f92f6f3ecd3a630be622b7d9838e"
+    },
+    {
+      "path": "configs/compact_study_v1.json",
+      "sha256": "64027e7e55a66ecfbf86b0b2b3ae91717b82760540fed6f784bc295b03f5b946"
+    },
+    {
+      "path": "configs/compact_final_backup_v1.json",
+      "sha256": "e83b8569bac5f5e0d4e5634a3f5cc7c1d3bfe21e2f1d23c3877da9f10116e2e5"
+    },
+    {
+      "path": "data/manifests/closed_evidence_backup_20261202T100347065574Z.json",
+      "sha256": "bc323fab8de66062634bba94dad9568833d52c9e20f0c11ac81b52d2058569d5"
+    },
+    {
+      "path": "data/manifests/closed_evidence_backup_20261202T093525906942Z.json",
+      "sha256": "4caf03fdcc580cb99aebfe9df721c3a26e31ead32d3934987d2b68e8342af518"
+    }
+  ],
+  "final_backup": {
+    "archive": "work/verified_backups/closed-evidence-20261202T100347065574Z.tar.gz",
+    "archive_bytes": 30845501,
+    "archive_sha256": "d96dd9cdb0bcb6ba14d6951269deaafeda40c3b13f9e1f49a67f596f20077991",
+    "created_utc": "20261202T100347065574Z",
+    "detailed_manifest": "work/verified_backups/closed-evidence-20261202T100347065574Z.json",
+    "detailed_manifest_sha256": "1ddc70e395adebb511fedf63c4ec0a4cc14e23a4823a5c6faacd481e20460e59",
+    "file_count": 1118,
+    "schema": 1,
+    "scope": "Second copy on the same filesystem; not off-device disaster recovery. Selected closed inputs only; active training and server logs explicitly excluded.",
+    "selection_sha256": "e83b8569bac5f5e0d4e5634a3f5cc7c1d3bfe21e2f1d23c3877da9f10116e2e5",
+    "source_bytes": 50581330,
+    "status": "every_member_verified_and_sources_stable"
+  },
+  "no_active_model_or_experiment_processes": true,
+  "no_push": true,
+  "no_submission": true,
+  "branch": "main",
+  "commit_before_final_delivery": "b4208e3547ac756f4edbd787967c7ab0959406a0",
+  "free_disk_bytes_after_final_backup": 104860553216,
+  "minimum_reserve_bytes": 21474836480,
+  "remaining_scientific_work_for_compact_scope": [],
+  "optional_user_actions": [
+    "Review authorship and institutional information before any future submission.",
+    "Manually push or submit if desired; neither action was performed."
+  ]
+}

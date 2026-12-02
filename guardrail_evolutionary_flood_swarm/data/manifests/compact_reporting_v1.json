@@ -1,0 +1,35 @@
+{
+  "schema": "gprme.compact_reporting.v1",
+  "status": "audited_results_paper_rendered_backed_up_pending_visual_review",
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "resource_census": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run2/resource_census.json",
+    "sha256": "9bbf41cd11db2ecfcb64d3a3ebf33870c3438cbbde81db0d5ffc7bc23fbff6bc"
+  },
+  "figures": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/compact_publication_v1/figure_manifest.json",
+    "sha256": "cf475110584a29b28a20fc26105775b9d1e11af91ab319b835b3adf9a963f4f9"
+  },
+  "paper_build": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run2/build/build.json",
+    "sha256": "3ec51c092de6a9239543c91d35ca990bbdb2af9126ef4964678c147a10c8cbc4"
+  },
+  "pdf": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run2/build/compact_study.pdf",
+    "sha256": "59dc5d9ac313004528d68d31b02ecec10b4cb04070e272b6bb609c58c05fb8a3"
+  },
+  "backup": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/closed_evidence_backup_20261202T093525906942Z.json",
+    "sha256": "4caf03fdcc580cb99aebfe9df721c3a26e31ead32d3934987d2b68e8342af518"
+  },
+  "visual_review_complete": false,
+  "manuscript_complete": false,
+  "original_confirmatory_study_complete": false,
+  "no_submission": true,
+  "no_push": true,
+  "actual_model_calls_by_reporting": 0,
+  "completed_time_ns": 1796204200003928573
+}

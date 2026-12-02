@@ -1,0 +1,26 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "minimum_free_bytes": 21474836480,
+  "scope": "Final closed compact paper, source, all intermediate compact figures/builds, reference-clock repair, source package/rebuild, selected-input preservation, and stopped server log. Earlier verified backup retains all raw experiment/checkpoint evidence. Same-filesystem only; no deletion.",
+  "closed_inputs": [
+    "README.md",
+    "NEXT_SESSION.md",
+    "progress.md",
+    ".gitignore",
+    "src",
+    "scripts",
+    "analysis",
+    "tests",
+    "configs",
+    "data/manifests",
+    "manuscript",
+    "figures",
+    "work/compact_analysis_repair_v2",
+    "work/compact_paper",
+    "work/compact_reporting_v1/run2",
+    "work/compact_finalization_v1",
+    "work/compact_delivery_v1",
+    "work/active_continuation_checkpoint.json",
+    "work/local_gpu_setup/server-20261201T100823800879Z.log"
+  ]
+}

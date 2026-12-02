@@ -1,3 +1,11 @@
+# Current completed paper and preserved development draft
+
+The completed, reviewed **12-page reduced-study manuscript** is [compact/compact_study.pdf](compact/compact_study.pdf). See [compact/README.md](compact/README.md) for hashes, completed results, costs and rebuild commands. The new paper reports negative and limited findings honestly; the original confirmatory study remains unfulfilled. No additional training is needed. Nothing has been submitted.
+
+Everything below describes the **historical development draft** `draft.pdf` and its earlier evidence. That PDF and its review lineage are intentionally preserved; its statements about running training or missing compact results are no longer current.
+
+---
+
 # Manuscript draft
 
 **December 1, 2026:** `draft.pdf` is a 15-page LNCS development research draft with four figures, two native tables, five equations, two algorithms and two conditional propositions. It is incomplete and has not been submitted. Fifteen pages exceeds ICAISC's preferred approximately twelve pages; no official hard maximum was established. Final authors, anonymity, length editing and the submission package remain pending.

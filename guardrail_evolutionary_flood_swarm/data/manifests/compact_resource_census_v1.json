@@ -1,0 +1,33 @@
+{
+  "schema": "gprme.compact_resource_census.v1",
+  "status": "closed_energy_and_storage_census_verified",
+  "auditor_sha256": "7d8152fd891f507ca05b8d91b6df5d17e6e3040a7005a7938c4d91da8f5a881a",
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "analysis_completion": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/analysis_complete.json",
+    "sha256": "6b8a3b7f0689fd09ba8a7363ab824bf55f6ddfd64470d89595981d8f99988bb0"
+  },
+  "actual_new_model_calls": 0,
+  "compact_model_requests": 25091,
+  "compact_gpu_allocation_seconds": 49535.44446371122,
+  "gpu_windows": 394,
+  "energy_windows_available": 394,
+  "energy_windows_unavailable": 0,
+  "gpu_energy_joules_known_windows": 8624465.657999994,
+  "gpu_energy_joules_all_windows": 8624465.657999994,
+  "energy_methods": [
+    "nvml_counter_delta"
+  ],
+  "sampled_peak_vram_bytes": 25254035456,
+  "primary_inventory_bytes": 1444166383,
+  "primary_inventory_files": 6861,
+  "primary_inventory_scope": "Sealed compact search/evaluation bundles, first frozen figures and referenced native raw artifacts; excludes this later census, paper, backups, environments, models, caches and prior study evidence.",
+  "excluded_costs": "GPU setup/loaded-server idle outside measurement windows; CPU/host energy; all original development and training costs are reported separately. Board readings can include other work on the same physical GPU.",
+  "detailed_census": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run2/resource_census.json",
+    "sha256": "9bbf41cd11db2ecfcb64d3a3ebf33870c3438cbbde81db0d5ffc7bc23fbff6bc"
+  }
+}

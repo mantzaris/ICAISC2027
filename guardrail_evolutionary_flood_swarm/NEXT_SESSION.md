@@ -1,3 +1,23 @@
+# Completed reduced exploratory study — 2026-12-02T10:03:25.950985+00:00
+
+**No active experiment or training queue remains.** The smaller user-authorized study and final12-page paper are complete. Start with `data/manifests/compact_study_complete_v1.json`, `manuscript/compact/README.md` and the latest `progress.md` entry. All earlier running-job notices below are historical; do not restart those PIDs/queues.
+
+- All36search attempts,32validation episodes and148evaluation rows are closed and independently audited:145actual episodes and3prospectively unavailable Cumberland rows.
+- Final paper: `manuscript/compact/compact_study.pdf`, SHA`9ff89e75e136d0d2a31ec09da4824302a457db83b5414c23f2a01f1c6bc4cc35`; four multipanel figures/two tables/six equations/two algorithms/two propositions. Exact source/data/figure/render bindings and manual page review: `manuscript/compact/visual_review.json`.
+- Compact cost:25,091calls,13.759846GPU allocation hours,8.624466MJ observed board energy,1.345GiB primary evidence excluding weights/environment/earlier work/later paper/backups. No additional MAPPO training. Preserve all prior costs and unused training evidence.
+- Core GPR-ME0.205 versus ordinaryQD0.203, classical0.750 and MAPPO0.560. One-cell archives and unexercised replication/role-change removals prevent positive illumination/mechanism claims. Original confirmatory study remains incomplete and is not represented as completed.
+- Local server stopped; exact host-process closure is recorded. Raw data, source captures, intermediate paper/figure attempts and verified same-filesystem backup copies remain. No push/submission.
+
+Verify the delivered source/PDF/figures/tables from this directory, with no model or training:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python manuscript/compact/verify_reviewed_build.py --include-local-evidence
+```
+
+Omit `--include-local-evidence` in the lightweight source package. See the compact README for paper regeneration into a new directory. Existing raw-audit and frozen outcome bundles are immutable; version2 of the analyzer only repairs the non-generative reference-clock timestamp reader. Reanalysis requires local raw evidence, not new experiment execution. The user's next optional action is reviewing authorship and the paper, then manually pushing/submitting if desired. Nothing else is required to complete this reduced study.
+
+---
+
 # Selection complete; held-out evaluation active — 2026-12-02T04:53:48.477226+00:00
 
 All32validation rows closed. All10policies (six searched, fixed LLM, classical and two fixed MAPPO checkpoints) were sealed before held-out evaluation. Exact selected-policy parameters, validation/evaluation matrices and freeze records now have byte-identical versioned copies under `data/manifests/compact_selected_inputs_v1/`; the world registry canonical hash also reconciles. These copies include no checkpoints or raw logs. No parameter, scope or selection change was made after selection. At the latest operational observation40of148evaluation rows were closed; complete analysis and final paper review remain pending. Existing evaluation PID1734970 and reporting PID1792840 continue; do not relaunch them.

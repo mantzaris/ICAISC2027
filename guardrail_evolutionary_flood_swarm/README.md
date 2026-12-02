@@ -1,21 +1,19 @@
-# Generative Partition-Recoverability MAP-Elites for flood monitoring
+# Recovery-guided generative protocols for flood monitoring
 
-**Research incomplete; protocol not frozen.** The current prototype passes 170 tests and has run a pinned local Qwen3-8B BF16 pilot: 1,000 mixed requests plus seven real 8/16/24-body episodes. All seven generative episodes completed zero tasks; an independently audited, untuned conventional feasibility check completed 14/16, 14/16 and 15/16 on the same development worlds. These are development observations, not registered comparative results.
+**The user-authorized reduced exploratory study is complete.** The reviewed [12-page paper](manuscript/compact/compact_study.pdf) contains four multipanel figures, two tables, six equations, two algorithms and two conditional propositions. [Audited aggregate results](data/manifests/compact_study_results_v1.json), [selected policies and frozen matrices](data/manifests/compact_selected_inputs_v1/), and the [visual review receipt](manuscript/compact/visual_review.json) accompany it. The earlier full confirmatory protocol remains unfulfilled; this smaller study does not test its margins.
 
-Start with [progress](progress.md) for exact costs, failures, artifacts, job IDs and resume commands, then [NEXT_SESSION](NEXT_SESSION.md) and the [GPR-ME integration handoff](docs/gprme_integration_handoff.md). The [implementation audit](docs/implementation_audit.md) separates completed work from remaining scientific gates.
+Across eight held-out core worlds, mean weighted completion was GPR-ME 0.205, ordinary QD 0.203, scalar evolution 0.217, fixed LLM 0.232, classical 0.750 and MAPPO 0.560. Both QD methods occupied one archive cell in both cohorts. These findings do not demonstrate useful recovery-guided illumination or a generative advantage. Replication and role-change removals were unexercised; their observed paired differences do not identify those mechanisms. Three of four gauge events had usable data; Cumberland remains explicitly missing.
 
-Implemented components include executable typed genomes, private state, asynchronous plans, trusted observation identities, bounded software credits, shared obstacle routing/braking, durable evidence streams, local serving provenance and telemetry. Full-state recovery forks/search integration, tuned baselines/MAPPO, external replay, independent physics validation and confirmatory experiments remain unfinished.
+The reduced design used **36 search attempts instead of 960**, 32 validation episodes and 148 evaluation rows (145 executed episodes and three prospectively unavailable rows). It reused two existing 360,000-transition MAPPO checkpoints with **no further training**. All prior training, failed attempts, original descriptor collapse and unused checkpoints remain retained and charged. The smaller study conditions on its realized policies and worlds and has no population superiority, confidence-interval or power claim.
 
-The [local execution plan](local_gpu_execution_plan.md) uses only the connected RTX 5000 Ada 32 GB, selected by UUID. The measured configuration is BF16, two concurrent requests, 4,096 total context and CPU physics; no Quadro/cloud inference was used. The server is stopped. The full study's 650,000-request envelope has no measured complete RTX forecast.
+The compact search, selection and evaluation consumed 25,091 actual model calls, 13.760 GPU allocation hours, and 8.624 MJ of metered GPU-board energy. Its primary evidence inventory is **1.345 GiB**; weights, environment/cache, earlier research, later manuscript files and backup copies are additional and explicitly excluded from that figure. The pinned local RTX 5000 Ada server is stopped; no cloud inference or additional training is needed to use the results. Model weights and raw evidence stay local and ignored. Verified backup receipts describe same-filesystem copies, not off-device protection.
 
-The reviewed 14-page manuscript and four development figure bundles are under `manuscript/` and `figures/`. They retain failed outcomes and missing confirmatory claims. Read the current build/visual audit before using the PDF; it is not submission-ready. All raw attempts are ignored, checksum-audited and retained with a verified same-filesystem second copy; weights, caches and environments stay out of Git.
-
-From the repository root:
+Verify the reviewed artifacts from this project directory:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=guardrail_evolutionary_flood_swarm/src \
-guardrail_evolutionary_flood_swarm/.venv/bin/python -m unittest discover \
-  -s guardrail_evolutionary_flood_swarm/tests -q
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python manuscript/compact/verify_reviewed_build.py --include-local-evidence
 ```
 
-Work on `main`, preserve unrelated projects, stage explicit files, and do not push or submit. Historical 74-test/12-episode reference evidence remains unchanged and is re-audited using its exact recorded source.
+For manuscript regeneration and scope boundaries, read [the compact manuscript README](manuscript/compact/README.md), [NEXT_SESSION](NEXT_SESSION.md) and [progress](progress.md). The latest entry supersedes historical running-job notices. [Final completion](data/manifests/compact_study_complete_v1.json) binds the review, costs, process closure and verified backup. Original runtime source captures and failures remain immutable; the disclosed post-closure analyzer repair only distinguishes physical LLM timestamps from reference-clock baseline responses.
+
+Work stays on `main`, with explicit project-only commits. Nothing has been pushed or submitted. The original development manuscript remains unchanged under `manuscript/`; the completed smaller study is under `manuscript/compact/`.

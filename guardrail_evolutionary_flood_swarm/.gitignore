@@ -25,3 +25,9 @@ dist/
 
 # Raw declared synthetic draws/results remain local, at their original path.
 /analysis/bootstrap_calibration_v1_results/
+
+# Retained intermediate compact render exports; final publication v3 is tracked.
+/figures/compact_study_v1/
+/figures/compact_publication_v1/
+/figures/compact_publication_v2/
+/analysis/render_compact_publication_v2.py

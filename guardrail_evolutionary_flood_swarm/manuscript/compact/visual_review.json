@@ -1,0 +1,153 @@
+{
+  "schema": "gprme.compact_visual_review.v1",
+  "status": "all_final_pages_and_four_publication_figures_visually_reviewed",
+  "reviewed_utc": "2026-12-02T09:57:12.239450+00:00",
+  "reviewer": "Codex root agent through view_image; manual visual inspection, not an automatic image-quality test",
+  "pdf": {
+    "path": "manuscript/compact/compact_study.pdf",
+    "sha256": "9ff89e75e136d0d2a31ec09da4824302a457db83b5414c23f2a01f1c6bc4cc35"
+  },
+  "pages": 12,
+  "render_dpi": 110,
+  "render_directory": "work/compact_paper/final-v4/render",
+  "render_sha256": {
+    "page-01.png": "49d56f485e4ceb22b7211b08eba799add3784c3976e09811fd40801c741a29a6",
+    "page-02.png": "68e2070283f207d8a9cec17b101034b9865eb27d2d30b7140bc14f3c9ca42bb6",
+    "page-03.png": "9e852fcf1151369ca386ab02aee40de9f9c6da18247abd386ed6cc8f1fdf2eea",
+    "page-04.png": "a967483bf1c0b186ece1bcc36ab25ab22556d329478ee0f29b2b3f0f0ee2ad56",
+    "page-05.png": "dcd6aae78be12d0e7fa875e4a28243ea9ee572ca32bb5fccb3e512216fed6bc2",
+    "page-06.png": "675f9a4f8ebba7451c929997c9cd5c0f98221955907d4d19d71c6e43b47ff8ef",
+    "page-07.png": "02e0c0fd931b7411b0958a17f995b49664a2f8d1f164cfbdf9445d73d12047d5",
+    "page-08.png": "b4468a21d1a05afb9143218ca486492bd16e46d0f5b0c052ab72e206327eb3f9",
+    "page-09.png": "2da1f7bf17b032e5f6c31a80d930b8a68ca4ee5aef96855b58c50f485a65deed",
+    "page-10.png": "8abd0dcee79680907e26d495d848f18a47fa54bbf5cab1b4adf4b33f2dbca834",
+    "page-11.png": "12fefc33e1add8db3aabdd0916130b2ddab0bddbd03c922e5f912276e399833a",
+    "page-12.png": "2b7db50e03ec614c20df5d06cda8d9d942b8c7c63ac008cce3e6ecef59b105bb"
+  },
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "review_lineage": {
+    "pages_1_to_6": "Visually reviewed in final-v3; each final-v4 PNG is SHA-256 identical.",
+    "pages_7_to_12": "Final-v4 PNGs individually visually reviewed.",
+    "figures": "All four v3 publication PNGs inspected; final page review also checks placement and captions.",
+    "prior_attempts": "Original frozen figures, publication v1/v2, and all prior paper builds retained locally; label overlap and excessive float spacing were corrected only in presentation."
+  },
+  "checks": [
+    "No visible clipping or overlapping text in final figures or pages.",
+    "Four multipanel figures, two native tables, six numbered equations, two algorithms, two conditional propositions and twelve bibliography entries.",
+    "Core table numerical fields agree exactly with the original frozen renderer; only display abbreviations differ.",
+    "No incomplete-preview wording, unresolved citations or overfull boxes in final PDF.",
+    "Negative outcomes, collapsed archives, unexercised removals, three unavailable rows, clock-only audit repair and costs are disclosed."
+  ],
+  "table_values_match_original_frozen_analysis": true,
+  "canonical_results_sha256": "4c938883e1db4fcd64548bba1875def39a70ef91e086235bab933304cd609e58",
+  "bound_inputs": [
+    {
+      "path": "manuscript/compact/main.tex",
+      "sha256": "a581231078a53ca3cf88a86c178cf0c41e082dd23a0739882ad3aa3df4da482d"
+    },
+    {
+      "path": "manuscript/compact/write_results.py",
+      "sha256": "5fd28bdb760899af483fc46aaf3a3c697b3dd3791a6c3db0cac383eb53f8f717"
+    },
+    {
+      "path": "manuscript/compact/build.py",
+      "sha256": "27c48ad808c41a7848c504be0539964d9b1c4f82e7174ff2f077595cca965efa"
+    },
+    {
+      "path": "manuscript/template/llncs.cls",
+      "sha256": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2"
+    },
+    {
+      "path": "manuscript/compact/results.tex",
+      "sha256": "bd82757f42498a875b518d5dc73422a0c683fcf4b776e8b15fce61a4675e2394"
+    },
+    {
+      "path": "manuscript/compact/result_provenance.json",
+      "sha256": "3955543f53a007b9011e27feeb430d7da3d071f8d73a78644158c01537cae4bd"
+    },
+    {
+      "path": "manuscript/compact/build_receipt.json",
+      "sha256": "e97f2250551e4f5eca3fbf9b942661a0d6725220c9415340a9225fa2361df901"
+    },
+    {
+      "path": "analysis/render_compact_publication_v3.py",
+      "sha256": "93176a0e2b79ed7f6b78b5dbf2e18880d0e7f0687ea476bb7441da148eacb4aa"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure_manifest.json",
+      "sha256": "525d491dfb1296e08fae3cd1dc990ca9ea8c6e16f1cefc8eace68a5c509b5c18"
+    },
+    {
+      "path": "figures/compact_publication_v3/tables.json",
+      "sha256": "3685a8c9e48ba1f26c75c21fe62541eec5471420662068f7c9d631899f736a7a"
+    },
+    {
+      "path": "data/manifests/compact_study_results_v1.json",
+      "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+    },
+    {
+      "path": "data/manifests/compact_resource_census_v1.json",
+      "sha256": "55038f2135affcd722d4f75de03a17c0b394c78d8d9c27078e4b78f54794b1b7"
+    },
+    {
+      "path": "data/manifests/compact_analysis_clock_repair_v2.json",
+      "sha256": "4eae830c3d4ce775218fb4acd3f6e052ffa4dbb7b8f818cf9fb546e370ab4c20"
+    },
+    {
+      "path": "configs/compact_study_v1.json",
+      "sha256": "64027e7e55a66ecfbf86b0b2b3ae91717b82760540fed6f784bc295b03f5b946"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure1_design_search.pdf",
+      "sha256": "aa631ef8a33c3497c2cf12255eb5b6df4bcff779a7e8b5ee2c3f35f991a8eb85"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure1_design_search.png",
+      "sha256": "3b71d81472d4ba34cf0a3577bdcf0f1f82c978416f4052052b932e9ee421a821"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure2_comparison.pdf",
+      "sha256": "4c0576fe3e6965f7ab24d5d995b0d7be252321e42ad11935e9f629503ebe5fe9"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure2_comparison.png",
+      "sha256": "07790bb59ea2bdaad86157bf08947665e4a19f9b9009774e9624d53321313e4a"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure3_mechanisms.pdf",
+      "sha256": "89a0a0482616bb77769a6e2d439fb8cdcef1c7cbe214e562da657fd391e4f3a9"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure3_mechanisms.png",
+      "sha256": "9248a3383f61f04b4cb198d36b4555642fbc476ceda5de6173e16ccf283e710c"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure4_scope_transfer_cost.pdf",
+      "sha256": "e329792287bcb04257067f45f6990c35d837db5c0ae9a4248da983895d752e33"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure4_scope_transfer_cost.png",
+      "sha256": "ba442be26a92154beb78bee82deeab904e116ecfac2fbdc472bc814985cb2d7c"
+    }
+  ],
+  "latex_warnings": [
+    "Package amsmath Warning: Unable to redefine math accent \\vec."
+  ],
+  "non_rendering_documentation_note": "README files were updated after the final build. The exact original four-file build source snapshot is retained at work/compact_paper/final-v4/source_at_build/. Rendering code, main.tex, generated result text and figures are unchanged.",
+  "scientific_scope": "Completed reduced exploratory study only; original confirmatory study is not complete.",
+  "submission_performed": false,
+  "model_calls_for_finalization": 0
+}

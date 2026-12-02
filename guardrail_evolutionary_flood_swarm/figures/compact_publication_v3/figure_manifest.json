@@ -1,0 +1,132 @@
+{
+  "figures": [
+    {
+      "name": "figure1_design_search",
+      "caption": "System, six prospective search trajectories, retained capacity and declared scope reduction. Dashed search lines denote the second registered cohort. All invalid attempts count. The smaller MAPPO budget is not an adequacy claim; excess prior training remains charged.",
+      "pdf_sha256": "aa631ef8a33c3497c2cf12255eb5b6df4bcff779a7e8b5ee2c3f35f991a8eb85",
+      "png_sha256": "3b71d81472d4ba34cf0a3577bdcf0f1f82c978416f4052052b932e9ee421a821"
+    },
+    {
+      "name": "figure2_comparison",
+      "caption": "All eight core worlds and all policy cohorts. World points first average the two searched or MAPPO policies; fixed LLM and classical each have one cohort. H/P/F/M denote healthy, partition, host failure and mixed. Differences and cohort spreads are descriptive, not confidence intervals.",
+      "pdf_sha256": "4c0576fe3e6965f7ab24d5d995b0d7be252321e42ad11935e9f629503ebe5fe9",
+      "png_sha256": "07790bb59ea2bdaad86157bf08947665e4a19f9b9009774e9624d53321313e4a"
+    },
+    {
+      "name": "figure3_mechanisms",
+      "caption": "Three enforced removals on the first registered GPR-ME cohort, four fixed worlds, no retraining. An unexercised removal cannot establish that a mechanism is unimportant. Private evidence remains auditable while retrieval is removed. No uncertainty or population-causal claim is implied.",
+      "pdf_sha256": "89a0a0482616bb77769a6e2d439fb8cdcef1c7cbe214e562da657fd391e4f3a9",
+      "png_sha256": "9248a3383f61f04b4cb198d36b4555642fbc476ceda5de6173e16ccf283e710c"
+    },
+    {
+      "name": "figure4_scope_transfer_cost",
+      "caption": "Scaling retains per-body resources. Native results compare two independently executed physics engines on four fixed worlds; no reference-engine equivalence is claimed. Gauge replay uses synthetic geometry, causal previous-only values and three available events from four preselected events. GPU allocation excludes historical development and loaded-server idle outside measured intervals.",
+      "pdf_sha256": "e329792287bcb04257067f45f6990c35d837db5c0ae9a4248da983895d752e33",
+      "png_sha256": "ba442be26a92154beb78bee82deeab904e116ecfac2fbdc472bc814985cb2d7c"
+    }
+  ],
+  "tables": {
+    "design": [
+      [
+        "Search",
+        "2 cohorts \u00d7 3 methods \u00d7 6 attempts",
+        "36 attempts; 4-cell archive"
+      ],
+      [
+        "Selection",
+        "4 worlds \u00d7 up to2finalists per search",
+        "Up to48 ordinary episodes"
+      ],
+      [
+        "Core",
+        "8 worlds \u00d710policy cohorts",
+        "80 episodes"
+      ],
+      [
+        "Mechanism",
+        "4 worlds \u00d74conditions",
+        "16 episodes"
+      ],
+      [
+        "Scaling",
+        "4 worlds \u00d72sizes \u00d73methods",
+        "24 episodes"
+      ],
+      [
+        "Native",
+        "4 worlds \u00d72engines \u00d72methods",
+        "16 episodes"
+      ],
+      [
+        "Transfer",
+        "4 events \u00d73methods",
+        "9 episodes;3 unavailable rows"
+      ]
+    ],
+    "core_results": [
+      {
+        "method": "GPR-ME",
+        "cohorts": 2,
+        "episodes": 16,
+        "mean_completion": 0.20535714285714285,
+        "full_minus_method": 0.0,
+        "mean_requests": 89.875,
+        "mean_gpu_seconds": 180.37894735999726,
+        "violations": 0
+      },
+      {
+        "method": "Ord. QD",
+        "cohorts": 2,
+        "episodes": 16,
+        "mean_completion": 0.203125,
+        "full_minus_method": 0.002232142857142857,
+        "mean_requests": 89.4375,
+        "mean_gpu_seconds": 180.26598027199725,
+        "violations": 0
+      },
+      {
+        "method": "Scalar \u03bb=.5",
+        "cohorts": 2,
+        "episodes": 16,
+        "mean_completion": 0.21651785714285715,
+        "full_minus_method": -0.011160714285714286,
+        "mean_requests": 89.25,
+        "mean_gpu_seconds": 180.43471524593951,
+        "violations": 0
+      },
+      {
+        "method": "Fixed LLM",
+        "cohorts": 1,
+        "episodes": 8,
+        "mean_completion": 0.23214285714285715,
+        "full_minus_method": -0.026785714285714284,
+        "mean_requests": 90.25,
+        "mean_gpu_seconds": 180.7457446493754,
+        "violations": 0
+      },
+      {
+        "method": "Classical",
+        "cohorts": 1,
+        "episodes": 8,
+        "mean_completion": 0.75,
+        "full_minus_method": -0.5446428571428571,
+        "mean_requests": 0.0,
+        "mean_gpu_seconds": 0.0,
+        "violations": 0
+      },
+      {
+        "method": "MAPPO 360k",
+        "cohorts": 2,
+        "episodes": 16,
+        "mean_completion": 0.5602678571428571,
+        "full_minus_method": -0.3549107142857143,
+        "mean_requests": 0.0,
+        "mean_gpu_seconds": 0.0,
+        "violations": 0
+      }
+    ],
+    "scope": "Descriptive realized-policy results; no confidence intervals or adequacy claim for MAPPO."
+  },
+  "renderer_sha256": "93176a0e2b79ed7f6b78b5dbf2e18880d0e7f0687ea476bb7441da148eacb4aa",
+  "source_result_sha256": "4c938883e1db4fcd64548bba1875def39a70ef91e086235bab933304cd609e58"
+}
