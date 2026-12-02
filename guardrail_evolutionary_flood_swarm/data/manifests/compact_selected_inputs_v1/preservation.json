@@ -1,0 +1,83 @@
+{
+  "schema": "gprme.compact_selected_inputs.v1",
+  "recorded_utc": "2026-12-02T04:53:48.477226+00:00",
+  "status": "exact_sealed_selection_and_matrices_preserved_while_evaluation_runs",
+  "copies": {
+    "selected_policies.json": {
+      "original": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/selected_policies.json",
+        "sha256": "b809e0211f79cc44fd572d39b8113ec1d69e6089cc88d89605d78e1b78124ffa"
+      },
+      "copy": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/selected_policies.json",
+        "sha256": "b809e0211f79cc44fd572d39b8113ec1d69e6089cc88d89605d78e1b78124ffa"
+      }
+    },
+    "validation_matrix.json": {
+      "original": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/validation/matrix.json",
+        "sha256": "c95e1eb2b91a9706d4e733b42c93c450dd794e908497616666870dbf03a709a5"
+      },
+      "copy": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/validation_matrix.json",
+        "sha256": "c95e1eb2b91a9706d4e733b42c93c450dd794e908497616666870dbf03a709a5"
+      }
+    },
+    "validation_freeze.json": {
+      "original": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/validation/freeze.json",
+        "sha256": "45515858d1a8a3c21f8044fb4d781fadd6ce3235d2d5666004396565548f2ef4"
+      },
+      "copy": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/validation_freeze.json",
+        "sha256": "45515858d1a8a3c21f8044fb4d781fadd6ce3235d2d5666004396565548f2ef4"
+      }
+    },
+    "validation_complete.json": {
+      "original": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/validation/complete.json",
+        "sha256": "408df90811a67779f354bbd64464d7ca11ea9e4535b6a9bdbc13a673e7f53e18"
+      },
+      "copy": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/validation_complete.json",
+        "sha256": "408df90811a67779f354bbd64464d7ca11ea9e4535b6a9bdbc13a673e7f53e18"
+      }
+    },
+    "evaluation_matrix.json": {
+      "original": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/matrix.json",
+        "sha256": "4125fabba45f1848fa466552e24ce073bc08640593c96a8d67aaf383be7c774f"
+      },
+      "copy": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/evaluation_matrix.json",
+        "sha256": "4125fabba45f1848fa466552e24ce073bc08640593c96a8d67aaf383be7c774f"
+      }
+    },
+    "evaluation_freeze.json": {
+      "original": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/freeze.json",
+        "sha256": "0cefc55c333dde8802221cb7380908f0de3d9dcc6cb5ad4de3f02c9f54646e98"
+      },
+      "copy": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/evaluation_freeze.json",
+        "sha256": "0cefc55c333dde8802221cb7380908f0de3d9dcc6cb5ad4de3f02c9f54646e98"
+      }
+    }
+  },
+  "world_registry": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_selected_inputs_v1/world_registry.json",
+    "sha256": "af5ca641cbef20bfc3360e09563359e94ce14216335a2d7e32cd50bbb3e1b9c3"
+  },
+  "world_registry_canonical_sha256": "34c7826c404b5bb2cf4e08fe6b65177d63e9f8fa17b26a814ffad45c4d5e2065",
+  "configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/configuration.json",
+    "sha256": "44284f66df70293fdef25e2515531dbbb0762e089d3d1ef0c02e10afbe965e55"
+  },
+  "selected_policy_count": 10,
+  "searched_policy_count": 6,
+  "validation_rows": 32,
+  "evaluation_rows": 148,
+  "evaluation_complete": false,
+  "parameter_changes_after_selection": false,
+  "raw_logs_or_checkpoints_included": false
+}

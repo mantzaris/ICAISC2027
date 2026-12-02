@@ -1,3 +1,9 @@
+# Selection complete; held-out evaluation active — 2026-12-02T04:53:48.477226+00:00
+
+All32validation rows closed. All10policies (six searched, fixed LLM, classical and two fixed MAPPO checkpoints) were sealed before held-out evaluation. Exact selected-policy parameters, validation/evaluation matrices and freeze records now have byte-identical versioned copies under `data/manifests/compact_selected_inputs_v1/`; the world registry canonical hash also reconciles. These copies include no checkpoints or raw logs. No parameter, scope or selection change was made after selection. At the latest operational observation40of148evaluation rows were closed; complete analysis and final paper review remain pending. Existing evaluation PID1734970 and reporting PID1792840 continue; do not relaunch them.
+
+Read `work/active_continuation_checkpoint.json` and `work/compact_study_v1/final-review-notes.txt` first. Host `/proc` requires host-level inspection; a sandbox-only absent PID does not prove termination. The active read-only observer session is25503. No new MAPPO training or search is authorized by this completed compact search/selection scope. Preserve all live jobs and await whole-matrix closure before analysis.
+
 # Compact searches active after inspected prerequisite repair — 2026-12-01T19:03:23.359630+00:00
 
 The first compact search P0-FULL is running (worker1790496). The resumed captured supervisor isPID1790493, tool session85113; wrapper1790492. Its frozen queue SHA remainsedde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442. The queue state's `pid` field preserves the original1684285 start and is historical; use `data/manifests/compact_search_resume_v1.json` for the current exact process/start/argv identity. Resume log `work/compact_study_v1/search-queue-resume-1.log`. No original policy experiment was repeated. The original edge artifact independently agrees with the complete pilot audit: all axes collapsed.
