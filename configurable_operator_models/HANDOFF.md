@@ -19,18 +19,22 @@ contradictory verdicts, server failure and all raw reviews remain retained.
 Development selects exact cards and the configuration/interface showcases;
 all three comparisons and all alternatives remain required in confirmation.
 
-Pending: source/selection freeze, fresh
+Scientific source: `d99c1872daf035d0f9544d4f249e7e7da4368ec5`.
+Fresh confirmation protocol:
+`74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7`.
+The source/selection lock was created before October extraction.
+
+Pending: fresh
 24-world/two-adapter and 12-October-day confirmation, analysis, four new figures,
 capability report/manuscript extension, verified archive and final commit.
 October data and confirmation outcomes have not been accessed.
 
 Extension evidence: `/workspace/operator_models_evidence/extension_v2`.
-Exact next command after committing this implementation milestone (supply its
-full commit hash):
+Exact next command after committing the confirmation lock:
 
 ```bash
 cd /workspace/ICAISC2027/configurable_operator_models
-/workspace/operator_models_runtime/bin/python extension_v2/study.py freeze --source-commit <implementation-commit>
+/workspace/operator_models_runtime/bin/python extension_v2/study.py confirmation
 ```
 
 ## Preserved first study
