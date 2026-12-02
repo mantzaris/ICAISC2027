@@ -26,9 +26,17 @@
       "entries": 14365,
       "contents": ["all training/development labels and raw generations", "all tuning and final checkpoints", "development comparator selection", "prior data and pilot evidence including failures", "design lock and reporting integration diagnostics"],
       "backup_verification": "remote and durable local SHA256 match"
+    },
+    {
+      "file": "heldout-episodes-v1.tar.gz",
+      "sha256": "9b3cf3dfdb08d12fc2b3acd0c954859f5b47182661686f9a34700964a53b30ef",
+      "bytes": 520465118,
+      "entries": 80311,
+      "contents": ["all prior evidence", "20 held-out NYC days", "380 paired reference probes", "640 reference and 12800 compact episodes with exact replay", "saved predictions and intervention selection"],
+      "backup_verification": "remote and durable local SHA256 match"
     }
   ],
   "redownloadable_model_cache": "/workspace/operator_models_cache",
   "model_revisions": "preflight.json",
-  "test_accessed": false
+  "test_accessed": true
 }
