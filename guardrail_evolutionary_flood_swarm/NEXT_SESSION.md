@@ -1,3 +1,13 @@
+# Storyboard revision complete — 2026-12-02T12:06:23.414639+00:00
+
+The user's chosen recorded-episode storyboard is integrated as Figure1 on page2 of `manuscript/compact_storyboard_v3/paper.pdf`. The proposal-aligned main title remains, and the paper is12pages with4main figures/2tables. The prior search figure is unchanged in the1-page `manuscript/compact_storyboard_v3/supplement.pdf`. All main and supplementary pages were visually reviewed and reproduced from portable sources. No figure-choice question remains pending; earlier notes below are historical.
+
+The case is world`test-n8-81002`, cohort3100: host failure90.0s, fresh sample118.7s, transmission118.8s, task completion120.7s; overall3/16tasks and5/28weighted points. Locations are schematic and the example is explicitly post-hoc. It demonstrates one continued-service event, not restored throughput, replication, adaptive role changes or superiority. Evidence, source and limits are in `data/manifests/episode_storyboard_v1.json` and the figure caption.
+
+Verify with `python3 manuscript/compact_storyboard_v3/verify.py --local`; omit`--local` for the portable package. The newest progress entry contains the exact no-model illustration regeneration command. Current completion/export/backup receipt: `data/manifests/storyboard_revision_v1.json`. No experiment/training queue remains active or needs restarting. Preserve all earlier source/PDF/figure versions and raw evidence. Work remains on main; nothing was pushed or submitted.
+
+---
+
 # Current title revision and illustration options — 2026-12-02T11:37:19.238586+00:00
 
 The completed study now has a separately reviewed proposal-aligned title: **Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring**. Current PDF: `manuscript/compact_title_v2/paper.pdf`; current review: `manuscript/compact_title_v2/visual_review.json`. Run `python3 manuscript/compact_title_v2/verify.py`. All numerical results and original paper artifacts remain unchanged; the paper is still12pages. No new training or experiment is required.

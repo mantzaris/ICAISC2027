@@ -1,3 +1,11 @@
+# Current illustrated paper
+
+The latest reviewed12-page manuscript is [compact_storyboard_v3/paper.pdf](compact_storyboard_v3/paper.pdf). It retains the proposal-aligned title and now opens with the user's chosen recorded-episode storyboard as Figure1 on page2. The original search plots are preserved unchanged in [the one-page supplement](compact_storyboard_v3/supplement.pdf). All numerical results, two tables and three other main figures are unchanged. See [the review receipt](compact_storyboard_v3/visual_review.json) and verify with `python3 manuscript/compact_storyboard_v3/verify.py --local` from the project directory.
+
+The anecdotal case uses checked recorded events/counts and schematic robot positions. It includes the full3/16task outcome and explicitly limits any resilience interpretation. Earlier entries below describe preserved historical versions; the figure-choice question has been resolved.
+
+---
+
 # Current proposal-aligned title
 
 The latest reviewed12-page paper is [compact_title_v2/paper.pdf](compact_title_v2/paper.pdf): **Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring**. Only the title/running headers changed; all page bodies, results and figures remain identical. Its separate visual-review receipt preserves the earlier paper and all audit bindings. The high-level anecdotal figure options are recorded but have not yet been inserted.

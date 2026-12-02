@@ -1,0 +1,3 @@
+
+# Preserve byte-exact Matplotlib SVG output; check whitespace in authored files.
+figures/compact_storyboard_v4/figure1_episode_storyboard.svg -whitespace

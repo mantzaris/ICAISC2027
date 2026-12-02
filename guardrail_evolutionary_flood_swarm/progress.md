@@ -1,3 +1,30 @@
+# Recorded episode storyboard integrated and reviewed — 2026-12-02T12:06:23.414639+00:00
+
+The user chose the actual episode storyboard. The current paper is `manuscript/compact_storyboard_v3/paper.pdf`,12pages, SHA`ea9bb89490a2683dc599aee2c1823e874d1e18121f588452e892ec811df9a4f6`. Figure1 on page2 shows the selected host-failure episode; the proposal-aligned title is unchanged. Four main figures and two tables remain. The original search/design figure is retained unchanged as Supplementary FigureS1 in `manuscript/compact_storyboard_v3/supplement.pdf` (one page, SHAf8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762). No quantitative plot, aggregate table, policy, selection rule or experiment was changed.
+
+The case is first registered host-failure core world `test-n8-81002`, first GPR-ME cohort3100. Exact result/registry/raw-stream hashes were verified. The existing independent service and ledger reader rechecked the full episode. h2 fails at90.0s; h7/s7 acquires observation`of52f0f12eb74d200` at118.7s; a7 transmits at118.8s; message`m646` reachesg1 and completes taskt14 at120.7s. The record has3/16completed tasks,13not completed and5/28weighted points (17.857%). Two earlier tasks completed together at48.7s. Seven agents remain live; charged credits remain8, with7active/1quarantined/8free. No replication or role change occurred. Schematic positions are explicitly labeled, and only the verified delivery arrow is drawn. The caption identifies a post-hoc explanatory case and makes no restored-throughput, adaptive-mechanism or comparative-superiority claim.
+
+Evidence: `data/manifests/episode_storyboard_v1.json`, SHAab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148. Renderer: `analysis/render_episode_storyboard_v1.py`. Final PDF/PNG/SVG exports: `figures/compact_storyboard_v4/figure1_episode_storyboard.*`. The complete figure set's three other quantitative figures and both table-data objects are byte-identical to the prior publication set. Generated result text changes only the search-figure pointer to SupplementaryFig.S1. Earlier illustrative layouts and both new paper build attempts remain retained under `work/storyboard_v1/` and `work/compact_paper/`.
+
+All12final main-page PNGs, the supplementary page and the standalone storyboard were visually inspected. Figure1 is readable at publication size; final pages have no clipping, overlapping text, unresolved reference or overfull box. Float barriers keep each result section with its figures. `manuscript/compact_storyboard_v3/visual_review.json` binds the exact PDF/source/data/figure/render hashes. Portable LaTeX rebuilds reproduce all12+1page images and extracted text; rendering from the hash-verified derived case reproduces the exact storyboard PNG (`data/manifests/storyboard_portable_rebuild_v1.json`). These checks took10.035wall seconds and made0model calls or training transitions. No new simulation was executed.
+
+Verify from the project directory:
+
+```bash
+python3 manuscript/compact_storyboard_v3/verify.py --local
+```
+
+Omit`--local` in the light source package. Regenerate the illustration from the derived case without raw evidence or a model (use a new output directory):
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python analysis/render_episode_storyboard_v1.py \
+  --evidence data/manifests/episode_storyboard_v1.json \
+  --evidence-sha256 ab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148 \
+  --out work/storyboard_v1/NEW-RENDER
+```
+
+The derived-data mode verifies that file's hash, not a fresh raw-data audit. Omitting both evidence flags rechecks the full retained local episode before rendering. The latter requires the preserved raw paths and existing project environment. All previous paper versions, search plots and study evidence remain intact. The final storyboard revision receipt links the new closed-artifact backup and delivered files: `data/manifests/storyboard_revision_v1.json`. No GPU server restart, new training, cloud execution, push or submission occurred.
+
 # Proposal-aligned title revision — 2026-12-02T11:37:19.238586+00:00
 
 The user requested a title closer to the proposal wording, without small-scale wording. The new title is **Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring**. The exact earlier working title appears in `research_plan.md` and `paper_figures_submission_plan.md`. The revision retains the generative/evolutionary/agentic-swarm/embedded-guardrail themes and avoids claiming demonstrated self-replication or decentralized autonomous enforcement. The reduced exploratory design remains explicit in the abstract and methods.

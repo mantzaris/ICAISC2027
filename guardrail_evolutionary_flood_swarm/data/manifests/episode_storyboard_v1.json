@@ -1,0 +1,738 @@
+{
+  "schema": "gprme.episode_storyboard_evidence.v1",
+  "status": "recorded_case_hashes_service_chain_and_ledger_rechecked",
+  "case": {
+    "world_id": "test-n8-81002",
+    "method": "FULL",
+    "policy_seed": 3100
+  },
+  "selection": "Post-hoc explanatory illustration of the first registered host-failure core world and first policy cohort; not selected as typical or as a superiority example.",
+  "source_references": [
+    {
+      "path": "manuscript/compact_title_v2/figure_options.json",
+      "sha256": "88acbb64dd1cc783b09401f968677e4f6df1dc1a2e2cd64b82844836b95f6e03"
+    },
+    {
+      "path": "data/manifests/compact_study_results_v1.json",
+      "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+    },
+    {
+      "path": "data/manifests/compact_selected_inputs_v1/world_registry.json",
+      "sha256": "af5ca641cbef20bfc3360e09563359e94ce14216335a2d7e32cd50bbb3e1b9c3"
+    },
+    {
+      "path": "work/compact_evaluation_v1/run0/measurements/evaluation/jobs/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/result.json",
+      "sha256": "7ce2cbd981b04fdf4aaa6b5df49bd8d6557232949559b9f3587fc3615397a064"
+    },
+    {
+      "path": "analysis/analyze_compact_study_v2.py",
+      "sha256": "c21c79ffdd79fc42703f61ef0eb6d88c6841c9dc03ddf0886750f7ed4218508d"
+    },
+    {
+      "path": "src/gprme/native_evaluation.py",
+      "sha256": "3b676fc37b7b48456cd16a7f02debb80021e97b405dccd84a6f4459fdcfc8339"
+    },
+    {
+      "path": "work/compact_evaluation_v1/run0/measurements/evaluation/episodes/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/9dd5ac8a056d40d9b14b64c1b954d2e1/events.jsonl.gz",
+      "sha256": "522aaf4c4fb711c28df450fa1ae637fe5ea39d7edf8b0a0d52462521789a3c35"
+    },
+    {
+      "path": "work/compact_evaluation_v1/run0/measurements/evaluation/episodes/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/9dd5ac8a056d40d9b14b64c1b954d2e1/network_events.jsonl.gz",
+      "sha256": "4aa5233751a6b9a8e06cb16581e7a64e797f66fae965fe6dda1d3c7a0bca10e2"
+    },
+    {
+      "path": "work/compact_evaluation_v1/run0/measurements/evaluation/episodes/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/9dd5ac8a056d40d9b14b64c1b954d2e1/trajectory.jsonl.gz",
+      "sha256": "5bab76b56ea0d3df8635b822ce556c0fd7dd8302202bf8ea86124d5acac48263"
+    },
+    {
+      "path": "work/compact_evaluation_v1/run0/measurements/evaluation/episodes/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/9dd5ac8a056d40d9b14b64c1b954d2e1/ledger.jsonl",
+      "sha256": "5269a7924d8dae85c19332466d195237e8504f0254b8ad49acb4b064b110d37e"
+    },
+    {
+      "path": "work/compact_evaluation_v1/run0/measurements/evaluation/episodes/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/9dd5ac8a056d40d9b14b64c1b954d2e1/declaration.json",
+      "sha256": "a25dc99293ce6f30c7b8fd0f41ef067d2dce3170096d9d1b95b1db36943076d1"
+    }
+  ],
+  "source_result_canonical_sha256": "4c938883e1db4fcd64548bba1875def39a70ef91e086235bab933304cd609e58",
+  "failure": {
+    "host": "h2",
+    "kind": "host_failed",
+    "time": 90.0
+  },
+  "observation": {
+    "acquired": 118.7,
+    "agent": "a7",
+    "host": "h7",
+    "id": "of52f0f12eb74d200",
+    "kind": "observation",
+    "measurement_metadata": null,
+    "modality": "level",
+    "quality": "unverified",
+    "sensor": "s7",
+    "time": 118.7,
+    "value": 0.40914404804975735,
+    "x": 32.178855887198864,
+    "y": 21.880138762084982
+  },
+  "transmission": {
+    "agent": "a7",
+    "args": [
+      "g1",
+      "$sample"
+    ],
+    "kind": "primitive_executed",
+    "op": "transmit",
+    "time": 118.8
+  },
+  "message": [
+    {
+      "bytes": 296,
+      "fragments": 1,
+      "kind": "message_queued",
+      "message": "m646",
+      "priority": 3,
+      "receiver": "g1",
+      "sender": "h7",
+      "time": 118.8
+    },
+    {
+      "kind": "message_delivered",
+      "message": "m646",
+      "receiver": "g1",
+      "sender": "h7",
+      "time": 120.7
+    }
+  ],
+  "completed_tasks": {
+    "t0": {
+      "time": 48.7,
+      "observations": [
+        "o2a96e2109c2a2465"
+      ]
+    },
+    "t8": {
+      "time": 48.7,
+      "observations": [
+        "o2a96e2109c2a2465"
+      ]
+    },
+    "t14": {
+      "time": 120.7,
+      "observations": [
+        "of52f0f12eb74d200"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "deadline": 81.0,
+      "gateway": "g0",
+      "id": "t0",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 25.0,
+      "sources": 1,
+      "weight": 3,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": 48.7,
+      "status": "completed"
+    },
+    {
+      "deadline": 111.0,
+      "gateway": "g0",
+      "id": "t1",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 42.0,
+      "sources": 2,
+      "weight": 1,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 171.0,
+      "gateway": "g0",
+      "id": "t2",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 86.0,
+      "sources": 1,
+      "weight": 1,
+      "x": 13.0,
+      "y": 22.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 100.0,
+      "gateway": "g0",
+      "id": "t3",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 42.0,
+      "sources": 2,
+      "weight": 3,
+      "x": 13.0,
+      "y": 22.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 154.0,
+      "gateway": "g0",
+      "id": "t4",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 71.0,
+      "sources": 1,
+      "weight": 1,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 79.0,
+      "gateway": "g0",
+      "id": "t5",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 20.0,
+      "sources": 2,
+      "weight": 1,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 128.0,
+      "gateway": "g1",
+      "id": "t6",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 55.0,
+      "sources": 1,
+      "weight": 3,
+      "x": 26.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 157.0,
+      "gateway": "g0",
+      "id": "t7",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 86.0,
+      "sources": 2,
+      "weight": 1,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 99.0,
+      "gateway": "g0",
+      "id": "t8",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 30.0,
+      "sources": 1,
+      "weight": 1,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": 48.7,
+      "status": "completed"
+    },
+    {
+      "deadline": 79.0,
+      "gateway": "g0",
+      "id": "t9",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 6.0,
+      "sources": 2,
+      "weight": 3,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 82.0,
+      "gateway": "g1",
+      "id": "t10",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 35.0,
+      "sources": 1,
+      "weight": 1,
+      "x": 32.0,
+      "y": 22.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 85.0,
+      "gateway": "g1",
+      "id": "t11",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 37.0,
+      "sources": 2,
+      "weight": 1,
+      "x": 32.0,
+      "y": 22.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 82.0,
+      "gateway": "g1",
+      "id": "t12",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 23.0,
+      "sources": 1,
+      "weight": 3,
+      "x": 26.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 78.0,
+      "gateway": "g0",
+      "id": "t13",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 22.0,
+      "sources": 2,
+      "weight": 1,
+      "x": 8.0,
+      "y": 18.0,
+      "completed_at": null,
+      "status": "not_completed"
+    },
+    {
+      "deadline": 141.0,
+      "gateway": "g1",
+      "id": "t14",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 76.0,
+      "sources": 1,
+      "weight": 1,
+      "x": 32.0,
+      "y": 22.0,
+      "completed_at": 120.7,
+      "status": "completed"
+    },
+    {
+      "deadline": 117.0,
+      "gateway": "g0",
+      "id": "t15",
+      "max_age": 15.0,
+      "modality": "level",
+      "release": 46.0,
+      "sources": 2,
+      "weight": 3,
+      "x": 13.0,
+      "y": 22.0,
+      "completed_at": null,
+      "status": "not_completed"
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "completed_tasks": 0,
+      "weighted_points": 0
+    },
+    {
+      "time": 48.7,
+      "completed_tasks": 2,
+      "weighted_points": 4
+    },
+    {
+      "time": 120.7,
+      "completed_tasks": 3,
+      "weighted_points": 5
+    },
+    {
+      "time": 180.0,
+      "completed_tasks": 3,
+      "weighted_points": 5
+    }
+  ],
+  "snapshots": [
+    {
+      "bodies": {
+        "h0": [
+          7.990298574998547,
+          17.997574643749637,
+          0.24497866312687472,
+          93.36642887488016,
+          true
+        ],
+        "h1": [
+          8.501022102505493,
+          17.89979557949889,
+          2.9441970937398887,
+          93.46762495638178,
+          true
+        ],
+        "h2": [
+          22.0,
+          17.480000000000004,
+          1.5707963267948968,
+          94.90320000000408,
+          true
+        ],
+        "h3": [
+          31.0,
+          17.990000000000002,
+          1.5707963267948968,
+          94.52009000000406,
+          true
+        ],
+        "h4": [
+          7.470304457386091,
+          18.0,
+          0.0,
+          93.8887391085266,
+          true
+        ],
+        "h5": [
+          9.01087827947179,
+          18.0,
+          -3.141592653589793,
+          93.78797565589814,
+          true
+        ],
+        "h6": [
+          22.0,
+          18.0,
+          0.0,
+          94.69220000000404,
+          true
+        ],
+        "h7": [
+          34.991055728090004,
+          19.995527864045002,
+          0.46364760900080626,
+          93.95047280900378,
+          true
+        ]
+      },
+      "credits": {
+        "A": 8,
+        "F": 8,
+        "P": 0,
+        "Q": 0
+      },
+      "time": 89.0
+    },
+    {
+      "bodies": {
+        "h0": [
+          7.990298574998547,
+          17.997574643749637,
+          0.24497866312687472,
+          93.3164288748802,
+          true
+        ],
+        "h1": [
+          8.501022102505493,
+          17.89979557949889,
+          2.9441970937398887,
+          93.41762495638183,
+          true
+        ],
+        "h2": [
+          22.0,
+          17.480000000000004,
+          1.5707963267948968,
+          94.85820000000412,
+          false
+        ],
+        "h3": [
+          31.0,
+          17.990000000000002,
+          1.5707963267948968,
+          94.4700900000041,
+          true
+        ],
+        "h4": [
+          7.470304457386091,
+          18.0,
+          0.0,
+          93.83873910852664,
+          true
+        ],
+        "h5": [
+          9.01087827947179,
+          18.0,
+          -3.141592653589793,
+          93.73797565589818,
+          true
+        ],
+        "h6": [
+          22.0,
+          18.0,
+          0.0,
+          94.64220000000408,
+          true
+        ],
+        "h7": [
+          34.991055728090004,
+          19.995527864045002,
+          0.46364760900080626,
+          93.90047280900383,
+          true
+        ]
+      },
+      "credits": {
+        "A": 7,
+        "F": 8,
+        "P": 0,
+        "Q": 1
+      },
+      "time": 90.0
+    },
+    {
+      "bodies": {
+        "h0": [
+          7.990298574998547,
+          17.997574643749637,
+          0.24497866312687472,
+          91.43589887488156,
+          true
+        ],
+        "h1": [
+          8.501022102505493,
+          17.89979557949889,
+          2.9441970937398887,
+          91.56998495638318,
+          true
+        ],
+        "h2": [
+          22.0,
+          17.480000000000004,
+          1.5707963267948968,
+          94.85820000000412,
+          false
+        ],
+        "h3": [
+          31.0,
+          17.990000000000002,
+          1.5707963267948968,
+          92.66099000000547,
+          true
+        ],
+        "h4": [
+          7.470304457386091,
+          18.0,
+          0.0,
+          92.030439108528,
+          true
+        ],
+        "h5": [
+          9.01087827947179,
+          18.0,
+          -3.141592653589793,
+          91.92977565589955,
+          true
+        ],
+        "h6": [
+          22.0,
+          18.0,
+          0.0,
+          92.89090000000544,
+          true
+        ],
+        "h7": [
+          32.00830710279858,
+          21.994432950234295,
+          2.551178663334143,
+          91.34579273811788,
+          true
+        ]
+      },
+      "credits": {
+        "A": 7,
+        "F": 8,
+        "P": 0,
+        "Q": 1
+      },
+      "time": 120.0
+    },
+    {
+      "bodies": {
+        "h0": [
+          7.990298574998547,
+          17.997574643749637,
+          0.24497866312687472,
+          91.3858988748816,
+          true
+        ],
+        "h1": [
+          8.501022102505493,
+          17.89979557949889,
+          2.9441970937398887,
+          91.51998495638323,
+          true
+        ],
+        "h2": [
+          22.0,
+          17.480000000000004,
+          1.5707963267948968,
+          94.85820000000412,
+          false
+        ],
+        "h3": [
+          31.0,
+          17.990000000000002,
+          1.5707963267948968,
+          92.61099000000551,
+          true
+        ],
+        "h4": [
+          7.470304457386091,
+          18.0,
+          0.0,
+          91.98043910852805,
+          true
+        ],
+        "h5": [
+          9.01087827947179,
+          18.0,
+          -3.141592653589793,
+          91.87977565589959,
+          true
+        ],
+        "h6": [
+          22.0,
+          18.0,
+          0.0,
+          92.71670000000549,
+          true
+        ],
+        "h7": [
+          32.00830710279858,
+          21.994432950234295,
+          2.551178663334143,
+          91.29579273811792,
+          true
+        ]
+      },
+      "credits": {
+        "A": 7,
+        "F": 8,
+        "P": 0,
+        "Q": 1
+      },
+      "time": 121.0
+    },
+    {
+      "bodies": {
+        "h0": [
+          7.9994089376275745,
+          18.00485323049516,
+          0.6740911594896878,
+          88.07150669536937,
+          true
+        ],
+        "h1": [
+          8.501022102505493,
+          17.89979557949889,
+          2.9441970937398887,
+          88.2337249563859,
+          true
+        ],
+        "h2": [
+          22.0,
+          17.480000000000004,
+          1.5707963267948968,
+          94.85820000000412,
+          false
+        ],
+        "h3": [
+          31.0,
+          17.990000000000002,
+          1.5707963267948968,
+          89.11509000000821,
+          true
+        ],
+        "h4": [
+          7.4833072529533124,
+          18.00280750913314,
+          0.6270218168965446,
+          88.89375650881739,
+          true
+        ],
+        "h5": [
+          12.992938566958063,
+          21.992919310528332,
+          -5.496425508156928,
+          87.40679217965517,
+          true
+        ],
+        "h6": [
+          22.0,
+          18.0,
+          0.0,
+          89.49800000000816,
+          true
+        ],
+        "h7": [
+          32.00830710279858,
+          21.994432950234295,
+          2.551178663334143,
+          87.54559273812062,
+          true
+        ]
+      },
+      "credits": {
+        "A": 7,
+        "F": 8,
+        "P": 0,
+        "Q": 1
+      },
+      "time": 180.0
+    }
+  ],
+  "service_recheck": {
+    "trusted_acquisitions": 9,
+    "joined_evidence_transmissions": 24,
+    "delivered_evidence_messages": 24
+  },
+  "activity_recheck": {
+    "charged_credit_seconds": 1440.0,
+    "credit_supply": 16,
+    "live_agent_seconds": 1349.9,
+    "role_changes": 0,
+    "charged_at_start": 8,
+    "charged_at_end": 8,
+    "alive_at_end": 7,
+    "timed_occupancy_changes": 0
+  },
+  "outcome": {
+    "task_count": 16,
+    "completed": 3,
+    "not_completed": 13,
+    "weighted_numerator": 5,
+    "weighted_denominator": 28,
+    "completion": 0.17857142857142858
+  },
+  "display_contract": "Robot locations are schematic, not trajectory coordinates. Only the one checked h7-to-g1 evidence message is drawn. Diagram status at120.7s agrees with both adjacent recorded snapshots.",
+  "limitations": "Continued service after failure; no claim of restored throughput, adaptive replication, role reassignment, comparative superiority or field readiness.",
+  "actual_new_model_calls": 0,
+  "new_training_transitions": 0
+}

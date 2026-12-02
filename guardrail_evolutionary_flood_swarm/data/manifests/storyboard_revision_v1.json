@@ -1,0 +1,89 @@
+{
+  "schema": "gprme.storyboard_revision.v1",
+  "status": "user_selected_storyboard_integrated_reviewed_reproduced_and_backed_up",
+  "completed_utc": "2026-12-02T12:08:03.395774+00:00",
+  "title": "Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring",
+  "main_paper": {
+    "path": "manuscript/compact_storyboard_v3/paper.pdf",
+    "sha256": "ea9bb89490a2683dc599aee2c1823e874d1e18121f588452e892ec811df9a4f6"
+  },
+  "supplement": {
+    "path": "manuscript/compact_storyboard_v3/supplement.pdf",
+    "sha256": "f8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762"
+  },
+  "visual_review": {
+    "path": "manuscript/compact_storyboard_v3/visual_review.json",
+    "sha256": "0672614562fa08b7dacb46ea75431338cc6bd4795d6ab8479a012abed93fcc82"
+  },
+  "verifier": {
+    "path": "manuscript/compact_storyboard_v3/verify.py",
+    "sha256": "50796a61bfa0239ae6703416aa1e82a91f04655e5ff8ca862a650e865ffe704f"
+  },
+  "main_pages": 12,
+  "supplement_pages": 1,
+  "storyboard_location": "Main Figure1, page2",
+  "main_figures": 4,
+  "main_tables": 2,
+  "original_search_figure_preserved_as": "Supplementary FigureS1",
+  "case": {
+    "world_id": "test-n8-81002",
+    "policy_seed": 3100,
+    "failure_host": "h2",
+    "failure_time": 90.0,
+    "surviving_sensor": "s7",
+    "sample_time": 118.7,
+    "transmit_time": 118.8,
+    "delivery_and_task_completion_time": 120.7,
+    "task_id": "t14",
+    "message_id": "m646",
+    "all_tasks": 16,
+    "completed_tasks": 3,
+    "not_completed_tasks": 13,
+    "weighted_score": [
+      5,
+      28
+    ],
+    "positions": "Schematic, not observed trajectories",
+    "interpretation": "Post-hoc continued-service example; no restored-throughput, replication, role-adaptation or comparative-superiority claim."
+  },
+  "evidence": {
+    "path": "data/manifests/episode_storyboard_v1.json",
+    "sha256": "ab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148"
+  },
+  "renderer": {
+    "path": "analysis/render_episode_storyboard_v1.py",
+    "sha256": "ebaa796a86f984cea88fcc561652e9c2416d103146ce1fceafeb7b31692aa5b1"
+  },
+  "figure_manifest": {
+    "path": "figures/compact_storyboard_v4/figure_manifest.json",
+    "sha256": "3d4a82b7a2a1924b15ed97c9f02caa6abe1c2415f52b3a9b961038c837d47c91"
+  },
+  "portable_rebuild": {
+    "path": "data/manifests/storyboard_portable_rebuild_v1.json",
+    "sha256": "c771eb1c5dee63a456d84e5fddf4ee25cf77cbe504c5ab011653041ad33dfc04"
+  },
+  "audited_results_unchanged": {
+    "path": "data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "original_compact_completion_preserved": {
+    "path": "data/manifests/compact_study_complete_v1.json",
+    "sha256": "1331b50b8a5be22a66875911a885e0cda12eee64481603f3e0cd51a28330844c"
+  },
+  "backup": {
+    "path": "data/manifests/closed_evidence_backup_20261202T120623572276Z.json",
+    "sha256": "c8cda42a0d3a1c116515e29c77c73a44a64da6aaf9578cbf405b8bf9471fb28f"
+  },
+  "backup_archive_sha256": "d923ed7b0d3feaf5f09fc240414ef926f4304f047f66d2e76e66c0e5b37dcefb",
+  "backup_files": 186,
+  "backup_archive_bytes": 12271762,
+  "new_model_calls": 0,
+  "new_training_transitions": 0,
+  "new_simulation_runs": 0,
+  "branch": "main",
+  "commit_before_revision": "7d1874127348e0baa81d2e0c3d7f446cbe9e1bb2",
+  "remaining_user_figure_questions": [],
+  "free_disk_bytes_after_backup": 105288306688,
+  "no_push": true,
+  "no_submission": true
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "gprme.storyboard_portable_rebuild.v1",
+  "status": "main_supplement_and_derived_figure_rebuilds_match_reviewed_renders",
+  "verified_utc": "2026-12-02T12:04:29.874639+00:00",
+  "documents": {
+    "main": {
+      "pdf_sha256": "95718e9fbf54bc54cb57393029af1c41fafed7e572f4c44d12921c7d4927d5b7",
+      "reviewed_original_sha256": "ea9bb89490a2683dc599aee2c1823e874d1e18121f588452e892ec811df9a4f6",
+      "extracted_text_identical": true,
+      "all_page_images_identical": true,
+      "render_sha256": {
+        "page-08.png": "01a7e7420719b36d3c67cce1c163f5b935d253b0a0e5b593b599dff3c2cdb842",
+        "page-07.png": "c878e0240e7dad1055ec9f8fb289277d5f8c1ad4d68762ee46d08290403ffdb7",
+        "page-09.png": "d1a37a391c7579fa53b35578b335187e9435c56b342bd89b2a15a57184b9cfd1",
+        "page-03.png": "a1dfe8b97ab3dbe65958923c08fc98d5560c5abaee7ab45a261cf6916bd6d9bf",
+        "page-06.png": "a6fb13b3c38cddab450883b1e717ca59d0afaa9f28b8d06fa51dfb4ea1607ef9",
+        "page-05.png": "f248d491aa88545d35b25b8ef47242475c9b12c1faa0e358c80fa016e13b42f9",
+        "page-11.png": "dbf1e32edbb5e9933184486bcd16c3e245d3832d24bfc04e2f06431c75b4a489",
+        "page-02.png": "3dccaf0c035585cab5b678928147ef1869cd7f6fb6abee8d066c604d7c569fba",
+        "page-12.png": "2b7db50e03ec614c20df5d06cda8d9d942b8c7c63ac008cce3e6ecef59b105bb",
+        "page-01.png": "c7ea47a3429e6c57d455b72d56675e6c1272b7df2287b56d138cb73217141c36",
+        "page-10.png": "8abd0dcee79680907e26d495d848f18a47fa54bbf5cab1b4adf4b33f2dbca834",
+        "page-04.png": "f2780f0d6b405fc7f7cd1317b2684c19af8e40859f5d5082d70c8854313a20e1"
+      }
+    },
+    "supplement": {
+      "pdf_sha256": "cadc729c9ec96e2c9d1c99d41f616ab7771e4aec3b312afbef5c9b8e7beae28c",
+      "reviewed_original_sha256": "f8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762",
+      "extracted_text_identical": true,
+      "all_page_images_identical": true,
+      "render_sha256": {
+        "page-1.png": "1b55ced3d67d0b14fd773db0c725359d9c830d8a428650564e406c29c80258da"
+      }
+    }
+  },
+  "derived_evidence_sha256": "ab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148",
+  "derived_figure_png_sha256": "7f44b90498711af92f30933f450189115125f5da642b0613c3bbe8d60028fa33",
+  "derived_figure_check": "Recorded derived-data hash only; raw recheck already recorded separately.",
+  "wall_seconds": 10.034587008005474,
+  "actual_new_model_calls": 0,
+  "new_training_transitions": 0
+}

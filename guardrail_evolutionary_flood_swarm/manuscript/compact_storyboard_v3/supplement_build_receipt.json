@@ -1,0 +1,24 @@
+{
+  "schema": "gprme.storyboard_supplement_build.v1",
+  "status": "built_pending_visual_review",
+  "pages": 1,
+  "pdf": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_paper/storyboard-supplement-v3/supplement_wrapper.pdf",
+    "sha256": "f8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762"
+  },
+  "source": {
+    "path": "manuscript/compact_storyboard_v3/supplement.tex",
+    "sha256": "90bf74d9489eb0ee57423faa45bd05716a1008c16bd71492c2bd11b6e6f490af"
+  },
+  "original_search_figure": {
+    "path": "figures/compact_publication_v3/figure1_design_search.pdf",
+    "sha256": "aa631ef8a33c3497c2cf12255eb5b6df4bcff779a7e8b5ee2c3f35f991a8eb85"
+  },
+  "render_sha256": {
+    "page-1.png": "1b55ced3d67d0b14fd773db0c725359d9c830d8a428650564e406c29c80258da"
+  },
+  "warnings": [
+    "Package amsmath Warning: Unable to redefine math accent \\vec."
+  ],
+  "model_calls": 0
+}

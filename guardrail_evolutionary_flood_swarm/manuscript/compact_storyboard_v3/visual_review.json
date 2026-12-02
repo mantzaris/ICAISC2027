@@ -1,0 +1,177 @@
+{
+  "schema": "gprme.storyboard_manuscript_visual_review.v1",
+  "status": "all_12_main_pages_supplement_and_storyboard_visually_reviewed",
+  "reviewed_utc": "2026-12-02T12:03:37.204186+00:00",
+  "reviewer": "Codex root agent using view_image on actual PNG renders",
+  "pdfs": [
+    {
+      "path": "manuscript/compact_storyboard_v3/paper.pdf",
+      "sha256": "ea9bb89490a2683dc599aee2c1823e874d1e18121f588452e892ec811df9a4f6"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/supplement.pdf",
+      "sha256": "f8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762"
+    }
+  ],
+  "main_pages": 12,
+  "supplement_pages": 1,
+  "storyboard_page": 2,
+  "manual_page_review": {
+    "main": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "supplement": [
+      1
+    ],
+    "storyboard": "layout3 inspected; final PNG bytes identical. Main page2 also inspected at publication size."
+  },
+  "main_render_directory": "work/compact_paper/storyboard-v3-final/render",
+  "main_render_sha256": {
+    "page-01.png": "c7ea47a3429e6c57d455b72d56675e6c1272b7df2287b56d138cb73217141c36",
+    "page-02.png": "3dccaf0c035585cab5b678928147ef1869cd7f6fb6abee8d066c604d7c569fba",
+    "page-03.png": "a1dfe8b97ab3dbe65958923c08fc98d5560c5abaee7ab45a261cf6916bd6d9bf",
+    "page-04.png": "f2780f0d6b405fc7f7cd1317b2684c19af8e40859f5d5082d70c8854313a20e1",
+    "page-05.png": "f248d491aa88545d35b25b8ef47242475c9b12c1faa0e358c80fa016e13b42f9",
+    "page-06.png": "a6fb13b3c38cddab450883b1e717ca59d0afaa9f28b8d06fa51dfb4ea1607ef9",
+    "page-07.png": "c878e0240e7dad1055ec9f8fb289277d5f8c1ad4d68762ee46d08290403ffdb7",
+    "page-08.png": "01a7e7420719b36d3c67cce1c163f5b935d253b0a0e5b593b599dff3c2cdb842",
+    "page-09.png": "d1a37a391c7579fa53b35578b335187e9435c56b342bd89b2a15a57184b9cfd1",
+    "page-10.png": "8abd0dcee79680907e26d495d848f18a47fa54bbf5cab1b4adf4b33f2dbca834",
+    "page-11.png": "dbf1e32edbb5e9933184486bcd16c3e245d3832d24bfc04e2f06431c75b4a489",
+    "page-12.png": "2b7db50e03ec614c20df5d06cda8d9d942b8c7c63ac008cce3e6ecef59b105bb"
+  },
+  "supplement_render_directory": "work/compact_paper/storyboard-supplement-v3/render",
+  "supplement_render_sha256": {
+    "page-1.png": "1b55ced3d67d0b14fd773db0c725359d9c830d8a428650564e406c29c80258da"
+  },
+  "bound_inputs": [
+    {
+      "path": "analysis/analyze_compact_study_v2.py",
+      "sha256": "c21c79ffdd79fc42703f61ef0eb6d88c6841c9dc03ddf0886750f7ed4218508d"
+    },
+    {
+      "path": "analysis/render_episode_storyboard_v1.py",
+      "sha256": "ebaa796a86f984cea88fcc561652e9c2416d103146ce1fceafeb7b31692aa5b1"
+    },
+    {
+      "path": "data/manifests/compact_resource_census_v1.json",
+      "sha256": "55038f2135affcd722d4f75de03a17c0b394c78d8d9c27078e4b78f54794b1b7"
+    },
+    {
+      "path": "data/manifests/compact_study_results_v1.json",
+      "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+    },
+    {
+      "path": "data/manifests/episode_storyboard_v1.json",
+      "sha256": "ab717e7af40ac8b8278d3f5e7d9c033145614bd08256eab0add7e5b45f6fa148"
+    },
+    {
+      "path": "figures/compact_publication_v3/figure1_design_search.pdf",
+      "sha256": "aa631ef8a33c3497c2cf12255eb5b6df4bcff779a7e8b5ee2c3f35f991a8eb85"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure1_episode_storyboard.pdf",
+      "sha256": "f014e07bef72f2ee0ea5b6d71e47eaca51c9136f8b407cf06f760fb3bba70b5e"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure1_episode_storyboard.png",
+      "sha256": "7f44b90498711af92f30933f450189115125f5da642b0613c3bbe8d60028fa33"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure1_episode_storyboard.svg",
+      "sha256": "4d5a89509fe04e35e0bc433a5a6c7a30210313507a39d1648b18b692160edc4b"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure2_comparison.pdf",
+      "sha256": "4c0576fe3e6965f7ab24d5d995b0d7be252321e42ad11935e9f629503ebe5fe9"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure2_comparison.png",
+      "sha256": "07790bb59ea2bdaad86157bf08947665e4a19f9b9009774e9624d53321313e4a"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure3_mechanisms.pdf",
+      "sha256": "89a0a0482616bb77769a6e2d439fb8cdcef1c7cbe214e562da657fd391e4f3a9"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure3_mechanisms.png",
+      "sha256": "9248a3383f61f04b4cb198d36b4555642fbc476ceda5de6173e16ccf283e710c"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure4_scope_transfer_cost.pdf",
+      "sha256": "e329792287bcb04257067f45f6990c35d837db5c0ae9a4248da983895d752e33"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure4_scope_transfer_cost.png",
+      "sha256": "ba442be26a92154beb78bee82deeab904e116ecfac2fbdc472bc814985cb2d7c"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/figure_manifest.json",
+      "sha256": "3d4a82b7a2a1924b15ed97c9f02caa6abe1c2415f52b3a9b961038c837d47c91"
+    },
+    {
+      "path": "figures/compact_storyboard_v4/tables.json",
+      "sha256": "3685a8c9e48ba1f26c75c21fe62541eec5471420662068f7c9d631899f736a7a"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/build_receipt.json",
+      "sha256": "e84fdeba158384dc4f66320377314a030922da570db88b80ced02de7587d432d"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/main.tex",
+      "sha256": "2f0255cfb43ccf2a14fc164f7c2afeb20424cb94a06bf9a6469ce08a2d77d6a1"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/result_provenance.json",
+      "sha256": "2b1ab85942dd458e0c0b4cc4890496aac8f635c142cab80b5e5f94006b80ae1d"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/results.tex",
+      "sha256": "845a6471ec15612a6afd2b39110105bf6ab3b48269ff57bc9c856c258ed1f1cd"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/supplement.tex",
+      "sha256": "90bf74d9489eb0ee57423faa45bd05716a1008c16bd71492c2bd11b6e6f490af"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/supplement_build_receipt.json",
+      "sha256": "c6007ca38e13b146cff985412d63a7ad37c970c61b28c2eab949f6eca32a9646"
+    },
+    {
+      "path": "manuscript/compact_storyboard_v3/write_results.py",
+      "sha256": "1e0c2cfb8957795cc82301a478d0fdde358c6d4b5caf88edf6fa4b4eb544a141"
+    },
+    {
+      "path": "manuscript/template/llncs.cls",
+      "sha256": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2"
+    }
+  ],
+  "checks": [
+    "No clipped/overlapping figure labels or text.",
+    "Main paper remains12pages with4figures,2tables,6equations,2algorithms and2conditional propositions.",
+    "Original quantitative figures2-4 and both table data are byte-identical.",
+    "Generated result text changes only the search-figure pointer to SupplementaryFig.S1.",
+    "All original search plots remain unchanged in the1-page supplement.",
+    "Story case is explicitly post-hoc, locations schematic, all16tasks retained and no unsupported adaptive/causal resilience claim.",
+    "Raw event/message/service and ledger checks passed with0new model calls or training."
+  ],
+  "warnings": [
+    "Package amsmath Warning: Unable to redefine math accent \\vec.",
+    "Package amsmath Warning: Unable to redefine math accent \\vec."
+  ],
+  "actual_new_model_calls": 0,
+  "new_training_transitions": 0,
+  "no_push": true,
+  "no_submission": true
+}

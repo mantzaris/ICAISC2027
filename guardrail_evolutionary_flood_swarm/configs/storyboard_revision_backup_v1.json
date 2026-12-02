@@ -1,0 +1,23 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "minimum_free_bytes": 21474836480,
+  "scope": "Closed recorded-episode storyboard, derived evidence, renderer, final paper/supplement/review, all retained new layout/build attempts and portable rebuild checks. Original full experiment evidence remains covered by earlier verified backups.",
+  "closed_inputs": [
+    "analysis/render_episode_storyboard_v1.py",
+    "data/manifests/episode_storyboard_v1.json",
+    "data/manifests/storyboard_portable_rebuild_v1.json",
+    "figures/compact_storyboard_v4",
+    "manuscript/compact_storyboard_v3",
+    "work/storyboard_v1",
+    "work/compact_paper/storyboard-v3-build1",
+    "work/compact_paper/storyboard-v3-final",
+    "work/compact_paper/storyboard-supplement-v3",
+    "work/storyboard_delivery_v1",
+    "README.md",
+    "NEXT_SESSION.md",
+    "progress.md",
+    "manuscript/README.md",
+    "work/active_continuation_checkpoint.json",
+    "configs/storyboard_revision_backup_v1.json"
+  ]
+}
