@@ -7,7 +7,18 @@ the [research plan](research_plan.md), [computational plan](computational_plan.m
 and [prospective decisions](docs/implementation_decisions.md) for the methodology.
 An implemented command does not imply a successful result.
 
-The frozen experiment is complete: 11,819 observed arrivals across 95 days,
+The subsequent [capability extension](extension_v2/PROTOCOL.md) follows the
+proposal's broader scope: configurable synthetic participants for exercises,
+repeatable scenario ensembles, interfaces, trace delivery and uncertainty.
+Its [source/selection lock](results/extension_v2/confirmation_lock.json) precedes
+fresh October extraction and confirmation outcomes. The original study below
+remains preserved. See the [capability report](docs/capability_extension.md),
+[new manuscript](paper/capability_extension/review.pdf), and
+[prototype commands and JSON client](extension_v2/report_usage.md).
+The extension allows at most 9,000 additional model calls within the original
+global ceiling; its implemented cumulative cap is 52,749 attempts.
+
+The first frozen experiment is complete: 11,819 observed arrivals across 95 days,
 380 held-out probe pairs, 640 direct-reference episodes and 12,800 compact
 episodes. All episodes passed exact replay. H1, Hprev, Hmix and H2 were not
 established; H3 measured 111.6× complete-episode speedup on this Pod. These are

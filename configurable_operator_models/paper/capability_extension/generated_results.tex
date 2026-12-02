@@ -1,0 +1,73 @@
+The frozen confirmation completed 12,960 episodes, all exactly replayed, over 36 independent worlds/days (24 synthetic worlds shared by A/B and 12 eligible historical days). The October extraction retained 426 observed records from 426 category-filtered requests; 425 records entered the thinned scenarios. All three frozen comparisons are reported in Table~\ref{tab:capabilities}, including the trace comparison that did not qualify as a development showcase.
+
+\begin{table}[t]\centering\small
+\caption{Frozen fresh comparisons. Effects are first minus comparator; negative favors the first method. Intervals cluster by world/day. Trace rows share one Holm family and require both judges' calibration.}\label{tab:capabilities}
+\begin{tabular}{p{.37\linewidth}p{.31\linewidth}p{.20\linewidth}}\toprule Comparison & Effect [95\% interval] & Decision\\\midrule
+
+Control vs adjacent: KL (nats) & -0.368 [-0.374, -0.362] & supported\\
+
+Canonical vs native P: order error & -0.060 [-0.065, -0.056] & supported\\
+
+Cards vs free512: failure (Gemma) & -0.662 [-0.818, -0.490] & not established\\
+
+Cards vs free512: failure (Ministral) & -0.177 [-0.303, -0.066] & not established\\
+
+\bottomrule\end{tabular}\end{table}
+
+Holm-adjusted one-sided $p$-values are 0.0015, 0.0015 and 0.0025 for control, interface and trace families, respectively. The trace decision also incorporates the independent calibration gates; a small comparative $p$-value alone is insufficient.
+
+\subsection{Behavior control and scenario consequences}
+
+The controlled P model's maximum requested-delay error is $8.02\times10^{-11}$ simulated minutes and its maximum soft-policy exceedance is $8.33\times10^{-17}$. These numerical conformance results follow the declared constraints. The stronger empirical question is their cost relative to a transparent exact-target alternative. Mean KL to native P is 1.293 for projection versus 1.661 for adjacent replacement (22.2\% less distortion). Joint entropy is 1.589 versus 1.024 nats. The D-based controller also attains the targets (mean delay error $2.07\times10^{-11}$); the capability does not require the proposed P loss. Component ablations and native comparators remain in Fig.~\ref{fig:cap1} and the full matrix.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{figure1.pdf}
+\caption{Declared behavior and distribution preservation on fresh confirmation snapshots. (a) Requested versus realized mean decision delay; the adjacent replacement attains the same means as the controlled model. (b) KL divergence from native P, with both controllers evaluated at identical settings. (c) Stale-assignment budget exceedance in applicable states, including component ablations. (d) Joint action-delay entropy by profile. Error bars are 95\% whole-world bootstrap intervals. Meeting an analyst specification is not evidence of human validity or a novel optimization principle. Can. means canonical menu; Adj. adjacent replacement; Ctrl. controlled.}\label{fig:cap1}
+\end{figure}
+
+Figure~\ref{fig:cap2} separates configurable actor behavior from municipal outcomes. The scenario-change table retains every nonnominal confirmation profile. Controlled miss fractions range from 0.982 to 0.999 across these profile/stress means, producing a strong ceiling effect. No municipal service improvement is established. Pooling the frozen profiles gives mean misses 0.975 for rule R, 0.993 for D, 0.993 for P and 0.992 for controlled P; the generative models are not service-optimal comparators. Pairing variance ratios describe estimated precision at equal inventory, not guaranteed efficiency in every future scenario.
+
+\begin{table}[t]\centering\small\caption{Controlled-P scenario contrasts against nominal, including all selected profiles. Miss changes and intervals use worlds/days; variance ratios estimate independent over paired variance.}\label{tab:scenarios}
+\begin{tabular}{lll}\toprule Profile & Miss change [95\% interval] & Variance ratio\\\midrule
+
+Novice/slow & +0.003 [+0.002, +0.004] & 3.12\\
+
+Careful & +0.001 [+0.000, +0.003] & 4.21\\
+
+Low information & +0.001 [-0.001, +0.003] & 1.71\\
+
+Quick & -0.009 [-0.011, -0.007] & 2.59\\
+
+Fast/policy & -0.004 [-0.007, -0.003] & 3.05\\
+
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{figure2.pdf}
+\caption{Scenario analysis on fresh worlds and observed October arrivals. (a) Profile-induced simulated miss-fraction changes relative to nominal, with paired whole-world intervals. (b) Absolute simulated miss fractions for the controlled operator by demand stress. (c) Estimated independent-to-paired variance ratios at equal rollout inventory; ratios above one favor pairing and are descriptive. (d) Observed category-filtered NYC request counts, extracted records and records retained for simulation. Request attributes are observed; decisions, urgency, service and outcomes are synthetic. Heatmap rows are categorical profiles, not a numerical probability axis; arrival ticks are the 12 selected calendar dates.}\label{fig:cap2}
+\end{figure}
+
+\subsection{Trace delivery and disagreement}
+
+Of 120 hash-selected native/controlled traces, 52 meet the directional eligibility threshold. Exact cards cover all 52 with numerically supported fields, using zero rendering-model calls. The two auditors support 47/52 and 51/52 card cases, compared with 13/52 and 43/52 for free512. The short renderer produces 57/120 invalid delivered outputs; free512 produces 0/120. Guarded selection invokes its declared fallback 0/120 times. Figure~\ref{fig:cap3} retains all five conditions, operator-specific transfer and judge disagreement. Exact numerical support by construction does not establish semantic adequacy.
+
+Gemma: raw model detection 85.4\%, false alarms 0.0\%; combined pipeline detection 100.0\%, false alarms 0.0\%; separate semantic detection 100.0\%. Its combined calibration passes; 0 invalid judgements across trace and calibration packets remain counted. 
+Ministral: raw model detection 53.1\%, false alarms 0.0\%; combined pipeline detection 86.5\%, false alarms 0.0\%; separate semantic detection 66.7\%. Its combined calibration fails; 51 invalid judgements across trace and calibration packets remain counted. 
+No judge is treated as ground truth, and there is no human adjudication.
+
+The prospectively chosen illustration is an adapter-B nominal trace with action \texttt{wait} and sampled delay 4 minutes. Its first urgency intervention gives a base-minus-hidden selected-action probability contrast +0.01136 and expected-decision-delay contrast +0.00000 minutes. The card names the intervention and units without turning this model-output difference into a claim about service causation. The case was hash-selected in the median development-effect stratum, not chosen for favorable confirmation behavior.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{figure3.pdf}
+\caption{Trace delivery and auditor failures, retaining all five rendering conditions. (a) Eligible-case numerical and two independently judged support rates. (b) Raw-model and executable-check-plus-model corruption detection by error type; false alarms and semantic gates are reported in the text. (c) Invalid delivered renderings and model attempts per selected trace, including retries. (d) Eligible-case support for native and controlled operators, with Wilson intervals. Eligibility does not drive selection or replacement. A failed auditor gate prevents a semantic-improvement headline. G/M denote Gemma/Ministral; Card/Guard denote exact cards/guarded selection. Native/controlled eligible counts are 29/23. Heatmap rows are categorical error types.}\label{fig:cap3}
+\end{figure}
+
+\subsection{Interfaces, execution cost and estimation}
+
+The versioned boundary detects 1,200/1,200 injected faults; maximum JSON-transport and canonical-P reordering errors are both zero. Canonical D provides the same architectural invariance control. Native R is also order insensitive, so the result concerns removal of a neural display-rank dependency. Five warmed interleaved CPU blocks show the runtime cost of adding validation and projection (Fig.~\ref{fig:cap4}); offline ledger construction, text rendering and audits are excluded. This is separate from the original teacher-versus-student comparison that included ledger construction.
+
+The known-probability experiment gives 0\% coverage for the nested plug-in procedure, 90.75--92.75\% for corrected percentile intervals and 94.5--95.25\% for corrected studentized intervals across four settings. The latter's Monte Carlo standard errors are about one percentage point, and validation is restricted to the declared Bernoulli problems. Fresh corrected teacher-response error is 0.0039 [0.0002, 0.0092] for P and 0.0441 [0.0319, 0.0557] for controlled P. Their clipped teacher cross-entropies (probability floor $10^{-8}$) are 2.166 and 2.890 nats. Hard policy budgets can assign zero mass to teacher actions, so clipped CE does not imply finite unmodified log loss. There are 0/1024 invalid final reference decisions, retained with the shared fallback. These diagnostic contrasts show the compatibility or cost of imposing new targets; they do not retest the original fidelity hypotheses.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{figure4.pdf}
+\caption{Interfaces, cost and uncertainty diagnostics. (a) Menu-reordering probability error; exact zeros are displayed at the stated plotting floor. JSON transport and injected faults are separately checked. (b) Five warmed interleaved complete-episode CPU timings, with all blocks shown; offline ledger construction, rendering and auditing are excluded. (c) Coverage in four development-only artificial Bernoulli settings (worlds/draws per endpoint), 400 repetitions each, with binomial Wilson intervals; this is limited validation, not universal coverage. (d) Fresh latency-pair teacher-response error with signed finite-reference correction and studentized whole-world intervals. Negative estimates remain visible. Explicit controls need not preserve teacher fidelity when their targets differ.}\label{fig:cap4}
+\end{figure}

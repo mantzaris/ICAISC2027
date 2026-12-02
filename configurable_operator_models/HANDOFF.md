@@ -2,46 +2,70 @@
 
 ## Active capability extension (December 2)
 
-The user authorized broader experiments aligned with the original proposal's
-operator-modeling capabilities. `extension_v2/PROTOCOL.md` defines the separate
-exploration and confirmation boundary; design commit `5d26e10` is on `main`.
-The original study below is preserved.
+The broader study is complete through fresh confirmation, numerical and
+generative audits, analysis, four detailed figures, a separate capability
+manuscript, clean anonymous/identified source packages and delivery checks.
+The original study below remains preserved. The proposal-facing capabilities
+are configurable synthetic participants, repeatable scenario ensembles,
+interfaces, inspectable traces and a usable JSON prototype; human training
+benefits were not measured.
 
-Completed extension development: 13 contract/optimality/replay tests; 2,160
-episodes across 12 profiles and six operators, all replayed; ten snapshot
-comparators; interface checks; and a known-probability uncertainty experiment.
-The studentized correction attained 94.5--95.25% coverage in its four declared
-artificial settings; this is limited calibration evidence. Rendering exploration
-retains short/long free text, atomic text, executable cards and guarded selection.
-The final shared rubric gives Gemma a passing combined calibration; Ministral
-still fails semantic detection (24/32). Prior subtraction-direction errors,
-contradictory verdicts, server failure and all raw reviews remain retained.
-Development selects exact cards and the configuration/interface showcases;
-all three comparisons and all alternatives remain required in confirmation.
+- **Scientific source:** `d99c1872daf035d0f9544d4f249e7e7da4368ec5`.
+- **Confirmation protocol:**
+  `74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7`;
+  lock commit `e2d97f3` precedes October extraction and test access.
+- **Development:** 13 contract/optimality/replay checks; 2,160 episodes across
+  twelve profiles and six operators; ten snapshot comparators; five renderers;
+  interface fault injection and known-probability uncertainty validation.
+  Development selected control/interface showcases and exact cards, retaining
+  every registered comparison and alternative in confirmation.
+- **Fresh inventory:** 24 synthetic worlds shared by two adapters, twelve locked
+  October days, 426 extracted observed requests/425 retained simulation inputs,
+  43,200 snapshot rows and 12,960 exactly replayed episodes. Decisions and service
+  outcomes are simulated. The 120 selected traces contain 52 eligible records;
+  no low-effect case was replaced. There are 1,024 fresh teacher draws.
+- **Supported capabilities:** 22.2% lower mean KL distortion than the adjacent
+  exact-target comparator (difference -0.368 [-0.374, -0.362] nats); zero tested
+  canonical menu/transport error; 1,200/1,200 injected faults rejected.
+  D-based controls attain the same specifications. Exact cards deliver numerical
+  support for 52/52 eligible traces with no rendering-model calls.
+- **Limits:** semantic trace improvement remains unestablished: Ministral detects
+  only 32/48 semantic corruptions, failing its frozen gate. Judges support 47/52
+  and 51/52 cards versus 13/52 and 43/52 long free renderings, with disagreement
+  preserved. Explicit control worsens teacher fidelity (corrected response error
+  0.0039 to 0.0441). Miss fractions remain near ceiling across all six operators;
+  no municipal service improvement or human-learning gain is established.
+  The 94.5--95.25% interval coverage is limited to four artificial settings.
+- **Failures retained:** two NYC HTTP 503 errors before an unchanged successful
+  retry; initial Gemma KV-cache load failure; development prompt/calibration
+  failures; truncated text and 51 invalid confirmation Ministral judgements;
+  initial plot-label/layout and author-whitespace check failures. Final
+  contextual presentation reviews disagree (Gemma 8/8 claims and 4/4 figures
+  accepted; Ministral 1/8 claims accepted). Neither overrides scientific gates.
+- **Checks/resources:** all delivery checks pass, including independently
+  recomputing 120 ledgers/247 interventions and a separate-process JSON check.
+  All 48,292 recorded model attempts are complete (4,543 extension attempts).
+  Extension inference-server wall time is 2,064.38 seconds including the failed
+  load; fresh scenario CPU time is 956.96 seconds. Budgets are respected.
+- **Deliverables:** [capability report](docs/capability_extension.md),
+  [new anonymous manuscript](paper/capability_extension/review.pdf),
+  [prototype commands](extension_v2/report_usage.md),
+  [execution notes](docs/capability_execution_notes.md), and
+  [compact results](results/extension_v2/).
+- **Working evidence:** `/workspace/operator_models_evidence/extension_v2`.
+  Packages are in its `delivery/` directory. All three supplied authors are in
+  `capability-identified-source.zip` and `capability-identified.pdf`.
+- **Final packaging:** verified archive/durable-transfer and storage-cleanup
+  metadata follow the delivery source commit in `results/extension_v2/artifacts.json`.
+  Restore the verified `study-complete-v1.tar.gz` dependency before overlaying
+  the extension archive. No paid resources were provisioned; no push or upload.
 
-Scientific source: `d99c1872daf035d0f9544d4f249e7e7da4368ec5`.
-Fresh confirmation protocol:
-`74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7`.
-The source/selection lock was created before October extraction.
-
-Fresh scenario confirmation is complete: 24 synthetic worlds in two adapters,
-all 12 locked October days, 43,200 snapshot rows and 12,960 episodes with exact
-replay. The run used 956.96 CPU seconds. It selected 120 traces, 52 directionally
-eligible, without replacing low-effect records. Two NYC HTTP 503 extraction
-failures preceded the successful unchanged retry; logs remain in evidence.
-
-Pending: fresh generative reference/trace audits, final analysis, four figures,
-capability manuscript, presentation reviews, verified archive and final commit.
-The `report_finish.py --await-simulation` driver is running on the Pod and will
-continue those stages through delivery checks; avoid starting a second driver.
-
-Extension evidence: `/workspace/operator_models_evidence/extension_v2`.
-Exact resume command if the current driver exits with an infrastructure or
-presentation failure (completed generative stages are reused):
+All experimental and review drivers have finished. Exact next command on the
+existing Pod (verification only, no model server or new sampling):
 
 ```bash
 cd /workspace/ICAISC2027/configurable_operator_models
-/workspace/operator_models_runtime/bin/python extension_v2/report_finish.py
+/workspace/operator_models_runtime/bin/python extension_v2/report_verify.py
 ```
 
 ## Preserved first study

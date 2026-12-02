@@ -1,0 +1,6 @@
+condition,different_verdict_or_issues,eligible
+free192,44,52
+free512,40,52
+atomic,32,52
+cards,5,52
+guarded,6,52
