@@ -1,5 +1,40 @@
 # Execution handoff
 
+## Active capability extension (December 2)
+
+The user authorized broader experiments aligned with the original proposal's
+operator-modeling capabilities. `extension_v2/PROTOCOL.md` defines the separate
+exploration and confirmation boundary; design commit `5d26e10` is on `main`.
+The original study below is preserved.
+
+Completed extension development: 13 contract/optimality/replay tests; 2,160
+episodes across 12 profiles and six operators, all replayed; ten snapshot
+comparators; interface checks; and a known-probability uncertainty experiment.
+The studentized correction attained 94.5--95.25% coverage in its four declared
+artificial settings; this is limited calibration evidence. Rendering exploration
+retains short/long free text, atomic text, executable cards and guarded selection.
+The final shared rubric gives Gemma a passing combined calibration; Ministral
+still fails semantic detection (24/32). Prior subtraction-direction errors,
+contradictory verdicts, server failure and all raw reviews remain retained.
+Development selects exact cards and the configuration/interface showcases;
+all three comparisons and all alternatives remain required in confirmation.
+
+Pending: source/selection freeze, fresh
+24-world/two-adapter and 12-October-day confirmation, analysis, four new figures,
+capability report/manuscript extension, verified archive and final commit.
+October data and confirmation outcomes have not been accessed.
+
+Extension evidence: `/workspace/operator_models_evidence/extension_v2`.
+Exact next command after committing this implementation milestone (supply its
+full commit hash):
+
+```bash
+cd /workspace/ICAISC2027/configurable_operator_models
+/workspace/operator_models_runtime/bin/python extension_v2/study.py freeze --source-commit <implementation-commit>
+```
+
+## Preserved first study
+
 - **Completed:** implementation, source/model/venue verification, bounded pilot,
   both protocol locks, matched fitting, fixed experiments, analysis, 21 compact
   tables, four empirical figures, independent claim/figure reviews, and anonymous

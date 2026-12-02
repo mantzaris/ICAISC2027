@@ -84,17 +84,36 @@ confirmation outcomes. Evaluate two rollout replicates and three neural seeds.
 
 Select at most three showcase families using development evidence of benefit,
 capability relevance and cost; always publish the complete confirmation matrix.
-Selection is frozen before confirmation. An illustrative case is the median
-development-selected effect stratum with hash-first confirmation record, not the
-largest favorable test example. A failed confirmation is displayed as a failure.
+Selection is frozen before confirmation. For an illustrative case, rank A/B/
+historical strata by mean absolute development profile-induced miss change in
+the controlled P operator and take the median stratum. Use its hash-first
+controlled confirmation trace with a nonempty ledger, without an effect-size or
+explanation-quality filter. A failed confirmation is displayed as a failure.
+
+Development clarification before confirmation: the control comparison uses KL
+distortion against the direct adjacent-delay replacement at the same requested
+settings, rather than treating a native model as if it promised those targets.
+Select the trace implementation by the smaller supported fraction across the
+two development auditors, breaking ties by fewer model calls and then name;
+compare it with the stronger 512-token renderer and retain all five conditions.
+Evaluate all three comparisons and apply Holm even if only some families qualify
+for showcasing. Timing uses five warmed, interleaved complete-episode CPU blocks.
 
 Fresh generative checks use hash-selected new observations/traces: at most 64
-reference snapshots with 16 independent teacher draws, and 120 trace records
+reference snapshots (32 fixed-prefix latency pairs, .25 versus .75) with 16
+independent teacher draws per endpoint, and 120 trace records
 balanced across A/B/historical sources. No effect-size threshold is used to
 replace low-effect traces. Both independent generative auditors receive all
 conditions in blinded order and separate newly seeded corruption challenges.
 Development calibration may change prompts before freeze; final failed
 calibration restricts semantic conclusions to descriptive results.
+
+The 24-record rendering development set uses native P. Confirmation allocates
+20 records per source/adapter to native P and 20 to the controlled P operator,
+for 120 total. This tests transfer of the selected renderer to the integrated
+controller, including interventions whose delay effect becomes zero under the
+requested-mean constraint. Keep those cases, show operator-specific results,
+and recompute each ledger with the operator that actually generated its action.
 
 ## Gates and reporting
 
@@ -104,11 +123,22 @@ zero interface leakage or replay mismatch; >=90% delivered trace coverage and
 >=95% numerical support, with all abstentions/fallbacks reported. These engineering
 targets verify declarations, not human validity. Require a paired benefit over
 the applicable baseline for a comparative headline. For generated semantic
-claims retain both judges' >=85% detection and <=10% false-alarm calibration
-targets. Display alternative methods, uncertainty and all failed gates.
+claims require each executable-check-plus-judge pipeline to attain >=85%
+detection and <=10% false alarms, with each generative judge separately detecting
+>=85% of semantic corruptions (reversal, causal subject, units, zero-effect
+overstatement). Half of confirmation's reversal corruptions alter prose only,
+leaving numerical fields correct. Numerical rejection is sufficient to reject
+a packet; acceptance still requires both valid numerical checks and a valid,
+nonabstaining semantic judgement. Keep model-only detection, false alarms and
+its original gate alongside pipeline results. This development revision follows
+the failed model-only calibration and is not a claim that it passed. Display
+alternative methods, uncertainty and all failed gates.
 
 World/day is the independent unit; seeds/replicates are averaged within units.
 Use 2,000 paired cluster bootstrap replicates and show effects and intervals.
+The development uncertainty experiment additionally evaluates studentized
+whole-world intervals because the first corrected percentile version still
+undercovered on known-probability problems; preserve both validation results.
 Apply Holm correction across the at most three frozen comparative headlines.
 Absolute conformance tests and stress matrices remain descriptive capability
 evidence. Do not add test cases after inspecting results. Supplemental analyses

@@ -3,3 +3,6 @@
 results/tables/*.csv -text -whitespace
 figures/*.svg -text -whitespace
 paper/generated_*.tex -text -whitespace
+results/extension_v2/*.csv -text -whitespace
+figures/extension_v2/*.svg -text -whitespace
+paper/capability_extension/generated_*.tex -text -whitespace
