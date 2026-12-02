@@ -29,8 +29,10 @@ complete results block, every equation/table/citation, all figure environments
 and all numerical tokens; [page-reduction checks](results/extension_v2/page_reduction.json)
 record the comparison. Details: [paper layout](docs/paper_format.md).
 
-The current presentation source commit, archive and four PDF/source package
-hashes are in
+Current presentation source: `6a447ae925466263d2300c0faa4b3fd84ecd07bb`.
+Its 28,736,272-byte supplement contains 103 verified entries. The archive, base
+dependencies and all four current PDF/source packages have verified durable
+SHA256 copies. Locations and hashes are in
 [paper_layout_artifacts.json](results/extension_v2/paper_layout_artifacts.json).
 Backup-verification metadata follow the archived presentation source snapshot.
 The preceding 14-page source is `844336b7947ab746a9e1147b556d4ebc5724fc79`;
