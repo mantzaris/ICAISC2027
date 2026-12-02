@@ -1,0 +1,43 @@
+{
+  "schema": "gprme.compact_analysis_clock_repair.v2",
+  "status": "complete_closed_matrix_audit_passed",
+  "recorded_utc": "2026-12-02T09:30:24.792407+00:00",
+  "original_auditor": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/analysis/analyze_compact_study_v1.py",
+    "sha256": "a7a349c2b827134b3dccafe22d59ff79461e2f461016a56f7b547a8b65846854"
+  },
+  "original_failure": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/analysis/audit.log",
+    "sha256": "292121002250980797b790872c45bc82cad9aebffb310d9278bc0f9dc61efcc0"
+  },
+  "corrected_auditor": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/analyze_compact_study_v2.py",
+    "sha256": "c21c79ffdd79fc42703f61ef0eb6d88c6841c9dc03ddf0886750f7ed4218508d"
+  },
+  "corrected_audit_log": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_analysis_repair_v2/audit.log",
+    "sha256": "182e18563c550f5d0994133fd518bd1c92a73db5c2b0399b0a0d308d971bd7bc"
+  },
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_analysis_repair_v2/results.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "tests": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_study_v1/analysis-clock-v2-tests.log",
+    "sha256": "57d1d50c359314b61ca07621c67841b5b05514174e0f9a0248855f1433dcd280"
+  },
+  "tests_passed": 7,
+  "correction": "Reference-clock classical/MAPPO responses legitimately lack physical model timestamps. Their availability must equal declared simulation availability. Generative timestamp and causality checks remain strict. Scoring, selection, estimands and experiment outputs unchanged.",
+  "new_model_calls": 0,
+  "new_training": false,
+  "rerun_experiments": false,
+  "closed_census_null_physical_timestamps": {
+    "CLASSICAL": 18247,
+    "MAPPO": 17585
+  },
+  "generative_completions_missing_physical_timestamps": 0,
+  "study_completion": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/study_complete.json",
+    "sha256": "75d9a404d1f146caea656167ee093ea8075a4dbbd939799040a1d44c69b58cac"
+  }
+}
