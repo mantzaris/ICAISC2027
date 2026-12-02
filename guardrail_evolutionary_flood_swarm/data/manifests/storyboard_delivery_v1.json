@@ -1,0 +1,62 @@
+{
+  "schema": "gprme.storyboard_delivery.v1",
+  "status": "all_exports_and_zip_members_verified_extracted_package_check_passed",
+  "created_utc": "2026-12-02T12:10:49.244877+00:00",
+  "source_commit": "a318509f20893d6f5a85ce5db0184c1c79d59123",
+  "exports": {
+    "ICAISC2027-swarm-storyboard-paper.pdf": {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-swarm-storyboard-paper.pdf",
+      "bytes": 327519,
+      "sha256": "ea9bb89490a2683dc599aee2c1823e874d1e18121f588452e892ec811df9a4f6",
+      "source": "manuscript/compact_storyboard_v3/paper.pdf"
+    },
+    "ICAISC2027-swarm-storyboard-supplement.pdf": {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-swarm-storyboard-supplement.pdf",
+      "bytes": 102628,
+      "sha256": "f8536ce7d376653289465c4ff9e19ca290fb32ba984d62f6b8054889e01b1762",
+      "source": "manuscript/compact_storyboard_v3/supplement.pdf"
+    },
+    "swarm-resilience-storyboard.png": {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/swarm-resilience-storyboard.png",
+      "bytes": 272902,
+      "sha256": "7f44b90498711af92f30933f450189115125f5da642b0613c3bbe8d60028fa33",
+      "source": "figures/compact_storyboard_v4/figure1_episode_storyboard.png"
+    },
+    "swarm-resilience-storyboard.pdf": {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/swarm-resilience-storyboard.pdf",
+      "bytes": 33692,
+      "sha256": "f014e07bef72f2ee0ea5b6d71e47eaca51c9136f8b407cf06f760fb3bba70b5e",
+      "source": "figures/compact_storyboard_v4/figure1_episode_storyboard.pdf"
+    },
+    "swarm-resilience-storyboard.svg": {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/swarm-resilience-storyboard.svg",
+      "bytes": 146737,
+      "sha256": "4d5a89509fe04e35e0bc433a5a6c7a30210313507a39d1648b18b692160edc4b",
+      "source": "figures/compact_storyboard_v4/figure1_episode_storyboard.svg"
+    }
+  },
+  "package": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-swarm-storyboard-sources.zip",
+    "bytes": 7604868,
+    "sha256": "e85407be5a700b14962dc2a933fc366d055a08faf4bd6ac3dfe261333ca12607",
+    "files": 777,
+    "uncompressed_bytes": 14436584
+  },
+  "package_manifest_sha256": "b338ed72ac5b11abe4a6ecf9c48c20a3418b45a3de0e083502868de1d81b3f72",
+  "extracted_package_check": {
+    "status": "reviewed_storyboard_artifact_bindings_verified",
+    "main_pages": 12,
+    "supplement_pages": 1,
+    "figure_page": 2,
+    "local_renders_checked": false
+  },
+  "review": "manuscript/compact_storyboard_v3/visual_review.json",
+  "revision": "data/manifests/storyboard_revision_v1.json",
+  "portable_rebuild": "data/manifests/storyboard_portable_rebuild_v1.json",
+  "backup": "data/manifests/closed_evidence_backup_20261202T120623572276Z.json",
+  "new_model_calls": 0,
+  "new_training_transitions": 0,
+  "no_push": true,
+  "no_submission": true,
+  "free_disk_bytes": 105260613632
+}
