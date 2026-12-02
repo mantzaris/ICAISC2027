@@ -1,0 +1,33 @@
+{
+  "schema": "gprme.selfcontained_delivery.v1",
+  "status": "single_pdf_and_portable_source_archive_verified",
+  "created_utc": "2026-12-02T16:54:21.933611+00:00",
+  "source_commit": "0411f703b3e3ad0ffc2c137b8ed0de8820c8a538",
+  "paper": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-self-contained-paper.pdf",
+    "bytes": 356095,
+    "sha256": "56496dc4242514ea1a58a7af4a77cb0b68380e2686c43fe3af386fc567ebd89a",
+    "source": "manuscript/compact_selfcontained_v4/paper.pdf",
+    "pages": 13
+  },
+  "source_package": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-self-contained-LaTeX.zip",
+    "bytes": 158469,
+    "sha256": "e0cc652e84e5833333d0c3ffd0b37635daeb453c493b10951e6dae42c0e6b74e",
+    "files": 11,
+    "documents": 1,
+    "scope": "Portable manuscript LaTeX and all five vector figures; full study implementation remains in repository."
+  },
+  "zip_member_hashes_and_extraction_verified": true,
+  "extracted_source_bytes_identical_to_verified_portable_rebuild": true,
+  "review": "manuscript/compact_selfcontained_v4/visual_review.json",
+  "revision": "data/manifests/selfcontained_revision_v1.json",
+  "portable_rebuild": "data/manifests/selfcontained_portable_rebuild_v1.json",
+  "backup": "data/manifests/closed_evidence_backup_20261202T165249184379Z.json",
+  "supplement_required": false,
+  "new_model_calls": 0,
+  "new_training_transitions": 0,
+  "no_push": true,
+  "no_submission": true,
+  "free_disk_bytes": 104456441856
+}
