@@ -10,6 +10,7 @@ from matplotlib.text import Text
 
 from operator_models.common import digest, file_hash, now, require_runpod, write_json
 from study import PROJECT, paths, profiles, require_lock
+from report_paper import replace_block, sync_figure
 
 
 PAPER_TITLE = "Configurable Operator Decision Models for Constructive Test and Evaluation"
@@ -188,6 +189,7 @@ def main():
         if suffix=="pdf": options["metadata"]=dict(Title="One scenario, configurable operators",Creator="RunPod Matplotlib")
         fig.savefig(output/f"application_storyboard.{suffix}",**options)
     plt.close(fig)
+    sync_figure("application_storyboard.pdf")
     narrative = (
         "Figure~\\ref{fig:application} illustrates the intended application: an exercise designer "
         "configures synthetic participants, runs matched municipal scenarios, and inspects "
@@ -195,10 +197,11 @@ def main():
         "selected case discussed in the results.\n\n"
         "\\begin{figure}[tbp]\\centering\n"
         "\\includegraphics[width=\\linewidth]{application_storyboard.pdf}\n"
+        "\\Description{Four connected panels show municipal scenario setup, synthetic operator configuration, repeated runs with shared seeds, and decision replay with evidence contrasts. The recorded inset shows a four-minute wait and a 1.14 percentage-point decrease in wait probability when reported urgency is hidden. The map and paths are schematic; the inset is a model-output contrast.}\n"
         "\\caption{"+caption.replace("%",r"\%")+"}\\label{fig:application}\n"
         "\\end{figure}\n"
     )
-    (PROJECT/"paper/capability_extension/generated_storyboard.tex").write_text(narrative)
+    replace_block("STORYBOARD",narrative)
     record=dict(timestamp=now(),protocol_hash=lock["protocol_hash"],scientific_source_commit=lock["source_commit"],
         paper_title=PAPER_TITLE,bid_title=BID_TITLE,bid_url=BID_URL,caption=caption,
         width_inches=7.8,minimum_printed_text_points=minimum,all_text_inside_canvas=True,

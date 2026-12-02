@@ -17,6 +17,8 @@ The complete study is resumed with these commands, in order:
 /workspace/operator_models_runtime/bin/python extension_v2/report_storyboard.py
 /workspace/operator_models_runtime/bin/python extension_v2/report_prepare.py
 /workspace/operator_models_runtime/bin/python extension_v2/report_build.py
+/workspace/operator_models_runtime/bin/python extension_v2/report_format.py
+/workspace/operator_models_runtime/bin/python extension_v2/report_verify.py
 ```
 
 Completed scientific records are reused by call/episode identifiers. Do not edit
@@ -59,3 +61,18 @@ illustrations, not new measured geography or trajectories. Regenerate its PDF,
 editable SVG and PNG with `report_storyboard.py`, then run `report_prepare.py`,
 `report_build.py` and `report_verify.py`. The four empirical figures are retained;
 the manuscript has five figures including the new overview.
+
+The current draft lives directly in `paper/`: `main.tex` is the only manuscript
+text source, with `references.bib`, all five figure PDFs, `llncs.cls` and
+`splncs04.bst` alongside it. `report_prepare.py` refreshes marked blocks inside
+that file; no generated `.tex` fragments are used. `report_build.py` compiles
+clean, isolated copies of the directory and writes `paper/main.pdf`. It also
+creates flat anonymous and identified source ZIPs under the external evidence
+directory's `delivery/`. The identified ZIP's `main.tex` displays the authors
+by default; the repository draft and anonymous ZIP compile anonymously.
+
+`report_format.py` checks the retained ICAISC instructions and official Springer
+class/style hashes, fonts, print area, captions, figure descriptions, abstract,
+author order and confirmed declarations. See `docs/paper_format.md` for TeX
+dependencies and page guidance. Rebuilding layout makes no language-model calls
+and does not revise the scientific lock or cached findings.

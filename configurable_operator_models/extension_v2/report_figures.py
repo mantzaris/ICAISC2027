@@ -18,6 +18,7 @@ import numpy as np
 from operator_models.common import file_hash, now, require_runpod, write_json
 from analysis import infer
 from study import aggregate, paths, require_lock, PROJECT, csv_write
+from report_paper import sync_figure
 
 LABEL={"R":"Rule", "D":"D", "K":"RKD", "P":"P", "canonical_P":"Canonical P",
        "canonical_D":"Canonical D", "override_P":"Adjacent", "project_P":"Controlled P",
@@ -72,6 +73,7 @@ def save(fig,number,output,manifest):
     fig.canvas.draw()
     for suffix in ("pdf","png"):
         fig.savefig(output/f"figure{number}.{suffix}",dpi=180,metadata={"Creator":"RunPod Matplotlib"} if suffix=="pdf" else None)
+    sync_figure(f"figure{number}.pdf")
     scale=(122/25.4)/fig.get_size_inches()[0]
     texts=[t for t in fig.findobj(Text) if t.get_visible() and t.get_text()]
     manifest[str(number)]=dict(caption=CAPTIONS[number],width_inches=float(fig.get_size_inches()[0]),

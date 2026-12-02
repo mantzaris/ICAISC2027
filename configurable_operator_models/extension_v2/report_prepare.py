@@ -7,6 +7,14 @@ from operator_models.common import now, require_runpod, write_json
 from study import PROJECT, paths, require_lock, aggregate, csv_write
 from report_figures import CAPTIONS, PN, PROFILES, readcsv
 from report_storyboard import PAPER_TITLE
+from report_paper import replace_block
+
+DESCRIPTIONS = {
+    1: "Four panels compare requested and realized delay, KL distortion, stale-assignment budget exceedance, and action-delay entropy. Both controllers attain the specified mean delays; conditional projection preserves more of the native distribution than adjacent replacement. Component ablations and ordinary-distillation controls remain visible.",
+    2: "Four panels show profile-induced changes in simulated misses, absolute miss fractions by demand stress, estimated gains from paired scenarios, and observed, extracted, and retained NYC request counts. Simulated misses remain near ceiling. Observed arrivals are distinguished from synthetic decisions and outcomes.",
+    3: "Four panels compare all five rendering conditions using numerical and generative support, corruption detection, invalid renderings and model-call cost, and support by operator. Exact cards cover eligible numerical evidence, while judge disagreement and a failed semantic calibration gate prevent a semantic-improvement conclusion.",
+    4: "Four panels show menu-order sensitivity, complete-episode CPU timings, interval coverage on artificial problems, and corrected teacher-response errors. Canonical ordering removes tested menu error. Studentized corrected intervals improve coverage in the four tested settings; explicit controls worsen teacher fidelity. Negative corrected estimates remain shown.",
+}
 
 
 def tex(text):
@@ -27,7 +35,6 @@ def main():
     facts=json.loads((results/"report_facts.json").read_text())
     CAPTIONS.update({int(k):v["caption"] for k,v in json.loads((results/"figures.json").read_text())["figures"].items()})
     summary=facts["confirmation"];judges=facts["judges"];render=facts["rendering"]
-    paper=PROJECT/"paper/capability_extension";paper.mkdir(parents=True,exist_ok=True)
     get=lambda m,k:next(r for r in facts["snapshot_digest"] if r["method"]==m and r["metric"]==k)
     precision=readcsv(results/"confirmation_precision.csv")
     reference=readcsv(results/"reference_summary.csv")
@@ -52,7 +59,7 @@ def main():
         "Independent generative auditors retain calibration failures and disagreement. Controls reduce teacher agreement and service misses remain near ceiling. A finite-reference correction improves interval coverage on declared artificial problems. "
         "These results support scoped capabilities for synthetic scenario exercises, not human behavioral validity, trainee learning gains, or a new optimization principle.\n"
         r"\keywords{Configurable operators \and Generative distillation \and Simulation \and Auditable traces}"+"\n"+r"\end{abstract}"+"\n")
-    (paper/"generated_abstract.tex").write_text(abstract)
+    replace_block("ABSTRACT",abstract)
     parts=[]
     parts.append(f"The frozen confirmation completed {summary['episode_count']:,} episodes, all exactly replayed, over {24+facts['eligible_historical_days']} independent worlds/days (24 synthetic worlds shared by A/B and {facts['eligible_historical_days']} eligible historical days). "
         f"The October extraction retained {facts['extracted_requests']:,} observed records from {facts['observed_requests']:,} category-filtered requests; {facts['simulation_requests']:,} records entered the thinned scenarios. "
@@ -67,7 +74,7 @@ def main():
     pvals=summary["holm_adjusted_p"]
     parts.append(f"Holm-adjusted one-sided $p$-values are {pvals['configuration_control']:.4f}, {pvals['interface_repeatability']:.4f} and {pvals['trace_delivery']:.4f} for control, interface and trace families, respectively. "
         "The trace decision also incorporates the independent calibration gates; a small comparative $p$-value alone is insufficient.\n")
-    parts.append(r"\subsection{Behavior control and scenario consequences}"+"\n")
+    parts.append(r"\subsection{Behavior Control and Scenario Consequences}"+"\n")
     parts.append(f"The controlled P model's maximum requested-delay error is ${scientific(summary['controls']['maximum_delay_error'])}$ simulated minutes and its maximum soft-policy exceedance is ${scientific(summary['controls']['maximum_policy_exceedance'])}$. "
         "These numerical conformance results follow the declared constraints. The stronger empirical question is their cost relative to a transparent exact-target alternative. "
         f"Mean KL to native P is {get('project_P','kl_to_native')['estimate']:.3f} for projection versus {get('override_P','kl_to_native')['estimate']:.3f} for adjacent replacement ({reduction:.1f}\\% less distortion). "
@@ -85,7 +92,7 @@ def main():
         r=next(r for r in precision if r["method"]=="project_P" and r["profile"]==profile and r["metric"]=="miss_fraction")
         parts.append(f"{PN[profile]} & {r['effect_estimate']:+.3f} [{r['effect_lower']:+.3f}, {r['effect_upper']:+.3f}] & {r['variance_ratio']:.2f}\\\\\n")
     parts.append(r"\bottomrule\end{tabular}\end{table}"+"\n"+figure(2))
-    parts.append(r"\subsection{Trace delivery and disagreement}"+"\n")
+    parts.append(r"\subsection{Trace Delivery and Disagreement}"+"\n")
     parts.append(f"Of 120 hash-selected native/controlled traces, {eligible} meet the directional eligibility threshold. "
         f"Exact cards cover all {eligible} with numerically supported fields, using zero rendering-model calls. The two auditors support {support_text} card cases, compared with {baseline_text} for free512. "
         f"The short renderer produces {render['free192']['invalid']}/120 invalid delivered outputs; free512 produces {render['free512']['invalid']}/120. "
@@ -104,7 +111,7 @@ def main():
             f"Its first urgency intervention gives a base-minus-hidden selected-action probability contrast {claim['action_probability_effect']:+.5f} and expected-decision-delay contrast {claim['delay_minutes_effect']:+.5f} minutes. "
             "The card names the intervention and units without turning this model-output difference into a claim about service causation. The case was hash-selected in the median development-effect stratum, not chosen for favorable confirmation behavior.\n")
     parts.append(figure(3))
-    parts.append(r"\subsection{Interfaces, execution cost and estimation}"+"\n")
+    parts.append(r"\subsection{Interfaces, Execution Cost and Estimation}"+"\n")
     parts.append(f"The versioned boundary detects {summary['integration']['detected']:,}/{summary['integration']['faults']:,} injected faults; maximum JSON-transport and canonical-P reordering errors are both zero. "
         "Canonical D provides the same architectural invariance control. Native R is also order insensitive, so the result concerns removal of a neural display-rank dependency. "
         "Five warmed interleaved CPU blocks show the runtime cost of adding validation and projection (Fig.~\\ref{fig:cap4}); offline ledger construction, text rendering and audits are excluded. This is separate from the original teacher-versus-student comparison that included ledger construction.\n")
@@ -116,14 +123,14 @@ def main():
         f"There are {facts['reference_metadata']['invalid']}/{facts['reference_metadata']['draws']} invalid final reference decisions, retained with the shared fallback. "
         "These diagnostic contrasts show the compatibility or cost of imposing new targets; they do not retest the original fidelity hypotheses.\n")
     parts.append(figure(4))
-    (paper/"generated_results.tex").write_text("\n".join(parts))
+    replace_block("RESULTS","\n".join(parts))
     conclusion=(r"\section{Conclusion}"+"\n"
         "A broader capability evaluation exposes useful design choices beyond a single distillation objective. "
         f"The frozen behavior-control and interface comparisons are {support_label('configuration_control')} and {support_label('interface_repeatability')}, respectively; the semantic trace-improvement claim is {support_label('trace_delivery')}. "
         "The evidence supports explicit synthetic specifications, repeatable ensembles and executable traces within a bounded prototype. "
         "It also preserves the original fidelity nulls, teacher-fidelity tradeoffs and unreliable auditor behavior. "
         "The contribution is this measured, reproducible configuration-and-audit workflow; no new core optimization principle or human-training benefit is claimed.\n")
-    (paper/"generated_conclusion.tex").write_text(conclusion)
+    replace_block("CONCLUSION",conclusion)
     bullets=[
         f"Fresh inventory: {summary['episode_count']:,} simulated episodes across 24 synthetic worlds in two adapters and {facts['historical_days']} October days, all exactly replayed; {facts['extracted_requests']:,} observed requests were extracted ({facts['simulation_requests']:,} observed records retained as simulation inputs). These are finite inventory and replay-check counts.",
         f"At identical target settings, controlled P has {reduction:.1f}% lower mean KL distortion than adjacent replacement: absolute means {get('project_P','kl_to_native')['estimate']:.3f} versus {get('override_P','kl_to_native')['estimate']:.3f}; their signed difference is {interval(summary['configuration_comparison'])} nats. Conformance is structural; this measures distribution preservation, not novelty of projection.",
@@ -148,7 +155,7 @@ def main():
     report+="\nAll development prompt failures, invalid generations, fallbacks and disagreement remain in the evidence. No human ratings or adjudication were used. Plot and source paths are relative to this report:\n\n"
     report+="- [Application storyboard](../figures/extension_v2/application_storyboard.pdf): a schematic scenario/configuration/run/review workflow with an inset from the prospectively selected synthetic trace. The paper presents this overview before the four empirical figures below.\n"
     for number in range(1,5):report+=f"- [Figure {number}](../figures/extension_v2/figure{number}.pdf): {CAPTIONS[number]}\n"
-    report+=f"\n[Anonymous manuscript](../paper/capability_extension/review.pdf). [Complete compact matrix](../results/extension_v2/). Scientific source `{lock['source_commit']}`; protocol `{lock['protocol_hash']}`. Raw evidence: `/workspace/operator_models_evidence/extension_v2`. See [HANDOFF](../HANDOFF.md) and the artifact manifest for the durable archive and exact next command.\n"
+    report+=f"\n[Current manuscript](../paper/main.pdf). [Single LaTeX source](../paper/main.tex). [Complete compact matrix](../results/extension_v2/). Scientific source `{lock['source_commit']}`; protocol `{lock['protocol_hash']}`. Raw evidence: `/workspace/operator_models_evidence/extension_v2`. See [HANDOFF](../HANDOFF.md) and the artifact manifest for the durable archive and exact next command.\n"
     report_path=PROJECT/"docs/capability_extension.md";report_path.write_text(report)
     claims=[
         dict(id="inventory",claim=bullets[0],evidence=dict(episodes=summary["episode_count"],replays=summary["exact_replays"],synthetic_worlds=24,adapters=2,days=facts["historical_days"],category_filtered_population=facts["observed_requests"],extracted=facts["extracted_requests"],retained=facts["simulation_requests"])),
@@ -162,11 +169,12 @@ def main():
     write_json(results/"manuscript_claims.json",claims)
     write_json(results/"manuscript.json",dict(timestamp=now(),protocol_hash=lock["protocol_hash"],source_commit=lock["source_commit"],
         title=PAPER_TITLE,claims=len(claims),report=str(report_path)))
-    print(json.dumps(dict(report=str(report_path),claims=len(claims),generated_tex=3)),flush=True)
+    print(json.dumps(dict(report=str(report_path),claims=len(claims),manuscript="paper/main.tex",updated_blocks=3)),flush=True)
 
 
 def figure(number):
     return (r"\begin{figure}[tbp]\centering"+"\n"+f"\\includegraphics[width=\\linewidth]{{figure{number}.pdf}}\n"+
+        "\\Description{"+tex(DESCRIPTIONS[number])+"}\n"+
         "\\caption{"+tex(CAPTIONS[number])+"}\\label{fig:cap"+str(number)+"}\n"+r"\end{figure}"+"\n")
 
 

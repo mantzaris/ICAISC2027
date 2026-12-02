@@ -15,6 +15,7 @@ from study import paths, require_lock
 parser = argparse.ArgumentParser()
 parser.add_argument("--source-commit", required=True)
 parser.add_argument("--source-snapshot", required=True, type=Path)
+parser.add_argument("--label", choices=("storyboard","self-contained-paper"), default="storyboard")
 args = parser.parse_args()
 require_runpod()
 lock = require_lock()
@@ -34,7 +35,7 @@ dependencies = [dict(file=base["file"],sha256=base["sha256"],durable_path=base["
     base["required_prior_archive"]]
 evidence = evidence_root()
 directory = Path("/workspace/operator_models_archives")
-stem = f"capability-storyboard-{args.source_commit[:12]}"
+stem = f"capability-{args.label}-{args.source_commit[:12]}"
 archive = directory/f"{stem}.tar.gz"
 if archive.exists(): raise RuntimeError("Presentation archive names are immutable")
 folders = [root/"delivery", root/"servers", root/"sources", evidence/"generations/extension_presentation"]
@@ -54,10 +55,10 @@ with tempfile.TemporaryDirectory(prefix="storyboard-archive-",dir=directory) as 
             inventory.append(dict(path=name,bytes=len(content),sha256=hashlib.sha256(content).hexdigest()))
         for path in sorted(files): add(str(path.relative_to(evidence)),path.read_bytes())
         add("generations/calls.sqlite",database.read_bytes())
-        add(f"source/capability-storyboard-{args.source_commit}.tar",args.source_snapshot.read_bytes())
+        add(f"source/capability-{args.label}-{args.source_commit}.tar",args.source_snapshot.read_bytes())
         contents=dict(timestamp=now(),source_commit=args.source_commit,protocol_hash=lock["protocol_hash"],
             required_prior_archives=dependencies,files=inventory,
-            restoration="Restore study-complete-v1, then the base capability archive, then this supplement. The tracked source tar and delivery packages contain the revised title and fifth figure.")
+            restoration="Restore study-complete-v1, then the base capability archive, then this supplement. Extract the latest tracked source tar into a fresh source directory, not over superseded paper sources. The delivery ZIPs are independently self-contained.")
         payload=json.dumps(contents,indent=2).encode()
         info=tarfile.TarInfo("ARCHIVE_MANIFEST.json")
         info.size=len(payload)
@@ -75,7 +76,7 @@ record=dict(timestamp=now(),source_commit=args.source_commit,protocol_hash=lock[
     file=archive.name,bytes=archive.stat().st_size,sha256=file_hash(archive),entries=len(inventory),
     all_entries_verified=True,working_path=str(archive),durable_path=str(durable/archive.name),
     required_prior_archives=dependencies,packages=packages,backup_verification="pending durable transfer",
-    scope="Title/application-figure presentation supplement; original scientific records and decisions are unchanged.")
-write_json(results/"presentation_artifacts.json",record)
+    scope=f"{args.label} presentation supplement; original scientific records and decisions are unchanged.")
+write_json(results/("paper_layout_artifacts.json" if args.label=="self-contained-paper" else "presentation_artifacts.json"),record)
 write_json(directory/f"{stem}.json",record)
 print(json.dumps(record,indent=2),flush=True)

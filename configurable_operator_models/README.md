@@ -13,7 +13,7 @@ repeatable scenario ensembles, interfaces, trace delivery and uncertainty.
 Its [source/selection lock](results/extension_v2/confirmation_lock.json) precedes
 fresh October extraction and confirmation outcomes. The original study below
 remains preserved. See the [capability report](docs/capability_extension.md),
-[new manuscript](paper/capability_extension/review.pdf), and
+[current manuscript](paper/main.pdf), and
 [prototype commands and JSON client](extension_v2/report_usage.md).
 The paper is titled **Configurable Operator Decision Models for Constructive
 Test and Evaluation**. Its [application storyboard](figures/extension_v2/application_storyboard.pdf)
@@ -27,8 +27,30 @@ The first frozen experiment is complete: 11,819 observed arrivals across 95 days
 episodes. All episodes passed exact replay. H1, Hprev, Hmix and H2 were not
 established; H3 measured 111.6× complete-episode speedup on this Pod. These are
 synthetic-model results. The [numerical summary](results/summary.json) preserves
-every registered decision; the [review manuscript](paper/review.pdf) explains
-the finite-reference interval limitation and failed coverage/calibration gates.
+every registered decision. The original manuscript is preserved in the first-study
+source and evidence archives; the current paper also reports its null results,
+finite-reference interval limitation and failed coverage/calibration gates.
+
+The current paper is self-contained in `paper/`: [main.tex](paper/main.tex) is
+the sole LaTeX text source, [references.bib](paper/references.bib) is its local
+bibliography, and all five figure PDFs and the official class/style files sit
+beside them. `main.pdf` is the latest anonymous draft. Author details are inline
+in a conditional block in `main.tex`; the delivery builder creates an identified
+source package that compiles with all three authors by default. Alexander V.
+Mantzaris is first and corresponding author. See [format verification](docs/paper_format.md).
+
+To rebuild the current draft on RunPod, use:
+
+```bash
+cd /workspace/ICAISC2027/configurable_operator_models
+/workspace/operator_models_runtime/bin/python extension_v2/report_build.py
+/workspace/operator_models_runtime/bin/python extension_v2/report_format.py
+/workspace/operator_models_runtime/bin/python extension_v2/report_verify.py
+```
+
+`report_prepare.py` refreshes explicitly marked numerical prose inside `main.tex`;
+it creates no subsidiary LaTeX files. A plain `latexmk -pdf main.tex` also works
+from an isolated copy of `paper/` with the documented TeX packages installed.
 
 All scientific commands run on the authorized RunPod. Local work is source
 editing, Git, transfer, and integrity verification. The scientific environment
@@ -46,7 +68,10 @@ pilot calls. Final scientific source and selected checkpoint hashes are bound
 in `results/manifests/protocol_freeze.json` before test access. Do not edit them
 in place or retune against test outcomes.
 
-The executed sequence is:
+The following is the historical first-study sequence. To reproduce its old
+reporting stages, restore the recorded first-study source snapshot into a
+separate directory; its generators target the old paper layout. Use the commands
+above for the current paper.
 
 For an existing locked run, resume the unfinished stage from the handoff.
 Do not rerun source/model preflight and replace its pinned metadata; a new
@@ -89,19 +114,18 @@ Cached reference generations are replayed, not resampled selectively. Repeated
 scientific commands validate immutable records; fresh runtime benchmarks require
 fresh registered blocks, and cannot use cached generations as fast inference.
 
-Compact numerical tables live in `results/tables/`; four empirical figures in
-`figures/`; manuscript sources in `paper/`. The separate artificial reporting
+Compact first-study numerical tables live in `results/tables/`; its four empirical figures in
+`figures/`. The separate artificial reporting
 dry run exercises the pipeline without test data and deletes all fixture outputs.
-It does not supply any empirical values. `scripts/build_paper.py` compiles an
-isolated source package on RunPod. `paper/authors.tex` contains the user-supplied
-author metadata; `main.tex` builds anonymously and `identified.tex` builds the
-separate identified version. The anonymous source archive excludes author files.
+It does not supply any empirical values. The archived `scripts/build_paper.py`
+compiles the historical source package on RunPod. Its former multiple-source
+layout is retained in the archives and Git history.
 
 The 21 compact CSV tables reproduce the four figures. Restoring the evidence
 archive also permits numerical analysis from saved predictions and reference
 draws without loading any model weights. Use the locked runtime on RunPod;
 fresh language-model sampling is not an exact reproduction of archived outputs.
-For a reporting rebuild, run `analyze`, `render_print_figures.py`,
+For a first-study reporting rebuild in that restored directory, run `analyze`, `render_print_figures.py`,
 `report_failures.py`, `prepare_paper.py`, `verify_report.py`, and `build_paper.py`
 in that order. Re-audit changed claim/image hashes before delivery; existing
 matching calls are cached. The final delivery check itself makes no model calls.

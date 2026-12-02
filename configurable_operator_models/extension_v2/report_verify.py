@@ -1,6 +1,7 @@
 """Delivery consistency and separate-process adapter smoke checks on RunPod."""
 import copy
 import json
+import re
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -12,12 +13,14 @@ from operator_models.common import digest,evidence_root,file_hash,now,require_ru
 from operator_models.models import action_order,intervention_ledger
 from operator_models.simulator import DELAYS
 from study import PROJECT,paths,predictors,require_lock
+from report_paper import PAPER, FIGURES
 
 require_runpod();lock=require_lock();root,results=paths();torch.set_num_threads(1)
 execution=json.loads((results/"confirmation_execution.json").read_text())
 summary=json.loads((results/"confirmation_summary.json").read_text())
 facts=json.loads((results/"report_facts.json").read_text())
 build=json.loads((results/"paper_build.json").read_text())
+format_report=json.loads((results/"conference_format.json").read_text())
 figures=json.loads((results/"figures.json").read_text())
 storyboard=json.loads((results/"storyboard.json").read_text())
 checks={}
@@ -38,10 +41,14 @@ checks["print_text_size"]=min(item["minimum_printed_text_points"] for item in fi
 checks["storyboard_matches_bytes"]=all(file_hash(PROJECT/f"figures/extension_v2/application_storyboard.{suffix}")==expected for suffix,expected in storyboard["files"].items())
 checks["storyboard_print_size_and_bounds"]=storyboard["minimum_printed_text_points"]>=8 and storyboard["all_text_inside_canvas"]
 checks["four_empirical_figures_plus_overview"]=build["figure_count"]==5 and build["empirical_figure_count"]==4 and all(
-    len([name for name in version["source_files"] if name.startswith("figures/") and name.endswith(".pdf")])==5 for version in build["versions"].values())
-checks["paper_title_consistency"]=storyboard["paper_title"]==json.loads((results/"manuscript.json").read_text())["title"] and storyboard["paper_title"] in (PROJECT/"paper/capability_extension/main.tex").read_text()
+    sorted(name for name in version["source_files"] if name.endswith(".pdf"))==sorted(FIGURES) for version in build["versions"].values())
+checks["paper_title_consistency"]=storyboard["paper_title"]==json.loads((results/"manuscript.json").read_text())["title"] and storyboard["paper_title"] in (PAPER/"main.tex").read_text()
 checks["paper_packages_match_bytes"]=all(file_hash(Path(item["path"]))==item["sha256"] for item in build["files"].values())
-checks["review_pdf_matches_build"]=file_hash(PROJECT/"paper/capability_extension/review.pdf")==build["review_pdf_sha256"]
+checks["main_pdf_matches_build"]=file_hash(PAPER/"main.pdf")==build["main_pdf_sha256"]
+checks["conference_format_matches_current_paper"]=format_report["passed"] and file_hash(PAPER/"main.tex")==format_report["main_source_sha256"] and file_hash(PAPER/"main.pdf")==format_report["main_pdf_sha256"]
+checks["sole_latex_source"]=sorted(p.name for p in PAPER.rglob("*.tex"))==["main.tex"] and not re.search(r"\\(?:input|include)\b",(PAPER/"main.tex").read_text())
+checks["self_contained_paper_assets"]=all(file_hash(PAPER/name)==file_hash(PROJECT/"figures/extension_v2"/name) for name in FIGURES) and (PAPER/"references.bib").is_file() and (PAPER/"llncs.cls").is_file() and (PAPER/"splncs04.bst").is_file()
+checks["flat_single_source_packages"]=all(version["flat"] and [name for name in version["source_files"] if name.endswith(".tex")]==["main.tex"] and all("/" not in name for name in version["source_files"]) for version in build["versions"].values())
 checks["author_boundary"]=build["anonymous_author_check"] and build["identified_default_entry_check"]
 checks["resolved_references"]=not any("undefined" in w for w in build["warnings"])
 checks["preconfirmation_contract_checks"]=json.loads((results/"tests.json").read_text())["passed"]
