@@ -1,0 +1,1 @@
+{"cases":40,"detection":0.8,"false_alarm":0.0,"generation_revision":"v1","invalid":0,"judge":"auditor_1","parser":"json_or_single_json_fence_v2","rubric_hash":"9bb63790d8da7829e9f558f238ed9857298ff25771f6ed67410b6cea30610dc6","seconds":0.06239361397456378,"status":"development_calibration_only","temperature":0.0,"test_accessed":false}

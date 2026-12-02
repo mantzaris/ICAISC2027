@@ -19,14 +19,16 @@ def action_order(observation):
 
 
 def encode(observation):
-    """Canonical order is independent of display permutation; no hidden world input."""
+    """Canonical identity slots plus visible display rank; no hidden world input."""
     candidates = action_order(observation)
     request_map = {r["id"]: r for r in observation["requests"]}
     crew_map = {c["id"]: c for c in observation["crews"]}
+    display_rank = {a["id"]: i for i, a in enumerate(observation["candidates"])}
     x = np.zeros((8, CANDIDATE_DIM), dtype=np.float32)
     mask = np.zeros(8, dtype=bool)
     for i, action in enumerate(candidates):
         mask[i] = True
+        x[i, 23] = display_rank[action["id"]] / max(1, len(candidates) - 1)
         x[i, ("wait", "update", "assign").index(action["kind"])] = 1
         if action["kind"] != "assign":
             continue
@@ -34,7 +36,7 @@ def encode(observation):
         x[i, 3] = r["age"] / 128
         x[i, 4] = r["urgency"] if r["urgency"] is not None else 0
         x[i, 5] = r["urgency"] is None
-        x[i, 6] = min(1, (observation["time"] - c["time"]) / 32)
+        x[i, 6] = (observation["time"] - c["time"]) / 32
         x[i, 7] = r["verified_at"] is None
         x[i, 8] = 0 if r["verified_at"] is None else (observation["time"] - r["verified_at"]) / 128
         x[i, 9 + ("drainage", "clearance", "debris").index(r["task"])] = 1
@@ -42,7 +44,6 @@ def encode(observation):
         x[i, 18 + int(c["id"][1:])] = 1
         x[i, 21] = c["region"] == r["region"]
         x[i, 22] = action["stage"]
-        x[i, 23] = 1  # eligible assignment, inferred only from delivered facts
     profile = observation["profile"]
     g = np.array([observation["time"] / 128, len(observation["requests"]) / 64,
                   observation["workload"], profile["proficiency"], profile["distraction"],
@@ -141,12 +142,16 @@ class ConditionalModel(nn.Module):
     """Conventional linear multinomial action and delay models (factorized)."""
     def __init__(self):
         super().__init__()
-        self.action = nn.Linear(CANDIDATE_DIM + GLOBAL_DIM + 4 * HISTORY_DIM, 1)
+        # Main effects alone would cancel the global-control term in a softmax.
+        # Explicit candidate/control products make this a genuinely conditional
+        # multinomial comparator while retaining a conventional linear model.
+        self.action = nn.Linear(CANDIDATE_DIM * 8 + GLOBAL_DIM + 4 * HISTORY_DIM, 1)
         self.delay = nn.Linear(GLOBAL_DIM + 4 * HISTORY_DIM, 4)
 
     def forward(self, candidates, global_features, history, mask):
         context = torch.cat([global_features, history.flatten(1)], -1)
-        scores = self.action(torch.cat([candidates, context[:, None].expand(-1, 8, -1)], -1)).squeeze(-1)
+        interactions = (candidates[..., None] * global_features[:, None, None, 2:9]).flatten(-2)
+        scores = self.action(torch.cat([candidates, interactions, context[:, None].expand(-1, 8, -1)], -1)).squeeze(-1)
         actions = scores.masked_fill(~mask, -torch.inf).softmax(-1)
         delays = self.delay(context).softmax(-1)
         return actions[..., None] * delays[:, None]

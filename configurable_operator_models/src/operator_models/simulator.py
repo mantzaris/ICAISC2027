@@ -82,6 +82,13 @@ class DispatchAdapter:
         self.state = {r.request_id: {"request": r, "arrived": False, "stage": 0,
                                    "active": False, "completed": None, "verified": None}
                       for r in scenario.requests}
+        self.invisible = {r.request_id for r in scenario.requests
+                          if keyed_rng(scenario.seed, scenario.world_id, r.request_id, "visibility").random() < self.profile.information_loss}
+        self.reported_urgency = {}
+        for r in scenario.requests:
+            noise = float(keyed_rng(scenario.seed, scenario.world_id, r.request_id, "report_noise").normal(0, 0.12))
+            missing = keyed_rng(scenario.seed, scenario.world_id, r.request_id, "urgency_missing").random() < self.profile.information_loss
+            self.reported_urgency[r.request_id] = None if missing else round(float(np.clip(r.urgency + noise, 0, 1)), 3)
         self.crews = [{"id": f"c{i}", "busy": False, "region": REGIONS[i], "busy_minutes": 0.0}
                       for i in range(3)]
         self.reports = {c["id"]: {"free": True, "time": 0.0, "region": c["region"]} for c in self.crews}
@@ -106,7 +113,7 @@ class DispatchAdapter:
 
     def _visible(self, state):
         r = state["request"]
-        lost = keyed_rng(self.world.seed, self.world.world_id, r.request_id, "visibility").random() < self.profile.information_loss
+        lost = r.request_id in self.invisible
         return state["arrived"] and not lost and state["completed"] is None and not state["active"]
 
     def advance(self, until):
@@ -166,15 +173,14 @@ class DispatchAdapter:
         for state in visible:
             r = state["request"]
             age = self.time - self._clock(r.arrival)
-            noise = float(keyed_rng(self.world.seed, self.world.world_id, r.request_id, "report_noise").normal(0, 0.12))
-            urgency = float(np.clip(r.urgency + noise, 0, 1))
+            urgency = self.reported_urgency[r.request_id]
             timestamp = self._clock(r.arrival)
             eid = f"{r.request_id}:urgency"
             requests.append(dict(id=r.request_id, family=r.family, region=r.region,
                                  task=self._task(state), age=age, urgency=urgency,
                                  urgency_evidence=eid, verified_at=state["verified"]))
             evidence.append(dict(id=eid, field="urgency", request_id=r.request_id, value=urgency,
-                                 observed_at=timestamp, delivered_at=timestamp, missing=False,
+                                 observed_at=timestamp, delivered_at=timestamp, missing=urgency is None,
                                  provenance="synthetic_report"))
         candidates = self.candidate_actions()
         order = keyed_rng(self.world.seed, self.world.world_id, self.time, "menu_order").permutation(len(candidates))
@@ -202,8 +208,9 @@ class DispatchAdapter:
             violation = self.time - last > 12
         self.pending = dict(proposal=proposal, proposed_at=self.time, delay=delay, policy_violation=violation)
         self._log("proposal", action=action, delay=delay, policy_violation=violation)
-        self.history.append(dict(time=self.time, visible_queue=sum(self._visible(s) for s in self.state.values()),
-                                 action_kind=proposal["kind"], delay=delay, workload=self.observe()["workload"]))
+        queue = sum(self._visible(s) for s in self.state.values())
+        self.history.append(dict(time=self.time, visible_queue=queue,
+                                 action_kind=proposal["kind"], delay=delay, workload=min(1, queue / 12 + self.profile.distraction / 2)))
         self._schedule(self.time + delay, 1, "execute", self.pending)
 
     def _execute(self, payload):

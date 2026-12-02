@@ -1,0 +1,86 @@
+schema_version: 1
+status: candidate_before_freeze
+seed: 20261201
+student_seeds: [1301, 1302, 1303]
+bootstrap_seed: 271828
+bootstrap_replicates: 5000
+resources:
+  pilot_calls_max: 600
+  pilot_gpu_seconds_max: 7200
+  total_calls_max: 55000
+  total_gpu_hours_max: 48
+  simulation_cpu_core_hours_max: 12
+  cpu_workers: 4
+decoding:
+  input_tokens_max: 2048
+  teacher_output_tokens_max: 192
+  audit_output_tokens_max: 256
+  temperature: 0.8
+  top_p: 0.95
+  schema_retries: 1
+  enable_thinking: false
+  auditor_temperature: 0.0
+inventory:
+  training_pairs: {S_common: 400, S_extra: 400, H_train: 400}
+  training_samples_per_member: 4
+  development_pairs: {S: 100, H: 100}
+  development_samples_per_member: 8
+  synthetic_worlds_per_adapter: 50
+  synthetic_pairs_per_adapter: 150
+  primary_pairs_per_adapter: 120
+  secondary_pairs_per_adapter: 30
+  historical_days: 20
+  historical_pairs: 80
+  test_samples_per_member: 16
+  closed_loop_worlds_per_adapter: 30
+  closed_loop_profiles: 4
+  reference_replicates: 2
+  sensitivity_pairs: 150
+  sensitivity_samples_per_member: 8
+  explanation_records: {S_A: 150, S_B: 150, H_A: 100}
+  challenge_clean: 100
+  challenge_per_corruption: 20
+training:
+  steps: 800
+  pair_batch_size: 64
+  architecture: shared_candidate_192_gru_128_context_256_head_576
+  optimizer: AdamW
+  shared_weight_decay: 0.001
+  learning_rates: [0.0003, 0.001]
+  coefficients: [0.1, 0.3, 1.0]
+  ordinary_weight_decays: [0.0, 0.001, 0.01]
+  conventional_learning_rates: [0.003, 0.01]
+  tree_grid: [[4, 4, 0.01], [4, 16, 0.1], [8, 4, 0.01], [8, 16, 0.1], [12, 4, 0.01], [12, 16, 0.1]]
+  selection_score: 'equal-source mean joint CE + equal-source mean paired response error; minimize; ties use config order'
+  bstar_ce_margin: 0.05
+  bstar_candidates: [R, C, D, K, BT]
+  smoothing: 'empirical sampled teacher frequencies; student/scoring log floor 1e-8; tree smoothing selected with its grid'
+metrics:
+  action_block_coordinate_weight: 0.0625
+  delay_cdf_coordinate_weight: 0.16666666666666666
+  H1_error_ratio: 0.85
+  fidelity_margin_nats: 0.05
+  Hprev_error_ratio: 0.90
+  Hmix_error_ratio: 0.90
+  H2_failure_difference: -0.10
+  H2_minimum_eligible: 100
+  H2_minimum_coverage: 0.8
+  H2_probability_eligibility: 0.05
+  H2_delay_minutes_eligibility: 0.25
+  auditor_detection_minimum: 0.85
+  auditor_false_alarm_maximum: 0.10
+  H3_speedup: 10
+  timing_blocks: 5
+  replay_tolerance: 0.00001
+  secondary_family: [H2, H3, Hmix]
+  secondary_adjustment: Holm_0.05
+statistics:
+  primary_cluster: original_synthetic_world
+  historical_cluster: original_calendar_day
+  student_seed_handling: 'average three training seeds within each world; show per-seed sensitivity'
+  reference_resampling: 'resample reference draws within selected clusters and recompute empirical reference probabilities'
+  secondary_p_value: 'one-sided null-centered paired cluster bootstrap with plus-one correction; larger component p for conjunctions'
+  intervals: '95% two-sided percentile; 97.5th percentile is upper one-sided 97.5% bound'
+  H2_strata: [S_A, S_B, H_A]
+  H3_statistic: log_speedup_minus_log_10
+  claim_policy: 'publish failures, nulls and inconclusive targets; never increase test inventory after outcomes'

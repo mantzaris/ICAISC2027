@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import sqlite3
 import time
@@ -10,6 +11,22 @@ import requests
 
 from .common import canonical, digest, evidence_root, now, write_json
 from .models import action_order
+
+
+def parse_record(text):
+    """Accept a JSON object or one complete JSON fence, never arbitrary prose.
+
+    Registered during development after Gemma returned valid objects wrapped
+    in Markdown. Raw model bytes are always retained without modification.
+    """
+    value = text.strip()
+    match = re.fullmatch(r"```(?:json)?\s*\n([\s\S]*?)\n```", value)
+    if match:
+        value = match.group(1)
+    parsed = json.loads(value)
+    if not isinstance(parsed, dict):
+        raise ValueError("record_must_be_object")
+    return parsed
 
 
 def teacher_payload(observation):
@@ -72,7 +89,11 @@ class LocalGenerator:
     def generate(self, call_id, messages, seed, max_tokens=192):
         body = dict(model=self.model, messages=messages, seed=int(seed) % (2**31 - 1),
                     max_tokens=max_tokens, temperature=self.config["decoding"]["temperature"],
-                    top_p=self.config["decoding"]["top_p"], chat_template_kwargs={"enable_thinking": False})
+                    top_p=self.config["decoding"]["top_p"])
+        # Ministral's native tokenizer rejects template overrides; it is an
+        # instruct model without a thinking-mode toggle. Keep the payload native.
+        if self.model != "auditor_2":
+            body["chat_template_kwargs"] = {"enable_thinking": False}
         path = self.root / self.stage / (digest(call_id) + ".json")
         if not self._reserve(call_id, body):
             return json.loads(path.read_text())
@@ -115,7 +136,7 @@ class LocalGenerator:
                 if choice["finish_reason"] != "stop":
                     raise ValueError("generation_did_not_finish")
                 raw = choice["message"]["content"]
-                obj = json.loads(raw)
+                obj = parse_record(raw)
                 if set(obj) != {"action_id", "delay"}:
                     raise ValueError("wrong_keys")
                 if obj["action_id"] not in {a["id"] for a in observation["candidates"]}:

@@ -103,6 +103,90 @@ archive. The technician-routing publisher returned 403 to RunPod; the
 official page was accessible through the browsing tool and verifies the
 title/authors and civilian motivation. Retain the failed fetch in the manifest.
 
+## Completed pilot and pretest refinements
+
+The initial implementation milestone is `01e4d14`. Its teacher pilot used 303
+calls, including 256 independent probe samples and two closed-loop episodes;
+the probe samples had no invalid records or retries. Batched probe sampling
+measured 11.49 samples/second. The 507,844-parameter student's 100 pilot fitting
+steps took 1.18 seconds. These are pilot feasibility measurements, not H1/H3
+results. Deadline misses were 0.95 and 1.0 in the two pilot episodes and remain
+in the archive. Do not present those outcomes as municipal observations.
+
+The complete training/development extract has 5,227/4,605 rows across 50/25
+days. One/four days respectively hit the daily cap and used hourly sampling;
+all selected days met the minimum count. No test data was retrieved.
+
+Pretest code review found that a conventional linear action score formed by
+concatenating global controls with candidates would cancel the global term
+inside a softmax. `C` now includes explicit candidate/control products so it
+can express configurable action preferences. The neural comparator remains
+the same across `D/K/P/P_syn/shuffle`. The negative-control shuffle preserves
+source and compatible action-type/crew/task schemas and records singleton
+groups that cannot be shuffled.
+
+The simulator now caches keyed visibility/noise draws instead of resampling
+the same keyed values repeatedly. Urgency is reported to three decimal places
+for common teacher/student precision. Information regimes can omit requests
+and independently hide reported urgency; all latent parents remain in outcome
+accounting. Training histories cross the 24 numeric profile combinations with
+the registered information/policy contexts. These implementation refinements
+precede production labels and test access.
+
+Use the shared bounded event core for both adapters on the Pod CPU, with A's
+half-minute event rounding and B's continuous regional travel. The pilot
+demonstrated a small CPU workload; a separate tensor simulation engine would
+add a second correctness surface without being needed for the call inventory.
+This prospectively replaces the proposed tensor-batched queue implementation.
+GPU batching remains in teacher inference and student fitting/prediction. The
+portability claim is limited to these two tested adapters, not an independent
+industrial simulator or a full-city digital twin.
+
+The first Gemma development audit returned fenced JSON in all 40 cases. A
+single-complete-JSON-fence parser was registered before production; arbitrary
+surrounding prose is rejected. Replaying existing raw outputs required no new
+generations and yielded 80% corruption detection and zero false alarms: the
+judge missed all four impossible-assignment examples. Both the original
+format failures and parsed semantic failure are preserved. A second rubric
+explicitly requires literal task membership in crew skills. Development and
+final challenge packets now have distinct seeded numeric facts and identities,
+not merely different presentation order. Final calibration thresholds remain
+85% detection and 10% false alarms. No final challenge result has been read.
+
+Protocol locking has two stages. The **design lock** fixes data, prompts,
+profile/arrival generation, fitting methods, selection rules and statistics
+before production labeling. Analysis/evaluation implementation can be completed
+without test access. The **evaluation lock** records all scientific code,
+selected checkpoints and development-selected `Bstar` before any test query.
+This resolves the plan's ordering dependency between a prospective protocol
+and a comparator that can only be selected after development fitting.
+
+The source/data/pilot archive `implementation-pilot-v1.tar.gz` is retained
+outside both checkouts with verified SHA256
+`c158e5c848b649d4ab87f8961e25de061c4081d231319c181a835454a7666466`.
+Model caches use a shared content-addressed blob directory in this Hub runtime;
+deleting a model's small metadata directory does not reclaim its weights.
+Between stopped model roles, clear only the dedicated redownloadable cache.
+The raw evidence and fitted-checkpoint directories are separate and retained.
+
+The revised Gemma development calibration detected 20/20 corruptions with one
+false alarm among 20 clean cases. Ministral's native tokenizer rejected the
+first 40 requests because the generic client supplied a thinking-mode template
+override. Those HTTP 400 records remain in the call budget and archive. The
+client now omits that unsupported override for this non-thinking instruct
+model. Its next 40 development cases were valid but detected only 14/20
+corruptions, with no clean false alarms. No model substitution or additional
+rubric tuning follows this result. Independent final calibration decides the
+registered semantic-audit gate; a failed gate makes H2 descriptive/inconclusive.
+
+Before production, the common feature contract was checked again. Canonical
+action slots retain physical identity, while visible randomized display rank
+is supplied to all fitted methods because the teacher also sees it. Report age
+is scaled without clipping, preserving the same age information as the teacher.
+The secondary policy contrast explicitly sets standard versus verify_stale;
+it cannot accidentally compare verify_stale with itself. These are pretest
+implementation corrections, not changes made in response to test outcomes.
+
 ## Storage and environment
 
 The supplied Pod has an RTX PRO 4500 Blackwell with 32,623 MiB reported memory,

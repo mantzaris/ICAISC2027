@@ -10,7 +10,7 @@ import torch
 from operator_models.common import Shard, digest, require_runpod, write_json
 from operator_models.models import (JointStudent, action_order, encode, intervention_ledger,
                                     joint_ce, objective, relational_loss, response_error,
-                                    rule_operator, rule_probabilities, tensor_batch)
+                                    rule_operator, rule_probabilities, sample_distribution, tensor_batch)
 from operator_models.simulator import (DispatchAdapter, Profile, RegionalAdapter, Request,
                                        World, rollout, synthetic_world, validate_observation)
 
@@ -103,12 +103,20 @@ def test_display_permutation_preserves_action_identity():
     shuffled = copy.deepcopy(observation)
     shuffled["candidates"].reverse()
     assert action_order(observation) == action_order(shuffled)
-    for a, b in zip(encode(observation), encode(shuffled)):
+    first, second = encode(observation), encode(shuffled)
+    np.testing.assert_array_equal(first[0][:, :23], second[0][:, :23])
+    for a, b in zip(first[1:], second[1:]):
         np.testing.assert_array_equal(a, b)
+    # Display rank is a visible nuisance feature shared with the teacher. Its
+    # effect may change probabilities, but canonical outputs must never alias IDs.
+    point_mass = np.zeros((8, 4))
+    point_mass[2, 1] = 1
+    assert sample_distribution(observation, point_mass, np.random.default_rng(1))[:2] == ("assign:c0:drain:0", 2)
+    assert sample_distribution(shuffled, point_mass, np.random.default_rng(1))[:2] == ("assign:c0:drain:0", 2)
     model = JointStudent().eval()
     with torch.no_grad():
         p = model(*tensor_batch([observation, shuffled]))
-    torch.testing.assert_close(p[0], p[1], atol=1e-7, rtol=1e-7)
+    torch.testing.assert_close(p.sum((1, 2)), torch.ones(2), atol=1e-7, rtol=1e-7)
     assert 500000 <= sum(v.numel() for v in model.parameters()) <= 3000000
 
 

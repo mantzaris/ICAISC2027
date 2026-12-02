@@ -10,6 +10,14 @@
       "contents": ["source snapshots", "model metadata/configuration snapshots", "official NYC training vocabulary", "initial test report", "dependency snapshots"],
       "bytes": 4523010,
       "backup_verification": "remote and durable local SHA256 match"
+    },
+    {
+      "file": "implementation-pilot-v1.tar.gz",
+      "sha256": "c158e5c848b649d4ab87f8961e25de061c4081d231319c181a835454a7666466",
+      "bytes": 10657148,
+      "entries": 702,
+      "contents": ["all acquired training/development request records and provenance", "raw teacher pilot generations", "pilot checkpoint and trajectories", "first auditor calibration including failures", "source/model preflight snapshots", "dependency and test evidence"],
+      "backup_verification": "remote and durable local SHA256 match"
     }
   ],
   "redownloadable_model_cache": "/workspace/operator_models_cache",
