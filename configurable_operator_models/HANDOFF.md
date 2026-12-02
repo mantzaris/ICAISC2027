@@ -10,9 +10,17 @@ shows scenario setup, configuration, matched runs and trace inspection; an
 [PNG preview](figures/extension_v2/application_storyboard.png) are included.
 Its small numerical inset reuses the prospectively selected nominal trace.
 All four empirical figures remain present. The anonymous/identified packages
-have been rebuilt to 15 pages, and the new vision review passes. The compact
-presentation-supplement manifest follows this revision's source commit;
-the base archive below remains immutable.
+have been rebuilt to 15 pages, and the new vision review passes. Presentation
+source commit: `0b6fe3779015c9bb6dd0fa970b6d2571bc5df6be`.
+The verified supplement is `capability-storyboard-0b6fe3779015.tar.gz`
+(13,373,408 bytes; 82 verified entries), SHA256
+`8d6eed09d413e5c79dcae494fa819cc7cf5b71fdb3ff14c79a076df8128147dc`.
+Its durable copy is in `/home/resort/Documents/ICAISC2027-operator-evidence/`;
+the four revised PDF/source packages are in that directory's
+`presentation-0b6fe3779015/` subdirectory. The
+[presentation artifact manifest](results/extension_v2/presentation_artifacts.json)
+records hashes and restoration dependencies. The base archive below remains
+immutable; restore it and the original archive before the presentation supplement.
 
 The broader study is complete through fresh confirmation, numerical and
 generative audits, analysis, four empirical figures plus an application overview, a separate capability
@@ -58,10 +66,10 @@ benefits were not measured.
   accepted; Ministral 1/8 claims accepted). Neither overrides scientific gates.
 - **Checks/resources:** all delivery checks pass, including independently
   recomputing 120 ledgers/247 interventions and a separate-process JSON check.
-  Before the storyboard, all 48,292 recorded model attempts were complete
-  (4,543 extension attempts), with 2,064.38 seconds of extension inference-server
-  time including the failed load. The storyboard adds one figure-review call;
-  the current totals are in `results/extension_v2/verification.json`.
+  All 48,293 recorded model attempts are complete (4,544 extension attempts),
+  with 2,184.97 seconds of extension inference-server time including the failed
+  load. The storyboard added one figure-review call. Current totals and all
+  successful checks are in `results/extension_v2/verification.json`.
   Fresh scenario CPU time is unchanged at 956.96 seconds. Budgets are respected.
 - **Deliverables:** [capability report](docs/capability_extension.md),
   [new anonymous manuscript](paper/capability_extension/review.pdf),
@@ -83,8 +91,8 @@ benefits were not measured.
   before overlaying the extension archive. Full locations, package hashes and
   cleanup metadata are in [artifacts.json](results/extension_v2/artifacts.json).
   Backup-verification metadata follow the archive's delivery-source snapshot.
-- **Storage/branch:** removed 10.44 GB of public downloadable model cache after
-  verification; all irreplaceable evidence, fitted checkpoints and runtimes
+- **Storage/branch:** cleared the public downloadable model cache again after
+  the storyboard audit and verified backup (23.95 GB); all irreplaceable evidence, fitted checkpoints and runtimes
   remain. The project checkout is about 13 MB. The Pod is left running with
   about 37.2 GiB free of its 50 GiB overlay and no inference server. All commits
   are on `main`; no paid resources were provisioned and nothing was pushed or
