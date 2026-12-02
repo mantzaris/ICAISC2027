@@ -12,7 +12,7 @@ or Git push was made; all commits are on `main`.
 five figure PDFs and the official Springer class/style are in the same directory.
 [main.pdf](paper/main.pdf) is the latest anonymous draft, titled **Configurable
 Operator Decision Models for Constructive Test and Evaluation**. Clean builds
-of the repository, anonymous and identified source packages are all 14 pages.
+of the repository, anonymous and identified source packages are all 13 pages.
 The [format checks](results/extension_v2/conference_format.json) verify the
 official LNCS 2.25 class/style, Times fonts, print area, captions and descriptions.
 ICAISC prefers around 12 pages and publishes no hard maximum. There are no
@@ -24,14 +24,17 @@ Stinebrickner and James H. Korris. The author confirmed no competing interests.
 Identified sources compile with all authors by default; the review PDF stays
 anonymous. The directory migration preserved the old rendered text exactly
 before font, heading and declaration changes. Scientific findings and figure
-bytes are unchanged. Details: [paper layout](docs/paper_format.md).
+bytes are unchanged. The 13-page revision condenses prose while preserving the
+complete results block, every equation/table/citation, all figure environments
+and all numerical tokens; [page-reduction checks](results/extension_v2/page_reduction.json)
+record the comparison. Details: [paper layout](docs/paper_format.md).
 
-Presentation source commit: `844336b7947ab746a9e1147b556d4ebc5724fc79`.
-The 28,582,612-byte supplement has 102 individually verified entries; its
-durable copy, both base archives and all four current PDF/source packages pass
-SHA256 verification. Paths and hashes are in
+The current presentation source commit, archive and four PDF/source package
+hashes are in
 [paper_layout_artifacts.json](results/extension_v2/paper_layout_artifacts.json).
 Backup-verification metadata follow the archived presentation source snapshot.
+The preceding 14-page source is `844336b7947ab746a9e1147b556d4ebc5724fc79`;
+its verified archive remains at the durable destination.
 The earlier storyboard revision is `0b6fe3779015c9bb6dd0fa970b6d2571bc5df6be`;
 its immutable supplement remains recorded in
 [presentation_artifacts.json](results/extension_v2/presentation_artifacts.json).

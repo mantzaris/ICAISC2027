@@ -125,11 +125,10 @@ def main():
     parts.append(figure(4))
     replace_block("RESULTS","\n".join(parts))
     conclusion=(r"\section{Conclusion}"+"\n"
-        "A broader capability evaluation exposes useful design choices beyond a single distillation objective. "
-        f"The frozen behavior-control and interface comparisons are {support_label('configuration_control')} and {support_label('interface_repeatability')}, respectively; the semantic trace-improvement claim is {support_label('trace_delivery')}. "
-        "The evidence supports explicit synthetic specifications, repeatable ensembles and executable traces within a bounded prototype. "
-        "It also preserves the original fidelity nulls, teacher-fidelity tradeoffs and unreliable auditor behavior. "
-        "The contribution is this measured, reproducible configuration-and-audit workflow; no new core optimization principle or human-training benefit is claimed.\n")
+        f"Behavior control is {support_label('configuration_control')}; interface repeatability is {support_label('interface_repeatability')}. "
+        f"Semantic trace superiority is {support_label('trace_delivery')}. "
+        "The configuration-and-audit workflow supports synthetic scenario exercises, retaining fidelity nulls, teacher-fidelity costs and auditor failures. "
+        "No new optimization principle or human-training benefit is established.\n")
     replace_block("CONCLUSION",conclusion)
     bullets=[
         f"Fresh inventory: {summary['episode_count']:,} simulated episodes across 24 synthetic worlds in two adapters and {facts['historical_days']} October days, all exactly replayed; {facts['extracted_requests']:,} observed requests were extracted ({facts['simulation_requests']:,} observed records retained as simulation inputs). These are finite inventory and replay-check counts.",

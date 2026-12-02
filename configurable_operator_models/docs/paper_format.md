@@ -5,8 +5,9 @@ the [Springer author page](https://link.springer.com/series/558/information-for-
 and its official downloaded LaTeX template. ICAISC requests an anonymous PDF
 with nonanonymous source files for double-blind review. It prefers full papers
 around 12 pages; the published instructions state no hard maximum.
-The current anonymous and identified drafts are both 14 pages. No margin or
-type-size reduction was used to force the preferred length.
+The current anonymous and identified drafts are both 13 pages, as requested.
+Editorial condensation preserves every equation, table, result, citation and
+figure/caption; no margin, type-size or figure-size reduction was used.
 
 `paper/main.tex` is the sole manuscript text source. Its local dependencies are
 `references.bib`, the application storyboard and four empirical figure PDFs,
@@ -48,3 +49,9 @@ before the template font, heading, author and declaration changes. No experiment
 hypothesis, result, figure byte or scientific source changed. Rebuild with the
 commands in the [README](../README.md); use the historical source archives for
 the superseded first-study manuscript.
+
+[page_reduction.json](../results/extension_v2/page_reduction.json) verifies the
+13-page revision against the preceding 14-page source. The preamble, abstract,
+equations, tables, complete results block, figure environments, citation commands
+and numerical tokens are preserved. Introductory context, methods exposition,
+discussion and conclusion are shorter; the frozen methodology is unchanged.
