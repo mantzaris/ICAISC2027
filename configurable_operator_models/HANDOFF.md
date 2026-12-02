@@ -24,17 +24,24 @@ Fresh confirmation protocol:
 `74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7`.
 The source/selection lock was created before October extraction.
 
-Pending: fresh
-24-world/two-adapter and 12-October-day confirmation, analysis, four new figures,
-capability report/manuscript extension, verified archive and final commit.
-October data and confirmation outcomes have not been accessed.
+Fresh scenario confirmation is complete: 24 synthetic worlds in two adapters,
+all 12 locked October days, 43,200 snapshot rows and 12,960 episodes with exact
+replay. The run used 956.96 CPU seconds. It selected 120 traces, 52 directionally
+eligible, without replacing low-effect records. Two NYC HTTP 503 extraction
+failures preceded the successful unchanged retry; logs remain in evidence.
+
+Pending: fresh generative reference/trace audits, final analysis, four figures,
+capability manuscript, presentation reviews, verified archive and final commit.
+The `report_finish.py --await-simulation` driver is running on the Pod and will
+continue those stages through delivery checks; avoid starting a second driver.
 
 Extension evidence: `/workspace/operator_models_evidence/extension_v2`.
-Exact next command after committing the confirmation lock:
+Exact resume command if the current driver exits with an infrastructure or
+presentation failure (completed generative stages are reused):
 
 ```bash
 cd /workspace/ICAISC2027/configurable_operator_models
-/workspace/operator_models_runtime/bin/python extension_v2/study.py confirmation
+/workspace/operator_models_runtime/bin/python extension_v2/report_finish.py
 ```
 
 ## Preserved first study

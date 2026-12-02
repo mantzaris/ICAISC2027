@@ -1,0 +1,1 @@
+{"all_replays":true,"cpu_seconds":956.96356188,"episodes":12960,"phase":"confirmation","profiles":["nominal","novice_slow","careful","low_information","quick","fast_policy"],"snapshots":43200,"status":"complete","timestamp":"2026-12-02T06:30:33.409064+00:00","traces":120,"wall_seconds":1166.7324843270471,"world_adapter_units":60}
