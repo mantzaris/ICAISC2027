@@ -1,0 +1,103 @@
+{
+  "all_entries_verified": true,
+  "backup_verification": {
+    "status": "verified",
+    "timestamp": "2026-12-02T07:27:43.048209+00:00",
+    "files": [
+      {
+        "file": "capability-extension-v2-de600c784441.tar.gz",
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-extension-v2-de600c784441.tar.gz",
+        "bytes": 269142122,
+        "sha256": "fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94"
+      },
+      {
+        "file": "study-complete-v1.tar.gz",
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/study-complete-v1.tar.gz",
+        "bytes": 536864458,
+        "sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773"
+      },
+      {
+        "file": "capability-anonymous-source.zip",
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-anonymous-source.zip",
+        "bytes": 169518,
+        "sha256": "42bb7b49ebb4845a3e54f655558fff67ffb6dc4b0dd6d717b047221007aea571"
+      },
+      {
+        "file": "capability-anonymous.pdf",
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-anonymous.pdf",
+        "bytes": 450323,
+        "sha256": "f8b8b1bf66e1c213ca47d96b0a2247b12d1071fb635d1cc5c06384d2bec98009"
+      },
+      {
+        "file": "capability-identified-source.zip",
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-identified-source.zip",
+        "bytes": 169980,
+        "sha256": "0b5ba42440bb4352224a477594462dc67da745e2dd1b33fc79401acfd6de089d"
+      },
+      {
+        "file": "capability-identified.pdf",
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-identified.pdf",
+        "bytes": 460109,
+        "sha256": "94831ed81e5dc2330eac6236b35423be69cfed1e6735dedacb2757ab9e51ed79"
+      }
+    ]
+  },
+  "bytes": 269142122,
+  "delivery_source_commit": "de600c7844414bbd2f6a849c1725929b97da9d5b",
+  "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-extension-v2-de600c784441.tar.gz",
+  "entries": 34963,
+  "file": "capability-extension-v2-de600c784441.tar.gz",
+  "packages": {
+    "capability-anonymous-source.zip": {
+      "bytes": 169518,
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-anonymous-source.zip",
+      "sha256": "42bb7b49ebb4845a3e54f655558fff67ffb6dc4b0dd6d717b047221007aea571"
+    },
+    "capability-anonymous.pdf": {
+      "bytes": 450323,
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-anonymous.pdf",
+      "sha256": "f8b8b1bf66e1c213ca47d96b0a2247b12d1071fb635d1cc5c06384d2bec98009"
+    },
+    "capability-identified-source.zip": {
+      "bytes": 169980,
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-identified-source.zip",
+      "sha256": "0b5ba42440bb4352224a477594462dc67da745e2dd1b33fc79401acfd6de089d"
+    },
+    "capability-identified.pdf": {
+      "bytes": 460109,
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-identified.pdf",
+      "sha256": "94831ed81e5dc2330eac6236b35423be69cfed1e6735dedacb2757ab9e51ed79"
+    }
+  },
+  "protocol_hash": "74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7",
+  "required_prior_archive": {
+    "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/study-complete-v1.tar.gz",
+    "file": "study-complete-v1.tar.gz",
+    "purpose": "Frozen student checkpoints, training/development records, original source dependencies and all preserved first-study evidence. Restore this before overlaying the extension archive.",
+    "sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773"
+  },
+  "scientific_source_commit": "d99c1872daf035d0f9544d4f249e7e7da4368ec5",
+  "sha256": "fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94",
+  "timestamp": "2026-12-02T07:25:33.532433+00:00",
+  "working_path": "/workspace/operator_models_archives/capability-extension-v2-de600c784441.tar.gz",
+  "storage_cleanup": {
+    "timestamp": "2026-12-02T07:29:06.346537+00:00",
+    "removed_redownloadable_cache": "/workspace/operator_models_cache",
+    "cache_bytes": 10438178893,
+    "free_bytes_before": 29526872064,
+    "free_bytes_after": 39965093888,
+    "total_bytes": 53687091200,
+    "no_active_gpu_processes": true,
+    "no_inference_listener": true,
+    "pod_left_running": true,
+    "retained": [
+      "all datasets, raw generations, trajectories and fitted checkpoints",
+      "both original and extension evidence archives",
+      "both runtime environments"
+    ],
+    "scope": "Housekeeping after verified durable copies; scientific evidence and source unchanged.",
+    "free_bytes_immediately_after": 29543682048,
+    "settled_space_timestamp": "2026-12-02T07:30:27.126678+00:00",
+    "checkout_bytes": 12274987
+  }
+}

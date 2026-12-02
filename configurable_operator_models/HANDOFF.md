@@ -11,6 +11,8 @@ interfaces, inspectable traces and a usable JSON prototype; human training
 benefits were not measured.
 
 - **Scientific source:** `d99c1872daf035d0f9544d4f249e7e7da4368ec5`.
+- **Delivery source:** `de600c7844414bbd2f6a849c1725929b97da9d5b`;
+  its exact tracked snapshot is included in the extension archive.
 - **Confirmation protocol:**
   `74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7`;
   lock commit `e2d97f3` precedes October extraction and test access.
@@ -55,10 +57,24 @@ benefits were not measured.
 - **Working evidence:** `/workspace/operator_models_evidence/extension_v2`.
   Packages are in its `delivery/` directory. All three supplied authors are in
   `capability-identified-source.zip` and `capability-identified.pdf`.
-- **Final packaging:** verified archive/durable-transfer and storage-cleanup
-  metadata follow the delivery source commit in `results/extension_v2/artifacts.json`.
-  Restore the verified `study-complete-v1.tar.gz` dependency before overlaying
-  the extension archive. No paid resources were provisioned; no push or upload.
+  The anonymous review PDF is 14 pages; the venue prefers around twelve and
+  publishes no hard maximum in the verified instructions. Its clean build has
+  resolved references, vector fonts and no overfull boxes.
+- **Durable evidence:** `/home/resort/Documents/ICAISC2027-operator-evidence/`.
+  `capability-extension-v2-de600c784441.tar.gz` is 269,142,122 bytes with 34,963
+  individually verified entries; SHA256
+  `fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94`.
+  The external archive, all four final PDF/source packages and the required
+  original archive have verified SHA256 copies. Restore `study-complete-v1.tar.gz`
+  before overlaying the extension archive. Full locations, package hashes and
+  cleanup metadata are in [artifacts.json](results/extension_v2/artifacts.json).
+  Backup-verification metadata follow the archive's delivery-source snapshot.
+- **Storage/branch:** removed 10.44 GB of public downloadable model cache after
+  verification; all irreplaceable evidence, fitted checkpoints and runtimes
+  remain. The project checkout is about 13 MB. The Pod is left running with
+  about 37.2 GiB free of its 50 GiB overlay and no inference server. All commits
+  are on `main`; no paid resources were provisioned and nothing was pushed or
+  submitted to the conference.
 
 All experimental and review drivers have finished. Exact next command on the
 existing Pod (verification only, no model server or new sampling):
