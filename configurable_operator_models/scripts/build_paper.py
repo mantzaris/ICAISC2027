@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import zipfile
 
 from operator_models.common import evidence_root,file_hash,now,require_runpod,write_json
 from operator_models.protocol import project_root
@@ -32,6 +33,7 @@ with tempfile.TemporaryDirectory(prefix="operator-paper-",dir="/workspace") as d
         raise RuntimeError("Clean manuscript compilation failed; inspect paper-build.log")
     pdf=paper/"main.pdf"
     shutil.copyfile(pdf,root/"paper/review.pdf")
+    shutil.copyfile(pdf,evidence/"review_manuscript.pdf")
     info=subprocess.run(["pdfinfo",str(pdf)],text=True,capture_output=True)
     pages=next((int(line.split(":")[1]) for line in info.stdout.splitlines() if line.startswith("Pages:")),None)
     warnings=[line for line in (paper/"main.log").read_text(errors="replace").splitlines() if any(x in line for x in ("Overfull","undefined","Warning"))]
@@ -45,10 +47,29 @@ with tempfile.TemporaryDirectory(prefix="operator-paper-",dir="/workspace") as d
         for filename in source_files:
             if Path(filename).name not in ("authors.tex","identified.tex"):
                 bundle.add(staging/filename,arcname=filename)
+    anonymous_zip=evidence/"anonymous-paper-source.zip"
+    with zipfile.ZipFile(anonymous_zip,"w",compression=zipfile.ZIP_DEFLATED) as bundle:
+        for filename in source_files:
+            if Path(filename).name not in ("authors.tex","identified.tex"):
+                bundle.write(staging/filename,arcname=filename)
+    # The identified submission sources compile with authors from main.tex too.
+    # The repository's review entry point remains unchanged and anonymous.
+    main=paper/"main.tex"
+    main.write_text("\\def\\identifiedsubmission{1}\n"+main.read_text())
+    default_identified=subprocess.run(["latexmk","-pdf","-interaction=nonstopmode","-halt-on-error","main.tex"],cwd=paper,text=True,capture_output=True)
+    (evidence/"identified-default-build.log").write_text(default_identified.stdout+default_identified.stderr)
+    if default_identified.returncode:
+        raise RuntimeError("Identified default source entry point did not compile")
+    shutil.copyfile(paper/"main.pdf",evidence/"identified_manuscript.pdf")
+    identified_source_files={filename:file_hash(staging/filename) for filename in source_files}
     identified_archive=evidence/"identified-paper-source.tar.gz"
     with tarfile.open(identified_archive,"w:gz") as bundle:
         for filename in source_files:
             bundle.add(staging/filename,arcname=filename)
+    identified_zip=evidence/"identified-paper-source.zip"
+    with zipfile.ZipFile(identified_zip,"w",compression=zipfile.ZIP_DEFLATED) as bundle:
+        for filename in source_files:
+            bundle.write(staging/filename,arcname=filename)
     manuscript_manifest=root/"results/manifests/manuscript.json"
     if manuscript_manifest.exists():
         metadata=json.loads(manuscript_manifest.read_text())
@@ -59,6 +80,9 @@ with tempfile.TemporaryDirectory(prefix="operator-paper-",dir="/workspace") as d
         pages=pages,pdf_sha256=file_hash(root/"paper/review.pdf"),source_files=source_files,warnings=warnings,
         source_archive=str(archive),source_archive_sha256=file_hash(archive),
         identified_source_archive=str(identified_archive),identified_source_sha256=file_hash(identified_archive),
+        anonymous_source_zip=str(anonymous_zip),anonymous_source_zip_sha256=file_hash(anonymous_zip),
+        identified_source_zip=str(identified_zip),identified_source_zip_sha256=file_hash(identified_zip),
+        identified_source_files=identified_source_files,
         identified_pdf_sha256=file_hash(evidence/"identified_manuscript.pdf"),
         author_status="User-supplied metadata included in the identified package; main review PDF and anonymous source package exclude it."))
     print(json.dumps(dict(pages=pages,warnings=warnings,pdf=str(root/"paper/review.pdf")),indent=2),flush=True)

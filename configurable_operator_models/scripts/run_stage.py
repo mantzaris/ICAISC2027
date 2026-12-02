@@ -14,7 +14,7 @@ import time
 
 import requests
 
-from operator_models.common import evidence_root, now, require_runpod, write_json
+from operator_models.common import digest, evidence_root, now, require_runpod, write_json
 
 require_runpod()
 parser = argparse.ArgumentParser()
@@ -71,6 +71,8 @@ try:
         commands = [[args.stage]]
     for command in commands:
         subprocess.run([runtime, "-m", "operator_models.cli", *command], cwd=project, env=env, check=True)
+    if args.stage == "presentation" and args.role == "auditor_1":
+        subprocess.run([runtime, "scripts/audit_figure_context.py"], cwd=project, env=env, check=True)
     record["status"] = "complete"
 except BaseException as exc:
     record.update(status="failed", error=repr(exc))
@@ -85,4 +87,8 @@ finally:
             process.wait(timeout=10)
     log.close()
     record.update(finished=now(), server_wall_seconds=time.monotonic() - started)
-    write_json(root / f"stage_{args.role}_{args.stage}.json", record)
+    destination=root / f"stage_{args.role}_{args.stage}.json"
+    if destination.exists():
+        previous=json.loads(destination.read_text())
+        write_json(root / "stage_history" / f"{args.role}_{args.stage}_{digest(previous)[:16]}.json", previous)
+    write_json(destination, record)

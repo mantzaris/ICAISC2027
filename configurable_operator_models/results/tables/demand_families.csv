@@ -1,0 +1,13 @@
+track,family,proportion,n
+observed_train,drainage,0.36502774057776927,5227
+observed_train,tree,0.6047445953701932,5227
+observed_train,debris,0.030227664052037497,5227
+observed_development,drainage,0.2247557003257329,4605
+observed_development,tree,0.721172638436482,4605
+observed_development,debris,0.054071661237785014,4605
+observed_test,drainage,0.0,1987
+observed_test,tree,0.9315551082033215,1987
+observed_test,debris,0.06844489179667841,1987
+generated_mixed,drainage,0.3468677494199536,862
+generated_mixed,tree,0.6183294663573086,862
+generated_mixed,debris,0.03480278422273782,862

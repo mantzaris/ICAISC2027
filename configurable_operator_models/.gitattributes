@@ -1,0 +1,5 @@
+# Keep exact RunPod artifact bytes so manifest SHA256s survive checkout.
+# CSV CRLF and Matplotlib SVG path whitespace are generated serialization.
+results/tables/*.csv -text -whitespace
+figures/*.svg -text -whitespace
+paper/generated_*.tex -text -whitespace
