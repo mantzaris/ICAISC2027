@@ -6,6 +6,8 @@
   plus identified manuscript packages. All substantive computation ran on RunPod.
 - **Branch:** `main`; no push or conference upload.
 - **Scientific source commit:** `8a4050f7a5355bcbfcd7cce723b995b7604a5d35`.
+- **Complete delivery source commit:** `c97b5fa1209c2873cd28d380f08eba353301545a`;
+  its exact tracked source snapshot is included in the final evidence archive.
 - **Protocol hash:**
   `a311858b92032a6240ab91bd8e51b47a7870cc5d7090162a0e81f3bdabce838f`.
   Development selected K as Bstar. Scientific code/checkpoints remain locked.
@@ -26,18 +28,26 @@
 - **Pod source:** `/workspace/ICAISC2027/configurable_operator_models`.
 - **Working evidence:** `/workspace/operator_models_evidence` (ephemeral).
 - **Durable root:** `/home/resort/Documents/ICAISC2027-operator-evidence`.
-  Four milestone archives already have verified external SHA256 copies;
-  `results/manifests/artifacts.json` records them. Final snapshot transfer is pending.
+  All five milestone archives and six PDF/source packages have verified external
+  SHA256 copies. Final archive: `study-complete-v1.tar.gz` (536,864,458 bytes,
+  86,050 entries), SHA256
+  `a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773`.
+  `results/manifests/artifacts.json` records all hashes. The identified source
+  ZIP is `identified-paper-source.zip`; its default `paper/main.tex` includes
+  all authors. Backup-verification/cleanup metadata follow the archive snapshot.
 - **Storage:** 23.95 GB public model cache removed; fitted checkpoints and all
-  irreplaceable evidence retained. Public weights are redownloadable by pinned
-  revisions. No managed inference server remains active; the Pod is left running.
+  irreplaceable evidence retained. Redundant remote milestone archives were
+  removed after backup verification. Public weights are redownloadable by pinned
+  revisions. All 43,749 recorded model attempts are complete. No managed
+  inference server remains active; the Pod is left running with about 39 GiB
+  free of its 50 GiB overlay (`df -h`).
 - **Exact next command on the Pod:**
 
 ```bash
 cd /workspace/ICAISC2027/configurable_operator_models
-/workspace/operator_models_runtime/bin/python scripts/archive.py study-complete-v1
+/workspace/operator_models_runtime/bin/python scripts/verify_delivery.py
 ```
 
-Verify the final archive at the durable destination, then commit its manifest
-and this handoff on `main`. SSH: `root@213.192.2.89`, port `40130`,
+All experimental stages are complete; the command above rechecks the delivery.
+SSH: `root@213.192.2.89`, port `40130`,
 `~/.ssh/id_rsa`; verified session host file: `/tmp/runpod-ssh.seUm8b/known_hosts`.

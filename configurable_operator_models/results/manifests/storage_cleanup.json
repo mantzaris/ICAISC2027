@@ -1,1 +1,38 @@
-{"cache_path":"/workspace/operator_models_cache","disk":"Filesystem      Size  Used Avail Use% Mounted on\noverlay          50G   13G   38G  25% /\n","evidence_and_fitted_checkpoints_preserved":true,"public_weights":"Pinned Hugging Face revisions remain the redownload source; no controlled full mirror of pretrained weights.","removed_redownloadable_cache_bytes":23952674816,"timestamp":"2026-12-02T04:00:59.663316+00:00"}
+{
+  "cache_path": "/workspace/operator_models_cache",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          50G   12G   39G  24% /\n",
+  "evidence_and_fitted_checkpoints_preserved": true,
+  "public_weights": "Pinned Hugging Face revisions remain the redownload source; no controlled full mirror of pretrained weights.",
+  "removed_redownloadable_cache_bytes": 23952674816,
+  "timestamp": "2026-12-02T04:00:59.663316+00:00",
+  "archive_cleanup_timestamp": "2026-12-02T04:11:15.659942+00:00",
+  "removed_redundant_archives": [
+    {
+      "file": "preflight.tar.gz",
+      "bytes": 4523010,
+      "sha256": "3db7c93e9203c35c3af6d2e137df8e727da5506a75aee896acf366920b3a835f",
+      "durable_copy_verified": true
+    },
+    {
+      "file": "implementation-pilot-v1.tar.gz",
+      "bytes": 10657148,
+      "sha256": "c158e5c848b649d4ab87f8961e25de061c4081d231319c181a835454a7666466",
+      "durable_copy_verified": true
+    },
+    {
+      "file": "labels-and-models-v1.tar.gz",
+      "bytes": 274421937,
+      "sha256": "18a5c959d58033bcaab859ecf41cde5aab8dabab6d2f5a8de11cb905feb35d38",
+      "durable_copy_verified": true
+    },
+    {
+      "file": "heldout-episodes-v1.tar.gz",
+      "bytes": 520465118,
+      "sha256": "9b3cf3dfdb08d12fc2b3acd0c954859f5b47182661686f9a34700964a53b30ef",
+      "durable_copy_verified": true
+    }
+  ],
+  "removed_redundant_archive_bytes": 810067213,
+  "final_archive_retained": "/workspace/operator_models_archives/study-complete-v1.tar.gz",
+  "final_archive_durable_sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773"
+}

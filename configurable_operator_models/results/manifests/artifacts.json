@@ -34,9 +34,33 @@
       "entries": 80311,
       "contents": ["all prior evidence", "20 held-out NYC days", "380 paired reference probes", "640 reference and 12800 compact episodes with exact replay", "saved predictions and intervention selection"],
       "backup_verification": "remote and durable local SHA256 match"
+    },
+    {
+      "file": "study-complete-v1.tar.gz",
+      "sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773",
+      "bytes": 536864458,
+      "entries": 86050,
+      "timestamp": "2026-12-02T04:07:43.653176+00:00",
+      "contents": ["all prior evidence and fitted checkpoints", "all raw generations including failures and disagreements", "all replayable trajectories and analysis inputs", "final figures and manuscript packages", "exact committed delivery source snapshot", "per-file archive manifest and consistent generation-database snapshot"],
+      "delivery_source_commit": "c97b5fa1209c2873cd28d380f08eba353301545a",
+      "source_snapshot": "delivery-source-c97b5fa.tar.gz",
+      "source_snapshot_sha256": "0b118e1e75971bf73c2cff6456572d08d310697fbd3f63998a8a9f060fd1d153",
+      "backup_verification": "remote and durable local SHA256 match",
+      "snapshot_scope": "Complete scientific and delivery evidence at the recorded timestamp; final backup-verification and cleanup metadata are committed separately."
     }
   ],
+  "delivery_files": [
+    {"file": "review_manuscript.pdf", "sha256": "76c688707063be3e8375606b5820ee126d4016091cf53b476f1711c85a2869e7"},
+    {"file": "identified_manuscript.pdf", "sha256": "159d6a20b3d9fa994bbb164f604285b2120b972c8d705011293418d0ece644e5"},
+    {"file": "anonymous-paper-source.zip", "sha256": "df33bb980998c03bcba7d639973e1d3a995a2d5ac54233e10a43f9748ba1ad80"},
+    {"file": "identified-paper-source.zip", "sha256": "74aa9ef9142c407eb3e5c5225e58ed03143d001a6a5ad865251b6557fd2d96a4"},
+    {"file": "anonymous-paper-source.tar.gz", "sha256": "69ebe62a53ef94a0f342e34e82a0a98c93c6f594a7feef7a12d65f4b9c253df1"},
+    {"file": "identified-paper-source.tar.gz", "sha256": "da38f6701b78d11e624afa6a381a4bc149d1846edad1edcfaf71d7382876b276"}
+  ],
+  "delivery_files_verification": "All six durable local SHA256 values match the RunPod paper-build manifest.",
+  "remote_archive_retention": "Keep the final archive and sidecar manifests; earlier archive copies were removed only after durable copies and the final archive were verified.",
   "redownloadable_model_cache": "/workspace/operator_models_cache",
+  "model_cache_status": "Removed after final delivery; public pretrained weights are redownloadable by pinned revision. Fitted study checkpoints are retained in working evidence and verified archives.",
   "model_revisions": "preflight.json",
   "test_accessed": true
 }
