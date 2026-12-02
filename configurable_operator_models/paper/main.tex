@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,amsmath,amssymb,booktabs,array,xcolor}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
 \graphicspath{{../figures/}}
 \title{Configurable Civilian Dispatch Models: Paired Distillation and Executable Intervention Traces}
 \titlerunning{Configurable Civilian Dispatch Models}
@@ -168,12 +169,21 @@ softmax. D/K/P/P-synthetic/shuffled share architecture, initialization seeds,
 Their final models retain three seeds. C and BT have equally bounded
 six-trial searches. Each main method receives 400 shared synthetic plus
 400 historical pairs; P-synthetic receives the same 400 shared pairs plus
-400 additional synthetic pairs. Four teacher draws/member label the 1,200
+400 additional synthetic pairs. Both tracks use the same training-only arrival
+calibration; the ablation removes historical trajectories, not all exposure to
+observed arrival statistics. Four teacher draws/member label the 1,200
 unique training pairs. Development uses 100 synthetic and 100 historical
 pairs with eight draws/member. Selection minimizes equally source-weighted
 joint CE plus $E$. The prior comparator $B^*$ is selected among R/C/D/K/BT:
 within 0.05 nats of D's development CE, choose minimum $E$, breaking ties by
 runtime. Test outcomes never select a model or prompt.
+Training, development and probe states come from a fixed exploration mixture:
+half numerical-rule decisions and half uniformly sampled feasible action/delay
+choices. Snapshots are selected by hash without inspecting outcomes. Paired
+queries hold the recorded prefix and action identities fixed while changing
+the registered control; closed-loop profiles instead remain assigned throughout
+their episodes. Thus local response fidelity and on-policy service consequences
+are distinct tests, and distribution shift between them is possible.
 
 For a recorded P action $a_t$, an intervention $I_jx$ replaces one reported
 urgency value with unknown, preserves timestamp and physical identity, and
@@ -266,6 +276,12 @@ intervention measurements, so the trace ablation tests the utility of supplying
 those measurements, not discovery of an internal explanation. Sparse teacher
 samples, a small set of profile combinations, 20 historical test days, five
 timing blocks, and three training seeds leave uncertainty about broader use.
+Intervals condition on the fixed training corpus and model revisions.
+The pilot established resource feasibility and correctness but did not estimate
+prospective interval width or power; the planned inventory was retained without
+claiming adequate power. Five timing blocks on one Pod do not establish
+hardware-independent speed or well-calibrated small-sample inference.
+The judges' five registered corruption classes do not cover every semantic error.
 
 All substantive computation, including data processing, simulations, tests,
 training, inference, analysis, plots and compilation, ran on the authorized
@@ -273,10 +289,9 @@ RunPod. Source editing and Git operations were local. Bulk datasets, pinned
 weights, raw generations and trajectories were kept outside the checkout;
 compact tables, figure sources, manifests, and manuscript sources are retained.
 Irreplaceable evidence was copied to separate storage with SHA256 verification.
-The anonymous review package omits identifying repository paths and authors;
-a separate identified source package contains the supplied author metadata.
-Local handoff files record exact artifact locations and commands. No paid
-resource was newly provisioned and no repository push was performed.
+The review package omits identifying repository paths and authors. Manifests
+bind source versions, extraction snapshots, model revisions and compact
+numerical tables to the frozen protocol.
 
 \input{generated_conclusion.tex}
 \bibliographystyle{splncs04}
