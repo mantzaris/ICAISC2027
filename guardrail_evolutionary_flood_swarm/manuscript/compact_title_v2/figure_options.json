@@ -1,0 +1,42 @@
+{
+  "schema": "gprme.anecdotal_figure_options.v1",
+  "status": "options_and_source_case_identified_no_new_figure_claimed",
+  "selection": "First registered host-failure core world, first GPR-ME cohort; chosen as an explanatory case after results. No representative or causal superiority claim.",
+  "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/jobs/0cbfd3d996cf58041f4a81b40c785893b2e34d8d4d0a4e7bc727619134453b2b/result.json",
+  "result_sha256": "7ce2cbd981b04fdf4aaa6b5df49bd8d6557232949559b9f3587fc3615397a064",
+  "world_id": "test-n8-81002",
+  "policy_seed": 3100,
+  "episode_completion": 0.17857142857142858,
+  "valid_tasks": 3,
+  "issued_tasks": 16,
+  "verified_story": [
+    {
+      "time": 90.0,
+      "event": "Physical host h2 fails."
+    },
+    {
+      "time": 118.7,
+      "event": "Surviving h7/s7 acquires observation of52f0f12eb74d200."
+    },
+    {
+      "time": 118.8,
+      "event": "Agent a7 transmits its freshly acquired sample to gateway g1."
+    },
+    {
+      "time": 120.7,
+      "event": "Gateway g1 receives valid evidence for task t14."
+    }
+  ],
+  "candidate_options": [
+    "Actual episode storyboard with a performance timeline (recommended).",
+    "Conceptual flood-swarm architecture, clearly labeled schematic.",
+    "Matched controller comparison on the same declared world."
+  ],
+  "constraints": [
+    "Do not imply autonomous replication or role changes occurred.",
+    "Do not imply recovery to prior throughput or superiority over a baseline.",
+    "Show all issued tasks/outcome limits and identify the case as illustrative."
+  ],
+  "new_model_calls_required": 0,
+  "new_training_required": false
+}

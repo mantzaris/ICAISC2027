@@ -1,3 +1,9 @@
+# Current proposal-aligned title
+
+The latest reviewed12-page paper is [compact_title_v2/paper.pdf](compact_title_v2/paper.pdf): **Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring**. Only the title/running headers changed; all page bodies, results and figures remain identical. Its separate visual-review receipt preserves the earlier paper and all audit bindings. The high-level anecdotal figure options are recorded but have not yet been inserted.
+
+---
+
 # Current completed paper and preserved development draft
 
 The completed, reviewed **12-page reduced-study manuscript** is [compact/compact_study.pdf](compact/compact_study.pdf). See [compact/README.md](compact/README.md) for hashes, completed results, costs and rebuild commands. The new paper reports negative and limited findings honestly; the original confirmatory study remains unfulfilled. No additional training is needed. Nothing has been submitted.

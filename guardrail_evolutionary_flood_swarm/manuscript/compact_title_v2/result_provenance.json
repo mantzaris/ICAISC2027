@@ -1,0 +1,25 @@
+{
+  "status": "complete_audited_results_inserted_pending_pdf_review",
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "resource_census": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_reporting_v1/run2/resource_census.json",
+    "sha256": "9bbf41cd11db2ecfcb64d3a3ebf33870c3438cbbde81db0d5ffc7bc23fbff6bc"
+  },
+  "figures": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/compact_publication_v3/figure_manifest.json",
+    "sha256": "525d491dfb1296e08fae3cd1dc990ca9ea8c6e16f1cefc8eace68a5c509b5c18"
+  },
+  "generator_sha256": "5fd28bdb760899af483fc46aaf3a3c697b3dd3791a6c3db0cac383eb53f8f717",
+  "original_descriptor": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/descriptor_pilot_v1/independent_audit.json",
+    "sha256": "9c456ffbd35c0d4b2d86b1ca4e1f585da4be797a0e9a3e6b72680be45a87fef4"
+  },
+  "confirmed_scoped_evaluation_rows": 148,
+  "executed_episodes": 145,
+  "missing_rows": 3,
+  "confirmatory": false,
+  "generated_tex_sha256": "bd82757f42498a875b518d5dc73422a0c683fcf4b776e8b15fce61a4675e2394"
+}

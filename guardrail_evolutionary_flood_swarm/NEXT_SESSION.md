@@ -1,3 +1,11 @@
+# Current title revision and illustration options — 2026-12-02T11:37:19.238586+00:00
+
+The completed study now has a separately reviewed proposal-aligned title: **Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring**. Current PDF: `manuscript/compact_title_v2/paper.pdf`; current review: `manuscript/compact_title_v2/visual_review.json`. Run `python3 manuscript/compact_title_v2/verify.py`. All numerical results and original paper artifacts remain unchanged; the paper is still12pages. No new training or experiment is required.
+
+The user is considering a high-level anecdotal swarm/resilience figure. See `manuscript/compact_title_v2/figure_options.json` for three options and a checksum-addressed actual host-failure episode with verified post-failure service. An optional preference question was sent; no figure choice has been received or final illustration inserted at this checkpoint. Preserve this distinction. If chosen, construct the figure from saved trajectories/events, label it as an explanatory single-episode case, retain missed-task outcomes, and avoid depicting unexercised replication or role reassignment. Read the newest progress entry before older continuation notes.
+
+---
+
 # Completed reduced exploratory study — 2026-12-02T10:03:25.950985+00:00
 
 **No active experiment or training queue remains.** The smaller user-authorized study and final12-page paper are complete. Start with `data/manifests/compact_study_complete_v1.json`, `manuscript/compact/README.md` and the latest `progress.md` entry. All earlier running-job notices below are historical; do not restart those PIDs/queues.

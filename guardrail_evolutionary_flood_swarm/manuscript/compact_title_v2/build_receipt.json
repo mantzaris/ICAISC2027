@@ -1,0 +1,40 @@
+{
+  "schema": "gprme.compact_manuscript_build.v1",
+  "status": "audited_results_pdf_rendered_pending_visual_review",
+  "preview": false,
+  "visual_review_complete": false,
+  "pages": 12,
+  "render_dpi": 110,
+  "source_dir": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/compact_title_v2",
+  "source_sha256": {
+    "main.tex": "74f9e89df4d9c10a12a173416a1d55337633cddae622bbaa4a64ea748c9da19e",
+    "write_results.py": "5fd28bdb760899af483fc46aaf3a3c697b3dd3791a6c3db0cac383eb53f8f717",
+    "README.md": "4926a8d23065e5924b81d57e5585f1531ac31bee115832da90a45064a7f79135"
+  },
+  "pdf": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_paper/title-v2/compact_study.pdf",
+    "sha256": "b99198319aa9e279b83423252f767e70bde4460d21ec80dc1bf37fb2ca87a739"
+  },
+  "result_provenance": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_paper/title-v2/provenance.json",
+    "sha256": "3955543f53a007b9011e27feeb430d7da3d071f8d73a78644158c01537cae4bd"
+  },
+  "render_sha256": {
+    "page-01.png": "1726df8460c764a63d3d8f10276d584796cf81c707808379696d89609320cafe",
+    "page-02.png": "68e2070283f207d8a9cec17b101034b9865eb27d2d30b7140bc14f3c9ca42bb6",
+    "page-03.png": "92ee05f58809b0ec29b1ca7a654abafefe698f484247eda0925d74211276d4da",
+    "page-04.png": "a967483bf1c0b186ece1bcc36ab25ab22556d329478ee0f29b2b3f0f0ee2ad56",
+    "page-05.png": "6e9ec919924aa7d33def3aa6047244b72214728e904786f4ebdf8a1c8201601a",
+    "page-06.png": "675f9a4f8ebba7451c929997c9cd5c0f98221955907d4d19d71c6e43b47ff8ef",
+    "page-07.png": "674856452a99d7c26c131b862fbd85c559e27513c7d06947fd563f73ecfd5f34",
+    "page-08.png": "b4468a21d1a05afb9143218ca486492bd16e46d0f5b0c052ab72e206327eb3f9",
+    "page-09.png": "938c0477d95dd6d43340654886a4d1be6e98c15034df8f370eea652bc7b5a0f4",
+    "page-10.png": "8abd0dcee79680907e26d495d848f18a47fa54bbf5cab1b4adf4b33f2dbca834",
+    "page-11.png": "dbf1e32edbb5e9933184486bcd16c3e245d3832d24bfc04e2f06431c75b4a489",
+    "page-12.png": "2b7db50e03ec614c20df5d06cda8d9d942b8c7c63ac008cce3e6ecef59b105bb"
+  },
+  "latex_warnings": [
+    "Package amsmath Warning: Unable to redefine math accent \\vec."
+  ],
+  "actual_model_calls": 0
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "gprme.compact_title_revision.v2",
+  "status": "title_revised_reviewed_backed_up_and_exported",
+  "completed_utc": "2026-12-02T11:38:27.720861+00:00",
+  "title": "Generative Evolutionary Agentic Swarms with Embedded Guardrail Enforcers for Civilian Flood Monitoring",
+  "proposal_working_title_source": {
+    "path": "research_plan.md",
+    "sha256": "475255f82bf2909a4a2f4601c0ff1c8e28a95faeb022ad6a55c53bd7c9ca18ef"
+  },
+  "changes": [
+    "Main title aligned to proposal themes and small-budget subtitle removed.",
+    "Running title shortened to Generative Swarms with Embedded Guardrails."
+  ],
+  "previous_paper_preserved": {
+    "path": "manuscript/compact/compact_study.pdf",
+    "sha256": "9ff89e75e136d0d2a31ec09da4824302a457db83b5414c23f2a01f1c6bc4cc35"
+  },
+  "new_paper": {
+    "path": "manuscript/compact_title_v2/paper.pdf",
+    "sha256": "b99198319aa9e279b83423252f767e70bde4460d21ec80dc1bf37fb2ca87a739"
+  },
+  "visual_review": {
+    "path": "manuscript/compact_title_v2/visual_review.json",
+    "sha256": "549c7ad8e4ef48380eb4f5ad44248bde51b02bb1a13ab743b76dd0a39bd84ad8"
+  },
+  "results_unchanged": {
+    "path": "data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "portable_rebuild_verified": true,
+  "all_12_page_bodies_unchanged": true,
+  "figures_unchanged": true,
+  "anecdotal_figure_status": "Three source-grounded options offered; no choice received and no new figure inserted at this checkpoint.",
+  "options": {
+    "path": "manuscript/compact_title_v2/figure_options.json",
+    "sha256": "88acbb64dd1cc783b09401f968677e4f6df1dc1a2e2cd64b82844836b95f6e03"
+  },
+  "backup": {
+    "path": "data/manifests/closed_evidence_backup_20261202T113719385208Z.json",
+    "sha256": "975581f6e03c3d8ac6a3fa013362efa3747c7a5af7596deac961560ae71abc1e"
+  },
+  "pdf_export": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-guardrailed-swarms.pdf",
+    "sha256": "b99198319aa9e279b83423252f767e70bde4460d21ec80dc1bf37fb2ca87a739",
+    "bytes": 323443
+  },
+  "source_export": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-guardrailed-swarms-sources.zip",
+    "sha256": "39a5d691949cafef6a655afcdb6d70c3a8f41cac705c7f0a4df7b9431eb70c2b",
+    "bytes": 828845,
+    "files": 20
+  },
+  "new_model_calls": 0,
+  "new_training_transitions": 0,
+  "no_push": true,
+  "no_submission": true
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "minimum_free_bytes": 21474836480,
+  "scope": "Closed title-only revision with all review/provenance, source package, retained build and figure-option evidence. Original paper and raw experiments remain in prior verified backups.",
+  "closed_inputs": [
+    "manuscript/compact_title_v2",
+    "work/compact_paper/title-v2",
+    "work/compact_title_delivery_v2",
+    "README.md",
+    "NEXT_SESSION.md",
+    "progress.md",
+    "manuscript/README.md",
+    "configs/compact_title_revision_backup_v2.json"
+  ]
+}
