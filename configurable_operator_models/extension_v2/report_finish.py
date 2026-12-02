@@ -20,7 +20,7 @@ if not (results/"confirmation_reference.json").exists() or not (results/"confirm
     stages.append(["server.py","teacher","confirmation","--clear-cache"])
 for role in ("auditor_1","auditor_2"):
     if not (results/f"confirmation_{role}.json").exists():stages.append(["server.py",role,"confirmation","--clear-cache"])
-stages.extend([["analysis.py","confirmation"],["report_figures.py"],["report_prepare.py"],["report_build.py"],["report_verify.py"]])
+stages.extend([["analysis.py","confirmation"],["report_figures.py"],["report_storyboard.py"],["report_prepare.py"],["report_build.py"],["report_verify.py"]])
 folder=root/"completion_logs";folder.mkdir(exist_ok=True)
 for stage in stages:
     run_id=digest([stage,now()])[:16]

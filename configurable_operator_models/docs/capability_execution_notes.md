@@ -108,3 +108,38 @@ and checkpoints remain outside the checkout. The final extension archive names
 the verified original archive as an explicit restoration dependency; it does
 not duplicate the original bulk evidence. The artifact manifest and HANDOFF
 record the final durable checksums, storage cleanup and exact next command.
+
+## Application storyboard and title revision
+
+The user subsequently requested the high-level practical-application storyboard
+and a title closer to the proposal topic. The official topic title was rechecked
+at <https://www.sbir.gov/topics/13095> on December 2. The paper is now titled
+**Configurable Operator Decision Models for Constructive Test and Evaluation**.
+The municipal-dispatch application remains explicit in the abstract and body.
+
+`report_storyboard.py` draws a vector town schematic, three existing synthetic
+profiles, matched exercise runs, and trace inspection. Its only numerical inset
+uses the already selected nominal controlled-P trace: action wait, sampled delay
+four simulated minutes, and a -1.135502 percentage-point change in wait
+probability when the first reported urgency is hidden. The sign is the negative
+of the saved base-minus-hidden contrast. The case still fails directional
+eligibility and was neither replaced nor selected for illustration quality.
+Map geometry and run paths are explicitly schematic; they assert no observed
+geography, timing trajectories, performance improvement or human learning gain.
+
+PDF, editable SVG and PNG are generated on RunPod. Minimum text size is 8.31
+points at the manuscript's 122 mm width. Delivery checks bind the inset to the
+saved trace and independently recomputed ledger, verify all output hashes,
+check title consistency and retain four empirical figures plus the overview.
+The pinned Gemma vision auditor accepted the new figure with no listed issues;
+prior reviews and scientific calibration failures remain intact. Existing
+claim/figure audits were reused by their unchanged call hashes, requiring only
+one new model call. The anonymous and identified source packages both compile
+cleanly to a 15-page paper with vector fonts and no overfull boxes.
+
+The earlier delivery is retained in the immutable base archive and in
+`extension_v2/presentation_versions/pre_storyboard_de600c7/` outside Git. A small
+presentation supplement retains the revised source, packages, figure audit and
+call ledger, and names the original scientific archives as restoration
+dependencies. Its independent artifact manifest records the final durable
+checksums. No hypotheses, checkpoints, scenarios or scientific decisions changed.

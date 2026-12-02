@@ -14,6 +14,7 @@ The complete study is resumed with these commands, in order:
 /workspace/operator_models_runtime/bin/python extension_v2/server.py auditor_2 confirmation --clear-cache
 /workspace/operator_models_runtime/bin/python extension_v2/analysis.py confirmation
 /workspace/operator_models_runtime/bin/python extension_v2/report_figures.py
+/workspace/operator_models_runtime/bin/python extension_v2/report_storyboard.py
 /workspace/operator_models_runtime/bin/python extension_v2/report_prepare.py
 /workspace/operator_models_runtime/bin/python extension_v2/report_build.py
 ```
@@ -51,3 +52,10 @@ scientific source lock. These scripts cannot redefine the registered comparisons
 The original study is preserved separately. The final artifact manifest lists
 both the required original evidence archive and the extension archive, along
 with verified durable copies and source packages.
+
+The additional application storyboard is a vector schematic with a numerical
+inset from the already selected nominal trace. Its map and run paths are
+illustrations, not new measured geography or trajectories. Regenerate its PDF,
+editable SVG and PNG with `report_storyboard.py`, then run `report_prepare.py`,
+`report_build.py` and `report_verify.py`. The four empirical figures are retained;
+the manuscript has five figures including the new overview.

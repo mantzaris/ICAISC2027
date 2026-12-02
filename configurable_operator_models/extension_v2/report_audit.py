@@ -56,8 +56,16 @@ if args.role=="auditor_1":
         packet=dict(id=f"figure{key}",caption=figure["caption"],minimum_printed_text_points=figure["minimum_printed_text_points"],axes=figure["axes"],
             task="Check clipping, overlap, legibility at the stated print size, units, zero/log floors, scope and agreement with the caption. Exact zeros at a labeled floor must not be interpreted as measured nonzero error.")
         reviews.append(assess(packet,"figure",PROJECT/f"figures/extension_v2/figure{key}.png"))
+    if (results/"storyboard.json").exists():
+        overview=json.loads((results/"storyboard.json").read_text())
+        packet=dict(id="application_storyboard",caption=overview["caption"],paper_title=overview["paper_title"],
+            bid_title=overview["bid_title"],minimum_printed_text_points=overview["minimum_printed_text_points"],
+            inset=overview["inset"],source_ledger_item=overview["source_ledger_item"],selection_rule=overview["case_selection_rule"],
+            task="Review the high-level application storyboard for legibility, clipping, overlap, flow and caption consistency. The map and run paths are schematic, not measured timelines or geographic data. Only the clearly labelled recorded nominal trace inset reports measurements. The saved effect is base minus hidden; the displayed change is hidden minus base, converted to percentage points. The three profile cards illustrate configuration choices; the inset is explicitly a separate nominal profile. No performance superiority or human-learning claim is made. Retain disagreement.")
+        reviews.append(assess(packet,"figure",PROJECT/"figures/extension_v2/application_storyboard.png"))
 report=dict(timestamp=now(),role=args.role,protocol_hash=lock["protocol_hash"],reviews=reviews,contextual_supplement=contextual,
     scope="Independent generative presentation checks, no human adjudication; these do not change scientific outcomes or calibration gates.")
 write_json(root/f"presentation_{args.role}_{digest(report)[:16]}.json",report)
-write_json(results/f"presentation_{'context_' if contextual else ''}{args.role}.json",report)
+label="storyboard_" if (results/"storyboard.json").exists() else ("context_" if contextual else "")
+write_json(results/f"presentation_{label}{args.role}.json",report)
 print(json.dumps(report,indent=2),flush=True)

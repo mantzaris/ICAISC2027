@@ -2,8 +2,20 @@
 
 ## Active capability extension (December 2)
 
+**Latest presentation revision:** the manuscript is now **Configurable Operator
+Decision Models for Constructive Test and Evaluation**, aligned with the core
+wording of the proposal topic. The opening [application storyboard](figures/extension_v2/application_storyboard.pdf)
+shows scenario setup, configuration, matched runs and trace inspection; an
+[editable SVG](figures/extension_v2/application_storyboard.svg) and
+[PNG preview](figures/extension_v2/application_storyboard.png) are included.
+Its small numerical inset reuses the prospectively selected nominal trace.
+All four empirical figures remain present. The anonymous/identified packages
+have been rebuilt to 15 pages, and the new vision review passes. The compact
+presentation-supplement manifest follows this revision's source commit;
+the base archive below remains immutable.
+
 The broader study is complete through fresh confirmation, numerical and
-generative audits, analysis, four detailed figures, a separate capability
+generative audits, analysis, four empirical figures plus an application overview, a separate capability
 manuscript, clean anonymous/identified source packages and delivery checks.
 The original study below remains preserved. The proposal-facing capabilities
 are configurable synthetic participants, repeatable scenario ensembles,
@@ -11,7 +23,7 @@ interfaces, inspectable traces and a usable JSON prototype; human training
 benefits were not measured.
 
 - **Scientific source:** `d99c1872daf035d0f9544d4f249e7e7da4368ec5`.
-- **Delivery source:** `de600c7844414bbd2f6a849c1725929b97da9d5b`;
+- **Base delivery source:** `de600c7844414bbd2f6a849c1725929b97da9d5b`;
   its exact tracked snapshot is included in the extension archive.
 - **Confirmation protocol:**
   `74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7`;
@@ -46,9 +58,11 @@ benefits were not measured.
   accepted; Ministral 1/8 claims accepted). Neither overrides scientific gates.
 - **Checks/resources:** all delivery checks pass, including independently
   recomputing 120 ledgers/247 interventions and a separate-process JSON check.
-  All 48,292 recorded model attempts are complete (4,543 extension attempts).
-  Extension inference-server wall time is 2,064.38 seconds including the failed
-  load; fresh scenario CPU time is 956.96 seconds. Budgets are respected.
+  Before the storyboard, all 48,292 recorded model attempts were complete
+  (4,543 extension attempts), with 2,064.38 seconds of extension inference-server
+  time including the failed load. The storyboard adds one figure-review call;
+  the current totals are in `results/extension_v2/verification.json`.
+  Fresh scenario CPU time is unchanged at 956.96 seconds. Budgets are respected.
 - **Deliverables:** [capability report](docs/capability_extension.md),
   [new anonymous manuscript](paper/capability_extension/review.pdf),
   [prototype commands](extension_v2/report_usage.md),
@@ -57,14 +71,14 @@ benefits were not measured.
 - **Working evidence:** `/workspace/operator_models_evidence/extension_v2`.
   Packages are in its `delivery/` directory. All three supplied authors are in
   `capability-identified-source.zip` and `capability-identified.pdf`.
-  The anonymous review PDF is 14 pages; the venue prefers around twelve and
+  The anonymous review PDF is now 15 pages; the venue prefers around twelve and
   publishes no hard maximum in the verified instructions. Its clean build has
   resolved references, vector fonts and no overfull boxes.
 - **Durable evidence:** `/home/resort/Documents/ICAISC2027-operator-evidence/`.
   `capability-extension-v2-de600c784441.tar.gz` is 269,142,122 bytes with 34,963
   individually verified entries; SHA256
   `fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94`.
-  The external archive, all four final PDF/source packages and the required
+  The external base archive, its four PDF/source packages and the required
   original archive have verified SHA256 copies. Restore `study-complete-v1.tar.gz`
   before overlaying the extension archive. Full locations, package hashes and
   cleanup metadata are in [artifacts.json](results/extension_v2/artifacts.json).

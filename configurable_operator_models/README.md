@@ -1,4 +1,4 @@
-# Configurable civilian operator models
+# Configurable operator decision models
 
 This is an empirical study of configurable **synthetic** municipal dispatchers.
 NYC 311 contributes observed arrival fields; urgency, decisions, service times,
@@ -15,6 +15,10 @@ fresh October extraction and confirmation outcomes. The original study below
 remains preserved. See the [capability report](docs/capability_extension.md),
 [new manuscript](paper/capability_extension/review.pdf), and
 [prototype commands and JSON client](extension_v2/report_usage.md).
+The paper is titled **Configurable Operator Decision Models for Constructive
+Test and Evaluation**. Its [application storyboard](figures/extension_v2/application_storyboard.pdf)
+shows scenario setup, operator configuration, matched runs and trace inspection;
+an [editable SVG](figures/extension_v2/application_storyboard.svg) is included.
 The extension allows at most 9,000 additional model calls within the original
 global ceiling; its implemented cumulative cap is 52,749 attempts.
 

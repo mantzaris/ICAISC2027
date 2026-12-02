@@ -6,6 +6,7 @@ from pathlib import Path
 from operator_models.common import now, require_runpod, write_json
 from study import PROJECT, paths, require_lock, aggregate, csv_write
 from report_figures import CAPTIONS, PN, PROFILES, readcsv
+from report_storyboard import PAPER_TITLE
 
 
 def tex(text):
@@ -145,6 +146,7 @@ def main():
         r=judges[role]
         report+=f"- {name}: raw detection {r['detection']['estimate']:.1%}, raw false alarms {r['false_alarm']['estimate']:.1%}; combined detection {r['hybrid_detection']['estimate']:.1%}, false alarms {r['hybrid_false_alarm']['estimate']:.1%}; semantic detection {r['semantic_detection']['estimate']:.1%}. Pipeline calibration: {'pass' if r['pipeline_calibration_gate'] else 'fail'}.\n"
     report+="\nAll development prompt failures, invalid generations, fallbacks and disagreement remain in the evidence. No human ratings or adjudication were used. Plot and source paths are relative to this report:\n\n"
+    report+="- [Application storyboard](../figures/extension_v2/application_storyboard.pdf): a schematic scenario/configuration/run/review workflow with an inset from the prospectively selected synthetic trace. The paper presents this overview before the four empirical figures below.\n"
     for number in range(1,5):report+=f"- [Figure {number}](../figures/extension_v2/figure{number}.pdf): {CAPTIONS[number]}\n"
     report+=f"\n[Anonymous manuscript](../paper/capability_extension/review.pdf). [Complete compact matrix](../results/extension_v2/). Scientific source `{lock['source_commit']}`; protocol `{lock['protocol_hash']}`. Raw evidence: `/workspace/operator_models_evidence/extension_v2`. See [HANDOFF](../HANDOFF.md) and the artifact manifest for the durable archive and exact next command.\n"
     report_path=PROJECT/"docs/capability_extension.md";report_path.write_text(report)
@@ -159,7 +161,7 @@ def main():
         dict(id="scope",claim="The prototype supports synthetic scenario exploration; it does not establish human training gains, human behavioral validity, government integration or novelty of minimum-KL projection.",evidence=dict(human_study=False,methods_inherited=["conditional KL projection","common random numbers","removal-based explanations"],original_fidelity_hypotheses="not established"))]
     write_json(results/"manuscript_claims.json",claims)
     write_json(results/"manuscript.json",dict(timestamp=now(),protocol_hash=lock["protocol_hash"],source_commit=lock["source_commit"],
-        title="Configurable Synthetic Operators for Dispatch Exercises: Behavioral Controls, Repeatable Ensembles, and Auditable Traces",claims=len(claims),report=str(report_path)))
+        title=PAPER_TITLE,claims=len(claims),report=str(report_path)))
     print(json.dumps(dict(report=str(report_path),claims=len(claims),generated_tex=3)),flush=True)
 
 

@@ -30,6 +30,7 @@ with tempfile.TemporaryDirectory(prefix="operator-capability-",dir="/workspace")
     for name in ("llncs.cls","splncs04.bst"):shutil.copyfile(PROJECT/"paper/template"/name,paper/name)
     (stage/"figures").mkdir()
     for n in range(1,5):shutil.copyfile(PROJECT/f"figures/extension_v2/figure{n}.pdf",stage/f"figures/figure{n}.pdf")
+    shutil.copyfile(PROJECT/"figures/extension_v2/application_storyboard.pdf",stage/"figures/application_storyboard.pdf")
     source_files=[str(p.relative_to(stage)) for p in stage.rglob("*") if p.is_file()]
     anonymous_text=compile_paper(paper,"anonymous")
     for identifier in ("alexander.mantzaris@ucf.edu","haley.stinebrickner@ucf.edu","james.korris@cretecinc.com","0000-0002-0026-5725"):
@@ -65,6 +66,7 @@ with tempfile.TemporaryDirectory(prefix="operator-capability-",dir="/workspace")
         versions[mode]=dict(source_files={p:file_hash(stage/p) for p in selected},package=str(package),package_sha256=file_hash(package))
     files={p.name:dict(path=str(p),bytes=p.stat().st_size,sha256=file_hash(p)) for p in delivery.iterdir() if p.suffix in (".pdf",".zip")}
     write_json(results/"paper_build.json",dict(timestamp=now(),protocol_hash=lock["protocol_hash"],pages=pages,
+        figure_count=5,empirical_figure_count=4,application_storyboard=True,
         clean_source_build=True,anonymous_author_check=True,identified_default_entry_check=True,type3_fonts=False,
         warnings=warnings,files=files,versions=versions,review_pdf_sha256=file_hash(paper_source/"review.pdf")))
     print(json.dumps(dict(pages=pages,warnings=warnings,packages=list(files)),indent=2),flush=True)

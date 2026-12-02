@@ -19,6 +19,7 @@ summary=json.loads((results/"confirmation_summary.json").read_text())
 facts=json.loads((results/"report_facts.json").read_text())
 build=json.loads((results/"paper_build.json").read_text())
 figures=json.loads((results/"figures.json").read_text())
+storyboard=json.loads((results/"storyboard.json").read_text())
 checks={}
 checks["frozen_scientific_sources"]=True
 eligible=sum(r["eligible"] for r in json.loads((results/"data/data_extension_confirm.json").read_text())["days"])
@@ -34,6 +35,11 @@ checks["calibration_heatmap_matches_labels_and_data"]=all(r["label"]==issue_name
         for role,metric in (("auditor_1","correct"),("auditor_2","correct"),("auditor_1","hybrid_correct"),("auditor_2","hybrid_correct"))]
     for r in figures["figures"]["3"]["calibration_rows"])
 checks["print_text_size"]=min(item["minimum_printed_text_points"] for item in figures["figures"].values())>=8
+checks["storyboard_matches_bytes"]=all(file_hash(PROJECT/f"figures/extension_v2/application_storyboard.{suffix}")==expected for suffix,expected in storyboard["files"].items())
+checks["storyboard_print_size_and_bounds"]=storyboard["minimum_printed_text_points"]>=8 and storyboard["all_text_inside_canvas"]
+checks["four_empirical_figures_plus_overview"]=build["figure_count"]==5 and build["empirical_figure_count"]==4 and all(
+    len([name for name in version["source_files"] if name.startswith("figures/") and name.endswith(".pdf")])==5 for version in build["versions"].values())
+checks["paper_title_consistency"]=storyboard["paper_title"]==json.loads((results/"manuscript.json").read_text())["title"] and storyboard["paper_title"] in (PROJECT/"paper/capability_extension/main.tex").read_text()
 checks["paper_packages_match_bytes"]=all(file_hash(Path(item["path"]))==item["sha256"] for item in build["files"].values())
 checks["review_pdf_matches_build"]=file_hash(PROJECT/"paper/capability_extension/review.pdf")==build["review_pdf_sha256"]
 checks["author_boundary"]=build["anonymous_author_check"] and build["identified_default_entry_check"]
@@ -47,6 +53,10 @@ checks["all_intervention_ledgers_recompute"]=all(
     for r in traces)
 case=json.loads((results/"illustrative_case.json").read_text())
 trace=next(r for r in traces if r["id"]==case["trace_id"])
+inset=storyboard["inset"]
+item=next(r for r in trace["record"]["extras"]["ledger"] if r["evidence_id"]==inset["evidence_id"])
+checks["storyboard_reuses_selected_case"]=storyboard["trace_id"]==case["trace_id"] and storyboard["case_selection_rule"]==case["selection_rule"] and storyboard["source_record_sha256"]==digest(trace["record"])
+checks["storyboard_inset_matches_record"]=inset["action"]==trace["record"]["action"] and inset["sampled_delay_minutes"]==trace["record"]["delay"] and abs(inset["hidden_minus_base_probability_pp"]+100*item["action_probability_effect"])<1e-12
 demo=root/"demo";demo.mkdir(exist_ok=True)
 obs=trace["record"]["observation"]
 write_json(demo/"example_observation.json",obs)
