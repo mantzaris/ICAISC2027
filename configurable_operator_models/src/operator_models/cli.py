@@ -26,7 +26,7 @@ def main():
     judge.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
     judge.add_argument("--output", required=True)
     judge.add_argument("--revision", default="v1")
-    for stage in ("prepare", "freeze", "label", "train"):
+    for stage in ("prepare", "freeze", "label", "train", "reference", "compact", "render", "audit", "sensitivity", "analyze", "figures", "presentation"):
         command = sub.add_parser(stage)
         command.add_argument("--config", default="configs/protocol.yaml")
         command.add_argument("--data-config", default="configs/data.yaml")
@@ -38,6 +38,10 @@ def main():
             command.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
         if stage in ("label", "train"):
             command.add_argument("--resume", action="store_true", help="Stages always validate and resume immutable shards/checkpoints")
+        if stage in ("reference", "render", "audit", "sensitivity", "presentation"):
+            command.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
+        if stage in ("audit", "presentation"):
+            command.add_argument("--role", choices=["auditor_1", "auditor_2"], required=True)
     args = parser.parse_args()
     require_runpod()
     with open(args.config) as stream:
@@ -54,7 +58,7 @@ def main():
     elif args.command == "pilot-auditor":
         from .audit import pilot_auditor
         pilot_auditor(config, args.role, args.endpoint, args.output, args.revision)
-    elif args.command in ("prepare", "freeze", "label", "train"):
+    else:
         with open(args.data_config) as stream:
             data_config = yaml.safe_load(stream)
         if args.command == "prepare":
@@ -67,7 +71,7 @@ def main():
         elif args.command == "label":
             from .labeling import label_split
             label_split(config, data_config, args.split, args.endpoint)
-        else:
+        elif args.command == "train":
             from .protocol import require_design
             from .labeling import load_labels
             from .training import fit_all
@@ -77,6 +81,30 @@ def main():
             dev_pairs, dev_q, _ = load_labels("development")
             result = fit_all(config, train_pairs, train_q, dev_pairs, dev_q)
             write_json("results/manifests/training_selection.json", result)
+        elif args.command == "reference":
+            from .evaluation import reference
+            reference(config, data_config, args.endpoint)
+        elif args.command == "compact":
+            from .evaluation import compact
+            compact(config, data_config)
+        elif args.command == "render":
+            from .audit import render
+            render(config, args.endpoint)
+        elif args.command == "audit":
+            from .audit import audit_final
+            audit_final(config, args.role, args.endpoint)
+        elif args.command == "sensitivity":
+            from .evaluation import sensitivity
+            sensitivity(config, args.endpoint)
+        elif args.command == "analyze":
+            from .analysis import analyze
+            analyze(config, data_config)
+        elif args.command == "figures":
+            from .figures import build_figures
+            build_figures(config)
+        elif args.command == "presentation":
+            from .presentation import audit_presentation
+            audit_presentation(config, args.endpoint, args.role)
 
 
 if __name__ == "__main__":

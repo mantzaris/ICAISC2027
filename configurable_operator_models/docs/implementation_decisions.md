@@ -1,5 +1,6 @@
 # Implementation decisions before test access
 
+This is the prospective decision record, retained as written before test access.
 Started 2026-12-01 from source commit `7a55d75`. The working tree was clean on
 `main`; this project contained only its two plans, bibliography and ignore file.
 No test data, test reference outputs or test metrics have been accessed.
@@ -186,6 +187,58 @@ is scaled without clipping, preserving the same age information as the teacher.
 The secondary policy contrast explicitly sets standard versus verify_stale;
 it cannot accidentally compare verify_stale with itself. These are pretest
 implementation corrections, not changes made in response to test outcomes.
+
+## Final evaluation implementation, before test extraction
+
+Production labels contain 1,200 training pairs (9,600 scheduled reference draws)
+and 200 development pairs (3,200 draws). All six-trial searches and three-seed
+neural fits completed under the fixed design. Development selected `K` as
+`Bstar`; P did not have the smallest development response error. No expansion
+of tuning, altered coefficient grid, teacher revision or model substitution
+follows that result.
+
+Each adapter's 50 test worlds supplies 120 primary numeric pairs (30 per axis)
+and 30 secondary pairs (15 information, 15 policy). All 50 worlds contribute
+to the primary set. Closed-loop profiles follow the plan's compound scenarios:
+nominal; distraction 1; proficiency 0 with latency 1; and information loss .3
+with priority 1. Nominal other controls are .5 and information loss .1. All
+methods use the same 640 episode IDs, including both reference replicates;
+neural methods retain all three seeds. Every episode is replayed from saved
+decisions, and all selected trace probabilities/interventions are recomputed.
+
+H3 uses five matched batch-one timing blocks. Each has one prescheduled nominal
+episode from synthetic A, synthetic B, and historical A (the first five worlds
+or days in their fixed registries, reference replicate zero). Model-seed times
+are averaged within blocks. The primary statistic is the mean log speedup;
+bootstrap blocks, not individual calls. Online episode time includes observation
+construction, sampling, feasibility handling and all P ledger interventions.
+Replay and archival I/O are excluded from that online timer and separately
+included in a four-way batch pipeline measurement over the remaining episodes,
+partitioned into five fixed hash blocks. An interrupted/cached block cannot
+silently become a fresh throughput measurement. A separate development-world
+episode supplies warm-up; its reference calls are charged to the global budget.
+
+H2 bootstraps worlds/days within the three fixed strata and weights their
+eligible-case means by the original eligible-case counts. Judge invalidity or
+abstention also fails effective coverage. A numerical contradiction cannot be
+cleared by a favorable semantic judge. Report renderer coverage separately,
+numerically unsupported claims per produced claim, semantic failed cases, and
+judge disagreement. The registered 80% gate concerns ledger coverage for each
+judge; record-only abstention remains in its failure denominator. If fewer
+than 100 records are eligible, no confirmatory trace-benefit claim is made.
+
+An isolated reporting dry run uses explicitly artificial arrays, timestamps,
+audit verdicts and timings under a different seed. It exercises analysis, all
+four plot functions, claim generation and clean LaTeX compilation, and verifies
+that identical models cannot pass H1 and fewer than 100 eligible cases cannot
+pass H2. Its temporary outputs are deleted and never become study evidence.
+Only the execution/check manifest and diagnostic build log are retained.
+
+The manuscript template uses the existing repository's Springer class and
+bibliography style, with attribution/provenance retained in the source package.
+This is template reuse only; no sibling study results or text are imported.
+The review manuscript is anonymous; author and affiliation details remain a
+submission-preparation item for the user's nonanonymous source version.
 
 ## Storage and environment
 

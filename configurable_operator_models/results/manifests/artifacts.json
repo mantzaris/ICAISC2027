@@ -18,6 +18,14 @@
       "entries": 702,
       "contents": ["all acquired training/development request records and provenance", "raw teacher pilot generations", "pilot checkpoint and trajectories", "first auditor calibration including failures", "source/model preflight snapshots", "dependency and test evidence"],
       "backup_verification": "remote and durable local SHA256 match"
+    },
+    {
+      "file": "labels-and-models-v1.tar.gz",
+      "sha256": "18a5c959d58033bcaab859ecf41cde5aab8dabab6d2f5a8de11cb905feb35d38",
+      "bytes": 274421937,
+      "entries": 14365,
+      "contents": ["all training/development labels and raw generations", "all tuning and final checkpoints", "development comparator selection", "prior data and pilot evidence including failures", "design lock and reporting integration diagnostics"],
+      "backup_verification": "remote and durable local SHA256 match"
     }
   ],
   "redownloadable_model_cache": "/workspace/operator_models_cache",

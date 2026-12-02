@@ -19,7 +19,7 @@ from operator_models.common import evidence_root, now, require_runpod, write_jso
 require_runpod()
 parser = argparse.ArgumentParser()
 parser.add_argument("role", choices=["teacher", "auditor_1", "auditor_2"])
-parser.add_argument("stage", choices=["labels", "reference", "render", "audit", "sensitivity", "presentation"])
+parser.add_argument("stage", choices=["labels", "reference", "render", "audit", "sensitivity", "presentation", "runtime-check"])
 parser.add_argument("--clear-cache", action="store_true")
 args = parser.parse_args()
 project = Path(__file__).resolve().parents[1]
@@ -56,10 +56,13 @@ try:
         raise RuntimeError("Server readiness exceeded 20 minutes")
     record["load_seconds"] = time.monotonic() - started
     print(json.dumps({"ready": args.role, **record}), flush=True)
-    if args.stage == "labels":
+    if args.stage == "runtime-check":
+        subprocess.run([runtime, "scripts/check_presentation.py"], cwd=project, env=env, check=True)
+        commands = []
+    elif args.stage == "labels":
         commands = [["label", "--split", split, "--resume"] for split in ("train", "development")]
-    elif args.stage == "audit":
-        commands = [["audit", "--role", args.role]]
+    elif args.stage in ("audit", "presentation"):
+        commands = [[args.stage, "--role", args.role]]
     else:
         commands = [[args.stage]]
     for command in commands:

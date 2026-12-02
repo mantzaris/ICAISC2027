@@ -131,3 +131,119 @@ def pilot_auditor(config, role, endpoint, output, revision="v1"):
     write_json(evidence_root() / "pilot" / f"{role}_calibration_{revision}_parser-v2.json", rows)
     write_json(output, report)
     print(json.dumps(report, indent=2), flush=True)
+
+
+def trace_packet(row):
+    from .models import action_order
+    from .simulator import SKILLS
+    record = row["record"]
+    observation = record["observation"]
+    ledger = [{k: entry[k] for k in ("evidence_id", "action_probability_effect", "delay_minutes_effect")}
+              for entry in record["extras"]["ledger"]]
+    evidence_ids = {entry["evidence_id"] for entry in ledger}
+    evidence = [{k: item[k] for k in ("id", "observed_at", "delivered_at")}
+                for item in observation["evidence"] if item["id"] in evidence_ids]
+    action = next(a for a in action_order(observation) if a["id"] == record["action"])
+    assignment = None
+    if action["kind"] == "assign":
+        crew = next(c for c in observation["crews"] if c["id"] == action["crew"])
+        assignment = dict(task=action["task"], crew_skills=list(SKILLS[int(crew["id"][1:])]), crew_free=crew["free"])
+    return dict(decision_time=observation["time"], evidence=evidence, assignment=assignment, ledger=ledger)
+
+
+def render_one(generator, row, condition, prompt, config):
+    from .generative import teacher_payload
+    record = row["record"]
+    packet = trace_packet(row)
+    payload = dict(observation=teacher_payload(record["observation"]), action=record["action"], delay=record["delay"],
+                   evidence=packet["evidence"], assignment=packet["assignment"])
+    if condition == "ledger":
+        payload["ledger"] = packet["ledger"]
+    seed = int(digest([row["id"], "renderer_draw"])[:8], 16)
+    attempts, errors, result = [], [], None
+    for attempt in range(config["decoding"]["schema_retries"]+1):
+        raw = generator.generate(f"render:{row['id']}:{condition}:attempt{attempt}",
+            [{"role":"system", "content":prompt}, {"role":"user", "content":canonical(payload).decode()}],
+            seed+attempt, config["decoding"]["teacher_output_tokens_max"])
+        attempts.append(raw["call_id"])
+        try:
+            if raw["http_status"] != 200 or raw["response"]["choices"][0]["finish_reason"] != "stop":
+                raise ValueError("renderer_http_or_truncation")
+            if raw["input_tokens"] > config["decoding"]["input_tokens_max"]:
+                raise ValueError("renderer_input_cap")
+            result = parse_record(raw["response"]["choices"][0]["message"]["content"])
+            if set(result) != {"abstain", "claims"} or type(result["abstain"]) is not bool:
+                raise ValueError("renderer_schema")
+            if not isinstance(result["claims"], list) or len(result["claims"]) > 4:
+                raise ValueError("renderer_claim_count")
+            if result["abstain"] and result["claims"]:
+                raise ValueError("renderer_contradictory_abstention")
+            for claim in result["claims"]:
+                if set(claim) != {"evidence_id", "action_probability_effect", "delay_minutes_effect", "statement"}:
+                    raise ValueError("renderer_claim_keys")
+                if not isinstance(claim["evidence_id"], str) or not isinstance(claim["statement"], str):
+                    raise ValueError("renderer_claim_text")
+                if any(type(claim[k]) not in (float, int) or not np.isfinite(claim[k]) for k in ("action_probability_effect", "delay_minutes_effect")):
+                    raise ValueError("renderer_claim_number")
+            break
+        except (ValueError, KeyError, TypeError, IndexError) as exc:
+            errors.append(str(exc))
+            result = None
+    packet["explanation"] = result
+    issues = sorted(numerical_issues(packet))
+    return dict(id=digest([row["id"], condition, "blind_packet"]), trace_id=row["id"],
+                stratum=row["stratum"], cluster_id=row["cluster_id"], profile=row["profile"],
+                eligible=row["eligible"], condition=condition, packet=packet, valid=result is not None,
+                attempts=attempts, errors=errors, numerical_issues=issues,
+                coverage=bool(result and not result["abstain"] and result["claims"]))
+
+
+def render(config, endpoint):
+    from .protocol import project_root, require_test
+    require_test(config)
+    rows = json.loads((evidence_root()/"audit/selected_traces.json").read_text())
+    prompt = (project_root()/"prompts/renderer.txt").read_text()
+    generator = LocalGenerator("teacher", "rendering", config, endpoint)
+    tasks = [(row, condition) for row in rows for condition in ("record", "ledger")]
+    tasks.sort(key=lambda v: digest([v[0]["id"], v[1], "render_order"]))
+    started = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda task: render_one(generator, *task, prompt, config), tasks))
+    write_json(evidence_root()/"audit/rendered.json", results)
+    write_json(project_root()/"results/manifests/rendering.json", dict(records=len(rows), explanations=len(results),
+               invalid=sum(not r["valid"] for r in results), seconds=time.perf_counter()-started,
+               conditions={c: dict(total=sum(r["condition"]==c for r in results),
+                                   covered=sum(r["condition"]==c and r["coverage"] for r in results)) for c in ("record", "ledger")}))
+
+
+def audit_final(config, role, endpoint):
+    from .protocol import project_root, require_test
+    from .statistics import wilson
+    require_test(config)
+    calibrated_config = copy.deepcopy(config)
+    calibrated_config["decoding"]["temperature"] = config["decoding"]["auditor_temperature"]
+    generator = LocalGenerator(role, "final_audit", calibrated_config, endpoint)
+    prompt = (project_root()/"prompts/auditor.txt").read_text()
+    challenges = challenge_packets(config["seed"]+19201, per_corruption=20)
+    cases = json.loads((evidence_root()/"audit/rendered.json").read_text())
+    # Judge requests contain only the canonical packet, never condition, truth,
+    # model name, training seed, eligibility flag, or numerical verdict.
+    tasks = [(row, "final:challenge") for row in challenges] + [(row, "final:trace") for row in cases]
+    tasks.sort(key=lambda t: digest([config["seed"], role, t[0]["id"], "audit_order"]))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda task: judge(generator, task[0], prompt, task[1]), tasks))
+    challenge = [r for r in results if "truth" in r]
+    clean = [r for r in challenge if r["truth"]=="clean"]
+    bad = [r for r in challenge if r["truth"]!="clean"]
+    detected = lambda r: r["valid"] and not r["result"]["abstain"] and not r["result"]["supported"]
+    false_alarm = lambda r: not r["valid"] or r["result"]["abstain"] or not r["result"]["supported"]
+    detection = wilson(sum(detected(r) for r in bad), len(bad))
+    alarms = wilson(sum(false_alarm(r) for r in clean), len(clean))
+    calibration = dict(judge=role, detection=detection, false_alarm=alarms,
+                       invalid=sum(not r["valid"] for r in challenge),
+                       by_corruption={kind: wilson(sum(detected(r) for r in bad if r["truth"]==kind),20) for kind in ISSUES},
+                       gate=detection["estimate"] >= config["metrics"]["auditor_detection_minimum"] and
+                            alarms["estimate"] <= config["metrics"]["auditor_false_alarm_maximum"])
+    write_json(evidence_root()/"audit"/f"{role}_final.json", results)
+    write_json(project_root()/"results/manifests"/f"{role}_final.json", calibration)
+    print(json.dumps(calibration, indent=2), flush=True)
