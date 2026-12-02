@@ -1,0 +1,200 @@
+{
+  "schema": "gprme.compact_search_closed_operations.v1",
+  "recorded_utc": "2026-12-02T01:41:33.663677+00:00",
+  "status": "all_six_searches_closed_validation_matrix_frozen",
+  "queue": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/queue.json",
+    "sha256": "edde5958292789b86a4727ea3035ce1fcfde5b1be75c1c6dd0c738a3d0823442"
+  },
+  "queue_state": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/queue_state.json",
+    "sha256": "005dd55b6df7927602ba25860940409273c485f2b1da17a4ad90a71777f02625"
+  },
+  "proposal_attempts": 36,
+  "evaluated_candidate_panels": 27,
+  "other_retained_attempts": 9,
+  "searches": [
+    {
+      "id": "P0-FULL",
+      "completion": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-FULL/compact_search_complete.json",
+        "sha256": "17eae3ae754fe2676889c71a650528cf030697e1ad8baebab477235a39a6012a"
+      },
+      "candidate_panels_closed": 4,
+      "candidate_completions": [
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-FULL/evaluation/jobs/2a00761a9b5c4ce69cef754ef9ea75c99cff64b51506d2c5e8dff11de1aa5dcf/complete.json",
+          "sha256": "198619a7cffc568318a38ab6353c6dbeb2260ee6ae17e287508e27f7d5575e62"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-FULL/evaluation/jobs/5e4c08e37d68247108a5e52ac2dce43eac57397b1a3ec9423f310d9621bd6fb1/complete.json",
+          "sha256": "24d39bfffc4cbbfb8cf5615486c50553c29f3129deb576296b495b4552a4ff97"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-FULL/evaluation/jobs/8020ef267122d4e3139c1a173c8cff587bb84f3049049f8cefbabc801628cec5/complete.json",
+          "sha256": "aaaec2eb0700bf7e837294cb007e7ec39fd247f4b4b085a7c54a9a38ac936ac9"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-FULL/evaluation/jobs/e8fbe72ea3166a9e0ea52154fd799959abf7746341ab856c0a77c0e268251d68/complete.json",
+          "sha256": "6382745cde8b18d892ab21fa9103b3d13a377a29c3cfbd8a25f725ea5216ecc7"
+        }
+      ]
+    },
+    {
+      "id": "P0-ORDINARY_QD",
+      "completion": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-ORDINARY_QD/compact_search_complete.json",
+        "sha256": "6bd8e5f59b30d846afbf271ea9d5906e919bfca27ac844c83b8f87b93a9e003c"
+      },
+      "candidate_panels_closed": 5,
+      "candidate_completions": [
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-ORDINARY_QD/evaluation/jobs/63150ddbe9b37b90d21c742cb6ac65e539fbcd88302cb5a61e4a51a1621f932a/complete.json",
+          "sha256": "e8db0a26635b98394513044a7b22f1f4fb310d53d45d139afca514d4fb25a82e"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-ORDINARY_QD/evaluation/jobs/6ef62c9ef16e62ee0d2d68e9d1f78eaabbd8bbe368856f0fb133a6f41fd81b0d/complete.json",
+          "sha256": "12d226a1402cf2a1eda2f35d0834b1bb86d77408fb1870dbed0acdc6608bf906"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-ORDINARY_QD/evaluation/jobs/9843aea37938c662ab6f60b3d71132d03ba2a79ee626428507490fb4403146b3/complete.json",
+          "sha256": "e50839e6e7c0f45c7f5968bffe2ad872b0d9ee33f6d3771b4726dfb17276a85b"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-ORDINARY_QD/evaluation/jobs/afa66aa147224418d6b517ac4870848f5c918b8b1d65f73ac56c3478a5a01073/complete.json",
+          "sha256": "c70f0527b802923caacc2a3235831c636d9da88d685bde6ebb298dee0f3d1854"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-ORDINARY_QD/evaluation/jobs/c154646ff395563b51b5f7c6cf18ed651e79ce54577fd823d7fded2c30daee53/complete.json",
+          "sha256": "adfc1a86e7f31414b46cf6c49f3cea75eca1fb45ae422d15d319b465c0f7be58"
+        }
+      ]
+    },
+    {
+      "id": "P0-SCALAR_EVOLUTION",
+      "completion": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-SCALAR_EVOLUTION/compact_search_complete.json",
+        "sha256": "92cfe6a439cf76dcfb462536fb57b74457737835e0925d03b6a767dedac25ba7"
+      },
+      "candidate_panels_closed": 5,
+      "candidate_completions": [
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-SCALAR_EVOLUTION/evaluation/jobs/26cefbe8f051460927be48663d4fc0f0b452fba6ada2111446397bb1ea6fd850/complete.json",
+          "sha256": "13eef784f73877993f17bfc50395940821a1e8f894b873b306a1d3b90eb362d9"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-SCALAR_EVOLUTION/evaluation/jobs/39c4338d1b6a3aa8e9880ce749ecdae53c64fad0e58bdf2aa60a57eec89a463a/complete.json",
+          "sha256": "86f2ae012120f7674412082d661e841de6a99d1f984b5c578246a59b6efdabb7"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-SCALAR_EVOLUTION/evaluation/jobs/99b4848f24dc90c3de2440f6b57962e95175e5254175bb029911b3e514be56f0/complete.json",
+          "sha256": "95a34551e4b7eff914d6aa4ebd8c03942c5f9565a1943d14d53aee23e9123c8f"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-SCALAR_EVOLUTION/evaluation/jobs/c12167ccdd64061fc0119a2028a15d397a8b756365b52a81d4123baa291ad2d7/complete.json",
+          "sha256": "43242410801bf3479f9be99123865447099c8626488ba635d42b7c8ddb672add"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P0-SCALAR_EVOLUTION/evaluation/jobs/cf18b49b3daccefa852d42ed9a664b0c47378373f8b75ec3bf82578e6e716fcd/complete.json",
+          "sha256": "72c8ed306763d541d75285adcc4f5a6bcdd31143c66a5955cf4e85543a1ff276"
+        }
+      ]
+    },
+    {
+      "id": "P1-FULL",
+      "completion": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-FULL/compact_search_complete.json",
+        "sha256": "caf7ebbd6df723dab410208cce5c9635670d225ac667d0cf820a9ba368094da9"
+      },
+      "candidate_panels_closed": 4,
+      "candidate_completions": [
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-FULL/evaluation/jobs/0da6cc6f129a55a47b06891901e4066d4a2659c0d35b36681238e5ed2b9de547/complete.json",
+          "sha256": "28eed23b03a1b002d784b76d778c66ca710956b1646bbda2de85675063d526ff"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-FULL/evaluation/jobs/a8ceafba91dac088fc3eb5f4352b3fe30c92b7911b16df2362002c7fbdca82ef/complete.json",
+          "sha256": "1f4eb11851381c4c36e1459a01a250cc963181ac7f0d341ae2cf4d8752eb56dc"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-FULL/evaluation/jobs/bbb12f1442407ae975e598dec12082d1c23a78bc48bcc7eff65763fc0219f012/complete.json",
+          "sha256": "79a22ff6997b450b34526e8da3fcc23bb59e75cfda8d9e62731fb1bc59101e76"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-FULL/evaluation/jobs/c5b3df46414d47e849d6ce13f080e3d85dea8c799f8e25941dfdf496a2bee05f/complete.json",
+          "sha256": "57c1e631e87b29db9a81703f9799a7cbe57c1fb0ef68975ee6b7f67da048ddff"
+        }
+      ]
+    },
+    {
+      "id": "P1-ORDINARY_QD",
+      "completion": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-ORDINARY_QD/compact_search_complete.json",
+        "sha256": "2b74dcb8bf8e526447e87c279677cfb8da49fcc67eb0df01f7eb0d8ba1fe8976"
+      },
+      "candidate_panels_closed": 5,
+      "candidate_completions": [
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-ORDINARY_QD/evaluation/jobs/061c664fbefb5a8b3faac3e99350eac849e3ef78e07510b41751d1ff086b8fb9/complete.json",
+          "sha256": "a6b0f4bc097022882c6687b4b1a1fd0327af3ed3af57703cb00545af7a2fdf0c"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-ORDINARY_QD/evaluation/jobs/370e4aa1dbfc66cb489e0c99d5c94a29229b199e864868334ad7aabf68d0a2e5/complete.json",
+          "sha256": "eafb78542e159edf5c6e55983d3d5412ddb47bf003a3918304dfeb176a00c848"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-ORDINARY_QD/evaluation/jobs/56b093b6718e877945e44038ccf68b3fca4962705ce35a3e1651c8f88e32496d/complete.json",
+          "sha256": "510c887d3f7f346e5fef7f2aa83e2fa3fff8727ddd8f45d48a3446fbc2b2fb5b"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-ORDINARY_QD/evaluation/jobs/5b36306cb325d79d9cafc523a493fa3318804414bc3e069da29e36b22b410625/complete.json",
+          "sha256": "95b0051b51c1c588fbf65f21f95e937230a55210b79aeef96e29155add9cf3a7"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-ORDINARY_QD/evaluation/jobs/84a2c6c6561fe8d1518dc048157acaca9604ccf0d6a0a7de035b6014ced50ffe/complete.json",
+          "sha256": "e743431b4166f35201a31950f187ab3beed231d48746a6263c7a004b889cfa50"
+        }
+      ]
+    },
+    {
+      "id": "P1-SCALAR_EVOLUTION",
+      "completion": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-SCALAR_EVOLUTION/compact_search_complete.json",
+        "sha256": "9065b07968ee3c62253a0830c61b4f4c974b52f6c77bc92cfbba4eb054ac6704"
+      },
+      "candidate_panels_closed": 4,
+      "candidate_completions": [
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-SCALAR_EVOLUTION/evaluation/jobs/22d9ae5f0a5df038269fc477dceeae8c40fb8e4daad06544110221b0450944ea/complete.json",
+          "sha256": "4546b80292cd42800aaa46afc4c67a3c4b153f154e5fcfaefe8065e240456ddd"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-SCALAR_EVOLUTION/evaluation/jobs/2fdcf7662d17ddcf990c4d288f0a9ab741b6026c01c45a9fa75f2a782c2999a8/complete.json",
+          "sha256": "588ffbad1fa12583d31de23907c30317397a35a6893d26582a58fdb296d059c4"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-SCALAR_EVOLUTION/evaluation/jobs/381f1f442e0352b626f8f9568b67f8c753188b7d2e7f2639dcf3d3df762e7dbf/complete.json",
+          "sha256": "ff5f33d19c8d20b89bd2abd394aad5c82f7ea7cf80b3c267e8bd2b93f8497d7e"
+        },
+        {
+          "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_search_v1/run0/P1-SCALAR_EVOLUTION/evaluation/jobs/c233ccddbd8138139bdf04f16f8046de0d9432654ec85a9eb22aec114478c5e9/complete.json",
+          "sha256": "cb4f479ddc7e01624f3962f49801c5033dc12a41c90d61d6444938a0a2595f50"
+        }
+      ]
+    }
+  ],
+  "validation_rows": 32,
+  "validation_matrix": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/validation/matrix.json",
+    "sha256": "c95e1eb2b91a9706d4e733b42c93c450dd794e908497616666870dbf03a709a5"
+  },
+  "validation_freeze": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/validation/freeze.json",
+    "sha256": "45515858d1a8a3c21f8044fb4d781fadd6ce3235d2d5666004396565548f2ef4"
+  },
+  "performance_outcomes_examined_for_this_receipt": false,
+  "full_scoped_study_complete": false,
+  "additional_training": false,
+  "free_bytes_at_recording": 106890260480,
+  "note": "Operational closure counts only. Complete independent performance/accounting audit and all evaluation rows remain pending."
+}

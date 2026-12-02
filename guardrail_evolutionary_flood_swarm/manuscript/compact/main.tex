@@ -175,7 +175,7 @@ Measured wall-clock inference determines response availability. A preceding 12-w
 
 Methods execute in a fixed order on the same model server. Shared prefix caching, request scheduling, hardware state and host load may affect response latency, and latency affects executed behavior. Matched generation seeds neither create identical request streams nor isolate policy effects from these timing factors. These measurements describe the realized executions.
 
-Lossless compressed streams and checkpoints remain on local disk with verified same-filesystem backups. A 20 GiB free-space floor protects the OS. The prospective new-evidence allowance is 8 GiB plus 8 GiB backup; this is an admission allowance, not a proved size bound. Measured allocation intervals include waiting and dispatched-work drain. GPU-board energy excludes host electricity and loaded-server idle outside those intervals; unknown energy is never reported as zero.
+Lossless compressed streams and checkpoints remain on local disk with verified same-filesystem backups. A 20 GiB free-space floor protects the OS. The prospective new-evidence allowance is 8 GiB plus 8 GiB backup; this is an admission allowance, not a proved size bound. Measured allocation intervals include waiting and dispatched-work drain. GPU-board energy covers observed telemetry sample spans without extrapolating boundary gaps. It excludes host electricity and loaded-server idle outside allocation intervals; unknown energy is never reported as zero.
 
 \section{Measured Results}
 \subsection{Correctness scope and search behavior}
