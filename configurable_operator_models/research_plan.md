@@ -2,6 +2,12 @@
 
 Prepared December 1, 2026 for ICAISC 2027. **Status: prospective research plan; no experiments or results exist for this project yet.** Read this document first, then [the computational plan](computational_plan.md). The accompanying [bibliography](references.bib) contains the methodological, civilian-application, and data references cited below. Together they define a new study, independent of the completed studies elsewhere in this repository.
 
+**Execution note (December 1, 2026, local time):** implementation has begun on the
+user-supplied RunPod. See [HANDOFF.md](HANDOFF.md) for completed stages and
+[implementation decisions](docs/implementation_decisions.md) for prospective
+refinements. No protocol has been frozen and no test outcomes have been accessed.
+The hypotheses below remain unchanged.
+
 **Proposed paper title:** Configurable Operator Decision Models for Constructive Test and Evaluation of Municipal Dispatch through Generative Distillation.
 
 **Civilian application:** municipal public works dispatch during bursts of drainage, road obstruction, and debris removal requests. The modeled operator decides which request to assign, whether to request an update, or whether to wait while crews are busy. The experiment represents a synthetic dispatcher with adjustable proficiency, workload, decision latency, service priorities, and information access.

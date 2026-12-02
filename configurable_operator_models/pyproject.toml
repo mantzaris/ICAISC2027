@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "configurable-operator-models"
+version = "0.1.0"
+description = "Reproducible civilian dispatch operator simulation and distillation"
+requires-python = ">=3.11"
+dependencies = ["numpy", "torch", "scipy", "scikit-learn", "requests", "PyYAML", "matplotlib"]
+
+[project.scripts]
+operator-models = "operator_models.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

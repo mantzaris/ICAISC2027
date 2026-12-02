@@ -2,6 +2,13 @@
 
 Prepared December 1, 2026. **Status: implementation specification, not an existing implementation or completed experiment.** Start with [the research plan](research_plan.md), which defines the civilian application, equations (1) and (2), hypotheses, and four required empirical figures. Use [references.bib](references.bib) as the initial bibliography; verify cited versions during the literature review and retain one canonical copy. No RunPod connection has been supplied in this session, and no compute instance has been started.
 
+**Execution note (December 1, 2026, local time):** the user subsequently supplied
+an existing RunPod connection and authorized execution. Initial implementation,
+RunPod checks and source verification are recorded in [HANDOFF.md](HANDOFF.md).
+This paragraph supersedes the historical connection-status sentence above.
+Pretest refinements are in [implementation decisions](docs/implementation_decisions.md);
+the protocol and experimental results remain pending.
+
 The deliverable is a conference-sized study of paired response distillation for synthetic municipal public works dispatchers. All inference, training, simulation, data processing, statistical analysis, figure generation, and generative evaluation must run on RunPod. The local workstation is for source editing, documentation, Git, and small static checks only. There are no human evaluators or human-in-the-loop experiments.
 
 ## Execution contract for the next session

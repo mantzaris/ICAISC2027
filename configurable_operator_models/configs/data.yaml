@@ -1,0 +1,32 @@
+schema_version: 1
+dataset: erm2-nwe9
+seed: 20261201
+fields: [unique_key, created_date, complaint_type, descriptor, borough]
+splits:
+  train: {start: '2026-04-01', end: '2026-07-01', days: 50}
+  development: {start: '2026-07-01', end: '2026-08-01', days: 25}
+  test: {start: '2026-08-01', end: '2026-10-01', days: 20}
+mapping:
+  - category: Sewer
+    descriptors: ['Catch Basin Clogged/Flooding (Use Comments) (SC)', 'Street Flooding (SJ)', 'Culvert Blocked/Needs Cleaning (SE)']
+    family: drainage
+  - category: Damaged Tree
+    descriptors: ['Branch or Limb Has Fallen Down', 'Entire Tree Has Fallen Down']
+    family: tree
+  - category: Wood Pile Remaining
+    descriptors: ['Remove Debris']
+    family: debris
+window:
+  local_start_hour: 0
+  local_hours: 24
+  timezone: America/New_York
+  simulation_arrival_span_minutes: 100
+  min_requests: 4
+  max_requests: 64
+extraction:
+  per_day_cap: 500
+  capped_day_hourly_limit: 20
+  total_row_cap: 50000
+  order: created_date, unique_key
+  capped_day_rule: 'If day count exceeds 500, query each local hour with a 20-record cap; retain and report sampling bias.'
+  simulator_thinning: 'Smallest SHA256(seed,day,unique_key) values; restore original chronological order.'

@@ -1,0 +1,21 @@
+{
+  "status": "implementation_before_pilot",
+  "source_commit": "7a55d75810c3d11bdf36d8c2e01d841559a05ac7",
+  "code_reuse": [
+    {"path": "human_guided_collection/study/common.py", "sha256": "c977eb117d0c084f52c3c61e6e951dea5ac9d10fb957ce66683a530e154e3e9f", "scope": "inspected canonical hashing/atomic-write practices; no data or fitted model reuse"},
+    {"path": "metacognitive_collection/analysis/replay.py", "sha256": "513440c83e5a96f3636cac73a977bd8af32f4115a4e8dbf147aa48059707ecca", "scope": "inspected saved-output replay practices; dispatcher implemented independently"}
+  ],
+  "comparators": {
+    "R": {"mechanism": "stochastic configurable priority and delay rules", "labels": "none"},
+    "C": {"mechanism": "linear conditional action and delay multinomials", "labels": "same mixed pool as D/P"},
+    "D": {"foundation": "Tennenholtz et al. 2605.11519v2; ordinary conditional distillation", "retained": "preassigned controls and prefix-only workload", "deviation": "municipal-dispatch joint action/delay model, not a dialogue reproduction"},
+    "K": {"foundation": "Park et al. 1904.05068; authors lenscloth/RKD code", "upstream_file_sha256": "38ea8a08d6f567df0331002d686e3dd9b0dd5ce452d8bd655290c0c4d0e51064", "retained": "normalized pair distances and Huber loss", "deviation": "registered intervention pairs; weighted action/CDF coordinates; no angle loss; independent implementation"},
+    "BT": {"motivation": "Ceder et al. 2610.39775v1", "mechanism": "weighted-label probabilistic fitted tree", "deviation": "no online contradiction growth, rule retirement or robot-control reproduction"},
+    "P": {"foundation": "Czarnecki et al. 2017; finite-difference sensitivity matching", "additional_prior": "Zhou et al. 2610.09247v1", "extension": "sampled configuration responses in joint action/delay representation; civilian evidence and trace experiment", "novel_objective_claim": false},
+    "P_syn": {"difference": "S_common+S_extra replaces S_common+H_train at equal label and fitting budget"},
+    "shuffle": {"difference": "compatible-source pair targets shuffled; marginal sample exposure fixed"}
+  },
+  "tuning_budget": "at most six configurations per main learned method; exact grid and three final seeds pending pilot freeze",
+  "test_accessed": false,
+  "b_star": "not selected; development labels not yet generated"
+}

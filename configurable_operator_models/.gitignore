@@ -15,5 +15,6 @@
 *.arrow
 *.npz
 *.npy
+*.egg-info/
 
 # Keep source, compact CSV/JSON summaries, and publication figure assets trackable.

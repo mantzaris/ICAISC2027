@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "working_evidence": "/workspace/operator_models_evidence",
+  "working_storage_type": "ephemeral container overlay",
+  "durable_archive_root": "/home/resort/Documents/ICAISC2027-operator-evidence",
+  "archives": [
+    {
+      "file": "preflight.tar.gz",
+      "sha256": "3db7c93e9203c35c3af6d2e137df8e727da5506a75aee896acf366920b3a835f",
+      "contents": ["source snapshots", "model metadata/configuration snapshots", "official NYC training vocabulary", "initial test report", "dependency snapshots"],
+      "bytes": 4523010,
+      "backup_verification": "remote and durable local SHA256 match"
+    }
+  ],
+  "redownloadable_model_cache": "/workspace/operator_models_cache",
+  "model_revisions": "preflight.json",
+  "test_accessed": false
+}
