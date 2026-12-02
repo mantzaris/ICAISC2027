@@ -19,7 +19,7 @@ from operator_models.common import evidence_root, now, require_runpod, write_jso
 require_runpod()
 parser = argparse.ArgumentParser()
 parser.add_argument("role", choices=["teacher", "auditor_1", "auditor_2"])
-parser.add_argument("stage", choices=["labels", "reference", "render", "audit", "sensitivity", "presentation", "runtime-check"])
+parser.add_argument("stage", choices=["labels", "reference", "render", "audit", "sensitivity", "presentation", "runtime-check", "judge-stack"])
 parser.add_argument("--clear-cache", action="store_true")
 args = parser.parse_args()
 project = Path(__file__).resolve().parents[1]
@@ -61,6 +61,10 @@ try:
         commands = []
     elif args.stage == "labels":
         commands = [["label", "--split", split, "--resume"] for split in ("train", "development")]
+    elif args.stage == "judge-stack":
+        if args.role not in ("auditor_1", "auditor_2"):
+            raise RuntimeError("Judge stack requires an independent auditor role")
+        commands = ([["sensitivity"]] if args.role == "auditor_1" else []) + [["audit", "--role", args.role]]
     elif args.stage in ("audit", "presentation"):
         commands = [[args.stage, "--role", args.role]]
     else:

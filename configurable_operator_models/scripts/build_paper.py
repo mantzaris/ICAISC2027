@@ -35,12 +35,30 @@ with tempfile.TemporaryDirectory(prefix="operator-paper-",dir="/workspace") as d
     info=subprocess.run(["pdfinfo",str(pdf)],text=True,capture_output=True)
     pages=next((int(line.split(":")[1]) for line in info.stdout.splitlines() if line.startswith("Pages:")),None)
     warnings=[line for line in (paper/"main.log").read_text(errors="replace").splitlines() if any(x in line for x in ("Overfull","undefined","Warning"))]
+    identified=subprocess.run(["latexmk","-pdf","-interaction=nonstopmode","-halt-on-error","identified.tex"],cwd=paper,text=True,capture_output=True)
+    (evidence/"identified-paper-build.log").write_text(identified.stdout+identified.stderr)
+    if identified.returncode:
+        raise RuntimeError("Identified manuscript compilation failed; inspect identified-paper-build.log")
+    shutil.copyfile(paper/"identified.pdf",evidence/"identified_manuscript.pdf")
     archive=evidence/"anonymous-paper-source.tar.gz"
     with tarfile.open(archive,"w:gz") as bundle:
         for filename in source_files:
+            if Path(filename).name not in ("authors.tex","identified.tex"):
+                bundle.add(staging/filename,arcname=filename)
+    identified_archive=evidence/"identified-paper-source.tar.gz"
+    with tarfile.open(identified_archive,"w:gz") as bundle:
+        for filename in source_files:
             bundle.add(staging/filename,arcname=filename)
+    manuscript_manifest=root/"results/manifests/manuscript.json"
+    if manuscript_manifest.exists():
+        metadata=json.loads(manuscript_manifest.read_text())
+        metadata["author_status"]="User-supplied authors, affiliations, emails and provided ORCID are in paper/authors.tex; review PDF remains anonymous."
+        metadata["files"]={str(p.relative_to(root)):file_hash(p) for p in (root/"paper").glob("*.tex")}
+        write_json(manuscript_manifest,metadata)
     write_json(root/"results/manifests/paper_build.json",dict(timestamp=now(),status="compiled_clean_source_package",
         pages=pages,pdf_sha256=file_hash(root/"paper/review.pdf"),source_files=source_files,warnings=warnings,
         source_archive=str(archive),source_archive_sha256=file_hash(archive),
-        author_status="Anonymous manuscript. Author/affiliation metadata remains for the user's nonanonymous submission source."))
+        identified_source_archive=str(identified_archive),identified_source_sha256=file_hash(identified_archive),
+        identified_pdf_sha256=file_hash(evidence/"identified_manuscript.pdf"),
+        author_status="User-supplied metadata included in the identified package; main review PDF and anonymous source package exclude it."))
     print(json.dumps(dict(pages=pages,warnings=warnings,pdf=str(root/"paper/review.pdf")),indent=2),flush=True)

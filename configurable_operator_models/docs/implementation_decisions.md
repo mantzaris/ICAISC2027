@@ -240,6 +240,15 @@ This is template reuse only; no sibling study results or text are imported.
 The review manuscript is anonymous; author and affiliation details remain a
 submission-preparation item for the user's nonanonymous source version.
 
+The artificial clean build yielded 13 pages and revealed the print-scale
+conversion: 6.1-inch figures are reduced to the 4.8-inch LNCS text width.
+A presentation-only wrapper enforces at least 10.2 points in the source figure
+(approximately eight points in print) and displays both already-computed H2
+effect intervals. This typography decision precedes empirical analysis. It
+does not alter the frozen scientific modules, data, filters, estimators or
+tests; its own source hash is added to the figure manifest. Resource accounting
+likewise aggregates all attempts and storage without changing scientific effects.
+
 ## Storage and environment
 
 The supplied Pod has an RTX PRO 4500 Blackwell with 32,623 MiB reported memory,

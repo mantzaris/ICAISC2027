@@ -49,7 +49,7 @@ python scripts/run_stage.py auditor_1 sensitivity --clear-cache
 python scripts/run_stage.py auditor_1 audit
 python scripts/run_stage.py auditor_2 audit --clear-cache
 python -m operator_models.cli analyze
-python -m operator_models.cli figures
+python scripts/render_print_figures.py
 python -m operator_models.manuscript
 python scripts/run_stage.py auditor_2 presentation
 python scripts/run_stage.py auditor_1 presentation --clear-cache
@@ -67,8 +67,9 @@ Compact numerical tables live in `results/tables/`; four empirical figures in
 `figures/`; manuscript sources in `paper/`. The separate artificial reporting
 dry run exercises the pipeline without test data and deletes all fixture outputs.
 It does not supply any empirical values. `scripts/build_paper.py` compiles an
-isolated source package on RunPod. The anonymous manuscript requires author and
-affiliation metadata before preparing the venue's nonanonymous source submission.
+isolated source package on RunPod. `paper/authors.tex` contains the user-supplied
+author metadata; `main.tex` builds anonymously and `identified.tex` builds the
+separate identified version. The anonymous source archive excludes author files.
 
 The Pod overlay is ephemeral. `scripts/archive.py NAME` creates an immutable
 hashed snapshot outside the checkout, including a consistent SQLite backup.

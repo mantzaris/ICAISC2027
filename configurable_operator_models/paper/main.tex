@@ -5,9 +5,13 @@
 \graphicspath{{../figures/}}
 \title{Configurable Civilian Dispatch Models: Paired Distillation and Executable Intervention Traces}
 \titlerunning{Configurable Civilian Dispatch Models}
+\ifdefined\identifiedsubmission
+\input{authors.tex}
+\else
 \author{Anonymous Authors}
 \authorrunning{Anonymous Authors}
 \institute{Anonymous institution}
+\fi
 \begin{document}
 \maketitle
 \input{generated_abstract.tex}
@@ -270,7 +274,8 @@ weights, raw generations and trajectories were kept outside the checkout;
 compact tables, figure sources, manifests, and manuscript sources are retained.
 Irreplaceable evidence was copied to separate storage with SHA256 verification.
 The anonymous review package omits identifying repository paths and authors;
-local handoff files record exact artifact locations and commands. No paid
+a separate identified source package contains the supplied author metadata.
+Local handoff files record exact artifact locations and commands. No paid
 resource was newly provisioned and no repository push was performed.
 
 \input{generated_conclusion.tex}

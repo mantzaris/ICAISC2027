@@ -34,5 +34,7 @@ OMP_NUM_THREADS=4 /workspace/operator_models_runtime/bin/python scripts/run_stag
 Then run the two independent audits, alternative-reference sensitivity,
 registered analysis, figures, claim/vision checks, and clean manuscript build.
 The visual/API development check passed. No new resources or push.
+User-supplied author metadata is in `paper/authors.tex`; the review entry point
+remains anonymous and `paper/identified.tex` supplies the identified version.
 SSH uses `root@213.192.2.89`, port `40130`, `~/.ssh/id_rsa`, and the verified
 known-hosts file `/tmp/runpod-ssh.seUm8b/known_hosts` in this session.
