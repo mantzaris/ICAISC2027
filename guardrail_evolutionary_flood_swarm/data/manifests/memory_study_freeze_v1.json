@@ -1,0 +1,26 @@
+{
+  "schema": "gprme.memory_study_freeze_reference.v1",
+  "recorded_utc": "2026-12-03T04:28:07.488694+00:00",
+  "status": "frozen_before_first_new_model_request",
+  "bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/bundle.json",
+    "sha256": "9d857f10db3d3929b2e77052d791b7036280e94ffb152cc4cc8adb6d7555e8bb"
+  },
+  "configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/configuration.json",
+    "sha256": "15dc85900e4f21b9ec22d2961bb7a45a42adca88caa5dbedae0f0f428df4ac19"
+  },
+  "matrix": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/matrix.json",
+    "sha256": "5465641d7a07f38ff4219aaee63892af8eaa9c244792e16cdaf263839a6f4c22"
+  },
+  "freeze": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/freeze.json",
+    "sha256": "31abbd1d4eb03c097ccf36afadd5619b5c690cfa10fa1066f41d7dd31ff02e26"
+  },
+  "source_commit": "83d1f5b00d3a81f3541aa415ca2e5eece52f29b9",
+  "rows": 72,
+  "synthetic_cases": 128,
+  "new_model_calls": 0,
+  "new_outcomes_inspected": false
+}

@@ -1,3 +1,9 @@
+## Memory extension prospectively frozen — 2026-12-03T04:28:07.488694+00:00
+
+The 72-row matrix and 128 synthetic selection cases are frozen in `work/memory_evaluation_v1/run0`; reference: `data/manifests/memory_study_freeze_v1.json`. Implementation source commit: 83d1f5b00d3a81f3541aa415ca2e5eece52f29b9. Bundle SHA-256: 9d857f10db3d3929b2e77052d791b7036280e94ffb152cc4cc8adb6d7555e8bb. All captured sources, analysis, policy, worlds, order and fixtures are bound before any new model call or outcome inspection.
+
+Launch: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_memory_study_v1.py --bundle work/memory_evaluation_v1/run0 --execute`. Do not invoke a second client while its study lock is held. Monitor closed-row counts, process identity and disk reserve only. Outcomes stay unread until the complete-only audit gate opens.
+
 ## Memory extension implementation verified — 2026-12-03T04:27:44.925093+00:00
 
 The full existing CPU suite passed: 569 tests in 209.327 s. Four additional independent-analysis checks then passed, covering complete-only readout, a distinct-source exhaustive oracle, explicitly synthetic selector diagnostics and tampered witness/acquisition rejection. No new physical model requests have been dispatched. Implementation and analysis are ready for prospective capture; old results and paper remain unchanged.
