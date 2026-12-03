@@ -1,0 +1,139 @@
+{
+  "schema": "gprme.evidence_resilience_protocol.v1",
+  "status": "prospective_development_then_separate_heldout_freeze",
+  "authorization": "User requested experimental corrections and selected evidence selection/resilience focus; no reopened evolution.",
+  "development_seeds": [
+    9130000,
+    9130001,
+    9130002,
+    9130003,
+    9130004,
+    9130005
+  ],
+  "primary_seeds": [
+    9131000,
+    9131001,
+    9131002,
+    9131003,
+    9131004,
+    9131005,
+    9131006,
+    9131007,
+    9131008,
+    9131009,
+    9131010,
+    9131011,
+    9131012,
+    9131013,
+    9131014,
+    9131015,
+    9131016,
+    9131017,
+    9131018,
+    9131019,
+    9131020,
+    9131021,
+    9131022,
+    9131023
+  ],
+  "broad_seeds": [
+    9131100,
+    9131101,
+    9131102,
+    9131103,
+    9131104,
+    9131105,
+    9131106,
+    9131107,
+    9131108,
+    9131109,
+    9131110,
+    9131111
+  ],
+  "order_seed": 2026120301,
+  "bootstrap_seed": 2026120302,
+  "bootstrap_draws": 20000,
+  "world": {
+    "loss": 0.03,
+    "delay_seconds": [
+      0.1,
+      0.6
+    ],
+    "horizon_seconds": 40.0,
+    "decision_time_seconds": 12.0,
+    "fault_time_seconds": 10.0,
+    "physical_bodies": 8,
+    "sensor_sources": 6,
+    "relays": 2,
+    "task_count": 3,
+    "memory_cap_primary": 2,
+    "memory_cap_nonbinding": 6,
+    "candidate_cap": 12,
+    "upload_record_cap_matches_memory": true
+  },
+  "evaluation": {
+    "primary_worlds": 24,
+    "primary_generation_repeats": 3,
+    "primary_model_calls": 1512,
+    "diagnostic_model_calls": 180,
+    "maximum_model_calls": 1692,
+    "conventional_episodes": 636,
+    "total_episodes": 2328
+  },
+  "pilot": {
+    "model_call_ceiling": 54,
+    "minimum_joint_exercise_fraction": 0.8,
+    "minimum_admitted_plan_fraction": 0.9,
+    "minimum_joint_complete_upload_fraction": 0.8,
+    "method_revision": "Any failure requires inspected and documented development changes and a new frozen pilot; no automatic retry or held-out launch."
+  },
+  "hypotheses": {
+    "H1": {
+      "target": "Equal-world mean evidence_sets minus comparator in complementary cap2 host_failure/partition, averaging 3 repetitions and both disruptions within world.",
+      "comparators": [
+        "exact_fractional",
+        "greedy_coverage"
+      ],
+      "minimum_difference": 0.05,
+      "decision": "Both one-sided 97.5% world-cluster percentile-bootstrap lower bounds must exceed 0.05.",
+      "exercise_gate": 0.8
+    },
+    "H2": {
+      "target": "Evidence-set post-disruption mean minus matched healthy mean, equally across primary worlds.",
+      "noninferiority_margin": 0.05,
+      "decision": "One-sided95% world-cluster lower bound greater than -0.05.",
+      "scope": "Conditional task-service retention; common fixed failover is not claimed novel."
+    },
+    "H3": {
+      "target": "Nonbinding cap6 evidence_sets minus exact_fractional under host failure.",
+      "equivalence_margin": 0.05,
+      "decision": "95% paired world-cluster interval inside [-0.05,0.05], with identical structural selections."
+    },
+    "sharing_control": {
+      "decision": "No complete private multi-source support and no delivered two-source tasks without peer sharing; retain any one-source completions."
+    }
+  },
+  "analysis": {
+    "unit": "Independent generated world; never treat generation repeats or requests as independent worlds.",
+    "scope": "Designed simulated relay-upload family, fixed common prompt/model/architecture; no field or general generative-swarm superiority claim.",
+    "secondary": "All arm means, factorial observation/auxiliary removal contrasts, broad-family results, conventional comparison, latency, prompt/communication/GPU costs, invalid plans and mechanism exposure.",
+    "readout": "All declared rows in each frozen stage must close before reading stage outcomes.",
+    "failure_policy": "Policy failures stay; unresolved infrastructure/usage halts; no automatic retry, dropped world, or extra held-out trial."
+  },
+  "resources": {
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "minimum_free_bytes": 21474836480,
+    "primary_allowance_bytes": 2147483648,
+    "backup_allowance_bytes": 2147483648,
+    "gpu_allocation_ceiling_seconds": 21600,
+    "model_request_ceiling": 1746,
+    "training_transitions": 0,
+    "remote_inference": false
+  },
+  "figure_selection": {
+    "storyboard": "First primary seed, host_failure, generation repeat0; compare joint and exact_fractional even if joint loses.",
+    "all_primary_worlds_shown": true,
+    "no_outcome_based_case_replacement": true
+  },
+  "reporting": "One self-contained paper focused on new evidence selection/resilience. Previous negative studies retained as development evidence. No push or submission."
+}

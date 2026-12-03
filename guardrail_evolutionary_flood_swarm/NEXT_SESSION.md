@@ -1,3 +1,23 @@
+# Evidence/resilience implementation verified — 2026-12-03T15:21:11.013407+00:00
+
+All589 CPU tests passed in203.918s. The54-episode CPU development sweep audited actual samples and packet paths;18/18 evidence-set views exercised binding-cap complete-set advantage. These are CPU fixtures, not model or held-out findings. Verification:`data/manifests/evidence_resilience_implementation_v1.json`. The pinned local RTX server is ready, owned API PID1560046/engine1560254; its immutable receipt is `work/evidence_resilience_v1/installation.json`. The previous global installation bytes were restored to preserve historical frozen references. No new inference call has occurred.
+
+Next freeze: `.venv/bin/python scripts/prepare_evidence_resilience_v1.py --out work/evidence_resilience_v1/pilot0 --stage pilot --installation work/evidence_resilience_v1/installation.json`; commit its manifest before executing the captured runner. Pilot54 calls must fully close and pass the independent mechanism/admission/delivery gate before evaluation2328 episodes/1692 model calls. No further training or evolutionary search. Keep stage outcomes closed until full closure; do not launch duplicate runners.
+
+---
+
+# Evidence-selection/resilience revision in progress — 2026-12-03T15:17:08.909677+00:00
+
+The user explicitly selected evidence selection and resilience; evolutionary search stays closed. Earlier papers and negative results remain intact. New protocol `configs/evidence_resilience_v1.json` and design `docs/evidence_resilience_v1.md` address inactive complete-set opportunities, objective/optimizer confounding, joint-memory-removal ambiguity, missing healthy/control comparisons, and inference-unit uncertainty. The controlled common sensing/gossip prefix is conventional; only the relay upload uses the model. No new training or model call has occurred.
+
+Implementation: `evidence_resilience.py`, `resilience_study.py`, independent physical and statistical analyzers, prepare/runner scripts. Thirteen development/matrix/worker checks passed before two further audit-tamper checks were added. Full CPU regression is next. The CPU fixture exercises six authentic acquisitions, actual packet delivery, binding uplink/context records, primary relay failure/partition and private complete-set preservation. This is development evidence, not a held-out success.
+
+Next: finish full regression and CPU development sweep; commit the verified source/protocol; preserve old installation bytes and start the owned local RTX server. Freeze and commit a 54-call development pilot before execution. Only a passed independent pilot feasibility audit permits a separately frozen 2,328-episode evaluation (1,692 model calls plus 636 conventional episodes). No partial-stage outcome readout, automatic retry, extra held-out seed, reopened training, push or submission. Final deliverable remains one self-contained PDF, around twelve pages, with the predetermined actual episode storyboard and all negative/positive results.
+
+Resume from `work/active_continuation_checkpoint.json`. Server is presently stopped. Disk has about 97 GiB free; reserve20 GiB, primary+backup admission4 GiB. Earlier completed queues must not be resumed.
+
+---
+
 # Memory study delivered — 2026-12-03T08:54:20.887609+00:00
 
 The declared extension is complete: 72 primary episodes independently audited, 128 synthetic selection cases, and zero new training. Final single PDF: `manuscript/memory_selfcontained_v1/paper.pdf` (15 pages; SHA 9af727d24a462592bfe1cd695449853ab182c97bea797262fe3d062678b1729e). All pages were visually inspected; the portable LaTeX rebuild matches all 15 page images and extracted text. User-facing PDF/source ZIP and hashes: `data/manifests/memory_study_delivery_v1.json`. The earlier paper remains unchanged. No supplement is needed.

@@ -1,0 +1,30 @@
+{
+  "cpu_development": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/cpu_development0/manifest.json",
+    "sha256": "3d8002d523e7161bf561f834f0944aa7c4c130f0545ea5dfc34c41811ed6c472"
+  },
+  "full_cpu_tests": {
+    "count": 589,
+    "log": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/full_cpu_tests.log",
+      "sha256": "fff241cc00d49accfa72cd0c1e80702bcc6f1a4c2f78a92ebaf3db9da185fab5"
+    },
+    "passed": true
+  },
+  "gpu_inspection": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/gpu_inspection_from_root.log",
+    "sha256": "3aa51bd00a2464cdce531ce5337f2200ad3b3704799a53a8c351af6bc1b0a0e5"
+  },
+  "historical_installation_preservation": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pre_server_state/preservation.json",
+    "sha256": "cc8d7a36af83dd98e677b4cab14afca014bab817be05ae00bdd0754156894144"
+  },
+  "installation": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/installation.json",
+    "sha256": "a4e9c2dc00324d75101232e063ce0c5536b3d46ed835aa052a77ce43b4ce6771"
+  },
+  "new_model_calls": 0,
+  "original_confirmatory_complete": false,
+  "recorded_utc": "2026-12-03T15:21:11.013407+00:00",
+  "schema": "gprme.resilience_implementation_verified.v1"
+}
