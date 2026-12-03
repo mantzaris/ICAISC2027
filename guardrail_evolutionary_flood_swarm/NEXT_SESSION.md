@@ -1,3 +1,9 @@
+# Revised relay pilot1 prospectively frozen — 2026-12-03T15:33:45.341038+00:00
+
+Fresh54-call pilot1, source2961e25, bundle SHA02516fe5a6fe9cd092d8b0904663211ff6b9a271a6c215575e3231bc457af920. Registration:`data/manifests/evidence_resilience_pilot1_freeze_v1.json`. Execute once: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_evidence_resilience_v1.py --bundle work/evidence_resilience_v1/pilot1 --execute`. Monitor only the runner's closed-row census until all54 close. Prior54 calls are retained and charged. No held-out data has been accessed.
+
+---
+
 # Pilot0 failed feasibility; inspected prompt revision ready — 2026-12-03T15:33:25.974916+00:00
 
 All54 pilot0 episodes closed and independently audited. Mechanism18/18, plan admission47/54 and realized complete upload13/18; the last two failed the unchanged90%/80% gates. Seven rejected plans: six reflection-length violations and one truncated output. Four other complete-set plans sent one reading or moved to resample. The pilot0 results remain disclosed in `data/manifests/evidence_resilience_pilot0_results_v1.json`; physical cost54 calls,333.453 GPU seconds,50.974kJ,8,586,238 closed-run bytes. No held-out outcome exists.
