@@ -1,0 +1,26 @@
+{
+  "schema": "closed_evidence_backup_selection_v1",
+  "closed_inputs": [
+    "work/memory_evaluation_v1/run0",
+    "work/memory_evaluation_v1/recovery0",
+    "work/memory_study_v1",
+    "work/memory_reporting_v1",
+    "manuscript/memory_selfcontained_v1",
+    "figures/memory_study_v1",
+    "analysis/report_memory_study_v1.py",
+    "scripts/package_memory_paper_v1.py",
+    "configs/memory_study_v1.json",
+    "configs/memory_study_recovery_v1.json",
+    "docs/memory_study_v1.md",
+    "docs/memory_recovery_v1.md",
+    "docs/conference_requirements.md",
+    "data/manifests/memory_lead_audit_v1.json",
+    "data/manifests/memory_study_freeze_v1.json",
+    "data/manifests/memory_recovery_freeze_v1.json",
+    "data/manifests/memory_interruption_audit_v1.json",
+    "data/manifests/memory_study_results_v1.json",
+    "data/manifests/memory_study_completion_v1.json"
+  ],
+  "minimum_free_bytes": 21474836480,
+  "scope": "All new closed original and amended memory evidence, including failed and superseded attempts, diagnostics, tests, publication artifacts and reporting attempts. Shared model/environment and all earlier separately backed-up evidence are excluded. Owned server is stopped. Same-filesystem second copy only."
+}

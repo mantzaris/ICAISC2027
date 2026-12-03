@@ -1,0 +1,24 @@
+{
+  "schema": "gprme.memory_figures.v1",
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/recovery0/measurements/analysis/results.json",
+    "sha256": "7b7c1e674906678e5b19840961459f94e4262ae3e86f8313d90ce07ecaab7a83"
+  },
+  "source_result_sha256": "7b7c1e674906678e5b19840961459f94e4262ae3e86f8313d90ce07ecaab7a83",
+  "original_results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "generator_sha256": "ffe735f9ab3e17523d41595a4b01912dedf06296180b708ee18e786aba5d456d",
+  "figures": [
+    {
+      "name": "figure_memory",
+      "pdf_sha256": "ecddf7df35edf341728539b96b6becd83fe5da8ec916eeb1a126ef32ac2a4d74",
+      "png_sha256": "beaac687ee67f2b946bbb142ad0f080294e78249878178512d0b37d7a971be32"
+    }
+  ],
+  "live_episodes": 72,
+  "primary_paired_differences": 18,
+  "synthetic_cases": 128,
+  "inference": "Descriptive finite-world outcomes; dispersion is not a confidence interval. Synthetic cases are not live episodes."
+}

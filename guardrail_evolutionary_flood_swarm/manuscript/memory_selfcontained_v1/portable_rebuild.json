@@ -1,0 +1,40 @@
+{
+  "schema": "gprme.memory_portable_rebuild.v1",
+  "status": "all_15_rendered_pages_and_extracted_text_identical",
+  "source_archive": {
+    "path": "work/memory_reporting_v1/portable0/ICAISC2027-memory-study-LaTeX.zip",
+    "sha256": "f4c118ce5a962d742cf5c73128166b3284645b51c0bcefa18a64faa769d2a449",
+    "bytes": 160557
+  },
+  "reviewed_pdf": {
+    "path": "manuscript/memory_selfcontained_v1/paper.pdf",
+    "sha256": "9af727d24a462592bfe1cd695449853ab182c97bea797262fe3d062678b1729e"
+  },
+  "portable_pdf": {
+    "path": "work/memory_reporting_v1/portable0/portable_check/paper.pdf",
+    "sha256": "bedfc96fc9563b436c93d57469d8f136a2dfdce73c108f06547d4b63fe0177b9"
+  },
+  "review_sha256": "1746027cd887271fa7779e4d8ad8bc9031988cfaafbcedc080d672a34df78cdd",
+  "pages": 15,
+  "source_files": 11,
+  "three_pass_build_wall_seconds": 2.567180821002694,
+  "render_sha256": {
+    "page-01.png": "354a457fc48c6d471126353b878e86b81fd3ce2ac01b404589b760931df3cfe2",
+    "page-02.png": "00ce421b4900f881f146d4b630482df9bf3f7692135e02a3d991e4d8fb9ff71c",
+    "page-03.png": "4927ed9f874cd649da56e12c68fdc3618e93859ece187bcd37956026121be9b3",
+    "page-04.png": "2ae86be963f73ed57be9bd8f5457da9583503ef0e70ecf205dc672747605d2cc",
+    "page-05.png": "a4cac1d02414a0fa9a779313f3192fa1914f7015fdc0dfb44fcc8b14d6bea7f1",
+    "page-06.png": "5ec2143d9710316175241ec44a38affaf07d871f877b3e49d8c851a24ecdd965",
+    "page-07.png": "9d02eeb51f7f2cd04e0fd5a4e07ecc51aea353bf9698800a922729b60e0cb521",
+    "page-08.png": "9f8513a5cf7e08972718b30571ea37f88d0fa25a796d549eccbe4f9605627977",
+    "page-09.png": "f1f250c7812f938e18729215058f8d4620e33342fbeb9739bc1c6dc46822fe0f",
+    "page-10.png": "9072b37804e80b67f6272229a164bb5397d6f33d6032cd08fe8e91e9fe22f3e8",
+    "page-11.png": "0e9d75eddf5396ed634458dc1a3e137e9130cae5d7a36e784ff05acbe81092bf",
+    "page-12.png": "891c9e76e700eb1fb6c638479b5e5917ad1cda772c88b5e1d7cf4b873ec1f50e",
+    "page-13.png": "112111d30e82715b87db3489dbf8a4a5115c642b89a3cfd66611734d23c86703",
+    "page-14.png": "777eb2692310f49e4e7dd8772e35cccd2e3c8cc619a84ba023c782b65eb0a852",
+    "page-15.png": "67cb3bc92d98590822a8c2b47387dae6322d1ee8c2a0239dcb60951d0ee242cc"
+  },
+  "actual_model_calls": 0,
+  "supplement_required": false
+}

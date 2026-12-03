@@ -30,14 +30,14 @@
 \begin{center}\fbox{\parbox{.92\textwidth}{\textbf{Incomplete layout preview.} Experiments are running. Result fields and figure boxes contain no measured findings. This file is not the completed study or a submission manuscript.}}\end{center}
 \fi
 \begin{abstract}
-Flood-monitoring teams must deliver fresh, independently sourced evidence despite communication partitions. Generative Partition-Recoverability MAP-Elites (\method) evolves typed local protocols using ordinary task completion within an archive indexed by charged software capacity and saved-state recovery. A frozen Qwen3-8B generates executable plans from private information; trusted executors preserve sensor identities and bound software replication. We examine this combination in a prospectively reduced exploratory study: two paired search cohorts, six proposals per method, a four-cell archive, and eight held-out core worlds. Comparators are ordinary quality-diversity search, fixed-weight scalar evolution, an untuned fixed LLM, a tuned conventional controller and lightly trained MAPPO. \CompactAbstractResults\ A separately frozen, training-free extension compares four private-memory selectors in 72 live episodes and 128 synthetic structural diagnostics. \MemoryAbstractResults Results condition on the realized policies and worlds; they do not establish population superiority, original confirmatory margins or field readiness.
+Flood-monitoring teams must deliver fresh, independently sourced evidence despite communication partitions. Generative Partition-Recoverability MAP-Elites (\method) evolves typed local protocols using ordinary task completion within an archive indexed by charged software capacity and saved-state recovery. A frozen Qwen3-8B generates executable plans from private information; trusted executors preserve sensor identities and bound software replication. We examine this combination in a prospectively reduced exploratory study: two paired search cohorts, six proposals per method, a four-cell archive, and eight held-out core worlds. Comparators are ordinary quality-diversity search, fixed-weight scalar evolution, an untuned fixed LLM, a tuned conventional controller and lightly trained MAPPO. \CompactAbstractResults\ A separately frozen, training-free extension compares four private-memory selectors in 72 live episodes and 128 synthetic structural diagnostics. \MemoryAbstractResults\ Results condition on the realized policies and worlds; they do not establish population superiority, original confirmatory margins or field readiness.
 \keywords{Quality-diversity \and Generative agents \and Swarm coordination \and Evidence provenance \and Fault recovery}
 \end{abstract}
 
 \section{Introduction and Related Work}
 Flood-monitoring tasks require fresh evidence from independent physical sensors at gateways before deadlines. Software replication may improve coordination but cannot create independent observations. We study two questions: whether saved-state recovery helps select local protocols, and whether preserving complete, fresh sets of distinct-sensor evidence improves their execution. Both are tested against explicit comparators, with mechanism exercise measured separately from performance.
 
-Figure~\ref{fig:storyboard} grounds the architecture in one recorded host-failure episode. This explanatory case complements the aggregate comparisons in Section~4.
+Figure~\ref{fig:storyboard} grounds the architecture in one recorded host-failure episode. This explanatory case complements the aggregate comparisons in Section~\ref{sec:results}.
 \begin{figure}[!t]
 \centering\resultfigure{figure1_episode_storyboard}{7.8cm}
 \Description{Three schematic snapshots show eight active sensing robots before a failure, seven after host h2 fails at 90 seconds, and a later measurement sent by surviving robot h7 to gateway g1. The recorded message completes task t14 at 120.7 seconds. A timeline and all sixteen task indicators retain both completed and incomplete tasks. One authorization remains quarantined.}
@@ -156,7 +156,7 @@ MAPPO~\cite{mappo} uses a shared 64-unit actor, a training-only pooled-current-c
 
 \begin{table}[!htbp]
 \caption{Prospectively reduced experiment. All ordinary horizons are 180 seconds. H/P/F/M denote healthy, partition, host failure and mixed.}\label{tab:design}
-\centering\small
+\centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{lXX}
 \toprule Stage & Registered units & Scope/count \\
 \midrule
@@ -167,7 +167,7 @@ Mechanisms & 4 worlds$\times$4 conditions & 16 episodes; first GPR-ME cohort \\
 Scaling & 4 worlds$\times$2 sizes$\times$3 methods & 24 episodes; 16/24 bodies \\
 Native & 4 worlds$\times$2 engines$\times$2 methods & 16 episodes; 8 bodies \\
 Gauge replay & 4 preselected events$\times$3 methods & 9 episodes; 3 unavailable rows \\
-Memory extension & 6 fresh worlds$\times$3 realizations$\times$4 arms & 72 live episodes; 128 separate synthetic views \\
+Memory & 6 fresh worlds$\times$3 realizations$\times$4 arms & 72 live episodes; 128 separate synthetic views \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -191,9 +191,9 @@ One pinned Qwen3-8B snapshot\footnote{Model/tokenizer revision \texttt{b968826d9
 
 Measured wall-clock inference determines response availability; a preceding 12-world screen did not qualify a timing shortcut. Immutable bundles pin source, worlds, policy, model, dependencies and analysis. Request journals retain dispatch and terminal settlement; unresolved infrastructure halts execution, while policy errors remain outcomes. Independent readers reconstruct task evidence, credit occupancy, role changes, request/token/energy charges and archive transitions. An initial post-closure audit repair distinguished reference and physical timestamps without changing scores or regenerating outputs.
 
-The initial study uses fixed method order; the memory extension balances arm position within shuffled world/repetition blocks. All use the same model server. Shared prefix caching, request scheduling, hardware state and host load may affect response latency, and latency affects executed behavior. Matched generation seeds neither create identical request streams nor isolate policy effects from these timing factors. These measurements describe the realized executions.
+The initial study fixes method order; the memory extension balances arm positions within shuffled blocks. Shared prefix caching, scheduling, hardware state and host load affect latency and consequently behavior. Matched seeds do not align divergent request streams or isolate policy from timing effects.
 
-Lossless compressed streams and checkpoints remain on local disk with verified same-filesystem backups. A 20 GiB free-space floor protects the OS. Admission allowances are 8 GiB plus 8 GiB backup for the initial study and 2 GiB plus 2 GiB backup for the memory extension; neither is a proved size bound. Measured allocation intervals include waiting and dispatched-work drain. GPU-board energy covers observed telemetry sample spans without extrapolating boundary gaps. It excludes host electricity and loaded-server idle outside allocation intervals; unknown energy is never reported as zero.
+Lossless evidence is retained with verified same-filesystem backups. Allocation intervals include waiting and dispatched-work drain. GPU-board energy covers observed telemetry spans without extrapolating boundary gaps; host electricity and server idle outside these intervals remain unmeasured.
 
 
 \section{Training-Free Private-Evidence Selection}
@@ -204,17 +204,19 @@ At request time $t$, let $V_j(S,t)$ be the distinct immutable physical sensors r
  W(S,t)=\sum_jw_j\indicator\{|V_j(S,t)|\ge k_j\},\qquad
  H(S,t)=\sum_jw_j\min\{1,|V_j(S,t)|/k_j\}.\label{eq:memory}
 \end{equation}
-Records with the same sensor and eligible-task signature are collapsed to the newest (stable-ID ties). Candidates are ranked by earliest eligible deadline, then summed eligible-task weight, freshness, sensor and ID; at most twelve are retained. This structural equivalence makes no accuracy claim. The \emph{greedy coverage} comparator adds maximum marginal $H$, breaking ties by marginal $W$, freshness and ID, until eight records or no gain. The \emph{evidence-set} selector enumerates subsets of at most eight, maximizing $(W,H,-|S|)$ lexicographically, then stable IDs. Its exactness concerns this bounded pool, not arbitrary stores or future success.
+Records with the same sensor and eligible-task signature are collapsed to the newest (stable-ID ties). Candidates are ranked by earliest eligible deadline, then summed eligible-task weight, freshness, sensor and ID; at most twelve are retained. This structural equivalence makes no accuracy claim. The \emph{greedy coverage} comparator adds maximum marginal $H$, breaking ties by marginal $W$, freshness and ID, until eight records or no gain. The \emph{evidence-set} selector enumerates subsets of at most eight, maximizing $(W,H,-|S|)$ lexicographically, then stable IDs. Its exactness concerns this bounded pool, not arbitrary stores or future success. A constructed two-slot example clarifies the objective: a complete pair for a weight-5 two-source task competes with a single record completing a weight-3 task. Greedy first gains 3 fractional weight and has only one slot left for the pair, completing weight 3; selecting the pair completes weight 5. This is a selector counterexample, not a live episode.
 
 The four arms are current recent retrieval, no retrieval, greedy coverage and evidence sets. No retrieval empties observations, assertions and sent history; both optimizing arms change observations only. Raw private stores, task selection, triggers, model, fixed first-cohort GPR-ME genome and executor remain unchanged. Every selected record is an unchanged private record. All arms retain the common 3904-token final prompt projection; lost support is counted, and pre-projection optimality is not asserted afterward.
 
 Six fresh world seeds (9120200--9120205) use the unchanged generator: two each healthy, partition and host failure, with eight bodies and 180-second horizons. Three generation repetitions and four arms give 72 sequential episodes. Eighteen world/repetition blocks are shuffled using seed 2026120201; cyclic arm order balances positions to within one occurrence. Generation seeds are shared within a block. There is no new training, search or policy selection. The primary descriptive contrast is evidence sets minus greedy, averaging three repetitions per world and six worlds equally. All 18 paired differences are retained; no population interval or $p$-value is claimed.
 
-Source, worlds, policy, order, analysis and 128 synthetic static private-memory cases were sealed before new calls. The synthetic cases use four tasks, sixteen records, eight sensor identities and 2/4/8-record limits; an independent exhaustive oracle checks structural selection. They are not trajectories or swarm outcomes. Live complete-support opportunities, projection losses, request cost and physical completion are audited separately. A declared gate forbids claiming a live joint-set benefit if no opportunity distinguishes its completed-weight objective from greedy. Outcomes were unread until all 72 rows closed; failures cannot trigger extra trials for a positive result.
+Source, worlds, policy, order, analysis and 128 synthetic static memory cases were sealed before new calls. The cases use four tasks, sixteen records, eight sensor identities and 2/4/8-record limits; an independent exhaustive oracle checks selection. Their physical trajectory realizability is not assumed. Live opportunities, projection losses, cost and completion are audited separately. A declared gate forbids claiming a live joint-set benefit without a completed-weight advantage opportunity over greedy.
 
-\section{Measured Results}
+A causal journal guard halted attempt 68 before admitting a response: a completion-poll race had bypassed clock setup. After deterministic reproduction and a single-poll fix, an outcome-blind amendment retained 64 episodes, repeated the interrupted four-arm block and executed the final block. The 72 primary episodes therefore use original code for 64 and corrected code for eight, with one version per comparison block. Three superseded completions and one failed partial attempt remain retained and charged: 76 physical attempts in total. Worlds, seeds, selectors and estimands were unchanged, and scores remained unread until amended-matrix closure. This was an amended, two-version exploratory study.
+
+\section{Measured Results}\label{sec:results}
 \subsection{Correctness scope and search behavior}
-The prior bounded centralized ledger explorer covered 16,104 reachable states for one to four credits on two hosts, with zero invariant violations. A faulty timeout-refund rule produced a three-transition counterexample. Temporal reachability matched exhaustive enumeration on 12 tiny graphs and an independent time-expanded oracle on 96 task checks across 24 prescribed-trajectory graphs with 207,061 contacts. These are bounded correctness checks, not controller-performance or distributed-implementation proofs. The memory extension passed the full 569-test CPU regression plus four added independent-auditor checks before live execution. Scripted native lifecycle checks covered 180 ticks across three engines with no model calls; selected-policy results below are distinct evidence.
+The prior bounded centralized ledger explorer covered 16,104 reachable states for one to four credits on two hosts, with zero invariant violations. A faulty timeout-refund rule produced a three-transition counterexample. Temporal reachability matched exhaustive enumeration on 12 tiny graphs and an independent time-expanded oracle on 96 task checks across 24 prescribed-trajectory graphs with 207,061 contacts. These are bounded correctness checks, not controller-performance or distributed-implementation proofs. Before live execution, the extension passed 569 CPU regression tests plus four added auditor checks; the inspected polling correction later passed the full 574-test suite. Scripted native lifecycle checks covered 180 ticks across three engines with no model calls; selected-policy results below are distinct evidence.
 
 \CompactSearchResults
 
@@ -228,7 +230,7 @@ The prior bounded centralized ledger explorer covered 16,104 reachable states fo
 \CompactCoreResults
 \begin{table}[!htbp]
 \caption{All core outcomes aggregated by (\ref{eq:estimand}). $n_p/n_e$: policies/episodes; $C$: mean completion; $\Delta$: GPR-ME minus comparator; req.: mean model calls/episode; GPU: mean allocation seconds/episode. Values are descriptive.}\label{tab:core}
-\centering\small\CompactCoreTable
+\centering\small\setlength{\tabcolsep}{4pt}\CompactCoreTable
 \end{table}
 \begin{figure}[!htbp]
 \centering\resultfigure{figure3_comparison}{5.1cm}
@@ -238,11 +240,7 @@ The prior bounded centralized ledger explorer covered 16,104 reachable states fo
 
 \subsection{Mechanism removals}
 \CompactMechanismResults
-\begin{figure}[!htbp]
-\centering\resultfigure{figure4_mechanisms}{5.9cm}
-\Description{Every paired mechanism-world result, changes from the same-world base, counts of worlds with recorded removals, and actual model requests versus GPU allocation. Memory removal counts views, including empty views.}
-\caption{Engine-enforced removals without retraining, on the first GPR-ME cohort and four fixed worlds. Exercise coverage distinguishes unused removals from observed behavioral effects. Memory counts include empty retrieval views; private evidence remains auditable.}\label{fig:mechanism}
-\end{figure}
+
 
 \FloatBarrier
 \subsection{Scaling, native engines, gauge replay and costs}
@@ -256,28 +254,31 @@ The prior bounded centralized ledger explorer covered 16,104 reachable states fo
 \end{figure}
 
 
-\FloatBarrier
 \subsection{Private-memory extension}
 \MemoryResults
+
 \begin{table}[!htbp]
-\caption{Memory extension: 18 episodes per arm. $C$ is weighted completion, req. counts actual model calls, eligible/obs. counts eligible retrieved observation occurrences, and 2-source views count complete structural support for a known task requiring two sources. Structural support is not task delivery.}\label{tab:memory}
-\centering\small\MemoryTable
+\caption{Memory extension: 18 episodes per arm. $C$ is weighted completion, req. counts actual model calls, eligible/obs. counts eligible retrieved observation occurrences, 2-source views count complete private structural support, and completed/issued counts delivered two-source tasks. Gateways can combine records from different senders without any agent holding the complete pair.}\label{tab:memory}
+\centering\small\setlength{\tabcolsep}{4pt}\MemoryTable
 \end{table}
 \begin{figure}[!htbp]
 \centering\ifCompactReady\includegraphics[width=\textwidth]{\MemoryFigureDir/figure_memory.pdf}\else\fbox{\parbox[c][7cm][c]{.94\textwidth}{\centering Memory figure pending complete audited outcomes.}}\fi
-\Description{Four panels show every live completion outcome with arm means, all eighteen primary paired differences, retrieved evidence eligibility by arm, and separately labeled synthetic complete-support results by record budget. Live and synthetic observations are not pooled.}
-\caption{Prospectively frozen memory extension. (a) All 72 episode scores; bars mark arm means. (b) All 18 evidence-set-minus-greedy differences; H/P/F denote healthy/partition/host failure. (c) Prompt observation occurrences under current-time local-task eligibility. (d) The separate 128-case synthetic diagnostic at 2/4/8 records; points show each case's completed-weight difference. These are structural selection tests, not swarm performance.}\label{fig:memory}
+\Description{Four panels show every live memory-extension completion outcome with arm means, all eighteen primary paired differences, the sixteen earlier mechanism-removal outcomes, and separately labeled synthetic complete-support differences by record budget. The studies and synthetic observations are not pooled.}
+\caption{Memory extension with earlier mechanism context. (a) All 72 episode scores; bars mark arm means. (b) All 18 evidence-set-minus-greedy differences; H/P/F denote healthy/partition/host failure. (c) All sixteen earlier removal outcomes in four H/P/F/M worlds (M: mixed); neither replication nor role-change removal was exercised. (d) The separate 128-case synthetic diagnostic at 2/4/8 records; points show each case's completed-weight difference. Panel (d) tests structural selection, not swarm performance; its different budgets use different cases.}\label{fig:memory}\label{fig:mechanism}
 \end{figure}
+
 \MemoryExerciseResults
+
 \MemoryCostResults
 
 \FloatBarrier
 \section{Limitations and Conclusions}
 \MemoryConclusion
-\CompactConclusion
-Two cohorts, six attempts, four cells and one generation realization per world cannot establish population superiority, stable illumination, rare-event reliability or the original margins. Fixed scalar weight, untuned fixed LLM and lightly trained MAPPO limit baseline coverage. Classical tuning uses more candidate configurations and training worlds; development compute is not equalized. Nevertheless, classical and MAPPO clearly scored higher in this realized matrix.
 
-Private contexts share a centralized server, executors and ledger; this is not onboard 8B inference or an independently deployed swarm. Native sensitivity does not certify force accuracy, collision safety or reference equivalence. Gauge replay assumes observation-time availability, uses one temporal signal and lacks one event. Safety claims concern conditional software-resource and evidence invariants, not flood-response readiness. All failures and unused training remain retained. The contribution is an auditable test of executed generative coordination and private physical evidence selection, including the distinction between structural selector capability, mechanism exercise and realized task completion.
+\CompactConclusion
+Limited search, generation repetitions and baseline tuning preclude adequacy or population claims; classical and MAPPO nevertheless scored higher in the realized core matrix. Development compute was unequal and all unused training remains charged.
+
+Agents share centralized serving, executors and a ledger; onboard inference and distributed deployment are untested. Native sensitivity and incomplete gauge replay do not establish physical fidelity or field readiness. Our contribution is an auditable test separating conditional invariants, structural selector capability, live mechanism exercise and realized task completion.
 
 \begin{thebibliography}{14}
 \bibitem{mapelites} Mouret, J.-B., Clune, J.: Illuminating search spaces by mapping elites. arXiv:1504.04909 (2015).

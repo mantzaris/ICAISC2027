@@ -1,3 +1,23 @@
+# Memory study delivered — 2026-12-03T08:54:20.887609+00:00
+
+The declared extension is complete: 72 primary episodes independently audited, 128 synthetic selection cases, and zero new training. Final single PDF: `manuscript/memory_selfcontained_v1/paper.pdf` (15 pages; SHA 9af727d24a462592bfe1cd695449853ab182c97bea797262fe3d062678b1729e). All pages were visually inspected; the portable LaTeX rebuild matches all 15 page images and extracted text. User-facing PDF/source ZIP and hashes: `data/manifests/memory_study_delivery_v1.json`. The earlier paper remains unchanged. No supplement is needed.
+
+Means: current 0.238095, no retrieval 0.422619, greedy 0.369048, evidence sets 0.382937. Primary difference +0.013889; paired signs 9/4/5 positive/zero/negative. No live joint-set opportunity occurred; 17/128 synthetic advantages do not establish swarm benefit. Original confirmatory margins remain untested. The combined paper exceeds the conference's approximately 12-page preference; 15 pages preserves the self-contained evidence.
+
+All 76 physical attempts are retained and charged: 6,926 calls, 3.801417 GPU allocation hours, 2.287598 MJ board energy, and 178,299,021 bytes of closed run inventory. Backup `data/manifests/closed_evidence_backup_20261203T085151604839Z.json` verified all 2,157 files and source stability; archive 146,751,270 bytes, SHA 09acec3d1550978727aa76f868a9abe13080a52deb6b2e70eaff21b461782224. This is a same-filesystem backup only. Owned server processes are stopped; no requests or experiments are running. Do not resume either completed queue. No further experiment is needed for this declared study. No push or submission.
+
+---
+
+# Memory extension completed and paper verified — 2026-12-03T08:51:51.550418+00:00
+
+All72 primary episodes passed the captured independent audit. Means current/no-retrieval/greedy/evidence-sets:0.238095/0.422619/0.369048/0.382937. Primary difference+0.013889;18 paired signs9/4/5. No live joint-completed-weight advantage opportunity occurred, so no novel joint-set swarm benefit is demonstrated. The separate128 synthetic cases include17 positive joint-vs-greedy gaps. No further inference or training is needed for this declared study.
+
+The causality race was reproduced and fixed before the outcome-blind recovery:64 original-source+8 corrected-source primary episodes,3 superseded completions and1 failed partial attempt, all76 physical attempts retained/charged. Full574 CPU tests passed. Total6,926 calls,3.801417 GPU allocationhours,2.287598MJ measured boardenergy,178,299,021 bytes closed-run inventory. No new training. Owned server570436 and child570647 are stopped; no unresolved requests remain.
+
+Reviewed single paper: `manuscript/memory_selfcontained_v1/paper.pdf`,15pages,SHA9af727d24a462592bfe1cd695449853ab182c97bea797262fe3d062678b1729e. All15pages visually reviewed; portable source rebuild matches all page images/text. Completion manifest:`data/manifests/memory_study_completion_v1.json`. Original paper/evidence remain unchanged. Original confirmatory margins remain untested. Remaining delivery work:verified closed-evidence backup, explicit main milestone commit and copy PDF/source archive into this chat's outputs. No experiments remain running; do not resume either queue.
+
+---
+
 ## Inspected memory timing failure; whole-block recovery declared — 2026-12-03T08:06:14.482673+00:00
 
 Original runner581443/session30505 exited after67 sealed episodes and one partial execution failure. All failed usage is settled (91 calls); a strict journal guard prevented a response collected54.410ms before availability from being admitted. A single-poll runtime fix passes the deterministic race reproduction and the full574-test CPU regression. No task-score readout has occurred. Timing-only audit: `data/manifests/memory_interruption_audit_v1.json`; all67 completed journals are causal. The original failure is explicitly classified in its job journal and remains preserved.

@@ -1,0 +1,76 @@
+{
+  "schema": "gprme.memory_study_completion.v1",
+  "status": "all_primary_episodes_audited_paper_reviewed_server_stopped",
+  "recorded_utc": "2026-12-03T08:51:51.550418+00:00",
+  "results": {
+    "path": "data/manifests/memory_study_results_v1.json",
+    "sha256": "7b7c1e674906678e5b19840961459f94e4262ae3e86f8313d90ce07ecaab7a83"
+  },
+  "resource_census": {
+    "path": "work/memory_reporting_v1/run1/resource_census.json",
+    "sha256": "d8ab83af5b1f29b050e309a90d8b3c1a8cd4403c290380d0bb68528da7c62cb9"
+  },
+  "independent_audit": {
+    "path": "work/memory_evaluation_v1/recovery0/measurements/analysis/audit.log",
+    "sha256": "fe33250a81ea9ab3e52a177060cc43a925af0e91f7b6a0ba70fcd8b3dc7246a7"
+  },
+  "matrix_closure": {
+    "path": "work/memory_evaluation_v1/recovery0/measurements/study_complete.json",
+    "sha256": "f65a12a997621892ca4cf86a5f5ef039ed3fdc272911ad97ce791540b4583a3d"
+  },
+  "runtime_tests": {
+    "path": "work/memory_study_v1/causal_fix_cpu_tests.log",
+    "sha256": "6fa948f39c4df8980afd8cf281258a3a816439338473083982d42f409861233c"
+  },
+  "server_shutdown": {
+    "path": "work/memory_study_v1/server_shutdown.json",
+    "sha256": "a93ccf9b9bcd810df92e6188a201f3c5500d809a2bd82765815631816d9d3099"
+  },
+  "paper_review": {
+    "path": "manuscript/memory_selfcontained_v1/visual_review.json",
+    "sha256": "1746027cd887271fa7779e4d8ad8bc9031988cfaafbcedc080d672a34df78cdd"
+  },
+  "portable_rebuild": {
+    "path": "manuscript/memory_selfcontained_v1/portable_rebuild.json",
+    "sha256": "76c61306c2277d815cd3ca7cb959192356d6674fc5a75287c12d09951681a344"
+  },
+  "original_source_primary_episodes": 64,
+  "corrected_source_primary_episodes": 8,
+  "physical_costs_total": {
+    "requests": 6926,
+    "gpu_seconds": 13685.101413594966,
+    "input_tokens": 9180399,
+    "output_tokens": 582402,
+    "cpu_seconds": 1092.7178219429993,
+    "wall_seconds": 13737.085378847114,
+    "gpu_energy_joules": 2287598.290000001,
+    "known_gpu_energy_joules": 2287598.290000001,
+    "energy_windows_available": 76,
+    "energy_windows_unavailable": 0,
+    "attempts": 76,
+    "primary_episodes": 72,
+    "superseded_completed_episodes": 3,
+    "failed_partial_episodes": 1
+  },
+  "new_training_transitions": 0,
+  "new_reporting_model_calls": 0,
+  "run_inventory_bytes": 178299021,
+  "run_inventory_files": 1771,
+  "means": {
+    "current": 0.23809523809523808,
+    "no_retrieval": 0.4226190476190476,
+    "greedy_coverage": 0.36904761904761907,
+    "evidence_sets": 0.38293650793650796
+  },
+  "primary_difference": 0.013888888888888881,
+  "primary_sign_counts": {
+    "positive": 9,
+    "zero": 4,
+    "negative": 5
+  },
+  "live_joint_advantage_opportunities": 0,
+  "synthetic_joint_advantage_cases": 17,
+  "synthetic_cases": 128,
+  "interpretation": "Complete exploratory extension. No demonstrated live joint-set advantage; no retrieval has the highest realized mean. Original confirmatory margins remain untested.",
+  "backup_status_at_this_milestone": "pending_final_closed_evidence_backup"
+}

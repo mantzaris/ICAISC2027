@@ -1,0 +1,62 @@
+{
+  "schema": "gprme.memory_study_delivery.v1",
+  "status": "reviewed_single_pdf_and_portable_sources_copied_and_verified",
+  "recorded_utc": "2026-12-03T08:54:20.887609+00:00",
+  "paper_pages": 15,
+  "figures": 5,
+  "tables": 3,
+  "supplement_required": false,
+  "outputs": [
+    {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-memory-study-paper.pdf",
+      "sha256": "9af727d24a462592bfe1cd695449853ab182c97bea797262fe3d062678b1729e",
+      "bytes": 365255,
+      "project_source": "manuscript/memory_selfcontained_v1/paper.pdf"
+    },
+    {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-memory-study-LaTeX.zip",
+      "sha256": "f4c118ce5a962d742cf5c73128166b3284645b51c0bcefa18a64faa769d2a449",
+      "bytes": 160557,
+      "project_source": "work/memory_reporting_v1/portable0/ICAISC2027-memory-study-LaTeX.zip"
+    }
+  ],
+  "results_sha256": "7b7c1e674906678e5b19840961459f94e4262ae3e86f8313d90ce07ecaab7a83",
+  "visual_review_sha256": "1746027cd887271fa7779e4d8ad8bc9031988cfaafbcedc080d672a34df78cdd",
+  "portable_rebuild_sha256": "76c61306c2277d815cd3ca7cb959192356d6674fc5a75287c12d09951681a344",
+  "backup": {
+    "manifest": "data/manifests/closed_evidence_backup_20261203T085151604839Z.json",
+    "manifest_sha256": "95560585e31d11323910bfc8562b1184c058ad17f3265673a994611778ca92ab",
+    "archive": "work/verified_backups/closed-evidence-20261203T085151604839Z.tar.gz",
+    "archive_sha256": "09acec3d1550978727aa76f868a9abe13080a52deb6b2e70eaff21b461782224",
+    "verified_files": 2157,
+    "source_bytes": 218347929,
+    "archive_bytes": 146751270,
+    "same_filesystem_only": true
+  },
+  "primary_episodes": 72,
+  "synthetic_cases": 128,
+  "physical_costs_total": {
+    "requests": 6926,
+    "gpu_seconds": 13685.101413594966,
+    "input_tokens": 9180399,
+    "output_tokens": 582402,
+    "cpu_seconds": 1092.7178219429993,
+    "wall_seconds": 13737.085378847114,
+    "gpu_energy_joules": 2287598.290000001,
+    "known_gpu_energy_joules": 2287598.290000001,
+    "energy_windows_available": 76,
+    "energy_windows_unavailable": 0,
+    "attempts": 76,
+    "primary_episodes": 72,
+    "superseded_completed_episodes": 3,
+    "failed_partial_episodes": 1
+  },
+  "new_training_transitions": 0,
+  "live_joint_advantage_opportunities": 0,
+  "owned_model_server_stopped": true,
+  "original_paper_preserved_sha256": "56496dc4242514ea1a58a7af4a77cb0b68380e2686c43fe3af386fc567ebd89a",
+  "original_confirmatory_complete": false,
+  "submitted": false,
+  "pushed": false,
+  "free_bytes_after_backup": 103409836032
+}
