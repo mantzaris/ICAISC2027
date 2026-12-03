@@ -1,0 +1,33 @@
+{
+  "schema": "gprme.execution_publication_closure.v2",
+  "recorded_utc": "2026-12-03T22:11:40.800588+00:00",
+  "status": "completed_verified_delivered_and_backed_up",
+  "publication": {
+    "path": "data/manifests/execution_evidence_publication_v2.json",
+    "sha256": "7c9c6388dd39ad7b27df23ccebf8d7f52a7648366d0ffdebea8fce26d0c1dc38"
+  },
+  "publication_commit": "b7806a159232bff6358735de5c696b38c94f6a3a",
+  "backup": {
+    "path": "data/manifests/closed_evidence_backup_20261203T221105519308Z.json",
+    "sha256": "ee490ece4be440e19827258f6278dcd21a9f1f8b4e8a1277c12a69eb77d162c8"
+  },
+  "archive": "work/verified_backups/closed-evidence-20261203T221105519308Z.tar.gz",
+  "archive_sha256": "183e0861e396ffeae401ff3e97c1764cb74a9ca6d6e8eeb651d20d2cc00963e8",
+  "archive_bytes": 7485183,
+  "archive_files": 112,
+  "delivered_pdf": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-execution-aware-evidence-paper-revised.pdf",
+    "sha256": "9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973"
+  },
+  "all_original_input_hashes_unchanged": true,
+  "new_model_calls": 0,
+  "new_training": 0,
+  "new_experiment_rows": 0,
+  "minimum_effect_H1_passed": false,
+  "H2_hierarchically_reached": false,
+  "mobility_limitation_disclosed": true,
+  "fresh_corrected_replication_completed": false,
+  "disk_free_bytes": 97310662656,
+  "submission": false,
+  "push": false
+}

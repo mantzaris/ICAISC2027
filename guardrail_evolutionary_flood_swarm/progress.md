@@ -12,8 +12,8 @@ Four revised figures include the actual preselected episode plus method pipeline
 all-world service differences, separate encoding/payload costs, and conventional
 controls. Table 2 and Section 4 connect each measured gain to practical value,
 while Section 5 bounds the novelty and needed future validation. Primary +16.6pp,
-literal +32.5pp, output-token saving46.7%, latency3.57 to2.01s, and clean same-CPU
-payload872.41 to689.97B (20.9%). Formal H1 remains failed, H2 gated; the mobility
+literal +32.5pp, output-token saving 46.7%, latency 3.57 to 2.01 s, and clean same-CPU
+payload 872.41 to 689.97 B (20.9%). Formal H1 remains failed, H2 gated; the mobility
 mismatch, twelve stalled move plans and strong CPU baseline remain explicit.
 
 Final PDF SHA256 `9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973`, 12 pages/4 figures/2 tables/1 algorithm,
@@ -24,7 +24,13 @@ portable1 and independent verification are under
 `data/manifests/execution_evidence_publication_v2.json`. Delivered one self-contained
 PDF as `ICAISC2027-execution-aware-evidence-paper-revised.pdf`. Exact verification
 command is in the new manuscript README and the latest NEXT_SESSION entry.
-No push or submission. Verified archive receipt follows in the closure entry.
+Publication milestone: `b7806a1`. Verified revision archive:
+`work/verified_backups/closed-evidence-20261203T221105519308Z.tar.gz` (SHA256 `183e0861e396ffeae401ff3e97c1764cb74a9ca6d6e8eeb651d20d2cc00963e8`),
+7,485,183 bytes, 112 read-back-verified files and unchanged
+source inventory. Receipt: `data/manifests/closed_evidence_backup_20261203T221105519308Z.json`; closure:
+`data/manifests/execution_evidence_publication_closure_v2.json`.
+Only final revision artifacts were copied; prior study archives remain unchanged.
+This is a second local copy on the same filesystem. No push or submission.
 
 ## 2026-12-03 execution-aware pilot passed; held-out evaluation next
 

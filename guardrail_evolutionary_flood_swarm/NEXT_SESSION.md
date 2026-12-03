@@ -21,6 +21,14 @@ Receipt: `data/manifests/execution_evidence_publication_v2.json`.
 Do not retune closed worlds or silently reinterpret H1 as passed. A capability-correct
 fresh-world replication remains future research, not completed work in this revision.
 
+Publication milestone: `b7806a1`. Verified revision archive:
+`work/verified_backups/closed-evidence-20261203T221105519308Z.tar.gz` (SHA256 `183e0861e396ffeae401ff3e97c1764cb74a9ca6d6e8eeb651d20d2cc00963e8`),
+7,485,183 bytes, 112 read-back-verified files and unchanged
+source inventory. Receipt: `data/manifests/closed_evidence_backup_20261203T221105519308Z.json`; closure:
+`data/manifests/execution_evidence_publication_closure_v2.json`.
+Only final revision artifacts were copied; prior study archives remain unchanged.
+This is a second local copy on the same filesystem. No push or submission.
+
 Earlier completion records follow unchanged.
 
 # Completed: execution-aware evidence exploration; no active experiment
