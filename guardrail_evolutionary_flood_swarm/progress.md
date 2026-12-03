@@ -1,3 +1,11 @@
+## Memory extension running; reporting prepared without outcome readout — 2026-12-03T04:40:29.900887+00:00
+
+The captured runner is live: PID 581443, start_ticks 18763884, tool session 30505, owned server API PID 570436. Launch receipt: `work/memory_evaluation_v1/run0/launch_receipt.json`; operational log: `work/memory_evaluation_v1/run0/runner.log`. At this update 4/72 rows are sealed, no inspection marker exists, and held-out outcomes remain unread. Do not start another client or alter the frozen run. Resume monitoring the existing process; an explicit sealed resume is only for inspected interruption.
+
+Added complete-only resource/figure reporting and `manuscript/memory_selfcontained_v1/` sources. Python parsing and a full three-pass LaTeX preview build pass; the latest 13-page preview has no numerical result claims and is not a deliverable. A final integrated page count and all-page review are still required. The old single PDF and all original quantitative figures remain preserved. New static memory cases are labeled synthetic and do not substitute for live mechanism exercise.
+
+After all 72 close, inspect the frozen independent audit, run `analysis/report_memory_study_v1.py`, build the manuscript as described in its README, review all pages, verify backups and export the single PDF. Stop only the owned model server once physical requests have fully settled. No push or submission.
+
 ## Memory extension prospectively frozen — 2026-12-03T04:28:07.488694+00:00
 
 The 72-row matrix and 128 synthetic selection cases are frozen in `work/memory_evaluation_v1/run0`; reference: `data/manifests/memory_study_freeze_v1.json`. Implementation source commit: 83d1f5b00d3a81f3541aa415ca2e5eece52f29b9. Bundle SHA-256: 9d857f10db3d3929b2e77052d791b7036280e94ffb152cc4cc8adb6d7555e8bb. All captured sources, analysis, policy, worlds, order and fixtures are bound before any new model call or outcome inspection.
