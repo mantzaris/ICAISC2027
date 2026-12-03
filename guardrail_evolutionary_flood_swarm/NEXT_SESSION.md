@@ -1,3 +1,11 @@
+# Storyboard layout and complete numerical verification prepared
+
+The actual first pilot1 episode was used only to check figure layout (`work/evidence_resilience_v1/development_story_preview3`); it is explicitly not the publication case. The held-out storyboard still uses first primary seed 9131000, host failure, repetition 0, regardless of outcome. The final plot maps request timestamps through the saved wall-clock origin and distinguishes physical sensors, relays, gateway and verified task deliveries. Labels were visually checked and corrected using the development preview.
+
+The independent paper verifier now checks every registered primary and secondary interval and the prescribed storyboard identity. A portable source packager is ready to require identical extracted text and all rendered pages after rebuilding. These complete-data checks have not yet been run on held-out results. Frozen runtime and analysis are unchanged; the running evaluation remains sealed. No new training or model calls were made for reporting.
+
+---
+
 # Reporting preparation verified during sealed evaluation
 
 The reporting-only milestone adds four measured multipanel figures, two result/design tables, independent re-computation of world-cluster intervals and private-task completeness, final PDF/hash bindings, and a separate observed GPU-window recorder. The latter will include idle gaps from the first pilot telemetry sample through server shutdown; episode counters remain separately reported. No frozen runtime, policy, matrix or analyzer was changed, and no held-out score was inspected. The strengthened timing fixture verifies nonzero delivered service and completion after actual response availability; all 10 focused tests pass. The latest explicitly incomplete layout preview has 11 pages and no overfull boxes. Final numerical results, every-page review, portable rebuild and verified backup remain gated on complete audit.

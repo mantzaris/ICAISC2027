@@ -14,12 +14,13 @@ def checked(r):
  assert sha(p)==r['sha256'],str(p);return p
 def gz(p):
  with gzip.open(p,'rt') as stream:return [json.loads(x) for x in stream]
-def means(rows,arm,phase='primary',faults=True,healthy=False):
+def means(rows,arm,phase='primary',faults=True,healthy=False,controller='generative',regime=None):
  groups=defaultdict(list)
  for r in rows:
-  if r['condition']!=arm or r['phase']!=phase or r['controller']!='generative':continue
+  if r['condition']!=arm or r['phase']!=phase or r['controller']!=controller:continue
   if faults and r['regime']=='healthy':continue
   if healthy and r['regime']!='healthy':continue
+  if regime is not None and r['regime']!=regime:continue
   groups[r['world_seed']].append(r['completion'])
  return {k:fmean(v) for k,v in groups.items()}
 def compare(a,b,expected,seed):
@@ -44,6 +45,30 @@ def main():
   if arm!='evidence_sets':compare(means(rows,'evidence_sets'),means(rows,arm),result['primary_contrasts'][arm],seed+i)
  compare(means(rows,'evidence_sets'),means(rows,'evidence_sets',faults=False,healthy=True),result['retention'],seed+20)
  compare(means(rows,'evidence_sets','nonbinding'),means(rows,'exact_fractional','nonbinding'),result['nonbinding'],seed+21)
+ sec=result['secondary_contrasts'];base={arm:means(rows,arm) for arm in ARMS[:4]}
+ for i,(name,left,right) in enumerate([
+  ('observation_effect_with_auxiliary','current','no_observations'),
+  ('observation_effect_without_auxiliary','observations_only','no_retrieval'),
+  ('auxiliary_effect_with_observations','current','observations_only'),
+  ('auxiliary_effect_without_observations','no_observations','no_retrieval')]):
+  compare(base[left],base[right],sec[name],seed+30+i)
+ first={w:base['current'][w]-base['no_observations'][w] for w in base['current']}
+ second={w:base['observations_only'][w]-base['no_retrieval'][w] for w in base['current']}
+ compare(first,second,sec['factorial_interaction'],seed+34)
+ for i,arm in enumerate(('exact_fractional','greedy_coverage')):
+  compare(means(rows,'evidence_sets','broad'),means(rows,arm,'broad'),sec['broad_joint_minus_'+arm],seed+40+i)
+ for i,arm in enumerate(ARMS):
+  compare(means(rows,arm),means(rows,arm,controller='conventional'),sec['generative_minus_conventional_'+arm],seed+50+i)
+ for i,regime in enumerate(('host_failure','partition')):
+  compare(means(rows,'evidence_sets',regime=regime),means(rows,'evidence_sets',faults=False,healthy=True),sec[regime+'_minus_healthy'],seed+60+i)
+ story=read(report_path.parent/'storyboard.json');assert story['world_seed']==scope['primary_seeds'][0] and story['generation_repeat']==0
+ assert story['selection_rule']==scope['figure_selection']['storyboard']
+ for arm,item in story['selected_rows'].items():
+  matching=[r for r in rows if r['world_seed']==story['world_seed'] and r['generation_repeat']==0 and r['condition']==arm and r['phase']=='primary' and r['regime']=='host_failure' and r['controller']=='generative']
+  assert len(matching)==1 and matching[0]['world_id']==story['world_id']
+  assert all(matching[0][k]==v for k,v in item.items())
+ times=[v['time'] for v in story['selected_rows']['evidence_sets']['completed_tasks'].values()]
+ assert story['first_joint_completion_time']==(min(times) if times else None)
  h=result['hypothesis_decisions'];assert h['H1_supported']==(h['exercise_gate_passed'] and all(result['primary_contrasts'][arm]['one_sided_97_5_lower']>.05 for arm in ['exact_fractional','greedy_coverage']))
  assert h['H2_supported']==(result['retention']['one_sided_95_lower']>-.05)
  lo,hi=result['nonbinding']['ci95_percentile'];assert h['H3_supported']==(h['nonbinding_structural_choices_identical'] and lo>-.05 and hi<.05)
@@ -84,5 +109,5 @@ def main():
   for item in review['bound_inputs']:checked(item)
   if a.local:
    for name,expected in review['render_sha256'].items():assert sha(ROOT/review['render_directory']/name)==expected
- print(json.dumps({'status':'aggregate_intervals_budgets_and_bindings_verified','evaluation_episodes':2328,'total_physical_episodes':census['episode_count'],'private_task_completeness_checks':extra_task_checks,'physical_uplink_budget_checks':uplink_checks,'local_files_verified':a.local,'review_verified':bool(a.review),'hypothesis_decisions':h}))
+ print(json.dumps({'status':'aggregate_intervals_budgets_and_bindings_verified','evaluation_episodes':2328,'total_physical_episodes':census['episode_count'],'private_task_completeness_checks':extra_task_checks,'physical_uplink_budget_checks':uplink_checks,'predeclared_storyboard_verified':True,'all_secondary_intervals_verified':True,'local_files_verified':a.local,'review_verified':bool(a.review),'hypothesis_decisions':h}))
 if __name__=='__main__':main()

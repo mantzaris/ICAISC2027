@@ -24,3 +24,14 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python manuscript/evidence_resilience_v1/bui
 ```
 
 The builder requires a new output directory and retains prior attempts. Review every final rendered page, bind the review to source/data/figure/PDF hashes, verify a portable source rebuild, and archive the closed raw evidence before delivery. The source and final paper must state every failed hypothesis and control honestly. No push or submission is authorized.
+
+After the actual every-page review is saved, verify the portable source archive with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/package_resilience_paper_v1.py \
+  --report work/evidence_resilience_v1/report0/report.json \
+  --review manuscript/evidence_resilience_v1/visual_review.json \
+  --out work/evidence_resilience_v1/portable0
+```
+
+The portable rebuild must match every rendered page and extracted text. Its LaTeX package is for reproducible typesetting; the research result remains a single self-contained PDF. Development storyboard previews are explicitly nonpublication artifacts and cannot replace the prescribed evaluation case.

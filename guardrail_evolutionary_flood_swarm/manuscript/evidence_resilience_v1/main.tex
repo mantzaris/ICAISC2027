@@ -39,7 +39,7 @@ An earlier frozen 72-episode study obtained completion 0.238/0.423/0.369/0.383 f
 
 \begin{figure}[!t]
 \centering\resultfigure{figure1_storyboard}{7.5cm}
-\caption{Predetermined actual episode: first primary world, host failure, generation repetition 0. The same world is shown for complete-set and exact fractional selection; the case is retained even if complete-set selection loses. Sensor identities, chosen records and timeline come from saved events; positions use the last logged frame at or before each event. The sensing/gossip prefix and local failover are common conventional operations. \StoryboardCaption}\label{fig:story}
+\caption{Prespecified first primary world (host failure, repetition 0), retained regardless of outcome. Top: complete-set episode; bottom: matched exact-fractional comparison. Small circles mark six physical sensors, larger circles the relays, square the gateway and cross the failed relay; site labels give weight/required sources. Events and selected records are logged; positions use the last frame at or before the event. The prefix and failover are common conventional operations. \StoryboardCaption}\label{fig:story}
 \end{figure}
 
 \section{Physical Evidence and Guarded Execution}
@@ -71,6 +71,8 @@ All issued tasks remain in the denominator. Missing information, wrong model act
 The pool contains only locally possessed records eligible for a known task. For each sensor and eligible-task signature, keep the newest record, breaking ties by ID. Sort by earliest deadline, descending eligible-task weight, newest acquisition, sensor and ID; retain at most 12. Enumeration is exact only within this declared pool. The present six-source prefix produces at most six candidates.
 
 With record budget $B$, the complete-set selector enumerates the common pool $P$ and maximizes $(W,H,-|S|)$ lexicographically over $S\subseteq P$, $|S|\leq B$, with ascending sorted IDs as the final tie rule. Exact fractional selection instead maximizes $(H,-|S|)$ with the same ID rule and enumeration. Greedy fractional selection repeatedly takes the largest marginal $H$ gain, breaking ties by marginal $W$, newest acquisition and ID; it stops on a nonpositive gain. Fractional scores are scaled by the least common multiple of source requirements for exact integer comparison. The executor does not secretly substitute an optimizer-selected action for a model proposal.
+
+A simple structural example shows why the objectives differ. For disjoint tasks $(w,k)=(6,2),(4,1),(1,2)$ with all sources privately available and $B=2$, fractional optimization chooses the one-source task plus half of the weight-six task: $H=7$ but $W=4$. Complete-set optimization retains the weight-six pair: $H=W=6$. This illustrative calculation is not an experimental result; generated actions and transport determine whether the advantage reaches the gateway.
 
 \begin{algorithm}[!htbp]
 \caption{Private complete-set selection and guarded upload}\label{alg:selector}

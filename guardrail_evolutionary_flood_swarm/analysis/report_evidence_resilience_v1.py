@@ -94,28 +94,31 @@ def mechanism_figure(result,pilots,census,folder):
 
 
 def storyboard(result,cfg,folder):
- scope=read(cfg['protocol']['path']);seed=scope['primary_seeds'][0];chosen={}
+ scope=read(cfg['protocol']['path']);phase='primary' if result['stage']=='evaluation' else 'pilot';seed=scope['primary_seeds' if phase=='primary' else 'development_seeds'][0];chosen={}
  for arm in ('evidence_sets','exact_fractional'):
-  rows=[r for r in result['records'] if r['phase']=='primary' and r['controller']=='generative' and r['world_seed']==seed and r['regime']=='host_failure' and r['generation_repeat']==0 and r['condition']==arm]
+  rows=[r for r in result['records'] if r['phase']==phase and r['controller']=='generative' and r['world_seed']==seed and r['regime']=='host_failure' and r['generation_repeat']==0 and r['condition']==arm]
   assert len(rows)==1;chosen[arm]=rows[0]
  joint=chosen['evidence_sets'];world=cfg['world_registry']['worlds'][joint['world_id']]['world'];d=Path(joint['directory']);events=gz(d/'events.jsonl.gz');trajectory=gz(d/'trajectory.jsonl.gz')
  task_by={t['id']:t for t in world['tasks']};obs={e['id']:e for e in events if e['kind']=='observation'}
+ sensor_by_host={o['host']:o['sensor'] for o in obs.values()}
  sites={t['id']:i for i,t in enumerate(world['tasks'])};site_colors=['#40839b','#d59749','#8069a5']
  completion_times=[v['time'] for v in joint['completed_tasks'].values()];end=min(completion_times) if completion_times else world['horizon']
- fig=plt.figure(figsize=(7.2,5.4),layout='constrained');gs=fig.add_gridspec(2,3,height_ratios=[1.05,1])
+ fig=plt.figure(figsize=(6.0,4.25),layout='constrained');outer=fig.add_gridspec(2,1,height_ratios=[.85,1]);top=outer[0].subgridspec(1,3);bottom=outer[1].subgridspec(1,2,width_ratios=[1,2])
  for index,(at,label) in enumerate([(8.,'Shared sensor evidence'),(10.,'Primary relay fails'),(end,'Verified task outcome')]):
-  ax=fig.add_subplot(gs[0,index]);frame=max((r for r in trajectory if r['time']<=at+1e-8),key=lambda r:r['time'])
+  ax=fig.add_subplot(top[0,index]);frame=max((r for r in trajectory if r['time']<=at+1e-8),key=lambda r:r['time'])
   ax.scatter([5],[20],marker='s',s=85,color='#213d52',zorder=5);ax.annotate('Gateway',(5,20),xytext=(0,-14),textcoords='offset points',ha='center',fontsize=8)
   for t in world['tasks']:
    ax.scatter(t['x'],t['y'],s=160,facecolors='none',edgecolors=site_colors[sites[t['id']]],lw=1,alpha=.6)
-   ax.annotate(t['id']+f"  w={t['weight']}, k={t['sources']}",(t['x'],t['y']),xytext=(0,13),textcoords='offset points',ha='center',fontsize=7.5)
+   ax.text(t['x'],t['y']+1.6,t['id']+f": {t['weight']}/{t['sources']}",ha='center',fontsize=8.5)
   for host,body in frame['bodies'].items():
    x,y,heading,energy,alive=body;source=int(host[1:])<6
    color=site_colors[int(host[1:])//2] if source else '#237b8a' if host=='h7' else '#64748b'
    ax.scatter(x,y,s=25 if source else 65,marker='o' if alive else 'X',color=color if alive else '#b23e38',zorder=5)
-   if source:ax.annotate(host,(x,y),xytext=(7,0),textcoords='offset points',fontsize=7,va='center')
-   elif host=='h6':ax.annotate('Primary',(x,y),xytext=(7,10),textcoords='offset points',fontsize=7.5)
-   else:ax.annotate('Standby',(x,y),xytext=(-12,-16),textcoords='offset points',fontsize=7.5,ha='center')
+   if source and int(host[1:])%2==0:
+    pair='h'+str(int(host[1:])+1);ax.annotate(sensor_by_host.get(host,host)+'/'+sensor_by_host.get(pair,pair),(x,y+.4),xytext=(7,0),textcoords='offset points',fontsize=8.5,va='center')
+   elif source:pass
+   elif host=='h6':ax.annotate('Primary',(x,y),xytext=(11.5,25.7),textcoords='data',fontsize=7.5,ha='center',arrowprops={'arrowstyle':'-','color':'#94a3b8','lw':.6})
+   else:ax.annotate('Standby',(x,y),xytext=(11.5,15.3),textcoords='data',fontsize=7.5,ha='center',arrowprops={'arrowstyle':'-','color':'#94a3b8','lw':.6})
   if index<2:
    # These lines denote verified delivered source-to-relay evidence messages.
    delivered={e['message']:e for e in gz(d/'network_events.jsonl.gz') if e['kind']=='message_delivered' and e['time']<=at}
@@ -128,28 +131,29 @@ def storyboard(result,cfg,folder):
    for wire in events:
     if wire['kind']=='resilience_wire' and wire['message'] in delivered and wire['receiver']=='g0' and wire['payload']['kind']=='evidence' and any(o['id'] in successful for o in wire['payload']['observations']):
      start=frame['bodies'][wire['sender']];ax.annotate('',xy=(5,20),xytext=(start[0],start[1]),arrowprops={'arrowstyle':'->','color':'#237b8a','lw':2.2})
-  ax.set_xlim(2.7,27.5);ax.set_ylim(13.8,26);ax.set_aspect('equal');ax.axis('off');title(ax,f"{'abc'[index]}  {at:.1f} s\n{label}")
- ax=fig.add_subplot(gs[1,0]);ax.axis('off');title(ax,'d  What enters the relay view?')
+  ax.set_xlim(2.7,29.5);ax.set_ylim(13.8,28);ax.set_aspect('equal');ax.axis('off');ax.set_title(f"{'abc'[index]}  {at:.1f} s\n{label}",loc='left',fontweight='bold',fontsize=9,pad=10)
+ ax=fig.add_subplot(bottom[0,0]);ax.axis('off');title(ax,'d  Viewed sensor records')
  for y,arm in enumerate(('exact_fractional','evidence_sets')):
   row=chosen[arm];rr=next((e['receipt'] for e in gz(Path(row['directory'])/'events.jsonl.gz') if e['kind']=='resilience_selection'),None)
-  ax.text(0,.9-y*.46,LABELS[arm],fontweight='bold',color=COLORS[arm],transform=ax.transAxes,fontsize=9)
-  if rr is None:ax.text(.02,.77-y*.46,'No decision dispatched',transform=ax.transAxes,fontsize=8)
+  ax.text(0,.9-y*.48,LABELS[arm],fontweight='bold',color=COLORS[arm],transform=ax.transAxes,fontsize=9)
+  if rr is None:ax.text(.02,.78-y*.48,'No decision dispatched',transform=ax.transAxes,fontsize=8)
   for i,oid in enumerate(row['final_selected_ids']):
    o=next(o for o in rr['available_observations'] if o['id']==oid);task=next((t for t in rr['tasks'] if math.hypot(o['x']-t['x'],o['y']-t['y'])<=2),None);label=f"{o['sensor']} / {task['id'] if task else 'outside task'}"
-   ax.text(.02,.77-y*.46-i*.12,label,transform=ax.transAxes,fontsize=8,bbox={'boxstyle':'round,pad=.23','facecolor':'#eef3f5','edgecolor':'none'})
-  ax.text(0,.43-y*.46,f"Complete local weight: {row['selected_complete_weight']}",transform=ax.transAxes,fontsize=8)
- ax=fig.add_subplot(gs[1,1:]);title(ax,'e  Actual event and outcome timeline');ax.axvline(10,color='#b23e38',ls='--',lw=1);ax.axvline(12,color='#64748b',ls=':',lw=1)
+   ax.text(.02,.78-y*.48-i*.1,label,transform=ax.transAxes,fontsize=8,bbox={'boxstyle':'round,pad=.23','facecolor':'#eef3f5','edgecolor':'none'})
+  ax.text(0,.56-y*.48,f"Complete local weight: {row['selected_complete_weight']}",transform=ax.transAxes,fontsize=8)
+ ax=fig.add_subplot(bottom[0,1]);title(ax,'e  Actual event and outcome timeline');ax.axvline(10,color='#b23e38',ls='--',lw=1);ax.axvline(12,color='#64748b',ls=':',lw=1)
  for i,arm in enumerate(('exact_fractional','evidence_sets')):
-  row=chosen[arm];ev=gz(Path(row['directory'])/'events.jsonl.gz');calls=row['request_seconds']
-  ax.plot([12,12+calls],[i,i],color=COLORS[arm],lw=7,solid_capstyle='butt',alpha=.45)
+  row=chosen[arm];ev=gz(Path(row['directory'])/'events.jsonl.gz');raw=gz(Path(row['directory'])/'raw_records.jsonl.gz');origin=next(e['wall_origin'] for e in ev if e['kind']=='decision_clock_opened')
+  for call in raw:
+   if call.get('server_request'):ax.plot([call['start_wall']-origin,call['end_wall']-origin],[i,i],color=COLORS[arm],lw=7,solid_capstyle='butt',alpha=.45)
   for t,v in row['completed_tasks'].items():ax.scatter(v['time'],i,marker='*',s=100,color=COLORS[arm],zorder=4)
   ax.text(39.7,i+.13,f"C={row['completion']:.3f}",ha='right',color=COLORS[arm],fontsize=8)
  ax.scatter([4,5,8],[-.7]*3,color='#64748b',s=20)
- for at,label in [(4,'sample'),(5,'send'),(8,'gossip')]:ax.annotate(label,(at,-.7),xytext=(0,8 if at!=5 else -13),textcoords='offset points',ha='center',fontsize=7)
+ for at,label in [(4,'sample'),(5,'send'),(8,'gossip')]:ax.annotate(label,(at,-.7),xytext=(0,20 if at==8 else 8 if at==4 else -13),textcoords='offset points',ha='center',fontsize=7)
  ax.text(10,-1.05,'failure',color='#b23e38',ha='center',fontsize=8);ax.text(12,1.48,'decision',ha='left',fontsize=8,color='#64748b')
- ax.set_yticks([0,1],['Exact H','Complete sets']);ax.set_ylim(-1.25,1.7);ax.set_xlim(0,40);ax.set_xlabel('Simulation time (s); bar = actual request, star = valid task');ax.grid(axis='x',alpha=.15)
+ ax.set_yticks([0,1],['Exact H','Complete sets']);ax.set_ylim(-1.25,1.7);ax.set_xlim(0,40);ax.set_xlabel('Simulation time (s)\nBar: actual request; star: verified task');ax.grid(axis='x',alpha=.15)
  save(fig,folder,'figure1_storyboard')
- return {'world_seed':seed,'world_id':joint['world_id'],'generation_repeat':0,'selection_rule':scope['figure_selection']['storyboard'],'selected_rows':{a:{k:r[k] for k in ('result_path','result_sha256','completion','completed_tasks','final_selected_ids','selected_complete_weight','request_seconds')} for a,r in chosen.items()},'first_joint_completion_time':end if completion_times else None,'joint_tasks':sorted(joint['completed_tasks'])}
+ return {'world_seed':seed,'world_id':joint['world_id'],'generation_repeat':0,'selection_rule':scope['figure_selection']['storyboard'] if phase=='primary' else 'DEVELOPMENT LAYOUT PREVIEW ONLY: first development seed; not a held-out result','selected_rows':{a:{k:r[k] for k in ('result_path','result_sha256','completion','completed_tasks','final_selected_ids','selected_complete_weight','request_seconds')} for a,r in chosen.items()},'first_joint_completion_time':end if completion_times else None,'joint_tasks':sorted(joint['completed_tasks'])}
 
 
 def census(result,pilot_results,result_path,server_window):
