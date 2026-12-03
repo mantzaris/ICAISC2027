@@ -1,4 +1,4 @@
-"""Build the self-contained paper directory and flat submission packages on RunPod."""
+"""Build the self-contained paper and flat submission packages locally."""
 import argparse
 import json
 from pathlib import Path
@@ -8,8 +8,7 @@ import subprocess
 import tempfile
 import zipfile
 
-from operator_models.common import digest, file_hash, now, require_runpod, write_json
-from study import paths, require_lock
+from report_environment import digest, execution, file_hash, now, paths, require_lock, write_json
 from report_paper import PAPER, FIGURES
 
 
@@ -17,7 +16,6 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--compare-previous", type=Path,
     help="For a layout-only migration, require identical normalized PDF text to this saved text file.")
 args = parser.parse_args()
-require_runpod()
 lock = require_lock()
 root, results = paths()
 delivery = root / "delivery"
@@ -75,7 +73,7 @@ texts = {}
 all_warnings = {}
 page_counts = {}
 same_text = None
-with tempfile.TemporaryDirectory(prefix="operator-self-contained-", dir="/workspace") as temporary:
+with tempfile.TemporaryDirectory(prefix="operator-self-contained-", dir=root) as temporary:
     for mode in ("repository", "anonymous", "identified"):
         work = Path(temporary)/mode
         work.mkdir()
@@ -116,7 +114,7 @@ with tempfile.TemporaryDirectory(prefix="operator-self-contained-", dir="/worksp
 
 files = {p.name:dict(path=str(p), bytes=p.stat().st_size, sha256=file_hash(p))
     for p in delivery.iterdir() if p.suffix in (".pdf", ".zip")}
-layout = dict(timestamp=now(), protocol_hash=lock["protocol_hash"], directory=str(PAPER),
+layout = dict(timestamp=now(), execution=execution(), protocol_hash=lock["protocol_hash"], directory=str(PAPER),
     sole_tex_source="main.tex", bibliography="references.bib", compiled_pdf="main.pdf",
     graphic_dependencies=graphics, external_tex_inputs=[], flat_source_packages=True,
     source_files={name:file_hash(PAPER/name) for name in source_files},
@@ -125,7 +123,7 @@ layout = dict(timestamp=now(), protocol_hash=lock["protocol_hash"], directory=st
     previous_normalized_pdf_text_sha256=digest(" ".join(args.compare_previous.read_text().split())) if args.compare_previous else None,
     text_matches_previous=same_text)
 write_json(results/"paper_layout.json", layout)
-write_json(results/"paper_build.json", dict(timestamp=now(), protocol_hash=lock["protocol_hash"],
+write_json(results/"paper_build.json", dict(timestamp=now(), execution=execution(), protocol_hash=lock["protocol_hash"],
     pages=page_counts["repository"], page_counts=page_counts, figure_count=5, empirical_figure_count=4,
     application_storyboard=True, clean_source_build=True, anonymous_author_check=True,
     identified_default_entry_check=True, type3_fonts=False, warnings=all_warnings["repository"],

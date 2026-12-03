@@ -33,20 +33,34 @@ interests apply on December 2. Contact details and the supplied ORCID are in
 the identified version; the review PDF remains anonymous. The disclosure uses
 Springer's `credits` environment.
 
-All compilation and checks run on RunPod. The existing TeX Live installation
-needs `latexmk`, BibTeX, Poppler utilities and the standard packages named in
-`main.tex`. The missing `newtx`, `tex-gyre` and `kastrup` packages were installed
-from individual TeX Live archives into `/usr/local/share/texmf`, followed by
-`mktexlsr` and `updmap-sys`; this avoids the 1.7 GB fonts-extra bundle. Exact
-package hashes, maps, installation instructions and official-source snapshots
-are retained outside Git under
-`/workspace/operator_models_evidence/extension_v2/sources/conference_format/`.
+Paper compilation, figure rendering and presentation checks now run locally,
+as clarified by the user on December 2. Research execution remains on RunPod.
+The local TeX Live installation needs `latexmk`, BibTeX, Poppler utilities and the standard packages named in
+`main.tex`. The local installation already includes `newtx`, `tex-gyre` and
+the required math packages; exact font versions and hashes are recorded in the
+current format report. The official LNCS class and bibliography style remain
+byte-identical to the retained publisher ZIP. The earlier RunPod build used
+newer font-package versions; both builds use embedded Times-style fonts and
+the same prescribed print area.
+
+The local renderer reads saved plotting coordinates, the complete result
+summaries and the same prospectively selected illustrative case. It does not
+run experiments, load checkpoints, or call generative models. The small
+`plot_inputs.json` preserves the original descriptive plotting recipe and its
+archive provenance; the exported KL means and error bars match the archived
+numerical digest to within 1e-12. The local presentation environment is pinned
+separately in `extension_v2/report_requirements.txt`. Recovered publisher-source
+snapshots, logs and anonymous/identified source ZIPs live outside Git under
+`~/Documents/ICAISC2027-operator-evidence/local_presentation/`.
 
 [conference_format.json](../results/extension_v2/conference_format.json) records
 the executed checks and final page counts. [paper_layout_migration.json](../results/extension_v2/paper_layout_migration.json)
 records that flattening the previous draft preserved its rendered text exactly
 before the template font, heading, author and declaration changes. No experiment,
-hypothesis, result, figure byte or scientific source changed. Rebuild with the
+hypothesis, result or frozen scientific source changed. The selected title and
+local rendering environment change the presentation bytes. The previous RunPod
+generative reviews retain their original image hashes; they are historical
+reviews, not reviews of the newly rendered files. Rebuild with the
 commands in the [README](../README.md); use the historical source archives for
 the superseded first-study manuscript.
 
@@ -55,3 +69,9 @@ the superseded first-study manuscript.
 equations, tables, complete results block, figure environments, citation commands
 and numerical tokens are preserved. Introductory context, methods exposition,
 discussion and conclusion are shorter; the frozen methodology is unchanged.
+
+The paper title is **From Generative Models to Dispatch Exercises: Configurable
+Operators with Auditable Decision Traces**. Its running title is **From Generative
+Models to Dispatch Exercises**. The local build preserves the 13-page requirement
+for both author modes, includes all five figures and their production descriptions,
+and checks that every flat source package contains its local dependencies.

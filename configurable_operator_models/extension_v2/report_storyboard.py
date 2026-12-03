@@ -1,4 +1,4 @@
-"""Draw the application overview on RunPod; no new scenario or outcome selection."""
+"""Draw the application overview locally; no new scenario or outcome selection."""
 from pathlib import Path
 import json
 
@@ -8,12 +8,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 from matplotlib.text import Text
 
-from operator_models.common import digest, file_hash, now, require_runpod, write_json
-from study import PROJECT, paths, profiles, require_lock
+from report_environment import execution, file_hash, now, PROJECT, require_lock, write_json
 from report_paper import replace_block, sync_figure
 
 
-PAPER_TITLE = "Configurable Operator Decision Models for Constructive Test and Evaluation"
+PAPER_TITLE = "From Generative Models to Dispatch Exercises: Configurable Operators with Auditable Decision Traces"
 BID_TITLE = "Configurable Operator Decision Models for Constructive Test and Evaluation Simulations"
 BID_URL = "https://www.sbir.gov/topics/13095"
 INK = "#26374b"
@@ -27,26 +26,24 @@ MIN_FONT = 13.5
 
 
 def main():
-    require_runpod()
     lock = require_lock()
-    root, results = paths()
+    results = PROJECT / "results/extension_v2"
     case_path = results / "illustrative_case.json"
     case = json.loads(case_path.read_text())
-    traces = json.loads((root / "confirmation_traces.json").read_text())
-    trace = next(r for r in traces if r["id"] == case["trace_id"])
-    # The prior selection is reused even though it did not meet directional eligibility.
-    assert trace["profile"] == case["profile"] == "nominal"
-    assert trace["operator_method"] == "project_P" and trace["stratum"] == "S_B"
-    assert trace["record"]["action"] == case["action"] == "wait"
-    assert trace["record"]["delay"] == case["delay"] == 4
+    previous = json.loads((results / "storyboard.json").read_text())
+    if (previous["case_source_sha256"] != file_hash(case_path)
+            or previous["trace_id"] != case["trace_id"]
+            or previous["protocol_hash"] != lock["protocol_hash"]):
+        raise RuntimeError("Recorded storyboard evidence changed")
     claim = case["explanation"]["claims"][0]
-    ledger = next(r for r in trace["record"]["extras"]["ledger"] if r["evidence_id"] == claim["evidence_id"])
-    # The saved card is base minus hidden; the displayed change is hidden minus base.
+    ledger = previous["source_ledger_item"]
     probability_change_pp = -100 * claim["action_probability_effect"]
-    profile_records = {p.profile_id: p for p in profiles()}
-    assert profile_records["quick"].latency == 0
-    assert profile_records["careful"].policy == "verify_stale"
-    assert profile_records["low_information"].information_loss == .5
+    assert previous["inset"]["hidden_minus_base_probability_pp"] == probability_change_pp
+    assert previous["inset"]["sampled_delay_minutes"] == case["delay"] == 4
+    assert previous["inset"]["action"] == case["action"] == "wait"
+    assert previous["inset"]["operator"] == "project_P"
+    # Reuse the prospectively chosen case and previously verified ledger metadata.
+    # Do not select another trace or rerun any model locally.
 
     caption = (
         "Application storyboard for configurable operator decision models. "
@@ -186,7 +183,8 @@ def main():
     output = PROJECT / "figures/extension_v2"
     for suffix in ("pdf","svg","png"):
         options = dict(dpi=180)
-        if suffix=="pdf": options["metadata"]=dict(Title="One scenario, configurable operators",Creator="RunPod Matplotlib")
+        if suffix=="pdf": options["metadata"]=dict(Title="One scenario, configurable operators",Creator="Local Matplotlib",CreationDate=None,ModDate=None)
+        if suffix=="svg": options["metadata"]=dict(Date=None)
         fig.savefig(output/f"application_storyboard.{suffix}",**options)
     plt.close(fig)
     sync_figure("application_storyboard.pdf")
@@ -202,13 +200,13 @@ def main():
         "\\end{figure}\n"
     )
     replace_block("STORYBOARD",narrative)
-    record=dict(timestamp=now(),protocol_hash=lock["protocol_hash"],scientific_source_commit=lock["source_commit"],
+    record=dict(timestamp=now(),execution=execution(),matplotlib_version=matplotlib.__version__,protocol_hash=lock["protocol_hash"],scientific_source_commit=lock["source_commit"],
         paper_title=PAPER_TITLE,bid_title=BID_TITLE,bid_url=BID_URL,caption=caption,
         width_inches=7.8,minimum_printed_text_points=minimum,all_text_inside_canvas=True,
         source_sha256=file_hash(Path(__file__)),case_source_sha256=file_hash(case_path),
         trace_id=case["trace_id"],case_selection_rule=case["selection_rule"],
-        source_record_sha256=digest(trace["record"]),source_ledger_item=ledger,
-        inset=dict(profile=case["profile"],operator=trace["operator_method"],action=case["action"],
+        source_record_sha256=previous["source_record_sha256"],source_ledger_item=ledger,
+        inset=dict(profile=case["profile"],operator=previous["inset"]["operator"],action=case["action"],
             sampled_delay_minutes=case["delay"],evidence_id=claim["evidence_id"],
             hidden_minus_base_probability_pp=probability_change_pp,directionally_eligible=case["eligible"]),
         profile_ids=[p[0] for p in profile_specs],

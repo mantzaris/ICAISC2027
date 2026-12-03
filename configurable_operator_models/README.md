@@ -15,8 +15,8 @@ fresh October extraction and confirmation outcomes. The original study below
 remains preserved. See the [capability report](docs/capability_extension.md),
 [current manuscript](paper/main.pdf), and
 [prototype commands and JSON client](extension_v2/report_usage.md).
-The paper is titled **Configurable Operator Decision Models for Constructive
-Test and Evaluation**. Its [application storyboard](figures/extension_v2/application_storyboard.pdf)
+The paper is titled **From Generative Models to Dispatch Exercises: Configurable
+Operators with Auditable Decision Traces**. Its [application storyboard](figures/extension_v2/application_storyboard.pdf)
 shows scenario setup, operator configuration, matched runs and trace inspection;
 an [editable SVG](figures/extension_v2/application_storyboard.svg) is included.
 The extension allows at most 9,000 additional model calls within the original
@@ -34,30 +34,55 @@ finite-reference interval limitation and failed coverage/calibration gates.
 The current paper is self-contained in `paper/`: [main.tex](paper/main.tex) is
 the sole LaTeX text source, [references.bib](paper/references.bib) is its local
 bibliography, and all five figure PDFs and the official class/style files sit
-beside them. `main.pdf` is the latest anonymous draft. Author details are inline
+beside them. The selected title is compiled in the current 13-page `main.pdf`.
+Author details are inline
 in a conditional block in `main.tex`; the delivery builder creates an identified
 source package that compiles with all three authors by default. Alexander V.
 Mantzaris is first and corresponding author. See [format verification](docs/paper_format.md).
 
-To rebuild the current draft on RunPod, use:
+Paper editing, all five figure renderings, LaTeX compilation and submission
+packaging run **locally**. The user clarified this presentation boundary on
+December 2; completed research stays on RunPod. To rebuild locally:
 
 ```bash
-cd /workspace/ICAISC2027/configurable_operator_models
-/workspace/operator_models_runtime/bin/python extension_v2/report_build.py
-/workspace/operator_models_runtime/bin/python extension_v2/report_format.py
-/workspace/operator_models_runtime/bin/python extension_v2/report_verify.py
+cd ~/Documents/repos/ICAISC2027/configurable_operator_models
+.runtime/paper/bin/python extension_v2/report_local.py
 ```
 
-`report_prepare.py` refreshes explicitly marked numerical prose inside `main.tex`;
-it creates no subsidiary LaTeX files. A plain `latexmk -pdf main.tex` also works
-from an isolated copy of `paper/` with the documented TeX packages installed.
+For an initial workstation setup, create the small presentation environment:
 
-All scientific commands run on the authorized RunPod. Local work is source
-editing, Git, transfer, and integrity verification. The scientific environment
-is `/workspace/operator_models_runtime`; the separate inference environment is
-`/workspace/operator_inference_runtime`. Their exact installed versions are in
-the two requirement lock files. Source lives at
-`/workspace/ICAISC2027/configurable_operator_models` on the Pod.
+```bash
+python3.10 -m venv .runtime/paper
+.runtime/paper/bin/python -m pip install -r extension_v2/report_requirements.txt
+```
+
+The full command renders the four empirical figures from committed numerical
+plot inputs and CSV/JSON summaries, redraws the overview from its previously
+selected case, and builds/checks the anonymous and identified packages. It
+loads no models and runs no simulations or scientific tests. For text edits
+alone, add `--paper-only`. The verified full workflow uses the retained publisher
+snapshot from the durable evidence archive; its logs and packages go to
+`~/Documents/ICAISC2027-operator-evidence/local_presentation/` by default.
+`OPERATOR_PRESENTATION_ROOT` can select another directory outside the checkout.
+The [local verification](results/extension_v2/local_presentation_verification.json)
+is separate from the historical RunPod scientific verification and generative
+reviews. The new image bytes have not received new generative reviews.
+
+The `paper/` directory also compiles independently with `latexmk -pdf main.tex`
+and the TeX packages documented in [paper_format.md](docs/paper_format.md).
+Every manuscript, bibliography, template and figure dependency is tracked in
+Git; source ZIPs, auxiliary files, caches and bulk evidence remain outside Git.
+`main.tex` remains the sole LaTeX text source. Existing marked numerical blocks
+can be refreshed by the archived RunPod reporting workflow; ordinary editing
+and local compilation do not regenerate scientific results.
+
+Data acquisition, simulations, model inference, training, experimental tests
+and scientific analysis remain in the authorized RunPod workflow. Its scientific
+environment is `/workspace/operator_models_runtime`; the separate inference
+environment is `/workspace/operator_inference_runtime`. Their exact installed
+versions are in the two original requirement lock files. Source lives at
+`/workspace/ICAISC2027/configurable_operator_models` on the Pod. Frozen sources
+and protocols are unchanged by the local presentation workflow.
 
 `OPERATOR_EVIDENCE` must be outside the checkout (default
 `/workspace/operator_models_evidence`). Dataset extracts, raw generations,

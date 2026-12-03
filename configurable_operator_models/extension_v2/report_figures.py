@@ -1,13 +1,7 @@
-"""Presentation-only figures and numerical digest from the locked full matrix.
-
-Run on the Pod after analysis.py confirmation. This does not select new tests.
-"""
+"""Render the four empirical figures locally from saved plot coordinates."""
 from __future__ import annotations
 
-from collections import defaultdict
-import csv
 import json
-from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -15,9 +9,8 @@ import matplotlib.pyplot as plt
 from matplotlib.text import Text
 import numpy as np
 
-from operator_models.common import file_hash, now, require_runpod, write_json
-from analysis import infer
-from study import aggregate, paths, require_lock, PROJECT, csv_write
+from report_environment import execution, file_hash, now, require_lock, PROJECT, write_json
+from report_plot_inputs import key, readcsv
 from report_paper import sync_figure
 
 LABEL={"R":"Rule", "D":"D", "K":"RKD", "P":"P", "canonical_P":"Canonical P",
@@ -38,22 +31,6 @@ CAPTIONS={
 }
 
 
-def readcsv(path):
-    with path.open() as stream: rows=list(csv.DictReader(stream))
-    for row in rows:
-        for key,value in row.items():
-            try: row[key]=float(value) if value!="" else None
-            except ValueError: pass
-    return rows
-
-
-def world_summary(rows,metric):
-    grouped=defaultdict(list)
-    for row in rows:
-        if row.get(metric) is not None: grouped[row.get("cluster",row.get("cluster_id"))].append(float(row[metric]))
-    return infer([np.mean(v) for v in grouped.values()])
-
-
 def errorbar(ax,x,stats,**kwargs):
     points=np.array([s["estimate"] for s in stats])
     lows=np.array([s["lower"] for s in stats])
@@ -72,7 +49,7 @@ def panel(ax,label,title,ylabel=None):
 def save(fig,number,output,manifest):
     fig.canvas.draw()
     for suffix in ("pdf","png"):
-        fig.savefig(output/f"figure{number}.{suffix}",dpi=180,metadata={"Creator":"RunPod Matplotlib"} if suffix=="pdf" else None)
+        fig.savefig(output/f"figure{number}.{suffix}",dpi=180,metadata={"Creator":"Local Matplotlib","CreationDate":None,"ModDate":None} if suffix=="pdf" else None)
     sync_figure(f"figure{number}.pdf")
     scale=(122/25.4)/fig.get_size_inches()[0]
     texts=[t for t in fig.findobj(Text) if t.get_visible() and t.get_text()]
@@ -86,13 +63,14 @@ def save(fig,number,output,manifest):
 
 
 def main():
-    require_runpod()
     lock=require_lock()
-    root,results=paths()
+    results=PROJECT/"results/extension_v2"
+    inputs=json.loads((results/"plot_inputs.json").read_text())
+    if inputs["protocol_hash"] != lock["protocol_hash"]:
+        raise RuntimeError("Plot inputs use a different confirmation protocol")
+    def saved(dataset, metric, **filters):
+        return inputs["summaries"][key(dataset, metric, filters)]
     summary=json.loads((results/"confirmation_summary.json").read_text())
-    snapshots=json.loads((root/"confirmation_snapshots.json").read_text())
-    episodes=json.loads((root/"confirmation_episodes.json").read_text())
-    interfaces=json.loads((root/"confirmation_interface.json").read_text())
     precision=readcsv(results/"confirmation_precision.csv")
     audits=readcsv(results/"confirmation_audit_summary.csv")
     audit_operator=readcsv(results/"confirmation_audit_by_operator.csv")
@@ -114,27 +92,27 @@ def main():
     make=lambda:plt.subplots(2,2,figsize=(6.25,6.3),layout="constrained")
 
     fig,axes=make(); a,b,c,d=axes.flat
-    targets=sorted({r["delay_target"] for r in snapshots})
+    targets=inputs["delay_targets"]
     a.plot([1,7],[1,7],"--",color=".65",label="Requested")
     for method in ("P","project_P"):
-        stats=[world_summary([r for r in snapshots if r["method"]==method and r["delay_target"]==target],"delay_mean") for target in targets]
+        stats=[saved("snapshots","delay_mean",method=method,delay_target=target) for target in targets]
         errorbar(a,targets,stats,fmt="o-",color=COLORS[method],label=LABEL[method])
     panel(a,"a","Timing control","Mean delay (sim. min)")
     a.set_xlabel("Requested mean (sim. min)");a.legend(loc="best")
     methods=["canonical_P","override_P","project_P","project_D"]
-    stats=[world_summary([r for r in snapshots if r["method"]==m],"kl_to_native") for m in methods]
+    stats=[saved("snapshots","kl_to_native",method=m) for m in methods]
     b.bar(range(4),[s["estimate"] for s in stats],color=[".6",COLORS["override_P"],COLORS["project_P"],COLORS["project_D"]])
     errorbar(b,range(4),stats,fmt="none",color="black")
     b.set_xticks(range(4),["Can.\nP","Adj.","Ctrl.\nP","Ctrl.\nD"])
     panel(b,"b","KL distortion","KL to native P (nats)")
     methods=["P","delay_only_P","policy_only_P","project_P"]
-    stats=[world_summary([r for r in snapshots if r["method"]==m and r["policy_applicable"]],"stale_exceedance") for m in methods]
+    stats=[saved("snapshots","stale_exceedance",method=m,policy_applicable=True) for m in methods]
     c.bar(range(4),[s["estimate"] for s in stats],color=[COLORS["P"],"#b9743b","#9874a3",COLORS["project_P"]])
     errorbar(c,range(4),stats,fmt="none",color="black")
     c.set_xticks(range(4),["P","Delay\nonly","Policy\nonly","Both"])
     panel(c,"c","Policy ablation","Mean budget exceedance")
     for offset,method in enumerate(("P","override_P","project_P")):
-        stats=[world_summary([r for r in snapshots if r["method"]==method and r["profile"]==p],"entropy") for p in PROFILES]
+        stats=[saved("snapshots","entropy",method=method,profile=p) for p in PROFILES]
         errorbar(d,np.arange(6)+(offset-1)*.12,stats,fmt="o",color=COLORS[method],label=LABEL[method])
     d.set_xticks(range(6),[PL[p] for p in PROFILES],rotation=55,ha="right")
     panel(d,"d","Joint entropy","Joint entropy (nats)");d.legend(loc="best")
@@ -153,7 +131,7 @@ def main():
     fig.set_layout_engine("constrained",rect=(0,.07,1,.93))
     fig.legend(handles,["P","Adjacent","Controlled P"],loc="lower center",bbox_to_anchor=(.5,.005),ncol=3)
     stresses=["nominal","burst","slow_service","observed_arrivals"]
-    matrix=np.array([[world_summary([r for r in episodes if r["method"]=="project_P" and r["profile"]==p and r["stress"]==s],"miss_fraction")["estimate"] for s in stresses] for p in PROFILES])
+    matrix=np.array([[saved("episodes","miss_fraction",method="project_P",profile=p,stress=s)["estimate"] for s in stresses] for p in PROFILES])
     miss_range=[float(matrix.min()),float(matrix.max())]
     im=b.imshow(matrix,cmap="YlOrBr",vmin=0,vmax=1,aspect="auto")
     for i in range(6):
@@ -199,13 +177,12 @@ def main():
     c.set_xticks(range(5),[CN[k] for k in CONDITIONS],rotation=30,ha="right");panel(c,"c","Rendering cost","Invalid outputs (bars)")
     c.set_ylim(0,max(rendering[k]["invalid"] for k in CONDITIONS)*1.2)
     other.set_ylabel("Attempts / trace (line)")
-    from operator_models.statistics import wilson
     settings=[("P","free512"),("P",summary["trace"]["selected_condition"]),("project_P","free512"),("project_P",summary["trace"]["selected_condition"])]
     for offset,role in enumerate(("auditor_1","auditor_2")):
         stats=[]
         for operator,condition in settings:
             row=next((r for r in audit_operator if r["judge"]==role and r["operator_method"]==operator and r["condition"]==condition),None)
-            stats.append(wilson(round(row["success"]*row["n"]),int(row["n"])) if row else dict(estimate=0,lower=0,upper=0))
+            stats.append(inputs["operator_intervals"][f"{role}|{operator}|{condition}"] if row else dict(estimate=0,lower=0,upper=0))
         errorbar(d,np.arange(4)+(offset-.5)*.16,stats,fmt="o",color=("#197c80","#7d559b")[offset],label=("Gemma","Ministral")[offset])
     chosen=summary["trace"]["selected_condition"]
     d.set_xticks(range(4),["P\nFree512",f"P\n{chosen}","Ctrl.\nFree512",f"Ctrl.\n{chosen}"]);d.set_ylim(-.03,1.08)
@@ -215,7 +192,7 @@ def main():
 
     fig,axes=make();a,b,c,d=axes.flat
     methods=["R","D","P","canonical_D","canonical_P"]
-    vals=[world_summary([r for r in interfaces if r["method"]==m],"reorder_error")["estimate"] for m in methods]
+    vals=[saved("interface","reorder_error",method=m)["estimate"] for m in methods]
     a.bar(range(5),np.maximum(vals,1e-9),color=[".6",COLORS["D"],COLORS["P"],"#7d559b",COLORS["project_P"]])
     for i,v in enumerate(vals):
         if v==0:a.text(i,2e-9,"0",ha="center",fontsize=10.5)
@@ -232,7 +209,7 @@ def main():
     settings=sorted({(int(r["worlds"]),int(r["draws_per_endpoint"])) for r in validation})
     for m,label,color in (("nested_plugin","Nested plug-in","#b9743b"),("world_unbiased","Corrected percentile","#576a8a"),("world_studentized","Corrected studentized","#197c80")):
         rows=[next(r for r in validation if r["method"]==m and (r["worlds"],r["draws_per_endpoint"])==s) for s in settings]
-        intervals=[wilson(round(r["coverage"]*r["experiments"]),int(r["experiments"])) for r in rows]
+        intervals=[inputs["coverage_intervals"][f"{m}|{int(r['worlds'])}|{int(r['draws_per_endpoint'])}"] for r in rows]
         c.errorbar(range(4),[r["coverage"] for r in rows],yerr=np.maximum(0,[[r["estimate"]-r["lower"] for r in intervals],[r["upper"]-r["estimate"] for r in intervals]]),fmt="o-",capsize=2,label=label,color=color)
     c.axhline(.95,ls="--",color=".5");c.set_ylim(-.04,1.03)
     c.set_xticks(range(4),[f"{w}/{n}" for w,n in settings]);c.set_xlabel("Worlds / teacher draws")
@@ -243,43 +220,11 @@ def main():
     d.axhline(0,ls="--",color=".5");d.set_xticks(range(4),["D","P","Can.\nP","Ctrl.\nP"])
     panel(d,"d","Teacher response","Corrected response error")
     save(fig,4,output,manifest)
-    write_json(results/"figures.json",dict(timestamp=now(),protocol_hash=lock["protocol_hash"],figures=manifest,
+    write_json(results/"figures.json",dict(timestamp=now(),execution=execution(),protocol_hash=lock["protocol_hash"],figures=manifest,
+        plot_inputs_sha256=file_hash(results/"plot_inputs.json"),matplotlib_version=matplotlib.__version__,
         scope="Descriptive panels use the complete frozen inventory; comparative decisions come only from confirmation_summary.json."))
     if min(r["minimum_printed_text_points"] for r in manifest.values())<8:
         raise RuntimeError("Figure text is below 8 points at 122 mm print width")
-    metrics=[]
-    for method in sorted({r["method"] for r in snapshots}):
-        for metric in ("delay_error","stale_exceedance","entropy","kl_to_native"):
-            metrics.append(dict(method=method,metric=metric,**world_summary([r for r in snapshots if r["method"]==method],metric)))
-    csv_write(results/"report_snapshot_digest.csv",metrics)
-    # Case rule was selected using development, before confirmation outcomes.
-    traces=json.loads((root/"confirmation_traces.json").read_text())
-    candidates=[r for r in traces if r["stratum"]==lock["selection"]["illustrative_stratum"] and r["operator_method"]=="project_P" and r["record"]["extras"]["ledger"]]
-    case=min(candidates,key=lambda r:r["id"]) if candidates else None
-    from methods import cards
-    illustrative=dict(selection_rule=lock["selection"]["illustrative_rule"],trace_id=case["id"] if case else None,
-        stratum=case["stratum"] if case else None,profile=case["profile"] if case else None,
-        action=case["record"]["action"] if case else None,delay=case["record"]["delay"] if case else None,
-        eligible=case["eligible"] if case else None,explanation=cards(case) if case else None)
-    write_json(results/"illustrative_case.json",illustrative)
-    all_audits={role:json.loads((root/f"confirmation_{role}.json").read_text()) for role in judges}
-    maps={role:{r["id"]:r for r in rows if "condition" in r} for role,rows in all_audits.items()}
-    disagreement=[]
-    for condition in CONDITIONS:
-        left=[r for r in maps["auditor_1"].values() if r["condition"]==condition and r["eligible"]]
-        discordant=sum(r["judgement"]!=maps["auditor_2"][r["id"]]["judgement"] for r in left)
-        disagreement.append(dict(condition=condition,eligible=len(left),different_verdict_or_issues=discordant))
-    csv_write(results/"auditor_disagreement.csv",disagreement)
-    facts=dict(timestamp=now(),protocol_hash=lock["protocol_hash"],source_commit=lock["source_commit"],
-        historical_days=len(data["days"]),eligible_historical_days=sum(r["eligible"] for r in data["days"]),observed_requests=sum(r["population_count"] for r in data["days"]),
-        extracted_requests=data["rows"],simulation_requests=sum(min(64,r["downloaded"]) for r in data["days"] if r["eligible"]),
-        snapshot_digest=metrics,timing=timing,rendering=rendering,judges=judges,disagreement=disagreement,controlled_miss_range=miss_range,
-        interface_maxima={m:dict(reorder_error=max(r["reorder_error"] for r in interfaces if r["method"]==m),
-            transport_error=max(r["transport_error"] for r in interfaces if r["method"]==m))
-            for m in ("R","D","P","canonical_D","canonical_P")},
-        reference_metadata=json.loads((results/"confirmation_reference.json").read_text()),
-        selected_showcases=lock["selection"]["selected_families"],confirmation=summary,illustrative=illustrative)
-    write_json(results/"report_facts.json",facts)
     print(json.dumps(dict(figures=4,minimum_printed_points=min(r["minimum_printed_text_points"] for r in manifest.values()),
         episodes=summary["episode_count"],requests=data["rows"],supported=summary["supported"])),flush=True)
 

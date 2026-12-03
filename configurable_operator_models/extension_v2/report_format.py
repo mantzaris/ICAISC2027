@@ -6,12 +6,10 @@ import re
 import subprocess
 import zipfile
 
-from operator_models.common import file_hash, now, require_runpod, write_json
-from study import paths, require_lock
+from report_environment import execution, file_hash, now, paths, require_lock, write_json
 from report_paper import PAPER, FIGURES
 
 
-require_runpod()
 lock = require_lock()
 root, results = paths()
 sources = root / "sources/conference_format"
@@ -21,7 +19,7 @@ main = (PAPER / "main.tex").read_text()
 class_text = (PAPER / "llncs.cls").read_text()
 checks = {}
 checks["retained_official_source_hashes"] = all(
-    file_hash(Path(r["path"])) == r["sha256"] for r in provenance["records"])
+    file_hash(sources / Path(r["path"]).name) == r["sha256"] for r in provenance["records"])
 with zipfile.ZipFile(sources / "springer-latex-template.zip") as template:
     template_hashes = {n: hashlib.sha256(template.read(n)).hexdigest() for n in ("llncs.cls", "splncs04.bst")}
 checks["unmodified_official_class_and_bibliography_style"] = all(
@@ -47,7 +45,7 @@ checks["supplied_author_order_and_correspondence"] = (
 checks["confirmed_disclosure"] = r"\begin{credits}" in main and "The authors declare no competing interests." in main
 checks["anonymous_pdf_and_identified_source"] = build["anonymous_author_check"] and build["identified_default_entry_check"]
 font_report = (root / "delivery/repository_fonts.txt").read_text()
-checks["times_fonts_embedded_in_pdf"] = "TeXGyreTermesX" in font_report and "Type 3" not in font_report and all(
+checks["times_fonts_embedded_in_pdf"] = "TeXGyreTermes" in font_report and "Type 3" not in font_report and all(
     row.split()[-5] == "yes" for row in font_report.splitlines()[2:] if row.strip())
 checks["no_overfull_boxes_or_unresolved_references"] = not any(
     "Overfull" in warning or "undefined" in warning for rows in build["warnings_by_mode"].values() for warning in rows)
@@ -57,7 +55,7 @@ for package in ("newtxtext.sty", "newtxmath.sty"):
     content = Path(location).read_text()
     versions[package] = dict(path=location, sha256=file_hash(Path(location)),
         version=re.search(r"\\def\\fileversion\{([^}]+)\}", content).group(1))
-record = dict(timestamp=now(), protocol_hash=lock["protocol_hash"], checks=checks, passed=all(checks.values()),
+record = dict(timestamp=now(), execution=execution(), protocol_hash=lock["protocol_hash"], checks=checks, passed=all(checks.values()),
     main_source_sha256=file_hash(PAPER / "main.tex"), main_pdf_sha256=file_hash(PAPER / "main.pdf"),
     official_conference_url="https://icaisc.eu/#submission", template_hashes=template_hashes,
     class_version="2.25 (2026-09-03)", printing_area_cm=[12.2, 19.3], abstract_word_count=abstract_words,
@@ -65,7 +63,7 @@ record = dict(timestamp=now(), protocol_hash=lock["protocol_hash"], checks=check
     corresponding_author="Alexander V. Mantzaris", author_confirmation_date="2026-12-02",
     competing_interests="The authors declare no competing interests.", font_packages=versions,
     sources=provenance, alt_text_scope="Publisher production descriptions emitted by the official class; this does not certify tagged-PDF accessibility.",
-    scope="Presentation checks only; scientific sources, comparisons, results and figure bytes are unchanged.")
+    scope="Local presentation checks; scientific sources, comparisons and results are unchanged. Figures are rendered locally from retained results.")
 write_json(results / "conference_format.json", record)
 print(json.dumps(dict(passed=record["passed"], checks=checks, pages=build["page_counts"], abstract_words=abstract_words), indent=2))
 if not record["passed"]:

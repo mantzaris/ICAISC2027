@@ -1,8 +1,7 @@
 """Maintain the single manuscript source and its local figure assets."""
 import shutil
 
-from operator_models.common import require_runpod
-from study import PROJECT
+from report_environment import PROJECT
 
 
 PAPER = PROJECT / "paper"
@@ -11,7 +10,6 @@ FIGURES = ["application_storyboard.pdf", *[f"figure{i}.pdf" for i in range(1, 5)
 
 def replace_block(name, content):
     """Refresh one explicit data-derived block without rewriting authored sections."""
-    require_runpod()
     path = PAPER / "main.tex"
     text = path.read_text()
     start = f"% BEGIN GENERATED: {name.upper()}"
@@ -25,7 +23,6 @@ def replace_block(name, content):
 
 
 def sync_figure(name):
-    require_runpod()
     if name not in FIGURES:
         raise ValueError(f"Unexpected paper figure: {name}")
     shutil.copyfile(PROJECT / "figures/extension_v2" / name, PAPER / name)

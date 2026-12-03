@@ -6,11 +6,10 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T11:36:43.243652</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -976,48 +975,48 @@ L 172.4112 128.0448
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="280.8" y="41.352356" transform="rotate(-0 280.8 41.352356)">Municipal dispatch as a constructive simulation example</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="28.6416" y="80.737172" transform="rotate(-0 28.6416 80.737172)">1</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="28.6416" y="79.541156" transform="rotate(-0 28.6416 79.541156)">1</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="45.4896" y="81.967406" transform="rotate(-0 45.4896 81.967406)">Define a scenario</text>
+    <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="45.4896" y="80.368969" transform="rotate(-0 45.4896 80.368969)">Define a scenario</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="309.4416" y="80.825766" transform="rotate(-0 309.4416 80.825766)">2</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="309.4416" y="79.541156" transform="rotate(-0 309.4416 79.541156)">2</text>
    </g>
    <g id="text_6">
     <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="326.2896" y="80.304516" transform="rotate(-0 326.2896 80.304516)">Configure operators</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="28.6416" y="270.550589" transform="rotate(-0 28.6416 270.550589)">3</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="28.6416" y="269.361956" transform="rotate(-0 28.6416 269.361956)">3</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="45.4896" y="271.788206" transform="rotate(-0 45.4896 271.788206)">Run matched exercises</text>
+    <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="45.4896" y="270.189769" transform="rotate(-0 45.4896 270.189769)">Run matched exercises</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="309.4416" y="270.557972" transform="rotate(-0 309.4416 270.557972)">4</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="309.4416" y="269.361956" transform="rotate(-0 309.4416 269.361956)">4</text>
    </g>
    <g id="text_10">
     <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="326.2896" y="270.189769" transform="rotate(-0 326.2896 270.189769)">Inspect and compare</text>
    </g>
    <g id="text_11">
     <g id="patch_72">
-     <path d="M 166.393828 240.4026 
-L 395.206172 240.4026 
-L 395.206172 221.2326 
-L 166.393828 221.2326 
+     <path d="M 166.396992 239.375334 
+L 395.203008 239.375334 
+L 395.203008 222.259866 
+L 166.396992 222.259866 
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="280.8" y="235.850569" transform="rotate(-0 280.8 235.850569)">Shared scenario + random seeds</text>
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="280.8" y="234.542756" transform="rotate(-0 280.8 234.542756)">Shared scenario + random seeds</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="180.8352" y="107.805769" transform="rotate(-0 180.8352 107.805769)">Fallen trees</text>
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="180.8352" y="106.497956" transform="rotate(-0 180.8352 106.497956)">Fallen trees</text>
    </g>
    <g id="text_13">
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="180.8352" y="134.577956" transform="rotate(-0 180.8352 134.577956)">Drainage</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="193.752" y="163.284989" transform="rotate(-0 193.752 163.284989)">Crews</text>
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="193.752" y="162.096356" transform="rotate(-0 193.752 162.096356)">Crews</text>
    </g>
    <g id="text_15">
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #536477" x="23.5872" y="196.353956" transform="rotate(-0 23.5872 196.353956)">NYC arrivals + synthetic worlds</text>
@@ -1026,47 +1025,47 @@ z
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #536477" x="23.5872" y="210.955556" transform="rotate(-0 23.5872 210.955556)">Requests compete for crews</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ba772b" x="339.2064" y="102.16922" transform="rotate(-0 339.2064 102.16922)">Quick</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ba772b" x="339.2064" y="101.719494" transform="rotate(-0 339.2064 101.719494)">Quick</text>
    </g>
    <g id="text_18">
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #536477" x="339.2064" y="114.921956" transform="rotate(-0 339.2064 114.921956)">Short decision delay</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #187d80" x="339.2064" y="142.436181" transform="rotate(-0 339.2064 142.436181)">Careful</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #187d80" x="339.2064" y="141.031494" transform="rotate(-0 339.2064 141.031494)">Careful</text>
    </g>
    <g id="text_20">
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #536477" x="339.2064" y="154.233956" transform="rotate(-0 339.2064 154.233956)">Verify stale reports</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #79559b" x="339.2064" y="181.748181" transform="rotate(-0 339.2064 181.748181)">Limited information</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #79559b" x="339.2064" y="180.343494" transform="rotate(-0 339.2064 180.343494)">Limited information</text>
    </g>
    <g id="text_22">
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #536477" x="339.2064" y="193.545956" transform="rotate(-0 339.2064 193.545956)">Some reports hidden</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="122.4288" y="297.626569" transform="rotate(-0 122.4288 297.626569)">View</text>
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="122.4288" y="296.318756" transform="rotate(-0 122.4288 296.318756)">View</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="179.1504" y="297.626569" transform="rotate(-0 179.1504 297.626569)">Decide</text>
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="179.1504" y="296.318756" transform="rotate(-0 179.1504 296.318756)">Decide</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="235.872" y="297.418795" transform="rotate(-0 235.872 297.418795)">Act</text>
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="235.872" y="296.318756" transform="rotate(-0 235.872 296.318756)">Act</text>
    </g>
    <g id="text_26">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ba772b" x="25.272" y="324.255867" transform="rotate(-0 25.272 324.255867)">Quick</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ba772b" x="25.272" y="323.837156" transform="rotate(-0 25.272 323.837156)">Quick</text>
    </g>
    <g id="text_27">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #187d80" x="25.272" y="358.840969" transform="rotate(-0 25.272 358.840969)">Careful</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #187d80" x="25.272" y="357.533156" transform="rotate(-0 25.272 357.533156)">Careful</text>
    </g>
    <g id="text_28">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #79559b" transform="translate(25.272 384.976969)">Limited</text>
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #79559b" transform="translate(25.272 400.096969)">info.</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #79559b" transform="translate(25.272 384.080948)">Limited</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #79559b" transform="translate(25.272 398.377364)">info.</text>
    </g>
    <g id="text_29">
     <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #536477" x="140.4" y="418.185956" transform="rotate(-0 140.4 418.185956)">Save each action and its delay</text>
    </g>
    <g id="text_30">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #187d80" x="313.3728" y="301.557769" transform="rotate(-0 313.3728 301.557769)">Recorded nominal trace</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #187d80" x="313.3728" y="300.249956" transform="rotate(-0 313.3728 300.249956)">Recorded nominal trace</text>
    </g>
    <g id="text_31">
     <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26374b" x="313.3728" y="315.254953" transform="rotate(-0 313.3728 315.254953)">Action: wait  |  Delay: 4 min</text>
