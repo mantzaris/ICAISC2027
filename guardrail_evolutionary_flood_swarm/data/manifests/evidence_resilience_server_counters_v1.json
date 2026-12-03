@@ -1,0 +1,48 @@
+{
+  "schema": "gprme.resilience_server_counter_reconciliation.v1",
+  "status": "all_revision_calls_and_tokens_match_owned_server",
+  "totals": {
+    "requests": 1800,
+    "input_tokens": 3154521,
+    "output_tokens": 198964
+  },
+  "completed_by_reason": [
+    [
+      "engine=\"0\",finished_reason=\"stop\",model_name=\"Qwen/Qwen3-8B\"",
+      1717
+    ],
+    [
+      "engine=\"0\",finished_reason=\"length\",model_name=\"Qwen/Qwen3-8B\"",
+      83
+    ],
+    [
+      "engine=\"0\",finished_reason=\"abort\",model_name=\"Qwen/Qwen3-8B\"",
+      0
+    ]
+  ],
+  "running_requests": 0,
+  "waiting_requests": 0,
+  "server_metrics": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/server_final_metrics.prom",
+    "sha256": "5edb83354ac0e4603d61647094c7a4c53d9536844ee5eefb605540b13c7b398a"
+  },
+  "stage_results": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/evaluation0/measurements/analysis/results.json",
+      "sha256": "274eff902a75aee06d4a809dfe96f53b60ccf69902bfa882a4919f5a54775aad"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/analysis/results.json",
+      "sha256": "85eb983ae30944cf4ddd22c11b9aaba9eae9b6ef4e017d69bed231dc96384341"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot1/measurements/analysis/results.json",
+      "sha256": "8a8e79fc02f0635d1285982caf396098ef7da3ba71937ec94f12fafa6f168fd4"
+    }
+  ],
+  "verifier": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/reconcile_resilience_server_v1.py",
+    "sha256": "d7440cce45cf1efbfe9f8985b69c41fd70d3f186ed47982b829efb2114bed12e"
+  },
+  "scope": "Both development pilots and the complete evaluation on one owned server launch; no historical launches included."
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "gprme.resilience_visual_review.v1",
+  "status": "all_pages_visually_reviewed_single_document",
+  "recorded_utc": "2026-12-03T19:04:14.651675+00:00",
+  "pages": 13,
+  "manual_page_review": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "pdf": {
+    "path": "manuscript/evidence_resilience_v1/paper.pdf",
+    "sha256": "4385e418805b84345365bdbb4a493b20bd7d96855c17a4ac4a7bb4cea156be79"
+  },
+  "render_directory": "work/evidence_resilience_v1/paper3/render",
+  "render_sha256": {
+    "page-01.png": "9dc33e54adc7d8e3a68a0528773e64a6aeb89aa03477c93867c3fb5a955b779b",
+    "page-02.png": "7468bf0392135354fff0817a235702b28a2f876462918e119165cc10faaa627e",
+    "page-03.png": "5458cf81053bc8e9b071f884bcac4bc89179617e1733419ace6d53ee15b28525",
+    "page-04.png": "1c7dbeea5d04613f9a57cf30ad6a2f9f2828fc2b88fc83f698cc7666a2e13a54",
+    "page-05.png": "6a193c45e8f56dca252a9ce554c83d663eae736a262b3d0c362a6012c21dfe54",
+    "page-06.png": "4fb60623642558ffd4c879a758b660efad101961cfe70cf9a3254a95ad4d9ee1",
+    "page-07.png": "e24b89345fe3397ad85020e9c9708c01ca342c0fbaa36182283823e56c8226bc",
+    "page-08.png": "b17fa38737b7cfcc35acd6eb73d7317446d63468c87e472d8ef46a9ea3fd05a4",
+    "page-09.png": "3af1be63b3d1e5835452ff6a1b5b81453d7f5bd6aaf0b770e6ce70305ff66105",
+    "page-10.png": "44b9d5d0d25b7b468942585c92241a51156a503a3a2d5be33dca558096dfb669",
+    "page-11.png": "ca6385a323e30969df60a28f6d3bfd785f7cd9bc63da67aa67b3a8b2bb296ae6",
+    "page-12.png": "80fe5306a6738658ad9e9a411d4f8ecd577486ae838e29fe499fa267537c22ba",
+    "page-13.png": "cb9db5de511f6903824eee19e289e1c9e9edaabbcdc82a627f61a797981d4df5"
+  },
+  "bound_inputs": [
+    {
+      "path": "manuscript/evidence_resilience_v1/main.tex",
+      "sha256": "caadf86c20d39523e3c2d9566c62d563c3e31f8de79b9f3674008cff4a94b74a"
+    },
+    {
+      "path": "manuscript/evidence_resilience_v1/results.tex",
+      "sha256": "8ee852a70638cae334b00196db4017013595066f2422a226ff4ee8ff698f22d5"
+    },
+    {
+      "path": "manuscript/evidence_resilience_v1/paper.tex",
+      "sha256": "84cbd7227de88a14fa6144b8710c07e49b6637f7fcd0471677c58f80a5a5e3e3"
+    },
+    {
+      "path": "manuscript/evidence_resilience_v1/build.py",
+      "sha256": "da8084c4b7bb14268136f937cf8c8c98f50059ff59ab95ac78892019449f9c42"
+    },
+    {
+      "path": "manuscript/evidence_resilience_v1/verify.py",
+      "sha256": "cc79d3e3e9d6d40ba41cefba77685c357767ae544481c84750670f6c1d1b1a6e"
+    },
+    {
+      "path": "manuscript/evidence_resilience_v1/README.md",
+      "sha256": "f5a5a8467494cb3c5a4dc37cebcd38c57863cbdcd270280d3a7148b49098d2ff"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/report.json",
+      "sha256": "43a8c1394b1bd0d44bb91165ad3d91623ebf7b6fd9cf61ad9411facea9a2a5f1"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/reporter.py",
+      "sha256": "f8afb647dc43540469bb86e388594f7331b5db6b63f83dd86fdb64b30840660e"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/resource_census.json",
+      "sha256": "86b65eb932ddb1c2c94827b6cc25e232f65736deb5f937d904f6725bd56a6607"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/statistics.json",
+      "sha256": "1a0aa7730663bd5a9a2f12bf49db56181ad3419e4d902905b858aa32b41ffc74"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/storyboard.json",
+      "sha256": "5480a12840b74891b086b65872b9e3a46ce8424b020ec3734e9979d791fdf8a7"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/view_diagnostics.json",
+      "sha256": "541590babbe64313ae9ef8b48590ff9762bbf8a73d656b9e84cc813d314fd31f"
+    },
+    {
+      "path": "work/evidence_resilience_v1/report2/failure_diagnostics.json",
+      "sha256": "4cf95330a8a19d23d716ed3fa7c541f91f6e79eb35daeb5b2246e9a6fff2761c"
+    },
+    {
+      "path": "figures/evidence_resilience_v1/figure1_storyboard.pdf",
+      "sha256": "0e37e79d893de33f7851744cfac99a5d44397fee0ae81215d01778d1bb7b4708"
+    },
+    {
+      "path": "figures/evidence_resilience_v1/figure2_primary.pdf",
+      "sha256": "a4ea78a97833814018a11d9f1b96a137efef9e6350b0ed5f13061432474964eb"
+    },
+    {
+      "path": "figures/evidence_resilience_v1/figure3_controls.pdf",
+      "sha256": "4e5481918f2b905bc702ab96ded568cd640e3cd5559460c3d4a1f776c807d73a"
+    },
+    {
+      "path": "figures/evidence_resilience_v1/figure4_mechanism_cost.pdf",
+      "sha256": "d647c7ee3c70e76f178274601338b31d17d5d9d04ee7ccf889a9dcb886412c63"
+    },
+    {
+      "path": "data/manifests/evidence_resilience_evaluation_freeze_v1.json",
+      "sha256": "7ae870d62686ee0cd5612a149a3e13f35b153a9704ec1e3bf51fd805f1b24eb1"
+    },
+    {
+      "path": "data/manifests/evidence_resilience_results_v1.json",
+      "sha256": "9bd082574e2caaaafb9713fb2b0ddd2dc0ec094eb50a91726a856422fe74cf66"
+    },
+    {
+      "path": "data/manifests/evidence_resilience_reporting_diagnostics_v1.json",
+      "sha256": "8e7390bf99c8b9925bc2d50cb7450199fb6a556b8bda7efd41304f29dac820ba"
+    },
+    {
+      "path": "data/manifests/evidence_resilience_server_counters_v1.json",
+      "sha256": "04ab448c933961090ef9604e438648cd8e34fb48ecd90fe4027b1a56628b6819"
+    },
+    {
+      "path": "data/manifests/evidence_resilience_bibliography_v1.json",
+      "sha256": "89dc1b04521a3f0527907fe210672d5a94ded91f14ece0813e3744db81b294ea"
+    },
+    {
+      "path": "work/evidence_resilience_v1/paper3/build.json",
+      "sha256": "8e375610816f7209b5d7b556042c3eb7261e0a9f20395143d04eeeacd14d5e29"
+    },
+    {
+      "path": "work/evidence_resilience_v1/server_window.json",
+      "sha256": "cd93ccac8d75e9821da70e9a019a29caadea55240c1dc3639b1e37e6c3b40161"
+    }
+  ],
+  "page_notes": {
+    "1": "Title, anonymous identity, full abstract and scope limits fit cleanly.",
+    "2": "Prior negative results, provenance notation and equations are readable.",
+    "3": "Prespecified actual storyboard and event timeline are legible without overlaps.",
+    "4": "Selector algorithm, toy example and both conditional proofs fit.",
+    "5": "Executor/timing and physical communication methods are complete.",
+    "6": "Geometry, task families and seven-arm design table fit without clipping.",
+    "7": "Exact common prompt, frozen seeds, model settings and both pilots are readable.",
+    "8": "All three registered criteria and the independent-world estimator are present.",
+    "9": "Seven-arm results table and paired-world plot are legible.",
+    "10": "H3 floor and rejection diagnosis have a distinct paragraph; costs are explicit.",
+    "11": "All 24 zero nonbinding differences are visible; conventional and broad controls remain shown.",
+    "12": "Candidate versus presented evidence, resource panels and transfer limitations fit.",
+    "13": "Conclusion qualifies H3; references and the full model revision are readable."
+  },
+  "review_method": "Every page image was visually inspected. Final pages 10 and 13 were reinspected after typography fixes; all other final images have the exact hashes of already-inspected pages. Pages 11 and 12 were also reinspected.",
+  "identical_previously_reviewed_renders": [
+    "page-01.png",
+    "page-02.png",
+    "page-03.png",
+    "page-04.png",
+    "page-05.png",
+    "page-06.png",
+    "page-07.png",
+    "page-08.png",
+    "page-09.png",
+    "page-11.png",
+    "page-12.png"
+  ],
+  "prior_render_build": {
+    "path": "work/evidence_resilience_v1/paper1/build.json",
+    "sha256": "9e0bede56d2e0d0a22f86358b16e887c5aa38f54f6ade9944c0333e571e6443b"
+  },
+  "accepted_warnings": [
+    "Package amsmath Warning: Unable to redefine math accent \\vec.",
+    "Underfull \\hbox (badness 3503) in paragraph at lines 223--224"
+  ],
+  "unresolved_visual_defects": [],
+  "supplement_required": false
+}

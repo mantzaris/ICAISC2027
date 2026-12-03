@@ -1,0 +1,38 @@
+{
+  "schema": "gprme.resilience_portable_rebuild.v1",
+  "status": "all_rendered_pages_and_extracted_text_identical",
+  "source_archive": {
+    "path": "work/evidence_resilience_v1/portable0/ICAISC2027-evidence-resilience-LaTeX.zip",
+    "sha256": "f23bbafaa55468ce783664f5aa68bf51da88a57bd781dbff1f49b5c3c32b9a6b",
+    "bytes": 136425
+  },
+  "reviewed_pdf": {
+    "path": "manuscript/evidence_resilience_v1/paper.pdf",
+    "sha256": "4385e418805b84345365bdbb4a493b20bd7d96855c17a4ac4a7bb4cea156be79"
+  },
+  "portable_pdf": {
+    "path": "work/evidence_resilience_v1/portable0/portable_check/paper.pdf",
+    "sha256": "fb3f872df94ef346ed562bf138f845ff21309b679bcb1872090f1fe4dcde1adc"
+  },
+  "review_sha256": "151708847e7756245666998fd18841f573027ba0e75c2854022553c7330ecf17",
+  "pages": 13,
+  "source_files": 10,
+  "three_pass_build_wall_seconds": 2.0725802280067,
+  "render_sha256": {
+    "page-01.png": "9dc33e54adc7d8e3a68a0528773e64a6aeb89aa03477c93867c3fb5a955b779b",
+    "page-02.png": "7468bf0392135354fff0817a235702b28a2f876462918e119165cc10faaa627e",
+    "page-03.png": "5458cf81053bc8e9b071f884bcac4bc89179617e1733419ace6d53ee15b28525",
+    "page-04.png": "1c7dbeea5d04613f9a57cf30ad6a2f9f2828fc2b88fc83f698cc7666a2e13a54",
+    "page-05.png": "6a193c45e8f56dca252a9ce554c83d663eae736a262b3d0c362a6012c21dfe54",
+    "page-06.png": "4fb60623642558ffd4c879a758b660efad101961cfe70cf9a3254a95ad4d9ee1",
+    "page-07.png": "e24b89345fe3397ad85020e9c9708c01ca342c0fbaa36182283823e56c8226bc",
+    "page-08.png": "b17fa38737b7cfcc35acd6eb73d7317446d63468c87e472d8ef46a9ea3fd05a4",
+    "page-09.png": "3af1be63b3d1e5835452ff6a1b5b81453d7f5bd6aaf0b770e6ce70305ff66105",
+    "page-10.png": "44b9d5d0d25b7b468942585c92241a51156a503a3a2d5be33dca558096dfb669",
+    "page-11.png": "ca6385a323e30969df60a28f6d3bfd785f7cd9bc63da67aa67b3a8b2bb296ae6",
+    "page-12.png": "80fe5306a6738658ad9e9a411d4f8ecd577486ae838e29fe499fa267537c22ba",
+    "page-13.png": "cb9db5de511f6903824eee19e289e1c9e9edaabbcdc82a627f61a797981d4df5"
+  },
+  "actual_model_calls": 0,
+  "supplement_required": false
+}

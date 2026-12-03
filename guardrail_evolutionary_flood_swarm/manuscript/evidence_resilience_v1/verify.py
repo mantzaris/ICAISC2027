@@ -99,6 +99,18 @@ def main():
  statistics=read(report_path.parent/'statistics.json')
  assert statistics['primary_joint_presented_pair_episodes']==sum(views[r['result_path']]['model_presented_pair'] for r in exercised)
  assert statistics['primary_joint_delivered_two_source_episodes']==sum(r['completed_two_source_tasks']>0 for r in exercised)
+ failures=read(report_path.parent/'failure_diagnostics.json');assert statistics['failure_diagnostics']==failures
+ response_checks=defaultdict(Counter)
+ for phase,expected in failures['generative_by_phase'].items():
+  phase_rows=[r for r in rows if r['phase']==phase and r['controller']=='generative'];reasons=Counter()
+  for row in phase_rows:reasons.update(row['plan_rejections'])
+  assert expected['episodes']==len(phase_rows) and expected['admitted_plans']==sum(r['admitted_plans'] for r in phase_rows)
+  assert expected['episodes_without_admission']==sum(r['admitted_plans']==0 for r in phase_rows)
+  assert expected['zero_service_episodes']==sum(r['completion']==0 for r in phase_rows)
+  assert expected['plan_rejection_reasons']==dict(reasons)
+ assert statistics['evaluation_episodes_without_admission']==sum(v['episodes_without_admission'] for v in failures['generative_by_phase'].values())
+ for controller,arms in failures['nonbinding_completion'].items():
+  for arm,value in arms.items():assert math.isclose(value,fmean(means(rows,arm,phase='nonbinding',controller=controller).values()),abs_tol=1e-14)
  extra_task_checks=0;uplink_checks=0
  if a.local:
   for item in census['inventory']:
@@ -109,6 +121,9 @@ def main():
    model_calls=[call for call in gz(d/'raw_records.jsonl.gz') if call.get('server_request')]
    calculated={'model_view_exists':bool(model_calls),'records':0,'complete_weight':0,'complete_two_source_tasks':0,'model_presented_pair':False}
    for call in model_calls:
+     response_checks[r['phase']][call['response']['choices'][0]['finish_reason']]+=1
+     response_checks[r['phase']]['truncated']+=bool(call['truncated'])
+     response_checks[r['phase']]['at_limit']+=call['completion_tokens']==call['request']['max_tokens']
      context=call['context'];now=context['time'];calculated['records']=len(context['observations'])
      for task in context['tasks']:
       independent=set()
@@ -133,10 +148,14 @@ def main():
     assert {t['id'] for t in receipt['tasks']}==expected,'a privately known active task was omitted';extra_task_checks+=1
    uploaded={o['id'] for e in events if e['kind']=='resilience_wire' and not e['prefix'] and e['time']>=12 and e['receiver'] in w['world']['gateways'] and e['payload']['kind']=='evidence' for o in e['payload']['observations']}
    assert len(uploaded)<=w['record_cap'];uplink_checks+=1
+  for phase,expected in failures['generative_by_phase'].items():
+   observed=response_checks[phase]
+   assert {k:v for k,v in observed.items() if k not in ('truncated','at_limit')}==expected['finish_reasons']
+   assert observed['truncated']==expected['truncated_outputs'] and observed['at_limit']==expected['outputs_at_token_limit']
  if a.review:
   review=read(a.review);assert review['status']=='all_pages_visually_reviewed_single_document';assert review['manual_page_review']==list(range(1,review['pages']+1));checked(review['pdf'])
   for item in review['bound_inputs']:checked(item)
   if a.local:
    for name,expected in review['render_sha256'].items():assert sha(ROOT/review['render_directory']/name)==expected
- print(json.dumps({'status':'aggregate_intervals_budgets_and_bindings_verified','evaluation_episodes':2328,'total_physical_episodes':census['episode_count'],'private_task_completeness_checks':extra_task_checks,'physical_uplink_budget_checks':uplink_checks,'predeclared_storyboard_verified':True,'all_secondary_intervals_verified':True,'local_files_verified':a.local,'review_verified':bool(a.review),'hypothesis_decisions':h}))
+ print(json.dumps({'status':'aggregate_intervals_budgets_and_bindings_verified','evaluation_episodes':2328,'total_physical_episodes':census['episode_count'],'private_task_completeness_checks':extra_task_checks,'physical_uplink_budget_checks':uplink_checks,'predeclared_storyboard_verified':True,'all_secondary_intervals_verified':True,'control_failure_diagnostics_verified':True,'local_files_verified':a.local,'review_verified':bool(a.review),'hypothesis_decisions':h}))
 if __name__=='__main__':main()

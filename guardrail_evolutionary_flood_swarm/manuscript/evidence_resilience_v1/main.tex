@@ -22,7 +22,7 @@
 \maketitle
 \ifResultsReady\else\begin{center}\fbox{\parbox{.92\textwidth}{\textbf{Incomplete layout preview.} This document contains no completed-study claims. Results and figures remain gated on complete audited evaluation.}}\end{center}\fi
 \begin{abstract}
-A monitoring task can require two independent sensor readings even when a relay can upload only two records. Ranking readings individually can then retain partial support for several tasks while completing none of the most valuable ones. We study a training-free selector that preserves complete, fresh, distinct-sensor evidence sets before a generative upload decision. Embedded executors preserve provenance and enforce the same physical uplink budget for every selector. A controlled eight-body simulator supplies real simulated acquisitions and packet deliveries, followed by one measured local Qwen3-8B decision. The acquisition prefix and failover rule are conventional and shared. A prospectively frozen evaluation includes 24 paired primary worlds, three generation repetitions, healthy/failure/partition conditions, seven memory arms, and conventional, nonbinding-budget and no-sharing controls. Exact fractional optimization isolates the complete-set objective from the search procedure. \AbstractResults\ The contribution concerns an auditable evidence-to-execution interface under designed scarcity; it does not establish autonomous exploration, evolved recovery, general LLM superiority or field performance.
+A monitoring task can require two independent sensor readings even when a relay can upload only two records. Ranking readings individually can then retain partial support for several tasks while completing none of the most valuable ones. We study a training-free selector that preserves complete, fresh, distinct-sensor evidence sets before a generative upload decision. Embedded executors preserve provenance and enforce the same physical uplink budget for every selector. A controlled eight-body simulator supplies simulated sensor acquisitions and packet deliveries, followed by one measured local Qwen3-8B decision. The acquisition prefix and failover rule are conventional and shared. A prospectively frozen evaluation includes 24 paired primary worlds, three generation repetitions, healthy/failure/partition conditions, seven memory arms, and conventional, nonbinding-budget and no-sharing controls. Exact fractional optimization isolates the complete-set objective from the search procedure. \AbstractResults\ The contribution concerns an auditable evidence-to-execution interface under designed scarcity; it does not establish autonomous exploration, evolved recovery, general LLM superiority or field performance.
 \keywords{Generative agents \and Evidence selection \and Swarm resilience \and Private information \and Guardrail enforcement}
 \end{abstract}
 
@@ -131,7 +131,7 @@ Greedy fractional & Incremental $H$ maximization; retained\\
 Exact fractional & Exhaustive $H$ maximization; retained\\
 Complete sets & Exhaustive $(W,H)$ maximization; retained\\
 \midrule
-Primary & 24 worlds $\times$3 regimes $\times$3 generations $\times$7 arms: 1,512 model calls;504 conventional episodes\\
+Primary & 24 worlds $\times$3 regimes $\times$3 generations $\times$7 arms: 1,512 model calls; 504 conventional episodes\\
 Broad family & 12 worlds $\times$2 disruptions $\times$3 optimizing arms: 72 model calls and 72 conventional episodes\\
 Nonbinding budget & 24 primary worlds, host failure, $B=6$, 2 exact arms $\times$2 generations: 96 calls; 48 conventional episodes\\
 No peer sharing & First 12 primary worlds, host failure, $B=2$, complete sets: 12 calls and 12 conventional episodes\\
@@ -183,6 +183,7 @@ All arm means, five factorial contrasts, broad-family and conventional compariso
 \end{figure}
 
 \MechanismResults
+
 \ControlResults
 \begin{figure}[!htbp]
 \centering\resultfigure{figure3_controls}{6.5cm}
@@ -197,7 +198,7 @@ Dispatch, response-seal and collection journals enforce causal availability. Tra
 \CostResults
 \begin{figure}[!htbp]
 \centering\resultfigure{figure4_mechanism_cost}{6.2cm}
-\caption{Mechanism exposure and execution/resource diagnostics from the closed runs. Availability, plan admission and actual service are distinct gates. Request durations include queue time; The panel reports episode collector intervals and board-counter energy; the text also accounts for gaps through shutdown. Host electricity is unmeasured.}\label{fig:costs}
+\caption{Mechanism exposure and execution/resource diagnostics from the closed runs. Availability, plan admission and actual service are distinct gates. Panels b--c use primary generative episodes. Request durations include queue time. The panel reports episode collector intervals and board-counter energy; the text also accounts for gaps through shutdown. Host electricity is unmeasured.}\label{fig:costs}
 \end{figure}
 
 \section{Interpretation, Limitations and Reproducibility}
@@ -219,7 +220,7 @@ Task/scoring rules, objectives and ties, geometry, prefix schedule, seeds, model
 \bibitem{resilient} Schlotfeldt, B., Tzoumas, V., Thakur, D., Pappas, G.J.: Resilient Active Information Gathering with Mobile Robots. \href{https://arxiv.org/abs/1803.09730}{arXiv:1803.09730} (2018).
 \bibitem{sufficient} Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A., Rashtchian, C.: Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. \href{https://arxiv.org/abs/2411.06037v3}{arXiv:2411.06037v3} (2025).
 \bibitem{morse} Ye, Q., Wang, Y., Chen, C.: Multi-objective evidence construction in retrieval-enhanced question answering: from ranking to subset optimization. Complex Intell. Syst. (2026). \url{https://doi.org/10.1007/s40747-026-02520-z}
-\bibitem{qwen} Qwen Team: Qwen3-8B model card and pinned model snapshot (2025). \url{https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218}
+\bibitem{qwen} Qwen Team: Qwen3-8B model card (2025). \href{https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218}{Pinned model snapshot}, revision \texttt{b968826d9c46dd6066d109eabc6255188de91218}.
 \bibitem{submodular} Nemhauser, G.L., Wolsey, L.A., Fisher, M.L.: An analysis of approximations for maximizing submodular set functions---I. Math. Program. 14, 265--294 (1978). \url{https://doi.org/10.1007/BF01588971}
 \bibitem{bootstrap} Efron, B.: Bootstrap Methods: Another Look at the Jackknife. Ann. Statist. 7(1), 1--26 (1979). \url{https://doi.org/10.1214/aos/1176344552}
 \end{thebibliography}

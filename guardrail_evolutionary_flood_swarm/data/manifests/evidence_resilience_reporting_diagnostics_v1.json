@@ -1,0 +1,229 @@
+{
+  "schema": "gprme.resilience_reporting_diagnostics.v1",
+  "status": "complete_audited_readout",
+  "report": {
+    "path": "work/evidence_resilience_v1/report2/report.json",
+    "sha256": "43a8c1394b1bd0d44bb91165ad3d91623ebf7b6fd9cf61ad9411facea9a2a5f1"
+  },
+  "statistics": {
+    "primary_means": {
+      "current": {
+        "healthy": 0.21215763403263402,
+        "host_failure": 0.21329399766899768,
+        "partition": 0.20033103470603472
+      },
+      "observations_only": {
+        "healthy": 0.20752800440300437,
+        "host_failure": 0.21169467106967108,
+        "partition": 0.20033103470603472
+      },
+      "no_observations": {
+        "healthy": 0.0,
+        "host_failure": 0.0,
+        "partition": 0.0
+      },
+      "no_retrieval": {
+        "healthy": 0.0,
+        "host_failure": 0.0,
+        "partition": 0.0
+      },
+      "greedy_coverage": {
+        "healthy": 0.22657828282828282,
+        "host_failure": 0.27769845894845896,
+        "partition": 0.26399410774410775
+      },
+      "exact_fractional": {
+        "healthy": 0.22998737373737374,
+        "host_failure": 0.2873785936285936,
+        "partition": 0.2584806397306397
+      },
+      "evidence_sets": {
+        "healthy": 0.37993503410170076,
+        "host_failure": 0.4519327894327894,
+        "partition": 0.4435994560994561
+      }
+    },
+    "primary_hypotheses": {
+      "H1_supported": true,
+      "exercise_gate_passed": true,
+      "primary_exposed_views": 144,
+      "primary_joint_views": 144,
+      "H2_supported": true,
+      "H3_supported": true,
+      "nonbinding_structural_choices_identical": true,
+      "sharing_control_passed": true
+    },
+    "primary_joint_presented_pair_episodes": 144,
+    "primary_joint_delivered_two_source_episodes": 133,
+    "costs": {
+      "requests": 1800,
+      "gpu_seconds": 9964.698497025413,
+      "input_tokens": 3154521,
+      "output_tokens": 198964,
+      "cpu_seconds": 3561.7383993580115,
+      "wall_seconds": 11923.966137376177,
+      "known_gpu_energy_joules": 1501834.7099999972,
+      "unavailable_energy_windows": 0,
+      "gpu_energy_joules": 1501834.7099999972
+    },
+    "evaluation_policy_failed_episodes": 0,
+    "evaluation_episodes_without_admission": 90,
+    "failure_diagnostics": {
+      "scope": "Descriptive diagnosis from complete saved responses; registered hypotheses and thresholds are unchanged. H3 had no preregistered minimum service floor.",
+      "generative_by_phase": {
+        "primary": {
+          "episodes": 1512,
+          "admitted_plans": 1504,
+          "episodes_without_admission": 8,
+          "zero_service_episodes": 670,
+          "plan_rejection_reasons": {
+            "reflection summary exceeds64 allowed ASCII characters": 8
+          },
+          "finish_reasons": {
+            "stop": 1512
+          },
+          "truncated_outputs": 0,
+          "outputs_at_token_limit": 0
+        },
+        "broad": {
+          "episodes": 72,
+          "admitted_plans": 72,
+          "episodes_without_admission": 0,
+          "zero_service_episodes": 5,
+          "plan_rejection_reasons": {},
+          "finish_reasons": {
+            "stop": 72
+          },
+          "truncated_outputs": 0,
+          "outputs_at_token_limit": 0
+        },
+        "nonbinding": {
+          "episodes": 96,
+          "admitted_plans": 14,
+          "episodes_without_admission": 82,
+          "zero_service_episodes": 86,
+          "plan_rejection_reasons": {
+            "truncated/nonstop model output": 82
+          },
+          "finish_reasons": {
+            "length": 82,
+            "stop": 14
+          },
+          "truncated_outputs": 82,
+          "outputs_at_token_limit": 82
+        },
+        "no_sharing": {
+          "episodes": 12,
+          "admitted_plans": 12,
+          "episodes_without_admission": 0,
+          "zero_service_episodes": 12,
+          "plan_rejection_reasons": {},
+          "finish_reasons": {
+            "stop": 12
+          },
+          "truncated_outputs": 0,
+          "outputs_at_token_limit": 0
+        }
+      },
+      "nonbinding_completion": {
+        "generative": {
+          "evidence_sets": 0.04122960372960373,
+          "exact_fractional": 0.04122960372960373
+        },
+        "conventional": {
+          "evidence_sets": 0.9166666666666666,
+          "exact_fractional": 0.9166666666666666
+        }
+      }
+    },
+    "evaluation_structural_violations": 0,
+    "token_projection_trimmed_views": 0,
+    "evaluation_radio_bytes": 49733383,
+    "request_median_seconds": 3.4972685824905057,
+    "request_p95_seconds": 6.143559845761047
+  },
+  "retained_run_file_count": 40794,
+  "retained_run_bytes": 362583491,
+  "observed_server_window": {
+    "observed_window_seconds": 12608.620121521992,
+    "board_energy_joules": 1643636.994,
+    "sampled_peak_vram_bytes": 24582946816,
+    "owned_server_processes_stopped": true
+  },
+  "server_counters": {
+    "path": "data/manifests/evidence_resilience_server_counters_v1.json",
+    "sha256": "04ab448c933961090ef9604e438648cd8e34fb48ecd90fe4027b1a56628b6819"
+  },
+  "server_window": {
+    "path": "work/evidence_resilience_v1/server_window.json",
+    "sha256": "cd93ccac8d75e9821da70e9a019a29caadea55240c1dc3639b1e37e6c3b40161"
+  },
+  "storyboard": {
+    "world_seed": 9131000,
+    "world_id": "evidence-complementary-9131000-host_failure-b2-s1",
+    "generation_repeat": 0,
+    "selection_rule": "First primary seed, host_failure, generation repeat0; compare joint and exact_fractional even if joint loses.",
+    "selected_rows": {
+      "evidence_sets": {
+        "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/evaluation0/measurements/jobs/1ecd40db95b87014bef70a0d12ee342cf532f147d7ae99412953d80f3b159c52/result.json",
+        "result_sha256": "dea96d2a6af4d70087b1f60ae48d93e755360837e38f0d8f08fc63a000d9bdd3",
+        "completion": 0.45454545454545453,
+        "completed_tasks": {
+          "t2": {
+            "time": 18.4,
+            "observations": [
+              "o5ec6917e8d8f3038",
+              "ofacfc00ca7d8116a"
+            ]
+          }
+        },
+        "final_selected_ids": [
+          "o5ec6917e8d8f3038",
+          "ofacfc00ca7d8116a"
+        ],
+        "selected_complete_weight": 5,
+        "request_seconds": 5.634008819994051
+      },
+      "exact_fractional": {
+        "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/evaluation0/measurements/jobs/66cc05cd229476151dc995cbcf130d114f6d123c4e3bc1910313ce0d3800b4e1/result.json",
+        "result_sha256": "0ea5c4ab6067d463d14795e6458a5ac846c2638c50498ae74a027deec6123ff2",
+        "completion": 0.2727272727272727,
+        "completed_tasks": {
+          "t1": {
+            "time": 16.2,
+            "observations": [
+              "o03e5b6851fe0cb6e"
+            ]
+          }
+        },
+        "final_selected_ids": [
+          "o03e5b6851fe0cb6e",
+          "o5ec6917e8d8f3038"
+        ],
+        "selected_complete_weight": 3,
+        "request_seconds": 3.439385706005851
+      }
+    },
+    "first_joint_completion_time": 18.4,
+    "joint_tasks": [
+      "t2"
+    ],
+    "final_view_support": {
+      "evidence_sets": {
+        "model_view_exists": true,
+        "records": 2,
+        "complete_weight": 5,
+        "complete_two_source_tasks": 1,
+        "model_presented_pair": true
+      },
+      "exact_fractional": {
+        "model_view_exists": true,
+        "records": 2,
+        "complete_weight": 3,
+        "complete_two_source_tasks": 0,
+        "model_presented_pair": false
+      }
+    }
+  },
+  "original_evolutionary_confirmatory_protocol_complete": false
+}
