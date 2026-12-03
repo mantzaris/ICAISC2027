@@ -1,0 +1,34 @@
+{
+  "schema": "gprme.mobility_replication_freeze.v1",
+  "status": "main_frozen_before_any_main_model_call",
+  "main_bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/evaluation0/bundle.json",
+    "sha256": "76e50686e4d03895d090ae6770eb978edab5a57f525e80d8f30d97ee09020acf"
+  },
+  "main_freeze": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/evaluation0/freeze.json",
+    "sha256": "7af190a903a620f494b9f8b1a894a549bfeb200b42d9d0d45538a07242d28b11"
+  },
+  "pilot_results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/pilot0/measurements/analysis/results.json",
+    "sha256": "9d69fcb1dc9bf47c2173e32612115bf220e8dbf33de30e2fdbf0da1b0a563735"
+  },
+  "pilot_runner_amendment": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mobility_pilot_runner_amendment_v1.json",
+    "sha256": "eb9012faf6d50ea3cfe63f522a63aa0800a033115ba95056fc1980f2d33280ee"
+  },
+  "pilot_gate": {
+    "passed": true,
+    "exposure": 1.0,
+    "admission": 1.0,
+    "useful_generous_service": true,
+    "scope": "Feasibility only; primary superiority is not a launch gate."
+  },
+  "primary_worlds": 32,
+  "main_model_calls": 224,
+  "total_main_episodes": 352,
+  "main_calls_before_freeze": 0,
+  "main_outcomes_inspected": false,
+  "paper_changes": false,
+  "new_training": 0
+}

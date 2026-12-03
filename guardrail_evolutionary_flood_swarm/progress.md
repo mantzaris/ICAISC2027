@@ -1,3 +1,21 @@
+# Active: mobility-correct evaluation frozen and launching
+
+The2-world pilot completed18episodes/10modelcalls and independently passed all
+feasibility gates (100% admission/exposure; useful generous service). Its original
+runner incorrectly counted a prospective CPU row as a model request after call10;
+an outcome-blind, separately bound amendment resumed only4unstarted CPU rows.
+All14sealed rows and all10calls were preserved, with no model retry. The
+amendment and original frozen bundle remain immutable.
+
+The fresh evaluation is now frozen:32worlds/352episodes/224calls, two primary
+generations per world. No main outcomes inspected and no tuning after pilot.
+Bundle:work/mobility_replication_v1/evaluation0. Receipt:
+data/manifests/mobility_replication_freeze_v1.json. Runner command:
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/run_mobility_replication_v1.py --bundle work/mobility_replication_v1/evaluation0 --execute
+Owned API2599824 is ready on the RTX5000Ada. Runner output goes to
+work/mobility_replication_v1/evaluation0/runner.log. Await full closure/audit before
+reading performance. No training, paper-text changes or figure changes.
+
 # Active: fresh lightweight mobility-interface replication
 
 User authorized correcting mobility information and evaluating fresh worlds,
