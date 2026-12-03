@@ -1,3 +1,11 @@
+# Reproducibility and cost-scope details checked before held-out readout
+
+The PDF now quotes the exact 101-word common manual instruction. Inspection of the frozen serving code and a closed pilot1 request verified that the registered generation base seed is `1800000000 + 10*world_seed + 2048*repeat`, while the sole API request (`r-1`) uses base + 1. The manuscript now states that offset explicitly; no runtime or seed changed. The final verifier checks every actual request's seed and decoding parameters.
+
+The final reporter will retain its own source snapshot, separately report episode costs and the observed first-pilot-to-shutdown board window, and include sampled peak VRAM. Its costs explicitly exclude the historical experiments summarized in the introduction. Primary bibliographic metadata was rechecked and recorded in `data/manifests/evidence_resilience_bibliography_v1.json`. Full-data verification remains pending closure of the existing 2,328-row runner. No held-out outcome has been inspected and no extra model call was added.
+
+---
+
 # Storyboard layout and complete numerical verification prepared
 
 The actual first pilot1 episode was used only to check figure layout (`work/evidence_resilience_v1/development_story_preview3`); it is explicitly not the publication case. The held-out storyboard still uses first primary seed 9131000, host failure, repetition 0, regardless of outcome. The final plot maps request timestamps through the saved wall-clock origin and distinguishes physical sensors, relays, gateway and verified task deliveries. Labels were visually checked and corrected using the development preview.

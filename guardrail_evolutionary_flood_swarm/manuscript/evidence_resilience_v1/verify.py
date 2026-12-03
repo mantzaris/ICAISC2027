@@ -33,6 +33,7 @@ def compare(a,b,expected,seed):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--report',required=True);p.add_argument('--local',action='store_true');p.add_argument('--review');a=p.parse_args();report_path=Path(a.report);report=read(report_path);assert report['status']=='complete_audited_results_reported'
+ checked(report['reporter']);checked(report['bundle'])
  for name,expected in report['publication_files_sha256'].items():assert sha(report_path.parent/name)==expected
  result_path=checked(report['input']);result=read(result_path);rows=result['records'];assert result['status']=='all_declared_rows_independently_audited' and len(rows)==2328
  assert Counter(r['controller'] for r in rows)=={'generative':1692,'conventional':636}
@@ -63,6 +64,7 @@ def main():
   compare(means(rows,'evidence_sets',regime=regime),means(rows,'evidence_sets',faults=False,healthy=True),sec[regime+'_minus_healthy'],seed+60+i)
  story=read(report_path.parent/'storyboard.json');assert story['world_seed']==scope['primary_seeds'][0] and story['generation_repeat']==0
  assert story['selection_rule']==scope['figure_selection']['storyboard']
+ assert set(story['selected_rows'])=={'evidence_sets','exact_fractional'}
  for arm,item in story['selected_rows'].items():
   matching=[r for r in rows if r['world_seed']==story['world_seed'] and r['generation_repeat']==0 and r['condition']==arm and r['phase']=='primary' and r['regime']=='host_failure' and r['controller']=='generative']
   assert len(matching)==1 and matching[0]['world_id']==story['world_id']
@@ -70,6 +72,13 @@ def main():
  times=[v['time'] for v in story['selected_rows']['evidence_sets']['completed_tasks'].values()]
  assert story['first_joint_completion_time']==(min(times) if times else None)
  h=result['hypothesis_decisions'];assert h['H1_supported']==(h['exercise_gate_passed'] and all(result['primary_contrasts'][arm]['one_sided_97_5_lower']>.05 for arm in ['exact_fractional','greedy_coverage']))
+ exercised=[r for r in rows if r['phase']=='primary' and r['controller']=='generative' and r['condition']=='evidence_sets' and r['regime']!='healthy']
+ exposed=sum(all(r['counts'].get(k,0)>0 for k in ['joint_advantage_opportunities','record_pressure','two_source_complete_candidates']) for r in exercised)
+ assert len(exercised)==144 and h['primary_joint_views']==144 and h['primary_exposed_views']==exposed and h['exercise_gate_passed']==(exposed/144>=.8)
+ same={ (r['world_seed'],r['generation_repeat'],r['condition']):r['final_selected_ids'] for r in rows if r['phase']=='nonbinding' and r['controller']=='generative'}
+ assert h['nonbinding_structural_choices_identical']==all(same[w,g,'evidence_sets']==same[w,g,'exact_fractional'] for w,g,a in same if a=='evidence_sets')
+ sharing=[r for r in rows if r['phase']=='no_sharing'];assert len(sharing)==24
+ assert h['sharing_control_passed']==all(r['counts'].get('two_source_complete_candidates',0)==0 and r['completed_two_source_tasks']==0 for r in sharing)
  assert h['H2_supported']==(result['retention']['one_sided_95_lower']>-.05)
  lo,hi=result['nonbinding']['ci95_percentile'];assert h['H3_supported']==(h['nonbinding_structural_choices_identical'] and lo>-.05 and hi<.05)
  census=read(checked(report['resource_census']));assert census['episode_count']==2436
@@ -92,6 +101,10 @@ def main():
   for r in rows:
    assert sha(r['result_path'])==r['result_sha256']
    d=Path(r['directory']);events=gz(d/'events.jsonl.gz');network=gz(d/'network_events.jsonl.gz');w=cfg['world_registry']['worlds'][r['world_id']]
+   for call in gz(d/'raw_records.jsonl.gz'):
+    if call.get('server_request'):
+     request=call['request'];assert call['request_id']=='r-1' and request['seed']==1800000001+r['world_seed']*10+r['generation_repeat']*2048
+     assert request['temperature']==.7 and request['top_p']==.8 and request['top_k']==20 and request['max_tokens']==192 and request['chat_template_kwargs']['enable_thinking'] is False
    wires={e['message']:e for e in events if e['kind']=='resilience_wire' and e['message'] is not None}
    known=defaultdict(dict)
    for delivery in sorted([e for e in network if e['kind']=='message_delivered'],key=lambda e:e['time']):

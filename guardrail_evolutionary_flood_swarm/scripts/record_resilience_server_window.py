@@ -107,6 +107,8 @@ def main():
         'energy_method': 'nvml_counter_delta' if energy is not None else 'unavailable',
         'closed_episode_collector_seconds': sum(b - a for a, b in intervals),
         'episode_windows_disjoint': True, 'raw_sample_count': len(samples),
+        'sampled_peak_vram_bytes': max((v['memory_used_bytes'] for v in samples if v.get('memory_used_bytes') is not None), default=None),
+        'peak_vram_scope': 'Maximum observed board VRAM in closed episode samples; startup and shorter unsampled peaks may be missed.',
         'telemetry_sources': sources,
     }
     out.write_text(json.dumps(receipt, indent=2) + '\n')

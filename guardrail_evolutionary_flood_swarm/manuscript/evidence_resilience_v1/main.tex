@@ -35,7 +35,7 @@ LLM2Swarm explores generated controllers and direct language-mediated swarm inte
 
 Context sufficiency distinguishes unavailable information from failure to use it~\cite{sufficient}; MORSE already optimizes complementary evidence packages under a context budget~\cite{morse}. Our contribution is an audited connection between physical sensor provenance, private receipt, complete-set selection, guarded generated actions and delivered service. Exact fractional selection controls the optimizer; conventional forwarding separates selection value from language-generation value.
 
-An earlier frozen 72-episode study obtained completion 0.238/0.423/0.369/0.383 for current memory/no retrieval/greedy/complete sets, but exposed zero complete two-source private contexts or binding record limits. Its 0.014 complete-set/greedy gap could not demonstrate the mechanism. Reduced evolutionary searches (two cohorts, six proposals per method, eight core worlds) retained one QD cell per cohort; GPR-ME completion 0.205 trailed the conventional controller's 0.750. These preserved negative development results motivate this study, not independent confirmation. The original large evolutionary protocol remains uncompleted.
+An earlier frozen 72-episode study obtained completion 0.238/0.423/0.369/0.383 for current memory/no retrieval/greedy/complete sets, but exposed zero complete two-source private contexts or binding record limits. Its 0.014 complete-set/greedy gap could not demonstrate the mechanism. Reduced evolutionary searches (two cohorts, six proposals per method, eight core worlds) retained one quality-diversity cell per cohort; the recoverability-guided controller's completion 0.205 trailed the conventional controller's 0.750. These preserved negative development results motivate this study, not independent confirmation. The original large evolutionary protocol remains uncompleted.
 
 \begin{figure}[!t]
 \centering\resultfigure{figure1_storyboard}{7.5cm}
@@ -143,11 +143,15 @@ The conventional counterpart forwards selected private observation IDs to a reac
 
 Qwen3-8B~\cite{qwen} is pinned to revision \texttt{b968826d9c46}, in BF16 on one local RTX 5000 Ada 32\,GB. vLLM provides two server slots; episodes are dispatched sequentially. Context is 4,096 tokens, with 3,904 prompt and 192 output tokens, temperature 0.7, top-$p$ 0.8, top-$k$ 20 and thinking disabled. Structured decoding constrains syntax; the executor still checks semantics. No model training, fine-tuning, evolutionary search or remote inference occurs.
 
-A common manual prompt requests one upload decision using useful fresh viewed records, distinct-sensor support, the public budget and immutable IDs; it permits sensing or waiting without useful records. After the failed first development pilot, one disclosed revision emphasizes immediate upload of all useful records, one step and no optional reflection. No held-out result selects the prompt. Exact contexts, projections, raw responses and availability times are retained.
+The common manual instruction, frozen after the failed first development pilot, is reproduced verbatim:
+\begin{quote}\small
+You are a relay with one upload decision. Source robots already sampled. Immediately upload useful fresh observations in your current view to the reachable gateway. Include ALL useful viewed observation IDs together in one transmit step within the public record budget. Different physical sensor IDs are complementary, even at the same site with similar values; do not discard a second sensor as redundant. Use actual immutable IDs. When useful records are present, upload them now without travel or new sampling. When none are present, wait or choose feasible sensing. Return a minimal plan with one step and OMIT the optional reflection.
+\end{quote}
+This revision emphasizes immediate joint upload and omits optional reflection; it is applied identically to all arms without output repair. No held-out result selects it. Exact contexts, projections, raw responses and availability times are retained.
 
 The initial six development worlds use seeds 9130000--9130005; an inspected common-prompt revision uses fresh development seeds 9130010--9130015. Primary seeds are 9131000--9131023 and broad seeds 9131100--9131111, disjoint from previous banks. A 54-call pilot uses three optimizing arms and three regimes once per development world. It must expose the joint mechanism in at least 80\% of complete-set views, admit plans in at least 90\% of all episodes and actually deliver the selected complete weight in at least 80\% of complete-set episodes. Pilot failure requires inspected development and a new declared pilot; there is no automatic retry. \PilotResults
 
-Before each stage, source, policy, worlds, order, installation and independent analysis are hashed and frozen. Shuffled blocks balance cyclic arm positions; evaluation order uses seed 2026120302. Model seed $1{,}800{,}000{,}000+10s+2048r$ is shared across arms/regimes within world $s$, repetition $r$. Readout requires full-stage closure. Policy failures remain; unresolved infrastructure/usage failures halt. No extra held-out seeds, repetitions or automatic retries are allowed.
+Before each stage, source, policy, worlds, order, installation and independent analysis are hashed and frozen. Shuffled blocks balance cyclic arm positions; evaluation order uses seed 2026120302. The generation base seed is $1{,}800{,}000{,}000+10s+2048r$ for world $s$, repetition $r$. The serving wrapper adds the request counter; the sole request uses base$+1$, shared across arms/regimes. Readout requires full-stage closure. Policy failures remain; unresolved infrastructure/usage failures halt. No extra held-out seeds, repetitions or automatic retries are allowed.
 
 \subsection{Hypotheses and uncertainty}
 For arm $a$, world $i$ and post-disruption score, average host failure and partition across all three generation repetitions:
@@ -186,7 +190,7 @@ All arm means, five factorial contrasts, broad-family and conventional compariso
 \end{figure}
 
 \subsection{Physical provenance, causal timing and resources}
-An independent auditor reconstructs physical acquisitions, serialized messages, deliveries and sender/receiver knowledge at the relevant times. It checks task and observation provenance, reconstructs the pool and independently solves both exact objectives and greedy selection. Gateway completion is recomputed from delivered records with source, truth, age and task checks; claimed completion events are insufficient.
+A separate audit program reconstructs physical acquisitions, serialized messages, deliveries and sender/receiver knowledge at the relevant times. It checks task and observation provenance, reconstructs the pool and independently solves both exact objectives and greedy selection. Gateway completion is recomputed from delivered records with source, truth, age and task checks; claimed completion events are insufficient.
 
 Dispatch, response-seal and collection journals enforce causal availability. Transport/lifecycle logs reconcile calls and tokens; GPU UUID, monotonic intervals and board counters bind costs to the permitted device. Tamper tests reject forged records, tasks and selections. The pre-pilot CPU regression passed 589 tests; further analysis and nonvacuous timing checks passed before final reporting. Test success and zero structural violations do not establish general deployment safety.
 
@@ -209,11 +213,11 @@ Task/scoring rules, objectives and ties, geometry, prefix schedule, seeds, model
 \ConclusionResults
 
 \begin{thebibliography}{9}
-\bibitem{llm2swarm} Strobel, V., Dorigo, M., Fritz, M.: LLM2Swarm: Robot Swarms that Responsively Reason, Plan, and Collaborate through LLMs. arXiv:2410.11387 (2024).
+\bibitem{llm2swarm} Strobel, V., Dorigo, M., Fritz, M.: LLM2Swarm: Robot Swarms that Responsively Reason, Plan, and Collaborate through LLMs. NeurIPS Workshop on Open-World Agents (2024). \href{https://arxiv.org/abs/2410.11387}{arXiv:2410.11387}
 \bibitem{guo} Guo, M., Zavlanos, M.M.: Multi-Robot Data Gathering Under Buffer Constraints and Intermittent Communication. IEEE Trans. Robot. 34(4), 1082--1097 (2018). \url{https://doi.org/10.1109/TRO.2018.2830370}
-\bibitem{luo} Luo, W., Khatib, S.S., Nagavalli, S., Chakraborty, N., Sycara, K.: Distributed Knowledge Leader Selection for Multi-Robot Environmental Sampling Under Bandwidth Constraints. IEEE/RSJ IROS (2016).
-\bibitem{resilient} Schlotfeldt, B., Tzoumas, V., Thakur, D., Pappas, G.J.: Resilient Active Information Gathering with Mobile Robots. arXiv:1803.09730 (2018).
-\bibitem{sufficient} Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A., Rashtchian, C.: Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. arXiv:2411.06037 (2025).
+\bibitem{luo} Luo, W., Khatib, S.S., Nagavalli, S., Chakraborty, N., Sycara, K.: Distributed Knowledge Leader Selection for Multi-Robot Environmental Sampling Under Bandwidth Constraints. IEEE/RSJ IROS, pp. 5751--5757 (2016).
+\bibitem{resilient} Schlotfeldt, B., Tzoumas, V., Thakur, D., Pappas, G.J.: Resilient Active Information Gathering with Mobile Robots. \href{https://arxiv.org/abs/1803.09730}{arXiv:1803.09730} (2018).
+\bibitem{sufficient} Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A., Rashtchian, C.: Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. \href{https://arxiv.org/abs/2411.06037v3}{arXiv:2411.06037v3} (2025).
 \bibitem{morse} Ye, Q., Wang, Y., Chen, C.: Multi-objective evidence construction in retrieval-enhanced question answering: from ranking to subset optimization. Complex Intell. Syst. (2026). \url{https://doi.org/10.1007/s40747-026-02520-z}
 \bibitem{qwen} Qwen Team: Qwen3-8B model card and pinned model snapshot (2025). \url{https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218}
 \bibitem{submodular} Nemhauser, G.L., Wolsey, L.A., Fisher, M.L.: An analysis of approximations for maximizing submodular set functions---I. Math. Program. 14, 265--294 (1978). \url{https://doi.org/10.1007/BF01588971}

@@ -1,0 +1,31 @@
+{
+  "schema": "gprme.resilience_primary_bibliography_check.v1",
+  "checked_date": "2026-12-03",
+  "checks": [
+    {
+      "citation": "Luo et al. 2016",
+      "source": "https://publications.ri.cmu.edu/distributed-knowledge-leader-selection-for-multi-robot-environmental-sampling-under-bandwidth-constraints",
+      "verified": "Author institute bibliographic record gives IROS 2016, pages 5751\u20135757."
+    },
+    {
+      "citation": "Strobel et al. 2024",
+      "source": "https://arxiv.org/abs/2410.11387",
+      "verified": "Author-submitted metadata reports acceptance at NeurIPS 2024 Workshop on Open-World Agents."
+    },
+    {
+      "citation": "Joren et al. 2025",
+      "source": "https://arxiv.org/abs/2411.06037v3",
+      "verified": "Version 3 dated April 23, 2025; initial submission November 9, 2024."
+    },
+    {
+      "citation": "Schlotfeldt et al. 2018",
+      "source": "https://arxiv.org/abs/1803.09730",
+      "verified": "Author names, title and September 2, 2018 version 3."
+    },
+    {
+      "citation": "Ye et al. 2026",
+      "source": "https://link.springer.com/article/10.1007/s40747-026-02520-z",
+      "verified": "Publisher gives accepted citable early article, published September 21, 2026; no volume/page metadata yet. Existing training-free complementary subset optimization limits any first-method claim."
+    }
+  ]
+}
