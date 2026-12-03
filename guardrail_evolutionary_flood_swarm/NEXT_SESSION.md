@@ -1,3 +1,65 @@
+# Completed: fresh mobility-interface replication; no active experiment
+
+The requested lightweight evaluation is complete: 32 fresh worlds, 352 main
+plus 18 pilot episodes, 234 actual local model calls, and zero training.
+H1 is supported: full service 49.27% versus certificate 72.88%, gain 23.61
+percentage points, 95% world-bootstrap interval [11.82, 36.04], one-sided
+lower bound 13.60 > the unchanged five-point margin. Two primary generations
+were averaged within each world; all 32 worlds and all outcomes are retained.
+H2 was reached but NOT supported: token saving 47.75% (lower bound 46.13%)
+passes its 20% threshold, but the generous service lower bound -7.43 points
+fails the required -5-point margin. Mean response 3.504 -> 1.865 seconds.
+Conventional service is 71.24% full / 79.03% certificate; no general generative
+superiority is claimed. Same-forwarder bytes fall 20.96%.
+
+The previous immobility diagnosis was incorrect: Body.speed was initial
+velocity, and all 12 old failed move plans actually moved. They ended close to
+other live bodies without completing approach/sample/upload. The new common
+interface truthfully exposes motion, clearance, arrival and sensing limits.
+Physics, action semantics, selector, decoder and model settings are unchanged.
+All fresh model plans chose immediate transmission; primary move plans and
+no-upload episodes are 0/64 in each arm. This demonstrates H1 under corrected
+capability information, not a navigation improvement or an isolated causal
+old/new prompt effect. Exact complete-task support is identical in 64/64 pairs;
+18 paired direct uploads show late full evidence versus timely certificates.
+
+All stages closed before result readout. The pilot's request guard incorrectly
+charged CPU rows after its tenth model call; a documented outcome-blind
+amendment completed only four unstarted CPU rows, preserving all sealed rows
+and requiring no extra model calls. Main rules were fixed before its freeze.
+55 targeted/regression tests and 16 production CPU checks passed. Independent
+arithmetic recomputed five contrasts and all formal decisions. All 224 main
+responses were admitted, with zero truncations. Server counters exactly match
+234 calls and 510,765 / 13,247 input/output tokens.
+
+Episode GPU collector time is 0.2650 hours / 0.1129 MJ; observed first-pilot
+through-shutdown window is 26.10 minutes / 0.1382 MJ, excluding pre-sample
+startup and host electricity. Pilot/main measurements occupy 55.49 MiB.
+Owned API 2599824 and engine 2600050 are stopped. Historical installation,
+requirements and server-state files were restored; appended launch history
+and immutable fresh installation snapshots remain retained.
+
+No paper text, figures or PDF changed: 37 protected research artifacts and
+three restored global files match their original hashes. The revised PDF
+still has SHA256 9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973.
+It therefore still contains the now-corrected historical immobility diagnosis;
+any later paper update must explicitly correct it and keep the two studies
+separate. Do not reinterpret the historical failed H1 or gated H2.
+
+Results and correction: data/manifests/mobility_replication_results_v1.json,
+mobility_diagnosis_correction_v1.json and mobility_navigation_diagnostic_v1.json.
+Closed evidence: work/mobility_replication_v1; final standalone note:
+work/mobility_replication_v1/report1/evaluation-note.txt, copied to the chat
+outputs as ICAISC2027-mobility-replication-results.txt. No manuscript revision,
+push or submission. Do not restart or extend these closed trials.
+
+Read-only independent verification:
+```sh
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -c "import runpy; from pathlib import Path; m=runpy.run_path('analysis/verify_mobility_replication_v1.py'); print(m['verify'](Path('work/mobility_replication_v1/evaluation0').resolve()))"
+```
+
+Earlier checkpoints below are historical and superseded by this completion.
+
 # Active: mobility-correct evaluation frozen and launching
 
 The2-world pilot completed18episodes/10modelcalls and independently passed all

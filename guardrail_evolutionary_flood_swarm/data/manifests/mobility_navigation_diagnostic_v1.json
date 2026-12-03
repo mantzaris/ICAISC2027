@@ -1,0 +1,375 @@
+{
+  "schema": "gprme.mobility_navigation_diagnostic.v1",
+  "scope": "Retained historical traces, not fresh held-out evaluation or a new intervention. No paper changes.",
+  "prior_correction_sha256": "fa83ff74325da70c2334411c7447d277169ba6660a41bd8498c145797d379f74",
+  "findings": {
+    "cases": 12,
+    "all_moved": true,
+    "all_remaining_outside_move_completion_radius": true,
+    "all_positive_remaining_energy": true,
+    "all_failed_to_complete_following_sample": true,
+    "interpretation": "Trajectories show travel followed by uncompleted moves near other bodies, consistent with the existing collision-clearance and arrival rules. Initial speed is not a mobility ceiling. The fresh common interface exposes these rules; no physical trajectories or generated plans are repaired."
+  },
+  "cases": [
+    {
+      "seed": 9141005,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.566820867768171,
+      "final_position": [
+        20.465880443736676,
+        23.31977937619924
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/2f0630d75efb6235e303b0417037a894b69687ed2525c128508050500c1272bf/7000928aff5f4ce8b9098075784cf8c6/trajectory.jsonl.gz",
+        "sha256": "7148f2199606f637b813d9be4e01f603a78a7c18db610d935bfebdd4b63d1c07"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/2f0630d75efb6235e303b0417037a894b69687ed2525c128508050500c1272bf/7000928aff5f4ce8b9098075784cf8c6/raw_records.jsonl.gz",
+        "sha256": "6ce01a955133a8a78885bf5278d1a66aa96455888cf200746e8a16da1dc82409"
+      },
+      "upload_bytes": 0,
+      "target": [
+        20.91,
+        23.58
+      ],
+      "distance_to_target_at_horizon_m": 0.51473969470674,
+      "nearest_live_body": "h4",
+      "nearest_live_body_distance_m": 0.5199997937313505,
+      "alive": true,
+      "energy_remaining": 96.49318582644763,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141009,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 0.481694414149011,
+      "final_position": [
+        15.280882359196578,
+        19.972041723302524
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/a1d754ebba3a5f4e1c5d4f8a1c8003125a54fe0d744378228d3bb7d539ea15cb/e203cd49ecb145138431a76039dcef30/trajectory.jsonl.gz",
+        "sha256": "da4e35de7370af91929bfb8f7a509482a8ac5b6972a5f903f32a139406e3448e"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/a1d754ebba3a5f4e1c5d4f8a1c8003125a54fe0d744378228d3bb7d539ea15cb/e203cd49ecb145138431a76039dcef30/raw_records.jsonl.gz",
+        "sha256": "a930a9a31aa8f818b11834d82e51ba3492cc28265acd7ac03c7c6ec4d26b0446"
+      },
+      "upload_bytes": 0,
+      "target": [
+        24.26,
+        19.45
+      ],
+      "distance_to_target_at_horizon_m": 8.994280469734969,
+      "nearest_live_body": "h6",
+      "nearest_live_body_distance_m": 0.5198699743485901,
+      "alive": true,
+      "energy_remaining": 97.70665111717202,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141023,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.537319496524785,
+      "final_position": [
+        20.2351518054194,
+        16.36741537583922
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/96867de1da4390c7bee6952c3f2afa204dc9f47b16da32df4bd5e5d263463903/f7a03f96c4b949eab6f5aa5b1f523cae/trajectory.jsonl.gz",
+        "sha256": "ce9b051d26a9c2d31cd60a45235b3c85432834be83eb32e38122434777889cbd"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/96867de1da4390c7bee6952c3f2afa204dc9f47b16da32df4bd5e5d263463903/f7a03f96c4b949eab6f5aa5b1f523cae/raw_records.jsonl.gz",
+        "sha256": "8acb5122cb5a275dff8247444556c42d860ae18a8824ef4d6e5ad96df7e05747"
+      },
+      "upload_bytes": 0,
+      "target": [
+        20.74,
+        16.03
+      ],
+      "distance_to_target_at_horizon_m": 0.6072238758678807,
+      "nearest_live_body": "h1",
+      "nearest_live_body_distance_m": 0.5148784139045083,
+      "alive": true,
+      "energy_remaining": 96.49454610069631,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141001,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.480689016529148,
+      "final_position": [
+        20.179558005131444,
+        16.386181272063062
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/a96072c9bd17525b5d844aa8fc963a57184e31c64b30b409cb93fe0ea9ce1839/8a1305d49be943b9827fb1782f1456b8/trajectory.jsonl.gz",
+        "sha256": "44a2e88ca6d9185d3839560d4d90c8e387929aa253f8b39fc6329a9926654dc2"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/a96072c9bd17525b5d844aa8fc963a57184e31c64b30b409cb93fe0ea9ce1839/8a1305d49be943b9827fb1782f1456b8/raw_records.jsonl.gz",
+        "sha256": "d2bf5ee58df77eb4ff8732d1836ecb56613c7bf3afff1a8ee94e08c5725313d2"
+      },
+      "upload_bytes": 0,
+      "target": [
+        20.68,
+        16.05
+      ],
+      "distance_to_target_at_horizon_m": 0.6028764698625731,
+      "nearest_live_body": "h1",
+      "nearest_live_body_distance_m": 0.5148232888265684,
+      "alive": true,
+      "energy_remaining": 96.51057219669546,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141011,
+      "repeat": 1,
+      "variant": "complete_compact",
+      "host": "h7",
+      "maximum_displacement_m": 0.4811333191701994,
+      "final_position": [
+        15.280589891284219,
+        19.977138958659843
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/d5a52542c039faf381a0b9a57f4a7262b3adfb83e42081c735f51fe58b1af462/b043e7247b44485184890820e21e3f7a/trajectory.jsonl.gz",
+        "sha256": "c704f85e17d080e9c6b813ff27e1b8eba9f87de8b511c3a0703f20302282d7b5"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/d5a52542c039faf381a0b9a57f4a7262b3adfb83e42081c735f51fe58b1af462/b043e7247b44485184890820e21e3f7a/raw_records.jsonl.gz",
+        "sha256": "e740f2d55ac2e64002b41fa6163156c9d6fe4d22598e6774edbc3386783b0572"
+      },
+      "upload_bytes": 0,
+      "target": [
+        24.26,
+        19.55
+      ],
+      "distance_to_target_at_horizon_m": 8.989563592884373,
+      "nearest_live_body": "h6",
+      "nearest_live_body_distance_m": 0.5199129621843417,
+      "alive": true,
+      "energy_remaining": 97.69657333616777,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141015,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 0.4810482554123907,
+      "final_position": [
+        15.28054557644172,
+        19.978014254672605
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/c07f9ee72e4e73b97dc8cea60837c66654ec38470f2b40a838433fd4b92f5326/2e092845a90e43a6b449682400d75ec5/trajectory.jsonl.gz",
+        "sha256": "a6e7da8c4a33c4f0fbde74785ef4f387e8db2fc7f25f91fe3e8787855ef6a5bc"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/c07f9ee72e4e73b97dc8cea60837c66654ec38470f2b40a838433fd4b92f5326/2e092845a90e43a6b449682400d75ec5/raw_records.jsonl.gz",
+        "sha256": "ea50b2bea2b9d1acf0af42b3d6fd6e5faba11527791b7990d7d0e69baa834af0"
+      },
+      "upload_bytes": 0,
+      "target": [
+        23.98,
+        19.58
+      ],
+      "distance_to_target_at_horizon_m": 8.708554565166962,
+      "nearest_live_body": "h6",
+      "nearest_live_body_distance_m": 0.5199194852588884,
+      "alive": true,
+      "energy_remaining": 97.70641034891932,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141005,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.985595501104074,
+      "final_position": [
+        20.6391059386639,
+        16.16550050957032
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/b6de4889418bd4460023cf35561eef980ddb2b4ad695415496270749b39e4d96/bf7eefb1472e4831b1f9cfe08ce9de3a/trajectory.jsonl.gz",
+        "sha256": "2fcd1a1649e39a23706d9046bcaaccc4d946f8ef16951e245ae6e752b887866d"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/b6de4889418bd4460023cf35561eef980ddb2b4ad695415496270749b39e4d96/bf7eefb1472e4831b1f9cfe08ce9de3a/raw_records.jsonl.gz",
+        "sha256": "b8f93b8ff57e8d293b2079d852f7626ad6d978fe9c3a4756c3f0c7d2b6e10a38"
+      },
+      "upload_bytes": 0,
+      "target": [
+        21.15,
+        15.83
+      ],
+      "distance_to_target_at_horizon_m": 0.611206457615133,
+      "nearest_live_body": "h1",
+      "nearest_live_body_distance_m": 0.5151346614729548,
+      "alive": true,
+      "energy_remaining": 96.40943089978039,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141025,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.8970931177409325,
+      "final_position": [
+        20.680602697968574,
+        16.396056967232408
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/b1b2382317093f977020b52f92e3f6a540292060b77c835deec163a61ccaf953/593e5d80f271434c95e0feac1417ee37/trajectory.jsonl.gz",
+        "sha256": "e50101346379407f2903f18529a8f7976269dfb600e791c80adab9dbf266a82c"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/b1b2382317093f977020b52f92e3f6a540292060b77c835deec163a61ccaf953/593e5d80f271434c95e0feac1417ee37/raw_records.jsonl.gz",
+        "sha256": "dc3888e3f6c9e34e8e83fe29b26da4183c3a3053cc8b6f9bb5b60b61172575cf"
+      },
+      "upload_bytes": 0,
+      "target": [
+        21.18,
+        16.09
+      ],
+      "distance_to_target_at_horizon_m": 0.585720524198842,
+      "nearest_live_body": "h1",
+      "nearest_live_body_distance_m": 0.5146934041537762,
+      "alive": true,
+      "energy_remaining": 96.42670137645302,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141015,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 0.4810482554123907,
+      "final_position": [
+        15.28054557644172,
+        19.978014254672605
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/588bbd12572ebc0ebc8777ffd80afd65186950557ef3d330134c7b1f61ea9291/824e31b68c054056a35aac19bb270d46/trajectory.jsonl.gz",
+        "sha256": "ae842ff637f1b1640479b6f57334bcc6c73b101b73bdb0116127f54d13005433"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/588bbd12572ebc0ebc8777ffd80afd65186950557ef3d330134c7b1f61ea9291/824e31b68c054056a35aac19bb270d46/raw_records.jsonl.gz",
+        "sha256": "aaa27ef3e8b078ca3b9549077f8294234de09f2ee9c40a86cb589a251f8bea93"
+      },
+      "upload_bytes": 0,
+      "target": [
+        23.98,
+        19.58
+      ],
+      "distance_to_target_at_horizon_m": 8.708554565166962,
+      "nearest_live_body": "h6",
+      "nearest_live_body_distance_m": 0.5199194852588884,
+      "alive": true,
+      "energy_remaining": 97.70641034891932,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141027,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.585068277167692,
+      "final_position": [
+        20.334091805663466,
+        23.568886675344114
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/d8e1991277339d01a0cf83f1f7587f27eb43aee541e2e439967b70c6980df774/f8f8d0d4eb354800a8dbbc1a69cd9b3e/trajectory.jsonl.gz",
+        "sha256": "070a03789f8deeaf4fde6d560e98a3566fb51f49952c057987872a63958a361b"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/d8e1991277339d01a0cf83f1f7587f27eb43aee541e2e439967b70c6980df774/f8f8d0d4eb354800a8dbbc1a69cd9b3e/raw_records.jsonl.gz",
+        "sha256": "f414a2b270c5649aeb228c60681f5bb47a15355b96be59ce81957af5278cc229"
+      },
+      "upload_bytes": 0,
+      "target": [
+        20.77,
+        23.85
+      ],
+      "distance_to_target_at_horizon_m": 0.5186912908357184,
+      "nearest_live_body": "h4",
+      "nearest_live_body_distance_m": 0.519999189643338,
+      "alive": true,
+      "energy_remaining": 96.48954634456769,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141023,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.962338127384902,
+      "final_position": [
+        20.496763930377142,
+        24.002628251735537
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/305ca022768eccecb9f4d5eb210dbd0c4b2a01c3b2c534bb80198031af93308c/1b8123be42e94c5586325dafaf34540f/trajectory.jsonl.gz",
+        "sha256": "1a9a3fb1ba8da7f7418cd8fefd1eb534732d690750f9596608ebe03a891051f4"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/305ca022768eccecb9f4d5eb210dbd0c4b2a01c3b2c534bb80198031af93308c/1b8123be42e94c5586325dafaf34540f/raw_records.jsonl.gz",
+        "sha256": "1ab00413be6451ce95e17a02082fa1c641649d4ec486bc8e0bbfef9ebb17f1d1"
+      },
+      "upload_bytes": 0,
+      "target": [
+        20.92,
+        24.3
+      ],
+      "distance_to_target_at_horizon_m": 0.5172607923433494,
+      "nearest_live_body": "h5",
+      "nearest_live_body_distance_m": 0.5199998510967713,
+      "alive": true,
+      "energy_remaining": 96.40964237452424,
+      "completed_model_operations": []
+    },
+    {
+      "seed": 9141025,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "host": "h7",
+      "maximum_displacement_m": 6.8970931177409325,
+      "final_position": [
+        20.680602697968574,
+        16.396056967232408
+      ],
+      "trajectory": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/80de09dbcebbc2f4346fcaef9fdd03ef0b9ebfcd6d013eafde94717782ee0f6e/d343c722de7141fbb4a5cf2ff5e3cfb5/trajectory.jsonl.gz",
+        "sha256": "e8ad3132d55f44774b5ee56640c9a1c1ba7ead2006fcbae36ed4624320a61146"
+      },
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/80de09dbcebbc2f4346fcaef9fdd03ef0b9ebfcd6d013eafde94717782ee0f6e/d343c722de7141fbb4a5cf2ff5e3cfb5/raw_records.jsonl.gz",
+        "sha256": "cf1e6dfd492d60a6bfa3426ac29dbbdc1d17658a06b385153893a7b7472d3e81"
+      },
+      "upload_bytes": 0,
+      "target": [
+        21.18,
+        16.09
+      ],
+      "distance_to_target_at_horizon_m": 0.585720524198842,
+      "nearest_live_body": "h1",
+      "nearest_live_body_distance_m": 0.5146934041537762,
+      "alive": true,
+      "energy_remaining": 96.42670137645302,
+      "completed_model_operations": []
+    }
+  ]
+}

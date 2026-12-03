@@ -1,0 +1,241 @@
+{
+  "schema": "gprme.mobility_replication_closed_results.v1",
+  "status": "fresh_evaluation_complete_independently_audited",
+  "recorded_utc": "2026-12-03T23:09:45.136917+00:00",
+  "scope": "Separate prospective replication; historical results are retained and not pooled.",
+  "design": {
+    "main_worlds": 32,
+    "main_seed_first": 9151000,
+    "main_seed_last": 9151031,
+    "primary_generations_per_world": 2,
+    "main_episodes": 352,
+    "main_model_calls": 224,
+    "main_conventional_episodes": 128,
+    "pilot_episodes": 18,
+    "pilot_model_calls": 10,
+    "training_transitions": 0,
+    "bootstrap_draws": 20000,
+    "hypothesis_margins_and_hierarchy_changed": false,
+    "omitted_prospectively": [
+      "primary_literal",
+      "cap2",
+      "cap6",
+      "priority"
+    ]
+  },
+  "hypothesis_decisions": {
+    "H1_compact_certificate_gain_over_0_05": true,
+    "H2_compact_output_saving_over_0_20_without_service_loss": false,
+    "generous_usefulness_gate": true,
+    "truthful_mobility_interface": true
+  },
+  "primary": {
+    "full_service": 0.4926846590909091,
+    "certificate_service": 0.7288139811577312,
+    "paired_world_gain": {
+      "mean": 0.23612932206682205,
+      "ci95_percentile": [
+        0.11818145396270396,
+        0.3604058463238147
+      ],
+      "one_sided_95_lower": 0.13597027972027975,
+      "positive": 11,
+      "zero": 20,
+      "negative": 1,
+      "independent_unit": "world, with nested regimes/repetitions averaged first",
+      "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+    },
+    "required_one_sided_lower": 0.05,
+    "exposure": 1.0,
+    "generous_usefulness": {
+      "complete_compact": {
+        "generative": 0.6815207362082362,
+        "conventional": 0.7675450417637918,
+        "ratio": 0.8879227916607021
+      },
+      "certificate_compact": {
+        "generative": 0.7055500922688422,
+        "conventional": 0.7902723144910645,
+        "ratio": 0.8927936349677347
+      }
+    },
+    "action_audit": {
+      "complete_compact": {
+        "episodes": 64,
+        "action_sequences": {
+          "transmit": 64
+        },
+        "move_plans": 0,
+        "no_upload": 0,
+        "admitted": 64
+      },
+      "certificate_compact": {
+        "episodes": 64,
+        "action_sequences": {
+          "transmit": 64
+        },
+        "move_plans": 0,
+        "no_upload": 0,
+        "admitted": 64
+      }
+    },
+    "same_complete_support_pairs": 64,
+    "greater_full_fractional_support_pairs": 64,
+    "direct_late_full_timely_certificate_episode_pairs": 18
+  },
+  "encoding": {
+    "paired_output_token_reduction": {
+      "mean": 0.4774844208225205,
+      "ci95_percentile": [
+        0.4576920192948761,
+        0.4933827992342774
+      ],
+      "one_sided_95_lower": 0.4613004757209893,
+      "positive": 32,
+      "zero": 0,
+      "negative": 0,
+      "independent_unit": "world, with nested regimes/repetitions averaged first",
+      "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+    },
+    "required_token_lower": 0.2,
+    "generous_service_difference": {
+      "mean": 0.010156249999999999,
+      "ci95_percentile": [
+        -0.0920709043560606,
+        0.11115056818181818
+      ],
+      "one_sided_95_lower": -0.07428977272727273,
+      "positive": 4,
+      "zero": 25,
+      "negative": 3,
+      "independent_unit": "world, with nested regimes/repetitions averaged first",
+      "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+    },
+    "required_service_difference_lower": -0.05,
+    "paired_latency_saving_seconds": {
+      "mean": 1.6392826601568231,
+      "ci95_percentile": [
+        1.5380336342427428,
+        1.7281279133595033
+      ],
+      "one_sided_95_lower": 1.5541910443863345,
+      "positive": 32,
+      "zero": 0,
+      "negative": 0,
+      "independent_unit": "world, with nested regimes/repetitions averaged first",
+      "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+    },
+    "latency_ratio_of_means_reduction": 0.46782042803234203
+  },
+  "conventional": {
+    "full_service": 0.7124144085081585,
+    "certificate_service": 0.7902723144910645,
+    "payload_reduction": 0.20959306490901275,
+    "no_general_generative_superiority_claim": true
+  },
+  "resources": {
+    "all_episode_costs": {
+      "requests": 234,
+      "gpu_seconds": 953.8673911060032,
+      "gpu_energy_joules": 112942.95600000003,
+      "input_tokens": 510765,
+      "output_tokens": 13247,
+      "cpu_seconds": 537.185250547,
+      "wall_seconds": 1301.3243019711808
+    },
+    "observed_first_pilot_through_shutdown_seconds": 1566.002401464997,
+    "observed_board_energy_joules": 138213.922,
+    "scope": "Record the observed board-energy window after the owned server has stopped.\n\nThis descriptive accounting is separate from frozen episode cost accounting.\nIt begins at the first pilot NVML sample, includes gaps between episodes and\npilots, and ends at this post-shutdown sample. Startup before that first sample,\nhost-system electricity and physical robots are not covered.",
+    "measurement_storage": {
+      "pilot_main_measurement_files": 6167,
+      "pilot_main_measurement_bytes": 58188060,
+      "excludes": "Shared weights/environment, development checks, source snapshots, reports and backups."
+    },
+    "owned_server_processes_stopped": true
+  },
+  "validation": {
+    "unit_and_regression_tests_passed": 55,
+    "development_cpu_episode_checks": 16,
+    "independent_arithmetic": "fresh_replication_arithmetic_and_preserved_publication_verified",
+    "preserved_research_artifacts": 37,
+    "restored_historical_global_files": 3,
+    "all_responses_admitted": true,
+    "main_model_truncations": 0,
+    "counters_reconcile": "all_revision_calls_and_tokens_match_owned_server"
+  },
+  "interpretation": "The fresh study tests evidence selection with truthful mobility information. Because no fresh model plan chose movement, it does not validate navigation to crowded waypoints. Different world banks also prevent attributing the old/new difference solely to the interface correction.",
+  "historical_correction": "Zero Body.speed was initial velocity, not an immobility constraint. All 12 cited old move plans moved 0.481-6.986 m but failed to finish the approach/sample/upload sequence. The common interface now describes actual motion, clearance, arrival and sensing limits; original physics and generated-action semantics remain unchanged.",
+  "paper_changed": false,
+  "source_commits": {
+    "implementation": "dadd14c",
+    "pilot_runner_amendment": "c28dc45",
+    "main_freeze_record": "55f0214",
+    "evaluated_source_commit": "c28dc456a3e5f660e248ab71447917596895e4b8"
+  },
+  "bindings": {
+    "summary": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/report1/summary.json",
+      "sha256": "96ac8a80e94fd36ef35c3d826c99a3d19eed26197be6f7cde2f20e6394a7739f"
+    },
+    "note": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/report1/evaluation-note.txt",
+      "sha256": "083748251a667fd06be9a26a26e3ff949f49f21a758c6dd34664ad6e59599c2e"
+    },
+    "delivered_note": {
+      "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-mobility-replication-results.txt",
+      "sha256": "083748251a667fd06be9a26a26e3ff949f49f21a758c6dd34664ad6e59599c2e"
+    },
+    "results": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/evaluation0/measurements/analysis/results.json",
+      "sha256": "aa5864f331731de8f5c907ae25497935ad6d25f58b0ce4123c01a4f581a5ee20"
+    },
+    "main_bundle": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/evaluation0/bundle.json",
+      "sha256": "76e50686e4d03895d090ae6770eb978edab5a57f525e80d8f30d97ee09020acf"
+    },
+    "main_freeze": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/evaluation0/freeze.json",
+      "sha256": "7af190a903a620f494b9f8b1a894a549bfeb200b42d9d0d45538a07242d28b11"
+    },
+    "pilot_results": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/pilot0/measurements/analysis/results.json",
+      "sha256": "9d69fcb1dc9bf47c2173e32612115bf220e8dbf33de30e2fdbf0da1b0a563735"
+    },
+    "verification": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/verification0.json",
+      "sha256": "2f88f1c09a6e585c7d9d5660027f5c3c2a141d5b104355f6466f9c058b8399cb"
+    },
+    "server_counters": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/server_counters.json",
+      "sha256": "6d3142e5bc7b7abf52bda98356e7af2276aabe16e8ef7428f5cc927d1765970d"
+    },
+    "server_window": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/server_window0.json",
+      "sha256": "9beca2ba60ab47c2d0392e6c2707a6cd4b52dcb0795b9001174eb00fdc97c193"
+    },
+    "diagnosis_correction": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mobility_diagnosis_correction_v1.json",
+      "sha256": "fa83ff74325da70c2334411c7447d277169ba6660a41bd8498c145797d379f74"
+    },
+    "navigation_diagnostic": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mobility_navigation_diagnostic_v1.json",
+      "sha256": "958813e2edea2ed714f6f966a43857bf1e5c997e872e83f560b033313402498f"
+    },
+    "pilot_amendment": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mobility_pilot_runner_amendment_v1.json",
+      "sha256": "eb9012faf6d50ea3cfe63f522a63aa0800a033115ba95056fc1980f2d33280ee"
+    },
+    "reporter": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/report_mobility_replication_v1.py",
+      "sha256": "e05ab027b203e323ef23a8eed4808590a12861cc0d542787202971e59089e87f"
+    },
+    "verifier": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/verify_mobility_replication_v1.py",
+      "sha256": "57590e11828ac2947aaf274c15ed2ea138fc35f6fc43ed6469e19f3988011cd6"
+    },
+    "preserved_inputs": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/preserved_inputs.json",
+      "sha256": "bd085ce5fa6390ca8e363644ad18a2c8ea61d917d5de0192afd5f36dce3247e0"
+    }
+  }
+}

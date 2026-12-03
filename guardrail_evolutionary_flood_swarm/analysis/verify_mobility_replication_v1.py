@@ -27,6 +27,13 @@ def verify(bundle):
     assert len(rows)==352 and Counter(x['controller'] for x in rows)=={'generative':224,'conventional':128}
     assert len({(x['world_id'],x['variant'],x['controller'],x['generation_repeat']) for x in rows})==352
     assert set(scope['evaluation_seeds'])=={x['world_seed'] for x in rows} and len(scope['evaluation_seeds'])==32
+    original_cfg=read(ROOT/'work/execution_evidence_v1/evaluation0/configuration.json')
+    for name in ('world.py','engine.py','schema.py','evidence_resilience.py','execution_evidence.py','runtime_policy.py'):
+        assert cfg['worker_contract']['source_sha256'][name]==original_cfg['worker_contract']['source_sha256'][name],name
+    assert cfg['worker_contract']['execution']==original_cfg['worker_contract']['execution']
+    for key,policy in cfg['policies'].items():assert policy['genome_sha256']==original_cfg['policies'][key]['genome_sha256']
+    assert not set(scope['evaluation_seeds'])&set(read(original_cfg['protocol']['path'])['evaluation_seeds'])
+
     for x in rows:
         assert math.isclose(x['completion'],x['weighted_numerator']/x['weighted_denominator'],abs_tol=1e-14)
         assert sha(x['result_path'])==x['result_sha256'] and x['mobility_interface_verified']
@@ -40,6 +47,11 @@ def verify(bundle):
     compare(get('generous','complete_literal','request_seconds'),get('generous','complete_compact','request_seconds'),r['encoding_latency_saving_seconds'],scope,5)
     primary=[x for x in rows if x['phase']=='primary' and x['controller']=='generative'];exposure=sum(x['prunable_records']>0 for x in primary)/len(primary)
     assert exposure==r['mechanism_exposure']
+    for variant in ('complete_compact','certificate_compact'):
+        gen=fmean(get('generous',variant).values());cpu=fmean(means(rows,'generous',variant,'conventional').values())
+        value=r['generous_service'][variant]
+        assert math.isclose(gen,value['generative'],abs_tol=1e-14) and math.isclose(cpu,value['conventional'],abs_tol=1e-14)
+        assert (value['ratio'] is None if cpu==0 else math.isclose(gen/cpu,value['ratio'],abs_tol=1e-14))
     useful=all(v['ratio'] is not None and v['ratio']>=.8 for v in r['generous_service'].values())
     h1=r['primary_compact_contrast']['one_sided_95_lower']>.05 and exposure>=.8 and useful
     h2=h1 and r['encoding_token_reduction']['one_sided_95_lower']>.2 and r['encoding_generous_service_difference']['one_sided_95_lower']>-.05
