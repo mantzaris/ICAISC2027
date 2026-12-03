@@ -1,0 +1,124 @@
+{
+  "schema": "gprme.mobility_replication_protocol.v1",
+  "status": "prospective_development_then_heldout_freeze",
+  "authorization": "User explicitly authorized correcting the mobility limitation and a fresh lightweight evaluation, without training or changes to manuscript text/figures.",
+  "development_seeds": [
+    9150010,
+    9150011
+  ],
+  "cpu_development_seeds": [
+    9150000,
+    9150001
+  ],
+  "evaluation_seeds": [
+    9151000,
+    9151001,
+    9151002,
+    9151003,
+    9151004,
+    9151005,
+    9151006,
+    9151007,
+    9151008,
+    9151009,
+    9151010,
+    9151011,
+    9151012,
+    9151013,
+    9151014,
+    9151015,
+    9151016,
+    9151017,
+    9151018,
+    9151019,
+    9151020,
+    9151021,
+    9151022,
+    9151023,
+    9151024,
+    9151025,
+    9151026,
+    9151027,
+    9151028,
+    9151029,
+    9151030,
+    9151031
+  ],
+  "control_worlds": 0,
+  "generation_repeats": 2,
+  "order_seed": 2026120305,
+  "bootstrap_seed": 2026120306,
+  "bootstrap_draws": 20000,
+  "world": {
+    "prefix_loss": 0.03,
+    "constrained": {
+      "bytes_per_second": 32.0,
+      "loss": 0.03,
+      "deadlines": [
+        24.0,
+        26.0,
+        28.0
+      ]
+    },
+    "generous": {
+      "bytes_per_second": 2048.0,
+      "loss": 0.03,
+      "deadline": 40.0
+    }
+  },
+  "design": {
+    "physical_bodies": 8,
+    "decision_time": 12.0,
+    "fault_time": 10.0,
+    "horizon": 40.0,
+    "record_cap_primary": 4,
+    "fault_assignment": "Alternating host_failure and partition by ascending seed index; common deterministic acquisition/gossip prefix.",
+    "deadline_assignment": "Constrained deadline selected from [24,26,28] by seed modulo 3; generous 40. No held-out outcomes used.",
+    "uplink": "At12s, change relay transmitter service rate only; existing token buckets preserved. Prefix and all other links unchanged. Immutable observation payloads still sent over radio.",
+    "selector": "Minimize cardinality, then serialized evidence bytes, then IDs over subsets of the original joint selection preserving its exact complete-task mask. No learned cost model.",
+    "interface": "Same literal/compact binding and action grammar; same capability fields and prompt correction in every arm. Full model decisions retained.",
+    "common_randomness": "Same world seed and generation seed within paired variants; network draws keyed by world, sender,receiver,time,fragment, so changed timing changes draws. Randomized blocks and cyclic variant order.",
+    "nonbinding_control": "Not repeated in this lightweight study; original cap6 results remain historical, not fresh evidence.",
+    "negative_control": "Cap2 and priority-order controls not repeated; main conventional full and certificate controls retained in both pressure conditions.",
+    "no_tuning": "No training, evolution, evaluation-outcome adaptation, sample-size expansion, or outcome-based storyboard replacement.",
+    "mobility_correction": "Initial speed zero is not immobility. Expose local current speed and unchanged controller/primitive limits, and describe collision-aware waypoint selection and optimistic travel time in common system instructions. No motion disabling, generated-plan repair, target substitution, task-coverage cues or changed physics."
+  },
+  "pilot": {
+    "model_call_ceiling": 10,
+    "episodes": 18,
+    "gate": "At least80% prune opportunities; at least90% admitted generative plans; generous compact service for both selectors at least80% of corresponding conventional mean. Superiority is NOT a pilot launch gate."
+  },
+  "evaluation": {
+    "model_calls": 224,
+    "conventional_episodes": 128,
+    "total_episodes": 352,
+    "primary_independent_worlds": 32
+  },
+  "hypotheses": {
+    "H1": "In constrained cap4 disrupted worlds, minimum-certificate minus joint mean normalized delivered weighted service under the SAME COMPACT interface: one-sided95% world-bootstrap lower bound >0.05; exposure>=0.8 and useful generous controls required.",
+    "H2": "Generous cap4 joint compact versus joint literal: world-mean output-token proportional saving lower95% bound >0.20 AND service difference lower95% bound >-0.05, with useful generous controls. This is an engineering efficiency result, not first compact-agent communication.",
+    "controls": "Both generous compact arms must retain >=80% of corresponding conventional mean service; H1 also requires >=80% pruning exposure. Cap2/cap6 claims are not retested.",
+    "multiplicity": "H1 primary; H2 assessed hierarchically only after H1 passes. Other intervals descriptive; no alternative endpoint replaces H1."
+  },
+  "analysis": {
+    "unit": "32 independent worlds; average two primary model generations before paired resampling; never count generations as independent worlds.",
+    "scope": "Designed single-upload CPU-reference simulated relay family with real local model latency. No general swarm, field, multi-round, or generative superiority claim.",
+    "failure": "All policy failures scored, no outcome-based sample expansion or automatic retries. Freeze complete stage before calls; read outcomes only after all declared rows close. Infrastructure failures require documented inspection.",
+    "mechanism": "Audit exact complete-task mask, strictly larger fractional structural score from partial extras, physical bytes/fragments and service times, raw model actions, packet delivery and provenance.",
+    "precision": "Fixed32 worlds. A normal approximation with paired SD0.25 needs true gain about0.16 for80% power to clear0.05; pilot is feasibility, not a reliable power estimate.",
+    "additional_diagnostics": "Audit truthful mobility context and prompt on every request; report action sequences, actual travel displacement, all no-upload failures, support preservation, payload bytes and deadline delivery. These do not replace H1."
+  },
+  "resources": {
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "minimum_free_bytes": 21474836480,
+    "primary_allowance_bytes": 536870912,
+    "backup_allowance_bytes": 536870912,
+    "gpu_allocation_ceiling_seconds": 7200,
+    "model_request_ceiling": 234,
+    "training_transitions": 0,
+    "remote_inference": false
+  },
+  "figure_selection": "No new or modified manuscript text, tables, figures or PDFs.",
+  "development_basis": "Two distinct development worlds for production CPU and unit checks, then two distinct feasibility-pilot worlds. No outcome-based tuning. Existing cost measurements set resource allowances only.",
+  "reporting": "Separate result JSON and concise plain-text evaluation note; preserve all paper text/figures/PDFs and historical outcomes byte-for-byte. No push/submission."
+}

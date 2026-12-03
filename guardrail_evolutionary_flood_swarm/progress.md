@@ -1,3 +1,27 @@
+# Active: fresh lightweight mobility-interface replication
+
+User authorized correcting mobility information and evaluating fresh worlds,
+with no training or manuscript text/figure changes. The earlier diagnosis was
+incorrect: zero speed was initial velocity, not an immobility constraint. All
+12 cited failed move plans actually moved (about0.48-6.99m), without uploads.
+The immutable correction record is mobility_diagnosis_correction_v1.json.
+
+Isolated new modules expose actual motion/sensing limits and make the shared
+prompt account for acceleration, turns, clearance, arrival and deadline timing.
+Physics, action semantics, selector and alias rules are unchanged. Four new tests
+plus51 related regressions passed;16 conventional CPU production checks audited.
+No model calls yet at this checkpoint. Pilot2worlds/10calls/18episodes precedes
+32fresh evaluation worlds/224calls/352episodes. H1/H2 thresholds and hierarchy
+unchanged; two primary generations averaged per world. Cap2/cap6, priority and
+primary-literal comparisons are omitted prospectively to save inference.
+
+Work root: work/mobility_replication_v1. New protocol:
+configs/mobility_replication_v1.json. Preparation and runner:
+scripts/prepare_mobility_replication_v1.py and scripts/run_mobility_replication_v1.py.
+The local RTX5000Ada server is starting in session53657; server_launch.log is
+retained under the work root. Do not inspect held-out outcomes until every row
+closes. Old papers/figures are hash-protected and must remain unchanged. No push.
+
 ## 2026-12-03: publication revision completed; benefits and method aligned
 
 User requested that the algorithm, figures and text reflect the new approach and

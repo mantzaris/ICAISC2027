@@ -1,0 +1,37 @@
+{
+  "schema": "gprme.mobility_replication_development.v1",
+  "status": "targeted_regressions_and_production_cpu_audits_passed",
+  "recorded_utc": "2026-12-03T22:33:21.416981+00:00",
+  "unit_regression_tests": 55,
+  "test_modules": [
+    "test_mobility_evidence",
+    "test_execution_evidence",
+    "test_evidence_resilience",
+    "test_runtime_review",
+    "test_runtime_policy",
+    "test_serving_records"
+  ],
+  "cpu_checks": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/cpu_worker0/verified.json",
+      "sha256": "50d0b617ac0459392fd30883e77f99c13df2edc30891cb3147d0fd68143cda5e"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/cpu_worker1/verified.json",
+      "sha256": "927d3db9f79aa9199c6e16675f96d944d3b2722899065fb5609a2516b03534ae"
+    }
+  ],
+  "cpu_check_episodes": 16,
+  "model_calls": 0,
+  "evaluation_worlds_checked_disjoint": 32,
+  "all_publication_hashes_unchanged": true,
+  "protocol": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/configs/mobility_replication_v1.json",
+    "sha256": "942cf192bb53c350cae0e274c6246a38a3b8be711cd5fd1a16e61b3316d97b7a"
+  },
+  "diagnosis_correction": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mobility_diagnosis_correction_v1.json",
+    "sha256": "fa83ff74325da70c2334411c7447d277169ba6660a41bd8498c145797d379f74"
+  },
+  "retained_baseline": "The first production CPU smoke used the two pilot worlds; the second used the distinct CPU development worlds. Both zero-model sets are retained, without tuning or held-out evaluation."
+}
