@@ -1,0 +1,74 @@
+{
+  "schema": "gprme.resilience_paper_delivery.v1",
+  "status": "targeted_study_and_selfcontained_paper_complete",
+  "recorded_utc": "2026-12-03T19:09:29.326224+00:00",
+  "study_and_paper_commit": "ece9f8c6876117712c470d12480c3bd5b168190a",
+  "frozen_runtime_source_commit": "aef1be36ce9bda4cbaeb563e6bdc2892f3f22de3",
+  "title": "Generative Agentic Swarms with Embedded Guardrail Enforcers: Evidence Selection for Resilient Flood Monitoring",
+  "pdf": {
+    "path": "manuscript/evidence_resilience_v1/paper.pdf",
+    "sha256": "4385e418805b84345365bdbb4a493b20bd7d96855c17a4ac4a7bb4cea156be79"
+  },
+  "delivered_pdf": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-evidence-resilience-paper.pdf",
+    "sha256": "4385e418805b84345365bdbb4a493b20bd7d96855c17a4ac4a7bb4cea156be79",
+    "bytes": 324013
+  },
+  "pages": 13,
+  "figures": 4,
+  "tables": 2,
+  "supplement_required": false,
+  "visual_review": {
+    "path": "manuscript/evidence_resilience_v1/visual_review.json",
+    "sha256": "151708847e7756245666998fd18841f573027ba0e75c2854022553c7330ecf17"
+  },
+  "independent_verification": {
+    "path": "data/manifests/evidence_resilience_final_verification_v1.json",
+    "sha256": "e0de6cb0deba571f1c879bc62d9be361636b37a53f5b2c5ab5afaa2c27c9e026"
+  },
+  "portable_rebuild": {
+    "path": "data/manifests/evidence_resilience_portable_rebuild_v1.json",
+    "sha256": "71b91470b124f43cfb401d4c6c93a0491c4142a08b373db04f46410b99792cd3"
+  },
+  "complete_results": {
+    "path": "work/evidence_resilience_v1/evaluation0/measurements/analysis/results.json",
+    "sha256": "274eff902a75aee06d4a809dfe96f53b60ccf69902bfa882a4919f5a54775aad"
+  },
+  "compact_results": {
+    "path": "data/manifests/evidence_resilience_results_v1.json",
+    "sha256": "9bd082574e2caaaafb9713fb2b0ddd2dc0ec094eb50a91726a856422fe74cf66"
+  },
+  "reporting_diagnostics": {
+    "path": "data/manifests/evidence_resilience_reporting_diagnostics_v1.json",
+    "sha256": "8e7390bf99c8b9925bc2d50cb7450199fb6a556b8bda7efd41304f29dac820ba"
+  },
+  "server_counter_reconciliation": {
+    "path": "data/manifests/evidence_resilience_server_counters_v1.json",
+    "sha256": "04ab448c933961090ef9604e438648cd8e34fb48ecd90fe4027b1a56628b6819"
+  },
+  "verified_backup": {
+    "path": "data/manifests/closed_evidence_backup_20261203T190644023905Z.json",
+    "sha256": "678159d581216736666981dc61090bc816ab0136a31e2a64c22dc3aaf980f77a"
+  },
+  "backup_archive": {
+    "path": "work/verified_backups/closed-evidence-20261203T190644023905Z.tar.gz",
+    "sha256": "3c6614305e18a57f4aa94d59c41d58a05ba74aeca5ab0d6f2c6a235c3ee8780a",
+    "bytes": 200334671,
+    "files": 41788,
+    "off_device": false
+  },
+  "owned_server_processes_stopped": true,
+  "new_model_calls": 1800,
+  "new_training_transitions": 0,
+  "evaluation_episodes": 2328,
+  "physical_episodes_including_development": 2436,
+  "retained_run_bytes": 362583491,
+  "original_evolutionary_confirmatory_protocol_complete": false,
+  "scientific_limits": [
+    "H3 meets its unchanged numerical criterion at a low-service floor: 82/96 nonbinding outputs truncated; useful generative equivalence at B=6 is not demonstrated.",
+    "Conventional complete-set forwarding exceeds the generative counterpart by 0.0375 on the primary post-fault mean.",
+    "Constructed scarcity worlds, one model/prompt, fixed conventional prefix and failover, and no field validation."
+  ],
+  "submission_status": "Not submitted or pushed. Anonymous PDF; actual author metadata remains to be supplied for non-anonymous sources before submission.",
+  "free_disk_bytes_after_backup": 103095111680
+}

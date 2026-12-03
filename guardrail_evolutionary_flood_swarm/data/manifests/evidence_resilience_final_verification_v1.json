@@ -1,0 +1,35 @@
+{
+  "status": "aggregate_intervals_budgets_and_bindings_verified",
+  "evaluation_episodes": 2328,
+  "total_physical_episodes": 2436,
+  "private_task_completeness_checks": 2328,
+  "physical_uplink_budget_checks": 2328,
+  "predeclared_storyboard_verified": true,
+  "all_secondary_intervals_verified": true,
+  "control_failure_diagnostics_verified": true,
+  "local_files_verified": true,
+  "review_verified": true,
+  "hypothesis_decisions": {
+    "H1_supported": true,
+    "exercise_gate_passed": true,
+    "primary_exposed_views": 144,
+    "primary_joint_views": 144,
+    "H2_supported": true,
+    "H3_supported": true,
+    "nonbinding_structural_choices_identical": true,
+    "sharing_control_passed": true
+  },
+  "recorded_utc": "2026-12-03T19:09:29.326224+00:00",
+  "verifier": {
+    "path": "manuscript/evidence_resilience_v1/verify.py",
+    "sha256": "cc79d3e3e9d6d40ba41cefba77685c357767ae544481c84750670f6c1d1b1a6e"
+  },
+  "execution_log": {
+    "path": "work/evidence_resilience_v1/portable_build.log",
+    "sha256": "113b2f30d774707f32f37d02a221a4d4d10bbb36007438a5041e4829ddbbceba"
+  },
+  "visual_review": {
+    "path": "manuscript/evidence_resilience_v1/visual_review.json",
+    "sha256": "151708847e7756245666998fd18841f573027ba0e75c2854022553c7330ecf17"
+  }
+}
