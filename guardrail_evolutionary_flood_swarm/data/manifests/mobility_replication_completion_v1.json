@@ -1,0 +1,63 @@
+{
+  "schema": "gprme.mobility_replication_completion.v1",
+  "status": "completed_verified_backed_up_local_only",
+  "recorded_utc": "2026-12-03T23:11:19.952351+00:00",
+  "result_commit": "e438696ae8c68f6c1c311da43938c01410265386",
+  "branch": "main",
+  "pushed": false,
+  "submitted": false,
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/mobility_replication_results_v1.json",
+    "sha256": "c4049cb82bd335561378645839e558298b41bfe257303afe81596d4902d7502e"
+  },
+  "backup_receipt": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/closed_evidence_backup_20261203T231024080957Z.json",
+    "sha256": "f210bcdd6a16c71b8d7fe3526356ced2a98da5d76d51fdb06787756a71fe32e2"
+  },
+  "backup": {
+    "archive": "work/verified_backups/closed-evidence-20261203T231024080957Z.tar.gz",
+    "archive_sha256": "3be6c6810801546ee0ef3d7ae0b608c30f472cc3fb56adaffda9dab2f7fdeb58",
+    "archive_bytes": 27641660,
+    "source_bytes": 63663884,
+    "file_count": 6644,
+    "status": "every_member_verified_and_sources_stable"
+  },
+  "backup_scope": "Second copy on the same local filesystem; all selected files read back and source inventory verified unchanged. No off-device backup or remote service.",
+  "independent_verification": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/verification0.json",
+    "sha256": "2f88f1c09a6e585c7d9d5660027f5c3c2a141d5b104355f6466f9c058b8399cb"
+  },
+  "delivered_note": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-mobility-replication-results.txt",
+    "sha256": "083748251a667fd06be9a26a26e3ff949f49f21a758c6dd34664ad6e59599c2e"
+  },
+  "unchanged_current_paper": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v2/paper.pdf",
+    "sha256": "9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973"
+  },
+  "unchanged_delivered_paper": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-execution-aware-evidence-paper-revised.pdf",
+    "sha256": "9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973"
+  },
+  "protected_publication_and_old_result_artifacts": 37,
+  "restored_historical_global_files": 3,
+  "hypotheses": {
+    "H1_compact_certificate_gain_over_0_05": true,
+    "H2_compact_output_saving_over_0_20_without_service_loss": false,
+    "generous_usefulness_gate": true,
+    "truthful_mobility_interface": true
+  },
+  "model_calls": 234,
+  "training_transitions": 0,
+  "owned_api_and_engine_stopped": [
+    2599824,
+    2600050
+  ],
+  "unresolved_scientific_limits": [
+    "H2 service noninferiority margin did not pass.",
+    "No general generative superiority over conventional forwarding.",
+    "Fresh model plans did not choose movement; this is not validation of crowded-waypoint navigation.",
+    "Different old/new world banks do not isolate the causal effect of the interface change."
+  ],
+  "paper_state": "Unchanged at explicit user request. The separately documented correction of the old immobility diagnosis and fresh results have not been incorporated into the paper."
+}

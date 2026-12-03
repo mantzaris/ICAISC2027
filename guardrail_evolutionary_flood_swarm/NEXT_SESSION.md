@@ -58,6 +58,15 @@ Read-only independent verification:
 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -c "import runpy; from pathlib import Path; m=runpy.run_path('analysis/verify_mobility_replication_v1.py'); print(m['verify'](Path('work/mobility_replication_v1/evaluation0').resolve()))"
 ```
 
+Result milestone: `e438696`. Verified final study backup:
+`work/verified_backups/closed-evidence-20261203T231024080957Z.tar.gz`
+(SHA256 `3be6c6810801546ee0ef3d7ae0b608c30f472cc3fb56adaffda9dab2f7fdeb58`),
+27,641,660 archive bytes; 6,644 files / 63,663,884 source bytes.
+Every member and unchanged selected source inventory verified. Receipt:
+`data/manifests/closed_evidence_backup_20261203T231024080957Z.json`; final closure:
+`data/manifests/mobility_replication_completion_v1.json`. This is a second local
+copy on the same filesystem. Archived inputs remain closed. No push/submission.
+
 Earlier checkpoints below are historical and superseded by this completion.
 
 # Active: mobility-correct evaluation frozen and launching
