@@ -1,0 +1,387 @@
+{
+  "schema": "gprme.memory_lead_audit.v1",
+  "status": "prior_observed_contexts_described_without_new_experiment",
+  "source_results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/compact_study_results_v1.json",
+    "sha256": "0b8383c3c903c1be7ec801a6310e4046dae2063c2103568b90556f2d3ef86545"
+  },
+  "source_sha256": "d7456e7aa523261cb08726fff3d7cbb7eb1197397cf22856f7dc81e1df83c26b",
+  "episodes": [
+    {
+      "world": "mechanism-n8-81100",
+      "condition": "base",
+      "completion": 0.14285714285714285,
+      "counts": {
+        "requests": 92,
+        "observation_records": 54,
+        "assertion_records": 27,
+        "sent_records": 25,
+        "task_records": 259,
+        "requests_with_observations": 45,
+        "requests_with_assertions": 26,
+        "requests_with_sent": 25,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 6,
+        "ineligible_observation_records": 48,
+        "requests_with_only_ineligible_observations": 39,
+        "duplicated_sensor_records": 9,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 259,
+        "complete_structural_support": 6,
+        "two_source_tasks": 116,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 6
+      },
+      "reasons": {
+        "no_live_matching_local_task": 41,
+        "expired_for_matching_tasks": 3,
+        "acquired_before_matching_task_release": 4,
+        "plan_rejected:recipient not currently reachable": 16,
+        "plan_rejected:physical sensor period shared by descendants": 1,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 7,
+        "plan_rejected:plan expired during execution": 10
+      },
+      "prompt_tokens_mean": 1333.3804347826087,
+      "queue_seconds_mean": 8.649678216771976,
+      "result_sha256": "01704d50a4016aec44e9f466ae822f4a2f09e03b41613f368e10b4a4e4fc3d78"
+    },
+    {
+      "world": "mechanism-n8-81100",
+      "condition": "private_memory_disabled",
+      "completion": 0.5,
+      "counts": {
+        "requests": 93,
+        "observation_records": 0,
+        "assertion_records": 0,
+        "sent_records": 0,
+        "task_records": 272,
+        "requests_with_observations": 0,
+        "requests_with_assertions": 0,
+        "requests_with_sent": 0,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 0,
+        "ineligible_observation_records": 0,
+        "requests_with_only_ineligible_observations": 0,
+        "duplicated_sensor_records": 0,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 272,
+        "complete_structural_support": 0,
+        "two_source_tasks": 118,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 0
+      },
+      "reasons": {
+        "plan_rejected:recipient not currently reachable": 4,
+        "plan_rejected:plan expired during execution": 11,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 4
+      },
+      "prompt_tokens_mean": 1281.6021505376343,
+      "queue_seconds_mean": 8.754271987936571,
+      "result_sha256": "028407b00c565875e058919bc61c993cf2db79b7eb7e0b0ae50cf27ef3400d8a"
+    },
+    {
+      "world": "mechanism-n8-81101",
+      "condition": "base",
+      "completion": 0.10714285714285714,
+      "counts": {
+        "requests": 87,
+        "observation_records": 60,
+        "assertion_records": 40,
+        "sent_records": 22,
+        "task_records": 219,
+        "requests_with_observations": 42,
+        "requests_with_assertions": 34,
+        "requests_with_sent": 20,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 6,
+        "ineligible_observation_records": 54,
+        "requests_with_only_ineligible_observations": 37,
+        "duplicated_sensor_records": 18,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 219,
+        "complete_structural_support": 4,
+        "two_source_tasks": 95,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 3
+      },
+      "reasons": {
+        "no_live_matching_local_task": 32,
+        "expired_for_matching_tasks": 7,
+        "acquired_before_matching_task_release": 15,
+        "plan_rejected:recipient not currently reachable": 15,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 5,
+        "plan_rejected:truncated/nonstop model output": 3,
+        "plan_rejected:plan expired during execution": 5
+      },
+      "prompt_tokens_mean": 1336.83908045977,
+      "queue_seconds_mean": 9.844978212619443,
+      "result_sha256": "053a9725947d460a4e8dcbc70df465a710677e4d64823061ec1dfff6dc065b00"
+    },
+    {
+      "world": "mechanism-n8-81101",
+      "condition": "private_memory_disabled",
+      "completion": 0.21428571428571427,
+      "counts": {
+        "requests": 87,
+        "observation_records": 0,
+        "assertion_records": 0,
+        "sent_records": 0,
+        "task_records": 223,
+        "requests_with_observations": 0,
+        "requests_with_assertions": 0,
+        "requests_with_sent": 0,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 0,
+        "ineligible_observation_records": 0,
+        "requests_with_only_ineligible_observations": 0,
+        "duplicated_sensor_records": 0,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 223,
+        "complete_structural_support": 0,
+        "two_source_tasks": 99,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 0
+      },
+      "reasons": {
+        "plan_rejected:recipient not currently reachable": 5,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 1,
+        "plan_rejected:plan expired during execution": 6
+      },
+      "prompt_tokens_mean": 1252.9655172413793,
+      "queue_seconds_mean": 8.516964824942319,
+      "result_sha256": "611a7d576b96dc0947cc341aaac3391f7be864bf880e458248bc082272aed3ab"
+    },
+    {
+      "world": "mechanism-n8-81102",
+      "condition": "base",
+      "completion": 0.10714285714285714,
+      "counts": {
+        "requests": 83,
+        "observation_records": 46,
+        "assertion_records": 40,
+        "sent_records": 19,
+        "task_records": 198,
+        "requests_with_observations": 45,
+        "requests_with_assertions": 26,
+        "requests_with_sent": 19,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 1,
+        "ineligible_observation_records": 45,
+        "requests_with_only_ineligible_observations": 44,
+        "duplicated_sensor_records": 1,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 198,
+        "complete_structural_support": 1,
+        "two_source_tasks": 88,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 0
+      },
+      "reasons": {
+        "no_live_matching_local_task": 37,
+        "acquired_before_matching_task_release": 8,
+        "plan_rejected:recipient not currently reachable": 13,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 13,
+        "plan_rejected:plan expired during execution": 5
+      },
+      "prompt_tokens_mean": 1329.9518072289156,
+      "queue_seconds_mean": 9.878042172192783,
+      "result_sha256": "ba9a8bb45963f2a1b6bd1cb870eac67203d34d75527b3d001c12d85417da065e"
+    },
+    {
+      "world": "mechanism-n8-81102",
+      "condition": "private_memory_disabled",
+      "completion": 0.5,
+      "counts": {
+        "requests": 91,
+        "observation_records": 0,
+        "assertion_records": 0,
+        "sent_records": 0,
+        "task_records": 236,
+        "requests_with_observations": 0,
+        "requests_with_assertions": 0,
+        "requests_with_sent": 0,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 0,
+        "ineligible_observation_records": 0,
+        "requests_with_only_ineligible_observations": 0,
+        "duplicated_sensor_records": 0,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 236,
+        "complete_structural_support": 0,
+        "two_source_tasks": 90,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 0
+      },
+      "reasons": {
+        "plan_rejected:recipient not currently reachable": 6,
+        "plan_rejected:physical sensor period shared by descendants": 2,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 3,
+        "plan_rejected:plan expired during execution": 6
+      },
+      "prompt_tokens_mean": 1276.7362637362637,
+      "queue_seconds_mean": 8.175667335154236,
+      "result_sha256": "9537b373cc3257cefebcb0171ab4effdd7e6705a77816f4ca15d20a6dce78eaf"
+    },
+    {
+      "world": "mechanism-n8-81103",
+      "condition": "base",
+      "completion": 0.42857142857142855,
+      "counts": {
+        "requests": 86,
+        "observation_records": 71,
+        "assertion_records": 35,
+        "sent_records": 22,
+        "task_records": 202,
+        "requests_with_observations": 51,
+        "requests_with_assertions": 30,
+        "requests_with_sent": 21,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 9,
+        "ineligible_observation_records": 62,
+        "requests_with_only_ineligible_observations": 43,
+        "duplicated_sensor_records": 20,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 202,
+        "complete_structural_support": 8,
+        "two_source_tasks": 105,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 9
+      },
+      "reasons": {
+        "no_live_matching_local_task": 35,
+        "expired_for_matching_tasks": 19,
+        "acquired_before_matching_task_release": 8,
+        "plan_rejected:recipient not currently reachable": 11,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 15,
+        "plan_rejected:plan expired during execution": 7
+      },
+      "prompt_tokens_mean": 1344.6860465116279,
+      "queue_seconds_mean": 10.345214346919864,
+      "result_sha256": "c35bd68e25394cb37ba91b497b384fb230f42c87dbb082e0d6413576a2b7c226"
+    },
+    {
+      "world": "mechanism-n8-81103",
+      "condition": "private_memory_disabled",
+      "completion": 0.5,
+      "counts": {
+        "requests": 93,
+        "observation_records": 0,
+        "assertion_records": 0,
+        "sent_records": 0,
+        "task_records": 227,
+        "requests_with_observations": 0,
+        "requests_with_assertions": 0,
+        "requests_with_sent": 0,
+        "observation_cap_reached": 0,
+        "eligible_observation_records": 0,
+        "ineligible_observation_records": 0,
+        "requests_with_only_ineligible_observations": 0,
+        "duplicated_sensor_records": 0,
+        "projection_trim_events": 0
+      },
+      "support": {
+        "known_live_tasks": 227,
+        "complete_structural_support": 0,
+        "two_source_tasks": 119,
+        "complete_two_source_support": 0,
+        "partial_two_source_support": 0
+      },
+      "reasons": {
+        "plan_rejected:recipient not currently reachable": 5,
+        "plan_rejected:reflection summary exceeds64 allowed ASCII characters": 4,
+        "plan_rejected:plan expired during execution": 5
+      },
+      "prompt_tokens_mean": 1243.8064516129032,
+      "queue_seconds_mean": 9.313577301678047,
+      "result_sha256": "01fe28c2e5bde259c971811082cb828fa519a212badd13de0b87bace1463dbb8"
+    }
+  ],
+  "raw_bindings": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/75f6be186f62cebb26ce1049a54d9517b2dd3680d2c729abf3294ce6ad840103/922b6e84c8ed46e3bfeed35607060925/raw_records.jsonl.gz",
+      "sha256": "7a088c48ae81107834231d616d3fdd5de246022506f9a3fd645eb311099c55d5"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/75f6be186f62cebb26ce1049a54d9517b2dd3680d2c729abf3294ce6ad840103/922b6e84c8ed46e3bfeed35607060925/events.jsonl.gz",
+      "sha256": "3c4b1fe57784b1762b826bb9a05004d5ee2ca7f34e4afefecfcc2b8d2e3b6ec5"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/e4fb6a912a01fb94dd89b09073046c8913636deeab5acb20a626e3666baddcf0/c81dc5e43cef4a00851aef85afebb89c/raw_records.jsonl.gz",
+      "sha256": "a572c26ab80fca13690137bdcd2cfa8001637af931bca1abd2522d8b0ed98682"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/e4fb6a912a01fb94dd89b09073046c8913636deeab5acb20a626e3666baddcf0/c81dc5e43cef4a00851aef85afebb89c/events.jsonl.gz",
+      "sha256": "1782e76bba3b40ea943670a048e44e31bc6ff3a8f2840e558520dfd3aa408792"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/70ad6a4d5550297dc95a2faff1b6413ec1cd968e5a551d8aaecfc25c9f14e396/fdf1d848bd3e4a679b08cd0790de3637/raw_records.jsonl.gz",
+      "sha256": "98a7d9305f73e93236c3e498005eb43a3cb9d5758fb0e0ce0101a8ca4d7f2509"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/70ad6a4d5550297dc95a2faff1b6413ec1cd968e5a551d8aaecfc25c9f14e396/fdf1d848bd3e4a679b08cd0790de3637/events.jsonl.gz",
+      "sha256": "613abf36e83ec22b10a683ee7aec232450e9e39ff0e4f2900cc0f12183430aee"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/544eca4651d2ef7722c545432f0a674b840892a6992b58a64990325bf0aa50c0/6b3c24660d3f4a9e9c30954268576740/raw_records.jsonl.gz",
+      "sha256": "875bbabddfb1a3592b8bba058c563957d8f0062ce46505f39e80e2d1d9292013"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/544eca4651d2ef7722c545432f0a674b840892a6992b58a64990325bf0aa50c0/6b3c24660d3f4a9e9c30954268576740/events.jsonl.gz",
+      "sha256": "906faadb24a73dfe0025ee0bd4cdc473571b29acc7d1e4d3a082273b879be688"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/a4937f342b2282ef7a489b4e46d11be9a9040597f5614528cc022349ff5c2443/01335ed60bcb42fda222d7d247e30dfb/raw_records.jsonl.gz",
+      "sha256": "9bb1cab338aeb1fc3deecdbe35e3c38e90a14071a05546905d64b48a15fc3423"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/a4937f342b2282ef7a489b4e46d11be9a9040597f5614528cc022349ff5c2443/01335ed60bcb42fda222d7d247e30dfb/events.jsonl.gz",
+      "sha256": "77b80a1dc7d511cd9666bae269d51b6d9a6d655665566a72d0745949abf4d98e"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/4646aa927a81ce18070697eafb08458a5934453c490729b11cd495ebabb73e27/71ab5b4240b0474e974b5dbcfac260a2/raw_records.jsonl.gz",
+      "sha256": "60f616085065ee6ce8be4fef019128427c9143e20066fd2d6ede0fb09fc5787b"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/4646aa927a81ce18070697eafb08458a5934453c490729b11cd495ebabb73e27/71ab5b4240b0474e974b5dbcfac260a2/events.jsonl.gz",
+      "sha256": "258aad89d1e3fc6701c2395a09e72ba0202d944e1bdb401d66f636ecd79687c8"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/d4f18280649a098728bddb744806cc7754e675e06e7d3b9f4e8075a690a52cd9/37bdcb42d74b4dd1a6b19ee19985f013/raw_records.jsonl.gz",
+      "sha256": "16e685c0278eafbf1cf530aabc2d543e734bce95179ef7b8d3b27b10369c6614"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/d4f18280649a098728bddb744806cc7754e675e06e7d3b9f4e8075a690a52cd9/37bdcb42d74b4dd1a6b19ee19985f013/events.jsonl.gz",
+      "sha256": "1a8cdb239948c2fc270f1368bec7d831eac22def208fc87dadd15114707e3629"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/b4c2f8f42e63a618b28344064604ad3821c86edc325042a554a862238a2fdfa9/ff2f19b74afd45e8ba4858f4aecbd397/raw_records.jsonl.gz",
+      "sha256": "1691b6c94411564bd51cbbe1e871b5d902465a212f7245d034f7ea83d4cd5ef5"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/compact_evaluation_v1/run0/measurements/evaluation/episodes/b4c2f8f42e63a618b28344064604ad3821c86edc325042a554a862238a2fdfa9/ff2f19b74afd45e8ba4858f4aecbd397/events.jsonl.gz",
+      "sha256": "378754cc0518d9b193ee190633a886fc8d3df0239713b023c534812a16f97d37"
+    }
+  ],
+  "limitations": [
+    "Observational inspection of earlier outcomes now used only as development evidence for a new study.",
+    "Eligibility is structural from the agent private view, not hidden-truth accuracy or guaranteed future delivery.",
+    "The original intervention jointly removed observations, assertions and sent history.",
+    "Token counts, execution changes and model timing confound isolated memory-effect interpretations.",
+    "Selected contexts do not reveal every raw private-store record omitted before projection."
+  ],
+  "new_model_calls": 0
+}

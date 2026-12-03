@@ -1,3 +1,21 @@
+## Memory extension implementation verified — 2026-12-03T04:27:44.925093+00:00
+
+The full existing CPU suite passed: 569 tests in 209.327 s. Four additional independent-analysis checks then passed, covering complete-only readout, a distinct-source exhaustive oracle, explicitly synthetic selector diagnostics and tampered witness/acquisition rejection. No new physical model requests have been dispatched. Implementation and analysis are ready for prospective capture; old results and paper remain unchanged.
+
+Next: commit this verified milestone, prepare `work/memory_evaluation_v1/run0`, commit its immutable reference and then execute the captured 72-row matrix. Only operational counts may be inspected until all rows close. The owned local Qwen server is ready (API PID 570436, start_ticks 18719128); approximately 97 GiB remains free.
+
+# Memory extension authorized and implemented — 2026-12-03T04:22:57.410939+00:00
+
+The user asked to execute the proposed training-free memory study. The completed original/reduced paper remains preserved and unchanged. New source: `src/gprme/evidence_memory.py`, `src/gprme/memory_study.py`; new declaration: `configs/memory_study_v1.json`; methods/novelty boundaries: `docs/memory_study_v1.md`. No new study outcome has been generated or inspected. The first-cohort FULL:3100 policy is fixed; the new matrix has 6 fresh worlds x 3 generation realizations x 4 memory arms = 72 episodes. A separate 128-case synthetic selection diagnostic cannot stand in for live mechanism exercise.
+
+The old-trace audit found 22/231 observation-record occurrences eligible for any currently known task, zero token-trimming events and zero complete two-source prompt contexts across the four base mechanism episodes. This supports investigating filtering, but does not establish a token-limit or complete-set mechanism. The prior no-memory intervention jointly removes observations, assertions and sent history. Source/record hashes and all8base/no-retrieval episodes are in `data/manifests/memory_lead_audit_v1.json`; the saved observed contexts remain ignored under `work/memory_study_v1/`.
+
+Thirteen selector tests and five study/worker tests pass with zero model calls. Full CPU regression is currently running, session65961, log `work/memory_study_v1/full_cpu_tests.log`; do not claim it passed until closure. The pinned local server is ready (API PID570436, RTX UUID ending22cf), launched through `scripts/local_server.py` after saving previous state to `work/memory_study_v1/pre_server_state/`. No new inference request has been dispatched. Before launching, finish regression and analysis-source checks, commit the implementation on main, prepare/capture a new immutable bundle with `scripts/prepare_memory_study_v1.py --out work/memory_evaluation_v1/run0`, and commit its freeze reference. Then execute the captured `run_memory_study_v1.py`.
+
+Keep runtime and analysis sources frozen during execution. No model training, evolution, cloud use, push or submission. Update this note with exact experiment process/start identity and bundle hashes before waiting on the queue.
+
+---
+
 # Self-contained revision complete — 2026-12-02T16:52:49.139594+00:00
 
 Use `manuscript/compact_selfcontained_v4/paper.pdf`: one reviewed 13-page document containing all five figures, two tables, methods, results, limitations and references. The user explicitly requested no dependence on a separate supplement. The previous supplementary search figure is now Figure 2 inside the paper. The selected recorded-episode storyboard remains Figure 1 on page 2; the proposal-aligned title and all results are unchanged. Earlier PDF/supplement versions remain preserved.
