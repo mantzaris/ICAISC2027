@@ -36,4 +36,3 @@ class ExecutionEvidenceEngine(OriginalEngine):
         r['output_context_sha256']=digest(value);r['selector_wall_seconds']=time.perf_counter()-start
         self.emit('resilience_selection',agent=agent.id,receipt=r)
         return value
-
