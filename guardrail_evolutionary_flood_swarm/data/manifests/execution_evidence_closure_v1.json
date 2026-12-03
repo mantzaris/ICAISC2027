@@ -1,0 +1,25 @@
+{
+  "schema": "gprme.execution_evidence_closure.v1",
+  "status": "exploration_pdf_and_verified_backup_complete",
+  "closed_utc": "2026-12-03T21:44:45.339062+00:00",
+  "publication_commit": "df67e66",
+  "paper_manifest": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/execution_evidence_paper_v1.json",
+    "sha256": "02ebe103839f6b74a393e4aca23a28ec06fd22edd12c91ec506972662e88c3e6"
+  },
+  "backup_receipt": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/closed_evidence_backup_20261203T214305913419Z.json",
+    "sha256": "54475a36326812dc54dea93f9cdea7361d8dfcda6ef41573e559c60347679ae9"
+  },
+  "archive_sha256": "1ef99b84f01ade209652f6798c190932baf7187da0e20fece7b2960725112c94",
+  "archived_files": 14257,
+  "archive_bytes": 73367038,
+  "server_stopped": true,
+  "active_study_jobs": [],
+  "H1": "five_point_margin_not_met",
+  "H2": "not_reached_under_prespecified_hierarchy",
+  "fidelity_limitation": "Generic 0.5 m/s travel instruction conflicts with static physics and omitted host speed; disclosed in abstract/results/limits and separately audited.",
+  "new_study_needed_for_stronger_claim": true,
+  "no_push": true,
+  "no_submission": true
+}

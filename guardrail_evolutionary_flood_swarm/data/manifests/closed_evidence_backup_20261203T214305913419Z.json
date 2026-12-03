@@ -1,0 +1,14 @@
+{
+  "archive": "work/verified_backups/closed-evidence-20261203T214305913419Z.tar.gz",
+  "archive_bytes": 73367038,
+  "archive_sha256": "1ef99b84f01ade209652f6798c190932baf7187da0e20fece7b2960725112c94",
+  "created_utc": "20261203T214305913419Z",
+  "detailed_manifest": "work/verified_backups/closed-evidence-20261203T214305913419Z.json",
+  "detailed_manifest_sha256": "77c3a72b2b5413e393785d94a3b8c2a9ca36f59efb8cfb209f0659307205385e",
+  "file_count": 14257,
+  "schema": 1,
+  "scope": "Second copy on the same filesystem; not off-device disaster recovery. Selected closed inputs only; active training and server logs explicitly excluded.",
+  "selection_sha256": "f144b576c669303c53460147dbe75fde928f7f75eb0e87f83b5f1a737fc99e64",
+  "source_bytes": 151577061,
+  "status": "every_member_verified_and_sources_stable"
+}
