@@ -32,6 +32,9 @@ def main():
   require(verification['installation']['gpu_uuid']==scope['resources']['gpu_uuid'],'GPU changed')
   verification_path=root/('installation_verification-'+str(time.time_ns())+'.json');write_new(verification_path,verification)
   prior=checked(cfg['pilot_results'])['physical_costs'] if cfg['pilot_results'] is not None else {'requests':0,'gpu_seconds':0.}
+  for previous in cfg.get('previous_pilots',[]):
+   physical=checked(previous)['physical_costs']
+   for key in ('requests','gpu_seconds'):prior[key]+=physical[key]
   worker=ResilienceWorker(cfg,model['local_path'],ROOT);store=JobStore(root/'jobs');results=[];costs={'requests':0,'gpu_seconds':0.}
   for row in matrix['rows']:
    spec=JobSpec(**dict(row['job'],protocol_hash=freeze['protocol_hash']));jobdir=store.root/spec.key

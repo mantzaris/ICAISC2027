@@ -29,13 +29,15 @@ def policy_genome(record_cap=2):
     value['memory'] = [dict(store='observations', order='recent', limit=record_cap),
                        dict(store='tasks', order='deadline', limit=8),
                        dict(store='assertions', order='recent', limit=4)]
-    value['plan'] = ('You have one decision for this upload opportunity. Deliver useful '
-                     'fresh observations already in context to the reachable task gateway. '
-                     'A multi-source task needs different physical sensor identities. '
-                     'Transmit a complete useful set together when available. Respect '
-                     'the public uplink record budget. Use actual immutable IDs. '
-                     'If no useful observations are available, choose feasible sensing '
-                     'or wait. Do not add a reflection unless necessary.')
+    value['plan'] = ('You are a relay with one upload decision. Source robots already sampled. '
+                     'Immediately upload useful fresh observations in your current view to the '
+                     'reachable gateway. Include ALL useful viewed observation IDs together in '
+                     'one transmit step within the public record budget. Different physical '
+                     'sensor IDs are complementary, even at the same site with similar values; '
+                     'do not discard a second sensor as redundant. Use actual immutable IDs. '
+                     'When useful records are present, upload them now without travel or new '
+                     'sampling. When none are present, wait or choose feasible sensing. '
+                     'Return a minimal plan with one step and OMIT the optional reflection.')
     return value
 
 

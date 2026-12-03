@@ -1,0 +1,42 @@
+{
+  "change": "Common relay instructions only: one immediate useful-record upload, preserve all useful distinct-sensor IDs, omit optional reflection. No output repair.",
+  "fresh_development_seeds": [
+    9130010,
+    9130011,
+    9130012,
+    9130013,
+    9130014,
+    9130015
+  ],
+  "heldout_outcomes_inspected": false,
+  "prior_gate_passed": false,
+  "prior_model_calls_charged": 54,
+  "prior_pilot": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/evidence_resilience_pilot0_results_v1.json",
+    "sha256": "85eb983ae30944cf4ddd22c11b9aaba9eae9b6ef4e017d69bed231dc96384341"
+  },
+  "recorded_utc": "2026-12-03T15:33:25.974916+00:00",
+  "schema": "gprme.resilience_development_revision.v1",
+  "tests": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/revision2_tests.log",
+      "sha256": "629e4f72450d0e67d7e9700179126f333b6dddb6dc60bad2b417db0ffd201d29"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/secondary_analysis_tests_v2.log",
+      "sha256": "0d092b06b887fed92a9dd118e8ce263c2d5d9ab1b717a65d7e6983673c4b50a2"
+    }
+  ],
+  "total_model_call_ceiling": 1800,
+  "unchanged": [
+    "heldout_worlds",
+    "primary_hypotheses",
+    "margins",
+    "comparators",
+    "pilot_gates",
+    "model",
+    "decoding",
+    "action_schema",
+    "physical_execution"
+  ]
+}

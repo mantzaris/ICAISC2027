@@ -1,0 +1,4656 @@
+{
+  "schema": "gprme.evidence_resilience_results.v1",
+  "status": "all_declared_rows_independently_audited",
+  "stage": "pilot",
+  "original_confirmatory": false,
+  "new_training_transitions": 0,
+  "records": [
+    {
+      "block_index": 0,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-healthy-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130000-healthy-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.5,
+      "weighted_numerator": 5,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 5,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe431b66a63c9b4a0"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe431b66a63c9b4a0"
+      ],
+      "selected_complete_weight": 5,
+      "prompt_tokens": 1913,
+      "request_seconds": 4.712824496004032,
+      "selector_seconds": 0.032539744017412886,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 4.675121387,
+        "gpu_energy_joules": 759.274,
+        "gpu_seconds": 7.0331964480283204,
+        "input_tokens": 1913,
+        "output_tokens": 107,
+        "requests": 1,
+        "wall_seconds": 10.727878381003393
+      },
+      "measured_gpu_energy_joules": 759.274,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/28bda54333aa657bc986558f9d9d0f35e1d9442d31fa5e59b13d08478b6929d4/dd182278ca1d4a029f04825cf780edfc",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/28bda54333aa657bc986558f9d9d0f35e1d9442d31fa5e59b13d08478b6929d4/result.json",
+      "result_sha256": "662c567b288b584050d1554f7f79af8af62bef050b255045035e8a79be1eebd6",
+      "completed_tasks": {
+        "t0": {
+          "time": 17.5,
+          "observations": [
+            "o0f29294a730cb308",
+            "oe431b66a63c9b4a0"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 0,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-healthy-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130000-healthy-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe3ba951b5eacb91f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe3ba951b5eacb91f"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1911,
+      "request_seconds": 5.792223511991324,
+      "selector_seconds": 0.006715928990161046,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4712231850000004,
+        "gpu_energy_joules": 1129.169,
+        "gpu_seconds": 7.660339997994015,
+        "input_tokens": 1911,
+        "output_tokens": 173,
+        "requests": 1,
+        "wall_seconds": 8.153378324001096
+      },
+      "measured_gpu_energy_joules": 1129.169,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/0c92e6eda0afc0f19b9c02a28ace52c76fb5bd4429e731d0900fddfd4dfc0a3f/8c8b535d1a564ffa94d935a07ce5c6ae",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/0c92e6eda0afc0f19b9c02a28ace52c76fb5bd4429e731d0900fddfd4dfc0a3f/result.json",
+      "result_sha256": "2da41a98bf5b28d3c04cb0041740c6903a0aeeecb9d6d59efd1198b365fb1308",
+      "completed_tasks": {},
+      "regime": "healthy"
+    },
+    {
+      "block_index": 0,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-healthy-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130000-healthy-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe3ba951b5eacb91f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe3ba951b5eacb91f"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1911,
+      "request_seconds": 5.575301980017684,
+      "selector_seconds": 0.022243201005039737,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.622870139999999,
+        "gpu_energy_joules": 1148.604,
+        "gpu_seconds": 7.7510497590119485,
+        "input_tokens": 1911,
+        "output_tokens": 173,
+        "requests": 1,
+        "wall_seconds": 8.23626654301188
+      },
+      "measured_gpu_energy_joules": 1148.604,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/1e3ec58b93d6c7fbe216d98877fb02e4bfb26f2db56d11f8bef991ef68c278c1/05d832eb708c4e3a84de7dfa44c85a2a",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/1e3ec58b93d6c7fbe216d98877fb02e4bfb26f2db56d11f8bef991ef68c278c1/result.json",
+      "result_sha256": "0d6cf468661cdfec77b425c8de60320cd9690e78f075186d61b2ea9b3f46d24b",
+      "completed_tasks": {},
+      "regime": "healthy"
+    },
+    {
+      "block_index": 1,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-partition-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130003-partition-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o0ad0ea7e74eb1e1d",
+            "o2a14647d46f17a02"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0ad0ea7e74eb1e1d",
+        "o2a14647d46f17a02"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1620,
+      "request_seconds": 3.6169644210021943,
+      "selector_seconds": 0.02002418099436909,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5084847139999997,
+        "gpu_energy_joules": 748.839,
+        "gpu_seconds": 5.550878576003015,
+        "input_tokens": 1620,
+        "output_tokens": 105,
+        "requests": 1,
+        "wall_seconds": 6.0389596830063965
+      },
+      "measured_gpu_energy_joules": 748.839,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/ddf2e53fa20df5023a3d945995fa9eb3c8c686d66cc560722bf395388b4d19a9/c182f59194aa447194ba7102ee7373ed",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/ddf2e53fa20df5023a3d945995fa9eb3c8c686d66cc560722bf395388b4d19a9/result.json",
+      "result_sha256": "b8ca702007a82ac2d2dd2efe645af12dcfa97dbfdd5df68d5a852c7762e25322",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.4,
+          "observations": [
+            "o0ad0ea7e74eb1e1d"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 1,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-partition-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130003-partition-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o0ad0ea7e74eb1e1d",
+            "o2a14647d46f17a02"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0ad0ea7e74eb1e1d",
+        "o2a14647d46f17a02"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1620,
+      "request_seconds": 3.4196501719998196,
+      "selector_seconds": 0.023295624007005244,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4374552559999998,
+        "gpu_energy_joules": 722.783,
+        "gpu_seconds": 5.144024193024961,
+        "input_tokens": 1620,
+        "output_tokens": 105,
+        "requests": 1,
+        "wall_seconds": 5.651753740996355
+      },
+      "measured_gpu_energy_joules": 722.783,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/11172d7a3d49552865a1e26fee1512908dfb2b75a4c01b8784f7b36b4587f34f/917cbd3522744989b48beee89ac83f43",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/11172d7a3d49552865a1e26fee1512908dfb2b75a4c01b8784f7b36b4587f34f/result.json",
+      "result_sha256": "90b1450e5720b34fe0d73f0dbb90ed8257164a155b04aad4f0c8575a954ef690",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.0,
+          "observations": [
+            "o0ad0ea7e74eb1e1d"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 1,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-partition-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130003-partition-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 11,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 6,
+          "selected_ids": [
+            "o2a14647d46f17a02",
+            "ob70f70908b345a6c"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o2a14647d46f17a02",
+        "ob70f70908b345a6c"
+      ],
+      "selected_complete_weight": 6,
+      "prompt_tokens": 1622,
+      "request_seconds": 6.042978762998246,
+      "selector_seconds": 0.01977152901235968,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5046973240000003,
+        "gpu_energy_joules": 1208.506,
+        "gpu_seconds": 7.675569604994962,
+        "input_tokens": 1622,
+        "output_tokens": 184,
+        "requests": 1,
+        "wall_seconds": 8.213111087010475
+      },
+      "measured_gpu_energy_joules": 1208.506,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/487e3ee781c5e9e9319a33463bea60c6b563a70066a0431274ef03f3aac56b81/8a269a0be3b8490e907155638f795c5d",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/487e3ee781c5e9e9319a33463bea60c6b563a70066a0431274ef03f3aac56b81/result.json",
+      "result_sha256": "5b17d33a9d8421aa3ea2ae7265bcc61c771956e30a1e601f4cf904fe1b65a73c",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 2,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-partition-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130002-partition-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o970056ad1cbc5c57",
+            "ode9facd4059b9841"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o970056ad1cbc5c57",
+        "ode9facd4059b9841"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1615,
+      "request_seconds": 5.354116053000325,
+      "selector_seconds": 0.023220848001074046,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.611863176,
+        "gpu_energy_joules": 1113.621,
+        "gpu_seconds": 7.184873304999201,
+        "input_tokens": 1615,
+        "output_tokens": 161,
+        "requests": 1,
+        "wall_seconds": 7.6611106769996695
+      },
+      "measured_gpu_energy_joules": 1113.621,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/af8827345f600e84357217b9f0bccd8eb2ec90af9540323eb1280c8d7c95e5d2/6163c9c9c523495faf5626fc0134a43e",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/af8827345f600e84357217b9f0bccd8eb2ec90af9540323eb1280c8d7c95e5d2/result.json",
+      "result_sha256": "66b7ae15a3f44c568dc110f464e149354524e61cc860b0a4748d168c5dfa88a6",
+      "completed_tasks": {
+        "t2": {
+          "time": 18.0,
+          "observations": [
+            "o970056ad1cbc5c57"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 2,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-partition-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130002-partition-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.5,
+      "weighted_numerator": 5,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 5,
+          "selected_ids": [
+            "ode9facd4059b9841",
+            "oe9905947f19b5805"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "ode9facd4059b9841",
+        "oe9905947f19b5805"
+      ],
+      "selected_complete_weight": 5,
+      "prompt_tokens": 1616,
+      "request_seconds": 5.514524534984957,
+      "selector_seconds": 0.021568561991443858,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.626437558000001,
+        "gpu_energy_joules": 1155.085,
+        "gpu_seconds": 7.577130418998422,
+        "input_tokens": 1616,
+        "output_tokens": 168,
+        "requests": 1,
+        "wall_seconds": 8.178864107001573
+      },
+      "measured_gpu_energy_joules": 1155.085,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/56939460dad651a512f57488cc2af308e8396c32639b6c5001765b19db1dd332/7e00d3a2cc514c65b0f6e365362c17d2",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/56939460dad651a512f57488cc2af308e8396c32639b6c5001765b19db1dd332/result.json",
+      "result_sha256": "1305ceb52b3414d5fcf9b4d87ef12c33a225369a16d7d80ecab0b4fab4133c9e",
+      "completed_tasks": {
+        "t0": {
+          "time": 18.4,
+          "observations": [
+            "ode9facd4059b9841",
+            "oe9905947f19b5805"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 2,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-partition-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130002-partition-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o970056ad1cbc5c57",
+            "ode9facd4059b9841"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o970056ad1cbc5c57",
+        "ode9facd4059b9841"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1615,
+      "request_seconds": 5.158088833995862,
+      "selector_seconds": 0.01997910501086153,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5766153990000014,
+        "gpu_energy_joules": 1121.405,
+        "gpu_seconds": 7.4435551580099855,
+        "input_tokens": 1615,
+        "output_tokens": 161,
+        "requests": 1,
+        "wall_seconds": 8.018679436005186
+      },
+      "measured_gpu_energy_joules": 1121.405,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/03f95c9d692dde8b2835a416001bee755b3e0021a1285cf7091bd0deb64da428/b6262976a63040a6a65abdd5adb78f4f",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/03f95c9d692dde8b2835a416001bee755b3e0021a1285cf7091bd0deb64da428/result.json",
+      "result_sha256": "ed44c513d6aae2e945adca595b65384a926661fe252ffd22955a414b279cd44f",
+      "completed_tasks": {
+        "t2": {
+          "time": 17.8,
+          "observations": [
+            "o970056ad1cbc5c57"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 3,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-host_failure-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130000-host_failure-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.5,
+      "weighted_numerator": 5,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 5,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe431b66a63c9b4a0"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe431b66a63c9b4a0"
+      ],
+      "selected_complete_weight": 5,
+      "prompt_tokens": 1896,
+      "request_seconds": 3.666982510010712,
+      "selector_seconds": 0.02417106699431315,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4721630539999992,
+        "gpu_energy_joules": 799.76,
+        "gpu_seconds": 5.497726966015762,
+        "input_tokens": 1896,
+        "output_tokens": 107,
+        "requests": 1,
+        "wall_seconds": 6.017796961998101
+      },
+      "measured_gpu_energy_joules": 799.76,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/6ff8a31ab7d8921cfa1b9d86dde5a282e76b1eb50c162430a779942c5f7e488e/3cabdcff514f4595af92417d6267abc3",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/6ff8a31ab7d8921cfa1b9d86dde5a282e76b1eb50c162430a779942c5f7e488e/result.json",
+      "result_sha256": "a902f95cc1475a744dd4aafb8c65866d0e60d7db4b8c50c908836e68bf893090",
+      "completed_tasks": {
+        "t0": {
+          "time": 16.3,
+          "observations": [
+            "o0f29294a730cb308",
+            "oe431b66a63c9b4a0"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 3,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-host_failure-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130000-host_failure-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe3ba951b5eacb91f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe3ba951b5eacb91f"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1894,
+      "request_seconds": 6.0056751999945845,
+      "selector_seconds": 0.02299253598903306,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.418360228000001,
+        "gpu_energy_joules": 1249.99,
+        "gpu_seconds": 7.417754599999171,
+        "input_tokens": 1894,
+        "output_tokens": 184,
+        "requests": 1,
+        "wall_seconds": 7.9848381979973055
+      },
+      "measured_gpu_energy_joules": 1249.99,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/38a8f32db891ec1fde86d76341420d5b7ad76eb0ee89e1d73338ccb16f0b1020/6c89dffc29c54c3d86b74c9b51d45cb9",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/38a8f32db891ec1fde86d76341420d5b7ad76eb0ee89e1d73338ccb16f0b1020/result.json",
+      "result_sha256": "f3229808dcfbaf05e9939af9e8057767b5ea850ab6b8c3cbd0c9c787aa7bee2f",
+      "completed_tasks": {},
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 3,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-host_failure-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130000-host_failure-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe3ba951b5eacb91f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe3ba951b5eacb91f"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1894,
+      "request_seconds": 5.9144272029807325,
+      "selector_seconds": 0.022671662009088323,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.478363208000001,
+        "gpu_energy_joules": 1255.306,
+        "gpu_seconds": 7.311865322990343,
+        "input_tokens": 1894,
+        "output_tokens": 184,
+        "requests": 1,
+        "wall_seconds": 7.90593936300138
+      },
+      "measured_gpu_energy_joules": 1255.306,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/3229b088c6cc4cf49fc433f55ec499abe7c57ae6bf92651e8ab3ae3e086049db/7f0bc43fbc6c4716aeac5372a9a86e32",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/3229b088c6cc4cf49fc433f55ec499abe7c57ae6bf92651e8ab3ae3e086049db/result.json",
+      "result_sha256": "ef8f1bbcf022f5b28ff8c8b2769a852d3ff11bc94f691f874062ec2b677e4b82",
+      "completed_tasks": {},
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 4,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-host_failure-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130005-host_failure-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o85c1ff37699ef531",
+            "o893b1efe72c313b7"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o85c1ff37699ef531",
+        "o893b1efe72c313b7"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1895,
+      "request_seconds": 3.534889757982455,
+      "selector_seconds": 0.022788331989431754,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5015831359999972,
+        "gpu_energy_joules": 778.041,
+        "gpu_seconds": 5.041222108993679,
+        "input_tokens": 1895,
+        "output_tokens": 103,
+        "requests": 1,
+        "wall_seconds": 5.691422350995708
+      },
+      "measured_gpu_energy_joules": 778.041,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/bbd347489f1d77b2f271a4e54317b2ae2f6bb44149a3bd9aa42b996971b547eb/4ceffbaad5fe443c8979655b4998ccd0",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/bbd347489f1d77b2f271a4e54317b2ae2f6bb44149a3bd9aa42b996971b547eb/result.json",
+      "result_sha256": "9931673f692a31d8bdb6979fa45611b03a44df0c75e2ad15ed4fc859a72e89d3",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.0,
+          "observations": [
+            "o85c1ff37699ef531"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 4,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-host_failure-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130005-host_failure-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o85c1ff37699ef531",
+            "o893b1efe72c313b7"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o85c1ff37699ef531",
+        "o893b1efe72c313b7"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1895,
+      "request_seconds": 3.4650102440209594,
+      "selector_seconds": 0.02377498900750652,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5532144840000015,
+        "gpu_energy_joules": 736.797,
+        "gpu_seconds": 5.049243535991991,
+        "input_tokens": 1895,
+        "output_tokens": 103,
+        "requests": 1,
+        "wall_seconds": 5.621029941976303
+      },
+      "measured_gpu_energy_joules": 736.797,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/7e8a859a91fe32ed95da4fdc6fdce8cd061b395eb5aeb55991aa06e50bfff0ad/562259cf51864d78aecaf5874541dadc",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/7e8a859a91fe32ed95da4fdc6fdce8cd061b395eb5aeb55991aa06e50bfff0ad/result.json",
+      "result_sha256": "07750b609732ac084423a1e54f13d3cfd7cab9c9801c08a6e67dedb0d79d08b9",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.0,
+          "observations": [
+            "o85c1ff37699ef531"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 4,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-host_failure-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130005-host_failure-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.5454545454545454,
+      "weighted_numerator": 6,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 6,
+          "selected_ids": [
+            "o893b1efe72c313b7",
+            "odea8fa86e120f7ea"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o893b1efe72c313b7",
+        "odea8fa86e120f7ea"
+      ],
+      "selected_complete_weight": 6,
+      "prompt_tokens": 1891,
+      "request_seconds": 3.350436172011541,
+      "selector_seconds": 0.02712109699496068,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5006724380000023,
+        "gpu_energy_joules": 738.293,
+        "gpu_seconds": 4.894646984990686,
+        "input_tokens": 1891,
+        "output_tokens": 99,
+        "requests": 1,
+        "wall_seconds": 5.557378202996915
+      },
+      "measured_gpu_energy_joules": 738.293,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/8412477abe71d26458e8e95f5d9d9efd261b15aa211ec43e4be995ace55d7944/cf6624336756447094b2929f7ca17a6d",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/8412477abe71d26458e8e95f5d9d9efd261b15aa211ec43e4be995ace55d7944/result.json",
+      "result_sha256": "4e59b4087edc9acd1f8981c08663685c9077fa2b1389e0089b1f88f222393922",
+      "completed_tasks": {
+        "t0": {
+          "time": 15.9,
+          "observations": [
+            "o893b1efe72c313b7",
+            "odea8fa86e120f7ea"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 5,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-healthy-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130002-healthy-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o970056ad1cbc5c57",
+            "ode9facd4059b9841"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o970056ad1cbc5c57",
+        "ode9facd4059b9841"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1906,
+      "request_seconds": 2.524514534015907,
+      "selector_seconds": 0.00865909899584949,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5565529799999993,
+        "gpu_energy_joules": 570.135,
+        "gpu_seconds": 4.581323041988071,
+        "input_tokens": 1906,
+        "output_tokens": 67,
+        "requests": 1,
+        "wall_seconds": 5.173469100001967
+      },
+      "measured_gpu_energy_joules": 570.135,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/0193051f79f90774c3cde8288511507c77859a2dfe432c1a214992de3deca9bc/22efbf2e1f1340eb983c53c2978ef5d3",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/0193051f79f90774c3cde8288511507c77859a2dfe432c1a214992de3deca9bc/result.json",
+      "result_sha256": "ba14d944e43473fabb7770c03fd18d3cbbcc31d949b45d0fba77751f97877cb7",
+      "completed_tasks": {
+        "t2": {
+          "time": 15.1,
+          "observations": [
+            "o970056ad1cbc5c57"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 5,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-healthy-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130002-healthy-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 5,
+          "selected_ids": [
+            "ode9facd4059b9841",
+            "oe9905947f19b5805"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "ode9facd4059b9841",
+        "oe9905947f19b5805"
+      ],
+      "selected_complete_weight": 5,
+      "prompt_tokens": 1907,
+      "request_seconds": 2.346879438991891,
+      "selector_seconds": 0.026921345997834578,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.628726639,
+        "gpu_energy_joules": 555.506,
+        "gpu_seconds": 4.4470704330015,
+        "input_tokens": 1907,
+        "output_tokens": 65,
+        "requests": 1,
+        "wall_seconds": 5.002423391997581
+      },
+      "measured_gpu_energy_joules": 555.506,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/c8344cc17f558ba5e2b44f3fc34ac496ee46049c85151b882ad160678812d14c/3a576a582f20419d83301c5572051939",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/c8344cc17f558ba5e2b44f3fc34ac496ee46049c85151b882ad160678812d14c/result.json",
+      "result_sha256": "e6af841693df3b2b1a5110a1d3549c7a8e96f8c3b201f59661539d2d9a4a65b3",
+      "completed_tasks": {},
+      "regime": "healthy"
+    },
+    {
+      "block_index": 5,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-healthy-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130002-healthy-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o970056ad1cbc5c57",
+            "ode9facd4059b9841"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o970056ad1cbc5c57",
+        "ode9facd4059b9841"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1906,
+      "request_seconds": 2.2328546619974077,
+      "selector_seconds": 0.02427909299149178,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5915126469999983,
+        "gpu_energy_joules": 513.599,
+        "gpu_seconds": 3.805273826001212,
+        "input_tokens": 1906,
+        "output_tokens": 67,
+        "requests": 1,
+        "wall_seconds": 4.4551509599841665
+      },
+      "measured_gpu_energy_joules": 513.599,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/bb19aae92074c36933f508954bf5ca8d6243792926cd7d2c1dc663e9fd8acdfd/7ca242532c0a4219b4efd46c810db8bd",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/bb19aae92074c36933f508954bf5ca8d6243792926cd7d2c1dc663e9fd8acdfd/result.json",
+      "result_sha256": "964a362e8cfdcdb540155039e1fdc43ca9dc0f7a3c0f9a335ba1b715a40dc8a3",
+      "completed_tasks": {},
+      "regime": "healthy"
+    },
+    {
+      "block_index": 6,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-host_failure-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130002-host_failure-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 5,
+          "selected_ids": [
+            "ode9facd4059b9841",
+            "oe9905947f19b5805"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "ode9facd4059b9841",
+        "oe9905947f19b5805"
+      ],
+      "selected_complete_weight": 5,
+      "prompt_tokens": 1890,
+      "request_seconds": 2.340330912003992,
+      "selector_seconds": 0.02215055699343793,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4833975430000024,
+        "gpu_energy_joules": 549.008,
+        "gpu_seconds": 4.273900110012619,
+        "input_tokens": 1890,
+        "output_tokens": 65,
+        "requests": 1,
+        "wall_seconds": 4.868038579006679
+      },
+      "measured_gpu_energy_joules": 549.008,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/418827b29a1f5d9a22cbb873b0945b359e645ebd59449078f0fae34617aedffa/ed6ba946943a4487827b674aac2c48c0",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/418827b29a1f5d9a22cbb873b0945b359e645ebd59449078f0fae34617aedffa/result.json",
+      "result_sha256": "df5c9620039bcbf5438574a35582e4d417932a52ea7643122525ff851b4ef25e",
+      "completed_tasks": {},
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 6,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-host_failure-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130002-host_failure-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o970056ad1cbc5c57",
+            "ode9facd4059b9841"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o970056ad1cbc5c57",
+        "ode9facd4059b9841"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1889,
+      "request_seconds": 2.282581539999228,
+      "selector_seconds": 0.02297935899696313,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 2.306295862000006,
+        "gpu_energy_joules": 597.816,
+        "gpu_seconds": 5.214852958015399,
+        "input_tokens": 1889,
+        "output_tokens": 67,
+        "requests": 1,
+        "wall_seconds": 5.981931295973482
+      },
+      "measured_gpu_energy_joules": 597.816,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/cf81d1c81768a87859e275b8a5c4ba3a38d18a253c52aa479e38a72df09fac02/49ca9776e69648be925d84db5c3bf31c",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/cf81d1c81768a87859e275b8a5c4ba3a38d18a253c52aa479e38a72df09fac02/result.json",
+      "result_sha256": "239cefd3010222c2a0b12a54bbcdf8abb90d0efa4d6f8434cbbdfd5e1b5b1ab6",
+      "completed_tasks": {
+        "t2": {
+          "time": 15.1,
+          "observations": [
+            "o970056ad1cbc5c57"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 6,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130002-host_failure-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300020,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130002-host_failure-b2-s1",
+      "world_seed": 9130002,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o970056ad1cbc5c57",
+            "ode9facd4059b9841"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o970056ad1cbc5c57",
+        "ode9facd4059b9841"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1889,
+      "request_seconds": 2.2341626359848306,
+      "selector_seconds": 0.02541875297902152,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4060912969999961,
+        "gpu_energy_joules": 523.702,
+        "gpu_seconds": 3.9716562280082144,
+        "input_tokens": 1889,
+        "output_tokens": 67,
+        "requests": 1,
+        "wall_seconds": 4.557001681008842
+      },
+      "measured_gpu_energy_joules": 523.702,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/679a09fa56e7d7ff4e4d16d6b98d1f1a51b038f58cec3e82eb30da1efb82d753/b3263d7c49214ff7af61f5616b47bf2c",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/679a09fa56e7d7ff4e4d16d6b98d1f1a51b038f58cec3e82eb30da1efb82d753/result.json",
+      "result_sha256": "407d220fa53722a9e1c5927a5f83100e2f46b7c0416ae339ed1a31618b11c75c",
+      "completed_tasks": {
+        "t2": {
+          "time": 15.0,
+          "observations": [
+            "o970056ad1cbc5c57"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 7,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-healthy-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130003-healthy-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o0ad0ea7e74eb1e1d",
+            "o2a14647d46f17a02"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0ad0ea7e74eb1e1d",
+        "o2a14647d46f17a02"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1911,
+      "request_seconds": 3.6109464159817435,
+      "selector_seconds": 0.02595920499879867,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.7832837759999975,
+        "gpu_energy_joules": 821.217,
+        "gpu_seconds": 5.749397122010123,
+        "input_tokens": 1911,
+        "output_tokens": 105,
+        "requests": 1,
+        "wall_seconds": 6.3873972529836465
+      },
+      "measured_gpu_energy_joules": 821.217,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/fc84faefac9d86e254f4a1e7331632f8005391cbd4ffd690cbe71409aefb0c99/fe6c192dcaba4286bd0bf766e89d6234",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/fc84faefac9d86e254f4a1e7331632f8005391cbd4ffd690cbe71409aefb0c99/result.json",
+      "result_sha256": "eff6df879088201cbf068983b3b3c893ed2509ebde84d21fae666f29c7572859",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.3,
+          "observations": [
+            "o0ad0ea7e74eb1e1d"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 7,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-healthy-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130003-healthy-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o0ad0ea7e74eb1e1d",
+            "o2a14647d46f17a02"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0ad0ea7e74eb1e1d",
+        "o2a14647d46f17a02"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1911,
+      "request_seconds": 3.4681884919991717,
+      "selector_seconds": 0.02510374502162449,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.8166192039999984,
+        "gpu_energy_joules": 832.567,
+        "gpu_seconds": 6.209619361005025,
+        "input_tokens": 1911,
+        "output_tokens": 105,
+        "requests": 1,
+        "wall_seconds": 6.861746631999267
+      },
+      "measured_gpu_energy_joules": 832.567,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/e029475001c0ff0fefe1c202424e1ef7b369d9a3de4f369f7486fb89fda0cb91/a33754f855b743ee9256b7c4aeee5621",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/e029475001c0ff0fefe1c202424e1ef7b369d9a3de4f369f7486fb89fda0cb91/result.json",
+      "result_sha256": "bb3cc5fc020cb5ba8e385d5195981838f1a85dcecfeb42ceb38982d133709ea3",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.1,
+          "observations": [
+            "o0ad0ea7e74eb1e1d"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 7,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-healthy-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130003-healthy-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.5454545454545454,
+      "weighted_numerator": 6,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 6,
+          "selected_ids": [
+            "o2a14647d46f17a02",
+            "ob70f70908b345a6c"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o2a14647d46f17a02",
+        "ob70f70908b345a6c"
+      ],
+      "selected_complete_weight": 6,
+      "prompt_tokens": 1913,
+      "request_seconds": 3.696798131975811,
+      "selector_seconds": 0.007931036001536995,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5323746179999986,
+        "gpu_energy_joules": 826.674,
+        "gpu_seconds": 5.874559882009635,
+        "input_tokens": 1913,
+        "output_tokens": 109,
+        "requests": 1,
+        "wall_seconds": 6.3528774230217095
+      },
+      "measured_gpu_energy_joules": 826.674,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/3fba465142c2f94ce9e922eedacf2dcc3c17f5528a14a31073f5406afef00445/9094a79779aa42d38cb1f5262760d900",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/3fba465142c2f94ce9e922eedacf2dcc3c17f5528a14a31073f5406afef00445/result.json",
+      "result_sha256": "682bb718deaa47bc25f534c584a16b2c4a5508161253b2fef6ed37191e6c8fdd",
+      "completed_tasks": {
+        "t2": {
+          "time": 16.3,
+          "observations": [
+            "o2a14647d46f17a02",
+            "ob70f70908b345a6c"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 8,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-host_failure-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130004-host_failure-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.375,
+      "weighted_numerator": 3,
+      "weighted_denominator": 8,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o4e199e2c9ecc99f5",
+            "oeacaa4e4c5cbdb1e"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o4e199e2c9ecc99f5",
+        "oeacaa4e4c5cbdb1e"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1876,
+      "request_seconds": 5.3146156139846426,
+      "selector_seconds": 0.07288315100595355,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5330474699999996,
+        "gpu_energy_joules": 1148.484,
+        "gpu_seconds": 7.0287508530018385,
+        "input_tokens": 1876,
+        "output_tokens": 160,
+        "requests": 1,
+        "wall_seconds": 7.563273656007368
+      },
+      "measured_gpu_energy_joules": 1148.484,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/266ade9aa2d96d0baf0e8cf386d827476ee58d7eca2750a59429f4037a0978f6/ca3ff0158ada43cf8345eeee4e875775",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/266ade9aa2d96d0baf0e8cf386d827476ee58d7eca2750a59429f4037a0978f6/result.json",
+      "result_sha256": "668cf4c26c3317b1c323a19e2a8f23ff53c451c96f1f13bdd7b8f0a738f80db6",
+      "completed_tasks": {
+        "t1": {
+          "time": 18.3,
+          "observations": [
+            "o4e199e2c9ecc99f5"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 8,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-host_failure-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130004-host_failure-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.5,
+      "weighted_numerator": 4,
+      "weighted_denominator": 8,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "oeacaa4e4c5cbdb1e",
+            "ofe49e51ed44dd568"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "oeacaa4e4c5cbdb1e",
+        "ofe49e51ed44dd568"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1873,
+      "request_seconds": 5.1988314210029785,
+      "selector_seconds": 0.024750723998295143,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4200148219999988,
+        "gpu_energy_joules": 1121.137,
+        "gpu_seconds": 6.691670372005319,
+        "input_tokens": 1873,
+        "output_tokens": 157,
+        "requests": 1,
+        "wall_seconds": 7.196669566998025
+      },
+      "measured_gpu_energy_joules": 1121.137,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/acde566cc45e97740af9bdd5532f84e597e4d2f14b830dda24c887535be757e6/73b6e7347554413981543b0b11cf87f3",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/acde566cc45e97740af9bdd5532f84e597e4d2f14b830dda24c887535be757e6/result.json",
+      "result_sha256": "20a42d6c8bae27762f4910753276261fd32a15d0f9e28dc688d89bfed74e2610",
+      "completed_tasks": {
+        "t2": {
+          "time": 18.1,
+          "observations": [
+            "oeacaa4e4c5cbdb1e",
+            "ofe49e51ed44dd568"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 8,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-host_failure-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130004-host_failure-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.375,
+      "weighted_numerator": 3,
+      "weighted_denominator": 8,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o4e199e2c9ecc99f5",
+            "oeacaa4e4c5cbdb1e"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o4e199e2c9ecc99f5",
+        "oeacaa4e4c5cbdb1e"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1876,
+      "request_seconds": 5.138929901004303,
+      "selector_seconds": 0.02556159399682656,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6288677289999995,
+        "gpu_energy_joules": 1140.937,
+        "gpu_seconds": 6.776475674007088,
+        "input_tokens": 1876,
+        "output_tokens": 160,
+        "requests": 1,
+        "wall_seconds": 7.405727953999303
+      },
+      "measured_gpu_energy_joules": 1140.937,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/57376c7d78b75fb1fe47157c78d107c00d4a2de24c8863e77273c8bbfd508ec0/05f27b4986ac431a859186594e365eca",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/57376c7d78b75fb1fe47157c78d107c00d4a2de24c8863e77273c8bbfd508ec0/result.json",
+      "result_sha256": "5b26cdfda3592ae5d3594cc05362ead2488cc4796aaf242dcd32f0c027d8986d",
+      "completed_tasks": {
+        "t1": {
+          "time": 17.7,
+          "observations": [
+            "o4e199e2c9ecc99f5"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 9,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-healthy-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130005-healthy-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.5454545454545454,
+      "weighted_numerator": 6,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 6,
+          "selected_ids": [
+            "o893b1efe72c313b7",
+            "odea8fa86e120f7ea"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o893b1efe72c313b7",
+        "odea8fa86e120f7ea"
+      ],
+      "selected_complete_weight": 6,
+      "prompt_tokens": 1909,
+      "request_seconds": 3.5252125409897417,
+      "selector_seconds": 0.008830809005303308,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5882575859999974,
+        "gpu_energy_joules": 827.042,
+        "gpu_seconds": 5.762646899995161,
+        "input_tokens": 1909,
+        "output_tokens": 99,
+        "requests": 1,
+        "wall_seconds": 6.412356120010372
+      },
+      "measured_gpu_energy_joules": 827.042,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/f160fc99013eae9732db79f0262ee22b9f04fd209fe9ff4ee8f9b321aa8c2418/2e6dff1b45dc4164ac0604c084a79ab2",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/f160fc99013eae9732db79f0262ee22b9f04fd209fe9ff4ee8f9b321aa8c2418/result.json",
+      "result_sha256": "60c893aa49c0fe633c601f3f49acdf82c3004906dcf33d2dc87c42425b3f7572",
+      "completed_tasks": {
+        "t0": {
+          "time": 15.9,
+          "observations": [
+            "o893b1efe72c313b7",
+            "odea8fa86e120f7ea"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 9,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-healthy-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130005-healthy-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o85c1ff37699ef531",
+            "o893b1efe72c313b7"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o85c1ff37699ef531",
+        "o893b1efe72c313b7"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1913,
+      "request_seconds": 2.464368432003539,
+      "selector_seconds": 0.007998379005584866,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5469053009999953,
+        "gpu_energy_joules": 575.261,
+        "gpu_seconds": 4.468091150018154,
+        "input_tokens": 1913,
+        "output_tokens": 69,
+        "requests": 1,
+        "wall_seconds": 5.027279835980153
+      },
+      "measured_gpu_energy_joules": 575.261,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/e7ba62c4a7112da1dc6fc99b6267f8be48b99c60107981cf4ad71af350778235/36e5695de3a34a479609b51b08cbd8f6",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/e7ba62c4a7112da1dc6fc99b6267f8be48b99c60107981cf4ad71af350778235/result.json",
+      "result_sha256": "9e7914e4a6f2ce9dae3ffa80586dd9ef2b2182b57d3c15fa9c4fc645b3006c53",
+      "completed_tasks": {
+        "t1": {
+          "time": 15.0,
+          "observations": [
+            "o85c1ff37699ef531"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 9,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-healthy-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130005-healthy-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o85c1ff37699ef531",
+            "o893b1efe72c313b7"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o85c1ff37699ef531",
+        "o893b1efe72c313b7"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1913,
+      "request_seconds": 2.434289811004419,
+      "selector_seconds": 0.007682663010200486,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6194153750000027,
+        "gpu_energy_joules": 568.092,
+        "gpu_seconds": 4.368479088996537,
+        "input_tokens": 1913,
+        "output_tokens": 69,
+        "requests": 1,
+        "wall_seconds": 4.932792804989731
+      },
+      "measured_gpu_energy_joules": 568.092,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/0cb6f63cc6a89e43399a712af8408788a2d2899a6445f32e542ac0c3288080c0/c2f8ac48b61c418dbeda81cec3e91319",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/0cb6f63cc6a89e43399a712af8408788a2d2899a6445f32e542ac0c3288080c0/result.json",
+      "result_sha256": "87dd85aed55d623bea5adb588c01910756f3dbc407a7fa4f6cd8d38cef2a7293",
+      "completed_tasks": {
+        "t1": {
+          "time": 15.0,
+          "observations": [
+            "o85c1ff37699ef531"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 10,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-partition-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130005-partition-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 11,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o85c1ff37699ef531",
+            "o893b1efe72c313b7"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o85c1ff37699ef531",
+        "o893b1efe72c313b7"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1621,
+      "request_seconds": 3.603547956008697,
+      "selector_seconds": 0.00841955401119776,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5631433260000023,
+        "gpu_energy_joules": 792.578,
+        "gpu_seconds": 5.184217706002528,
+        "input_tokens": 1621,
+        "output_tokens": 107,
+        "requests": 1,
+        "wall_seconds": 5.789525141008198
+      },
+      "measured_gpu_energy_joules": 792.578,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/ce0a042615cebc4c4da8fbfe9b9a34f2ab1e24e8e67ff576a528d882f3116e84/42919326f2084c25af92dd11dc5cbbc7",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/ce0a042615cebc4c4da8fbfe9b9a34f2ab1e24e8e67ff576a528d882f3116e84/result.json",
+      "result_sha256": "b461c56b37a0b9a7c70d8b2b51af7314d03d08a56ef8bc2d4d9fc3582f0e9667",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 10,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-partition-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130005-partition-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 11,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o85c1ff37699ef531",
+            "o893b1efe72c313b7"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o85c1ff37699ef531",
+        "o893b1efe72c313b7"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1621,
+      "request_seconds": 3.497336202999577,
+      "selector_seconds": 0.009752710000611842,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5682026170000043,
+        "gpu_energy_joules": 790.004,
+        "gpu_seconds": 5.310045877005905,
+        "input_tokens": 1621,
+        "output_tokens": 107,
+        "requests": 1,
+        "wall_seconds": 5.905727953999303
+      },
+      "measured_gpu_energy_joules": 790.004,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/d6f5bee8f132e9dabc5fa19d28373ac01cd7ba3b1959ae4fe62029bfc320f762/04af34caf8ad40bebcd454ef730a6468",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/d6f5bee8f132e9dabc5fa19d28373ac01cd7ba3b1959ae4fe62029bfc320f762/result.json",
+      "result_sha256": "0ee69e136d01397db86ac277b5318b80dd2abe6c4e46f8462c5aeab62392d215",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 10,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130005-partition-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300050,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130005-partition-b2-s1",
+      "world_seed": 9130005,
+      "completion": 0.5454545454545454,
+      "weighted_numerator": 6,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 6,
+          "selected_ids": [
+            "o893b1efe72c313b7",
+            "odea8fa86e120f7ea"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o893b1efe72c313b7",
+        "odea8fa86e120f7ea"
+      ],
+      "selected_complete_weight": 6,
+      "prompt_tokens": 1617,
+      "request_seconds": 5.464481182018062,
+      "selector_seconds": 0.007285099010914564,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6191088420000028,
+        "gpu_energy_joules": 1168.06,
+        "gpu_seconds": 7.20525163700222,
+        "input_tokens": 1617,
+        "output_tokens": 163,
+        "requests": 1,
+        "wall_seconds": 7.911212211009115
+      },
+      "measured_gpu_energy_joules": 1168.06,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/f3c9c8f4c77a21887ede1ac6594a69b5ab795df5a2a4d71b02b96dd0e65b2330/1542c8051da842ca8613a6e3c9dadc69",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/f3c9c8f4c77a21887ede1ac6594a69b5ab795df5a2a4d71b02b96dd0e65b2330/result.json",
+      "result_sha256": "76f5f06ca94e446457f9a91f73273c40aefc8893516e05aafc2b4d0c569ce0c2",
+      "completed_tasks": {
+        "t0": {
+          "time": 17.9,
+          "observations": [
+            "o893b1efe72c313b7",
+            "odea8fa86e120f7ea"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 11,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-partition-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130000-partition-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe3ba951b5eacb91f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe3ba951b5eacb91f"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1620,
+      "request_seconds": 5.711848684994038,
+      "selector_seconds": 0.02054846301325597,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6390908309999972,
+        "gpu_energy_joules": 1249.019,
+        "gpu_seconds": 7.488911538996035,
+        "input_tokens": 1620,
+        "output_tokens": 174,
+        "requests": 1,
+        "wall_seconds": 8.100677650014404
+      },
+      "measured_gpu_energy_joules": 1249.019,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/638645ffbd1f47787f87473cb5818b6e9098dd9192ea51b0231af6ceec3c1d54/aa20ad8a14a344c6b304e3d909a7ffa1",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/638645ffbd1f47787f87473cb5818b6e9098dd9192ea51b0231af6ceec3c1d54/result.json",
+      "result_sha256": "e2cf9c0d70fae847a8bb53a9d971c0658d0ddccc94288fba08240978bc6c8fbb",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 11,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-partition-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130000-partition-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.5,
+      "weighted_numerator": 5,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 5,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe431b66a63c9b4a0"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe431b66a63c9b4a0"
+      ],
+      "selected_complete_weight": 5,
+      "prompt_tokens": 1622,
+      "request_seconds": 3.678696405986557,
+      "selector_seconds": 0.02181913302047178,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4707225599999987,
+        "gpu_energy_joules": 808.036,
+        "gpu_seconds": 5.381992668000748,
+        "input_tokens": 1622,
+        "output_tokens": 107,
+        "requests": 1,
+        "wall_seconds": 5.941912812995724
+      },
+      "measured_gpu_energy_joules": 808.036,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/c3d159ed6158acea993c80acc4882ffa26024fd348a3525af6624860e7c85d9a/058e681a66b64699aa4967bf7f4df86e",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/c3d159ed6158acea993c80acc4882ffa26024fd348a3525af6624860e7c85d9a/result.json",
+      "result_sha256": "6e37a48e1dd7cfd9d99f21674e8f7659d749efce372feab7232c992d541e6149",
+      "completed_tasks": {
+        "t0": {
+          "time": 16.3,
+          "observations": [
+            "o0f29294a730cb308",
+            "oe431b66a63c9b4a0"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 11,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130000-partition-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300000,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130000-partition-b2-s1",
+      "world_seed": 9130000,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o0f29294a730cb308",
+            "oe3ba951b5eacb91f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "reflection summary exceeds64 allowed ASCII characters": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "o0f29294a730cb308",
+        "oe3ba951b5eacb91f"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1620,
+      "request_seconds": 5.589809448982123,
+      "selector_seconds": 0.022379308997187763,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5274575890000008,
+        "gpu_energy_joules": 1213.672,
+        "gpu_seconds": 7.090899434988387,
+        "input_tokens": 1620,
+        "output_tokens": 174,
+        "requests": 1,
+        "wall_seconds": 7.717721226013964
+      },
+      "measured_gpu_energy_joules": 1213.672,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/28b0c1c7c2072c744385adab19ea75c2b50fc340589c724be72146c6905270ab/807a444307ac4742a2aa5b412b58c74b",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/28b0c1c7c2072c744385adab19ea75c2b50fc340589c724be72146c6905270ab/result.json",
+      "result_sha256": "08eb57b4903092f575a18fb0b3b4bcf547d207ab8b4a3d86d7028e6230ee7a0a",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 12,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-healthy-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130001-healthy-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 10,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "oc92112620d12ba4f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "oc92112620d12ba4f"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1912,
+      "request_seconds": 2.6667864420160186,
+      "selector_seconds": 0.010161807003896683,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6840329360000013,
+        "gpu_energy_joules": 608.152,
+        "gpu_seconds": 4.723972370993579,
+        "input_tokens": 1912,
+        "output_tokens": 69,
+        "requests": 1,
+        "wall_seconds": 5.240095585992094
+      },
+      "measured_gpu_energy_joules": 608.152,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/cf3782512e8ea0ed9477519300abcaf065c4ffdaed1b7b84a03b38000fee3b5e/f9b39521bb7649fb8b70cb136644e3e7",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/cf3782512e8ea0ed9477519300abcaf065c4ffdaed1b7b84a03b38000fee3b5e/result.json",
+      "result_sha256": "8d7f1f98d763ade683715870107a1f1a74a40cc4b7cb8196b0c4d09d7b6ccf37",
+      "completed_tasks": {},
+      "regime": "healthy"
+    },
+    {
+      "block_index": 12,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-healthy-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130001-healthy-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "o33398a68beb10df5"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "o33398a68beb10df5"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1911,
+      "request_seconds": 5.37592299800599,
+      "selector_seconds": 0.00904372800141573,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.7447687399999907,
+        "gpu_energy_joules": 1178.678,
+        "gpu_seconds": 7.280819385021459,
+        "input_tokens": 1911,
+        "output_tokens": 163,
+        "requests": 1,
+        "wall_seconds": 8.026613012974849
+      },
+      "measured_gpu_energy_joules": 1178.678,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/eeea2e076add3d07bb1213589a8f0fac826e04435fed6355901b4d34ed083bcb/ca1e880181b842d8b43dc5023cd19062",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/eeea2e076add3d07bb1213589a8f0fac826e04435fed6355901b4d34ed083bcb/result.json",
+      "result_sha256": "cd4a709d5f39c39b5ea90447a20a311fe9e40f241ba796b51a22ace5ba38e2f4",
+      "completed_tasks": {
+        "t1": {
+          "time": 17.9,
+          "observations": [
+            "o33398a68beb10df5"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 12,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-healthy-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130001-healthy-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "o33398a68beb10df5"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "o33398a68beb10df5"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1911,
+      "request_seconds": 5.2362752630142495,
+      "selector_seconds": 0.02438333601457998,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.733549595999989,
+        "gpu_energy_joules": 1175.53,
+        "gpu_seconds": 7.114202119002584,
+        "input_tokens": 1911,
+        "output_tokens": 163,
+        "requests": 1,
+        "wall_seconds": 7.846168307005428
+      },
+      "measured_gpu_energy_joules": 1175.53,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/cd4c909c8731fa9cb71621064061035f6ecd73242d8076c5eef16e11f3e3206a/3579fbdf71d64ff7a76908eeeee8c12b",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/cd4c909c8731fa9cb71621064061035f6ecd73242d8076c5eef16e11f3e3206a/result.json",
+      "result_sha256": "8d26e75802d668d43800879fc20c1b97ce7611a943052247c5176b374eef3422",
+      "completed_tasks": {
+        "t1": {
+          "time": 18.1,
+          "observations": [
+            "o33398a68beb10df5"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 13,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-healthy-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130004-healthy-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.375,
+      "weighted_numerator": 3,
+      "weighted_denominator": 8,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o4e199e2c9ecc99f5",
+            "oeacaa4e4c5cbdb1e"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o4e199e2c9ecc99f5",
+        "oeacaa4e4c5cbdb1e"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1894,
+      "request_seconds": 5.701202906988328,
+      "selector_seconds": 0.025403476000064984,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.7670035469999874,
+        "gpu_energy_joules": 1256.945,
+        "gpu_seconds": 7.617914444999769,
+        "input_tokens": 1894,
+        "output_tokens": 171,
+        "requests": 1,
+        "wall_seconds": 8.363792582997121
+      },
+      "measured_gpu_energy_joules": 1256.945,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/be8edf71766de2ab90f6cfb89080306c53f5eb01099d5f61efa96cdde4f7635c/0394de17ab474b5a9ae3aa5d30328546",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/be8edf71766de2ab90f6cfb89080306c53f5eb01099d5f61efa96cdde4f7635c/result.json",
+      "result_sha256": "ee0a4937f51ca16f7b3c6d7057d56fafcb030784b980891996a879eae5096358",
+      "completed_tasks": {
+        "t1": {
+          "time": 18.5,
+          "observations": [
+            "o4e199e2c9ecc99f5"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 13,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-healthy-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130004-healthy-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.375,
+      "weighted_numerator": 3,
+      "weighted_denominator": 8,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o4e199e2c9ecc99f5",
+            "oeacaa4e4c5cbdb1e"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o4e199e2c9ecc99f5",
+        "oeacaa4e4c5cbdb1e"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1894,
+      "request_seconds": 5.480165766988648,
+      "selector_seconds": 0.023115363001124933,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.7741038989999964,
+        "gpu_energy_joules": 1242.961,
+        "gpu_seconds": 7.5533016310073435,
+        "input_tokens": 1894,
+        "output_tokens": 171,
+        "requests": 1,
+        "wall_seconds": 8.208689941006014
+      },
+      "measured_gpu_energy_joules": 1242.961,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/56d6c0a59c871aca0fac9a52798a84dc5571ce4dee07ffa2181dea6f9a61d90a/36d27ddbc4fe4977a496d1ba5656fe4c",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/56d6c0a59c871aca0fac9a52798a84dc5571ce4dee07ffa2181dea6f9a61d90a/result.json",
+      "result_sha256": "d69a149dc6a672f57a18f2bcafbaafb113dc092611992763a6e5f05d3c0fa478",
+      "completed_tasks": {
+        "t1": {
+          "time": 18.5,
+          "observations": [
+            "o4e199e2c9ecc99f5"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 13,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-healthy-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130004-healthy-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.5,
+      "weighted_numerator": 4,
+      "weighted_denominator": 8,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a6",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "oeacaa4e4c5cbdb1e",
+            "ofe49e51ed44dd568"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "oeacaa4e4c5cbdb1e",
+        "ofe49e51ed44dd568"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1891,
+      "request_seconds": 5.789891346998047,
+      "selector_seconds": 0.024673959997016937,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.7424182059999964,
+        "gpu_energy_joules": 1287.415,
+        "gpu_seconds": 7.921908860997064,
+        "input_tokens": 1891,
+        "output_tokens": 174,
+        "requests": 1,
+        "wall_seconds": 8.536482757976046
+      },
+      "measured_gpu_energy_joules": 1287.415,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/eeb118e3d18e38f2c036444ab1d1a164a40f353b43ea2b432ddf8894b219538a/c35319b9c7f3460084f0a2776ffbfe57",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/eeb118e3d18e38f2c036444ab1d1a164a40f353b43ea2b432ddf8894b219538a/result.json",
+      "result_sha256": "be1df5f45bfd7e0c079deb1547833e1aca09d56e02767814690ec4763779e013",
+      "completed_tasks": {
+        "t2": {
+          "time": 18.5,
+          "observations": [
+            "oeacaa4e4c5cbdb1e",
+            "ofe49e51ed44dd568"
+          ]
+        }
+      },
+      "regime": "healthy"
+    },
+    {
+      "block_index": 14,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-host_failure-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130001-host_failure-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "o33398a68beb10df5"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "o33398a68beb10df5"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1893,
+      "request_seconds": 5.768339681002544,
+      "selector_seconds": 0.0075306200014892966,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4983687470000007,
+        "gpu_energy_joules": 1257.196,
+        "gpu_seconds": 7.2575035790214315,
+        "input_tokens": 1893,
+        "output_tokens": 174,
+        "requests": 1,
+        "wall_seconds": 7.916471687989542
+      },
+      "measured_gpu_energy_joules": 1257.196,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/f9cfec6e31ca27f5a25cf9e027ffd3d8cdb035fb05ef731f35c139e5b8226645/dbc396c7f37c449ca37d97690b894801",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/f9cfec6e31ca27f5a25cf9e027ffd3d8cdb035fb05ef731f35c139e5b8226645/result.json",
+      "result_sha256": "b842f74ff054bcd48cbc698d027ea6affcb9536644a5b7ad3304f84bcb2f43c3",
+      "completed_tasks": {
+        "t1": {
+          "time": 18.4,
+          "observations": [
+            "o33398a68beb10df5"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 14,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-host_failure-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130001-host_failure-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.4,
+      "weighted_numerator": 4,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "oc92112620d12ba4f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "oc92112620d12ba4f"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1894,
+      "request_seconds": 6.000341645994922,
+      "selector_seconds": 0.024183459987398237,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6083590850000036,
+        "gpu_energy_joules": 1306.853,
+        "gpu_seconds": 7.720000739005627,
+        "input_tokens": 1894,
+        "output_tokens": 182,
+        "requests": 1,
+        "wall_seconds": 8.337524725007825
+      },
+      "measured_gpu_energy_joules": 1306.853,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/bc4b4fba2b886cec0650b62683fd8d8e6057d7044ebff41a188598050bc36629/cd00d2babd1840dc877061c8ba977b70",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/bc4b4fba2b886cec0650b62683fd8d8e6057d7044ebff41a188598050bc36629/result.json",
+      "result_sha256": "b6acfb87e811d86c1fc7842e75fe46596dd31b6c15dd215783e5d4df6b30f454",
+      "completed_tasks": {
+        "t0": {
+          "time": 18.7,
+          "observations": [
+            "o02fbc7ac77e53ff8",
+            "oc92112620d12ba4f"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 14,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-host_failure-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130001-host_failure-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "o33398a68beb10df5"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "o33398a68beb10df5"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1893,
+      "request_seconds": 5.325847619998967,
+      "selector_seconds": 0.008410788024775684,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4810470190000018,
+        "gpu_energy_joules": 1199.667,
+        "gpu_seconds": 7.227023793995613,
+        "input_tokens": 1893,
+        "output_tokens": 164,
+        "requests": 1,
+        "wall_seconds": 7.90239728699089
+      },
+      "measured_gpu_energy_joules": 1199.667,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/5a9eb10719d5373a82c08681128807ec03c726f3cbdb70bdf88dcee18d3b0ec0/115eac81948f4eec9e813a4e8c7f1975",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/5a9eb10719d5373a82c08681128807ec03c726f3cbdb70bdf88dcee18d3b0ec0/result.json",
+      "result_sha256": "6c12f9eb4d811cd1b3c152865faa3a83ccbb9e3db6b40fcbab3971c1f3cfd157",
+      "completed_tasks": {
+        "t1": {
+          "time": 17.8,
+          "observations": [
+            "o33398a68beb10df5"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 15,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-host_failure-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130003-host_failure-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.5454545454545454,
+      "weighted_numerator": 6,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 6,
+          "selected_ids": [
+            "o2a14647d46f17a02",
+            "ob70f70908b345a6c"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o2a14647d46f17a02",
+        "ob70f70908b345a6c"
+      ],
+      "selected_complete_weight": 6,
+      "prompt_tokens": 1895,
+      "request_seconds": 3.802805958985118,
+      "selector_seconds": 0.02389144300832413,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.690513439,
+        "gpu_energy_joules": 864.584,
+        "gpu_seconds": 5.714596722013084,
+        "input_tokens": 1895,
+        "output_tokens": 109,
+        "requests": 1,
+        "wall_seconds": 6.294278094981564
+      },
+      "measured_gpu_energy_joules": 864.584,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/e624171d7edca6dd0f0b2aa7981453c4a1ee395b940f1cbcd7928e378c029bb2/ae42721051824bf98fbfc577c4cc8876",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/e624171d7edca6dd0f0b2aa7981453c4a1ee395b940f1cbcd7928e378c029bb2/result.json",
+      "result_sha256": "d3d77657ae6790c75afe6ab477f4a04d97b75eaf25a5d6d5e5be0c905fbb60e5",
+      "completed_tasks": {
+        "t2": {
+          "time": 16.5,
+          "observations": [
+            "o2a14647d46f17a02",
+            "ob70f70908b345a6c"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 15,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-host_failure-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130003-host_failure-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o0ad0ea7e74eb1e1d",
+            "o2a14647d46f17a02"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0ad0ea7e74eb1e1d",
+        "o2a14647d46f17a02"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1893,
+      "request_seconds": 3.5962158979964443,
+      "selector_seconds": 0.025555183994583786,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.503332567000001,
+        "gpu_energy_joules": 795.966,
+        "gpu_seconds": 5.094035841000732,
+        "input_tokens": 1893,
+        "output_tokens": 105,
+        "requests": 1,
+        "wall_seconds": 5.807254756015027
+      },
+      "measured_gpu_energy_joules": 795.966,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/d2c1f5eb0ba4b1941f6125f8943ba1db8a6da88ff9fb7b6bcc29a2428d74445b/8938f1e156b2490fa9919d2a1f7748a6",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/d2c1f5eb0ba4b1941f6125f8943ba1db8a6da88ff9fb7b6bcc29a2428d74445b/result.json",
+      "result_sha256": "818ad82a0c9f8ff1cbe88633e6e3d3f2cb244ad540ad7ec06c5bcd7a41089bcd",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.4,
+          "observations": [
+            "o0ad0ea7e74eb1e1d"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 15,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130003-host_failure-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300030,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130003-host_failure-b2-s1",
+      "world_seed": 9130003,
+      "completion": 0.36363636363636365,
+      "weighted_numerator": 4,
+      "weighted_denominator": 11,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o0ad0ea7e74eb1e1d",
+            "o2a14647d46f17a02"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o0ad0ea7e74eb1e1d",
+        "o2a14647d46f17a02"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1893,
+      "request_seconds": 3.441893269016873,
+      "selector_seconds": 0.008878065011231229,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5175555400000036,
+        "gpu_energy_joules": 788.874,
+        "gpu_seconds": 5.127548933000071,
+        "input_tokens": 1893,
+        "output_tokens": 105,
+        "requests": 1,
+        "wall_seconds": 5.700898348994087
+      },
+      "measured_gpu_energy_joules": 788.874,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/000db06976fa48be5d429bd70e488c49ef1f65db75492c86ea0be92631f9cf7a/164ff90984eb4cf88972bd9b18bb2c0b",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/000db06976fa48be5d429bd70e488c49ef1f65db75492c86ea0be92631f9cf7a/result.json",
+      "result_sha256": "07ce5d39043e903cf018fd0dc2bb69e62452b0100f572d6598294138d451b2ae",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.0,
+          "observations": [
+            "o0ad0ea7e74eb1e1d"
+          ]
+        }
+      },
+      "regime": "host_failure"
+    },
+    {
+      "block_index": 16,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-partition-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130004-partition-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 8,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o4e199e2c9ecc99f5",
+            "oeacaa4e4c5cbdb1e"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o4e199e2c9ecc99f5",
+        "oeacaa4e4c5cbdb1e"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1608,
+      "request_seconds": 5.7035617660149,
+      "selector_seconds": 0.022845747007522732,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.725774350000009,
+        "gpu_energy_joules": 1260.806,
+        "gpu_seconds": 7.481559225008823,
+        "input_tokens": 1608,
+        "output_tokens": 174,
+        "requests": 1,
+        "wall_seconds": 8.104862217005575
+      },
+      "measured_gpu_energy_joules": 1260.806,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/14573bd1de1aa22213022e45da8204d903313021a9f427653fc4be69f028107c/f653bf398a8c49478dcb1100acdd3a43",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/14573bd1de1aa22213022e45da8204d903313021a9f427653fc4be69f028107c/result.json",
+      "result_sha256": "f6402fdf72855a2460911aa573d60defe0f939885615d6ad1a96f700dce83b7a",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 16,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-partition-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130004-partition-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 8,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o4e199e2c9ecc99f5",
+            "oeacaa4e4c5cbdb1e"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o4e199e2c9ecc99f5",
+        "oeacaa4e4c5cbdb1e"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1608,
+      "request_seconds": 3.38159660200472,
+      "selector_seconds": 0.010698705009417608,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.4865647439999918,
+        "gpu_energy_joules": 757.203,
+        "gpu_seconds": 4.844659310008865,
+        "input_tokens": 1608,
+        "output_tokens": 104,
+        "requests": 1,
+        "wall_seconds": 5.488610992993927
+      },
+      "measured_gpu_energy_joules": 757.203,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/c9e92a5e706b71f8c71282212049e58cf4ac04b03077c0528b323a4193861133/3aa1e058e80a4cac89d7f3f44a350d01",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/c9e92a5e706b71f8c71282212049e58cf4ac04b03077c0528b323a4193861133/result.json",
+      "result_sha256": "e34b857b9f78354e6b7f1302a370427caafe5ef141adfdde12d0b72e86db9430",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 16,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130004-partition-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300040,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130004-partition-b2-s1",
+      "world_seed": 9130004,
+      "completion": 0.0,
+      "weighted_numerator": 0,
+      "weighted_denominator": 8,
+      "valid_tasks": 0,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "oeacaa4e4c5cbdb1e",
+            "ofe49e51ed44dd568"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {
+        "truncated/nonstop model output": 1
+      },
+      "admitted_plans": 0,
+      "final_selected_ids": [
+        "oeacaa4e4c5cbdb1e",
+        "ofe49e51ed44dd568"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1605,
+      "request_seconds": 6.3237535179941915,
+      "selector_seconds": 0.017722949996823445,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5746623590000013,
+        "gpu_energy_joules": 1369.436,
+        "gpu_seconds": 7.774997002998134,
+        "input_tokens": 1605,
+        "output_tokens": 192,
+        "requests": 1,
+        "wall_seconds": 8.33703922200948
+      },
+      "measured_gpu_energy_joules": 1369.436,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/5ad89c76af4a53c854357e18bea124617210c13bbbaf6f2dd7ef7cbdd4f799a2/082b15e100f94402b2cb6d8e44b8f5b1",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/5ad89c76af4a53c854357e18bea124617210c13bbbaf6f2dd7ef7cbdd4f799a2/result.json",
+      "result_sha256": "811bd81dabcea8505ea685f35ab241efa5fd9f94ffbe9a4699d2bfc01d3f7b6b",
+      "completed_tasks": {},
+      "regime": "partition"
+    },
+    {
+      "block_index": 17,
+      "condition": "exact_fractional",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-partition-b2-s1|exact_fractional|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 0,
+      "world_id": "evidence-complementary-9130001-partition-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "exact_fractional",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "o33398a68beb10df5"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "o33398a68beb10df5"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1619,
+      "request_seconds": 5.458472469996195,
+      "selector_seconds": 0.007521018997067586,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6190198119999906,
+        "gpu_energy_joules": 1219.722,
+        "gpu_seconds": 7.345027661998756,
+        "input_tokens": 1619,
+        "output_tokens": 165,
+        "requests": 1,
+        "wall_seconds": 8.02077196299797
+      },
+      "measured_gpu_energy_joules": 1219.722,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/afe6c97e017f5cae64295e5278ac3d74dacf148a03c67955ea94338ff52a98b4/5e5cf9ced8ef44eab95467ead8bdad55",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/afe6c97e017f5cae64295e5278ac3d74dacf148a03c67955ea94338ff52a98b4/result.json",
+      "result_sha256": "a91c3078285af6d46f7decbbf3519e6c459da570a67738e5a620717458d2ac8d",
+      "completed_tasks": {
+        "t1": {
+          "time": 18.3,
+          "observations": [
+            "o33398a68beb10df5"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 17,
+      "condition": "evidence_sets",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-partition-b2-s1|evidence_sets|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 1,
+      "world_id": "evidence-complementary-9130001-partition-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.4,
+      "weighted_numerator": 4,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 1,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "evidence_sets",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 4,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "oc92112620d12ba4f"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "oc92112620d12ba4f"
+      ],
+      "selected_complete_weight": 4,
+      "prompt_tokens": 1620,
+      "request_seconds": 3.4827106170123443,
+      "selector_seconds": 0.007052108005154878,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.5891533700000053,
+        "gpu_energy_joules": 796.375,
+        "gpu_seconds": 5.507054927991703,
+        "input_tokens": 1620,
+        "output_tokens": 101,
+        "requests": 1,
+        "wall_seconds": 6.0393783659965266
+      },
+      "measured_gpu_energy_joules": 796.375,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/c4287cd864469146d3a7ba6c45fcff9e2faa837bb744d94ec6fae2c187c87801/2ea2b7cd06f940b4aa61b36991647168",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/c4287cd864469146d3a7ba6c45fcff9e2faa837bb744d94ec6fae2c187c87801/result.json",
+      "result_sha256": "b6551a7ec28f8a54e0ee0638794c64a0855e60e18eaf0a185033bf95a4f922c3",
+      "completed_tasks": {
+        "t0": {
+          "time": 16.0,
+          "observations": [
+            "o02fbc7ac77e53ff8",
+            "oc92112620d12ba4f"
+          ]
+        }
+      },
+      "regime": "partition"
+    },
+    {
+      "block_index": 17,
+      "condition": "greedy_coverage",
+      "controller": "generative",
+      "generation_repeat": 0,
+      "job": {
+        "block": "pilot|evidence-complementary-9130001-partition-b2-s1|greedy_coverage|generative",
+        "engine": "cpu_reference_v1",
+        "generation_seed": 1891300010,
+        "genome_hash": "a98cc422005596f887bd96dbbf272c54b4248e980ad46ddc16d70544033e8609",
+        "method": "FIXED_LLM",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "policy_seed": 0,
+        "protocol_hash": "BOUND_AT_FREEZE",
+        "realization": 0,
+        "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+        "suite": "VALIDATION",
+        "timing_mode": "measured_single_decision",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "phase": "pilot",
+      "policy_key": "generative-b2",
+      "position_in_block": 2,
+      "world_id": "evidence-complementary-9130001-partition-b2-s1",
+      "world_seed": 9130001,
+      "completion": 0.3,
+      "weighted_numerator": 3,
+      "weighted_denominator": 10,
+      "valid_tasks": 1,
+      "completed_two_source_tasks": 0,
+      "counts": {
+        "views": 1,
+        "record_pressure": true,
+        "joint_advantage_opportunities": true,
+        "two_source_complete_candidates": 2
+      },
+      "selection": [
+        {
+          "agent": "a7",
+          "time": 12.0,
+          "arm": "greedy_coverage",
+          "candidate_records": 6,
+          "selected_records": 2,
+          "joint_advantage": true,
+          "selected_complete_weight": 3,
+          "selected_ids": [
+            "o02fbc7ac77e53ff8",
+            "o33398a68beb10df5"
+          ]
+        }
+      ],
+      "status": "completed",
+      "plan_rejections": {},
+      "admitted_plans": 1,
+      "final_selected_ids": [
+        "o02fbc7ac77e53ff8",
+        "o33398a68beb10df5"
+      ],
+      "selected_complete_weight": 3,
+      "prompt_tokens": 1619,
+      "request_seconds": 3.265234407997923,
+      "selector_seconds": 0.02480042600654997,
+      "projection_trimmed": false,
+      "costs": {
+        "cpu_seconds": 1.6134532930000063,
+        "gpu_energy_joules": 749.358,
+        "gpu_seconds": 5.028368013998261,
+        "input_tokens": 1619,
+        "output_tokens": 99,
+        "requests": 1,
+        "wall_seconds": 5.69779305200791
+      },
+      "measured_gpu_energy_joules": 749.358,
+      "directory": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/episodes/f93a025cf491e0f0ef089529202ef1a866465bbf976dd9fafc92ab854f07f006/4d292920e8bf416bbf1039fe8c2240b8",
+      "result_path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/jobs/f93a025cf491e0f0ef089529202ef1a866465bbf976dd9fafc92ab854f07f006/result.json",
+      "result_sha256": "4b232462dbc667441f9bad77ea56b52286baf7dbbf34e28a15ce448438fb136c",
+      "completed_tasks": {
+        "t1": {
+          "time": 16.0,
+          "observations": [
+            "o33398a68beb10df5"
+          ]
+        }
+      },
+      "regime": "partition"
+    }
+  ],
+  "physical_costs": {
+    "requests": 54,
+    "gpu_seconds": 333.4526574041811,
+    "input_tokens": 97464,
+    "output_tokens": 6965,
+    "cpu_seconds": 89.14189454999998,
+    "wall_seconds": 369.0724431479466,
+    "gpu_energy_joules": 50973.74000000002,
+    "known_gpu_energy_joules": 50973.74000000002,
+    "unavailable_energy_windows": 0
+  },
+  "freeze_sha256": "2a9a6cbbbfe35f0e35d25c4f5182249a2d077cebdc10e415bcca863759881169",
+  "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035",
+  "auditor_sha256": "14eb4a76f7d9dfb8d7c6c16d695106cf244ad8ba71332a1e83b6b61c06f1e7f3",
+  "summary": {
+    "pilot|generative|evidence_sets": {
+      "episodes": 18,
+      "mean_completion": 0.36262626262626263,
+      "world_means": {
+        "9130000": 0.5,
+        "9130001": 0.26666666666666666,
+        "9130002": 0.16666666666666666,
+        "9130003": 0.3636363636363636,
+        "9130004": 0.3333333333333333,
+        "9130005": 0.5454545454545454
+      },
+      "requests": 18,
+      "counts": {
+        "views": 18,
+        "record_pressure": 18,
+        "joint_advantage_opportunities": 18,
+        "two_source_complete_candidates": 36
+      }
+    },
+    "pilot|generative|exact_fractional": {
+      "episodes": 18,
+      "mean_completion": 0.24267676767676769,
+      "world_means": {
+        "9130000": 0.0,
+        "9130001": 0.3,
+        "9130002": 0.3,
+        "9130003": 0.3636363636363636,
+        "9130004": 0.25,
+        "9130005": 0.24242424242424243
+      },
+      "requests": 18,
+      "counts": {
+        "views": 18,
+        "record_pressure": 18,
+        "joint_advantage_opportunities": 18,
+        "two_source_complete_candidates": 36
+      }
+    },
+    "pilot|generative|greedy_coverage": {
+      "episodes": 18,
+      "mean_completion": 0.226010101010101,
+      "world_means": {
+        "9130000": 0.0,
+        "9130001": 0.3,
+        "9130002": 0.19999999999999998,
+        "9130003": 0.3636363636363636,
+        "9130004": 0.25,
+        "9130005": 0.24242424242424243
+      },
+      "requests": 18,
+      "counts": {
+        "views": 18,
+        "record_pressure": 18,
+        "joint_advantage_opportunities": 18,
+        "two_source_complete_candidates": 36
+      }
+    }
+  },
+  "pilot_gate": {
+    "passed": false,
+    "joint_exercise_fraction": 1.0,
+    "admitted_plan_fraction": 0.8703703703703703,
+    "joint_complete_upload_fraction": 0.7222222222222222,
+    "scope": "Development feasibility only; no held-out result.",
+    "prospective_sensitivity": {
+      "assumed_true_difference": 0.12,
+      "minimum_difference": 0.05,
+      "planned_worlds": 24,
+      "paired_sd_with_0_10_floor": 0.235073419894821,
+      "normal_approximate_power_per_primary_contrast": 0.30813303700311373,
+      "warning": "Six pilot worlds and one model realization per regime cannot establish a reliable power estimate. No adequacy claim or held-out sample expansion follows."
+    }
+  }
+}

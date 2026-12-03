@@ -19,22 +19,29 @@ def prepare(out,stage,installation,pilot=None):
  if stage=='evaluation':
   require(pilot is not None,'audited development pilot required');pilot_ref=reference(pilot);prior=checked(pilot_ref)
   require(prior['stage']=='pilot' and prior['status']=='all_declared_rows_independently_audited' and prior['pilot_gate']['passed'],'development feasibility gate failed')
- development=set(scope['development_seeds']);evaluation=set(scope['primary_seeds']+scope['broad_seeds'])
+ development=set(scope['development_seeds']+scope.get('previous_development_seeds',[]));evaluation=set(scope['primary_seeds']+scope['broad_seeds'])
  require(not development.intersection(evaluation),'development/evaluation seed overlap')
  excluded=set();exclusions=[]
  for path in ['configs/development_banks.json','configs/descriptor_pilot_v1_bank.json','data/manifests/compact_selected_inputs_v1/world_registry.json','data/manifests/validation_realizations_v1/registry.json','configs/memory_study_v1.json']:
   ref=reference(ROOT/path);exclusions.append(ref);excluded|=seed_inventory(checked(ref))
  require(not excluded.intersection(development|evaluation),'new worlds overlap old banks')
+ for ref in scope.get('completed_development_pilots',[]):
+  prior=checked(ref);require(prior['stage']=='pilot' and prior['status']=='all_declared_rows_independently_audited','prior pilot accounting incomplete')
  out.mkdir(parents=True);worlds,policies=inputs(scope,stage);analyses={}
  for name in ['analyze_evidence_resilience_v1.py','audit_evidence_resilience_v1.py','analyze_compact_study_v2.py']:
   target=out/'analysis'/name;target.parent.mkdir(exist_ok=True);shutil.copyfile(ROOT/'analysis'/name,target);analyses[name]=reference(target)
  # Copy the protocol and installation too: later starts or declarations cannot
  # invalidate an earlier frozen stage's reference by overwriting a live file.
  for origin,name in [(scope_ref['path'],'protocol.json'),(installation,'installation.json')]:shutil.copyfile(origin,out/name)
- sources=capture_source(ROOT,out/'source');runner=out/'run_evidence_resilience_v1.py';shutil.copyfile(ROOT/'scripts/run_evidence_resilience_v1.py',runner)
+ sources=capture_source(ROOT,out/'source')
+ if stage=='evaluation':
+  pilot_bundle=Path(pilot).resolve().parents[2];pilot_manifest=checked(reference(pilot_bundle/'bundle.json'));pilot_cfg=checked(pilot_manifest['configuration'])
+  require(sources==pilot_cfg['worker_contract']['source_sha256'],'runtime source changed after passed pilot; new feasibility pilot required')
+  require(policies['generative-b2']['genome_sha256']==pilot_cfg['policies']['generative-b2']['genome_sha256'],'policy changed after passed pilot')
+ runner=out/'run_evidence_resilience_v1.py';shutil.copyfile(ROOT/'scripts/run_evidence_resilience_v1.py',runner)
  execution=json.loads((ROOT/'configs/selected_native_fidelity_v2.json').read_text())['execution'];model_ref=reference(ROOT/'data/manifests/local_model.json');model=checked(model_ref)
  config={'schema':'gprme.resilience_configuration.v1','stage':stage,'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-  'protocol':reference(out/'protocol.json'),'original_protocol':scope_ref,'pilot_results':pilot_ref,'policies':policies,'world_registry':worlds,'excluded_world_sources':exclusions,
+  'protocol':reference(out/'protocol.json'),'original_protocol':scope_ref,'pilot_results':pilot_ref,'previous_pilots':scope.get('completed_development_pilots',[]),'policies':policies,'world_registry':worlds,'excluded_world_sources':exclusions,
   'run_root':str(out/'measurements'),'analysis_sources':analyses,'runner':reference(runner),'installation':reference(out/'installation.json'),'local_model':model_ref,
   'worker_contract':{'schema':'gprme.resilience_worker.v1','execution':execution,'source_sha256':sources,'model_path':model['local_path'],'inputs_root':str(ROOT),'gpu_uuid':scope['resources']['gpu_uuid']}}
  rows=matrix(config);expected=54 if stage=='pilot' else scope['evaluation']['total_episodes'];require(len(rows['rows'])==expected,'matrix size differs')

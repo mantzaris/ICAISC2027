@@ -1,0 +1,218 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx,booktabs,tabularx,microtype,algorithm,algpseudocode,placeins}
+\usepackage[hidelinks]{hyperref}
+\newif\ifResultsReady
+\input{\DataDir/results.tex}
+\newcommand{\resultfigure}[2]{\ifResultsReady\includegraphics[width=\textwidth]{\FigureDir/#1.pdf}\else\fbox{\parbox[c][#2][c]{.94\textwidth}{\centering Layout preview. Measured figure awaits the complete independent audit.}}\fi}
+\newcommand{\ind}{\mathbf{1}}
+\title{Generative Agentic Swarms with Embedded Guardrail Enforcers: Evidence Selection for Resilient Flood Monitoring}
+\titlerunning{Evidence Selection for Resilient Generative Swarms}
+\author{Anonymous author(s)}
+\authorrunning{Anonymous author(s)}
+\institute{Anonymous institution}
+\begin{document}
+\raggedbottom
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\maketitle
+\ifResultsReady\else\begin{center}\fbox{\parbox{.92\textwidth}{\textbf{Incomplete layout preview.} This document contains no completed-study claims. Results and figures remain gated on complete audited evaluation.}}\end{center}\fi
+\begin{abstract}
+A monitoring task can require two independent sensor readings even when a relay can upload only two records. Ranking readings individually can then retain partial support for several tasks while completing none of the most valuable ones. We study a training-free selector that preserves complete, fresh, distinct-sensor evidence sets before a generative upload decision. Embedded executors preserve provenance and enforce the same physical uplink budget for every selector. A controlled eight-body simulator supplies real simulated acquisitions and packet deliveries, followed by one measured local Qwen3-8B decision. The acquisition prefix and failover rule are conventional and shared. A prospectively frozen evaluation includes 24 paired primary worlds, three generation repetitions, healthy/failure/partition conditions, seven memory arms, and conventional, nonbinding-budget and no-sharing controls. Exact fractional optimization isolates the complete-set objective from the search procedure. \AbstractResults\ The contribution concerns an auditable evidence-to-execution interface under designed scarcity; it does not establish autonomous exploration, evolved recovery, general LLM superiority or field performance.
+\keywords{Generative agents \and Evidence selection \and Swarm resilience \and Private information \and Guardrail enforcement}
+\end{abstract}
+
+\section{Introduction and Related Work}
+Civilian flood monitoring motivates a simple coordination problem: readings collected by different physical sensors must reach a gateway before their deadlines. A software agent may possess many valid records but receive a smaller context and transmission budget. A valuable two-source task is indivisible at the service level: one reading provides partial coverage, but two independent readings are needed for completion. A relay failure makes preserving that distinction relevant to continued service.
+
+We ask a falsifiable question: under a binding two-record budget, does maximizing complete local evidence support improve executed task completion by more than five percentage points relative to both greedy and exact fractional coverage? A positive structural certificate is insufficient: the model must choose an admissible action, the packet must arrive, and measurement accuracy and freshness must pass the gateway check. Figure~\ref{fig:story} illustrates this entire chain in a predetermined recorded episode.
+
+LLM2Swarm establishes both controller generation and direct language-mediated swarm interaction~\cite{llm2swarm}. Our experiment uses a shared frozen model with separate private contexts, and isolates one relay decision rather than evaluating general autonomous exploration. Guo and Zavlanos coordinate source and relay robots under finite buffers and intermittent communication~\cite{guo}. Luo et al. select informative robot data under bandwidth constraints using a distributed submodular formulation~\cite{luo}. Resilient active information gathering already addresses robot withdrawals with explicit performance guarantees~\cite{resilient}. We claim neither the first buffered relay system nor a new general recovery algorithm.
+
+Context sufficiency separates unavailable information from failures to use available information~\cite{sufficient}. MORSE already optimizes complementary evidence packages under a context budget~\cite{morse}. Our subset enumeration is deliberately simple. The investigated contribution is its connection to immutable physical sensor identities, causal private receipt, finite record capacity, guarded generated actions, and independently reconstructed service under disruption. An exact fractional comparator controls the optimization procedure; a conventional forwarding counterpart tests whether language generation adds value.
+
+The study corrects a concrete development failure. An earlier frozen 72-episode memory experiment produced mean completion 0.238, 0.423, 0.369 and 0.383 for current memory, no retrieval, greedy and complete-set selection. However, it exposed zero complete two-source private contexts and zero binding record limits. Its 0.014 complete-set/greedy difference could not establish the intended mechanism. Earlier reduced evolutionary searches also retained only one QD cell per cohort; aggregate GPR-ME completion 0.205 was below a conventional controller's 0.750. These negative development findings motivate the new controlled study. They are not independent confirmation, and the original large evolutionary protocol remains uncompleted.
+
+\begin{figure}[!t]
+\centering\resultfigure{figure1_storyboard}{7.5cm}
+\caption{Predetermined actual episode: first primary world, host failure, generation repetition0. The same world is shown for complete-set and exact fractional selection; the case is retained even if complete-set selection loses. Geometry, sensor identities, chosen records and timeline are reconstructed from saved events. The sensing/gossip prefix and local failover are common conventional operations. \StoryboardCaption}\label{fig:story}
+\end{figure}
+
+\section{Physical Evidence and Guarded Execution}
+\subsection{Private records and task service}
+A trusted acquisition creates a record $o=(\mathrm{id},s,h,\tau,x,y,v,m,q)$ with immutable observation ID, physical sensor $s$, host $h$, acquisition time $\tau$, position, value, modality and quality. Sending or copying a record preserves every field and never creates an independent sensor. Each agent has its own delivered tasks, observations, assertions and recent sent history. Shared model weights do not imply shared conversational state. Future faults, evaluator truth and other hosts' unreceived records are excluded from its context.
+
+A task $j$ specifies location, release $r_j$, deadline $d_j$, maximum age $a_j$, modality, gateway, required distinct sources $k_j$ and weight $w_j$. Structural local eligibility at decision time $t$ is
+\begin{equation}
+ E_j(o,t)=\ind\{r_j\leq\tau_o\leq t\leq d_j,\ t-\tau_o\leq a_j,\ m_o=m_j,\ \|p_o-p_j\|\leq2\}.
+\label{eq:eligible}
+\end{equation}
+For selected records $S$, define distinct support and its two objectives:
+\begin{align}
+ n_j(S,t)&=|\{s_o:o\in S,\ E_j(o,t)=1\}|,\\
+ W(S,t)&=\sum_jw_j\ind\{n_j(S,t)\geq k_j\},\qquad
+ H(S,t)=\sum_jw_j\min\{n_j(S,t)/k_j,1\}.
+\label{eq:objective}
+\end{align}
+$W$ counts fully supported local task weight; $H$ rewards fractional source coverage. Both are structural: neither checks the hidden true field or promises later delivery.
+
+At a gateway, a task completes only from physically delivered records satisfying (\ref{eq:eligible}) at reception and $|v_o-f(p_o,\tau_o)|\leq0.06$. The simulator field is $f(x,y,t)=0.4+0.15\sin(x/9+t/60)+0.1\cos(y/8-t/45)$; sensor noise is zero-mean Gaussian with standard deviation0.02, keyed by physical acquisition. The endpoint is
+\begin{equation}
+ C=\frac{\sum_jw_j\ind\{j\text{ completes by }d_j\}}{\sum_jw_j}.
+\label{eq:completion}
+\end{equation}
+All issued tasks remain in the denominator. Missing information, wrong model actions, lost messages, stale readings and policy failures do not remove a task or world.
+
+\subsection{Complete-set selection and matched comparators}
+The common candidate pool contains only locally possessed records eligible for a currently known task. Records from the same sensor with the same eligible-task signature are structurally equivalent; retain the newest, breaking ties by observation ID. Order classes by earliest deadline, descending summed eligible-task weight, newest acquisition, sensor and ID, and retain at most12. This cap bounds enumeration; it does not guarantee an optimum over all possible future observations or unreceived records.
+
+With record budget $B$, the complete-set selector enumerates the common pool $P$ and maximizes $(W,H,-|S|)$ lexicographically over $S\subseteq P$, $|S|\leq B$, with ascending sorted IDs as the final tie rule. Exact fractional selection instead maximizes $(H,-|S|)$ with the same ID rule and enumeration. Greedy fractional selection repeatedly takes the largest marginal $H$ gain, breaking ties by marginal $W$, newest acquisition and ID; it stops on a nonpositive gain. Fractional scores are scaled by the least common multiple of source requirements for exact integer comparison. The executor does not secretly substitute an optimizer-selected action for a model proposal.
+
+\begin{algorithm}[!htbp]
+\caption{Private complete-set selection and guarded upload}\label{alg:selector}
+\begin{algorithmic}[1]
+\Require Received private stores, known tasks, time $t$, record budget $B$
+\State Construct eligible, deduplicated candidate pool $P$ of size at most12
+\State $S^*\gets\arg\max_{S\subseteq P,\ |S|\leq B}(W(S,t),H(S,t),-|S|)$ with fixed ID ties
+\State Insert unchanged records $S^*$ into the private view; retain other stores
+\State Apply the common whole-record prompt projection; log its removals
+\State Request one actual local model plan while physics and packets advance
+\If{response has arrived, is timely and passes the common plan checks}
+  \State Execute allowed steps; reject an upload exceeding $B$ distinct IDs
+\EndIf
+\State Gateway independently checks delivered provenance, accuracy and freshness
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Proposition1 (conditional local optimality).} Before final token projection, complete-set selection maximizes $W$ over the declared pool and record budget, and among its maximizers maximizes $H$. Every selected record remains a previously acquired or delivered private record. \emph{Proof.} Enumerate all feasible subsets and apply the stated lexicographic order. Selection copies references to immutable input records and cannot introduce a new record. This says nothing about measurement accuracy, future network delivery, model compliance or records removed by final prompt projection.\hfill$\square$
+
+\textbf{Proposition2 (complementarity and a nonbinding control).} $W$ need not be submodular: for a two-source task, adding its second independent reading has greater marginal value than adding its first. If $B\geq|P|$, the two exact selectors attain the same optimal $W$ and $H$ values for positive task weights. \emph{Proof.} The first statement follows from the threshold in (\ref{eq:objective}). For the second, $P$ attains every task's maximum available support. Equality with its maximal $H$ forces every positive-weight term to its individual maximum, hence maximizes $W$ too. The converse lexicographic optimum also attains that $H$. Identical selected IDs additionally depend on tie rules; the registered control checks this structurally and checks behavioral equivalence empirically.\hfill$\square$
+
+\subsection{Embedded guards and measured causality}
+All arms use the same typed four-step plan interface, private-reference checks, expiry checks, primitive implementation, local geometry and exact token projection. They share a global one-decision budget for the upload opportunity and a cap on the union of observation IDs transmitted to a gateway. A second transmission can repeat an ID but cannot exceed this union cap. The two-record context intervention is therefore paired with a physical two-record uplink limit; it is not an experiment in exhausting the full token window.
+
+Primitive operations support motion, actual sampling, evidence requests, transmission, role proposals, bounded software creation, retirement and waiting. The controlled prefix uses only trusted task forwarding, acquisition, corroboration requests and evidence transfer. Initial relay roles are fixed. Neither replication nor learned role adaptation is the mechanism tested here. Generated invalid plans remain recorded failures; they are not repaired or retried to improve outcomes. Deterministic enforcement gives conditional interface properties, not a proof of arbitrary physical or semantic safety.
+
+Physics and packet transport advance at0.1\,s. Prefix execution contains no model request and may run faster than wall time. At the decision boundary the engine establishes a wall-clock origin; pending generation then advances alongside physical time. A response can be collected only after its recorded availability. Once the sole request is terminally collected and the budget permanently prohibits further dispatch, the deterministic tail may again run faster than wall time. An event records this barrier. A response-trace test gives identical trajectories, network events and service with and without tail acceleration. This is measured inference, not a calibrated or zero-latency replacement.
+
+\section{Prospective Experimental Design}
+\subsection{A controlled relay-upload world}
+The simulator has six source bodies and two relay bodies in a40\,m square, with no obstacles. Task sites are near $(21,16)$, $(24,20)$ and $(21,24)$, independently jittered by uniform $\pm0.35$\,m per coordinate. Two sources occupy each site's $y\pm0.4$ positions. Primary and standby relays start at $(15.8,20)$ and $(14.8,20)$; gateway$g_0$ is at $(5,20)$. Sources cannot reach the gateway directly under the12\,m radio range. The horizon and task deadline are40\,s, release0 and maximum age32\,s.
+
+Each transmitter serves2,048 bytes/s through a512-byte bucket, using480-byte payload fragments plus32-byte headers. Each fragment has independent keyed3\% loss and uniform0.1--0.6\,s delay;2\% duplication is deduplicated by message/fragment identity. Serialization, queuing and reassembly are modeled. Random transport keys include world, sender, recipient, send time and fragment index: identical sends share noise, but altered action timing can change their realized network outcomes. The benchmark does not simulate hydrodynamics or a validated physical flood response.
+
+The common conventional prefix is explicit. Gateway task announcements start in the ordinary network. At2\,s, the primary forwards only tasks it actually received to sources. At4\,s all six sources sample; at5\,s each sends its own authentic records to both relays. At7\,s sources request corroboration for tasks they know, creating real private assertions. At8\,s relays exchange their received records, creating recent sent history while preserving IDs. This creates both observation and auxiliary stores without injecting private evidence from evaluator state.
+
+Healthy, host-failure and partition variants share the same world construction. At10\,s the primary either remains active, fails, or is separated from the gateway by a cut at$x=15.3$ until40\,s. At12\,s the primary is eligible if it locally sees the gateway; the standby is eligible if it sees the gateway and does not see the primary. Stable processing order and one decision apply in every arm. This fixed local failover is a controlled common facility, not a claimed learned recovery policy.
+
+The primary family deliberately creates threshold competition. Draw $q\in\{4,5,6\}$ and $r\in\{1,2,3\}$ uniformly; task $(w,k)$ pairs are $(q,2)$, $(\lfloor q/2\rfloor+1,1)$ and $(r,2)$, randomly permuted among sites. This is a constructed scarcity stress test, not a representative distribution of emergencies. A separate broad family independently draws each weight uniformly from1--6 and each requirement from1--2 without filtering outcomes. Every sampled held-out world remains in the analysis even when loss prevents the intended opportunity.
+
+\subsection{Arms, controls and frozen execution}
+Table~\ref{tab:design} defines seven arms. The first four form a$2\times2$ factorial intervention: observations retained/removed and auxiliary memory retained/removed. Auxiliary memory means assertions and sent history jointly; their individual effects are not identified. Raw private stores remain intact, and tasks, map and neighbors remain available in every arm. Sent history can expose record IDs even when observation records are removed; this tests context projection, not erasure of all historical knowledge.
+
+\begin{table}[!htbp]
+\caption{Shared-budget comparisons and declared evaluation matrix. All generative arms share one manually specified policy and model. $B$ limits observation records in the view and distinct uploaded observation IDs.}
+\label{tab:design}\centering
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Arm & Private observation selection; auxiliary assertions/sent history\\
+\midrule
+Current & Most recent $B$ records; retained\\
+Observations only & Same recent records; removed\\
+No observations & Observation records removed; retained\\
+No retrieval & Observation records and auxiliary stores removed\\
+Greedy fractional & Incremental $H$ maximization; retained\\
+Exact fractional & Exhaustive $H$ maximization; retained\\
+Complete sets & Exhaustive $(W,H)$ maximization; retained\\
+\midrule
+Primary &24 worlds$\times$3 regimes$\times$3 generations$\times$7 arms:1,512 model calls;504 conventional episodes\\
+Broad family &12 worlds$\times$2 disruptions$\times$3 optimizing arms:72 model calls and72 conventional episodes\\
+Nonbinding budget &24 primary worlds, host failure, $B=6$,2 exact arms$\times$2 generations:96 calls;48 conventional episodes\\
+No peer sharing &First12 primary worlds, host failure, $B=2$, complete sets:12 calls and12 conventional episodes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A conventional counterpart forwards the IDs in its selected private observation view to a reachable gateway, otherwise waits. It uses the same record budget, prefix, packets and service check, and makes no model request. Its reference-tick execution and measured CPU cost are reported separately from actual inference latency; comparing it with generation assesses the full controller cost and behavior, not just abstract decision quality.
+
+Qwen3-8B~\cite{qwen} is pinned to revision\texttt{b968826d9c46dd6066d109eabc6255188de91218}, in BF16 on one local RTX5000 Ada32\,GB. vLLM provides two server slots; episodes are dispatched sequentially. Context is4,096 tokens, with3,904 prompt and192 output tokens, temperature0.7, top-$p$0.8, top-$k$20 and thinking disabled. Structured decoding constrains syntax; the executor still checks semantics. No model training, fine-tuning, evolutionary search or remote inference occurs.
+
+The common policy tells the relay that it has one upload decision, should send useful fresh context observations to the reachable gateway, should preserve distinct-sensor support, and must respect the public budget and immutable IDs. It permits feasible sensing or waiting when no useful observation is available. It is manually specified before the pilot, not selected on held-out performance. Exact prompt projection, selected IDs, original private records, raw responses and availability times are retained.
+
+Six development worlds use seeds9130000--9130005. Primary seeds are9131000--9131023 and broad seeds9131100--9131111, disjoint from previous banks. A54-call pilot uses three optimizing arms and three regimes once per development world. It must expose the joint mechanism in at least80\% of complete-set views, admit plans in at least90\% of all episodes and actually deliver the selected complete weight in at least80\% of complete-set episodes. Pilot failure requires inspected development and a new declared pilot; there is no automatic retry. \PilotResults
+
+Before each stage, source, policy, explicit worlds, randomized order, model installation and independent analysis are hashed and frozen. Blocks are shuffled; cyclic arm positions are balanced. Evaluation ordering uses seed2026120302. Within each matched world/repetition, model seed is$1{,}800{,}000{,}000+10s+2048r$, shared across arms and regimes. Results are unread until every declared row in that stage closes. Policy failures remain outcomes; unresolved infrastructure or usage failures halt the run. No additional held-out seeds or repetitions are added after readout.
+
+\subsection{Hypotheses and uncertainty}
+For arm$a$, world$i$ and post-disruption score, average host failure and partition across all three generation repetitions:
+\begin{equation}
+ \bar C_{ia}=\frac{1}{6}\sum_{d\in\{\mathrm{failure},\mathrm{partition}\}}\sum_{r=0}^{2}C_{iadr},
+ \qquad \widehat\Delta_{a}=\frac{1}{24}\sum_i(\bar C_{i,\mathrm{complete}}-\bar C_{ia}).
+\label{eq:estimand}
+\end{equation}
+The independent resampling unit is a generated world. Episodes, requests and repetitions are not treated as independent worlds. We resample24 complete world clusters with replacement20,000 times, using fixed base seed2026120302 and declared contrast offsets; intervals are percentile quantiles with linear interpolation. These approximate intervals concern the designed generator and fixed model/policy. Six pilot worlds cannot establish reliable power. A prospective sensitivity calculation assumes a true0.12 difference against a0.05 margin, using the larger pilot paired standard deviation or a0.10 floor. It is disclosed as a rough normal approximation and does not authorize sample expansion.
+
+\textbf{H1: practical complete-set benefit.} Both one-sided97.5\% lower bounds for complete sets minus exact fractional and minus greedy must exceed0.05. The two bounds apply a Bonferroni adjustment. In addition, at least80\% of primary post-disruption complete-set views must have a physically received complete multi-source candidate set, a binding record cap and a structural $W$ advantage opportunity over exact fractional selection. Mechanism exercise is necessary but cannot replace the performance criterion.
+
+\textbf{H2: conditional service retention.} For complete sets, the equally weighted post-disruption minus matched healthy-world contrast must have a one-sided95\% lower bound above$-0.05$. This tests service retention under the common failover architecture, not novelty of failover or unchanged trajectories.
+
+\textbf{H3: nonbinding-budget control.} At$B=6$ under host failure, exact selectors must choose identical structural IDs, and their95\% paired interval must lie inside$[-0.05,0.05]$. In the no-sharing control, no complete private multi-source support or delivered two-source task may remain. Possible one-source completions are still scored.
+
+All seven arm means, five factorial contrasts, broad-family differences, conventional comparisons, per-disruption retention, invalid plans, projection, tokens, communication and measured costs are secondary. Their intervals are descriptive, without a claim of simultaneous error control. A failed primary test cannot be replaced by a favorable diagnostic. H1, H2 and H3 address different claims, each reported with its own prespecified rule.
+
+\section{Results and Independent Checks}
+\PrimaryResults
+\begin{table}[!htbp]
+\caption{Primary generative completion means and post-disruption paired comparisons. Every mean gives equal weight to24 worlds. Parenthesized intervals are world-cluster95\% percentile intervals; the lower endpoint is also the H1 one-sided97.5\% bound. Only the exact and greedy comparisons are primary.}
+\label{tab:results}\centering
+\ResultsTable
+\end{table}
+\begin{figure}[!htbp]
+\centering\resultfigure{figure2_primary}{6.8cm}
+\caption{Primary evaluation: all arm means, all24 world-level differences for the two primary comparisons, and paired uncertainty. Repetitions and both disruptions are averaged within world before inference. The0.05 line is the practical improvement margin, not zero.}\label{fig:primary}
+\end{figure}
+
+\MechanismResults
+\ControlResults
+\begin{figure}[!htbp]
+\centering\resultfigure{figure3_controls}{6.5cm}
+\caption{Predeclared controls and secondary comparisons: factorial context removal, broad-family transfer, nonbinding capacity, and complete controller comparisons. Conventional execution makes no model call. Diagnostic intervals are descriptive and do not replace H1. The no-sharing check retains any single-source completions.}\label{fig:controls}
+\end{figure}
+
+\subsection{Physical provenance, causal timing and resources}
+An independent auditor reconstructs acquisition identities and values, serialized evidence messages, actual deliveries, sender knowledge at send time, and relay knowledge at decision time. It verifies task provenance as well as observations, reconstructs the eligible candidate pool, and independently enumerates both objectives and greedy choices. Gateway completion is recomputed from delivered physical records and source identities, with field accuracy, age and task checks. Claimed completion events alone are not accepted as evidence.
+
+Dispatch, response-seal and collection journals verify causal availability. Raw transport requests and lifecycle logs reconcile call/token totals; GPU UUID and monotonic allocation/energy records bind measurements to the permitted device. Fixture tests reject forged observations, tasks and selector choices. The complete CPU regression passed589 tests before the live pilot. Further secondary-analysis checks were completed before held-out freeze. Neither passing tests nor absence of structural violations implies general deployment safety.
+
+\CostResults
+\begin{figure}[!htbp]
+\centering\resultfigure{figure4_mechanism_cost}{6.2cm}
+\caption{Mechanism exposure and execution/resource diagnostics from the closed runs. Availability, plan admission and actual service are distinct gates. Request durations include queue time; GPU energy is measured board-counter energy within allocated episode intervals, excluding server setup/idle gaps and host electricity.}\label{fig:costs}
+\end{figure}
+
+\section{Interpretation, Limitations and Reproducibility}
+\Interpretation
+
+The design can establish a specific evidence-selection effect if the primary rule passes. It cannot show that exhaustive subset search is new, that an LLM is necessary, or that common fixed failover was learned. The deliberately complementary family favors situations where threshold completion and fractional coverage differ; the broad unfiltered family quantifies only the chosen limited extension. There are24 primary and12 broad independent worlds, one model and one common prompt. Repetitions reveal some generation variability but do not create independent policy-training seeds. The body count, geometry, deadline, loss rate and budget are fixed; larger swarms, moving sources, multiple uploads, heterogeneous modalities and persistent outages remain outside the claim.
+
+The source count models distinct sensor identities, not statistical independence of all physical errors. Noise is synthetic; environmental correlations, calibration bias and real flood dynamics are absent. Measurement accuracy is checked only at the evaluator; selection cannot detect a bad reading from hidden truth. The record cap is not a token knapsack, and enumeration is exponential in the bounded candidate pool. Complete local support does not guarantee completion if the model chooses another action or communication arrives too late. The sensing prefix supplies the opportunity by design and does not demonstrate exploratory intelligence.
+
+The paper contains the task model, objective/tie rules, prefix schedule, geometry, seed ranges, controller settings, matrix, hypotheses, uncertainty method, controls and all result summaries needed to assess its claims without a supplement. Frozen source and raw acquisition/network/request logs are retained locally with checksums and a verified archive; no public artifact availability is claimed here. \ProvenanceResults\ All earlier negative studies remain preserved. Nothing in this revision retroactively completes their larger confirmatory protocol.
+
+\section{Conclusion}
+\ConclusionResults
+
+\begin{thebibliography}{9}
+\bibitem{llm2swarm} Strobel, V., Dorigo, M., Fritz, M.: LLM2Swarm: Robot Swarms that Responsively Reason, Plan, and Collaborate through LLMs. arXiv:2410.11387 (2024).
+\bibitem{guo} Guo, M., Zavlanos, M.M.: Multi-Robot Data Gathering Under Buffer Constraints and Intermittent Communication. IEEE Trans. Robot.34(4),1082--1097 (2018). \url{https://doi.org/10.1109/TRO.2018.2830370}
+\bibitem{luo} Luo, W., Khatib, S.S., Nagavalli, S., Chakraborty, N., Sycara, K.: Distributed Knowledge Leader Selection for Multi-Robot Environmental Sampling Under Bandwidth Constraints. IEEE/RSJ IROS (2016).
+\bibitem{resilient} Schlotfeldt, B., Tzoumas, V., Thakur, D., Pappas, G.J.: Resilient Active Information Gathering with Mobile Robots. arXiv:1803.09730 (2018).
+\bibitem{sufficient} Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A., Rashtchian, C.: Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. arXiv:2411.06037 (2025).
+\bibitem{morse} Ye, Q., Wang, Y., Chen, C.: Multi-objective evidence construction in retrieval-enhanced question answering: from ranking to subset optimization. Complex Intell. Syst. (2026). \url{https://doi.org/10.1007/s40747-026-02520-z}
+\bibitem{qwen} Qwen Team: Qwen3-8B model card and pinned model snapshot (2025). \url{https://huggingface.co/Qwen/Qwen3-8B}
+\end{thebibliography}
+\end{document}

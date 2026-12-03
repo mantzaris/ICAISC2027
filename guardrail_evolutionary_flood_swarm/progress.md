@@ -1,3 +1,11 @@
+# Pilot0 failed feasibility; inspected prompt revision ready — 2026-12-03T15:33:25.974916+00:00
+
+All54 pilot0 episodes closed and independently audited. Mechanism18/18, plan admission47/54 and realized complete upload13/18; the last two failed the unchanged90%/80% gates. Seven rejected plans: six reflection-length violations and one truncated output. Four other complete-set plans sent one reading or moved to resample. The pilot0 results remain disclosed in `data/manifests/evidence_resilience_pilot0_results_v1.json`; physical cost54 calls,333.453 GPU seconds,50.974kJ,8,586,238 closed-run bytes. No held-out outcome exists.
+
+Inspected revision2 clarifies the common upload prompt; raw model plans still determine actions, with no decoder/executor repair. Fresh pilot seeds9130010--9130015; all held-out seeds, margins, comparators and gates stay fixed. Both pilots are counted in the1800-call ceiling. Fifteen relevant tests plus six analysis/matrix tests pass. Revision receipt:`data/manifests/evidence_resilience_revision2_v1.json`. Next commit, freeze and execute pilot1; do not resume completed pilot0. The owned server remains ready. New paper draft renders11 pages without final results; it is not a deliverable.
+
+---
+
 # Evidence/resilience pilot frozen — 2026-12-03T15:21:31.718075+00:00
 
 The54-call development matrix is captured at `work/evidence_resilience_v1/pilot0`, source commit9cee3fc, bundle SHA1ce62fb8c5d05dbd9e8c238af933e57deba9cf898ed0f65866f1bc356f1aaccc. Registration:`data/manifests/evidence_resilience_pilot_freeze_v1.json`. No stage call or outcome preceded freeze. Execute only once: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_evidence_resilience_v1.py --bundle work/evidence_resilience_v1/pilot0 --execute`. Monitor its `runner.log` and closure/inspection markers, then read the captured independent audit only after all54 rows close. No held-out launch without a passed pilot gate.

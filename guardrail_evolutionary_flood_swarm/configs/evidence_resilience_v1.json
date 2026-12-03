@@ -3,12 +3,12 @@
   "status": "prospective_development_then_separate_heldout_freeze",
   "authorization": "User requested experimental corrections and selected evidence selection/resilience focus; no reopened evolution.",
   "development_seeds": [
-    9130000,
-    9130001,
-    9130002,
-    9130003,
-    9130004,
-    9130005
+    9130010,
+    9130011,
+    9130012,
+    9130013,
+    9130014,
+    9130015
   ],
   "primary_seeds": [
     9131000,
@@ -126,7 +126,7 @@
     "primary_allowance_bytes": 2147483648,
     "backup_allowance_bytes": 2147483648,
     "gpu_allocation_ceiling_seconds": 21600,
-    "model_request_ceiling": 1746,
+    "model_request_ceiling": 1800,
     "training_transitions": 0,
     "remote_inference": false
   },
@@ -135,5 +135,20 @@
     "all_primary_worlds_shown": true,
     "no_outcome_based_case_replacement": true
   },
-  "reporting": "One self-contained paper focused on new evidence selection/resilience. Previous negative studies retained as development evidence. No push or submission."
+  "reporting": "One self-contained paper focused on new evidence selection/resilience. Previous negative studies retained as development evidence. No push or submission.",
+  "previous_development_seeds": [
+    9130000,
+    9130001,
+    9130002,
+    9130003,
+    9130004,
+    9130005
+  ],
+  "completed_development_pilots": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/measurements/analysis/results.json",
+      "sha256": "85eb983ae30944cf4ddd22c11b9aaba9eae9b6ef4e017d69bed231dc96384341"
+    }
+  ],
+  "method_revision": "relay_instruction_v2: minimal one-step response, omit reflection, transmit all useful viewed distinct-sensor records; common to all arms before held-out access"
 }

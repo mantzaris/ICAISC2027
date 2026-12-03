@@ -48,6 +48,19 @@ class ResilienceStudyTests(unittest.TestCase):
   a=audit.means(records,lambda r:True);self.assertEqual(a,{'1':0.,'2':1.})
   r=audit.paired(a,{'1':0.,'2':0.},{'bootstrap_seed':7,'bootstrap_draws':20000})
   self.assertEqual(r['mean'],.5);self.assertEqual(len(r['worlds']),2)
+ def test_secondary_factorial_and_controller_comparisons(self):
+  cfg=config('evaluation');rows=matrix(cfg)['rows'];records=[]
+  values={'current':.4,'observations_only':.3,'no_observations':.2,'no_retrieval':0.,'greedy_coverage':.3,'exact_fractional':.3,'evidence_sets':.5}
+  for row in rows:
+   world=cfg['world_registry']['worlds'][row['world_id']]
+   value=values[row['condition']]+(.1 if row['controller']=='conventional' else 0.)
+   if row['phase']=='nonbinding':value=.8
+   if row['phase']=='no_sharing':value=0.
+   records.append(dict(row,regime=world['regime'],completion=value,costs={'requests':int(row['controller']=='generative')},counts={'joint_advantage_opportunities':1,'record_pressure':1,'two_source_complete_candidates':int(row['phase']!='no_sharing')},final_selected_ids=[],completed_two_source_tasks=0))
+  r=audit.summarize(records,checked(cfg['protocol']),'evaluation')
+  self.assertAlmostEqual(r['secondary_contrasts']['factorial_interaction']['mean'],-.1)
+  self.assertAlmostEqual(r['secondary_contrasts']['generative_minus_conventional_evidence_sets']['mean'],-.1)
+  self.assertTrue(r['hypothesis_decisions']['H1_supported']);self.assertTrue(r['hypothesis_decisions']['H3_supported'])
  def test_full_fixture_worker_and_independent_row_audit(self):
   with tempfile.TemporaryDirectory(dir=ROOT/'work') as tmp:
    root=Path(tmp);cfg=config('pilot');world=scenario(9130001,loss=0.);genome=policy_genome()

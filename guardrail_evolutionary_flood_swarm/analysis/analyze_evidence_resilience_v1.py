@@ -82,6 +82,8 @@ def audit_row(cfg,row,result,root):
         prompt_tokens=sum(x['prompt_tokens'] for x in calls),
         request_seconds=sum(x['queue_inclusive_seconds'] for x in calls),
         selector_seconds=sum(r['selector_wall_seconds'] for r in receipts),
+        radio_bytes=metrics['radio_bytes'],structural_violations=metrics['structural_violations'],
+        charged_fraction=metrics['charged_fraction'],role_switch_descriptor=metrics['role_switch_descriptor'],
         projection_trimmed=any(r.get('projection',{}).get('removed_records') for r in receipts),
         costs=result['costs'],measured_gpu_energy_joules=energy,directory=str(directory),
         result_path=str(root/'jobs'/result['job_key']/'result.json'),result_sha256=sha(root/'jobs'/result['job_key']/'result.json'),
@@ -148,7 +150,28 @@ def summarize(records,scope,stage):
     structural_same=all(by[(seed,rep,'evidence_sets')]['final_selected_ids']==by[(seed,rep,'exact_fractional')]['final_selected_ids'] for seed,rep,arm in by if arm=='evidence_sets')
     no_share=[r for r in records if r['phase']=='no_sharing']
     h3=structural_same and nonbinding['ci95_percentile'][0]>-.05 and nonbinding['ci95_percentile'][1]<.05
-    result.update(primary_contrasts=contrasts,retention=retention,nonbinding=nonbinding,
+    # Secondary comparisons are fixed before held-out access. Their intervals
+    # are descriptive and do not enter or replace the primary decision rule.
+    base={arm:get(arm) for arm in ('current','observations_only','no_observations','no_retrieval')}
+    secondary={}
+    for i,(name,left,right) in enumerate([
+        ('observation_effect_with_auxiliary','current','no_observations'),
+        ('observation_effect_without_auxiliary','observations_only','no_retrieval'),
+        ('auxiliary_effect_with_observations','current','observations_only'),
+        ('auxiliary_effect_without_observations','no_observations','no_retrieval')]):
+        secondary[name]=paired(base[left],base[right],scope,30+i)
+    interaction_a={w:base['current'][w]-base['no_observations'][w] for w in base['current']}
+    interaction_b={w:base['observations_only'][w]-base['no_retrieval'][w] for w in base['current']}
+    secondary['factorial_interaction']=paired(interaction_a,interaction_b,scope,34)
+    for i,arm in enumerate(('exact_fractional','greedy_coverage')):
+        secondary['broad_joint_minus_'+arm]=paired(get('evidence_sets','broad'),get(arm,'broad'),scope,40+i)
+    for i,arm in enumerate(ARMS):
+        cpu=means(records,lambda r:r['phase']=='primary' and r['controller']=='conventional' and r['regime']!='healthy' and r['condition']==arm)
+        secondary['generative_minus_conventional_'+arm]=paired(get(arm),cpu,scope,50+i)
+    for i,regime in enumerate(('host_failure','partition')):
+        disturbed=means(records,lambda r:r['phase']=='primary' and r['controller']=='generative' and r['condition']=='evidence_sets' and r['regime']==regime)
+        secondary[regime+'_minus_healthy']=paired(disturbed,healthy,scope,60+i)
+    result.update(secondary_contrasts=secondary,primary_contrasts=contrasts,retention=retention,nonbinding=nonbinding,
         hypothesis_decisions={'H1_supported':h1,'exercise_gate_passed':gate,'primary_exposed_views':exposed,'primary_joint_views':len(joint),
          'H2_supported':retention['one_sided_95_lower']>-.05,'H3_supported':h3,'nonbinding_structural_choices_identical':structural_same,
          'sharing_control_passed':all(r['counts'].get('two_source_complete_candidates',0)==0 and r['completed_two_source_tasks']==0 for r in no_share)})
