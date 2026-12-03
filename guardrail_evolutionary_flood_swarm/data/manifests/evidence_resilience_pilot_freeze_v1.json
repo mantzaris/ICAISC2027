@@ -1,0 +1,19 @@
+{
+  "bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/bundle.json",
+    "sha256": "1ce62fb8c5d05dbd9e8c238af933e57deba9cf898ed0f65866f1bc356f1aaccc"
+  },
+  "freeze": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/freeze.json",
+    "sha256": "2a9a6cbbbfe35f0e35d25c4f5182249a2d077cebdc10e415bcca863759881169"
+  },
+  "matrix": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot0/matrix.json",
+    "sha256": "566fcdcf2d6f4b01337490f4f41d6151df22461237aed82aa84ec31ffef797ad"
+  },
+  "model_calls_before_registration": 0,
+  "outcomes_inspected": false,
+  "recorded_utc": "2026-12-03T15:21:31.718075+00:00",
+  "schema": "gprme.resilience_pilot_registration.v1",
+  "source_commit": "9cee3fc6a702266a0c6c4371ad36909144a8b035"
+}

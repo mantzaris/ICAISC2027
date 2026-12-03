@@ -1,3 +1,9 @@
+# Evidence/resilience pilot frozen — 2026-12-03T15:21:31.718075+00:00
+
+The54-call development matrix is captured at `work/evidence_resilience_v1/pilot0`, source commit9cee3fc, bundle SHA1ce62fb8c5d05dbd9e8c238af933e57deba9cf898ed0f65866f1bc356f1aaccc. Registration:`data/manifests/evidence_resilience_pilot_freeze_v1.json`. No stage call or outcome preceded freeze. Execute only once: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_evidence_resilience_v1.py --bundle work/evidence_resilience_v1/pilot0 --execute`. Monitor its `runner.log` and closure/inspection markers, then read the captured independent audit only after all54 rows close. No held-out launch without a passed pilot gate.
+
+---
+
 # Evidence/resilience implementation verified — 2026-12-03T15:21:11.013407+00:00
 
 All589 CPU tests passed in203.918s. The54-episode CPU development sweep audited actual samples and packet paths;18/18 evidence-set views exercised binding-cap complete-set advantage. These are CPU fixtures, not model or held-out findings. Verification:`data/manifests/evidence_resilience_implementation_v1.json`. The pinned local RTX server is ready, owned API PID1560046/engine1560254; its immutable receipt is `work/evidence_resilience_v1/installation.json`. The previous global installation bytes were restored to preserve historical frozen references. No new inference call has occurred.
