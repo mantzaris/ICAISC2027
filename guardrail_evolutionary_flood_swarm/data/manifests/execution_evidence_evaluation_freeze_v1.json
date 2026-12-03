@@ -1,0 +1,16 @@
+{
+  "configuration_sha256": "e9981c2c9afa362b37f1d5e4d838dff36a06285b7f7150cd04d93bb26a7a8d20",
+  "matrix_sha256": "0588bae33aa1fe236b1691cf5b67c488cb67e189c68b483cbfe9208a5560eba0",
+  "original_confirmatory": false,
+  "protocol": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/protocol.json",
+    "sha256": "28580a5829787b6386c7d5614be7a2381cc227f856caac2570cc4f5316545785"
+  },
+  "protocol_hash": "10e5936f5382c26f6f0393af1f7ffa47fe93756a0595d7613b0078c93445c8bc",
+  "schema": "gprme.execution_freeze.v1",
+  "source_commit": "1cda9eab663aec4f3d9e69b44d4634d56c9fcda3",
+  "stage": "evaluation",
+  "stage_model_calls_before_freeze": 0,
+  "stage_outcomes_inspected": false,
+  "status": "FROZEN"
+}

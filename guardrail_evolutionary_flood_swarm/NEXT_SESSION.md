@@ -1,6 +1,14 @@
-# Active: execution-aware evidence study, December 3, 2026
+# Active: frozen execution-aware evidence evaluation
 
-User authorized new exploration after completion of evidence/resilience v1. New modules `execution_evidence.py` and `execution_serving.py` are under development. No new model calls or frozen evaluation yet. Next: tests and CPU development, prospective protocol and real pilot, immutable held-out evaluation, audit/results. Work root `work/execution_evidence_v1`. Preserve the entire prior study below; do not resume its runner.
+The user authorized compact provenance-preserving action interfaces and investigation of locally useful evidence becoming operationally harmful. The new study is separate from the completed v1 paper below. Work is on main, no training, no remote inference, no push/submission.
+
+The78-call/120-episode pilot passed all feasibility gates and independently audited, SHA256 `501c72b0622dc472e7c5dc00efb1707a75bd669df083b1678fd1310164ddb725`. Source implementation commit `1b0587b`; pilot/control milestone `1cda9ea`. All54 relevant tests and seven zero-model production worker cases passed. The224-case CPU development sweep is exploratory only.
+
+The640-episode held-out evaluation (464 model calls) is RUNNING in tool session23330 from `work/execution_evidence_v1/evaluation0`, bundle SHA256 `5fa75a9ceb01e7234788fd5b453bdab5b5317deef4b994f7230f78c6cb79bf9e`. Read only `run.log` closure counts until `measurements/study_complete.json` and independent `analysis/results.json` exist. Do not tune or add held-out repetitions. Frozen source matches pilot. Owned API2061245 and engine2061925 run on RTX UUID GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf. Current checkpoint: `work/active_continuation_checkpoint.json`. Historical global installation manifest was restored; new installation is `work/execution_evidence_v1/installation.json`.
+
+After completion: save loopback server metrics and reconcile exactly542 pilot+evaluation calls/tokens; stop only owned server through identity-checked `local_server.py stop`; verify both PIDs inactive and record board-energy window with `record_resilience_server_window.py` using the new bundle. Then run `scripts/run_execution_priority_control.py --bundle work/execution_evidence_v1/evaluation0 --out work/execution_evidence_v1/priority0` (64 zero-model cases, predeclared before held-out calls), and independently audit via `analysis/analyze_execution_priority_control.py`.
+
+Reporting code is prepared but no partial outcomes have been read: `analysis/build_execution_evidence_report.py`, `analysis/describe_execution_evidence.py`, `manuscript/execution_evidence_v1/main.tex` and `build.py`. Generate report after complete audit/priority control, build one self-contained PDF, render/review every page, fix layout, verify a portable rebuild, preserve raw evidence in a verified backup, update receipts and commit the completed milestone. Deliver only the new PDF from this chat's outputs directory, preserving the old PDF. Explicitly distinguish known communication/latency tradeoffs (especially VIL2C) from the narrower exact-witness/actual-generation/physical-byte mechanism. Do not claim general swarm or field superiority.
 
 # Completed targeted study — no active experiment
 

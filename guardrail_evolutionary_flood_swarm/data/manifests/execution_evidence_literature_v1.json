@@ -41,6 +41,22 @@
       "name": "ICAISC2027",
       "url": "https://icaisc.eu/",
       "scope": "December22,2026 deadline; double-blind PDF; Springer LNAI. Main PDF remains self-contained."
+    },
+    {
+      "name": "Delay-dependent value of information",
+      "url": "https://arxiv.org/abs/2104.03355v2",
+      "scope": "Control/transmission-delay tradeoff established; not a new general concept."
+    },
+    {
+      "name": "VIL2C",
+      "url": "https://arxiv.org/abs/2511.19146",
+      "publisher_source": "https://ojs.aaai.org/index.php/AAAI/article/download/40234/44195",
+      "scope": "Closest conceptual precedent: message value versus delay and progressive reception; our distinction is exact task witnesses and separated actual-LLM/physical-byte interventions."
+    },
+    {
+      "name": "Deadline-aware LLM scheduling",
+      "url": "https://arxiv.org/abs/2608.19557",
+      "scope": "Strong heuristics and decomposition needed to support LLM benefit; no general LLM superiority claimed."
     }
   ],
   "novelty": "Provisional narrow mechanism claim, not an exhaustive novelty certification."

@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle,FancyArrowPatch
 ROOT=Path(__file__).resolve().parents[1]
 BLUE='#3267a8';ORANGE='#d17c20';TEAL='#188977';RED='#b83d45';GRAY='#66717d'
-plt.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'svg.fonttype':'none','axes.titleweight':'bold'})
+plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'svg.fonttype':'none','axes.titleweight':'bold'})
 
 def read(p):return json.loads(Path(p).read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -30,23 +30,24 @@ def build(bundle,out):
     cfg=read(bundle/'configuration.json');root=Path(cfg['run_root']);result=read(root/'analysis/results.json');pilot=read(cfg['pilot_results']['path'])
     assert result['status']=='all_declared_rows_independently_audited' and result['stage']=='evaluation'
     assert len(result['records'])==640 and len(pilot['records'])==120
+    assert result['physical_costs']['requests']==464 and pilot['physical_costs']['requests']==78, 'inspect actual call count before using the fixed-count manuscript'
     out.mkdir(parents=True);data=result['records'];summary=result['summary'];figures=out/'figures';figures.mkdir()
     # Storyboard case is fixed by protocol; never search for a favorable seed.
     seed=min(r['world_seed'] for r in data)
     example={v:next(r for r in data if r['phase']=='primary' and r['controller']=='generative' and r['world_seed']==seed and r['generation_repeat']==0 and r['variant']==v) for v in ('complete_compact','certificate_compact')}
     scenario=cfg['world_registry']['worlds'][example['complete_compact']['world_id']];world=scenario['world'];deadline=scenario['uplink']['deadline']
     trace={v:{'events':rows(Path(r['directory'])/'events.jsonl.gz'),'network':rows(Path(r['directory'])/'network_events.jsonl.gz')} for v,r in example.items()}
-    fig=plt.figure(figsize=(7.2,5.9));gs=fig.add_gridspec(2,3,height_ratios=[1.15,1],hspace=.5,wspace=.48)
+    fig=plt.figure(figsize=(6.5,5.1));gs=fig.add_gridspec(2,3,height_ratios=[1.15,1],hspace=.5,wspace=.48)
     positions={b['id']:(b['x'],b['y']) for b in world['bodies']};positions['g0']=(5,20)
     def map_panel(ax,stage):
         for task in world['tasks']:
-            ax.add_patch(Circle((task['x'],task['y']),1.5,color=TEAL,alpha=.07));ax.text(task['x']+1.4,task['y'],f"{task['id']}\nw={task['weight']}, k={task['sources']}",fontsize=7,va='center')
+            ax.add_patch(Circle((task['x'],task['y']),1.5,color=TEAL,alpha=.07));ax.text(task['x']+1.4,task['y'],f"{task['id']}\nw={task['weight']}, k={task['sources']}",fontsize=9,va='center')
         for host,(x,y) in positions.items():
-            if host=='g0':ax.scatter(x,y,s=95,marker='s',color=TEAL);ax.text(x,y-1.2,'gateway',fontsize=7,ha='center')
+            if host=='g0':ax.scatter(x,y,s=95,marker='s',color=TEAL);ax.text(x,y-1.2,'gateway',fontsize=9,ha='center')
             elif host in ('h6','h7'):
                 ax.scatter(x,y,s=75,marker='X' if stage>=1 and host=='h6' else 'D',color=RED if stage>=1 and host=='h6' else BLUE)
-                ax.text(x,y+(1.4 if host=='h6' else -1.5),'primary' if host=='h6' else 'standby',fontsize=7,ha='center')
-            else:ax.scatter(x,y,s=26,color=TEAL);ax.text(x-.6,y,host.replace('h','s'),fontsize=6,ha='right',va='center')
+                ax.text(x,y+(1.4 if host=='h6' else -1.5),'primary' if host=='h6' else 'standby',fontsize=9,ha='center')
+            else:ax.scatter(x,y,s=26,color=TEAL)
         ax.set(xlim=(2,29),ylim=(13,27));ax.set_aspect('equal');ax.set_xticks([]);ax.set_yticks([])
         if stage==0:
             wires={e['message']:e for e in trace['complete_compact']['events'] if e['kind']=='resilience_wire' and e['payload']['kind']=='evidence' and e['time']<10}
@@ -55,7 +56,7 @@ def build(bundle,out):
                 if mid in delivered and w['sender'] in positions and w['receiver'] in positions:
                     a=positions[w['sender']];b=positions[w['receiver']];ax.plot([a[0],b[0]],[a[1],b[1]],color=GRAY,alpha=.2,lw=.7)
         if stage==2:ax.annotate('',positions['g0'],positions['h7'],arrowprops={'arrowstyle':'->','color':ORANGE,'lw':2})
-    for i,title in enumerate(('A  Sensing and real sharing','B  Primary fails at 10 s','C  Standby uploads evidence')):
+    for i,title in enumerate(('A  Sensing and sharing','B  Failure at 10 s','C  Standby upload')):
         ax=fig.add_subplot(gs[0,i]);map_panel(ax,i);ax.set_title(title,fontsize=9,loc='left')
     ax=fig.add_subplot(gs[1,:]);story={}
     for y,(variant,r) in enumerate(example.items()):
@@ -65,22 +66,22 @@ def build(bundle,out):
         admit=[x['time'] for x in e if x['kind']=='plan_admitted'];queue=min((q['time'] for q in queued),default=None);arrival=max((d['time'] for d in delivered),default=None)
         if queue is not None:ax.barh(y,queue-12,left=12,height=.22,color=color,alpha=.25);ax.barh(y,(arrival or 40)-queue,left=queue,height=.22,color=color,alpha=.8)
         ax.scatter([12],[y],color=color,s=25)
-        if arrival is not None:ax.scatter([arrival],[y],color=color,s=55,marker='o');ax.text(arrival+.35,y+.16,f'{arrival:.1f}s',fontsize=8,color=color)
-        else:ax.text(30,y,'no delivered upload',fontsize=8,color=RED)
-        ax.text(10.4,y-.26,f"{r['selected_records']} records; {r['upload_bytes']} bytes; service {r['completion']:.0%}",fontsize=8,color=color)
+        if arrival is not None:ax.scatter([arrival],[y],color=color,s=55,marker='o');ax.text(arrival+.35,y+.16,f'{arrival:.1f}s',fontsize=9,color=color)
+        else:ax.text(30,y,'no delivered upload',fontsize=9,color=RED)
+        ax.text(10.4,y-.26,f"{r['selected_records']} records; {r['upload_bytes']} bytes; service {r['completion']:.0%}",fontsize=9,color=color)
         story[variant]={'selected_ids':r['final_selected_ids'],'complete_mask':r['complete_mask'],'queue_time':queue,'delivery_time':arrival,'admission_time':admit,'service':r['completion'],'bytes':r['upload_bytes'],'fragments':r['upload_fragments'],'wire_response':r['wire_response']}
     ax.axvline(deadline,color=RED,ls='--',lw=1.3,label=f'task deadline {deadline:g}s');ax.set_yticks([0,1],['Complete sets','Minimum certificate']);ax.invert_yaxis();ax.set(xlim=(10,40),ylim=(1.65,-.65),xlabel='Simulation time (s)')
-    ax.set_title('D  Actual model decision and physical delivery',loc='left',fontsize=10);ax.legend(loc='lower right',fontsize=8);clean(ax)
+    ax.set_title('D  Actual model decision and physical delivery',loc='left',fontsize=10);ax.legend(loc='lower right',fontsize=9);clean(ax)
     save(fig,figures,'01_storyboard')
     # Full factorial and all independent worlds.
-    fig,axes=plt.subplots(1,3,figsize=(7.2,2.7),gridspec_kw={'width_ratios':[1,1.3,1]},layout='constrained')
+    fig,axes=plt.subplots(1,3,figsize=(6.5,2.9),gridspec_kw={'width_ratios':[1,1.3,1]},layout='constrained')
     variants=['complete_literal','certificate_literal','complete_compact','certificate_compact']
     ax=axes[0];x=np.array([0,1,2.5,3.5]);bars=[mean(values(data,'primary',v)) for v in variants]
     ax.bar(x,bars,color=[BLUE,ORANGE,BLUE,ORANGE],width=.85)
-    ax.set_xticks([.5,3],['Literal','Compact']);ax.set(ylim=(0,1),ylabel='Delivered weighted service');ax.set_title('A  Same-interface comparisons',loc='left',fontsize=9)
-    ax.plot([],[],lw=6,color=BLUE,label='Complete');ax.plot([],[],lw=6,color=ORANGE,label='Certificate');ax.legend(fontsize=7,loc='upper left');clean(ax)
+    ax.set_xticks([.5,3],['Literal','Compact']);ax.set(ylim=(0,1),ylabel='Delivered weighted service');ax.set_title('A  Same-interface\ncomparisons',loc='left',fontsize=9)
+    ax.plot([],[],lw=6,color=BLUE,label='Complete');ax.plot([],[],lw=6,color=ORANGE,label='Certificate');ax.legend(fontsize=9,loc='upper left');clean(ax)
     ax=axes[1];diff=result['primary_compact_contrast']['world_differences'];ax.axhline(0,color=GRAY,lw=1);ax.axhline(.05,color=RED,ls='--',lw=1)
-    ax.scatter(range(1,len(diff)+1),diff,s=18,color=ORANGE);ax.set(xlabel='Independent world (seed order)',ylabel='Certificate − complete',ylim=(-1,1));ax.set_title('B  Every world, compact interface',loc='left',fontsize=9);clean(ax)
+    ax.scatter(range(1,len(diff)+1),diff,s=18,color=ORANGE);ax.set(xlabel='World in seed order',ylabel='Certificate − complete',ylim=(-1,1));ax.set_title('B  Every world\n(compact interface)',loc='left',fontsize=9);clean(ax)
     ax=axes[2]
     for v,color in [('complete_compact',BLUE),('certificate_compact',ORANGE)]:
         vals=[]
@@ -88,11 +89,11 @@ def build(bundle,out):
             subset=[r['completion'] for r in data if r['phase']=='primary' and r['controller']=='generative' and r['variant']==v and cfg['world_registry']['worlds'][r['world_id']]['uplink']['deadline']==dl]
             vals.append(mean(subset))
         ax.plot([24,26,28],vals,'o-',color=color,label=v)
-    ax.set(ylim=(0,1),xlabel='Deadline (s)',ylabel='Mean delivered service');ax.set_xticks([24,26,28]);ax.set_title('C  Registered deadline range',loc='left',fontsize=9);clean(ax)
+    ax.set(ylim=(0,1),xlabel='Deadline (s)',ylabel='Mean delivered service');ax.set_xticks([24,26,28]);ax.set_title('C  Registered\ndeadline range',loc='left',fontsize=9);clean(ax)
     save(fig,figures,'02_service')
     # Costs: same full-selector inputs; full sensor records on radio.
-    fig,axes=plt.subplots(1,3,figsize=(7.2,2.75),layout='constrained')
-    for ax,field,title,ylabel in zip(axes[:2],['output_tokens','request_seconds'],['A  Generated output','B  Measured model latency'],['Output tokens','Seconds']):
+    fig,axes=plt.subplots(1,3,figsize=(6.5,2.9),layout='constrained')
+    for ax,field,title,ylabel in zip(axes[:2],['output_tokens','request_seconds'],['A  Generated\noutput','B  Measured\nmodel latency'],['Output tokens','Seconds']):
         a=values(data,'generous','complete_literal',field);b=values(data,'generous','complete_compact',field)
         for left,right in zip(a,b):ax.plot([0,1],[left,right],color=GRAY,alpha=.2,lw=.8)
         ax.scatter(np.zeros(len(a)),a,s=12,color=BLUE,alpha=.6);ax.scatter(np.ones(len(b)),b,s=12,color=TEAL,alpha=.6)
@@ -101,13 +102,13 @@ def build(bundle,out):
     ax=axes[2]
     for i,v in enumerate(('complete_compact','certificate_compact')):
         vals=values(data,'primary',v,'upload_bytes');ax.bar(i,mean(vals),color=[BLUE,ORANGE][i]);ax.scatter(np.repeat(i,len(vals)),vals,s=7,color='black',alpha=.25)
-    ax.set_xticks([0,1],['Complete','Certificate']);ax.set(ylabel='Physical upload bytes');ax.set_title('C  Authentic radio payload',loc='left',fontsize=9);clean(ax)
+    ax.set_xticks([0,1],['Complete','Certificate']);ax.set(ylabel='Physical upload bytes');ax.set_title('C  Authentic\nradio payload',loc='left',fontsize=9);clean(ax)
     save(fig,figures,'03_costs')
-    fig,axes=plt.subplots(2,2,figsize=(7.2,4.9),layout='constrained')
+    fig,axes=plt.subplots(2,2,figsize=(6.5,4.9),layout='constrained')
     ax=axes[0,0];x=np.arange(2)
     for j,(c,color) in enumerate([('generative',TEAL),('conventional',GRAY)]):
         vals=[mean(values(data,'generous',v,controller=c)) for v in ('complete_compact','certificate_compact')];ax.bar(x+(.18 if j else -.18),vals,width=.34,color=color,label=c.title())
-    ax.set_xticks(x,['Complete','Certificate']);ax.set(ylabel='Delivered service',ylim=(0,1.05));ax.set_title('A  Generous link',loc='left');ax.legend(fontsize=8);clean(ax)
+    ax.set_xticks(x,['Complete','Certificate']);ax.set(ylabel='Delivered service',ylim=(0,1.05));ax.set_title('A  Generous link',loc='left');ax.legend(fontsize=9);clean(ax)
     ax=axes[0,1];vs=['complete_literal','complete_compact','complete_literal384'];vals=[mean(values(data,'nonbinding',v)) for v in vs]+[mean(values(data,'nonbinding','complete_compact',controller='conventional'))]
     ax.bar(range(4),vals,color=[BLUE,TEAL,BLUE,GRAY]);ax.set_xticks(range(4),['Literal\n192','Compact\n192','Literal\n384','Conventional']);ax.set(ylim=(0,1.05),ylabel='Delivered service');ax.set_title('B  Nonbinding capacity (cap 6)',loc='left');clean(ax)
     ax=axes[1,0];a=values(data,'cap2','complete_compact');b=values(data,'cap2','certificate_compact')
