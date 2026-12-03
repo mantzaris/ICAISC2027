@@ -92,6 +92,8 @@ class EvidenceResilienceTests(unittest.TestCase):
                 e=EvidenceResilienceEngine(world_from_scenario(row),Backend(clock),wall_clock=True,
                     scenario_record=row,memory_arm='evidence_sets',genome=policy_genome(),accelerate_settled=accelerate)
                 e.advance_until(40.);outputs.append((e.completed,e.trajectory,e.network.events));elapsed.append(clock.now-1000.);e.close()
+        self.assertTrue(outputs[0][0], 'timing equivalence must exercise actual completed service')
+        self.assertTrue(all(v['time']>=12.35 for v in outputs[0][0].values()))
         self.assertEqual(outputs[0],outputs[1]);self.assertLess(elapsed[0],elapsed[1])
 
 if __name__=='__main__':unittest.main()

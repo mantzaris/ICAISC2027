@@ -1,3 +1,19 @@
+# Reporting preparation verified during sealed evaluation
+
+The reporting-only milestone adds four measured multipanel figures, two result/design tables, independent re-computation of world-cluster intervals and private-task completeness, final PDF/hash bindings, and a separate observed GPU-window recorder. The latter will include idle gaps from the first pilot telemetry sample through server shutdown; episode counters remain separately reported. No frozen runtime, policy, matrix or analyzer was changed, and no held-out score was inspected. The strengthened timing fixture verifies nonzero delivered service and completion after actual response availability; all 10 focused tests pass. The latest explicitly incomplete layout preview has 11 pages and no overfull boxes. Final numerical results, every-page review, portable rebuild and verified backup remain gated on complete audit.
+
+Continue monitoring existing session 64378 (runner PID 1592832); never relaunch it. Use `manuscript/evidence_resilience_v1/README.md` for post-closure commands. Stop only owned server PID 1560046 and verify engine PID 1560254 has exited after all physical episodes settle. Retain pilot0 and pilot1 and every failed evaluation outcome.
+
+---
+
+# Held-out evaluation running — 2026-12-03T15:45:24.288263+00:00
+
+Captured runner PID1592832, tool session64378, owned model server1560046. Exact identity:`work/evidence_resilience_v1/evaluation0/launch_receipt.json`; operational log:`work/evidence_resilience_v1/evaluation0/runner.log`. No held-out outcome has been inspected. Do not start a duplicate or mutate the frozen package. Monitor only completed-row counts, owned processes, disk reserve and inspection/closure markers until all2328 rows close.
+
+Publication reporting is being prepared in `analysis/report_evidence_resilience_v1.py` and `manuscript/evidence_resilience_v1/`. The revised paper focuses on evidence selection and resilience, retains the failed first pilot, uses the predetermined actual episode, and has a self-contained11-page preview before numerical results. Current official page (saved `work/evidence_resilience_v1/conference_live.html`) confirms December22,2026 and the approximately12-page preference; cached search snippets still showed an older deadline. No submission or push.
+
+---
+
 # Held-out evidence/resilience evaluation frozen — 2026-12-03T15:40:58.424491+00:00
 
 The2328-row matrix is captured at `work/evidence_resilience_v1/evaluation0`, source commit aef1be3, bundle SHA473ff06f2c0d4de5a06bdead8427bd8aef958f42b7c34bb214a482dc2a2278d4. Runtime/package and policy exactly match the passed pilot1. Registration:`data/manifests/evidence_resilience_evaluation_freeze_v1.json`. All108 development calls remain charged; no held-out call or outcome preceded freeze.

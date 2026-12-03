@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Independent aggregate arithmetic, cluster intervals, budget and paper bindings."""
+import argparse,gzip,hashlib,json,math
+from collections import Counter,defaultdict
+from pathlib import Path
+from statistics import fmean
+import numpy as np
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
+ARMS=('current','observations_only','no_observations','no_retrieval','greedy_coverage','exact_fractional','evidence_sets')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def checked(r):
+ p=Path(r['path']);p=p if p.is_absolute() else ROOT/p
+ assert sha(p)==r['sha256'],str(p);return p
+def gz(p):
+ with gzip.open(p,'rt') as stream:return [json.loads(x) for x in stream]
+def means(rows,arm,phase='primary',faults=True,healthy=False):
+ groups=defaultdict(list)
+ for r in rows:
+  if r['condition']!=arm or r['phase']!=phase or r['controller']!='generative':continue
+  if faults and r['regime']=='healthy':continue
+  if healthy and r['regime']!='healthy':continue
+  groups[r['world_seed']].append(r['completion'])
+ return {k:fmean(v) for k,v in groups.items()}
+def compare(a,b,expected,seed):
+ assert set(a)==set(b);worlds=sorted(a);differences=np.array([a[w]-b[w] for w in worlds]);rng=np.random.default_rng(seed)
+ boot=differences[rng.integers(0,len(worlds),size=(20000,len(worlds)))].mean(axis=1)
+ assert math.isclose(float(differences.mean()),expected['mean'],abs_tol=1e-13)
+ assert np.allclose(differences,expected['world_differences'],rtol=0,atol=1e-13)
+ for q,key in [(.025,'one_sided_97_5_lower'),(.05,'one_sided_95_lower')]:assert math.isclose(float(np.quantile(boot,q)),expected[key],abs_tol=1e-13)
+ assert np.allclose(np.quantile(boot,[.025,.975]),expected['ci95_percentile'],rtol=0,atol=1e-13)
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--report',required=True);p.add_argument('--local',action='store_true');p.add_argument('--review');a=p.parse_args();report_path=Path(a.report);report=read(report_path);assert report['status']=='complete_audited_results_reported'
+ for name,expected in report['publication_files_sha256'].items():assert sha(report_path.parent/name)==expected
+ result_path=checked(report['input']);result=read(result_path);rows=result['records'];assert result['status']=='all_declared_rows_independently_audited' and len(rows)==2328
+ assert Counter(r['controller'] for r in rows)=={'generative':1692,'conventional':636}
+ assert len({(r['world_id'],r['condition'],r['controller'],r['generation_repeat']) for r in rows})==2328
+ bundle=result_path.parents[2];cfg=read(bundle/'configuration.json');scope=read(checked(cfg['protocol']));seed=scope['bootstrap_seed']
+ for r in rows:
+  assert math.isclose(r['completion'],r['weighted_numerator']/r['weighted_denominator'],abs_tol=1e-14)
+  assert r['costs']['requests']<=1 and r['structural_violations']==0
+ for i,arm in enumerate(ARMS):
+  if arm!='evidence_sets':compare(means(rows,'evidence_sets'),means(rows,arm),result['primary_contrasts'][arm],seed+i)
+ compare(means(rows,'evidence_sets'),means(rows,'evidence_sets',faults=False,healthy=True),result['retention'],seed+20)
+ compare(means(rows,'evidence_sets','nonbinding'),means(rows,'exact_fractional','nonbinding'),result['nonbinding'],seed+21)
+ h=result['hypothesis_decisions'];assert h['H1_supported']==(h['exercise_gate_passed'] and all(result['primary_contrasts'][arm]['one_sided_97_5_lower']>.05 for arm in ['exact_fractional','greedy_coverage']))
+ assert h['H2_supported']==(result['retention']['one_sided_95_lower']>-.05)
+ lo,hi=result['nonbinding']['ci95_percentile'];assert h['H3_supported']==(h['nonbinding_structural_choices_identical'] and lo>-.05 and hi<.05)
+ census=read(checked(report['resource_census']));assert census['episode_count']==2436
+ assert sum(x['bytes'] for x in census['inventory'])==census['bytes']
+ for key in ('requests','gpu_seconds','known_gpu_energy_joules'):
+  assert math.isclose(sum(s['costs'][key] for s in census['stages']),census['physical_costs'][key],abs_tol=1e-7)
+ window=census['observed_server_window'];checked(window['receipt']);assert window['owned_server_processes_stopped'] and window['episode_windows_disjoint']
+ assert math.isclose(window['closed_episode_collector_seconds'],census['physical_costs']['gpu_seconds'],abs_tol=1e-7)
+ assert math.isclose(window['observed_window_seconds'],window['endpoint_sample']['wall_seconds']-window['first_sample']['wall_seconds'],abs_tol=1e-7)
+ if window['board_energy_joules'] is not None:
+  assert window['observed_counters_monotone']
+  assert math.isclose(window['board_energy_joules'],(window['endpoint_sample']['total_energy_mj']-window['first_sample']['total_energy_mj'])/1000,abs_tol=1e-7)
+  assert window['board_energy_joules']>=census['physical_costs']['known_gpu_energy_joules']
+ if a.local:
+  for item in window['telemetry_sources']:checked(item)
+ extra_task_checks=0;uplink_checks=0
+ if a.local:
+  for item in census['inventory']:
+   path=checked(item);assert path.stat().st_size==item['bytes']
+  for r in rows:
+   assert sha(r['result_path'])==r['result_sha256']
+   d=Path(r['directory']);events=gz(d/'events.jsonl.gz');network=gz(d/'network_events.jsonl.gz');w=cfg['world_registry']['worlds'][r['world_id']]
+   wires={e['message']:e for e in events if e['kind']=='resilience_wire' and e['message'] is not None}
+   known=defaultdict(dict)
+   for delivery in sorted([e for e in network if e['kind']=='message_delivered'],key=lambda e:e['time']):
+    wire=wires[delivery['message']];payload=wire['payload'];tasks=payload['tasks'] if payload['kind']=='tasks' else [payload['task']] if payload['kind']=='request' else []
+    for task in tasks:known[wire['receiver']][task['id']]=min(known[wire['receiver']].get(task['id'],math.inf),delivery['time'])
+   for event in events:
+    if event['kind']!='resilience_selection':continue
+    receipt=event['receipt'];at=event['time'];host='h'+event['agent'][1:]
+    expected={t['id'] for t in w['world']['tasks'] if known[host].get(t['id'],math.inf)<=at and t['release']<=at<=t['deadline']}
+    assert {t['id'] for t in receipt['tasks']}==expected,'a privately known active task was omitted';extra_task_checks+=1
+   uploaded={o['id'] for e in events if e['kind']=='resilience_wire' and not e['prefix'] and e['time']>=12 and e['receiver'] in w['world']['gateways'] and e['payload']['kind']=='evidence' for o in e['payload']['observations']}
+   assert len(uploaded)<=w['record_cap'];uplink_checks+=1
+ if a.review:
+  review=read(a.review);assert review['status']=='all_pages_visually_reviewed_single_document';assert review['manual_page_review']==list(range(1,review['pages']+1));checked(review['pdf'])
+  for item in review['bound_inputs']:checked(item)
+  if a.local:
+   for name,expected in review['render_sha256'].items():assert sha(ROOT/review['render_directory']/name)==expected
+ print(json.dumps({'status':'aggregate_intervals_budgets_and_bindings_verified','evaluation_episodes':2328,'total_physical_episodes':census['episode_count'],'private_task_completeness_checks':extra_task_checks,'physical_uplink_budget_checks':uplink_checks,'local_files_verified':a.local,'review_verified':bool(a.review),'hypothesis_decisions':h}))
+if __name__=='__main__':main()

@@ -1,0 +1,22 @@
+{
+  "schema": "gprme.resilience_reporting_preparation.v1",
+  "recorded_utc": "2026-12-03T16:30:30.884441+00:00",
+  "heldout_outcomes_inspected": false,
+  "frozen_runtime_changed": false,
+  "source_sha256": {
+    "analysis/report_evidence_resilience_v1.py": "68e01f4c433d88bab238ee0a5e69d6f538140e288dc0dbb7ef68e0ad19fdef6d",
+    "manuscript/evidence_resilience_v1/main.tex": "9c72274cf134fe3d3634fddc17c48afba53cd56b5de4709fc114d033a99ffde6",
+    "manuscript/evidence_resilience_v1/build.py": "da8084c4b7bb14268136f937cf8c8c98f50059ff59ab95ac78892019449f9c42",
+    "manuscript/evidence_resilience_v1/verify.py": "225e58e66bc3370d6699a4855017d44c124a63fbee64e2bc4f6e30587bca6daf",
+    "scripts/record_resilience_server_window.py": "65d6123637b3b1658e7bfdf9cc8f8b0d4caa0eaf7749c921f4f430ca55025c0e",
+    "tests/test_evidence_resilience.py": "f905dcbc8c01359f0d5ef3a9ce0e650eaef7d1836cd4670c74e28e849d4fdaef"
+  },
+  "checks": {
+    "latest_preview": "work/evidence_resilience_v1/paper_preview4/build.json",
+    "preview_pages": 11,
+    "preview_overfull_boxes": 0,
+    "nonvacuous_timing_test_log": "work/evidence_resilience_v1/timing_exercise_check.log",
+    "timing_suite_tests_passed": 10
+  },
+  "added_observed_window_scope": "From first pilot NVML sample through post-shutdown reading; includes inter-episode and inter-pilot idle gaps; excludes earlier startup and host electricity. Descriptive only; no frozen hypothesis or runtime changed."
+}
