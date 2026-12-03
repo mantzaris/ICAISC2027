@@ -44,6 +44,17 @@ def dot_intervals(ax,items,labels,colors=None,margin=None):
  ax.set_yticks(range(len(labels)),labels);ax.invert_yaxis();ax.set_xlabel('Completion difference (95% interval)');ax.grid(axis='x',alpha=.18)
 
 
+def final_view_support(row):
+ call=next((r for r in gz(Path(row['directory'])/'raw_records.jsonl.gz') if r.get('server_request')),None)
+ if call is None:return {'model_view_exists':False,'records':0,'complete_weight':0,'complete_two_source_tasks':0,'model_presented_pair':False}
+ view=call['context'];at=view['time'];observations=view['observations'];supported=[]
+ for task in view['tasks']:
+  sensors={o['sensor'] for o in observations if task['release']<=o['acquired']<=at<=task['deadline'] and at-o['acquired']<=task['max_age'] and o['modality']==task['modality'] and math.hypot(o['x']-task['x'],o['y']-task['y'])<=2}
+  if len(sensors)>=task['sources']:supported.append(task)
+ multi=sum(t['sources']>=2 for t in supported)
+ return {'model_view_exists':True,'records':len(observations),'complete_weight':sum(t['weight'] for t in supported),'complete_two_source_tasks':multi,'model_presented_pair':bool(multi)}
+
+
 def primary_figure(result,folder):
  records=result['records'];fig=plt.figure(figsize=(7.2,5.4),layout='constrained');gs=fig.add_gridspec(2,2,height_ratios=[1.1,1])
  ax=fig.add_subplot(gs[0,:]);x=np.arange(7)
@@ -74,15 +85,15 @@ def control_figure(result,folder):
  save(fig,folder,'figure3_controls')
 
 
-def mechanism_figure(result,pilots,census,folder):
+def mechanism_figure(result,pilots,census,folder,views):
  records=result['records'];fig,axes=plt.subplots(2,2,figsize=(7.2,5.8),layout='constrained')
  ax=axes[0,0];phases=['primary','broad','nonbinding','no_sharing'];x=np.arange(4)
- for off,key,label,color in [(-.24,'two_source_complete_candidates','Complete pair','#98b9bc'),(0,'record_pressure','Binding cap','#de9b46'),(.24,'joint_advantage_opportunities','Joint advantage','#237b8a')]:
+ for off,key,label,color in [(-.27,'two_source_complete_candidates','Candidate pair','#98b9bc'),(-.09,'record_pressure','Binding cap','#de9b46'),(.09,'joint_advantage_opportunities','Joint advantage','#237b8a'),(.27,'model_presented_pair','Presented pair','#6576b1')]:
   vals=[]
   for phase in phases:
-   group=subset(records,phase,arm='evidence_sets',faults=phase=='primary');vals.append(fmean(r['counts'].get(key,0)>0 for r in group))
-  ax.bar(x+off,vals,.23,color=color,label=label)
- ax.set_xticks(x,['Primary','Broad','Cap 6','No share']);ax.set_ylim(0,1.3);ax.set_ylabel('Fraction of complete-set episodes');ax.legend(frameon=False,fontsize=7,ncol=1,loc='upper right');title(ax,'a  Did the mechanism occur?');grid(ax)
+   group=subset(records,phase,arm='evidence_sets',faults=phase=='primary');vals.append(fmean(views[r['result_path']]['model_presented_pair'] if key=='model_presented_pair' else r['counts'].get(key,0)>0 for r in group))
+  ax.bar(x+off,vals,.17,color=color,label=label)
+ ax.set_xticks(x,['Primary','Broad','Cap 6','No share']);ax.set_ylim(0,1.5);ax.set_ylabel('Fraction of complete-set episodes');ax.legend(frameon=False,fontsize=7,ncol=1,loc='upper right');title(ax,'a  Candidate and final-view checks');grid(ax)
  ax=axes[0,1];group=[subset(records,arm=a) for a in ARMS];vals=[fmean(r['admitted_plans']>0 for r in g) for g in group];ax.bar(range(7),vals,color=[COLORS[a] for a in ARMS]);ax.set_xticks(range(7),[LABELS[a] for a in ARMS],rotation=35,ha='right');ax.set_ylim(0,1.08);ax.set_ylabel('Fraction with admitted plan');title(ax,'b  Actual plan admission');grid(ax)
  ax=axes[1,0];durations=[[r['request_seconds'] for r in g if r['costs']['requests']>0] for g in group];ax.boxplot(durations,positions=range(7),showfliers=False,widths=.55,medianprops={'color':'#237b8a'},patch_artist=False);ax.set_xticks(range(7),[LABELS[a] for a in ARMS],rotation=35,ha='right');ax.set_ylabel('Queue-inclusive request seconds');title(ax,'c  Measured model availability');grid(ax)
  ax=axes[1,1];ax.axis('off');cost=census['physical_costs'];energy=cost['gpu_energy_joules'];duration=np.array([r['request_seconds'] for r in records if r['controller']=='generative' and r['costs']['requests']>0])
@@ -140,7 +151,7 @@ def storyboard(result,cfg,folder):
   for i,oid in enumerate(row['final_selected_ids']):
    o=next(o for o in rr['available_observations'] if o['id']==oid);task=next((t for t in rr['tasks'] if math.hypot(o['x']-t['x'],o['y']-t['y'])<=2),None);label=f"{o['sensor']} / {task['id'] if task else 'outside task'}"
    ax.text(.02,.78-y*.48-i*.1,label,transform=ax.transAxes,fontsize=8,bbox={'boxstyle':'round,pad=.23','facecolor':'#eef3f5','edgecolor':'none'})
-  ax.text(0,.56-y*.48,f"Complete local weight: {row['selected_complete_weight']}",transform=ax.transAxes,fontsize=8)
+  ax.text(0,.56-y*.48,f"Complete local weight: {final_view_support(row)['complete_weight']}",transform=ax.transAxes,fontsize=8)
  ax=fig.add_subplot(bottom[0,1]);title(ax,'e  Actual event and outcome timeline');ax.axvline(10,color='#b23e38',ls='--',lw=1);ax.axvline(12,color='#64748b',ls=':',lw=1)
  for i,arm in enumerate(('exact_fractional','evidence_sets')):
   row=chosen[arm];ev=gz(Path(row['directory'])/'events.jsonl.gz');raw=gz(Path(row['directory'])/'raw_records.jsonl.gz');origin=next(e['wall_origin'] for e in ev if e['kind']=='decision_clock_opened')
@@ -153,7 +164,7 @@ def storyboard(result,cfg,folder):
  ax.text(10,-1.05,'failure',color='#b23e38',ha='center',fontsize=8);ax.text(12,1.48,'decision',ha='left',fontsize=8,color='#64748b')
  ax.set_yticks([0,1],['Exact H','Complete sets']);ax.set_ylim(-1.25,1.7);ax.set_xlim(0,40);ax.set_xlabel('Simulation time (s)\nBar: actual request; star: verified task');ax.grid(axis='x',alpha=.15)
  save(fig,folder,'figure1_storyboard')
- return {'world_seed':seed,'world_id':joint['world_id'],'generation_repeat':0,'selection_rule':scope['figure_selection']['storyboard'] if phase=='primary' else 'DEVELOPMENT LAYOUT PREVIEW ONLY: first development seed; not a held-out result','selected_rows':{a:{k:r[k] for k in ('result_path','result_sha256','completion','completed_tasks','final_selected_ids','selected_complete_weight','request_seconds')} for a,r in chosen.items()},'first_joint_completion_time':end if completion_times else None,'joint_tasks':sorted(joint['completed_tasks'])}
+ return {'world_seed':seed,'world_id':joint['world_id'],'generation_repeat':0,'selection_rule':scope['figure_selection']['storyboard'] if phase=='primary' else 'DEVELOPMENT LAYOUT PREVIEW ONLY: first development seed; not a held-out result','selected_rows':{a:{k:r[k] for k in ('result_path','result_sha256','completion','completed_tasks','final_selected_ids','selected_complete_weight','request_seconds')} for a,r in chosen.items()},'first_joint_completion_time':end if completion_times else None,'joint_tasks':sorted(joint['completed_tasks']),'final_view_support':{a:final_view_support(r) for a,r in chosen.items()}}
 
 
 def census(result,pilot_results,result_path,server_window):
@@ -169,7 +180,7 @@ def census(result,pilot_results,result_path,server_window):
  return {'schema':'gprme.resilience_resource_census.v1','observed_server_window':server_window,'stages':stages,'physical_costs':cost,'episode_count':sum(s['episodes'] for s in stages),'file_count':len(inventory),'bytes':sum(i['bytes'] for i in inventory),'inventory':inventory,'scope':'All closed physical pilot and evaluation attempts; no training. Physical episode costs exclude shared weights/environment, CPU fixture development, reporting/backup copies and server setup/idle gaps. The separately labeled observed_server_window includes gaps from the first pilot sample through shutdown.'}
 
 
-def write_text(result,pilots,resources,story,cfg,out):
+def write_text(result,pilots,resources,story,cfg,out,views):
  records=result['records'];h=result['hypothesis_decisions'];pc=result['primary_contrasts'];sec=result['secondary_contrasts'];joint=mean(subset(records,arm='evidence_sets',faults=True));greedy=mean(subset(records,arm='greedy_coverage',faults=True));fractional=mean(subset(records,arm='exact_fractional',faults=True))
  decisions=lambda key:'supported' if h[key] else 'not supported'
  macro={}
@@ -189,8 +200,10 @@ def write_text(result,pilots,resources,story,cfg,out):
   contrast='---' if arm=='evidence_sets' else ci_text(pc[arm])
   lines.append(f"{LABELS[arm]} & {vals[0]:.3f} & {vals[1]:.3f} & {vals[2]:.3f} & {contrast}\\\\")
  lines+=['\\bottomrule','\\end{tabularx}'];macro['ResultsTable']='\n'.join(lines)
- retention=result['retention'];macro['MechanismResults']=(f"The primary mechanism gate {'passed' if h['exercise_gate_passed'] else 'failed'}: {h['primary_exposed_views']}/{h['primary_joint_views']} complete-set episodes had a view with a physically received complete multi-source set, binding capacity and an exact-fractional objective gap. "
+ retention=result['retention'];macro['MechanismResults']=(f"The primary mechanism gate {'passed' if h['exercise_gate_passed'] else 'failed'}: {h['primary_exposed_views']}/{h['primary_joint_views']} complete-set episodes had a private candidate pool with a physically received complete multi-source set, binding capacity and an exact-fractional objective gap. "
  +f"H2 was \\textbf{{{decisions('H2_supported')}}}: post-disruption minus healthy completion was {retention['mean']:+.3f}, with one-sided 95\\% lower bound {retention['one_sided_95_lower']:+.3f}. Per-disruption differences were {ci_text(sec['host_failure_minus_healthy'])} for failure and {ci_text(sec['partition_minus_healthy'])} for partition. These findings concern the fixed shared failover mechanism.")
+ joint_rows=subset(records,arm='evidence_sets',faults=True);presented=sum(views[r['result_path']]['model_presented_pair'] for r in joint_rows);delivered=sum(r['completed_two_source_tasks']>0 for r in joint_rows)
+ macro['MechanismResults']+=f" After token projection, {presented}/{len(joint_rows)} episodes actually presented a complete multi-source pair to the model, and {delivered}/{len(joint_rows)} delivered at least one valid multi-source task. Candidate opportunity, presented evidence and delivered service are separate measurements."
  nb=mean(subset(records,'nonbinding',arm='evidence_sets'));nbe=mean(subset(records,'nonbinding',arm='exact_fractional'));ns=subset(records,'no_sharing');nsc=subset(records,'no_sharing','conventional')
  macro['ControlResults']=(f"H3 was \\textbf{{{decisions('H3_supported')}}}. At $B=6$, complete-set/exact-fractional completion was {nb:.3f}/{nbe:.3f}, their difference was {ci_text(result['nonbinding'])}, and structural choices were {'identical' if h['nonbinding_structural_choices_identical'] else 'not identical'}. "
  +f"The sharing control {'passed' if h['sharing_control_passed'] else 'failed'}: no-sharing generative/conventional completion was {mean(ns):.3f}/{mean(nsc):.3f}; generative two-source task completions totaled {sum(r['completed_two_source_tasks'] for r in ns)}. "
@@ -216,7 +229,7 @@ def write_text(result,pilots,resources,story,cfg,out):
  macro['ProvenanceResults']=(f"The held-out source revision is \\texttt{{{cfg['source_commit'][:12]}}}; the evaluation freeze digest begins \\texttt{{{result['freeze_sha256'][:16]}}}. The final aggregate and figure inputs are bound to the complete independent audit; the selected storyboard cannot be replaced on outcome.")
  macro['ConclusionResults']=(f"A complete-set selector connects distinct physical sensor evidence to bounded generative context and guarded transmission. The prospectively frozen study reports H1 {decisions('H1_supported')}, H2 {decisions('H2_supported')} and H3 {decisions('H3_supported')}, with every declared control and development failure retained. The supported scope is a designed simulated relay-upload task under one fixed model and prompt. Broader autonomous sensing, adaptive failover and real flood monitoring require separate evidence.")
  (out/'results.tex').write_text('\\ResultsReadytrue\n'+'\n'.join('\\newcommand{\\'+name+'}{'+value+'}' for name,value in macro.items())+'\n')
- return {'primary_means':{a:{d:mean(subset(records,arm=a,regime=d)) for d in ('healthy','host_failure','partition')} for a in ARMS},'primary_hypotheses':h,'costs':cost,'evaluation_policy_failed_episodes':rejected,'evaluation_structural_violations':violations,'token_projection_trimmed_views':trim,'evaluation_radio_bytes':radio,'request_median_seconds':float(np.median(dur)),'request_p95_seconds':float(np.quantile(dur,.95))}
+ return {'primary_means':{a:{d:mean(subset(records,arm=a,regime=d)) for d in ('healthy','host_failure','partition')} for a in ARMS},'primary_hypotheses':h,'primary_joint_presented_pair_episodes':presented,'primary_joint_delivered_two_source_episodes':delivered,'costs':cost,'evaluation_policy_failed_episodes':rejected,'evaluation_structural_violations':violations,'token_projection_trimmed_views':trim,'evaluation_radio_bytes':radio,'request_median_seconds':float(np.median(dur)),'request_p95_seconds':float(np.quantile(dur,.95))}
 
 
 def main():
@@ -230,9 +243,10 @@ def main():
   assert sha(item['path'])==item['sha256'];value=read(item['path']);assert value['status']=='all_declared_rows_independently_audited' and value['stage']=='pilot';pilots.append((Path(item['path']),value))
  window=read(a.server_window);assert window['owned_server_processes_stopped'] and window['bundle']['sha256']==sha(bundle/'bundle.json');window['receipt']=ref(a.server_window)
  out.mkdir(parents=True);(out/'reporter.py').write_bytes(Path(__file__).read_bytes());folder=out/'figures';folder.mkdir();resources=census(result,pilots,path,window);(out/'resource_census.json').write_text(json.dumps(resources,indent=2)+'\n')
- story=storyboard(result,cfg,folder);primary_figure(result,folder);control_figure(result,folder);mechanism_figure(result,pilots,resources,folder)
- summary=write_text(result,pilots,resources,story,cfg,out);(out/'storyboard.json').write_text(json.dumps(story,indent=2)+'\n');(out/'statistics.json').write_text(json.dumps(summary,indent=2)+'\n')
- publication=['results.tex','storyboard.json','statistics.json']+[str(p.relative_to(out)) for p in sorted(folder.iterdir())]
+ views={r['result_path']:final_view_support(r) for r in result['records']};(out/'view_diagnostics.json').write_text(json.dumps(views,indent=2)+'\n')
+ story=storyboard(result,cfg,folder);primary_figure(result,folder);control_figure(result,folder);mechanism_figure(result,pilots,resources,folder,views)
+ summary=write_text(result,pilots,resources,story,cfg,out,views);(out/'storyboard.json').write_text(json.dumps(story,indent=2)+'\n');(out/'statistics.json').write_text(json.dumps(summary,indent=2)+'\n')
+ publication=['results.tex','storyboard.json','statistics.json','view_diagnostics.json']+[str(p.relative_to(out)) for p in sorted(folder.iterdir())]
  receipt={'schema':'gprme.resilience_publication_report.v1','status':'complete_audited_results_reported','input':ref(path),'bundle':ref(bundle/'bundle.json'),'resource_census':ref(out/'resource_census.json'),'reporter':ref(out/'reporter.py'),'publication_files_sha256':{name:sha(out/name) for name in publication},'new_model_calls':0,'figures':4,'tables':2}
  (out/'report.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'report':ref(out/'report.json'),'physical_calls':resources['physical_costs']['requests'],'retained_run_bytes':resources['bytes'],'hypotheses':result['hypothesis_decisions']}))
 if __name__=='__main__':main()

@@ -1,3 +1,11 @@
+# Candidate opportunity, actual model view and service separated
+
+A reporting check found that the frozen exposure gate is defined on the private candidate pool, before final token projection. Its numerical definition and decisions are unchanged; the manuscript now names that pool precisely. New descriptive diagnostics independently inspect the actual transmitted model context for complete distinct-sensor sets, and separately count valid multi-source deliveries. They do not replace or relax H1. The actual first pilot1 bank confirms 18/18 complete-set calls presented such pairs; no held-out outcome was inspected. The storyboard's local support annotation now uses the actual transmitted context.
+
+Capture the final server `/metrics` before shutdown, confirm zero running/waiting requests, then use `analysis/reconcile_resilience_server_v1.py` after the captured complete-stage audit. This must reconcile both pilots plus evaluation against the owned launch's call/token counters. README and active checkpoint contain the exact shutdown sequence. Continue the existing runner and monitor sessions; do not launch a duplicate.
+
+---
+
 # Reproducibility and cost-scope details checked before held-out readout
 
 The PDF now quotes the exact 101-word common manual instruction. Inspection of the frozen serving code and a closed pilot1 request verified that the registered generation base seed is `1800000000 + 10*world_seed + 2048*repeat`, while the sole API request (`r-1`) uses base + 1. The manuscript now states that offset explicitly; no runtime or seed changed. The final verifier checks every actual request's seed and decoding parameters.

@@ -94,6 +94,11 @@ def main():
   assert window['board_energy_joules']>=census['physical_costs']['known_gpu_energy_joules']
  if a.local:
   for item in window['telemetry_sources']:checked(item)
+ views=read(report_path.parent/'view_diagnostics.json');assert set(views)=={r['result_path'] for r in rows}
+ for arm,item in story['selected_rows'].items():assert story['final_view_support'][arm]==views[item['result_path']]
+ statistics=read(report_path.parent/'statistics.json')
+ assert statistics['primary_joint_presented_pair_episodes']==sum(views[r['result_path']]['model_presented_pair'] for r in exercised)
+ assert statistics['primary_joint_delivered_two_source_episodes']==sum(r['completed_two_source_tasks']>0 for r in exercised)
  extra_task_checks=0;uplink_checks=0
  if a.local:
   for item in census['inventory']:
@@ -101,10 +106,21 @@ def main():
   for r in rows:
    assert sha(r['result_path'])==r['result_sha256']
    d=Path(r['directory']);events=gz(d/'events.jsonl.gz');network=gz(d/'network_events.jsonl.gz');w=cfg['world_registry']['worlds'][r['world_id']]
-   for call in gz(d/'raw_records.jsonl.gz'):
-    if call.get('server_request'):
+   model_calls=[call for call in gz(d/'raw_records.jsonl.gz') if call.get('server_request')]
+   calculated={'model_view_exists':bool(model_calls),'records':0,'complete_weight':0,'complete_two_source_tasks':0,'model_presented_pair':False}
+   for call in model_calls:
+     context=call['context'];now=context['time'];calculated['records']=len(context['observations'])
+     for task in context['tasks']:
+      independent=set()
+      for observation in context['observations']:
+       valid=(task['release']<=observation['acquired']<=now<=task['deadline'] and now-observation['acquired']<=task['max_age'] and observation['modality']==task['modality'] and (observation['x']-task['x'])**2+(observation['y']-task['y'])**2<=4)
+       if valid:independent.add(observation['sensor'])
+      if len(independent)>=task['sources']:
+       calculated['complete_weight']+=task['weight'];calculated['complete_two_source_tasks']+=task['sources']>=2
+     calculated['model_presented_pair']=calculated['complete_two_source_tasks']>0
      request=call['request'];assert call['request_id']=='r-1' and request['seed']==1800000001+r['world_seed']*10+r['generation_repeat']*2048
      assert request['temperature']==.7 and request['top_p']==.8 and request['top_k']==20 and request['max_tokens']==192 and request['chat_template_kwargs']['enable_thinking'] is False
+   assert calculated==views[r['result_path']],'actual model-view support differs'
    wires={e['message']:e for e in events if e['kind']=='resilience_wire' and e['message'] is not None}
    known=defaultdict(dict)
    for delivery in sorted([e for e in network if e['kind']=='message_delivered'],key=lambda e:e['time']):
