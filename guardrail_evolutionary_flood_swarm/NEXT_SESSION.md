@@ -1,3 +1,11 @@
+# Held-out evidence/resilience evaluation frozen — 2026-12-03T15:40:58.424491+00:00
+
+The2328-row matrix is captured at `work/evidence_resilience_v1/evaluation0`, source commit aef1be3, bundle SHA473ff06f2c0d4de5a06bdead8427bd8aef958f42b7c34bb214a482dc2a2278d4. Runtime/package and policy exactly match the passed pilot1. Registration:`data/manifests/evidence_resilience_evaluation_freeze_v1.json`. All108 development calls remain charged; no held-out call or outcome preceded freeze.
+
+Launch once: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_evidence_resilience_v1.py --bundle work/evidence_resilience_v1/evaluation0 --execute`. Monitor `runner.log`, owned process identity, disk reserve and inspection/closure markers only. Do not inspect task scores, modify frozen artifacts, start another client, automatically retry or add seeds. After all2328 rows close, the captured independent audit creates `measurements/analysis/results.json`. Finish reporting, final PDF numerical/page verification, verified backup, main commit and outputs. No new training, push or submission.
+
+---
+
 # Revised pilot1 passed; held-out evaluation authorized by frozen gate — 2026-12-03T15:40:29.067553+00:00
 
 All54 pilot1 calls closed and independently audited, result SHA8a8e79fc02f0635d1285982caf396098ef7da3ba71937ec94f12fafa6f168fd4. Mechanism18/18, admitted plans53/54(98.15%), realized complete upload17/18(94.44%): all unchanged feasibility gates pass. Pilot0 remains a failed development attempt. Both pilots total108 calls,625.539 GPU allocation seconds,93.989kJ. No training. Prospective normal approximation at assumed effect0.12, margin0.05, SDfloor0.10 and24 worlds is0.929; six pilot worlds do not establish reliable power, and sample size will not expand after readout.
