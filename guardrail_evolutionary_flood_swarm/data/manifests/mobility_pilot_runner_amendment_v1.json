@@ -1,0 +1,100 @@
+{
+  "schema": "gprme.mobility_pilot_runner_amendment.v1",
+  "recorded_utc": "2026-12-03T22:38:23.649113+00:00",
+  "status": "outcome_blind_conventional_admission_fix_before_remaining_cpu_rows",
+  "original_bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/pilot0/bundle.json",
+    "sha256": "8578a287b4a60794d45e09986b125a39846ea08c58399084d514e9d62b4d68f0"
+  },
+  "original_runner": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/pilot0/run_mobility_replication_v1.py",
+    "sha256": "f290e4d5ec5d19a3d5279cbb0d6027298c3061599dcf3e635edaee1b01c38c6e"
+  },
+  "amended_runner": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/scripts/resume_mobility_pilot_cpu_v1.py",
+    "sha256": "12c5619d78569ae5fd79d5f4d7b0d7c4b17bab8bb2436d73188786869efb1940"
+  },
+  "cause": "Pilot admission incorrectly added one request for conventional rows after all ten model calls. The guard ran before any pending row began.",
+  "change": "Charge a request only for a generative row. Original source, matrix, configuration, freeze, analysis and fourteen sealed results remain byte-identical. No model retry or new model call.",
+  "closed_jobs": [
+    {
+      "job_key": "b15a6dbf1547c6dcdbcc33fae8290e3482b36e2c47bc984320af3f006db9ee46",
+      "requests": 1,
+      "result_sha256": "aab623e359a1ab38bf0342b39ae0fcf0775979976d268b864dbaa6e35c0ab51f"
+    },
+    {
+      "job_key": "7f6979f9d5768ae4c3c2c8f80a8e7f1d043c98073ece2ddafceeebf3d11207f7",
+      "requests": 1,
+      "result_sha256": "91eb98ee2cca49808896ccc4fd2514c8e11152ff5d53862810be634ee2555e6e"
+    },
+    {
+      "job_key": "f60e33535594bee909248834ece15ec08105addb39ab11b27b8cfd9d0dc74e72",
+      "requests": 1,
+      "result_sha256": "0df52b8b41a73dbd2a89fd0cca37badae1d6bc135fa447888cd241ad3aee5f9e"
+    },
+    {
+      "job_key": "8cf5b34cdfaafdb308d5277b02b31323c38872f3c7feb84ced7fbdec0b3214e6",
+      "requests": 0,
+      "result_sha256": "286436fb754f7165aa78254b2b1281040ef1476ffef8dbbe3a7e7005cfa40e31"
+    },
+    {
+      "job_key": "192b651fcc9f79bbe06d1383c54253b3c7b83a88be3e3bda1e89b08b251baa15",
+      "requests": 0,
+      "result_sha256": "3540af601dcea494b484b5f4b49d4f8d3ecee2e04567a53f3f45685e69c8a2dd"
+    },
+    {
+      "job_key": "6a0fa618c5afc15374afb48b97011747577fa3034f4bcf9c9aa025b865dad3d7",
+      "requests": 1,
+      "result_sha256": "779855dd43ff558b541038ee75e19f7542d1f6d43aa65c3497ab5b114db00243"
+    },
+    {
+      "job_key": "f6da5804ab0ea209b3448321b0dc9aa43ebef16524764d16e9cfb0d6b91e0a8c",
+      "requests": 1,
+      "result_sha256": "0f86b582f713e9612adb63a6d28add797706f079fe111fb429b5b0d979f896f6"
+    },
+    {
+      "job_key": "310422854c98af12c2b5d623da90a3c1836aa57e7cfa46bdf6f881e64189be4a",
+      "requests": 0,
+      "result_sha256": "6b12209882dc25afa9957e0631e284410bab4318c4e0b21826926a4bac9c99b7"
+    },
+    {
+      "job_key": "999a5140d1848c1c7dfe6d1457712737bbf9834b1475beca1e897473251e228c",
+      "requests": 0,
+      "result_sha256": "d413739c7983d3980d2131beabb848d9f2deafe25fd636c2e7c47fa7b195bf3a"
+    },
+    {
+      "job_key": "15d0783b6531907afdc4adc35dec79952b58e3d2da276bb63df9d4d5b9869abf",
+      "requests": 1,
+      "result_sha256": "64bf5a3b5fa4e7caa117137e14150395703905f7cf9424270070af13446ba94e"
+    },
+    {
+      "job_key": "9545198e30d080def9d12eef3fd2a78c9d0106cc20d67dc6ce413b4a9ce32ee2",
+      "requests": 1,
+      "result_sha256": "9efbdfc54c435b1086ada8636b218a919cad1fabda085b1ae23e771b30bf8269"
+    },
+    {
+      "job_key": "5cfc9a945b7ce84d8bd1848921f803c42487a1296d00fd459dfbb358dfacf5bf",
+      "requests": 1,
+      "result_sha256": "5b4001c3c46246ba32dc2fce888d84dc61f5103409703736fe32c42e594a53ca"
+    },
+    {
+      "job_key": "5507a3b51268d27c2f6af0f768781521e39f99c396ecb9c5e1d534f2cb384ddd",
+      "requests": 1,
+      "result_sha256": "f9267bc3e5855dceeaa6dc300ef22beb76b7ee213be43c929c07e86daf4f4383"
+    },
+    {
+      "job_key": "bd515e10e88352e1c2ce12691eb153889a2fabee7550e3d32e37d8ee1d2ee81d",
+      "requests": 1,
+      "result_sha256": "4fa9dd326b82cb15165982f5e6dba081bbcccf0343656adc5cadc83fb5c41965"
+    }
+  ],
+  "remaining_controllers": [
+    "conventional",
+    "conventional",
+    "conventional",
+    "conventional"
+  ],
+  "stage_outcomes_inspected": false,
+  "remaining_model_calls": 0,
+  "hypotheses_changed": false
+}

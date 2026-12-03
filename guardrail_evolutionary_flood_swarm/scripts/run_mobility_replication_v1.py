@@ -44,7 +44,7 @@ def main():
     require(marker['result_sha256']==sha(jobdir/'result.json') and result['metrics']['row']==row,'sealed result changed')
     verify_artifacts(result['metrics']['directory'],result['metrics']['artifacts'])
    else:
-    if cfg['stage']=='pilot':require(costs['requests']+1<=scope['pilot']['model_call_ceiling'],'pilot request limit')
+    if cfg['stage']=='pilot':require(costs['requests']+(row['controller']=='generative')<=scope['pilot']['model_call_ceiling'],'pilot request limit')
     require(shutil.disk_usage(ROOT).free>=scope['resources']['minimum_free_bytes']+256*1024**2,'OS free-space reserve')
     require(prior['requests']+costs['requests']+(row['controller']=='generative')<=scope['resources']['model_request_ceiling'],'model request admission limit')
     require(prior['gpu_seconds']+costs['gpu_seconds']+300<=scope['resources']['gpu_allocation_ceiling_seconds'],'GPU admission limit')
