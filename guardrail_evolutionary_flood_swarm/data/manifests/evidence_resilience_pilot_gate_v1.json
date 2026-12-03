@@ -1,0 +1,34 @@
+{
+  "all_development_costs": {
+    "gpu_energy_joules": 93989.03900000002,
+    "gpu_seconds": 625.5386094472778,
+    "requests": 108
+  },
+  "evaluation_runtime_must_match_passed_pilot": true,
+  "first_failed_pilot": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/evidence_resilience_pilot0_results_v1.json",
+    "sha256": "85eb983ae30944cf4ddd22c11b9aaba9eae9b6ef4e017d69bed231dc96384341"
+  },
+  "gate": {
+    "admitted_plan_fraction": 0.9814814814814815,
+    "joint_complete_upload_fraction": 0.9444444444444444,
+    "joint_exercise_fraction": 1.0,
+    "passed": true,
+    "prospective_sensitivity": {
+      "assumed_true_difference": 0.12,
+      "minimum_difference": 0.05,
+      "normal_approximate_power_per_primary_contrast": 0.9291272170835001,
+      "paired_sd_with_0_10_floor": 0.1,
+      "planned_worlds": 24,
+      "warning": "Six pilot worlds and one model realization per regime cannot establish a reliable power estimate. No adequacy claim or held-out sample expansion follows."
+    },
+    "scope": "Development feasibility only; no held-out result."
+  },
+  "heldout_results_inspected": false,
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/evidence_resilience_v1/pilot1/measurements/analysis/results.json",
+    "sha256": "8a8e79fc02f0635d1285982caf396098ef7da3ba71937ec94f12fafa6f168fd4"
+  },
+  "schema": "gprme.resilience_pilot_gate.v1",
+  "status": "revised_common_policy_passed_development_feasibility"
+}

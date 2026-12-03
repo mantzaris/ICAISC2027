@@ -1,3 +1,11 @@
+# Revised pilot1 passed; held-out evaluation authorized by frozen gate — 2026-12-03T15:40:29.067553+00:00
+
+All54 pilot1 calls closed and independently audited, result SHA8a8e79fc02f0635d1285982caf396098ef7da3ba71937ec94f12fafa6f168fd4. Mechanism18/18, admitted plans53/54(98.15%), realized complete upload17/18(94.44%): all unchanged feasibility gates pass. Pilot0 remains a failed development attempt. Both pilots total108 calls,625.539 GPU allocation seconds,93.989kJ. No training. Prospective normal approximation at assumed effect0.12, margin0.05, SDfloor0.10 and24 worlds is0.929; six pilot worlds do not establish reliable power, and sample size will not expand after readout.
+
+Next freeze evaluation: `.venv/bin/python scripts/prepare_evidence_resilience_v1.py --out work/evidence_resilience_v1/evaluation0 --stage evaluation --installation work/evidence_resilience_v1/installation.json --pilot work/evidence_resilience_v1/pilot1/measurements/analysis/results.json`. Source/policy must exactly match the passed pilot. Matrix2328 episodes:1692 model calls and636 conventional cases. Commit the freeze before launch; monitor operational closed-row counts only until the entire stage closes. All24 primary and12 broad held-out worlds remain unread. The owned server is ready; completed pilots must not be resumed.
+
+---
+
 # Revised relay pilot1 prospectively frozen — 2026-12-03T15:33:45.341038+00:00
 
 Fresh54-call pilot1, source2961e25, bundle SHA02516fe5a6fe9cd092d8b0904663211ff6b9a271a6c215575e3231bc457af920. Registration:`data/manifests/evidence_resilience_pilot1_freeze_v1.json`. Execute once: `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_evidence_resilience_v1.py --bundle work/evidence_resilience_v1/pilot1 --execute`. Monitor only the runner's closed-row census until all54 close. Prior54 calls are retained and charged. No held-out data has been accessed.
