@@ -31,24 +31,26 @@ def build(bundle,out):
     assert result['status']=='all_declared_rows_independently_audited' and result['stage']=='evaluation'
     assert len(result['records'])==640 and len(pilot['records'])==120
     assert result['physical_costs']['requests']==464 and pilot['physical_costs']['requests']==78, 'inspect actual call count before using the fixed-count manuscript'
+    priority_path=bundle.parent/'priority0/analysis/results.json';priority=read(priority_path)
+    assert priority['status']=='all_64_controls_independently_audited' and priority['main_results_sha256']==sha(root/'analysis/results.json')
     out.mkdir(parents=True);data=result['records'];summary=result['summary'];figures=out/'figures';figures.mkdir()
     # Storyboard case is fixed by protocol; never search for a favorable seed.
     seed=min(r['world_seed'] for r in data)
     example={v:next(r for r in data if r['phase']=='primary' and r['controller']=='generative' and r['world_seed']==seed and r['generation_repeat']==0 and r['variant']==v) for v in ('complete_compact','certificate_compact')}
     scenario=cfg['world_registry']['worlds'][example['complete_compact']['world_id']];world=scenario['world'];deadline=scenario['uplink']['deadline']
     trace={v:{'events':rows(Path(r['directory'])/'events.jsonl.gz'),'network':rows(Path(r['directory'])/'network_events.jsonl.gz')} for v,r in example.items()}
-    fig=plt.figure(figsize=(6.5,5.1));gs=fig.add_gridspec(2,3,height_ratios=[1.15,1],hspace=.5,wspace=.48)
+    fig=plt.figure(figsize=(6.5,3.8));gs=fig.add_gridspec(2,3,height_ratios=[.8,1.3],hspace=.6,wspace=.25)
     positions={b['id']:(b['x'],b['y']) for b in world['bodies']};positions['g0']=(5,20)
     def map_panel(ax,stage):
         for task in world['tasks']:
-            ax.add_patch(Circle((task['x'],task['y']),1.5,color=TEAL,alpha=.07));ax.text(task['x']+1.4,task['y'],f"{task['id']}\nw={task['weight']}, k={task['sources']}",fontsize=9,va='center')
+            ax.add_patch(Circle((task['x'],task['y']),1.5,color=TEAL,alpha=.07));ax.text(task['x']+2,task['y'],f"{task['id']}({task['weight']},{task['sources']})",fontsize=9,va='center')
         for host,(x,y) in positions.items():
-            if host=='g0':ax.scatter(x,y,s=95,marker='s',color=TEAL);ax.text(x,y-1.2,'gateway',fontsize=9,ha='center')
+            if host=='g0':ax.scatter(x,y,s=95,marker='s',color=TEAL);ax.text(x,y-3,'G',fontsize=10,ha='center')
             elif host in ('h6','h7'):
                 ax.scatter(x,y,s=75,marker='X' if stage>=1 and host=='h6' else 'D',color=RED if stage>=1 and host=='h6' else BLUE)
-                ax.text(x,y+(1.4 if host=='h6' else -1.5),'primary' if host=='h6' else 'standby',fontsize=9,ha='center')
-            else:ax.scatter(x,y,s=26,color=TEAL)
-        ax.set(xlim=(2,29),ylim=(13,27));ax.set_aspect('equal');ax.set_xticks([]);ax.set_yticks([])
+                ax.annotate('P' if host=='h6' else 'S',(x,y),xytext=(x,y+(4 if host=='h6' else -4)),fontsize=10,ha='center',va='center',arrowprops={'arrowstyle':'-','color':GRAY,'lw':.7})
+            else:ax.scatter(x,y,s=10,facecolor='white',edgecolor=TEAL,linewidth=.8,zorder=4)
+        ax.set(xlim=(2,39),ylim=(12,28));ax.set_aspect('equal');ax.set_xticks([]);ax.set_yticks([])
         if stage==0:
             wires={e['message']:e for e in trace['complete_compact']['events'] if e['kind']=='resilience_wire' and e['payload']['kind']=='evidence' and e['time']<10}
             delivered={e['message'] for e in trace['complete_compact']['network'] if e['kind']=='message_delivered' and e['time']<10}
@@ -56,8 +58,9 @@ def build(bundle,out):
                 if mid in delivered and w['sender'] in positions and w['receiver'] in positions:
                     a=positions[w['sender']];b=positions[w['receiver']];ax.plot([a[0],b[0]],[a[1],b[1]],color=GRAY,alpha=.2,lw=.7)
         if stage==2:ax.annotate('',positions['g0'],positions['h7'],arrowprops={'arrowstyle':'->','color':ORANGE,'lw':2})
-    for i,title in enumerate(('A  Sensing and sharing','B  Failure at 10 s','C  Standby upload')):
-        ax=fig.add_subplot(gs[0,i]);map_panel(ax,i);ax.set_title(title,fontsize=9,loc='left')
+    for i,title in enumerate(('A  Gather evidence','B  Failure at 10 s','C  Standby uploads')):
+        ax=fig.add_subplot(gs[0,i]);map_panel(ax,i);ax.set_title(title,fontsize=10,loc='left')
+    fig.text(.5,.565,'G: gateway   P: primary   S: standby   dots: physical sensors',ha='center',fontsize=9)
     ax=fig.add_subplot(gs[1,:]);story={}
     for y,(variant,r) in enumerate(example.items()):
         e=trace[variant]['events'];n=trace[variant]['network'];color=BLUE if y==0 else ORANGE
@@ -70,7 +73,7 @@ def build(bundle,out):
         else:ax.text(30,y,'no delivered upload',fontsize=9,color=RED)
         ax.text(10.4,y-.26,f"{r['selected_records']} records; {r['upload_bytes']} bytes; service {r['completion']:.0%}",fontsize=9,color=color)
         story[variant]={'selected_ids':r['final_selected_ids'],'complete_mask':r['complete_mask'],'queue_time':queue,'delivery_time':arrival,'admission_time':admit,'service':r['completion'],'bytes':r['upload_bytes'],'fragments':r['upload_fragments'],'wire_response':r['wire_response']}
-    ax.axvline(deadline,color=RED,ls='--',lw=1.3,label=f'task deadline {deadline:g}s');ax.set_yticks([0,1],['Complete sets','Minimum certificate']);ax.invert_yaxis();ax.set(xlim=(10,40),ylim=(1.65,-.65),xlabel='Simulation time (s)')
+    ax.axvline(deadline,color=RED,ls='--',lw=1.3,label=f'task deadline {deadline:g}s');ax.set_yticks([0,1],['Complete','Certificate']);ax.invert_yaxis();ax.set(xlim=(10,40),ylim=(1.65,-.65),xlabel='Simulation time (s)')
     ax.set_title('D  Actual model decision and physical delivery',loc='left',fontsize=10);ax.legend(loc='lower right',fontsize=9);clean(ax)
     save(fig,figures,'01_storyboard')
     # Full factorial and all independent worlds.
@@ -89,7 +92,7 @@ def build(bundle,out):
             subset=[r['completion'] for r in data if r['phase']=='primary' and r['controller']=='generative' and r['variant']==v and cfg['world_registry']['worlds'][r['world_id']]['uplink']['deadline']==dl]
             vals.append(mean(subset))
         ax.plot([24,26,28],vals,'o-',color=color,label=v)
-    ax.set(ylim=(0,1),xlabel='Deadline (s)',ylabel='Mean delivered service');ax.set_xticks([24,26,28]);ax.set_title('C  Registered\ndeadline range',loc='left',fontsize=9);clean(ax)
+    ax.set(ylim=(0,1),xlabel='Deadline (s)',ylabel='Mean delivered service');ax.set_xticks([24,26,28]);ax.set_title('C  Prespecified\ndeadline range',loc='left',fontsize=9);clean(ax)
     save(fig,figures,'02_service')
     # Costs: same full-selector inputs; full sensor records on radio.
     fig,axes=plt.subplots(1,3,figsize=(6.5,2.9),layout='constrained')
@@ -102,22 +105,22 @@ def build(bundle,out):
     ax=axes[2]
     for i,v in enumerate(('complete_compact','certificate_compact')):
         vals=values(data,'primary',v,'upload_bytes');ax.bar(i,mean(vals),color=[BLUE,ORANGE][i]);ax.scatter(np.repeat(i,len(vals)),vals,s=7,color='black',alpha=.25)
-    ax.set_xticks([0,1],['Complete','Certificate']);ax.set(ylabel='Physical upload bytes');ax.set_title('C  Authentic\nradio payload',loc='left',fontsize=9);clean(ax)
+    ax.set_xticks([0,1],['Complete','Certificate'],rotation=20);ax.tick_params(axis='x',labelsize=10);ax.set(ylabel='Physical upload bytes');ax.set_title('C  Authentic\nradio payload',loc='left',fontsize=9);clean(ax)
     save(fig,figures,'03_costs')
     fig,axes=plt.subplots(2,2,figsize=(6.5,4.9),layout='constrained')
     ax=axes[0,0];x=np.arange(2)
     for j,(c,color) in enumerate([('generative',TEAL),('conventional',GRAY)]):
         vals=[mean(values(data,'generous',v,controller=c)) for v in ('complete_compact','certificate_compact')];ax.bar(x+(.18 if j else -.18),vals,width=.34,color=color,label=c.title())
-    ax.set_xticks(x,['Complete','Certificate']);ax.set(ylabel='Delivered service',ylim=(0,1.05));ax.set_title('A  Generous link',loc='left');ax.legend(fontsize=9);clean(ax)
+    ax.set_xticks(x,['Complete','Certificate']);ax.set(ylabel='Delivered service',ylim=(0,1.05));ax.set_title('A  Generous link',loc='left',fontsize=10);ax.legend(fontsize=8,ncol=2,loc='lower left');clean(ax)
     ax=axes[0,1];vs=['complete_literal','complete_compact','complete_literal384'];vals=[mean(values(data,'nonbinding',v)) for v in vs]+[mean(values(data,'nonbinding','complete_compact',controller='conventional'))]
-    ax.bar(range(4),vals,color=[BLUE,TEAL,BLUE,GRAY]);ax.set_xticks(range(4),['Literal\n192','Compact\n192','Literal\n384','Conventional']);ax.set(ylim=(0,1.05),ylabel='Delivered service');ax.set_title('B  Nonbinding capacity (cap 6)',loc='left');clean(ax)
+    ax.bar(range(4),vals,color=[BLUE,TEAL,BLUE,GRAY]);ax.set_xticks(range(4),['Literal\n192','Compact\n192','Literal\n384','CPU']);ax.set(ylim=(0,1.05),ylabel='Delivered service');ax.tick_params(axis='x',labelsize=9);ax.set_title('B  Nonbinding capacity (cap 6)',loc='left',fontsize=10);clean(ax)
     ax=axes[1,0];a=values(data,'cap2','complete_compact');b=values(data,'cap2','certificate_compact')
     for l,r in zip(a,b):ax.plot([0,1],[l,r],color=GRAY,alpha=.25)
-    ax.scatter(np.zeros(len(a)),a,color=BLUE,s=18);ax.scatter(np.ones(len(b)),b,color=ORANGE,s=18);ax.set_xticks([0,1],['Complete','Certificate']);ax.set(xlim=(-.3,1.3),ylim=(0,1.05),ylabel='Delivered service');ax.set_title('C  Cap 2 selection control',loc='left');clean(ax)
-    ax=axes[1,1];cs=[result['primary_compact_contrast'],result['primary_literal_contrast'],result['conventional_radio_contrast']]
+    ax.scatter(np.zeros(len(a)),a,color=BLUE,s=18);ax.scatter(np.ones(len(b)),b,color=ORANGE,s=18);ax.set_xticks([0,1],['Complete','Certificate']);ax.set(xlim=(-.3,1.3),ylim=(0,1.05),ylabel='Delivered service');ax.set_title('C  Cap 2 selection control',loc='left',fontsize=10);clean(ax)
+    ax=axes[1,1];cs=[result['primary_compact_contrast'],result['primary_literal_contrast'],result['conventional_radio_contrast'],priority['summary']['primary']['comparisons']['complete_compact|conventional']]
     for i,c in enumerate(cs):
-        lo,hi=c['ci95_percentile'];ax.errorbar(c['mean'],i,xerr=[[c['mean']-lo],[hi-c['mean']]],fmt='o',color=[ORANGE,BLUE,GRAY][i],capsize=3)
-    ax.axvline(0,color=GRAY);ax.axvline(.05,color=RED,ls='--');ax.set_yticks(range(3),['Compact LLM','Literal LLM','Conventional']);ax.invert_yaxis();ax.set(xlabel='Certificate − complete service');ax.set_title('D  Paired world contrasts',loc='left');ax.grid(axis='x',alpha=.18)
+        lo,hi=c['ci95_percentile'];ax.errorbar(c['mean'],i,xerr=[[c['mean']-lo],[hi-c['mean']]],fmt='o',color=[ORANGE,BLUE,GRAY,TEAL][i],capsize=3)
+    ax.axvline(0,color=GRAY);ax.axvline(.05,color=RED,ls='--');ax.set_yticks(range(4),['Cert. compact','Cert. literal','Cert. CPU','Priority CPU']);ax.invert_yaxis();ax.set(xlabel='Service gain vs. complete bundle');ax.set_title('D  Paired world contrasts',loc='left',fontsize=10);ax.tick_params(axis='y',labelsize=9);ax.xaxis.label.set_size(9);ax.grid(axis='x',alpha=.18)
     save(fig,figures,'04_controls')
     # Exact macro values and trace manifest, kept separate from presentation prose.
     def pct(x):return f'{100*x:.1f}'
@@ -136,22 +139,26 @@ def build(bundle,out):
         JointBytes=number(mean(values(data,'primary','complete_compact','upload_bytes'))),MinBytes=number(mean(values(data,'primary','certificate_compact','upload_bytes'))),
         Exposure=pct(result['mechanism_exposure']),Admission=pct(result['admitted_fraction']),
         HOne='supported' if result['hypothesis_decisions']['H1_compact_certificate_gain_over_0_05'] else 'not supported',
-        HTwo='supported' if result['hypothesis_decisions']['H2_compact_output_saving_over_0_20_without_service_loss'] else 'not supported',
+        HTwo=('not reached under the prespecified hierarchy' if not result['hypothesis_decisions']['H1_compact_certificate_gain_over_0_05'] else ('supported' if result['hypothesis_decisions']['H2_compact_output_saving_over_0_20_without_service_loss'] else 'not supported')),
         PilotAdmission=pct(pilot['admitted_fraction']),PilotExposure=pct(pilot['mechanism_exposure']))
     for name,v in [('GenerousJoint','complete_compact'),('GenerousMin','certificate_compact')]:
         macros[name]=pct(mean(values(data,'generous',v)));macros[name+'CPU']=pct(mean(values(data,'generous',v,controller='conventional')))
     for name,v in [('CapSixLiteral','complete_literal'),('CapSixCompact','complete_compact'),('CapSixLarge','complete_literal384')]:macros[name]=pct(mean(values(data,'nonbinding',v)))
     macros['CapSixCPU']=pct(mean(values(data,'nonbinding','complete_compact',controller='conventional')))
-    allruns=data+pilot['records'];costs={k:sum(r['costs'].get(k,0.) for r in allruns) for k in ('requests','gpu_seconds','input_tokens','output_tokens','cpu_seconds','wall_seconds')}
+    allruns=data+pilot['records'];assert all(r['measured_gpu_energy_joules'] is not None for r in allruns if r['controller']=='generative')
+    costs={k:sum(r['costs'].get(k,0.) for r in allruns) for k in ('requests','gpu_seconds','input_tokens','output_tokens','cpu_seconds','wall_seconds')}
     costs['gpu_energy_joules']=sum(r['measured_gpu_energy_joules'] or 0 for r in allruns)
     physical_files=[p for b in (bundle,Path(cfg['pilot_results']['path']).parents[2]) for p in (b/'measurements').rglob('*') if p.is_file()]
     costs['physical_files']=len(physical_files);costs['physical_bytes']=sum(p.stat().st_size for p in physical_files)
+    window_path=bundle.parent/'server_window0.json';window=read(window_path)
+    assert window['owned_server_processes_stopped'] and window['observed_counters_monotone']
+    macros.update(ServerHours=number(window['observed_window_seconds']/3600),ServerEnergyMJ=number(window['board_energy_joules']/1e6),PeakVRAMGiB=number(window['sampled_peak_vram_bytes']/2**30))
     macros.update(Calls=str(int(costs['requests'])),InputTokens=f"{int(costs['input_tokens']):,}",OutputTokens=f"{int(costs['output_tokens']):,}",GPUHours=number(costs['gpu_seconds']/3600),EnergyMJ=number(costs['gpu_energy_joules']/1e6),StorageMiB=f"{costs['physical_bytes']/2**20:.1f}",
         Truncations=str(sum(r['truncated'] for r in data)),PilotTruncations=str(sum(r['truncated'] for r in pilot['records'])),
         StorySeed=str(seed),StoryDeadline=str(int(deadline)),StoryJointService=pct(example['complete_compact']['completion']),StoryMinService=pct(example['certificate_compact']['completion']))
     (out/'numbers.tex').write_text('\n'.join('\\newcommand{\\'+k+'}{'+v+'}' for k,v in macros.items())+'\n')
     report={'schema':'gprme.execution_evidence_report.v1','results':{'path':str(root/'analysis/results.json'),'sha256':sha(root/'analysis/results.json')},
-        'pilot_results':cfg['pilot_results'],'storyboard':{'seed':seed,'regime':scenario['regime'],'generation_repeat':0,'deadline':deadline,'cases':story},
+        'pilot_results':cfg['pilot_results'],'priority_results':{'path':str(priority_path),'sha256':sha(priority_path)},'reporter':{'path':str(Path(__file__).resolve()),'sha256':sha(__file__)},'observed_server_window':{'path':str(window_path),'sha256':sha(window_path)},'storyboard':{'seed':seed,'regime':scenario['regime'],'generation_repeat':0,'deadline':deadline,'cases':story},
         'costs':costs,'macros':macros,'figures':{p.name:sha(p) for p in figures.iterdir()},'scope':'Descriptive reporting of closed frozen results; no changed outcomes or hypothesis rules.'}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'report':str(out/'report.json'),'figures':4,'storyboard_seed':seed,'calls':costs['requests']}))

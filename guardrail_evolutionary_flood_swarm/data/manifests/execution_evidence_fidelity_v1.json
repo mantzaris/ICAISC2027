@@ -1,0 +1,216 @@
+{
+  "schema": "gprme.execution_evidence_fidelity_finding.v1",
+  "status": "post_readout_limitation_disclosed_without_retuning",
+  "results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/analysis/results.json",
+    "sha256": "619a45b18b67b1b58ce628bc4421b3204335c96ac8d0ec1489f395ed7c6a9764"
+  },
+  "configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/configuration.json",
+    "sha256": "813fd9e0ea7417ba4544e6b5b8d2f6daf9806338a1b20e953b4f181fd3ad0efc"
+  },
+  "checked_primary_compact_contexts": 128,
+  "static_physics_all_bodies": true,
+  "generic_prompt_claim": "Allow queue delay and travel at 0.5 m/s.",
+  "relay_instruction": "When useful records are present, upload them now without travel or new sampling.",
+  "host_speed_absent_from_private_context": true,
+  "counts": {
+    "complete_compact": 1,
+    "certificate_compact": 11
+  },
+  "cases": [
+    {
+      "world_seed": 9141005,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/2f0630d75efb6235e303b0417037a894b69687ed2525c128508050500c1272bf/7000928aff5f4ce8b9098075784cf8c6/raw_records.jsonl.gz",
+        "sha256": "6ce01a955133a8a78885bf5278d1a66aa96455888cf200746e8a16da1dc82409"
+      }
+    },
+    {
+      "world_seed": 9141009,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/a1d754ebba3a5f4e1c5d4f8a1c8003125a54fe0d744378228d3bb7d539ea15cb/e203cd49ecb145138431a76039dcef30/raw_records.jsonl.gz",
+        "sha256": "a930a9a31aa8f818b11834d82e51ba3492cc28265acd7ac03c7c6ec4d26b0446"
+      }
+    },
+    {
+      "world_seed": 9141023,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/96867de1da4390c7bee6952c3f2afa204dc9f47b16da32df4bd5e5d263463903/f7a03f96c4b949eab6f5aa5b1f523cae/raw_records.jsonl.gz",
+        "sha256": "8acb5122cb5a275dff8247444556c42d860ae18a8824ef4d6e5ad96df7e05747"
+      }
+    },
+    {
+      "world_seed": 9141001,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/a96072c9bd17525b5d844aa8fc963a57184e31c64b30b409cb93fe0ea9ce1839/8a1305d49be943b9827fb1782f1456b8/raw_records.jsonl.gz",
+        "sha256": "d2bf5ee58df77eb4ff8732d1836ecb56613c7bf3afff1a8ee94e08c5725313d2"
+      }
+    },
+    {
+      "world_seed": 9141011,
+      "repeat": 1,
+      "variant": "complete_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/d5a52542c039faf381a0b9a57f4a7262b3adfb83e42081c735f51fe58b1af462/b043e7247b44485184890820e21e3f7a/raw_records.jsonl.gz",
+        "sha256": "e740f2d55ac2e64002b41fa6163156c9d6fe4d22598e6774edbc3386783b0572"
+      }
+    },
+    {
+      "world_seed": 9141015,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/c07f9ee72e4e73b97dc8cea60837c66654ec38470f2b40a838433fd4b92f5326/2e092845a90e43a6b449682400d75ec5/raw_records.jsonl.gz",
+        "sha256": "ea50b2bea2b9d1acf0af42b3d6fd6e5faba11527791b7990d7d0e69baa834af0"
+      }
+    },
+    {
+      "world_seed": 9141005,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/b6de4889418bd4460023cf35561eef980ddb2b4ad695415496270749b39e4d96/bf7eefb1472e4831b1f9cfe08ce9de3a/raw_records.jsonl.gz",
+        "sha256": "b8f93b8ff57e8d293b2079d852f7626ad6d978fe9c3a4756c3f0c7d2b6e10a38"
+      }
+    },
+    {
+      "world_seed": 9141025,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/b1b2382317093f977020b52f92e3f6a540292060b77c835deec163a61ccaf953/593e5d80f271434c95e0feac1417ee37/raw_records.jsonl.gz",
+        "sha256": "dc3888e3f6c9e34e8e83fe29b26da4183c3a3053cc8b6f9bb5b60b61172575cf"
+      }
+    },
+    {
+      "world_seed": 9141015,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/588bbd12572ebc0ebc8777ffd80afd65186950557ef3d330134c7b1f61ea9291/824e31b68c054056a35aac19bb270d46/raw_records.jsonl.gz",
+        "sha256": "aaa27ef3e8b078ca3b9549077f8294234de09f2ee9c40a86cb589a251f8bea93"
+      }
+    },
+    {
+      "world_seed": 9141027,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/d8e1991277339d01a0cf83f1f7587f27eb43aee541e2e439967b70c6980df774/f8f8d0d4eb354800a8dbbc1a69cd9b3e/raw_records.jsonl.gz",
+        "sha256": "f414a2b270c5649aeb228c60681f5bb47a15355b96be59ce81957af5278cc229"
+      }
+    },
+    {
+      "world_seed": 9141023,
+      "repeat": 0,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/305ca022768eccecb9f4d5eb210dbd0c4b2a01c3b2c534bb80198031af93308c/1b8123be42e94c5586325dafaf34540f/raw_records.jsonl.gz",
+        "sha256": "1ab00413be6451ce95e17a02082fa1c641649d4ec486bc8e0bbfef9ebb17f1d1"
+      }
+    },
+    {
+      "world_seed": 9141025,
+      "repeat": 1,
+      "variant": "certificate_compact",
+      "operations": [
+        "move",
+        "sample",
+        "transmit"
+      ],
+      "upload_bytes": 0,
+      "service": 0,
+      "raw_record": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/episodes/80de09dbcebbc2f4346fcaef9fdd03ef0b9ebfcd6d013eafde94717782ee0f6e/d343c722de7141fbb4a5cf2ff5e3cfb5/raw_records.jsonl.gz",
+        "sha256": "cf1e6dfd492d60a6bfa3426ac29dbbdc1d17658a06b385153893a7b7472d3e81"
+      }
+    }
+  ],
+  "interpretation": "Inherited generic mobility statement conflicts with deliberately static physics. This limits interpretation of aggregate model behavior; retained outcomes and failed H1 are unchanged. Fifteen paired direct uploads establish the conditional timing mechanism without these move cases. A fresh prospective capability-correct replication is needed for stronger method claims."
+}

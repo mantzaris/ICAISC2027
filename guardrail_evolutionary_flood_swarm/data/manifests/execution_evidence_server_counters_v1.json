@@ -1,0 +1,44 @@
+{
+  "schema": "gprme.execution_server_counter_reconciliation.v1",
+  "status": "all_revision_calls_and_tokens_match_owned_server",
+  "totals": {
+    "requests": 542,
+    "input_tokens": 1073541,
+    "output_tokens": 39588
+  },
+  "completed_by_reason": [
+    [
+      "engine=\"0\",finished_reason=\"stop\",model_name=\"Qwen/Qwen3-8B\"",
+      542
+    ],
+    [
+      "engine=\"0\",finished_reason=\"length\",model_name=\"Qwen/Qwen3-8B\"",
+      0
+    ],
+    [
+      "engine=\"0\",finished_reason=\"abort\",model_name=\"Qwen/Qwen3-8B\"",
+      0
+    ]
+  ],
+  "running_requests": 0,
+  "waiting_requests": 0,
+  "server_metrics": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/server_final_metrics.prom",
+    "sha256": "668ed7f3bcab3ea858c61a564f0e74b17576699bcdcdf87573b3b1df24d38c2d"
+  },
+  "stage_results": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/analysis/results.json",
+      "sha256": "619a45b18b67b1b58ce628bc4421b3204335c96ac8d0ec1489f395ed7c6a9764"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/pilot0/measurements/analysis/results.json",
+      "sha256": "501c72b0622dc472e7c5dc00efb1707a75bd669df083b1678fd1310164ddb725"
+    }
+  ],
+  "verifier": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/reconcile_execution_server_v1.py",
+    "sha256": "c09bba1a9320e8754c54584e200049d256a4b4178351c868039dc5770613c38b"
+  },
+  "scope": "The development pilot and complete execution-evidence evaluation on one owned server launch; no historical launches included."
+}

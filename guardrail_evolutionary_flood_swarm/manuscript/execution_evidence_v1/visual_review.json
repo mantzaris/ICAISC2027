@@ -1,0 +1,89 @@
+{
+  "schema": "gprme.execution_visual_review.v1",
+  "status": "all_pages_visually_reviewed_single_document",
+  "reviewed_utc": "2026-12-03T21:39:35.526902+00:00",
+  "pdf": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v1/paper.pdf",
+    "sha256": "6fdfa976d1be71bc6d96906c374c75f93f4ad8d01d0a6022bd08d4b5f53d0290"
+  },
+  "pages": 12,
+  "manual_page_review": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "render_directory": "work/execution_evidence_v1/paper2",
+  "render_sha256": {
+    "page-08.png": "3cdc0f5ffccb2f0764e0c06467b74b1644aa3d6ab26da7766298e189b2cba08f",
+    "page-07.png": "26c0c8b4602eb1c49863d54d195c437a735a50675010d9145e177ea07c9a4c8e",
+    "page-09.png": "453d9e94ba2d3a056fb069652fbbb8f22ab4d0fbb30272f206110e25f3c37c0e",
+    "page-03.png": "68875c5d71e87839cc95a93198b13311d5e7aa56f83cd350d35fcbcc83a14f0c",
+    "page-06.png": "d8cf7dda9cd3ba2e8fc23b4ee5c1f397a9900e2f5a7ac9f06380b1524fc011df",
+    "page-05.png": "25c20ec067845961ce6fe35fe2e6de8c8b9c2a4ae76c4816a2753491bc9d3449",
+    "page-11.png": "973e1daeab123948abeff8eab1ac241fdcebe81fe63435d6c2ee61475c7da62d",
+    "page-02.png": "9f2e043fe9bd3c179ca6a7fdde77eaff3c2812ac2d3468ad6c9ad2e3f0c48153",
+    "page-12.png": "a49916cc82ae3f3244f019401bd2cd7173a35d29de76da9d526820195adea20a",
+    "page-01.png": "a9916300a8eb372cf282dd75c9b55563c3edcae9a8a530c71366b7e6f9afd818",
+    "page-10.png": "7de528ff8d767f3973f70ffaaa6c1e0e66aa433d74fa2068407edaf104a79d57",
+    "page-04.png": "3134cf094d3823c73d34f89b52e6fda4d5f293ea21e010c1bc3805bf6d508f8d"
+  },
+  "bound_inputs": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/report2/report.json",
+      "sha256": "c44411c553f6024b1a93972ae48ca63750bd9a97726edbde4043dd9f535cbc63"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/report2/diagnostics.json",
+      "sha256": "75f2f73aa9ff34de44eca067ee1bed76002a1a462fc83c5e561bb3e1381edea8"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v1/main.tex",
+      "sha256": "4d1b8de400328458e58b961b682ec478c5ecc13aa60e975674c323965060dcb6"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v1/numbers.tex",
+      "sha256": "39384b8a418ba3afc33ac05386f57bc4a85314a0904ffb31a76a83c87d40550a"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v1/diagnostics.tex",
+      "sha256": "b985d2274079a390066e62602ef8d26721b50918c671f9192539c1df1ceb6b6a"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/execution_evidence_fidelity_v1.json",
+      "sha256": "e82c1795f85e70e6f2e00542276012d8f17acc0ab5ccab269607639215dc4481"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v1/01_storyboard.pdf",
+      "sha256": "986d9976221eeab62298a0bbe0323eab8c3092e1500c5ccb70a57b86a708a38e"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v1/02_service.pdf",
+      "sha256": "a535500e631a4558b7b4c65da7f11c8fa90c8e4b8493789898ae5b805fd68c73"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v1/03_costs.pdf",
+      "sha256": "5232f1ccf71d01c154980c66ac7e7b2d0e2151d2cb0d1a9a352928bfec27365c"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v1/04_controls.pdf",
+      "sha256": "6bb1ac513cf0e7ef57889204f9f5fc793409f7d2b69b307b3c446b1ffb83e0cb"
+    }
+  ],
+  "checks": [
+    "All pages rendered and visually inspected",
+    "Four figures, two tables and algorithm legible; no overlap or clipping",
+    "Anonymous title and headers; no identifying local paths",
+    "Failed H1, hierarchical H2 and mobility mismatch explicit",
+    "Every prescribed case and failed model action retained"
+  ],
+  "latex_issues": []
+}
