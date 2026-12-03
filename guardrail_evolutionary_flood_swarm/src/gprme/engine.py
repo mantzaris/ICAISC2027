@@ -578,7 +578,7 @@ class Engine:
                                           'prompt_tokens':response.prompt_tokens,'completion_tokens':response.completion_tokens,
                                           'wall_seconds':response.latency_seconds,'generated':response.generated})
                 self._note_pending_collection(a,'ordinary_controller_collection')
-                if response.prompt_tokens>3904 or response.completion_tokens>192:
+                if response.prompt_tokens>3904 or response.completion_tokens>getattr(self,'runtime_output_cap',192):
                     raise InvalidPlan('model token cap exceeded; attempted usage retained')
                 if response.finish_reason!='stop': raise InvalidPlan('truncated/nonstop model output')
                 if getattr(response,'request_contract',None) is not None:

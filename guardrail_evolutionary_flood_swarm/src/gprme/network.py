@@ -29,6 +29,9 @@ class Network:
         self.sequence=0; self.heap_sequence=0; self.bytes_sent=0
         self.bytes_by_sender=defaultdict(int)
         self.events=[]
+        # Optional registered interventions; defaults preserve the original link.
+        self.sender_bandwidth={}
+        self.link_loss={}
 
     def send(self,sender,receiver,payload,now,expiry,*,priority=0):
         if type(priority) is not int or not 0 <= priority <= 3:
@@ -57,7 +60,7 @@ class Network:
 
     def tick(self, now, positions):
         for sender in sorted(self.queues):
-            self.buckets[sender]=min(512.,self.buckets[sender]+self.bandwidth*self.world.dt)
+            self.buckets[sender]=min(512.,self.buckets[sender]+self.sender_bandwidth.get(sender,self.bandwidth)*self.world.dt)
             q=self.queues[sender]
             while q:
                 p=q[0]
@@ -67,8 +70,9 @@ class Network:
                     break
                 q.popleft(); self.buckets[sender]-=p.size
                 self.bytes_sent+=p.size; self.bytes_by_sender[sender]+=p.size
+                self.events.append({'time':now,'kind':'packet_serviced','message':p.message,'fragment':p.index,'sender':sender,'receiver':p.receiver,'bytes':p.size})
                 rng=keyed_rng(self.world.seed,'packet',sender,p.receiver,round(now,6),p.index)
-                if p.receiver not in positions or not self.world.linked(positions[sender],positions[p.receiver],now) or rng.random()<self.world.loss:
+                if p.receiver not in positions or not self.world.linked(positions[sender],positions[p.receiver],now) or rng.random()<self.link_loss.get((sender,p.receiver),self.world.loss):
                     self.events.append({'time':now,'kind':'packet_lost','message':p.message,'fragment':p.index}); continue
                 delay=rng.uniform(*self.world.delay)
                 for duplicate in range(1+int(rng.random()<.02)):

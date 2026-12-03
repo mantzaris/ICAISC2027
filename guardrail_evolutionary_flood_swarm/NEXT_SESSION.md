@@ -1,3 +1,7 @@
+# Active: execution-aware evidence study, December 3, 2026
+
+User authorized new exploration after completion of evidence/resilience v1. New modules `execution_evidence.py` and `execution_serving.py` are under development. No new model calls or frozen evaluation yet. Next: tests and CPU development, prospective protocol and real pilot, immutable held-out evaluation, audit/results. Work root `work/execution_evidence_v1`. Preserve the entire prior study below; do not resume its runner.
+
 # Completed targeted study — no active experiment
 
 ## 2026-12-03 FINAL: focused evidence-selection/resilience revision complete

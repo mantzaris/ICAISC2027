@@ -1,3 +1,13 @@
+## 2026-12-03 execution-aware development gates
+
+Five new selector/provenance tests and ten existing resilience tests passed. Seven actual conventional worker cases closed and independently audited with zero model calls (`work/execution_evidence_v1/cpu_worker0/verified.json`). A separate 224-case synthetic-latency CPU sweep is retained as `cpu_development0.json`; it is exploratory, not model evidence. At32B/s, an example four-record upload (870bytes,2fragments) arrived at23.7s versus18.0s for its three-record minimum certificate (686bytes,2fragments), with equal complete-task support. This motivates the separately registered24/26/28s deadline range. The protocol does not require pilot superiority to launch evaluation.
+
+New scope:78-call/120-episode pilot, then464-call/640-episode evaluation over32 fresh paired worlds, two primary generations, literal/compact × original/minimum-certificate selectors. Generous-link, cap2, cap6 and384-token controls are included. Total542 new calls maximum; no training. Local disk has94GiB free, with20GiB reserve. Compact references shorten model transport only; radio still carries full authentic observations. Historical v1 results remain immutable.
+
+## 2026-12-03: NEW authorized execution-aware evidence exploration in progress
+
+The completed evidence/resilience v1 paper and frozen results remain unchanged. The user authorized investigating compact provenance-preserving action references and whether extra locally useful evidence can harm realized service. New work is isolated under `work/execution_evidence_v1`; no training/evolution or remote inference. Development only so far: no new model calls. Proposed comparison preserves complete-task support while removing partial records, with identical compact/literal interfaces and registered physical uplink controls. A separate protocol, pilot, held-out freeze, raw audit and results will follow. Old archives are immutable.
+
 ## 2026-12-03 FINAL: focused evidence-selection/resilience revision complete
 
 All registered work in the chosen revision is complete: 2,328 evaluation episodes, both retained 54-call pilots, independent physical/statistical checks, four measured multipanel figures, two tables, a 13-page self-contained anonymous PDF, every-page visual review, an identical portable source rebuild, and a verified closed-evidence archive. No further experiment or training is pending in this scope. The original large evolutionary protocol remains uncompleted and was not reopened.

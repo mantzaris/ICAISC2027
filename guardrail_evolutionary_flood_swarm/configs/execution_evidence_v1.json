@@ -1,0 +1,128 @@
+{
+  "schema": "gprme.execution_evidence_protocol.v1",
+  "status": "prospective_development_then_heldout_freeze",
+  "authorization": "User authorized compact provenance-preserving interfaces and investigation of locally useful but operationally harmful evidence.",
+  "development_seeds": [
+    9140010,
+    9140011,
+    9140012,
+    9140013,
+    9140014,
+    9140015
+  ],
+  "cpu_development_seeds": [
+    9140000,
+    9140001,
+    9140002,
+    9140003
+  ],
+  "evaluation_seeds": [
+    9141000,
+    9141001,
+    9141002,
+    9141003,
+    9141004,
+    9141005,
+    9141006,
+    9141007,
+    9141008,
+    9141009,
+    9141010,
+    9141011,
+    9141012,
+    9141013,
+    9141014,
+    9141015,
+    9141016,
+    9141017,
+    9141018,
+    9141019,
+    9141020,
+    9141021,
+    9141022,
+    9141023,
+    9141024,
+    9141025,
+    9141026,
+    9141027,
+    9141028,
+    9141029,
+    9141030,
+    9141031
+  ],
+  "control_worlds": 16,
+  "generation_repeats": 2,
+  "order_seed": 2026120303,
+  "bootstrap_seed": 2026120304,
+  "bootstrap_draws": 20000,
+  "world": {
+    "prefix_loss": 0.03,
+    "constrained": {
+      "bytes_per_second": 32.0,
+      "loss": 0.03,
+      "deadlines": [
+        24.0,
+        26.0,
+        28.0
+      ]
+    },
+    "generous": {
+      "bytes_per_second": 2048.0,
+      "loss": 0.03,
+      "deadline": 40.0
+    }
+  },
+  "design": {
+    "physical_bodies": 8,
+    "decision_time": 12.0,
+    "fault_time": 10.0,
+    "horizon": 40.0,
+    "record_cap_primary": 4,
+    "fault_assignment": "Alternating host_failure and partition by ascending seed index; common deterministic acquisition/gossip prefix.",
+    "deadline_assignment": "Constrained deadline selected from [24,26,28] by seed modulo 3; generous 40. No held-out outcomes used.",
+    "uplink": "At12s, change relay transmitter service rate only; existing token buckets preserved. Prefix and all other links unchanged. Immutable observation payloads still sent over radio.",
+    "selector": "Minimize cardinality, then serialized evidence bytes, then IDs over subsets of the original joint selection preserving its exact complete-task mask. No learned cost model.",
+    "interface": "Literal or request-scoped e0,e1,... identifiers; same semantic action schema, common empty-requires instruction, no automatic action choice. Compact raw proposal and lossless decoded action retained.",
+    "common_randomness": "Same world seed and generation seed within paired variants; network draws keyed by world, sender,receiver,time,fragment, so changed timing changes draws. Randomized blocks and cyclic variant order.",
+    "nonbinding_control": "Cap6 uses literal192, compact192, literal384 with same empty-requires instruction, versus conventional; retains historical v1 failures separately.",
+    "negative_control": "Cap2 compact comparison; test structural identity and show all realized differences.",
+    "no_tuning": "No training, evolution, evaluation-outcome adaptation, sample-size expansion, or outcome-based storyboard replacement."
+  },
+  "pilot": {
+    "model_call_ceiling": 78,
+    "episodes": 120,
+    "gate": "At least80% prune opportunities; at least90% admitted generative plans; generous compact service for both selectors at least80% of corresponding conventional mean. Superiority is NOT a pilot launch gate."
+  },
+  "evaluation": {
+    "model_calls": 464,
+    "conventional_episodes": 176,
+    "total_episodes": 640,
+    "primary_independent_worlds": 32
+  },
+  "hypotheses": {
+    "H1": "In constrained cap4 disrupted worlds, minimum-certificate minus joint mean normalized delivered weighted service under the SAME COMPACT interface: one-sided95% world-bootstrap lower bound >0.05; exposure>=0.8 and useful generous controls required.",
+    "H2": "Generous cap4 joint compact versus joint literal: world-mean output-token proportional saving lower95% bound >0.20 AND service difference lower95% bound >-0.05, with useful generous controls. This is an engineering efficiency result, not first compact-agent communication.",
+    "controls": "Cap2/cap6 structural identity checked. All three cap6 encodings must achieve>=80% of conventional mean before asserting useful nonbinding service. Numeric near-zero equivalence alone is insufficient.",
+    "multiplicity": "H1 primary; H2 assessed hierarchically only after H1 passes. Other intervals descriptive; no alternative endpoint replaces H1."
+  },
+  "analysis": {
+    "unit": "32 independent worlds; average two primary model generations before paired resampling; never count generations as independent worlds.",
+    "scope": "Designed single-upload CPU-reference simulated relay family with real local model latency. No general swarm, field, multi-round, or generative superiority claim.",
+    "failure": "Keep policy failures; halt unresolved infrastructure/usage; no automatic retries. Close entire frozen stage before reading stage outcomes.",
+    "mechanism": "Audit exact complete-task mask, strictly larger fractional structural score from partial extras, physical bytes/fragments and service times, raw model actions, packet delivery and provenance.",
+    "precision": "Fixed32 worlds. A normal approximation with paired SD0.25 needs true gain about0.16 for80% power to clear0.05; pilot is feasibility, not a reliable power estimate."
+  },
+  "resources": {
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "minimum_free_bytes": 21474836480,
+    "primary_allowance_bytes": 1073741824,
+    "backup_allowance_bytes": 1073741824,
+    "gpu_allocation_ceiling_seconds": 10800,
+    "model_request_ceiling": 542,
+    "training_transitions": 0,
+    "remote_inference": false
+  },
+  "figure_selection": "First evaluation seed, repeat0, primary condition; show complete and certificate compact whether or not it illustrates success. No replacement after outcomes.",
+  "development_basis": "224 synthetic CPU runs over4 separate development worlds, rates32..2048B/s and synthetic latencies0,2,4,6s. Example4 versus3 records:870 versus686bytes, both2fragments, delivery23.7 versus18.0s at32B/s andzero modeled latency. Deadline sweep chosen to span this physical transition, not based on model or held-out outcomes.",
+  "reporting": "New self-contained results report/PDF; preserve completed v1 paper and negative historical results. No push/submission."
+}
