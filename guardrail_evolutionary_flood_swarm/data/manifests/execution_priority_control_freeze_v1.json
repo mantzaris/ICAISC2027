@@ -1,0 +1,11 @@
+{
+  "schema": "gprme.execution_priority_declaration.v1",
+  "status": "FROZEN",
+  "declaration_time_ns": 1796329884560097706,
+  "heldout_calls_before_declaration": 0,
+  "protocol_sha256": "d0ce9859a8499f1c992e170aade048ddf9fda4abd7ece9abf089c747d04974f4",
+  "runner_sha256": "2598aa94c70c6d46fbb6b6c24837225583f949fc593973abe7e130f4dacb8ddb",
+  "main_pilot_started": true,
+  "main_pilot_outcomes_inspected": false,
+  "main_hypotheses_unchanged": true
+}

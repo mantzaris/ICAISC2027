@@ -1,0 +1,16 @@
+{
+  "schema": "gprme.execution_priority_control.v1",
+  "status": "descriptive_control_declared_before_any_heldout_call",
+  "question": "Can complete-first transmission order retain the partial record while avoiding the atomic-bundle delay?",
+  "cases": "Each of the32 main evaluation worlds in constrained and generous cap4 conditions;64 conventional episodes, zero model calls.",
+  "policy": "Use the original joint private selection. Transmit its minimum certificate first in one message, followed by its remaining partial records in a second message. Preserve same record cap, private inputs, exact observations, FIFO priority and measured CPU costs.",
+  "analysis": "Independently audit physical delivery and every sent record. Compare paired world means to main conventional original and minimum-certificate arms. Descriptive only; do not replace, retune or redefine primary H1/H2.",
+  "readout": "Run from the captured main evaluation package and read only after all main evaluation rows close.",
+  "interpretation": "A successful complete-first control limits any claim that evidence deletion is uniquely necessary; architectural transmission order may be an alternative remedy.",
+  "resources": {
+    "model_calls": 0,
+    "episodes": 64,
+    "minimum_free_bytes": 21474836480
+  },
+  "no_outcome_tuning": true
+}

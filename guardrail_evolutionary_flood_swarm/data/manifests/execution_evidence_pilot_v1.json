@@ -1,0 +1,489 @@
+{
+  "schema": "gprme.execution_evidence_results.v1",
+  "status": "all_declared_rows_independently_audited",
+  "stage": "pilot",
+  "original_confirmatory": false,
+  "new_training_transitions": 0,
+  "physical_costs": {
+    "requests": 78,
+    "gpu_seconds": 361.1106037348218,
+    "input_tokens": 154480,
+    "output_tokens": 5659,
+    "cpu_seconds": 219.37085702899998,
+    "wall_seconds": 488.4086074359366,
+    "gpu_energy_joules": 45811.90499999999
+  },
+  "freeze_sha256": "121958c465d4d22afa4357d9cd80514e56ed70717a1dd50e843a5c6fbab748b6",
+  "source_commit": "1b0587bdbef5a67962e4a2c07028214c82a992b7",
+  "auditor_sha256": "b88bda2d0a8386b6c222e03a53d49294d741ab6858c15df592fa0abd53ee3ed1",
+  "summary": {
+    "cap2|conventional|certificate_compact": {
+      "episodes": 6,
+      "completion": 0.4984848484848485,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 475.1666666666667,
+      "upload_fragments": 1.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "cap2|conventional|complete_compact": {
+      "episodes": 6,
+      "completion": 0.4984848484848485,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 475.1666666666667,
+      "upload_fragments": 1.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "cap2|generative|certificate_compact": {
+      "episodes": 6,
+      "completion": 0.4984848484848485,
+      "output_tokens": 44.0,
+      "prompt_tokens": 1804.1666666666667,
+      "request_seconds": 1.7098311233276036,
+      "upload_bytes": 475.1666666666667,
+      "upload_fragments": 1.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "cap2|generative|complete_compact": {
+      "episodes": 6,
+      "completion": 0.4058922558922559,
+      "output_tokens": 44.0,
+      "prompt_tokens": 1804.1666666666667,
+      "request_seconds": 1.7365932399989106,
+      "upload_bytes": 475.1666666666667,
+      "upload_fragments": 1.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "generous|conventional|certificate_compact": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 690.0,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "generous|conventional|complete_compact": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 872.3333333333334,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "generous|generative|certificate_compact": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 48.0,
+      "prompt_tokens": 1899.0,
+      "request_seconds": 1.8400832348318847,
+      "upload_bytes": 690.0,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "generous|generative|certificate_literal": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 85.66666666666667,
+      "prompt_tokens": 1936.6666666666667,
+      "request_seconds": 3.117400964324285,
+      "upload_bytes": 690.0,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "generous|generative|complete_compact": {
+      "episodes": 6,
+      "completion": 0.7196969696969697,
+      "output_tokens": 52.0,
+      "prompt_tokens": 1993.3333333333333,
+      "request_seconds": 1.9277313213339464,
+      "upload_bytes": 872.3333333333334,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "generous|generative|complete_literal": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 100.5,
+      "prompt_tokens": 2044.6666666666667,
+      "request_seconds": 3.589384587505871,
+      "upload_bytes": 841.8333333333334,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "nonbinding|conventional|complete_compact": {
+      "episodes": 6,
+      "completion": 1.0,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 1086.6666666666667,
+      "upload_fragments": 3.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "nonbinding|generative|complete_compact": {
+      "episodes": 6,
+      "completion": 0.9814814814814815,
+      "output_tokens": 55.333333333333336,
+      "prompt_tokens": 2087.6666666666665,
+      "request_seconds": 2.3112989351696647,
+      "upload_bytes": 1050.8333333333333,
+      "upload_fragments": 2.8333333333333335,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "nonbinding|generative|complete_literal": {
+      "episodes": 6,
+      "completion": 0.9814814814814815,
+      "output_tokens": 117.16666666666667,
+      "prompt_tokens": 2151.6666666666665,
+      "request_seconds": 4.16817006750595,
+      "upload_bytes": 1050.8333333333333,
+      "upload_fragments": 2.8333333333333335,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "nonbinding|generative|complete_literal384": {
+      "episodes": 6,
+      "completion": 0.8148148148148149,
+      "output_tokens": 111.0,
+      "prompt_tokens": 2151.6666666666665,
+      "request_seconds": 3.82655916083119,
+      "upload_bytes": 984.8333333333334,
+      "upload_fragments": 2.6666666666666665,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "primary|conventional|certificate_compact": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 690.0,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "primary|conventional|complete_compact": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 0.0,
+      "prompt_tokens": 0.0,
+      "request_seconds": 0.0,
+      "upload_bytes": 872.3333333333334,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "primary|generative|certificate_compact": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 48.0,
+      "prompt_tokens": 1899.0,
+      "request_seconds": 1.8164427644951502,
+      "upload_bytes": 690.0,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "primary|generative|certificate_literal": {
+      "episodes": 6,
+      "completion": 0.8363636363636363,
+      "output_tokens": 85.66666666666667,
+      "prompt_tokens": 1936.6666666666667,
+      "request_seconds": 3.0971967633328554,
+      "upload_bytes": 690.0,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "primary|generative|complete_compact": {
+      "episodes": 6,
+      "completion": 0.5808080808080808,
+      "output_tokens": 51.333333333333336,
+      "prompt_tokens": 1993.3333333333333,
+      "request_seconds": 2.115256164164748,
+      "upload_bytes": 841.8333333333334,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    },
+    "primary|generative|complete_literal": {
+      "episodes": 6,
+      "completion": 0.27777777777777773,
+      "output_tokens": 100.5,
+      "prompt_tokens": 2044.6666666666667,
+      "request_seconds": 3.718109902659004,
+      "upload_bytes": 841.8333333333334,
+      "upload_fragments": 2.0,
+      "truncated": 0,
+      "admitted": 6
+    }
+  },
+  "primary_compact_contrast": {
+    "worlds": [
+      "9140010",
+      "9140011",
+      "9140012",
+      "9140013",
+      "9140014",
+      "9140015"
+    ],
+    "world_differences": [
+      0.7,
+      0.0,
+      0.0,
+      0.8333333333333334,
+      0.0,
+      0.0
+    ],
+    "mean": 0.25555555555555554,
+    "ci95_percentile": [
+      0.0,
+      0.5333333333333333
+    ],
+    "one_sided_95_lower": 0.0,
+    "one_sided_97_5_lower": 0.0,
+    "positive": 2,
+    "zero": 4,
+    "negative": 0,
+    "independent_unit": "world, with nested regimes/repetitions averaged first",
+    "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+  },
+  "primary_literal_contrast": {
+    "worlds": [
+      "9140010",
+      "9140011",
+      "9140012",
+      "9140013",
+      "9140014",
+      "9140015"
+    ],
+    "world_differences": [
+      0.7,
+      0.9090909090909091,
+      0.0,
+      0.8333333333333334,
+      0.9090909090909091,
+      0.0
+    ],
+    "mean": 0.5585858585858586,
+    "ci95_percentile": [
+      0.25555555555555554,
+      0.8616161616161616
+    ],
+    "one_sided_95_lower": 0.26818181818181813,
+    "one_sided_97_5_lower": 0.25555555555555554,
+    "positive": 4,
+    "zero": 2,
+    "negative": 0,
+    "independent_unit": "world, with nested regimes/repetitions averaged first",
+    "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+  },
+  "conventional_radio_contrast": {
+    "worlds": [
+      "9140010",
+      "9140011",
+      "9140012",
+      "9140013",
+      "9140014",
+      "9140015"
+    ],
+    "world_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean": 0.0,
+    "ci95_percentile": [
+      0.0,
+      0.0
+    ],
+    "one_sided_95_lower": 0.0,
+    "one_sided_97_5_lower": 0.0,
+    "positive": 0,
+    "zero": 6,
+    "negative": 0,
+    "independent_unit": "world, with nested regimes/repetitions averaged first",
+    "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+  },
+  "encoding_token_reduction": {
+    "worlds": [
+      "9140010",
+      "9140011",
+      "9140012",
+      "9140013",
+      "9140014",
+      "9140015"
+    ],
+    "world_differences": [
+      0.48,
+      0.4693877551020408,
+      0.49514563106796117,
+      0.5094339622641509,
+      0.5185185185185186,
+      0.40909090909090906
+    ],
+    "mean": 0.48026279600726346,
+    "ci95_percentile": [
+      0.44919650014888113,
+      0.5051750987722167
+    ],
+    "one_sided_95_lower": 0.45410216052623964,
+    "one_sided_97_5_lower": 0.44919650014888113,
+    "positive": 6,
+    "zero": 0,
+    "negative": 0,
+    "independent_unit": "world, with nested regimes/repetitions averaged first",
+    "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+  },
+  "encoding_generous_service_difference": {
+    "worlds": [
+      "9140010",
+      "9140011",
+      "9140012",
+      "9140013",
+      "9140014",
+      "9140015"
+    ],
+    "world_differences": [
+      -0.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean": -0.11666666666666665,
+    "ci95_percentile": [
+      -0.3499999999999999,
+      0.0
+    ],
+    "one_sided_95_lower": -0.3499999999999999,
+    "one_sided_97_5_lower": -0.3499999999999999,
+    "positive": 0,
+    "zero": 5,
+    "negative": 1,
+    "independent_unit": "world, with nested regimes/repetitions averaged first",
+    "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+  },
+  "encoding_latency_saving_seconds": {
+    "worlds": [
+      "9140010",
+      "9140011",
+      "9140012",
+      "9140013",
+      "9140014",
+      "9140015"
+    ],
+    "world_differences": [
+      1.7163673949835356,
+      1.6322046459827106,
+      1.783574736007722,
+      1.6136396800284274,
+      2.092820705031045,
+      1.131312434998108
+    ],
+    "mean": 1.6616532661719248,
+    "ci95_percentile": [
+      1.4179198526690016,
+      1.8810283318550016
+    ],
+    "one_sided_95_lower": 1.4725550084986025,
+    "one_sided_97_5_lower": 1.4179198526690016,
+    "positive": 6,
+    "zero": 0,
+    "negative": 0,
+    "independent_unit": "world, with nested regimes/repetitions averaged first",
+    "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+  },
+  "generous_service": {
+    "complete_compact": {
+      "generative": 0.7196969696969697,
+      "conventional": 0.8363636363636363,
+      "ratio": 0.8605072463768116
+    },
+    "certificate_compact": {
+      "generative": 0.8363636363636363,
+      "conventional": 0.8363636363636363,
+      "ratio": 1.0
+    }
+  },
+  "controls": {
+    "cap2": {
+      "structural_identity": true,
+      "service_difference": {
+        "worlds": [
+          "9140010",
+          "9140011",
+          "9140012",
+          "9140013",
+          "9140014",
+          "9140015"
+        ],
+        "world_differences": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5555555555555556
+        ],
+        "mean": 0.0925925925925926,
+        "ci95_percentile": [
+          0.0,
+          0.2777777777777778
+        ],
+        "one_sided_95_lower": 0.0,
+        "one_sided_97_5_lower": 0.0,
+        "positive": 1,
+        "zero": 5,
+        "negative": 0,
+        "independent_unit": "world, with nested regimes/repetitions averaged first",
+        "interval_scope": "Approximate bootstrap over the fixed designed world generator; not a field-population interval."
+      }
+    },
+    "nonbinding": {
+      "structural_identity": true,
+      "service_ratios": {
+        "complete_literal": 0.9814814814814815,
+        "complete_compact": 0.9814814814814815,
+        "complete_literal384": 0.8148148148148149
+      }
+    }
+  },
+  "mechanism_exposure": 1.0,
+  "admitted_fraction": 1.0,
+  "pilot_gate": {
+    "passed": true,
+    "exposure": 1.0,
+    "admission": 1.0,
+    "useful_generous_service": true,
+    "scope": "Feasibility only; primary superiority is not a launch gate."
+  },
+  "full_results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/pilot0/measurements/analysis/results.json",
+    "sha256": "501c72b0622dc472e7c5dc00efb1707a75bd669df083b1678fd1310164ddb725"
+  }
+}

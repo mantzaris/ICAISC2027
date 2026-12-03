@@ -1,0 +1,189 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx,booktabs,tabularx,microtype,algorithm,algpseudocode,placeins}
+\usepackage[hidelinks]{hyperref}
+\input{\DataDir/numbers.tex}
+\newcommand{\ind}{\mathbf{1}}
+\title{Generative Agentic Swarms with Embedded Guardrail Enforcers: Execution-Aware Evidence for Resilient Monitoring}
+\titlerunning{Execution-Aware Evidence for Resilient Generative Swarms}
+\author{Anonymous author(s)}\authorrunning{Anonymous author(s)}\institute{Anonymous institution}
+\begin{document}
+\raggedbottom
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\maketitle
+\begin{abstract}
+More locally relevant evidence need not improve a robot team's delivered service. A partial sensor record can increase a structural coverage score without completing another task, while lengthening a generated action and its physical upload. We investigate this discrepancy in a flood-monitoring relay family with actual local language-model inference, simulated sensor acquisitions, private stores, packet service, deadlines, and relay disruptions. A minimum-certificate selector removes records only when every task fully supported by the original selection remains fully supported. Request-scoped references independently shorten model transport while preserving immutable evidence identities. A separately frozen factorial evaluation uses 32 fresh worlds, two primary model repetitions, literal and compact interfaces, and conventional, generous-link, capacity and output-limit controls. Under the same compact interface, delivered weighted service changes from \JointCompact\% to \MinCompact\%, a \CompactGain-point gain (95\% paired world-bootstrap interval \CompactCI). The prespecified hypothesis of a gain exceeding five points is \HOne. Compact references reduce output tokens by \TokenSaving\%; their joint efficiency/service hypothesis is \HTwo. The contribution is a controlled, auditable evidence-to-execution mechanism and a simple remedy, conditional on a single-upload architecture; it is not a claim of general swarm or field superiority.
+\keywords{Generative agents \and Evidence selection \and Swarm resilience \and Private information \and Communication constraints}
+\end{abstract}
+
+\section{Motivation and Research Position}
+A flood-monitoring task may need fresh readings from two distinct physical sensors. A relay can hold a complete pair for one site, one sufficient reading for a second site, and a partial reading for a third. Adding the last record improves fractional coverage but cannot complete the third task. If all selected evidence is generated into an action and sent in one atomic message, that record can postpone the useful pair beyond its deadline. The deeper issue is a mismatch between \emph{local evidence utility} and \emph{realized operational utility}.
+
+We study two separable interventions: preserve completed-task witnesses while pruning partial records, and replace long evidence identifiers in the model interface with exact local references. The latter does not compress sensor measurements on the radio. A factorial comparison and useful-service controls distinguish these mechanisms. Figure~\ref{fig:story} traces a prospectively selected episode through sensing, relay failure and physical upload; its choice is independent of success.
+
+Language-mediated swarm coordination is established in LLM2Swarm~\cite{llm2swarm}, and resilient information gathering already addresses robot withdrawals~\cite{resilient}. DORA makes mission relevance, teammate knowledge and information age part of relay decisions~\cite{dora}. Communication--inference co-design learns task-relevant sensory representations~\cite{codesign}. Thus neither resilient relaying nor task-aware compression is new in isolation.
+
+MORSE optimizes complementary evidence packages for retrieval-augmented question answering~\cite{morse}. PACT uses compact action-state records~\cite{pact}; AGORA preserves action structure during prompt compression~\cite{agora}. Recent communication experiments separate information sufficiency, selection and utilization, and show that strong compact one-shot messages can remove an apparent interaction advantage~\cite{communicate}. Our narrower question is whether partial evidence increases measured model and physical service costs enough to reduce deadline-valid delivery, even after the interface is made compact. We do not claim a first subset optimizer, a first identifier alias, or universal novelty over all communication scheduling methods.
+
+\section{Private Evidence, Physical Delivery and the Proposed Method}
+\subsection{Operational setting}
+Eight simulated bodies comprise six fixed sensor sources, a primary relay and a standby relay. A shared conventional prefix actually announces tasks, acquires readings at 4\,s, and exchanges records over lossy links. At 10\,s, either the primary fails or a partition separates it from the gateway; the standby remains reachable. At 12\,s, the same local-contact rule permits one relay decision. Failover is shared and is not learned or claimed novel. The model sees only causally received tasks, its private records, public geometry, local contacts and bounded memory. It never sees evaluator truth, a global observation store, or future fault outcomes.
+
+A record stores an immutable identity, physical sensor and host identity, acquisition time, location, modality, value and quality. Copying records or software agents adds no independent sensor. Gateway completion requires distinct physical sources, acquisition after release, delivery by deadline, spatial eligibility, freshness and the existing accuracy check. Failed or invalid model plans count as policy failures rather than disappearing from averages. Physics proceeds in 0.1\,s ticks while inference is pending; a completed response enters simulation no earlier than its measured wall-clock availability. The no-request prefix and permanently settled tail can run faster than wall time.
+
+The radio serializes full evidence, divides it into 480-byte payload fragments with 32-byte headers, and uses a 512-byte transmitter token bucket. Entire messages must reassemble before the gateway sees their records. The prefix uses 2,048\,B/s; the constrained intervention changes relay service to 32\,B/s at 12\,s, preserving accumulated tokens. Packet loss remains 0.03 and propagation delay is uniform over 0.1--0.6\,s. This deliberately stressed link is a controlled mechanism condition, not a measured flood-radio operating point.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{\FigureDir/01_storyboard.pdf}
+\caption{Actual episode storyboard: first evaluation seed \StorySeed, host failure, generation repeat zero, both compact interfaces. Lines in A show successfully delivered prefix evidence; B marks the physical relay failure; C identifies the standby upload path. D uses recorded queue and delivery times, with lighter model-decision and darker radio intervals. Gateway service is \StoryJointService\% for complete sets and \StoryMinService\% for the minimum certificate. The case was fixed before evaluation, with no favorable-case replacement.}\label{fig:story}
+\end{figure}
+
+\subsection{From complete sets to minimum certificates}
+For locally known tasks $t$ with weights $w_t$ and source requirements $k_t$, let $n_t(S)$ count distinct eligible sensor identities in a selected set $S$. Define structural complete and fractional utility as
+\begin{equation}
+ W(S)=\sum_t w_t\ind[n_t(S)\geq k_t],\qquad
+ H(S)=\sum_t w_t\min\{n_t(S)/k_t,1\}.
+\end{equation}
+The original complete-set selector chooses $J$ lexicographically by $(W,H,-|S|)$ under the record cap, with deterministic identifier ties. Candidate construction uses only private records; same-sensor, structurally equivalent readings collapse to the newest, with deterministic ties. At most 12 candidate equivalence classes are enumerated. Fractional scores are evaluated by equivalent integer scaling to avoid floating-point ties.
+
+Let $C(S)=\{t:n_t(S)\geq k_t\}$. The proposed minimum certificate is
+\begin{equation}\label{eq:certificate}
+ M(J)=\mathop{\arg\min}_{S\subseteq J:\,C(S)=C(J)}
+       \bigl(|S|,B_{\mathrm{records}}(S),\mathrm{IDs}(S)\bigr),
+\end{equation}
+where $B_{\mathrm{records}}$ is canonical serialized record size. Enumerating subsets of $J$ makes support preservation checkable. At cap four this examines at most 16 subsets; the bounded general interface permits at most eight selected records. The optimization preserves \emph{structural} task support, not a guarantee of accuracy or delivery. Pruning changes neither remaining records nor private raw stores. In this separated-site family, an extra record supporting an incomplete third task does not enter the accuracy calculation of the two completed tasks.
+
+\begin{algorithm}[t]
+\caption{Private minimum-certificate upload interface}\label{alg:method}
+\begin{algorithmic}[1]
+\Require Private available records $P$, received tasks $T$, current time $a$, record cap $b$
+\State Construct the bounded eligible pool from $P,T,a$
+\State Compute original complete-set selection $J$ under $b$
+\State Set $K\gets C(J)$
+\State Enumerate subsets of $J$ in increasing cardinality
+\State At the first feasible cardinality, choose the minimum-byte subset $M$ with $C(M)=K$; break ties by IDs
+\State Project the selected view under the common prompt budget; reject any unregistered support change in the study audit
+\State Bind literal IDs or request-scoped aliases to exactly the visible immutable records
+\State Ask the actual model to choose its actions, targets and references
+\State Validate the wire proposal, resolve only its explicit references, and validate the decoded plan against the original private context
+\State Execute admitted actions with physical radio queues, expiry and gateway checks
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{A constructive non-monotonicity mechanism}
+Suppose an additional record raises $H$ while leaving $C$ unchanged, and does not alter the validity of already complete tasks. For a loss-free atomic upload, write its arrival time as
+\begin{equation}
+ A(S)=a+\tau(S)+\sigma(B(S),R,b_0)+D,
+\end{equation}
+where $\tau$ is decision latency, $\sigma$ is packet service time for serialized bytes $B$, rate $R$ and initial bucket $b_0$, and $D$ is propagation delay. Conditional on $A(M)\leq d<A(J)$ for a common deadline $d$, $M$ delivers its complete-task weight and $J$ delivers none by $d$, although $H(J)>H(M)$ and $W(J)=W(M)>0$. This is a sufficient counterexample to monotonicity of \emph{realized} service in local fractional utility. It is not a universal dominance theorem: loss, changing model choices, overlapping task support, redundant accuracy information and future decision rounds can reverse the comparison.
+
+A development example makes the scale concrete. Four records required 870 bytes and three required 686 bytes; both were two-fragment messages. At 32\,B/s with synthetic zero decision latency, arrival changed from 23.7 to 18.0\,s. The mechanism in that example is byte service time, not fewer fragments. These synthetic results selected the stress range; they are not counted as actual-model evaluation evidence.
+
+\subsection{Compact, provenance-preserving references}
+For each request, a bijection maps the selected immutable IDs to sorted aliases $e_0,e_1,\ldots$. The binding includes the request identity and a digest of the complete original context. Both literal and compact arms share the same semantic plan grammar, target choices, sampling handle, optional actions, temperature and common instruction. Both request an empty \texttt{requires} list, which is already legal: every action reference is independently validated. Both request a minimal upload and omission of optional reflection. Thus compact output is not compared with a baseline forced to duplicate every identifier.
+
+The model chooses which references to transmit. The adapter does not select records, insert transmissions or repair malformed proposals. It validates the wire plan, translates only explicit observation arguments and validates the decoded plan again. Unknown, stale or altered bindings are rejected. Raw server text, binding, decoded text and causal collection time are retained separately. Full authentic records, not aliases, are serialized onto the simulated radio. Shorter identifiers therefore affect model transport; pruning affects both model view and physical bytes.
+
+\section{Prospective Experimental Design}
+The earlier completed evidence-selection study established that complete sets can outperform fractional coverage under cap two, but its cap-six equivalence occurred at a service floor: 4.1\% generative service versus 91.7\% conventional, with 82 of 96 outputs truncated at 192 tokens. That historical result is retained. The present study is a separate locally frozen extension, motivated by that weakness; it is not a retrospective reinterpretation of the earlier tests or the uncompleted evolutionary protocol.
+
+A CPU development sweep used four separate worlds, seven link rates and four synthetic latencies (224 runs), followed by seven production-conventional accounting/audit checks. A frozen six-world pilot used 78 actual model calls and 42 conventional episodes. Launch gates required at least 80\% pruning opportunities, 90\% admitted generative plans and generous compact service of at least 80\% of the corresponding conventional mean for both selectors. Pilot admission and exposure were \PilotAdmission\% and \PilotExposure\%. Primary superiority was not a pilot gate.
+
+\begin{table}[t]
+\caption{Frozen evaluation and fairness controls. Each paired variant uses the same world and generation seed. No new training is performed.}\label{tab:design}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXrr@{}}\toprule
+Block & Conditions & Model calls & Conventional \\\midrule
+Primary & 32 worlds, cap4, 2 generations, 2 selectors $\times$ 2 encodings &256&64\\
+Generous & Same32 worlds, cap4, 1 generation, all4 variants; 2,048\,B/s, deadline40\,s &128&64\\
+Cap6 & First16 worlds, literal192, compact192, literal384; generous link &48&16\\
+Cap2 & First16 worlds, both selectors with compact interface; constrained link &32&32\\\midrule
+Total frozen evaluation &&464&176\\
+Separate priority control & 32 worlds $\times$ constrained/generous, complete evidence first, partial evidence second &0&64\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The held-out bank consists of seeds 9141000--9141031, disjoint from prior development and evaluation banks. Alternating seed indices receive host failure and partition; constrained deadlines are 24, 26 or 28\,s by seed modulo three. Each world has two two-source tasks and one one-source task, with randomized sites and weights. These are designed complementary-evidence worlds, not a representative sample of field incidents. The main record cap is four, creating the possibility of three sufficient records plus a partially useful fourth. Prompt projection and post-selection task masks are audited on every decision.
+
+Qwen3-8B is pinned to revision \texttt{b968826d9c46dd6066d109eabc6255188de91218}~\cite{qwen}, BF16, with thinking disabled, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. vLLM 0.11.0 serves it on one local RTX 5000 Ada (32\,GB), with two serving slots, sequential episodes and a 4,096-token total context. Primary output is capped at 192 tokens; only the declared literal cap-six control permits 384. Exact token accounting includes the chat template; no hidden truncation or remote inference occurs. Blocks are randomized and variant order cyclically balanced. Timing changes can change time-keyed packet draws, so paired seeds do not imply identical realized losses.
+
+The primary endpoint is delivered weighted service
+\begin{equation}
+ U=\frac{\sum_t w_t\ind[\text{gateway validly completes }t]}{\sum_t w_t}.
+\end{equation}
+Primary generation repeats are averaged within each world before paired resampling. We use 20,000 fixed-seed percentile bootstrap draws over the 32 worlds~\cite{bootstrap}. H1 requires the one-sided 95\% lower bound for $U_{M,\mathrm{compact}}-U_{J,\mathrm{compact}}$ to exceed 0.05, with exposure and generous-service gates. H2 is tested hierarchically after H1: compact output must save more than 20\% of tokens and its generous-link service lower bound must exceed $-0.05$. Other contrasts and deadline subgroups are descriptive. No extra held-out trials, sample-size expansion or replacement endpoint follow a disappointing result.
+
+Cap-two and cap-six controls test whether selectors become structurally identical. Every cap-six interface must reach at least 80\% of conventional mean service before useful nonbinding behavior is asserted. A separate control was declared before any held-out call: conventional complete-first forwarding retains the original four-record view, sends its minimum certificate, then its remaining partial record. It tests whether transmission order is an alternative to deletion, with no model calls and no change to primary hypotheses.
+
+\section{Results and Mechanism Audit}
+\subsection{Same-interface service and cost separation}
+Figure~\ref{fig:service} shows all primary variants and every independent world's compact contrast. Complete sets and minimum certificates achieve \JointLiteral\% and \MinLiteral\% service with literal references, and \JointCompact\% and \MinCompact\% with compact references. The compact gain is \CompactGain\ points, with 95\% interval \CompactCI\ and one-sided lower bound \CompactLower\ points. The five-point H1 is \HOne. The literal-interface contrast is \LiteralGain\ points, interval \LiteralCI. A change that survives within the compact interface cannot be explained solely by long immutable identifier output.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{\FigureDir/02_service.pdf}
+\caption{Delivered weighted service under constrained uplinks. A compares the four registered generative variants; B includes all32 world-level differences after averaging two generations, with zero and the five-point margin marked; C shows descriptive means at the three prospectively assigned deadlines. Worlds, not individual model responses, are the uncertainty unit.}\label{fig:service}
+\end{figure}
+
+\begin{table}[t]
+\caption{Prespecified and diagnostic paired contrasts. Service differences and token savings are percentage points; intervals are95\% world-bootstrap percentile intervals. H2 is hierarchically gated after H1.}\label{tab:results}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Contrast & Estimate & Interval \\\midrule
+Certificate $-$ complete, compact, constrained (H1)&\CompactGain&\CompactCI\\
+Certificate $-$ complete, literal, constrained&\LiteralGain&\LiteralCI\\
+Certificate $-$ complete, conventional&\ConventionalGain&\ConventionalCI\\
+Compact proportional output-token saving, generous&\TokenSaving&\TokenSavingCI\\
+Compact $-$ literal service, generous&\EncodingService&\EncodingServiceCI\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The complete-set generous-link comparison isolates encoding cost: mean output decreases from \JointTokens\ to \CompactTokens\ tokens, while queue-inclusive model latency changes from \JointLatency\ to \CompactLatency\,s (mean saving \LatencySaving\,s). Output-token saving is \TokenSaving\%, interval \TokenSavingCI; the combined token/service H2 is \HTwo. Primary physical upload size averages \JointBytes\ bytes for complete sets and \MinBytes\ bytes for minimum certificates with compact references. Figure~\ref{fig:costs} separates the model and radio costs rather than treating all compression as one intervention.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{\FigureDir/03_costs.pdf}
+\caption{Measured costs. A--B pair each generous-link world's complete-set literal and compact decisions; black diamonds are means. C uses constrained compact decisions and shows full authentic upload bytes. Alias encoding does not replace sensor payloads on the radio. These plots include all declared outcomes and do not select only successful responses.}\label{fig:costs}
+\end{figure}
+
+\subsection{Nonvacuous controls, alternative remedies and failure cases}
+Generous compact service is \GenerousJoint\% for complete sets and \GenerousMin\% for minimum certificates, against conventional \GenerousJointCPU\% and \GenerousMinCPU\%. Cap-six literal192, compact192 and literal384 service is respectively \CapSixLiteral\%, \CapSixCompact\% and \CapSixLarge\%, versus \CapSixCPU\% conventional. These absolute values determine whether the historical floor has been repaired; mere selector equality is insufficient. Figure~\ref{fig:controls} also exposes cap-two differences even when selected IDs coincide.
+
+\input{\DataDir/diagnostics.tex}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{\FigureDir/04_controls.pdf}
+\caption{Controls and uncertainty. A checks generous-link service against conventional forwarding; B compares useful cap-six behavior across encoding/output budgets; C shows the cap-two control; D shows paired world-bootstrap95\% intervals. The zero and five-point reference lines in D have different roles: only the compact generative contrast is the primary test.}\label{fig:controls}
+\end{figure}
+
+\subsection{Evidence integrity and resource cost}
+The complete evaluation includes640 closed episodes and464 actual model calls; the pilot adds120 episodes and78 calls. The separately declared priority control adds64 conventional episodes. Every result is linked to frozen source bytes, explicit worlds, policy, generation seed, raw request/response, scoped reference mapping, causal completion journal and settlement. An independent auditor reconstructs possession from real acquisitions and delivered messages; checks source distinctness, freshness, accuracy and gateway completion; exhaustively checks both selector outputs; verifies radio serialization and service capacity; and reconciles physical calls, tokens and measured energy. Unknown resource usage halts execution, and policy failures stay in denominators. New provenance tests reject stale contexts, altered bindings and invisible identifiers; prior network/runtime and resilience checks also pass.
+
+Across pilot and main evaluation, \Calls\ calls consume \InputTokens\ input and \OutputTokens\ output tokens. Closed episode GPU collector intervals total \GPUHours\,h and \EnergyMJ\,MJ of measured board energy. These are allocation intervals, not kernel-active time; host electricity and physical robots are excluded. Compressed main/pilot measurement files occupy \StorageMiB\,MiB, excluding shared weights, environment, source/report copies and backups. A pinned model already present on disk is reused; no training transitions, evolutionary search or remote compute are added.
+
+\section{Interpretation and Limits}
+The study tests a precise discrepancy: a locally larger fractional evidence score can correspond to a later, less useful physical action. Preserving the same completed-task mask prevents the proposed selector from winning simply by choosing different supported tasks. Comparing within the compact interface prevents long identifier generation alone from carrying the claim. Absolute generous and nonbinding service controls guard against vacuous equivalence. The complete-first comparator limits any claim that deleting evidence is uniquely necessary.
+
+The remedy is intentionally simple and conditional. In a multi-round mission, a partial record may combine with later evidence; dropping it from the current view can defer that opportunity. Overlapping tasks, biased sensors and accuracy-enhancing redundancy can invalidate a cardinality-only objective. A future execution-aware selector could estimate delivered marginal value under uncertainty and retain an option value for future rounds, but that broader algorithm is not established here. Request-scoped references are useful engineering, not a novel general communication theory.
+
+The model has one consequential upload decision after scripted acquisition and common failover. The prompt encourages one upload bundle; the study therefore characterizes that architecture, not all possible autonomous coordination. It does not demonstrate learned exploration, learned recovery, newly evolved protocols, superiority over a strong conventional controller or real flood performance. The simulator uses synthetic fields and fixed sensor positions; the32\,B/s condition is chosen to expose a timing transition. Bootstrap intervals describe sampling from this designed generator, and32 worlds provide limited precision for rare failures and deadline-specific effects. Hardware/host load affects measured latency despite balanced order. All conclusions should retain these boundaries.
+
+\section{Conclusion}
+Complete local support, concise generated actions and timely physical delivery are different requirements. The registered compact-interface comparison yields a \CompactGain-point service change, and the five-point hypothesis is \HOne. The study supplies an auditable test of operational harm from partially useful evidence, a witness-preserving pruning rule and a provenance-preserving compact interface, while showing the role of transmission order and useful-service controls. The full reasoning, design, principal results, failure qualifications and measured storyboard are contained in this PDF.
+
+\FloatBarrier
+\begin{thebibliography}{10}
+\bibitem{llm2swarm} Strobel, V., Dorigo, M., Fritz, M.: LLM2Swarm: Robot Swarms that Responsively Reason, Plan, and Collaborate through LLMs. NeurIPS Workshop on Open-World Agents (2024). \href{https://arxiv.org/abs/2410.11387}{arXiv:2410.11387}.
+\bibitem{resilient} Schlotfeldt, B., Tzoumas, V., Thakur, D., Pappas, G.J.: Resilient Active Information Gathering with Mobile Robots. \href{https://arxiv.org/abs/1803.09730v3}{arXiv:1803.09730v3} (2018).
+\bibitem{dora} Diller, J., Cladera, F., Taylor, C.J., Kumar, V.: DORA: Divergence-Oriented Data-Relay Algorithm for Partially Connected Robot Teams. \href{https://arxiv.org/abs/2609.36395}{arXiv:2609.36395} (2026), preprint.
+\bibitem{codesign} Nakanoya, M., Chinchali, S., Anemogiannis, A., Datta, A., Katti, S., Pavone, M.: Co-Design of Communication and Machine Inference for Cloud Robotics. Robotics: Science and Systems (2021). \url{https://www.roboticsproceedings.org/rss17/p046.pdf}.
+\bibitem{morse} Ye, Q., Wang, Y., Chen, C.: Multi-objective evidence construction in retrieval-enhanced question answering: from ranking to subset optimization. Complex Intell. Syst. (2026). \url{https://doi.org/10.1007/s40747-026-02520-z}.
+\bibitem{pact} Huang, C., Wu, Y., Zhang, W.: What Should Agents Say? Action-state Communication for Efficient Multi-Agent Systems. \href{https://arxiv.org/abs/2606.05304}{arXiv:2606.05304} (2026), preprint.
+\bibitem{agora} Zhang, H., Sun, Z.: AGORA: Adapter-Grounded Observation-Action Retention for Inference-Free Prompt Compression in LLM Agents. \href{https://arxiv.org/abs/2605.26596}{arXiv:2605.26596} (2026), preprint.
+\bibitem{communicate} Chu, Y.-Y., Shen, X.: What Must LLM Agents Communicate? From Information Loss to Communication Failures. \href{https://arxiv.org/abs/2611.33318}{arXiv:2611.33318} (2026), preprint.
+\bibitem{qwen} Qwen Team: Qwen3-8B model card (2025). \href{https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218}{Pinned revision b968826d9c46dd6066d109eabc6255188de91218}.
+\bibitem{bootstrap} Efron, B.: Bootstrap Methods: Another Look at the Jackknife. Ann. Statist. 7(1), 1--26 (1979). \url{https://doi.org/10.1214/aos/1176344552}.
+\end{thebibliography}
+\end{document}

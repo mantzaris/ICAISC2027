@@ -1,0 +1,47 @@
+{
+  "checked": "2026-12-03",
+  "source_type": "Primary publisher/arXiv/official conference pages",
+  "sources": [
+    {
+      "name": "MORSE",
+      "url": "https://link.springer.com/article/10.1007/s40747-026-02520-z",
+      "scope": "Subset optimization and protected evidence-package quality already studied; no first-selector claim."
+    },
+    {
+      "name": "PACT",
+      "url": "https://arxiv.org/abs/2606.05304",
+      "scope": "Compact action-state communication already studied."
+    },
+    {
+      "name": "AGORA",
+      "url": "https://arxiv.org/abs/2605.26596",
+      "scope": "Action-structure preservation during prompt compression already studied."
+    },
+    {
+      "name": "Communication sufficiency",
+      "url": "https://arxiv.org/abs/2611.33318",
+      "scope": "Strong compact one-shot baseline can remove apparent interaction benefit."
+    },
+    {
+      "name": "DORA",
+      "url": "https://arxiv.org/abs/2609.36395",
+      "scope": "Mission relevance, knowledge divergence, uncertainty and age already inform relaying."
+    },
+    {
+      "name": "Resilient information gathering",
+      "url": "https://arxiv.org/abs/1803.09730v3",
+      "scope": "Robot-withdrawal resilience already studied."
+    },
+    {
+      "name": "Communication/inference co-design",
+      "url": "https://www.roboticsproceedings.org/rss17/p046.pdf",
+      "scope": "Learned task-relevant representations already studied."
+    },
+    {
+      "name": "ICAISC2027",
+      "url": "https://icaisc.eu/",
+      "scope": "December22,2026 deadline; double-blind PDF; Springer LNAI. Main PDF remains self-contained."
+    }
+  ],
+  "novelty": "Provisional narrow mechanism claim, not an exhaustive novelty certification."
+}
