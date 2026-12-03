@@ -1,0 +1,89 @@
+{
+  "schema": "gprme.execution_visual_review.v2",
+  "status": "all_pages_visually_reviewed_single_document",
+  "reviewed_utc": "2026-12-03T22:10:09.721666+00:00",
+  "pdf": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v2/paper.pdf",
+    "sha256": "9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973"
+  },
+  "pages": 12,
+  "manual_page_review": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "render_directory": "work/execution_evidence_publication_v2/paper2",
+  "render_sha256": {
+    "page-01.png": "33eb2db47087c43bac50b48f02ff3232843a9d78ebed8baaae32e22a5f9ee5a7",
+    "page-02.png": "95818c23aaa1fbe640c7bcb64bb298a0b47e39c75aa6a0c39d9135681d1774e1",
+    "page-03.png": "02d8066625d7558c2f5de8dd6348a3a356aec870aff4826c8a81cf74881fae33",
+    "page-04.png": "cab23812d793241eb6495f607f5c0040620cc48e5df4bcfe251b839e1d08c24d",
+    "page-05.png": "c2765819752a33159f6ed2d3a5b62f33b792cb3352657a1a10c2e625dc2e96f5",
+    "page-06.png": "bfdfd51ffdde7528c59b1ba1934d4e0940691a10cb50f275ddbace6e7713945b",
+    "page-07.png": "2a5f19e23554d9b48910e0f03a366dae9be9810642187a3208ab7186890a95dc",
+    "page-08.png": "eb2bc767b15302571268d2f3c44492aa8cad884e3e280fc22c327bf6e48ef9f0",
+    "page-09.png": "fac86c111ec1c8748acee41b4a57192bc476c5dcd169e000989890a8f9b46983",
+    "page-10.png": "90299dd35f618b98fc2b91e055434d004ef7f53f8258b054180350feca8c999e",
+    "page-11.png": "1355b318a189352d3f70d245ed5363980d3e222fde517907580f0f9c7a4fd506",
+    "page-12.png": "e72fab70fe77ce7744a78b35df226dd91055e37b3bf574a26238c92211864aca"
+  },
+  "bound_inputs": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v2/report2/report.json",
+      "sha256": "359ab120a32c02a95ff8c32f5d0f348f71cbe80615539e44cc63c02b17230442"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v2/report2/diagnostics.json",
+      "sha256": "75f2f73aa9ff34de44eca067ee1bed76002a1a462fc83c5e561bb3e1381edea8"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v2/main.tex",
+      "sha256": "e5b431ed25e55cf7b4882163988c243433cbdbd16458b1c60e9721a06d4c8547"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v2/numbers.tex",
+      "sha256": "488b657c4c076d6aa8a30af5c429f19743236645549e71933858eb08fe2998d9"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v2/diagnostics.tex",
+      "sha256": "b985d2274079a390066e62602ef8d26721b50918c671f9192539c1df1ceb6b6a"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/execution_evidence_fidelity_v1.json",
+      "sha256": "e82c1795f85e70e6f2e00542276012d8f17acc0ab5ccab269607639215dc4481"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v2/01_storyboard.pdf",
+      "sha256": "41fedd4963e9171552bfdc16341cdef85ffade25e42ed7076b0f4d42092438f5"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v2/02_service.pdf",
+      "sha256": "6b882b0bb76a5b4f7955f8242aa638ed7c151137f4098ac58b0e1db03489f97d"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v2/03_costs.pdf",
+      "sha256": "4a4846e78baaf291dc600005a25df6633d93603d1456f5a36a55266e110f3545"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v2/04_controls.pdf",
+      "sha256": "c69c05f41d741a5ca39c83f7bf487388ee35e6a1f77093c7d95b9bf4669fe45b"
+    }
+  ],
+  "checks": [
+    "All final page rasters visually inspected; pages 1-7 match previously inspected paper1 rasters byte for byte",
+    "Four multipanel figures, two tables and one algorithm; no clipping, overlap or unresolved references",
+    "Algorithm matches evaluated runtime; final support preservation checked separately by the offline auditor",
+    "Measured gains, practical value, failed H1, gated H2, strong CPU baseline and mobility mismatch explicit",
+    "All prescribed cases, outcomes and resource costs unchanged"
+  ],
+  "latex_issues": []
+}

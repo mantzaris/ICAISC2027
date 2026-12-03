@@ -1,3 +1,28 @@
+# Completed publication revision: method, figures and practical value aligned
+
+Current paper: `manuscript/execution_evidence_v2/paper.pdf`, 12 pages, four figures,
+two tables and one algorithm; SHA256 `9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973`.
+Delivered as `ICAISC2027-execution-aware-evidence-paper-revised.pdf` in the originating
+chat outputs. Report: `work/execution_evidence_publication_v2/report2`; reviewed
+build: `paper2`; portable rebuild: `portable1` (PDF, text and every page raster
+identical). Every final page visually reviewed; zero LaTeX issues.
+
+This is a publication revision only. It separates the two interventions in the
+algorithm, makes the actual failure-and-upload example explain the method, adds
+conventional controls to the figures, and documents each gain and its value in
+Table 2 and Section 4. The clean same-forwarder payload reduction is 20.9%; the
+43.6% mean-latency reduction and 46.7% mean paired token reduction use explicitly
+different summaries. The failed H1, gated H2 and mobility mismatch remain explicit.
+No new experiments, calls, training, runtime fixes or hypothesis changes occurred.
+All prior publications and frozen evidence remain unchanged. No active study job.
+
+Verify with the command in `manuscript/execution_evidence_v2/README.md`.
+Receipt: `data/manifests/execution_evidence_publication_v2.json`.
+Do not retune closed worlds or silently reinterpret H1 as passed. A capability-correct
+fresh-world replication remains future research, not completed work in this revision.
+
+Earlier completion records follow unchanged.
+
 # Completed: execution-aware evidence exploration; no active experiment
 
 The requested exploration is closed: 824 scored episodes, 542 actual local model calls, no training or remote inference. All runs and independent audits completed. The owned server is stopped. Do not restart the closed runner or retune its held-out worlds.

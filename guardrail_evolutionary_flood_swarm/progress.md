@@ -1,3 +1,31 @@
+## 2026-12-03: publication revision completed; benefits and method aligned
+
+User requested that the algorithm, figures and text reflect the new approach and
+document why its improvements are valuable. Completed in the separate
+`manuscript/execution_evidence_v2` and `figures/execution_evidence_v2` directories.
+The original v1 source, reporter, PDF, visual review and all frozen results retain
+their original hashes. No new training, model calls, episodes or runtime changes.
+
+The algorithm shows independent selector/encoding choices, scoped validation and
+full-record radio execution; offline projection auditing is clearly separate.
+Four revised figures include the actual preselected episode plus method pipeline,
+all-world service differences, separate encoding/payload costs, and conventional
+controls. Table 2 and Section 4 connect each measured gain to practical value,
+while Section 5 bounds the novelty and needed future validation. Primary +16.6pp,
+literal +32.5pp, output-token saving46.7%, latency3.57 to2.01s, and clean same-CPU
+payload872.41 to689.97B (20.9%). Formal H1 remains failed, H2 gated; the mobility
+mismatch, twelve stalled move plans and strong CPU baseline remain explicit.
+
+Final PDF SHA256 `9983b10e7c6bd58973b048e4957eebd24f5e5d13a8c3647bc76336c739642973`, 12 pages/4 figures/2 tables/1 algorithm,
+all pages visually reviewed, no LaTeX issues. The portable1 source rebuild matches
+PDF bytes, extracted text and all twelve page rasters. Final report2, paper2,
+portable1 and independent verification are under
+`work/execution_evidence_publication_v2`. Receipt:
+`data/manifests/execution_evidence_publication_v2.json`. Delivered one self-contained
+PDF as `ICAISC2027-execution-aware-evidence-paper-revised.pdf`. Exact verification
+command is in the new manuscript README and the latest NEXT_SESSION entry.
+No push or submission. Verified archive receipt follows in the closure entry.
+
 ## 2026-12-03 execution-aware pilot passed; held-out evaluation next
 
 The complete frozen pilot independently audited all120 episodes/78 actual model calls. Admission100%, prune exposure100%, generous compact service floor passes for both selectors. No tuning or source changes follow these outcomes. Pilot costs:361.11 GPU collector seconds,45,811.905 board joules,154,480 input and5,659 output tokens. Full results SHA256 `501c72b0622dc472e7c5dc00efb1707a75bd669df083b1678fd1310164ddb725`; compact receipt `data/manifests/execution_evidence_pilot_v1.json`. The six-world observed compact contrast is development-only, not held-out evidence. Thirty-nine runtime/network/study regressions, ten resilience tests and five new provenance/selector tests passed; seven CPU production worker cases independently audited. The extra complete-first conventional control was frozen before held-out calls and before pilot outcome inspection; it does not replace H1/H2.
