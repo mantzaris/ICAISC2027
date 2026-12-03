@@ -1,0 +1,28 @@
+{
+  "schema": "gprme.memory_recovery_freeze_reference.v1",
+  "recorded_utc": "2026-12-03T08:06:59.770390+00:00",
+  "status": "frozen_before_recovery_calls_and_any_task_score_readout",
+  "bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/recovery0/bundle.json",
+    "sha256": "1d8c22befedce80772a3a71338df6d4cd764433330373bb149afc4296c55cc2b"
+  },
+  "configuration": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/recovery0/configuration.json",
+    "sha256": "4a0963c887d05b70811f2ee8b50667a8bf0a0b76f9d49b822062bf6ce5a62d8a"
+  },
+  "matrix": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/recovery0/matrix.json",
+    "sha256": "f37be0863f6a84c7f5d82f21c1a61363af9ce58b9a7457d092d0cbef2793734c"
+  },
+  "freeze": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/recovery0/freeze.json",
+    "sha256": "b418663b9303e426c4340e7d35c11ea8b0e9845e79c28830114f827e5d460232"
+  },
+  "source_commit": "47d31d46953d1cf91082d5ce8ad4147a57dc4500",
+  "retained_primary_episodes": 64,
+  "new_primary_episodes": 8,
+  "superseded_episodes": 3,
+  "failed_partial_attempts": 1,
+  "task_outcomes_inspected": false,
+  "retained_binding_checks_passed": 64
+}
