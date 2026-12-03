@@ -1,0 +1,104 @@
+{
+  "all_entries_verified": true,
+  "backup_verification": {
+    "status": "verified",
+    "timestamp": "2026-12-02T11:43:16.877516+00:00",
+    "files": [
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-storyboard-0b6fe3779015.tar.gz",
+        "bytes": 13373408,
+        "sha256": "8d6eed09d413e5c79dcae494fa819cc7cf5b71fdb3ff14c79a076df8128147dc"
+      },
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-extension-v2-de600c784441.tar.gz",
+        "bytes": 269142122,
+        "sha256": "fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94"
+      },
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/study-complete-v1.tar.gz",
+        "bytes": 536864458,
+        "sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773"
+      },
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-anonymous-source.zip",
+        "bytes": 217260,
+        "sha256": "d57c0cb85d93b303cf9b109a20c6f5b042ec1dd96392a93f53be50f5c3106a0c"
+      },
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-anonymous.pdf",
+        "bytes": 497056,
+        "sha256": "e607ffeb6ad38050247769d5c1bbcf7f36e87ef05b9e2e1d862247513c4a43d5"
+      },
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-identified-source.zip",
+        "bytes": 217722,
+        "sha256": "2ef75855f8849db4b17fbed4875bd7b8c519e8d8b750ff3af95bfb66b2423c7e"
+      },
+      {
+        "path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-identified.pdf",
+        "bytes": 506964,
+        "sha256": "c11252cf29b8efd3f3cb1e40d46bafeabb8834ccba1009181cc86b93b9535233"
+      }
+    ]
+  },
+  "bytes": 13373408,
+  "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-storyboard-0b6fe3779015.tar.gz",
+  "entries": 82,
+  "file": "capability-storyboard-0b6fe3779015.tar.gz",
+  "packages": {
+    "capability-anonymous-source.zip": {
+      "bytes": 217260,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-anonymous-source.zip",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-anonymous-source.zip",
+      "sha256": "d57c0cb85d93b303cf9b109a20c6f5b042ec1dd96392a93f53be50f5c3106a0c"
+    },
+    "capability-anonymous.pdf": {
+      "bytes": 497056,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-anonymous.pdf",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-anonymous.pdf",
+      "sha256": "e607ffeb6ad38050247769d5c1bbcf7f36e87ef05b9e2e1d862247513c4a43d5"
+    },
+    "capability-identified-source.zip": {
+      "bytes": 217722,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-identified-source.zip",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-identified-source.zip",
+      "sha256": "2ef75855f8849db4b17fbed4875bd7b8c519e8d8b750ff3af95bfb66b2423c7e"
+    },
+    "capability-identified.pdf": {
+      "bytes": 506964,
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/presentation-0b6fe3779015/capability-identified.pdf",
+      "path": "/workspace/operator_models_evidence/extension_v2/delivery/capability-identified.pdf",
+      "sha256": "c11252cf29b8efd3f3cb1e40d46bafeabb8834ccba1009181cc86b93b9535233"
+    }
+  },
+  "protocol_hash": "74dc6eca17fe558ab97f0e25c5baf6556689c802fdc6799473fde5edadd2a3c7",
+  "required_prior_archives": [
+    {
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/capability-extension-v2-de600c784441.tar.gz",
+      "file": "capability-extension-v2-de600c784441.tar.gz",
+      "sha256": "fb6aa85f757e7ea4bb2c21905fa7bed06107c77863a937c310428c24da3def94"
+    },
+    {
+      "durable_path": "/home/resort/Documents/ICAISC2027-operator-evidence/study-complete-v1.tar.gz",
+      "file": "study-complete-v1.tar.gz",
+      "purpose": "Frozen student checkpoints, training/development records, original source dependencies and all preserved first-study evidence. Restore this before overlaying the extension archive.",
+      "sha256": "a9f2a3d2e6faf1a955e2bdeabff062427b5eb901d1296a79e5a3eb0cba8e6773"
+    }
+  ],
+  "scope": "Title/application-figure presentation supplement; original scientific records and decisions are unchanged.",
+  "sha256": "8d6eed09d413e5c79dcae494fa819cc7cf5b71fdb3ff14c79a076df8128147dc",
+  "source_commit": "0b6fe3779015c9bb6dd0fa970b6d2571bc5df6be",
+  "timestamp": "2026-12-02T11:42:19.850423+00:00",
+  "working_path": "/workspace/operator_models_archives/capability-storyboard-0b6fe3779015.tar.gz",
+  "storage_cleanup": {
+    "timestamp": "2026-12-02T11:43:49.159388+00:00",
+    "removed_cache": "/workspace/operator_models_cache",
+    "cache_bytes": 23952611740,
+    "free_bytes_before": 15983517696,
+    "free_bytes_immediately_after": 39936192512,
+    "no_active_gpu_processes": true,
+    "no_inference_listener": true,
+    "pod_left_running": true,
+    "scope": "Only public redownloadable model cache removed after durable verification; all scientific evidence, fitted checkpoints and runtimes retained."
+  }
+}

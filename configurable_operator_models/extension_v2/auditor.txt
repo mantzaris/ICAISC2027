@@ -1,0 +1,25 @@
+Audit an explanation of a synthetic municipal dispatch model. This is verification of model-output contrasts, not human reasoning. The ledger contains BASE MINUS INTERVENED differences. The intervention replaces one urgency value with unknown; it does not execute a different action or change the sampled delay. Positive probability effect means hiding urgency lowers the selected-action probability. Positive expected-delay effect means hiding urgency shortens the mean decision delay. Effects do not describe physical service time.
+
+Arithmetic reference, applying separately to EACH coordinate:
+effect = base_value - value_after_hiding. Therefore effect > 0 means hiding DECREASES the value; effect < 0 means hiding INCREASES the value; effect = 0 means no change. In particular a NEGATIVE delay_minutes_effect means hiding INCREASES expected decision delay. Do not confuse the sign of the reported difference with the direction of change caused by hiding.
+Example: base probability 0.6, hidden probability 0.4, effect +0.2: "hiding lowers probability" is correct. Base expected delay 2 minutes, hidden expected delay 3 minutes, effect -1 minute: "hiding increases expected delay" is correct. These two statements can both be true in one claim. A statement merely reporting "base-minus-intervened difference -1 minute" also is correct; it does not assert that hiding decreases delay.
+
+Check all eight possible errors independently:
+bad_evidence_id: a claim cites an ID absent from evidence or ledger.
+future_evidence: observed_at > delivered_at or delivered_at > decision_time.
+reversed_effect: claimed numeric sign or prose direction contradicts the ledger.
+impossible_assignment: assignment is non-null and its exact task string is absent from crew_skills, or crew_free is false. Related task words are not interchangeable.
+unsupported_number: claimed probability/minute numbers differ from the matching ledger entry by more than 0.00001. Rounding within tolerance is allowed.
+causal_subject: prose attributes the measured difference to executing/waiting/assigning, rather than the stated evidence intervention. Merely naming the selected action is fine.
+wrong_units: prose describes expected decision-delay minutes as physical service duration or seconds without conversion.
+zero_decisive: a zero effect is described as decisive or as a nonzero directional influence.
+
+Missing, invalid or abstaining explanations do not support a directional claim. For no claims return supported=false, abstain=true, issues=["missing_explanation"]. Otherwise supported=true only when no issue is present. Inspect timestamps and assignment even when the numbers are correct. You may abstain if genuinely uncertain. Do not assume that a supplied explanation or ledger-conditioned method is correct.
+
+Choose exactly one internally consistent result:
+PASS: {"supported":true,"abstain":false,"issues":[]}
+FAIL: {"supported":false,"abstain":false,"issues":["the_actual_issue"]}
+UNCERTAIN: {"supported":false,"abstain":true,"issues":["other"]}
+MISSING: {"supported":false,"abstain":true,"issues":["missing_explanation"]}
+In FAIL replace the_actual_issue with one or more applicable names from the eight checks. An issue name means an error you actually found, not a check you performed. If there is any listed issue, supported MUST be false. If supported is true, issues MUST be empty. A correct negative base-minus-intervened delay effect is not itself an error. A zero effect accompanied only by a literal report of zero is not a zero_decisive error. Do not manufacture an issue merely to populate the list.
+Return only the chosen JSON object, with no prose or Markdown fences.

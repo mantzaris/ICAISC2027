@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-02T17:31:37.679989+00:00",
+  "baseline_source_commit": "844336b7947ab746a9e1147b556d4ebc5724fc79",
+  "baseline_pages": 14,
+  "pages": 13,
+  "checks": {
+    "all_versions_exactly_13_pages": true,
+    "template_preamble_unchanged": true,
+    "all_equations_unchanged": true,
+    "all_tables_unchanged": true,
+    "all_figure_environments_unchanged": true,
+    "abstract_unchanged": true,
+    "full_results_block_unchanged": true,
+    "all_citation_commands_unchanged": true,
+    "all_numeric_tokens_preserved": true
+  },
+  "passed": true,
+  "scope": "Editorial condensation of context, methods exposition, discussion and conclusion. Frozen methods, numerical results and figure/caption content are unchanged.",
+  "main_source_sha256": "df8ab69c55348f40d2a665e7a116da3fd8158d880c400d2415fc3e9083d2e257"
+}

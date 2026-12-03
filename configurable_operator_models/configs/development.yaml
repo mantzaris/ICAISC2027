@@ -1,0 +1,42 @@
+schema_version: 1
+stage: development
+seed: 20261201
+resources:
+  pilot_calls_max: 600
+  pilot_gpu_seconds_max: 7200
+  total_calls_max: 55000
+  total_gpu_hours_max: 48
+  simulation_cpu_core_hours_max: 12
+  cpu_workers: 4
+simulation:
+  horizon: 128
+  decision_interval: 4
+  delays: [1, 2, 4, 8]
+  max_requests: 64
+  max_candidates: 8
+  crews: 3
+  history_length: 4
+  service_minutes: [6, 24]
+  travel_minutes: [1, 8]
+  report_delay: 4
+  numeric_tolerance: 0.00001
+data:
+  dataset: erm2-nwe9
+  fields: [unique_key, created_date, complaint_type, descriptor, borough]
+  train: ['2026-04-01', '2026-07-01']
+  development: ['2026-07-01', '2026-08-01']
+  test: ['2026-08-01', '2026-10-01']
+  row_cap: 50000
+  days: {train: 50, development: 25, test: 20}
+models:
+  teacher: Qwen/Qwen3.5-9B
+  auditor_1: google/gemma-4-12B-it
+  auditor_2: mistralai/Ministral-3-8B-Instruct-2512
+decoding:
+  input_tokens_max: 2048
+  teacher_output_tokens_max: 192
+  audit_output_tokens_max: 256
+  temperature: 0.8
+  top_p: 0.95
+  schema_retries: 1
+  enable_thinking: false

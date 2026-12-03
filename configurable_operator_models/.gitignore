@@ -1,0 +1,28 @@
+# Bulk research evidence is retained on RunPod storage, outside Git.
+/data/raw/
+/data/processed/
+/data/teacher/
+/checkpoints/
+/outputs/
+/evidence/
+/downloads/
+/paper/build/
+/paper/submission/
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.out
+/paper/*.synctex.gz
+/paper/DescriptionTexts.txt
+.env
+.env.*
+*.jsonl
+*.parquet
+*.arrow
+*.npz
+*.npy
+*.egg-info/
+
+# Keep source, compact CSV/JSON summaries, and publication figure assets trackable.

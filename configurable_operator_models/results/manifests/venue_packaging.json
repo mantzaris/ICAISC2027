@@ -1,0 +1,13 @@
+{
+  "verified_date_utc": "2026-12-02",
+  "source": "https://icaisc.eu/",
+  "snapshot": "/workspace/operator_models_evidence/venue-packaging.html",
+  "snapshot_sha256": "02533262480246827a26e0c91004f46888bfb939852360597e81842261527468",
+  "submission_deadline": "2026-12-22",
+  "conference_dates": "2027-06-20/2027-06-24",
+  "review": "double blind",
+  "initial_files": ["anonymized PDF", "nonanonymized source files"],
+  "length": "full paper, preferably around 12 pages; no hard maximum stated on the checked page",
+  "format": "Springer LNCS/LNAI",
+  "submission_performed": false
+}
