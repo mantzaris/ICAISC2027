@@ -1,0 +1,113 @@
+{
+  "schema": "gprme.memory_protocol.v1",
+  "status": "prospectively_declared_before_new_outcomes",
+  "created_utc": "2026-12-03T08:02:44.653675+00:00",
+  "authorization": "User: do that study. Local RTX only; no training; preserve original evidence.",
+  "confirmatory": false,
+  "primary_question": "Does joint structural evidence-set selection improve weighted task completion over a strong greedy source-coverage selector under common runtime budgets?",
+  "development_evidence": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_study_v1/lead_audit.json",
+    "sha256": "658db8b5fc39e6e56e67ec46f2c020f3a5b2902a0c47af53d96b7c4fa93c231f"
+  },
+  "development_findings": {
+    "base_requests": 348,
+    "base_observation_record_occurrences": 231,
+    "structurally_eligible_occurrences": 22,
+    "token_trimming_events": 0,
+    "complete_two_source_contexts": 0,
+    "interpretation": "The previous traces motivate relevance filtering, not a demonstrated token-overflow or evidence-bundle mechanism. Old outcomes are development evidence for this new extension."
+  },
+  "policy": "Unchanged first registered GPR-ME cohort FULL:3100; not chosen by test score.",
+  "arms": [
+    "current",
+    "no_retrieval",
+    "greedy_coverage",
+    "evidence_sets"
+  ],
+  "world_seeds": [
+    9120200,
+    9120201,
+    9120202,
+    9120203,
+    9120204,
+    9120205
+  ],
+  "regimes": [
+    "healthy",
+    "partition",
+    "host",
+    "healthy",
+    "partition",
+    "host"
+  ],
+  "bodies": 8,
+  "horizon_seconds": 180,
+  "generation_repeats": 3,
+  "total_episodes": 72,
+  "world_generation": "Unchanged development_world constructor; new seeds; no outcome-driven rejection or replacement.",
+  "execution_order_seed": 2026120201,
+  "order": "Shuffle the 18 world/repeat blocks prospectively; cyclic four-arm order balances each arm over positions to within one occurrence. Sequential episodes; same shared local server.",
+  "generation_seeds": "1800000000 + world_index*20000 + repeat*2048, common across four arms within a block; max96 fresh calls per episode.",
+  "memory": {
+    "record_cap": 8,
+    "candidate_cap": 12,
+    "tasks": "Same existing eight-task deadline selection for all arms.",
+    "current": "Existing recent observation retrieval, assertions and sent history.",
+    "no_retrieval": "Empty observation/assertion/sent view; authentic raw store, task queue, triggers and execution guards retained.",
+    "greedy_coverage": "Same structurally eligible candidate pool as proposed; greedily maximize weighted fractional distinct-source coverage; ties favor completed weight, freshness, stable ID.",
+    "evidence_sets": "Enumerate candidate subsets within eight records; maximize completed task weight, then fractional source coverage, then fewer records, then stable IDs.",
+    "candidate_pool": "Group records by physical sensor and current eligible-task signature, retaining newest; sort by earliest eligible deadline, summed task weight, acquisition time, sensor and ID; keep twelve. Report truncation.",
+    "eligibility": "Local task release/deadline, observation acquisition/freshness, modality, location and immutable physical sensor; no hidden truth or future network information.",
+    "token_projection": "All arms use unchanged exact 3904-token prompt cap and shared final projection. Report lost structural support; pre-projection optimality is not claimed after token trimming.",
+    "assertions_and_sent": "Unchanged in greedy/set arms; thus their primary contrast isolates observation selection logic."
+  },
+  "diagnostic_seed": 2026120202,
+  "synthetic_diagnostic_cases": 128,
+  "diagnostic_scope": "Frozen static private-memory views with 2/4/8-record budgets; all four arms and independent exhaustive oracle. Explicit synthetic selection evidence, not physical or generative swarm success.",
+  "analysis": {
+    "primary": "Equal-weight mean of six world scores, averaging three generation realizations per world; evidence_sets minus greedy_coverage.",
+    "secondary": [
+      "evidence_sets minus current",
+      "evidence_sets minus no_retrieval",
+      "all 18 paired world/repeat differences",
+      "one-source/two-source completed tasks",
+      "eligible and complete-support memory views",
+      "joint-objective advantage opportunities",
+      "prompt tokens, latency, selector CPU wall time, request count, GPU allocation/board energy",
+      "projection losses, candidate truncation, policy errors, execution invariants"
+    ],
+    "uncertainty": "Descriptive fixed-policy finite-world comparison; show all world and repeat outcomes. No p-values, power claims or bootstrap population intervals.",
+    "exercise_gate": "Do not claim a demonstrated live set-selection mechanism if no differing complete-support opportunities occur. Do not relabel filtering benefits as evidence-set benefits.",
+    "failure_policy": "Policy failures stay in denominator; infrastructure or unresolved usage stops the queue for inspection. No automatic retry or extra trials to obtain positive results.",
+    "readout_gate": "No task-score analysis until the amended72-row matrix closes; retained/superseded decisions use only block index and interruption status."
+  },
+  "resources": {
+    "gpu_uuid": "GPU-10d1f16f-9e79-08bb-b2ba-3353c04422cf",
+    "model": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "training_transitions": 0,
+    "model_request_ceiling": 7296,
+    "gpu_allocation_ceiling_seconds": 21600,
+    "minimum_free_bytes": 21474836480,
+    "primary_allowance_bytes": 2147483648,
+    "backup_allowance_bytes": 2147483648,
+    "storage_note": "Admission allowances, not measured totals; stream compressed records and retain all evidence.",
+    "remote_inference": false,
+    "ceiling_amendment_note": "76 physical attempts at max96 calls; all failed and superseded work charged. Original6912 ceiling preserved in v1; allocation and disk limits unchanged."
+  },
+  "reporting": "Update the existing study with a separately labeled memory extension, actual outcome figures and a reviewed single self-contained PDF. Preserve original results/PDFs and report negative outcomes. No push or submission.",
+  "amendment": {
+    "reason": "Execution stopped at row68 after a journal guard caught a completion-poll race, before any task-score readout. The guard rejected collection before plan admission.",
+    "interruption_audit": "data/manifests/memory_interruption_audit_v1.json",
+    "score_readout_before_amendment": false,
+    "runtime_change": "One completion poll precedes availability-clock setup and consumption; no bypass through a later done() transition.",
+    "recovery_rule": "Retain complete first16 four-arm blocks (64 episodes); repeat all four arms of interrupted block16, then execute the originally unstarted block17. Preserve and charge all three superseded sealed episodes and the one failed partial episode. No seed, world, policy, selector, order or scientific estimand changes.",
+    "execution_versions": "64 primary episodes use original captured source; last8 use corrected source. Each four-arm block uses one source version. This is disclosed, not labeled an uninterrupted single-version run.",
+    "primary_episodes": 72,
+    "physical_attempts_expected": 76,
+    "fully_executed_expected": 75,
+    "failed_partial_attempts_expected": 1,
+    "automatic_retry": false,
+    "further_failure": "Stop and inspect; no automatic recovery loop."
+  }
+}

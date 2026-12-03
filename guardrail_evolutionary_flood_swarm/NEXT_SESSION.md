@@ -1,3 +1,11 @@
+## Inspected memory timing failure; whole-block recovery declared — 2026-12-03T08:06:14.482673+00:00
+
+Original runner581443/session30505 exited after67 sealed episodes and one partial execution failure. All failed usage is settled (91 calls); a strict journal guard prevented a response collected54.410ms before availability from being admitted. A single-poll runtime fix passes the deterministic race reproduction and the full574-test CPU regression. No task-score readout has occurred. Timing-only audit: `data/manifests/memory_interruption_audit_v1.json`; all67 completed journals are causal. The original failure is explicitly classified in its job journal and remains preserved.
+
+The outcome-blind amendment in `configs/memory_study_recovery_v1.json` retains the first64 primary episodes, repeats the whole interrupted four-arm block, and runs the last four original rows. All76 physical attempts will be charged, including3 superseded completions and1 failed partial attempt. Scope, worlds, seeds, arms, estimand and model remain fixed; every comparison block uses one runtime version. Request ceiling7296; GPU/disk limits unchanged. See `docs/memory_recovery_v1.md`.
+
+Next: commit the verified fix/recovery code, capture and commit the amended bundle, execute its8 new rows, then perform the complete-only audit and final single-PDF reporting. Owned server570436 remains ready; no second client is running. Original queue must not be resumed.
+
 ## Memory extension running; reporting prepared without outcome readout — 2026-12-03T04:40:29.900887+00:00
 
 The captured runner is live: PID 581443, start_ticks 18763884, tool session 30505, owned server API PID 570436. Launch receipt: `work/memory_evaluation_v1/run0/launch_receipt.json`; operational log: `work/memory_evaluation_v1/run0/runner.log`. At this update 4/72 rows are sealed, no inspection marker exists, and held-out outcomes remain unread. Do not start another client or alter the frozen run. Resume monitoring the existing process; an explicit sealed resume is only for inspected interruption.

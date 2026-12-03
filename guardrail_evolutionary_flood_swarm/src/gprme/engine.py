@@ -550,13 +550,16 @@ class Engine:
             raise
 
     def _collect_pending(self,a):
-        if (a.pending is not None and a.pending.done() and
-                hasattr(a.pending,'available_sim_time') and not a.completion_clock_set):
+        # Poll completion once. A False -> True transition between repeated
+        # polls must not skip the availability-clock setup and enter collection.
+        if a.pending is None or not a.pending.done():
+            return
+        if hasattr(a.pending,'available_sim_time') and not a.completion_clock_set:
             # Immutable journal/replay availability uses simulation time,
             # independent of physical execution speed or new branch origin.
             a.ready=max(a.ready,a.pending.available_sim_time)
             a.completion_clock_set=True
-        if a.pending is not None and a.pending.done() and self.wall_clock and not a.completion_clock_set:
+        if self.wall_clock and not a.completion_clock_set:
             # After a CPU/host stall, done() alone must not inject a response
             # into simulation time before its measured wall-clock completion.
             try:
@@ -567,7 +570,7 @@ class Engine:
             if self.wall_start is not None and not hasattr(a.pending,"available_sim_time"):
                 a.ready=max(a.ready,completed-self.wall_start)
             a.completion_clock_set=True
-        if a.pending is not None and a.pending.done() and self.now>=a.ready:
+        if self.now>=a.ready:
             try:
                 response=self._pending_result(a,'ordinary_controller_collection')
                 self._meter_response(a,response)

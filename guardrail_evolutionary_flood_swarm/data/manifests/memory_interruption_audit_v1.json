@@ -1,0 +1,1587 @@
+{
+  "schema": "gprme.memory_interruption_audit.v1",
+  "created_utc": "2026-12-03T08:00:42.513663+00:00",
+  "status": "timing_race_identified_usage_settled_scores_unread",
+  "source_sha256": "f2ec0e4a7485d7b8faf16aa5ecc9265ec9c94636d4cbc0ed8d9a8ee572a0b318",
+  "original_bundle": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/bundle.json",
+    "sha256": "9d857f10db3d3929b2e77052d791b7036280e94ffb152cc4cc8adb6d7555e8bb"
+  },
+  "closed_episodes": 67,
+  "completed_journal_causality_failures": 0,
+  "completed": [
+    {
+      "block_index": 0,
+      "position_in_block": 0,
+      "job_key": "716eccaeecf69a4890395aa19ad87b5d1a965a45cfe6ec7c43421e884beafca7",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/716eccaeecf69a4890395aa19ad87b5d1a965a45cfe6ec7c43421e884beafca7/4ef3797eb8ee4bbc8cbab20cd91e6d25/inference_journal.jsonl",
+        "sha256": "6a18e9b151be5d9c354457f5dfa1690f41409c3076f5680cbfae36100fbe53d8"
+      },
+      "ordinary_collections": 93,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/716eccaeecf69a4890395aa19ad87b5d1a965a45cfe6ec7c43421e884beafca7/4ef3797eb8ee4bbc8cbab20cd91e6d25/settlement.json",
+        "sha256": "8e4262af10c5aa2496a883575ea611e8da7e15bfe0bf1d748e514211bf309b01"
+      },
+      "costs": {
+        "cpu_seconds": 18.706129161,
+        "gpu_energy_joules": 29189.912,
+        "gpu_seconds": 180.02432538801804,
+        "input_tokens": 124999,
+        "output_tokens": 7760,
+        "requests": 93,
+        "wall_seconds": 184.33667448698543
+      }
+    },
+    {
+      "block_index": 0,
+      "position_in_block": 1,
+      "job_key": "fe7eacff6419fe105423ffeaf3e7976f92043cb4540309feaa46fccbf2dca6c6",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/fe7eacff6419fe105423ffeaf3e7976f92043cb4540309feaa46fccbf2dca6c6/a9bfa0cd2d53431d84440181f202b6a8/inference_journal.jsonl",
+        "sha256": "56c6b56a49cadc52de1f60ae0b9187fc983bd6aa37e6cc14de0ab4266f6823b7"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/fe7eacff6419fe105423ffeaf3e7976f92043cb4540309feaa46fccbf2dca6c6/a9bfa0cd2d53431d84440181f202b6a8/settlement.json",
+        "sha256": "bbdcebd9e3698e5a53583194a49eaef767e8d65c198b611f63fff566e734daa0"
+      },
+      "costs": {
+        "cpu_seconds": 13.443587275000002,
+        "gpu_energy_joules": 31959.445,
+        "gpu_seconds": 180.08403425998404,
+        "input_tokens": 127074,
+        "output_tokens": 8644,
+        "requests": 91,
+        "wall_seconds": 180.68835292902077
+      }
+    },
+    {
+      "block_index": 0,
+      "position_in_block": 2,
+      "job_key": "423c2510fb490e0d60aad301b47db5b91faf38d92e8c0f88c15af0f5a4a86c0f",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/423c2510fb490e0d60aad301b47db5b91faf38d92e8c0f88c15af0f5a4a86c0f/8287f969d14d49dfa4322476fa45da85/inference_journal.jsonl",
+        "sha256": "91692084ed2c10c2da2dd5f369031884b416d2f58d3c812740358dcca0865b0b"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/423c2510fb490e0d60aad301b47db5b91faf38d92e8c0f88c15af0f5a4a86c0f/8287f969d14d49dfa4322476fa45da85/settlement.json",
+        "sha256": "0ce246f5be6e919115feb04130d7c47a5f34ca6ba72f4f381156ab55d2ad718f"
+      },
+      "costs": {
+        "cpu_seconds": 15.995432338999997,
+        "gpu_energy_joules": 28481.585,
+        "gpu_seconds": 180.03001894499175,
+        "input_tokens": 117799,
+        "output_tokens": 6739,
+        "requests": 90,
+        "wall_seconds": 180.64037609900697
+      }
+    },
+    {
+      "block_index": 0,
+      "position_in_block": 3,
+      "job_key": "4ae233e1cf37d648bc2d462e9b66cc06d0dbfafba316b29b57a3abfacb3c59a6",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/4ae233e1cf37d648bc2d462e9b66cc06d0dbfafba316b29b57a3abfacb3c59a6/f763e740d82d431d8a08ede0a303ab1f/inference_journal.jsonl",
+        "sha256": "61546d83249e0b55d4ae309b628ba0b7d30bafcd4934a3b698a14246db14b6af"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/4ae233e1cf37d648bc2d462e9b66cc06d0dbfafba316b29b57a3abfacb3c59a6/f763e740d82d431d8a08ede0a303ab1f/settlement.json",
+        "sha256": "051cef95bc19e01fe438c7f6c16a5a70f1ecaa6512a5b1ab6208c8dd51942e26"
+      },
+      "costs": {
+        "cpu_seconds": 15.372247754,
+        "gpu_energy_joules": 30171.642,
+        "gpu_seconds": 180.02573023701552,
+        "input_tokens": 122197,
+        "output_tokens": 7496,
+        "requests": 92,
+        "wall_seconds": 180.69165754300775
+      }
+    },
+    {
+      "block_index": 1,
+      "position_in_block": 0,
+      "job_key": "e5555d44839a0c6471a0d9767caf7ef468717f0e28389c714c10ef2054105e0d",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/e5555d44839a0c6471a0d9767caf7ef468717f0e28389c714c10ef2054105e0d/5fd535d7cbe5483caf4d84960dfca2f5/inference_journal.jsonl",
+        "sha256": "a956bdd01e7a22df19cb19797802fa66c55ad735da5ae615b8bdaa4a2e017930"
+      },
+      "ordinary_collections": 89,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/e5555d44839a0c6471a0d9767caf7ef468717f0e28389c714c10ef2054105e0d/5fd535d7cbe5483caf4d84960dfca2f5/settlement.json",
+        "sha256": "442ba8a5b0a1fea037654d56779449fe0f6e0d90e2d436c53633c5071263398f"
+      },
+      "costs": {
+        "cpu_seconds": 13.464849434000008,
+        "gpu_energy_joules": 31308.868,
+        "gpu_seconds": 180.03436584598967,
+        "input_tokens": 127563,
+        "output_tokens": 8295,
+        "requests": 90,
+        "wall_seconds": 180.6626598800067
+      }
+    },
+    {
+      "block_index": 1,
+      "position_in_block": 1,
+      "job_key": "92e3a91a7d17f80dac3912f79b70a0479baac7f4e7b42d91a339efa0d1085a14",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/92e3a91a7d17f80dac3912f79b70a0479baac7f4e7b42d91a339efa0d1085a14/8826357df00d4063b0d6fdc5562a13ed/inference_journal.jsonl",
+        "sha256": "fb0d16d01a918a099a94d23bc4aa86c78405a25cfa689151bd0aa59db2962a12"
+      },
+      "ordinary_collections": 85,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/92e3a91a7d17f80dac3912f79b70a0479baac7f4e7b42d91a339efa0d1085a14/8826357df00d4063b0d6fdc5562a13ed/settlement.json",
+        "sha256": "6c24891310ece1cb85455ad75170dc8f3bf43cbc4cf1be0bfd2fd38f916c2087"
+      },
+      "costs": {
+        "cpu_seconds": 15.545846378999997,
+        "gpu_energy_joules": 26587.139,
+        "gpu_seconds": 180.07600854497286,
+        "input_tokens": 114087,
+        "output_tokens": 6594,
+        "requests": 86,
+        "wall_seconds": 180.72512773101334
+      }
+    },
+    {
+      "block_index": 1,
+      "position_in_block": 2,
+      "job_key": "6d2165bfcec72ddb984a16b1d6214a22c98d7abb0925c26d0a15e7d3825a4de7",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6d2165bfcec72ddb984a16b1d6214a22c98d7abb0925c26d0a15e7d3825a4de7/698001b1fd8b4bef9edd7f3a104f02f2/inference_journal.jsonl",
+        "sha256": "62c54aa88940984e2186a664fa4b261e6f998ba15df2bbfd35f809f27704f6a4"
+      },
+      "ordinary_collections": 84,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6d2165bfcec72ddb984a16b1d6214a22c98d7abb0925c26d0a15e7d3825a4de7/698001b1fd8b4bef9edd7f3a104f02f2/settlement.json",
+        "sha256": "bca7fae902de73b2e1e730a7e51034d21d30944ae0af4a2cd879682f58a23633"
+      },
+      "costs": {
+        "cpu_seconds": 14.821086990999987,
+        "gpu_energy_joules": 29036.263,
+        "gpu_seconds": 180.60517869098112,
+        "input_tokens": 115608,
+        "output_tokens": 7145,
+        "requests": 86,
+        "wall_seconds": 181.19710154700442
+      }
+    },
+    {
+      "block_index": 1,
+      "position_in_block": 3,
+      "job_key": "ce7b6c54c4c1d11213968bb2b825aa479fcd4f6dbd7fe4ed09ffd90caa87f72c",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/ce7b6c54c4c1d11213968bb2b825aa479fcd4f6dbd7fe4ed09ffd90caa87f72c/b439d423f91d428489db75b88ac44c64/inference_journal.jsonl",
+        "sha256": "106986f8ed3c6119d36e8a5531d9cd482a459c47d3e2b5839222b6d1e47cb18e"
+      },
+      "ordinary_collections": 88,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/ce7b6c54c4c1d11213968bb2b825aa479fcd4f6dbd7fe4ed09ffd90caa87f72c/b439d423f91d428489db75b88ac44c64/settlement.json",
+        "sha256": "35a04e6c4af137df15b633e257b507b17b64283489679234a9b4a9a393e6e10d"
+      },
+      "costs": {
+        "cpu_seconds": 14.744502228000002,
+        "gpu_energy_joules": 29265.705,
+        "gpu_seconds": 182.22683857599623,
+        "input_tokens": 119152,
+        "output_tokens": 7353,
+        "requests": 90,
+        "wall_seconds": 182.81504547200166
+      }
+    },
+    {
+      "block_index": 2,
+      "position_in_block": 0,
+      "job_key": "f651d2874a249eb104faa98a665f480563eaad3fe532506f4697a5ae512a29cf",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f651d2874a249eb104faa98a665f480563eaad3fe532506f4697a5ae512a29cf/9b19c65cb7af4272967dcc4ba31aab93/inference_journal.jsonl",
+        "sha256": "ef4ed4be0c3a8060c5ac72cd5c4c04946ac3b864fb688c3ba77ff4a7b558a516"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f651d2874a249eb104faa98a665f480563eaad3fe532506f4697a5ae512a29cf/9b19c65cb7af4272967dcc4ba31aab93/settlement.json",
+        "sha256": "85277a23b0d9d525282208fef8eb3e7135ce3dbf22d286eb980cdcd720749878"
+      },
+      "costs": {
+        "cpu_seconds": 15.493554241999988,
+        "gpu_energy_joules": 28116.447,
+        "gpu_seconds": 180.02787791698938,
+        "input_tokens": 117830,
+        "output_tokens": 6834,
+        "requests": 92,
+        "wall_seconds": 180.6465648500016
+      }
+    },
+    {
+      "block_index": 2,
+      "position_in_block": 1,
+      "job_key": "d20e322e1ee6208c86ee628a4de67210203ece796443d21d59b9816bee9028ac",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d20e322e1ee6208c86ee628a4de67210203ece796443d21d59b9816bee9028ac/2537f17f6a874959af02d3a2f7458848/inference_journal.jsonl",
+        "sha256": "84e12dc74c6f0701f062db6dcfdde608120961e6de6938fe39475ae84f05cbb3"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d20e322e1ee6208c86ee628a4de67210203ece796443d21d59b9816bee9028ac/2537f17f6a874959af02d3a2f7458848/settlement.json",
+        "sha256": "8ac7688f845d1ce3777f5f2dc243ccafb75454402714b03852f1027e2fb0f51a"
+      },
+      "costs": {
+        "cpu_seconds": 14.097263150999993,
+        "gpu_energy_joules": 30671.943,
+        "gpu_seconds": 180.02158609600156,
+        "input_tokens": 119117,
+        "output_tokens": 7525,
+        "requests": 92,
+        "wall_seconds": 180.57474758301396
+      }
+    },
+    {
+      "block_index": 2,
+      "position_in_block": 2,
+      "job_key": "d358daf7951edca407a413ddfad31906ad51cfd28bffa6f9c7fbfae38970b6bb",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d358daf7951edca407a413ddfad31906ad51cfd28bffa6f9c7fbfae38970b6bb/481e6790aef64270b08a2099b2ba4bdb/inference_journal.jsonl",
+        "sha256": "99f0b19abd03bc681ff80f297849026e383a3e62b57f375d84c11d2cd8b197f1"
+      },
+      "ordinary_collections": 86,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d358daf7951edca407a413ddfad31906ad51cfd28bffa6f9c7fbfae38970b6bb/481e6790aef64270b08a2099b2ba4bdb/settlement.json",
+        "sha256": "7122e3f88023a0ae0d03735a3666008eee9e4771281288c812c062673917745f"
+      },
+      "costs": {
+        "cpu_seconds": 14.320725162999992,
+        "gpu_energy_joules": 29370.965,
+        "gpu_seconds": 180.99425319797592,
+        "input_tokens": 115316,
+        "output_tokens": 7448,
+        "requests": 88,
+        "wall_seconds": 181.57784130598884
+      }
+    },
+    {
+      "block_index": 2,
+      "position_in_block": 3,
+      "job_key": "140667e2baa8ed2acf80dbf1dd6230aea6eb712e7bc1f14624dcd378462e0d60",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/140667e2baa8ed2acf80dbf1dd6230aea6eb712e7bc1f14624dcd378462e0d60/b4ff237f6ab540afba62edd1cead0467/inference_journal.jsonl",
+        "sha256": "03e33f26b94567398048957d9774352cf4d2af83061d20a089e5d004ede86183"
+      },
+      "ordinary_collections": 89,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/140667e2baa8ed2acf80dbf1dd6230aea6eb712e7bc1f14624dcd378462e0d60/b4ff237f6ab540afba62edd1cead0467/settlement.json",
+        "sha256": "ed3fe3082f629bc3c57d4f1b78cd56b7368d975bb957b6cf8be15f3801670eb3"
+      },
+      "costs": {
+        "cpu_seconds": 12.091241515999997,
+        "gpu_energy_joules": 33127.821,
+        "gpu_seconds": 180.07269500399707,
+        "input_tokens": 118207,
+        "output_tokens": 9005,
+        "requests": 90,
+        "wall_seconds": 180.70602014800534
+      }
+    },
+    {
+      "block_index": 3,
+      "position_in_block": 0,
+      "job_key": "aad21bd5afccc6a8c88206177fe627fd43eb9f0e59f6fed637b9a10ec1bc2088",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aad21bd5afccc6a8c88206177fe627fd43eb9f0e59f6fed637b9a10ec1bc2088/ca3f16808e96414693f704d408d660d6/inference_journal.jsonl",
+        "sha256": "f40c2ed51c30cbfd2829243881f2395d2bca9a2eb77dcbf0d05a64fb5dfba6c8"
+      },
+      "ordinary_collections": 89,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aad21bd5afccc6a8c88206177fe627fd43eb9f0e59f6fed637b9a10ec1bc2088/ca3f16808e96414693f704d408d660d6/settlement.json",
+        "sha256": "4f6eb1dc5ef7839240a2ddef0a41822da5b4725b99f33b14694f4060886eaca9"
+      },
+      "costs": {
+        "cpu_seconds": 14.381013588000002,
+        "gpu_energy_joules": 29689.847,
+        "gpu_seconds": 181.8908901240211,
+        "input_tokens": 118826,
+        "output_tokens": 7514,
+        "requests": 91,
+        "wall_seconds": 182.48680287701427
+      }
+    },
+    {
+      "block_index": 3,
+      "position_in_block": 1,
+      "job_key": "3eae9eee1eb7e7efc643f8d248e41888435c43c8375a972d458973b58235405b",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/3eae9eee1eb7e7efc643f8d248e41888435c43c8375a972d458973b58235405b/6dd499035e1142f2937060f460e612b4/inference_journal.jsonl",
+        "sha256": "336ad939092e7ccb0c4b773b585ea08de634bc5c6803121dbd3a67f4eb39c5de"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/3eae9eee1eb7e7efc643f8d248e41888435c43c8375a972d458973b58235405b/6dd499035e1142f2937060f460e612b4/settlement.json",
+        "sha256": "8a6079f9bd9e035835f6c12b7688ada27d5dc77aed240e568093513863cb6f5a"
+      },
+      "costs": {
+        "cpu_seconds": 14.080920592999973,
+        "gpu_energy_joules": 30202.347,
+        "gpu_seconds": 180.02490908498294,
+        "input_tokens": 114682,
+        "output_tokens": 7517,
+        "requests": 91,
+        "wall_seconds": 180.6315237530216
+      }
+    },
+    {
+      "block_index": 3,
+      "position_in_block": 2,
+      "job_key": "7d2cba4ec1989d2756368a80a034cbfe0325145a11cebc3d94e80e6a3ed89adf",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7d2cba4ec1989d2756368a80a034cbfe0325145a11cebc3d94e80e6a3ed89adf/25e8e6f9751f4c2e85de9a1823a7e42c/inference_journal.jsonl",
+        "sha256": "bb3c8bae2b72978d585ecaaaffc011aabcc94aab0a8f370506dfd2cd24a2e3a1"
+      },
+      "ordinary_collections": 87,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7d2cba4ec1989d2756368a80a034cbfe0325145a11cebc3d94e80e6a3ed89adf/25e8e6f9751f4c2e85de9a1823a7e42c/settlement.json",
+        "sha256": "a7bfda0b7a59e880c1a845934b56c7edf601cc922ad15af826be30c8eab35d4b"
+      },
+      "costs": {
+        "cpu_seconds": 13.80668901300001,
+        "gpu_energy_joules": 29122.296,
+        "gpu_seconds": 181.7885645159986,
+        "input_tokens": 118112,
+        "output_tokens": 7433,
+        "requests": 88,
+        "wall_seconds": 182.340910703002
+      }
+    },
+    {
+      "block_index": 3,
+      "position_in_block": 3,
+      "job_key": "aebf67e6bda225f6be4a47b589b0e5da02b7523849f473ab56daef108bc9ccc4",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aebf67e6bda225f6be4a47b589b0e5da02b7523849f473ab56daef108bc9ccc4/baeda80a442841d496ea53c0a2ff88f9/inference_journal.jsonl",
+        "sha256": "a89df7ce25c76e812ac97c2270d4200ccb21ddbfe848582efa614cf2771ee3d8"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aebf67e6bda225f6be4a47b589b0e5da02b7523849f473ab56daef108bc9ccc4/baeda80a442841d496ea53c0a2ff88f9/settlement.json",
+        "sha256": "434a15772b98f3f4bee375a48bde992ac349019d274f033b5d32966ad877ad04"
+      },
+      "costs": {
+        "cpu_seconds": 15.570125706999988,
+        "gpu_energy_joules": 27837.829,
+        "gpu_seconds": 182.06581147600082,
+        "input_tokens": 116726,
+        "output_tokens": 6977,
+        "requests": 93,
+        "wall_seconds": 182.64722237800015
+      }
+    },
+    {
+      "block_index": 4,
+      "position_in_block": 0,
+      "job_key": "f65c238eed998745bbc22ed635bb2f28eecca62c24c4c2999cd7734efa46c9d9",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f65c238eed998745bbc22ed635bb2f28eecca62c24c4c2999cd7734efa46c9d9/1d0e7650eef9401a814df7fa57469a85/inference_journal.jsonl",
+        "sha256": "4970959c56db6cab03579027ed9515d83e53b10b99fc9771327caf5a27bc3945"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f65c238eed998745bbc22ed635bb2f28eecca62c24c4c2999cd7734efa46c9d9/1d0e7650eef9401a814df7fa57469a85/settlement.json",
+        "sha256": "3ddbd78a5d549d9614a9fcc2875d008bbe81d6fd107a73d164124bc5988d7b15"
+      },
+      "costs": {
+        "cpu_seconds": 15.496628965000014,
+        "gpu_energy_joules": 29166.046,
+        "gpu_seconds": 180.08668608099106,
+        "input_tokens": 121485,
+        "output_tokens": 7490,
+        "requests": 90,
+        "wall_seconds": 180.67314963400713
+      }
+    },
+    {
+      "block_index": 4,
+      "position_in_block": 1,
+      "job_key": "820ae9b03fdd5da2f80c786d5c2b0c9fa334b6134a402acadab63d324c47bf12",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/820ae9b03fdd5da2f80c786d5c2b0c9fa334b6134a402acadab63d324c47bf12/09e6e2685cc34a70a433d3586c3e7379/inference_journal.jsonl",
+        "sha256": "584b15d5b44343cdfd3aef1f7d6834ccc000796922d5fb565703a81e3dc6c2d4"
+      },
+      "ordinary_collections": 94,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/820ae9b03fdd5da2f80c786d5c2b0c9fa334b6134a402acadab63d324c47bf12/09e6e2685cc34a70a433d3586c3e7379/settlement.json",
+        "sha256": "fb2dc9cc0bc606b1d9cb8856ef11da484695a49cb20f54ebae3ee0974812fbf1"
+      },
+      "costs": {
+        "cpu_seconds": 12.932064491000006,
+        "gpu_energy_joules": 35421.423,
+        "gpu_seconds": 180.59391931598657,
+        "input_tokens": 131331,
+        "output_tokens": 9928,
+        "requests": 95,
+        "wall_seconds": 181.17395104499883
+      }
+    },
+    {
+      "block_index": 4,
+      "position_in_block": 2,
+      "job_key": "a63a23dce2b1b2a91e8e305da45edf76e1fd51909c75915f2d03e189ca24eb07",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/a63a23dce2b1b2a91e8e305da45edf76e1fd51909c75915f2d03e189ca24eb07/56a572a091014cb8a1bc977cf582c154/inference_journal.jsonl",
+        "sha256": "27f5308fd1fb8692335ba4d73a0eb4ac818c9e0275cc8f050adad241c55fad11"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/a63a23dce2b1b2a91e8e305da45edf76e1fd51909c75915f2d03e189ca24eb07/56a572a091014cb8a1bc977cf582c154/settlement.json",
+        "sha256": "45592606b432782a149fd215c8fe402d2a438657bf5932b97cb4de1ae572e271"
+      },
+      "costs": {
+        "cpu_seconds": 15.85390698699996,
+        "gpu_energy_joules": 27603.36,
+        "gpu_seconds": 180.09261498399428,
+        "input_tokens": 122212,
+        "output_tokens": 6783,
+        "requests": 92,
+        "wall_seconds": 180.6673711789772
+      }
+    },
+    {
+      "block_index": 4,
+      "position_in_block": 3,
+      "job_key": "d33b06c0af32011e8615f41b90e452f93fd7905ffa881d13e76c2f692f9a953b",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d33b06c0af32011e8615f41b90e452f93fd7905ffa881d13e76c2f692f9a953b/771c555971574bd9ba41de2a9826422d/inference_journal.jsonl",
+        "sha256": "8a2d9f2b01936373d83ec1493a53bdef43e609391a586e8fad224a8ea06e4f70"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d33b06c0af32011e8615f41b90e452f93fd7905ffa881d13e76c2f692f9a953b/771c555971574bd9ba41de2a9826422d/settlement.json",
+        "sha256": "7c6850164e78fea60149bc0ba30c97deac697fbbcd541b2f3c39fd61ce19608f"
+      },
+      "costs": {
+        "cpu_seconds": 15.299384266000004,
+        "gpu_energy_joules": 28559.229,
+        "gpu_seconds": 180.01766460598446,
+        "input_tokens": 120021,
+        "output_tokens": 7042,
+        "requests": 90,
+        "wall_seconds": 180.58571064198622
+      }
+    },
+    {
+      "block_index": 5,
+      "position_in_block": 0,
+      "job_key": "9b55c8bfc51af14a08106cb1e3ad4d14e005940960342e927809291b7ca1705f",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/9b55c8bfc51af14a08106cb1e3ad4d14e005940960342e927809291b7ca1705f/3124ec3676134284a6775a8e1a8a60aa/inference_journal.jsonl",
+        "sha256": "74682ce50d45651ab0d38051dbc59674554e46eba1071cca6f3a8bb0c8db3e14"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/9b55c8bfc51af14a08106cb1e3ad4d14e005940960342e927809291b7ca1705f/3124ec3676134284a6775a8e1a8a60aa/settlement.json",
+        "sha256": "c9a789c3d27844a90d18b5a58bfb282e114bea60963ef9078105bb3bf65dcea1"
+      },
+      "costs": {
+        "cpu_seconds": 12.557909510000002,
+        "gpu_energy_joules": 34367.223,
+        "gpu_seconds": 180.03102985199075,
+        "input_tokens": 125666,
+        "output_tokens": 9529,
+        "requests": 91,
+        "wall_seconds": 180.64738175598904
+      }
+    },
+    {
+      "block_index": 5,
+      "position_in_block": 1,
+      "job_key": "30d508f72b16bba233ae1d419953cc54db7598e4da30982026e1cc3d9e7b6230",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/30d508f72b16bba233ae1d419953cc54db7598e4da30982026e1cc3d9e7b6230/2263906b39a74f70a82b65aa2459e258/inference_journal.jsonl",
+        "sha256": "9417534e81a342466baf60667e3b5ca80e8003d4a65db87584f08561d1b96cd9"
+      },
+      "ordinary_collections": 86,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/30d508f72b16bba233ae1d419953cc54db7598e4da30982026e1cc3d9e7b6230/2263906b39a74f70a82b65aa2459e258/settlement.json",
+        "sha256": "f94b741beee21f46361dc5ddde2024a9b7b303a97769f7a99e296fdf524b4971"
+      },
+      "costs": {
+        "cpu_seconds": 15.13813410299997,
+        "gpu_energy_joules": 26891.417,
+        "gpu_seconds": 180.02141533701797,
+        "input_tokens": 114100,
+        "output_tokens": 6676,
+        "requests": 87,
+        "wall_seconds": 180.52546399101266
+      }
+    },
+    {
+      "block_index": 5,
+      "position_in_block": 2,
+      "job_key": "1dd71204fd7aa3e5f80febc6bfcc2551c19db81822bbea30bd003543ac81c8cc",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1dd71204fd7aa3e5f80febc6bfcc2551c19db81822bbea30bd003543ac81c8cc/f033496da3454902b80009c721b55c1c/inference_journal.jsonl",
+        "sha256": "4e9f66c5ab5685f4167c651a41c0bd70a485331e7402eba3185b63d7a26fc13c"
+      },
+      "ordinary_collections": 88,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1dd71204fd7aa3e5f80febc6bfcc2551c19db81822bbea30bd003543ac81c8cc/f033496da3454902b80009c721b55c1c/settlement.json",
+        "sha256": "23ef8c40b839d9d20ca8d4a47fa520225889b33a080ad014c5c4620963f56c23"
+      },
+      "costs": {
+        "cpu_seconds": 14.589195717999985,
+        "gpu_energy_joules": 27394.291,
+        "gpu_seconds": 180.03078483298304,
+        "input_tokens": 120612,
+        "output_tokens": 7032,
+        "requests": 89,
+        "wall_seconds": 180.64614063000772
+      }
+    },
+    {
+      "block_index": 5,
+      "position_in_block": 3,
+      "job_key": "6856cc6e294812e43af3f260fed214ad4022672980cd448b859506046772a044",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6856cc6e294812e43af3f260fed214ad4022672980cd448b859506046772a044/a7e1fce58d90426b97083750b5eb8e02/inference_journal.jsonl",
+        "sha256": "df2f40e08c39bfb2f53447427c1ad0b38d191e79d6d449bc1c793d36c5cad6b0"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6856cc6e294812e43af3f260fed214ad4022672980cd448b859506046772a044/a7e1fce58d90426b97083750b5eb8e02/settlement.json",
+        "sha256": "952143090d4d4a3f7a3258a0ac4314ca15e4a4bb90da9f7424bb2a503f76994d"
+      },
+      "costs": {
+        "cpu_seconds": 14.578175587999965,
+        "gpu_energy_joules": 28053.801,
+        "gpu_seconds": 180.03369055798976,
+        "input_tokens": 118545,
+        "output_tokens": 7416,
+        "requests": 91,
+        "wall_seconds": 180.64031167700887
+      }
+    },
+    {
+      "block_index": 6,
+      "position_in_block": 0,
+      "job_key": "96e561af4e4f7187359168b2c7a97955460b84e44d8ef63403266d88bc7dfec2",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/96e561af4e4f7187359168b2c7a97955460b84e44d8ef63403266d88bc7dfec2/f123aaba0398492794896bf3626ec488/inference_journal.jsonl",
+        "sha256": "e69c7cbddc256dba3db269b3287924153b54df9e4987d0d9cb99aa595459025b"
+      },
+      "ordinary_collections": 89,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/96e561af4e4f7187359168b2c7a97955460b84e44d8ef63403266d88bc7dfec2/f123aaba0398492794896bf3626ec488/settlement.json",
+        "sha256": "3e3daffc32446b8c07e4f953005a57b4cd00b6b2101a9c76c2c7fd59cb95343f"
+      },
+      "costs": {
+        "cpu_seconds": 14.427748218999966,
+        "gpu_energy_joules": 28269.759,
+        "gpu_seconds": 180.0837331530056,
+        "input_tokens": 112014,
+        "output_tokens": 6931,
+        "requests": 90,
+        "wall_seconds": 180.64585613898817
+      }
+    },
+    {
+      "block_index": 6,
+      "position_in_block": 1,
+      "job_key": "7ddf10a31c4acda5fe5005bb57f3bc1eb8155b763e47008a8485125245eb5999",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7ddf10a31c4acda5fe5005bb57f3bc1eb8155b763e47008a8485125245eb5999/412a1c07ff0845a6ac021aa301f6584d/inference_journal.jsonl",
+        "sha256": "050b05d98a018780ad121a636544e85314cdd4b1b946c02cdd632dd210b338e2"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7ddf10a31c4acda5fe5005bb57f3bc1eb8155b763e47008a8485125245eb5999/412a1c07ff0845a6ac021aa301f6584d/settlement.json",
+        "sha256": "ba39f378852867341cf86c4e28df8f89934c5269a67f2d7628c89327fd75d9f0"
+      },
+      "costs": {
+        "cpu_seconds": 14.749519593000002,
+        "gpu_energy_joules": 29328.846,
+        "gpu_seconds": 180.39369839098072,
+        "input_tokens": 118031,
+        "output_tokens": 7530,
+        "requests": 92,
+        "wall_seconds": 180.94855770200957
+      }
+    },
+    {
+      "block_index": 6,
+      "position_in_block": 2,
+      "job_key": "46540f3a8e2fce64a219752f78251d3901cfe27e64a91902eabd7b3260622853",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/46540f3a8e2fce64a219752f78251d3901cfe27e64a91902eabd7b3260622853/dee6f1fe401c4df983099ee40132e12a/inference_journal.jsonl",
+        "sha256": "1e7c3cd81b440f02760f8a59dea0a68defa9444f21f32cf06c4d4585d8013fe6"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/46540f3a8e2fce64a219752f78251d3901cfe27e64a91902eabd7b3260622853/dee6f1fe401c4df983099ee40132e12a/settlement.json",
+        "sha256": "bb6a38ff3ff6eb9891bd8869123e0ceaead8ce7ebe1540e0f8e9a0b676602668"
+      },
+      "costs": {
+        "cpu_seconds": 13.664510477000022,
+        "gpu_energy_joules": 30874.749,
+        "gpu_seconds": 180.02169144101208,
+        "input_tokens": 113317,
+        "output_tokens": 7555,
+        "requests": 90,
+        "wall_seconds": 180.6037935409986
+      }
+    },
+    {
+      "block_index": 6,
+      "position_in_block": 3,
+      "job_key": "1aae348e4fb6a092d2b47a37acbfe5432a5a7aa90fcea60e8856a56c29ffb1b3",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1aae348e4fb6a092d2b47a37acbfe5432a5a7aa90fcea60e8856a56c29ffb1b3/0a92e8ec482a4c88bed92ec127faddff/inference_journal.jsonl",
+        "sha256": "9554a41a1a04f5dec88831eb579d5c38b349b184b1314c408a0306df05dad1f6"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1aae348e4fb6a092d2b47a37acbfe5432a5a7aa90fcea60e8856a56c29ffb1b3/0a92e8ec482a4c88bed92ec127faddff/settlement.json",
+        "sha256": "e31b3011df1dada4551657d185bcb82d78a7e8cb4677f429b4d35a9da69b1c05"
+      },
+      "costs": {
+        "cpu_seconds": 13.089567719000001,
+        "gpu_energy_joules": 30764.179,
+        "gpu_seconds": 180.01915744398138,
+        "input_tokens": 121375,
+        "output_tokens": 7793,
+        "requests": 91,
+        "wall_seconds": 180.5780593949894
+      }
+    },
+    {
+      "block_index": 7,
+      "position_in_block": 0,
+      "job_key": "9c0424bcee714ad97fd98ebe4aee6dc8f8c7c87bb8aeee6e151a813d729ee82a",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/9c0424bcee714ad97fd98ebe4aee6dc8f8c7c87bb8aeee6e151a813d729ee82a/e9059d6097a347618700e6f92e94ba6c/inference_journal.jsonl",
+        "sha256": "9d4033dd55a7cc3b79dee152ba623e2306a56573d97d8b6adbce93e1df125338"
+      },
+      "ordinary_collections": 93,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/9c0424bcee714ad97fd98ebe4aee6dc8f8c7c87bb8aeee6e151a813d729ee82a/e9059d6097a347618700e6f92e94ba6c/settlement.json",
+        "sha256": "9da40003633487be3c048c8e464685231711ebb310bdaacfc3b8ee99b8065673"
+      },
+      "costs": {
+        "cpu_seconds": 15.143523377999998,
+        "gpu_energy_joules": 30805.393,
+        "gpu_seconds": 181.30138020400773,
+        "input_tokens": 125103,
+        "output_tokens": 7783,
+        "requests": 94,
+        "wall_seconds": 181.87641837997944
+      }
+    },
+    {
+      "block_index": 7,
+      "position_in_block": 1,
+      "job_key": "49fe580674eeb8ef24bf4b169aa705e25f14fe4a24648fdcf75dbb7adce41857",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/49fe580674eeb8ef24bf4b169aa705e25f14fe4a24648fdcf75dbb7adce41857/49f529d32d734677821b3bcbf4d1db89/inference_journal.jsonl",
+        "sha256": "9bbcd59bacd06f8409b0d2e4488a9831454f6f8675e459982ca53a67fd5b3682"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/49fe580674eeb8ef24bf4b169aa705e25f14fe4a24648fdcf75dbb7adce41857/49f529d32d734677821b3bcbf4d1db89/settlement.json",
+        "sha256": "bc433f98f646e2cc143eb1811f613da8dead0bca4f7346c904d48e1a503d4467"
+      },
+      "costs": {
+        "cpu_seconds": 14.534657959999947,
+        "gpu_energy_joules": 31347.735,
+        "gpu_seconds": 180.02819168299902,
+        "input_tokens": 122886,
+        "output_tokens": 7725,
+        "requests": 92,
+        "wall_seconds": 180.61364341000444
+      }
+    },
+    {
+      "block_index": 7,
+      "position_in_block": 2,
+      "job_key": "bd6a82fc0ddec2e2459cf08289842a8d86f5e79061ccc1225b96f1d3f18446f9",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/bd6a82fc0ddec2e2459cf08289842a8d86f5e79061ccc1225b96f1d3f18446f9/e2fed36780d04fa9ba49a68974311fd8/inference_journal.jsonl",
+        "sha256": "4602621eaf50bac0e057ff062667a733748c213aeb62e7c44f261785399ed24c"
+      },
+      "ordinary_collections": 93,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/bd6a82fc0ddec2e2459cf08289842a8d86f5e79061ccc1225b96f1d3f18446f9/e2fed36780d04fa9ba49a68974311fd8/settlement.json",
+        "sha256": "27c93559ae7ec5edcc501fe27d8359c7c59d7122afb8e376536dd5e5bb9d3851"
+      },
+      "costs": {
+        "cpu_seconds": 13.022917739000036,
+        "gpu_energy_joules": 32662.082,
+        "gpu_seconds": 180.02056447599898,
+        "input_tokens": 125079,
+        "output_tokens": 8602,
+        "requests": 93,
+        "wall_seconds": 180.6221579319972
+      }
+    },
+    {
+      "block_index": 7,
+      "position_in_block": 3,
+      "job_key": "cf744eceeeb479823c3dd46c03d379ee9a487a47d72c5e1821aebbe845689d17",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/cf744eceeeb479823c3dd46c03d379ee9a487a47d72c5e1821aebbe845689d17/730027e606ef4f78b85711799fa0612c/inference_journal.jsonl",
+        "sha256": "5f4e691384b4b1023adbee64789015a8201e946318bdb7ee491d74a0ed956f6c"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/cf744eceeeb479823c3dd46c03d379ee9a487a47d72c5e1821aebbe845689d17/730027e606ef4f78b85711799fa0612c/settlement.json",
+        "sha256": "9f48619ec9710637e11756050d91847563a2a793de55265a24b41ae7c2cf2498"
+      },
+      "costs": {
+        "cpu_seconds": 15.324647470999992,
+        "gpu_energy_joules": 28243.442,
+        "gpu_seconds": 180.08465719301603,
+        "input_tokens": 117908,
+        "output_tokens": 6958,
+        "requests": 91,
+        "wall_seconds": 180.63080143701518
+      }
+    },
+    {
+      "block_index": 8,
+      "position_in_block": 0,
+      "job_key": "f5588f3c1a61edd7a235eae2a3fd081a5d15f099b0338d29315ea56d95882a75",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f5588f3c1a61edd7a235eae2a3fd081a5d15f099b0338d29315ea56d95882a75/0fde8feb056048b59d34e32c02b00a76/inference_journal.jsonl",
+        "sha256": "72d27dce3dd51847794831820744605867b12b488d9142bc01e91a764245904f"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f5588f3c1a61edd7a235eae2a3fd081a5d15f099b0338d29315ea56d95882a75/0fde8feb056048b59d34e32c02b00a76/settlement.json",
+        "sha256": "61205cfa2bc4de6f81a4e203f79d9a299999a8e02a7c1eb9c0fe22751c929014"
+      },
+      "costs": {
+        "cpu_seconds": 13.877799670000002,
+        "gpu_energy_joules": 30627.226,
+        "gpu_seconds": 181.92124438699102,
+        "input_tokens": 114878,
+        "output_tokens": 7681,
+        "requests": 91,
+        "wall_seconds": 182.47157204599353
+      }
+    },
+    {
+      "block_index": 8,
+      "position_in_block": 1,
+      "job_key": "67258312360cabaa1dc3bfbe77dd36ec5e477043e67ecbd9916ee18d6afb0a34",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/67258312360cabaa1dc3bfbe77dd36ec5e477043e67ecbd9916ee18d6afb0a34/8a5dcc312339485aa5f434518d1018fe/inference_journal.jsonl",
+        "sha256": "dc94652389631f2beb9dc89e0d7b07d03f18d7648e25d768a2baf94bd7756088"
+      },
+      "ordinary_collections": 88,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/67258312360cabaa1dc3bfbe77dd36ec5e477043e67ecbd9916ee18d6afb0a34/8a5dcc312339485aa5f434518d1018fe/settlement.json",
+        "sha256": "ecd4d39f111fdbb139ca48fd39f9f89f0a1ab6020ea44404a4ef99fdd7bf87ab"
+      },
+      "costs": {
+        "cpu_seconds": 12.863754201999996,
+        "gpu_energy_joules": 31357.106,
+        "gpu_seconds": 180.03278549798415,
+        "input_tokens": 114730,
+        "output_tokens": 8130,
+        "requests": 88,
+        "wall_seconds": 180.60137657698942
+      }
+    },
+    {
+      "block_index": 8,
+      "position_in_block": 2,
+      "job_key": "831ab1b06e4c035d8b11ad80a398626938fa692c0e201f775e7a67654414223f",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/831ab1b06e4c035d8b11ad80a398626938fa692c0e201f775e7a67654414223f/e0b69fa9f48d45739cda28e503b22dd2/inference_journal.jsonl",
+        "sha256": "84b4c026a3b653741881f000c736c443477f7a4afbca159045aa6841d9c70759"
+      },
+      "ordinary_collections": 95,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/831ab1b06e4c035d8b11ad80a398626938fa692c0e201f775e7a67654414223f/e0b69fa9f48d45739cda28e503b22dd2/settlement.json",
+        "sha256": "97d723835b675bd86207f57eb56ac024c431e8dc63f37d732e94d1bc51db79e4"
+      },
+      "costs": {
+        "cpu_seconds": 12.968790623000018,
+        "gpu_energy_joules": 29177.898,
+        "gpu_seconds": 180.01886885700515,
+        "input_tokens": 121239,
+        "output_tokens": 7160,
+        "requests": 95,
+        "wall_seconds": 180.58165832899977
+      }
+    },
+    {
+      "block_index": 8,
+      "position_in_block": 3,
+      "job_key": "b9adb2ad6c194db912741c2bbd4ad5f4e52fb34aa965104de906bc97d975cb32",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/b9adb2ad6c194db912741c2bbd4ad5f4e52fb34aa965104de906bc97d975cb32/b7b340807ce04025a1e25c0e8e634f28/inference_journal.jsonl",
+        "sha256": "0ec5f2ead6f874b6bf8507e164566c3f9e3d7006d04fcb64b4dd9d61196ecc35"
+      },
+      "ordinary_collections": 93,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/b9adb2ad6c194db912741c2bbd4ad5f4e52fb34aa965104de906bc97d975cb32/b7b340807ce04025a1e25c0e8e634f28/settlement.json",
+        "sha256": "c3272a198abd45e4a33b7c1a6ac2fba7baa4ddb168c9c60e7865c1f250d576b7"
+      },
+      "costs": {
+        "cpu_seconds": 12.351005437999959,
+        "gpu_energy_joules": 29715.355,
+        "gpu_seconds": 181.52345753999543,
+        "input_tokens": 121738,
+        "output_tokens": 7603,
+        "requests": 94,
+        "wall_seconds": 182.08253145997878
+      }
+    },
+    {
+      "block_index": 9,
+      "position_in_block": 0,
+      "job_key": "94174dc25acd9be3cf765fbf091956bbb217518c4a0ee156638c8e172313d930",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/94174dc25acd9be3cf765fbf091956bbb217518c4a0ee156638c8e172313d930/46733e3fc82943a295b409506f30623a/inference_journal.jsonl",
+        "sha256": "592385b6adca07827778e7088685fa69b6ea6986e3e04072723992528a090243"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/94174dc25acd9be3cf765fbf091956bbb217518c4a0ee156638c8e172313d930/46733e3fc82943a295b409506f30623a/settlement.json",
+        "sha256": "914bf1dcb11c5f9b9834e59b6f01e51a8c0262a14462b060e83f95733d6fffdc"
+      },
+      "costs": {
+        "cpu_seconds": 13.216749008999955,
+        "gpu_energy_joules": 34824.891,
+        "gpu_seconds": 180.03357607801445,
+        "input_tokens": 128331,
+        "output_tokens": 9604,
+        "requests": 92,
+        "wall_seconds": 180.5919060720189
+      }
+    },
+    {
+      "block_index": 9,
+      "position_in_block": 1,
+      "job_key": "22f71fb5c61cc1162250a90254a58f6443bcaf78407439b8843c4d0ef689e703",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/22f71fb5c61cc1162250a90254a58f6443bcaf78407439b8843c4d0ef689e703/567135b295f7447bacc5506ef034892e/inference_journal.jsonl",
+        "sha256": "4992c29314e60f2e1aa081e937d94bbc0411b54990d2f47d720f3f4c1b7c5fd6"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/22f71fb5c61cc1162250a90254a58f6443bcaf78407439b8843c4d0ef689e703/567135b295f7447bacc5506ef034892e/settlement.json",
+        "sha256": "88831e3b1b9624ca3efe603611bb51c990228b7a74d415c4c9c84cdc5f729789"
+      },
+      "costs": {
+        "cpu_seconds": 13.687716840000007,
+        "gpu_energy_joules": 27935.961,
+        "gpu_seconds": 180.08966976299416,
+        "input_tokens": 118559,
+        "output_tokens": 6696,
+        "requests": 91,
+        "wall_seconds": 180.6564186340256
+      }
+    },
+    {
+      "block_index": 9,
+      "position_in_block": 2,
+      "job_key": "a0d47b760a3c0380c711d3e2f25f4525c9da89350bfc8dce1877676841a3213b",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/a0d47b760a3c0380c711d3e2f25f4525c9da89350bfc8dce1877676841a3213b/105797be18a34b7a8be31f78960cd926/inference_journal.jsonl",
+        "sha256": "4b9e140a6598597db2fc15b1a603b8e6a867000ab5dfb65bf0762f290250ac5d"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/a0d47b760a3c0380c711d3e2f25f4525c9da89350bfc8dce1877676841a3213b/105797be18a34b7a8be31f78960cd926/settlement.json",
+        "sha256": "78fbc4446187dc52f1e982077e7a9b2d1e276a4d5924812b595d028958efe033"
+      },
+      "costs": {
+        "cpu_seconds": 12.640797265999936,
+        "gpu_energy_joules": 30254.795,
+        "gpu_seconds": 180.01844806000008,
+        "input_tokens": 119127,
+        "output_tokens": 7684,
+        "requests": 90,
+        "wall_seconds": 180.58880333398702
+      }
+    },
+    {
+      "block_index": 9,
+      "position_in_block": 3,
+      "job_key": "d49848201ed30cd0b98e9829fafb237458f2c082bd3da3466482d1b20fd17289",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d49848201ed30cd0b98e9829fafb237458f2c082bd3da3466482d1b20fd17289/3b407220e9374ee4a3a52acbabe658f7/inference_journal.jsonl",
+        "sha256": "066d495a50b7de22f0bfa15b98dac12e4199780afc9bb668274f2765a30f2f43"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/d49848201ed30cd0b98e9829fafb237458f2c082bd3da3466482d1b20fd17289/3b407220e9374ee4a3a52acbabe658f7/settlement.json",
+        "sha256": "f82b24fd70b3b6c426e64c01a45d43460907b36f69b10612aac4696e7a797a15"
+      },
+      "costs": {
+        "cpu_seconds": 15.108624757999905,
+        "gpu_energy_joules": 30607.836,
+        "gpu_seconds": 180.01707121700747,
+        "input_tokens": 121878,
+        "output_tokens": 7726,
+        "requests": 91,
+        "wall_seconds": 180.57140281700413
+      }
+    },
+    {
+      "block_index": 10,
+      "position_in_block": 0,
+      "job_key": "aac5e67732b77847d05a99cfadb977b4655dc7d5c9686089f139fdafe88b3e73",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aac5e67732b77847d05a99cfadb977b4655dc7d5c9686089f139fdafe88b3e73/39052575530246b281dd9e063d41a9aa/inference_journal.jsonl",
+        "sha256": "0ca0e8f469a5c2fe08ebc7e2f072d38feaefb3fb7fc2c8bbddf8d49ba5da5766"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aac5e67732b77847d05a99cfadb977b4655dc7d5c9686089f139fdafe88b3e73/39052575530246b281dd9e063d41a9aa/settlement.json",
+        "sha256": "6cded4dfdbf2db2f6c724cb3ccc4dd12aac30ba294365024cf03ac7159bf5d92"
+      },
+      "costs": {
+        "cpu_seconds": 16.755834533999973,
+        "gpu_energy_joules": 27825.37,
+        "gpu_seconds": 180.01397742002155,
+        "input_tokens": 122230,
+        "output_tokens": 6632,
+        "requests": 92,
+        "wall_seconds": 180.59156110999174
+      }
+    },
+    {
+      "block_index": 10,
+      "position_in_block": 1,
+      "job_key": "6d61663c1b72b8b0ca2d80ed6806854934ed025b29aa5d7e5fda86370cde612d",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6d61663c1b72b8b0ca2d80ed6806854934ed025b29aa5d7e5fda86370cde612d/5546295e0eb04ba78fd0d1b460eaa479/inference_journal.jsonl",
+        "sha256": "7340ac617cb221abe4006dbb2aae527076a33b66c62fc31de021817fee001cef"
+      },
+      "ordinary_collections": 87,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6d61663c1b72b8b0ca2d80ed6806854934ed025b29aa5d7e5fda86370cde612d/5546295e0eb04ba78fd0d1b460eaa479/settlement.json",
+        "sha256": "d6aae5ba049e8f4a47e6010e4c3ec82b57af5e9111a4e969292675b08df06223"
+      },
+      "costs": {
+        "cpu_seconds": 15.331344908000005,
+        "gpu_energy_joules": 29348.688,
+        "gpu_seconds": 181.8958729679871,
+        "input_tokens": 116947,
+        "output_tokens": 7311,
+        "requests": 88,
+        "wall_seconds": 182.54365903601865
+      }
+    },
+    {
+      "block_index": 10,
+      "position_in_block": 2,
+      "job_key": "99b8a6d674dae31fd5a5dcc60e2a7555d3682f9d797cbd811d62e5aef6ed5e60",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/99b8a6d674dae31fd5a5dcc60e2a7555d3682f9d797cbd811d62e5aef6ed5e60/81d1d37de2354ff0ae31f2cb7e49bf4d/inference_journal.jsonl",
+        "sha256": "69d67ba9f0e17aa6314067e286db5ab150441fb8689c3689940ccbdc5567309f"
+      },
+      "ordinary_collections": 87,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/99b8a6d674dae31fd5a5dcc60e2a7555d3682f9d797cbd811d62e5aef6ed5e60/81d1d37de2354ff0ae31f2cb7e49bf4d/settlement.json",
+        "sha256": "d9dd71f0b6511f84b350a33b2f847e15b8b6c9154a6516a6d99e0a5960f26529"
+      },
+      "costs": {
+        "cpu_seconds": 14.840548244000047,
+        "gpu_energy_joules": 28760.141,
+        "gpu_seconds": 180.02297323200037,
+        "input_tokens": 117036,
+        "output_tokens": 7240,
+        "requests": 87,
+        "wall_seconds": 180.60631020300207
+      }
+    },
+    {
+      "block_index": 10,
+      "position_in_block": 3,
+      "job_key": "47576b248aa9be1f4b4348dd6fbb512de7944c417db92061a8e5375e96c684ad",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/47576b248aa9be1f4b4348dd6fbb512de7944c417db92061a8e5375e96c684ad/df1420cc74b64a038c1d19b381cf9c61/inference_journal.jsonl",
+        "sha256": "34075d300923078a2992f2a5fe3005ffb0324ae76ffb5de7165a93880880fb01"
+      },
+      "ordinary_collections": 96,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/47576b248aa9be1f4b4348dd6fbb512de7944c417db92061a8e5375e96c684ad/df1420cc74b64a038c1d19b381cf9c61/settlement.json",
+        "sha256": "4c04ddecf15dc4999ab036f6c2814b3fc03aed73ed71d60feb4d3c629c38ca8a"
+      },
+      "costs": {
+        "cpu_seconds": 13.642584773999943,
+        "gpu_energy_joules": 33167.274,
+        "gpu_seconds": 180.07126113699633,
+        "input_tokens": 133024,
+        "output_tokens": 8934,
+        "requests": 96,
+        "wall_seconds": 180.65591651800787
+      }
+    },
+    {
+      "block_index": 11,
+      "position_in_block": 0,
+      "job_key": "3786387b99cae6046c3fb29dc634ce8c05ecbb5637d64b623917514ced71c7ff",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/3786387b99cae6046c3fb29dc634ce8c05ecbb5637d64b623917514ced71c7ff/c615f4e4106547dfb25510519997743e/inference_journal.jsonl",
+        "sha256": "c943bdc4ddc8bea1a16fe88500273ff55790bfc404f82833ed6b6013cbd29d16"
+      },
+      "ordinary_collections": 81,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/3786387b99cae6046c3fb29dc634ce8c05ecbb5637d64b623917514ced71c7ff/c615f4e4106547dfb25510519997743e/settlement.json",
+        "sha256": "4f25b43244a4248a563dc44e3d41c061b25667c10600bc05d5ff4066b8a35a96"
+      },
+      "costs": {
+        "cpu_seconds": 14.853523727999914,
+        "gpu_energy_joules": 28439.562,
+        "gpu_seconds": 180.0442981820088,
+        "input_tokens": 110606,
+        "output_tokens": 6665,
+        "requests": 81,
+        "wall_seconds": 180.60725558298873
+      }
+    },
+    {
+      "block_index": 11,
+      "position_in_block": 1,
+      "job_key": "bdbb557759efb0d9901d3b1139b65aaa8e72a87a81e1d9437eed3d39418b2b31",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/bdbb557759efb0d9901d3b1139b65aaa8e72a87a81e1d9437eed3d39418b2b31/cca435072360445e871258eacb47ac32/inference_journal.jsonl",
+        "sha256": "5885d3dbc30e0218818e16ccb6abadf57ab279e6b918876bdc071b81ac8dc793"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/bdbb557759efb0d9901d3b1139b65aaa8e72a87a81e1d9437eed3d39418b2b31/cca435072360445e871258eacb47ac32/settlement.json",
+        "sha256": "528ce036c63c79629ff5b1c6b381a1dc16e1b37f8d37c1aa8c3bb408e1d31cc8"
+      },
+      "costs": {
+        "cpu_seconds": 14.57483374900005,
+        "gpu_energy_joules": 30415.671,
+        "gpu_seconds": 180.38469294199604,
+        "input_tokens": 125324,
+        "output_tokens": 7636,
+        "requests": 92,
+        "wall_seconds": 180.88376067599165
+      }
+    },
+    {
+      "block_index": 11,
+      "position_in_block": 2,
+      "job_key": "3c84512d873de9c18b352ed097c625f6bcf954011c27883519eb1a9950b1972b",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/3c84512d873de9c18b352ed097c625f6bcf954011c27883519eb1a9950b1972b/4dcfb167027946b69ceda95f541dbc12/inference_journal.jsonl",
+        "sha256": "75b59abb607451681c39b8e827468b2013abe29c2abc6296f88ad594bcd7387a"
+      },
+      "ordinary_collections": 94,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/3c84512d873de9c18b352ed097c625f6bcf954011c27883519eb1a9950b1972b/4dcfb167027946b69ceda95f541dbc12/settlement.json",
+        "sha256": "a12b19d68c776309e729cc3e7b1716bef8f536d33e2985a39099cca29a9af256"
+      },
+      "costs": {
+        "cpu_seconds": 13.542822433000083,
+        "gpu_energy_joules": 33592.868,
+        "gpu_seconds": 180.0616025670024,
+        "input_tokens": 132487,
+        "output_tokens": 9139,
+        "requests": 94,
+        "wall_seconds": 180.66103446201305
+      }
+    },
+    {
+      "block_index": 11,
+      "position_in_block": 3,
+      "job_key": "8decf303e3a102742653d89d65c3592a15f20e2e26cb89ec9ee45e81f95f20f6",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/8decf303e3a102742653d89d65c3592a15f20e2e26cb89ec9ee45e81f95f20f6/02e0cfd43c494d8cb3cf41146966e24b/inference_journal.jsonl",
+        "sha256": "a76f2da1f171dc632f2f1bdbf343fbaa2960a090f33212d5132ba0b3e18167c1"
+      },
+      "ordinary_collections": 94,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/8decf303e3a102742653d89d65c3592a15f20e2e26cb89ec9ee45e81f95f20f6/02e0cfd43c494d8cb3cf41146966e24b/settlement.json",
+        "sha256": "ff0332ca08f5c26ab4ef6106cbf7b54f90bdcee0f5e3ad5de699801ef45d4efe"
+      },
+      "costs": {
+        "cpu_seconds": 15.818375738999976,
+        "gpu_energy_joules": 28846.513,
+        "gpu_seconds": 180.10116840701085,
+        "input_tokens": 122117,
+        "output_tokens": 7266,
+        "requests": 94,
+        "wall_seconds": 180.66836541699013
+      }
+    },
+    {
+      "block_index": 12,
+      "position_in_block": 0,
+      "job_key": "1b7e2db2af576aacc3c7155fb5aa5327767f5eb65271d2aabc915dc7bb7d0ce7",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1b7e2db2af576aacc3c7155fb5aa5327767f5eb65271d2aabc915dc7bb7d0ce7/3217e7a71c5a4c4f9058e0314255688b/inference_journal.jsonl",
+        "sha256": "9b30db99b1ba3f7e3fc368228f68cf94381a498743286df13dc9060e2b21dbee"
+      },
+      "ordinary_collections": 94,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1b7e2db2af576aacc3c7155fb5aa5327767f5eb65271d2aabc915dc7bb7d0ce7/3217e7a71c5a4c4f9058e0314255688b/settlement.json",
+        "sha256": "9a247a7d4beeabf9daa471bce88b3a85279637bf0ccab65ef2151cd41b938c4e"
+      },
+      "costs": {
+        "cpu_seconds": 14.651775455000006,
+        "gpu_energy_joules": 31077.942,
+        "gpu_seconds": 180.0330946239992,
+        "input_tokens": 125374,
+        "output_tokens": 7875,
+        "requests": 95,
+        "wall_seconds": 180.56324696401134
+      }
+    },
+    {
+      "block_index": 12,
+      "position_in_block": 1,
+      "job_key": "c7de3057442cabbe75e1caeb7cb9b71f903035c9159bea45d970dfee953c015e",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/c7de3057442cabbe75e1caeb7cb9b71f903035c9159bea45d970dfee953c015e/e55236b4bb9741ec885a232bafe71682/inference_journal.jsonl",
+        "sha256": "a74ce041ac507468812b4eac6c7d43b97f553eb21eef0d097315dd66d37c1470"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/c7de3057442cabbe75e1caeb7cb9b71f903035c9159bea45d970dfee953c015e/e55236b4bb9741ec885a232bafe71682/settlement.json",
+        "sha256": "5a25b8268ebd75ebc97fd076dea833b8470db12958908958f23a3ab5a1b7fbf2"
+      },
+      "costs": {
+        "cpu_seconds": 13.433057931000008,
+        "gpu_energy_joules": 33569.195,
+        "gpu_seconds": 180.05108248800389,
+        "input_tokens": 129418,
+        "output_tokens": 8976,
+        "requests": 92,
+        "wall_seconds": 180.66706064599566
+      }
+    },
+    {
+      "block_index": 12,
+      "position_in_block": 2,
+      "job_key": "fc346ced1578ca27dcdbcb50a4c1424b7abc4b138527b8dff5c59f67ba777a3b",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/fc346ced1578ca27dcdbcb50a4c1424b7abc4b138527b8dff5c59f67ba777a3b/4017398aef0141f8857e8941c49db0e0/inference_journal.jsonl",
+        "sha256": "9d9bc9f4e4917b1fc4a0b640bd3f5b84fb1f04592758171cb6d19d908e68d924"
+      },
+      "ordinary_collections": 96,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/fc346ced1578ca27dcdbcb50a4c1424b7abc4b138527b8dff5c59f67ba777a3b/4017398aef0141f8857e8941c49db0e0/settlement.json",
+        "sha256": "63961ad7b51b7229b9f3516eac77c5cc57a625a79986670fa004248a8a8f069b"
+      },
+      "costs": {
+        "cpu_seconds": 15.327839318000088,
+        "gpu_energy_joules": 28873.08,
+        "gpu_seconds": 180.09312114899512,
+        "input_tokens": 126914,
+        "output_tokens": 7378,
+        "requests": 96,
+        "wall_seconds": 180.68379449899658
+      }
+    },
+    {
+      "block_index": 12,
+      "position_in_block": 3,
+      "job_key": "0454f791562eb68817a283d8481c7ef9e7a0c0ed21233b81d258a798bda38da6",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/0454f791562eb68817a283d8481c7ef9e7a0c0ed21233b81d258a798bda38da6/04f839556bfa49319b006dcadabc4643/inference_journal.jsonl",
+        "sha256": "b53050737b65b6af34024bea091b7937b1ad2648e2dbac3fe0fb9c01ddf00105"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/0454f791562eb68817a283d8481c7ef9e7a0c0ed21233b81d258a798bda38da6/04f839556bfa49319b006dcadabc4643/settlement.json",
+        "sha256": "92e3a124eda8433fa6e2cbb3f9e1d5c1d246cd6be871e6e1aafbb8682a66986c"
+      },
+      "costs": {
+        "cpu_seconds": 14.866077034,
+        "gpu_energy_joules": 31489.798,
+        "gpu_seconds": 180.02407346700784,
+        "input_tokens": 121165,
+        "output_tokens": 7457,
+        "requests": 92,
+        "wall_seconds": 180.7361490369949
+      }
+    },
+    {
+      "block_index": 13,
+      "position_in_block": 0,
+      "job_key": "1ca466c87013fab67f1ee755dba1d300375790aea106bcc536ef8f237a7c83ee",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1ca466c87013fab67f1ee755dba1d300375790aea106bcc536ef8f237a7c83ee/9534c5fb17d4432488b1fca7082c2349/inference_journal.jsonl",
+        "sha256": "74091bb7498834f879052374d17985a1a5ec98c832aaba8632996a477b38a768"
+      },
+      "ordinary_collections": 96,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1ca466c87013fab67f1ee755dba1d300375790aea106bcc536ef8f237a7c83ee/9534c5fb17d4432488b1fca7082c2349/settlement.json",
+        "sha256": "6ccf6a31fad588f9349656a8166edbca0d9e87068e822a5e2407a447a617aedf"
+      },
+      "costs": {
+        "cpu_seconds": 12.969388018000018,
+        "gpu_energy_joules": 33431.774,
+        "gpu_seconds": 180.02195061100065,
+        "input_tokens": 132645,
+        "output_tokens": 9158,
+        "requests": 96,
+        "wall_seconds": 180.61004103999585
+      }
+    },
+    {
+      "block_index": 13,
+      "position_in_block": 1,
+      "job_key": "7a0f9f86a7cf065566447bb1be2018db991e3dff3ba46c802932cd1b3aad9153",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7a0f9f86a7cf065566447bb1be2018db991e3dff3ba46c802932cd1b3aad9153/51296aba0a3a4777be2c8ffc2f635207/inference_journal.jsonl",
+        "sha256": "4d3a56e8e8b2cf6d00316b9fb1873a02adfb415f8d5817d93f06aa3b78fb8f58"
+      },
+      "ordinary_collections": 94,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7a0f9f86a7cf065566447bb1be2018db991e3dff3ba46c802932cd1b3aad9153/51296aba0a3a4777be2c8ffc2f635207/settlement.json",
+        "sha256": "0d1833b8c3ddee3e2fc1c24d48a9a4ff0e82be12cf381b4df4530dc8cc1f03dd"
+      },
+      "costs": {
+        "cpu_seconds": 15.242145804000074,
+        "gpu_energy_joules": 29712.304,
+        "gpu_seconds": 180.69005293000373,
+        "input_tokens": 123612,
+        "output_tokens": 7260,
+        "requests": 95,
+        "wall_seconds": 181.27028992399573
+      }
+    },
+    {
+      "block_index": 13,
+      "position_in_block": 2,
+      "job_key": "65fe975571ccc5a0663b2f0621780fd1f74e86611f075f0ebb010dc84c04a14f",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/65fe975571ccc5a0663b2f0621780fd1f74e86611f075f0ebb010dc84c04a14f/5fa75ea67df14148b4aeab6f061da593/inference_journal.jsonl",
+        "sha256": "77bca3c3e3c703b590e27f37518a34ecc25023e695c807485407e199c366f95c"
+      },
+      "ordinary_collections": 88,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/65fe975571ccc5a0663b2f0621780fd1f74e86611f075f0ebb010dc84c04a14f/5fa75ea67df14148b4aeab6f061da593/settlement.json",
+        "sha256": "f3cbce7b48b99c88c18b72808d2604dff2ee943f13fbee30871c33a798df577c"
+      },
+      "costs": {
+        "cpu_seconds": 14.424965304000011,
+        "gpu_energy_joules": 28432.199,
+        "gpu_seconds": 180.02260890201433,
+        "input_tokens": 117109,
+        "output_tokens": 6762,
+        "requests": 88,
+        "wall_seconds": 180.63166633600486
+      }
+    },
+    {
+      "block_index": 13,
+      "position_in_block": 3,
+      "job_key": "a670fa771e0e614be937570e9e51c5b1d1d6b6a8e844b5eb481d75538c57292b",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/a670fa771e0e614be937570e9e51c5b1d1d6b6a8e844b5eb481d75538c57292b/5431dd42bf1a4540a50bd0f30727b1bf/inference_journal.jsonl",
+        "sha256": "000ec2b7835fb157ce1f499bfd32a22dc2741096dbe35be9306519321ff13a81"
+      },
+      "ordinary_collections": 95,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/a670fa771e0e614be937570e9e51c5b1d1d6b6a8e844b5eb481d75538c57292b/5431dd42bf1a4540a50bd0f30727b1bf/settlement.json",
+        "sha256": "02a317df7bb6432391d3221ac127c030494c76588070d9db028f82648c0cef3d"
+      },
+      "costs": {
+        "cpu_seconds": 14.907200588000023,
+        "gpu_energy_joules": 31172.3,
+        "gpu_seconds": 180.02585966899642,
+        "input_tokens": 130394,
+        "output_tokens": 7867,
+        "requests": 95,
+        "wall_seconds": 180.64364996901713
+      }
+    },
+    {
+      "block_index": 14,
+      "position_in_block": 0,
+      "job_key": "7b45f41176acdaabe906c8379c9da81403835bc7fee6e73e21ac545333176b36",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7b45f41176acdaabe906c8379c9da81403835bc7fee6e73e21ac545333176b36/5decf1a9c9f84de2892ebad2136dfb3c/inference_journal.jsonl",
+        "sha256": "a8cfefcec7940914f3829b6c9056ae0cc812627311b42cad9e5ba1164dfb4c80"
+      },
+      "ordinary_collections": 86,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/7b45f41176acdaabe906c8379c9da81403835bc7fee6e73e21ac545333176b36/5decf1a9c9f84de2892ebad2136dfb3c/settlement.json",
+        "sha256": "f6951e149723d46385136c133639cf6b5d8127b6c3e78fcf699d71566c6dce29"
+      },
+      "costs": {
+        "cpu_seconds": 15.314368690999913,
+        "gpu_energy_joules": 26743.627,
+        "gpu_seconds": 180.0442610429891,
+        "input_tokens": 114676,
+        "output_tokens": 6714,
+        "requests": 87,
+        "wall_seconds": 180.61936315399362
+      }
+    },
+    {
+      "block_index": 14,
+      "position_in_block": 1,
+      "job_key": "f35dc9a6682d8c937b20835b22b39ee1510b96cab908f965d90221265e45d825",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f35dc9a6682d8c937b20835b22b39ee1510b96cab908f965d90221265e45d825/65df402d69f640f7b78cfdbe57c84170/inference_journal.jsonl",
+        "sha256": "f63c58d1a282a20337adcc3f61d29194e362c1693bcbe8b2e74d4af63288923b"
+      },
+      "ordinary_collections": 89,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f35dc9a6682d8c937b20835b22b39ee1510b96cab908f965d90221265e45d825/65df402d69f640f7b78cfdbe57c84170/settlement.json",
+        "sha256": "c9c79aa33658e2f32fc81b7a3b52185565f29a58e6178fcffe8e22fef169ddc1"
+      },
+      "costs": {
+        "cpu_seconds": 14.220085828000038,
+        "gpu_energy_joules": 29884.798,
+        "gpu_seconds": 180.04786683700513,
+        "input_tokens": 121219,
+        "output_tokens": 7481,
+        "requests": 90,
+        "wall_seconds": 180.6242642259749
+      }
+    },
+    {
+      "block_index": 14,
+      "position_in_block": 2,
+      "job_key": "1e36d2b6f3b9dd6f2f85b280bcebe7e5408d35e13ed09add0d374b91cb638b3d",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1e36d2b6f3b9dd6f2f85b280bcebe7e5408d35e13ed09add0d374b91cb638b3d/e2bc45c4bd3d4e28a5e0e35d979116ca/inference_journal.jsonl",
+        "sha256": "20de0b58100324a77d9300ea84620d95c6b4966f8828166c517f523e118a5953"
+      },
+      "ordinary_collections": 88,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/1e36d2b6f3b9dd6f2f85b280bcebe7e5408d35e13ed09add0d374b91cb638b3d/e2bc45c4bd3d4e28a5e0e35d979116ca/settlement.json",
+        "sha256": "a000145a9875246afdb54d9ff83b2dafe171fe86820f29b55846130ca12bf42f"
+      },
+      "costs": {
+        "cpu_seconds": 14.639240213999983,
+        "gpu_energy_joules": 29086.706,
+        "gpu_seconds": 180.02976773201954,
+        "input_tokens": 118078,
+        "output_tokens": 7502,
+        "requests": 89,
+        "wall_seconds": 180.67483519398957
+      }
+    },
+    {
+      "block_index": 14,
+      "position_in_block": 3,
+      "job_key": "59dfe28f657c56e45a6759a7ee52ffc918fb299624b2d0415a8d89af300a594c",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/59dfe28f657c56e45a6759a7ee52ffc918fb299624b2d0415a8d89af300a594c/7620cf255feb4d0ab7e9995331cdb14e/inference_journal.jsonl",
+        "sha256": "44e25668bc4e95f5468fd99d88cbce5d22aca21bdb4fd9fea01fe23685dc152c"
+      },
+      "ordinary_collections": 88,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/59dfe28f657c56e45a6759a7ee52ffc918fb299624b2d0415a8d89af300a594c/7620cf255feb4d0ab7e9995331cdb14e/settlement.json",
+        "sha256": "7319abcb6122b3de8c1519823a7d4e502d195516ef04929de626b6024b12a6b3"
+      },
+      "costs": {
+        "cpu_seconds": 12.621606242999974,
+        "gpu_energy_joules": 32588.719,
+        "gpu_seconds": 180.0272324460093,
+        "input_tokens": 123231,
+        "output_tokens": 8728,
+        "requests": 89,
+        "wall_seconds": 180.6239350080141
+      }
+    },
+    {
+      "block_index": 15,
+      "position_in_block": 0,
+      "job_key": "5f958b8036597610b1c68807e1996c487b127f3b58490baa0797ee3fde6c0505",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/5f958b8036597610b1c68807e1996c487b127f3b58490baa0797ee3fde6c0505/09332d6c6e584784a5473794432d60c3/inference_journal.jsonl",
+        "sha256": "8b56775cc7d7b6fbcc46f57feaf2fe1b08bb7bda3408aa700f9b58542b74b197"
+      },
+      "ordinary_collections": 93,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/5f958b8036597610b1c68807e1996c487b127f3b58490baa0797ee3fde6c0505/09332d6c6e584784a5473794432d60c3/settlement.json",
+        "sha256": "b0481e10ec3e8340508ffdc290c2485b35bf650cb5c1ac08558e801dc91da304"
+      },
+      "costs": {
+        "cpu_seconds": 14.965011449999906,
+        "gpu_energy_joules": 30180.177,
+        "gpu_seconds": 180.02364600502187,
+        "input_tokens": 123140,
+        "output_tokens": 7390,
+        "requests": 93,
+        "wall_seconds": 180.60614615899976
+      }
+    },
+    {
+      "block_index": 15,
+      "position_in_block": 1,
+      "job_key": "dbdb4862ebc775dd8a5c3769391a4ff9e1d5d05451ad18fa848d51e508ce003c",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/dbdb4862ebc775dd8a5c3769391a4ff9e1d5d05451ad18fa848d51e508ce003c/73387142550b4f3a83de70886cbccc06/inference_journal.jsonl",
+        "sha256": "326f2692ce68d2516e3e7894ac119205d31df4aea7a4d13456f3b2d43c17453a"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/dbdb4862ebc775dd8a5c3769391a4ff9e1d5d05451ad18fa848d51e508ce003c/73387142550b4f3a83de70886cbccc06/settlement.json",
+        "sha256": "567dc2a8a0d62afa9a98a1f881e5b829b185efd50f5419518629ccf8b8c2058c"
+      },
+      "costs": {
+        "cpu_seconds": 14.301912626999979,
+        "gpu_energy_joules": 30367.276,
+        "gpu_seconds": 180.02590532999602,
+        "input_tokens": 120715,
+        "output_tokens": 7487,
+        "requests": 91,
+        "wall_seconds": 180.6130932539818
+      }
+    },
+    {
+      "block_index": 15,
+      "position_in_block": 2,
+      "job_key": "6bd0f8a12745f35fe3c77c1f5808179d8c09c6883926f2cee82b9c9bcd3c3485",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6bd0f8a12745f35fe3c77c1f5808179d8c09c6883926f2cee82b9c9bcd3c3485/30e2b62950d3402191b918a38ce20827/inference_journal.jsonl",
+        "sha256": "683ce35f02e3eebcff950fb800445c30c6a068aa2beaaa6832386c37dc8f7cf9"
+      },
+      "ordinary_collections": 90,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/6bd0f8a12745f35fe3c77c1f5808179d8c09c6883926f2cee82b9c9bcd3c3485/30e2b62950d3402191b918a38ce20827/settlement.json",
+        "sha256": "3d49d50025aebd565e3fcd49d2c7ff4f28c48f7c3281357fcdfb2ea7d4db335b"
+      },
+      "costs": {
+        "cpu_seconds": 13.089754591999963,
+        "gpu_energy_joules": 34345.393,
+        "gpu_seconds": 180.47414139998727,
+        "input_tokens": 129389,
+        "output_tokens": 9104,
+        "requests": 91,
+        "wall_seconds": 181.06485293401056
+      }
+    },
+    {
+      "block_index": 15,
+      "position_in_block": 3,
+      "job_key": "f5f0b2f1a6666f9298ca529609b928b32793d68c4c4a98d6b01fc1bdc533ae80",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f5f0b2f1a6666f9298ca529609b928b32793d68c4c4a98d6b01fc1bdc533ae80/a9077f23b9634b09bfba8e50576f156a/inference_journal.jsonl",
+        "sha256": "69d45891161c6980095e8deba6e1f1ad6b9d363fc7288093aa5ffd357ad0e27f"
+      },
+      "ordinary_collections": 91,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/f5f0b2f1a6666f9298ca529609b928b32793d68c4c4a98d6b01fc1bdc533ae80/a9077f23b9634b09bfba8e50576f156a/settlement.json",
+        "sha256": "d668e807f0598286ed4079ef5437a2dcbd00dd072cd253aab6e765673b64d50f"
+      },
+      "costs": {
+        "cpu_seconds": 16.077653054000052,
+        "gpu_energy_joules": 28736.734,
+        "gpu_seconds": 180.0249417220184,
+        "input_tokens": 118924,
+        "output_tokens": 6898,
+        "requests": 91,
+        "wall_seconds": 180.5997063620016
+      }
+    },
+    {
+      "block_index": 16,
+      "position_in_block": 0,
+      "job_key": "ce9614656fcd612fec3f9cb393891357f0e3fbc90e9c7e14490e2a2ca41e96e2",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/ce9614656fcd612fec3f9cb393891357f0e3fbc90e9c7e14490e2a2ca41e96e2/2889feaeb31445fb8ba6f0ef6e9535be/inference_journal.jsonl",
+        "sha256": "4ac64855714605d77058a7b7cc9c7f70e02a53b803826dbae34bd4650a27b695"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/ce9614656fcd612fec3f9cb393891357f0e3fbc90e9c7e14490e2a2ca41e96e2/2889feaeb31445fb8ba6f0ef6e9535be/settlement.json",
+        "sha256": "97cc1b1d2fda48c8041cbd35e5a14675600b550b16c4bbc04b63e772100d8312"
+      },
+      "costs": {
+        "cpu_seconds": 14.270943222000028,
+        "gpu_energy_joules": 30316.177,
+        "gpu_seconds": 180.09213051901315,
+        "input_tokens": 119224,
+        "output_tokens": 7622,
+        "requests": 93,
+        "wall_seconds": 180.68457102699904
+      }
+    },
+    {
+      "block_index": 16,
+      "position_in_block": 1,
+      "job_key": "2408c4c7bf768f3604ebb2107e5fceec6d1610f330cfe297aa938da51ab6c261",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/2408c4c7bf768f3604ebb2107e5fceec6d1610f330cfe297aa938da51ab6c261/870bfac778b943c19a5117b1a6667c9a/inference_journal.jsonl",
+        "sha256": "b3aab30d98661174a7a8aa81c2d0e231c62fb459ec6b3da8fe9ec9364d0e0a1b"
+      },
+      "ordinary_collections": 89,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/2408c4c7bf768f3604ebb2107e5fceec6d1610f330cfe297aa938da51ab6c261/870bfac778b943c19a5117b1a6667c9a/settlement.json",
+        "sha256": "2ab91dff42c65b760bdc07706ed20d7f7490883a392af32b8f0b66e44a1dc9cf"
+      },
+      "costs": {
+        "cpu_seconds": 12.547024696999983,
+        "gpu_energy_joules": 32205.276,
+        "gpu_seconds": 180.0902342350164,
+        "input_tokens": 119266,
+        "output_tokens": 8713,
+        "requests": 90,
+        "wall_seconds": 180.67850669001928
+      }
+    },
+    {
+      "block_index": 16,
+      "position_in_block": 2,
+      "job_key": "aae2983ebd47deb1a9d5397ba8c85ed4432d8585728701e3875a98f48e7654e3",
+      "journal": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aae2983ebd47deb1a9d5397ba8c85ed4432d8585728701e3875a98f48e7654e3/a34ad173e0d941c68342b86216b752cd/inference_journal.jsonl",
+        "sha256": "0c116a22103f2a65350d518d52a18fd41868b5acaf2258e28e2c8ef564b415be"
+      },
+      "ordinary_collections": 92,
+      "settlement": {
+        "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/aae2983ebd47deb1a9d5397ba8c85ed4432d8585728701e3875a98f48e7654e3/a34ad173e0d941c68342b86216b752cd/settlement.json",
+        "sha256": "14675db264d5c715a7c862e83d4c1e2571cc43b49cf0712c7c889c9f7452a3dd"
+      },
+      "costs": {
+        "cpu_seconds": 14.83763176499997,
+        "gpu_energy_joules": 29111.324,
+        "gpu_seconds": 180.08368921699002,
+        "input_tokens": 118646,
+        "output_tokens": 7112,
+        "requests": 93,
+        "wall_seconds": 180.65158206800697
+      }
+    }
+  ],
+  "failed_attempt": {
+    "job_key": "318c018754e9b2973642f61d40fad5730dabf1c67c588c1c17c05a3b2548b527",
+    "attempt": "82dd3ee3e4de47fc8ed440e85b375da2",
+    "block_index": 16,
+    "position_in_block": 3,
+    "failure": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/318c018754e9b2973642f61d40fad5730dabf1c67c588c1c17c05a3b2548b527/82dd3ee3e4de47fc8ed440e85b375da2/failure.json",
+      "sha256": "ae035198dffaede87dee96d03a03ec2dbdfa19665e33fd919f72eab8305f2205"
+    },
+    "settlement": {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/memory_evaluation_v1/run0/measurements/episodes/318c018754e9b2973642f61d40fad5730dabf1c67c588c1c17c05a3b2548b527/82dd3ee3e4de47fc8ed440e85b375da2/settlement.json",
+      "sha256": "a14f7ab1e763aa0880d3cdf8fefe61de60437ad76a004f7299ab7d06f2f478ca"
+    },
+    "costs": {
+      "cpu_seconds": 13.018809115999943,
+      "gpu_energy_joules": 28980.779,
+      "gpu_seconds": 163.53107123699738,
+      "input_tokens": 120667,
+      "output_tokens": 7601,
+      "requests": 91,
+      "wall_seconds": 164.02090160999796
+    },
+    "request_id": "r-90",
+    "collection_attempt_time": 160.9,
+    "causal_available_sim_time": 160.95441028400091,
+    "prematurity_seconds": 0.05441028400090886,
+    "plan_admitted": false,
+    "unknown_usage_request_ids": []
+  },
+  "actual_calls_to_stop": 6194,
+  "task_outcomes_inspected": false,
+  "scope": "Journal ordering, causal receipt times, terminal usage and execution error only; no completion score, valid-task count or arm performance readout."
+}
