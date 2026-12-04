@@ -200,38 +200,24 @@ where $\tau$ is decision latency, $B$ serialized message bytes, $\sigma$ packet 
 
 This example shows that greater local fractional coverage can reduce realized service. Packet loss, different model choices, redundant readings that improve accuracy or later rounds can reverse the comparison. We selected the timing range in an earlier CPU sweep with synthetic latencies and used that sweep only for development.
 
-\section{Separate Frozen Studies and Fair Comparisons}
-Table~\ref{tab:design} summarizes the \emph{original study} and the \emph{fresh replication}. The original crossed both selectors with both encodings on seeds 9141000 through 9141031 and included capacity and ordering controls. After reviewing results and auditing trajectories, we corrected the shared capability information and fixed the replication design before its first main call. Fresh seeds 9151000 through 9151031 are disjoint from every prior set. We report both studies separately. We retained the original outcomes, held the hypothesis margins fixed and kept the prespecified sample sizes.
+\section{Study Design and Replication}
+We tested whether choosing fewer readings helps the station verify more tasks on time. Table~\ref{tab:design} separates the choice of records from the way the model names them.
 
 \begin{table}[t]
-\caption{Prospectively specified evaluations. $J$ denotes the full set and $M$ the certificate. Primary generations are averaged within worlds. Pilots assess feasibility and are excluded from the main contrasts. All runs use the model without further training.}\label{tab:design}
+\caption{Planned comparisons and the one-sided 95\% lower bounds required for each.}\label{tab:design}
 \centering\small
-\begin{tabularx}{\textwidth}{@{}lXrr@{}}\toprule
-Block & Conditions & \shortstack{Model\\calls} & \shortstack{CPU\\episodes} \\\midrule
-Fresh primary & 32 worlds, cap 4, two generations, $J/M$ compact, constrained link &128&64\\
-Fresh generous & Same 32 worlds, one generation, $J$ literal/compact and $M$ compact &96&64\\
-Fresh pilot & Two separate worlds with the same feasibility criteria &10&8\\\midrule
-Original main & 32 worlds, factorial design with caps of two and six as controls &464&176\\
-Original ordering & 32 worlds, constrained and generous links, $M$ sent before $J\setminus M$ &0&64\\
-Original pilot & Six separate worlds with the same feasibility criteria &78&42\\\bottomrule
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.29\textwidth}@{}}\toprule
+Test & Paired conditions & Required lower bounds \\\midrule
+Selection (H1) & Full set or minimum certificate on a constrained link. Both use compact references and support the same tasks. & Service gain above five percentage points.\\
+Encoding (H2) & Literal or compact references for the same full set on a generous link. & Output token saving above 20\% and service difference above $-5$ percentage points.\\\bottomrule
 \end{tabularx}
 \end{table}
 
-Both studies alternate host failure and network partition by seed index. The seed modulo three sets the constrained deadline to 24, 26 or 28\,s. Each world has two tasks requiring two sources and one requiring a single source, with randomized sites and weights. The cap is four records. Generous links allow 2,048\,B/s and 40\,s for delivery. These simulated worlds were designed for complementary evidence. The replication compares selectors with compact references under deadline pressure and tests encoding on generous links. It includes the conventional controls. To limit inference costs, we restricted the primary literal comparison, the caps of two and six, and the ordering control to the original study before the replication began.
+The original study used Qwen3-8B~\cite{qwen} in 32 simulated worlds and also examined record limits and transmission order. After auditing the original trajectories, we corrected the description of motion limits for every replication variant and ran the same model in 32 new worlds reserved for the replication. Within each world, paired variants faced the same tasks and the same disruption, either a relay failure or a network partition. The main comparisons allowed up to four records. Deadlines were 24, 26 or 28\,s on constrained links and 40\,s on generous links.
 
-Original development used 224 CPU episodes with synthetic latencies and seven production CPU checks. Its pilot used 78 calls across six worlds. The replication used 16 production checks without the model and ten calls across two pilot worlds. Both pilots met the minimums for pruning exposure (80\%) and plan admission (90\%). On generous links, compact encoding also reached the required 80\% of the corresponding conventional mean service. These criteria determined whether the main study was feasible. A bookkeeping error charged a conventional row against the pilot model call limit. Before inspecting outcomes, we completed the four unstarted CPU rows, kept all ten calls and fourteen sealed rows, and corrected the runner before freezing the main design. No model call was repeated.
+We measured service as the fraction of total task weight the station verified on time. Before each main evaluation, we specified this endpoint, the sample size and the decision margins. We excluded feasibility pilots, retained failed plans and reported each study separately. We averaged the two primary runs per condition within each world, then used a paired bootstrap across worlds to estimate uncertainty~\cite{bootstrap}. H1 also required an opportunity to remove a record in at least 80\% of primary decisions. On generous links, each selector with compact references had to deliver at least 80\% of the mean service of its conventional forwarder. We assessed H2 only if H1 passed.
 
-All calls use Qwen3-8B in BF16, pinned revision \texttt{b968826d} (full snapshot in~\cite{qwen}). We disabled thinking and set temperature to 0.7, top-$p$ to 0.8 and top-$k$ to 20. We ran vLLM 0.11.0 on one local RTX 5000 Ada (32\,GB) with two slots and a context of 4,096 tokens. Episodes ran sequentially. Output is capped at 192 tokens, except the original declared 384-token cap-six control. Token accounting includes the chat template. Randomized blocks and cyclic variant order limit ordering effects. Packet draws are keyed by world, sender, receiver, time and fragment. Differences in latency can therefore change which packets are lost even with paired seeds.
-
-The primary endpoint is normalized delivered weighted service,
-\begin{equation}
- U=\frac{\sum_t w_t\ind[\text{gateway validly completes }t]}{\sum_t w_t}.
-\end{equation}
-We average the two primary generations within each world and bootstrap paired worlds with 20,000 draws and a fixed seed~\cite{bootstrap}. In each study, H1 requires the one-sided 95\% lower bound for $U_{M,\mathrm{compact}}-U_{J,\mathrm{compact}}$ to exceed 0.05, exposure of at least 0.8 and both service ratios on generous links to reach 0.8. We test H2 only if H1 passes. For compact versus literal $J$, the lower bound must exceed 20\% for output token savings and $-0.05$ for the service difference on generous links. Other contrasts are descriptive. We closed each stage before reviewing outcomes and kept the original endpoints, sample sizes and storyboard case.
-
-The original primary factorial has 256 model and 64 CPU episodes. The generous factorial has 128 and 64. The cap of six uses 16 worlds and three output settings (literal 192, compact 192 and literal 384), giving 48 model and 16 CPU episodes. The cap of two uses the same 16 worlds and both compact selectors (32 model and 32 CPU episodes). Capacity checks require identical selected IDs and useful service on generous links. A prespecified ordering control sends $M$ first and the partial remainder second to test ordering as an alternative to deletion.
-
-An earlier study of exact fractional selection in 24 worlds favored complete sets (44.8\% versus 27.3\% service). With a cap of six, generative service fell to 4.1\% versus 91.7\% for conventional forwarding, and 82/96 outputs were truncated. These historical outcomes do not test the present certificate method or establish evolutionary gains.
+The fresh worlds test whether the predicted benefit recurs under the corrected interface. Future studies can repeat the comparison with a different model or radio link and ask whether certificates still help the station verify more work on time from the evidence the relay already holds.
 
 \section{Measured Improvements and Their Practical Value}
 \subsection{Primary Service in the Fresh and Original Studies}
