@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def module(name,path):
  s=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 resource=module('compact_resource_test','analysis/audit_compact_resources_v1.py')
-report=module('compact_report_test','manuscript/compact/write_results.py')
+report=module('compact_report_test','manuscript_archive/compact/write_results.py')
 class CompactPublicationTests(unittest.TestCase):
  def test_report_refuses_partial_status_before_any_outcome_access(self):
   with self.assertRaisesRegex(ValueError,'complete actual'):report.validate({'status':'running'},None,None)

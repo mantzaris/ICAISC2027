@@ -1,6 +1,12 @@
-# Completed: fresh replication integrated into the self-contained paper
+# Current manuscript
 
-The publication revision is complete. Current paper:
+[Open the paper](manuscript/main.pdf) or [edit the source](manuscript/main.tex). The bibliography and four figure PDFs are in the same directory. Build instructions are in the [project README](README.md).
+
+## Reviewed replication baseline
+
+The following record describes the reviewed version at commit `7196abc`. Its [PDF](manuscript_archive/execution_evidence_v3/paper.pdf) and [visual review](manuscript_archive/execution_evidence_v3/visual_review.json) are in the archive. Paths in the historical commands refer to that commit.
+
+Reviewed paper at that commit:
 `manuscript/execution_evidence_v3/paper.pdf`, 12 pages, four multi-panel figures,
 two tables and one algorithm. Delivered as
 `ICAISC2027-execution-aware-evidence-paper-with-replication.pdf` in the chat outputs.
