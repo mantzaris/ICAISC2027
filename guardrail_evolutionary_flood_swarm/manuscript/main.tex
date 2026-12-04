@@ -102,7 +102,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Locally useful evidence can become operationally harmful when its generation and transmission delay completed-task evidence beyond a deadline. We study a minimum structural certificate that preserves exactly the fully supported task set, paired with request-scoped aliases that shorten model references while retaining authentic sensor records. We prospectively replicate an initial factorial study on 32 fresh simulated worlds using actual Qwen3-8B inference and accurate shared physical limits. In the replication, certificate selection raises delivered weighted service from \JointCompact\% to \MinCompact\%, a \CompactGain-point gain (95\% world-bootstrap interval \CompactCI). Its one-sided lower bound of \CompactLower\ points exceeds the unchanged five-point primary margin. Eighteen paired uploads exhibit late full evidence and timely certificates with identical complete-task support. Compact references reduce output tokens by \TokenSaving\% and mean response time from \JointLatency\ to \CompactLatency\,s, but their secondary service-preservation criterion fails. Original and replication outcomes remain separate; conventional forwarding remains strong, and navigation improvement is untested. The contribution is a checkable evidence-selection method and a measured evidence-to-execution mechanism, with explicit limits on efficiency, autonomy and generalization.
+In flood monitoring, a robot swarm must deliver readings from scattered sensors in time for a receiving station to verify local conditions.
+On a disrupted link, a reading that adds only partial evidence for one site can hold up an entire message carrying sufficient evidence for others.
+We introduce a minimum structural certificate for a relay guided by a language model. The certificate is the smallest subset of a candidate message that still provides readings from enough distinct sensors for every task the full message supports.
+The model can use short record identifiers that a guardrail checks against the original readings before transmission.
+In an initial study and a replication on new scenarios, we ran the model and traced its decisions through simulated radio delivery after relay failures or breaks in connectivity.
+Certificates increased average on-time task completion, weighted by task priority, in both studies. Only the replication established a gain beyond the prespecified margin.
+In some paired runs, the certificate arrived on time and the full message supporting the same tasks arrived late.
+Short identifiers also reduced output length and response time, although their effect on task completion remained uncertain.
+Choosing which readings travel together can therefore help a disrupted swarm complete more monitoring work with the evidence it already holds.
 \keywords{Generative agents \and Evidence selection \and Swarm resilience \and Communication constraints \and Provenance}
 \end{abstract}
 
