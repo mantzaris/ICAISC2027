@@ -8,6 +8,8 @@ The four figure PDFs sit beside the source. To rebuild `main.pdf` and keep tempo
 latexmk -pdf -emulate-aux-dir -auxdir=../work/latex main.tex
 ```
 
+The author list is in comments below the anonymous header in `main.tex`. The [ICAISC author requirements](docs/conference_requirements.md) describe the review PDF and the separate named source package.
+
 Earlier manuscripts and build records are in [the archive](manuscript_archive/). The historical commands below use the original layout at commit `7196abc`.
 
 ## Earlier reduced exploratory study

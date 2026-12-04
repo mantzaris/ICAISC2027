@@ -1,10 +1,25 @@
-% Build with latexmk -pdf main.tex from this directory.
+% In manuscript/, use latexmk -pdf -emulate-aux-dir -auxdir=../work/latex main.tex.
 \documentclass[runningheads,orivec]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,amsmath}
 \usepackage[varvw]{newtxmath}
 \usepackage{graphicx,booktabs,tabularx,microtype,algorithm,algpseudocode,placeins}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\urlstyle{rm}
+\renewcommand{\UrlFont}{\color{blue}\rmfamily}
+
+% Older LNCS installations can export the same figure descriptions as v2.25.
+\ifdefined\Description\else
+  \newwrite\figuredescriptions
+  \AtBeginDocument{\immediate\openout\figuredescriptions=DescriptionTexts.txt}
+  \newcommand{\Description}[1]{%
+    \begingroup
+    \advance\value{figure} by 1
+    \immediate\write\figuredescriptions{\arabic{figure} (Fig. \thefigure) - \detokenize{#1}}%
+    \endgroup}
+  \AtEndDocument{\immediate\closeout\figuredescriptions}
+\fi
 
 % Study values used in the text, tables, and captions.
 \newcommand{\OldCompactGain}{16.6}
@@ -69,12 +84,22 @@
 \newcommand{\ind}{\mathbf{1}}
 \title{Generative Agentic Swarms with Embedded Guardrail Enforcers: Execution-Aware Evidence for Resilient Monitoring}
 \titlerunning{Execution-Aware Evidence for Resilient Generative Swarms}
-\author{Anonymous author(s)}\authorrunning{Anonymous author(s)}\institute{Anonymous institution}
+\author{Anonymous author(s)}
+\authorrunning{Anonymous author(s)}
+\institute{Anonymous institution}
+
+% For named submissions, replace the anonymous header above with this author block.
+% \author{Alexander V. Mantzaris\inst{1,\boxtimes}\orcidID{0000-0002-0026-5725}
+%   \and James H. Korris\inst{2}}
+% \authorrunning{A. V. Mantzaris and J. H. Korris}
+% \institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences,\\
+%   University of Central Florida, Orlando, FL 32816, USA\\
+%   \(\boxtimes\) Corresponding author \email{alexander.mantzaris@ucf.edu}
+%   \and Creative Technologies Inc., Los Angeles, CA, USA\\
+%   \email{james.korris@cretecinc.com}}
+% \hypersetup{pdfauthor={Alexander V. Mantzaris and James H. Korris}}
+
 \begin{document}
-\raggedbottom
-\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.9}
-\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \maketitle
 \begin{abstract}
 Locally useful evidence can become operationally harmful when its generation and transmission delay completed-task evidence beyond a deadline. We study a minimum structural certificate that preserves exactly the fully supported task set, paired with request-scoped aliases that shorten model references while retaining authentic sensor records. We prospectively replicate an initial factorial study on 32 fresh simulated worlds using actual Qwen3-8B inference and accurate shared physical limits. In the replication, certificate selection raises delivered weighted service from \JointCompact\% to \MinCompact\%, a \CompactGain-point gain (95\% world-bootstrap interval \CompactCI). Its one-sided lower bound of \CompactLower\ points exceeds the unchanged five-point primary margin. Eighteen paired uploads exhibit late full evidence and timely certificates with identical complete-task support. Compact references reduce output tokens by \TokenSaving\% and mean response time from \JointLatency\ to \CompactLatency\,s, but their secondary service-preservation criterion fails. Original and replication outcomes remain separate; conventional forwarding remains strong, and navigation improvement is untested. The contribution is a checkable evidence-selection method and a measured evidence-to-execution mechanism, with explicit limits on efficiency, autonomy and generalization.
@@ -93,7 +118,7 @@ Language-mediated coordination is established in LLM2Swarm~\cite{llm2swarm}, rob
 Delay-dependent value of information is established in control~\cite{voi}. VIL2C balances message value against latency and stops reception when sufficient information has arrived~\cite{vil2c}. Strong conventional comparators are also needed for deadline-aware LLM scheduling~\cite{deadline}. Our narrower contribution holds the fully supported task set fixed while separately intervening on record selection and reference encoding, and traces actual generated actions through physical delivery. We claim neither the first information--latency tradeoff nor the first compact agent protocol.
 
 \section{Method: Preserve Task Support, Reduce Execution Burden}
-\subsection{Private evidence and the shared physical setting}
+\subsection{Private Evidence and the Shared Physical Setting}
 Eight simulated bodies comprise six sensor sources, a primary relay and a standby. They start at specified positions with zero initial speed; the unchanged motion controller can accelerate them and enforce collision clearance. A shared conventional prefix announces tasks, acquires readings at 4\,s, and exchanges records over lossy links. At 10\,s, either the primary fails or a partition separates it from the gateway. At 12\,s, a common local-contact rule permits one relay decision. The model sees only causally received tasks, private records, public geometry, local contacts and bounded memory. It has no access to evaluator truth, a global observation store or future faults.
 
 An immutable record identifies its physical sensor, host, acquisition time, location, modality, value and quality. Gateway completion requires distinct physical sources, acquisition after release, delivery by deadline, spatial eligibility, freshness and the accuracy check. Copied records and replicated software do not add a sensor. The model may choose one to four actions; a shared prompt requests an immediate single upload of useful visible records, empty \texttt{requires}, and no optional reflection. This instruction encourages a bundle without hard-coding the generated plan.
@@ -101,11 +126,12 @@ An immutable record identifies its physical sensor, host, acquisition time, loca
 Physics advances in 0.1\,s ticks while inference is pending. A response becomes actionable no earlier than its measured availability. Full evidence is serialized into messages with 480-byte payload fragments and 32-byte headers; a 512-byte transmitter token bucket controls service. A gateway sees a message only after full reassembly. Prefix links use 2,048\,B/s. At 12\,s, the constrained arm switches relay service to 32\,B/s while preserving accumulated tokens; link loss is 0.03 and propagation delay is uniform over 0.1--0.6\,s. The rate is a deliberate mechanism stress condition, not a measured flood-radio operating point.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\textwidth]{01_storyboard.pdf}
+\centering\includegraphics[width=.96\textwidth]{01_storyboard.pdf}
+\Description{Three maps show the relay failing 10 seconds into the original episode and the standby taking over. A timeline shows the four-record upload arriving at 25.8 seconds and its three-record certificate at 19.8 seconds, on opposite sides of the 24-second deadline. Both selections support the same two tasks. The final diagram shows short references being decoded back to full sensor records for transmission.}
 \caption{Original-study episode and the two method components. A--C show acquired/shared evidence, the relay failure at 10\,s and the standby's gateway path. D shows the recorded decision-to-queue interval (light) and subsequent queueing/delivery interval (dark). A full four-record upload arrives at 25.8\,s, after the 24\,s deadline; its three-record certificate arrives at 19.8\,s, changing delivered service from \StoryJointService\% to \StoryMinService\%. E shows the preserved task set and the separate alias/decode path: short model references still produce full-record radio payloads. Task tags give ID(weight, required sources). Seed \StorySeed\ and repeat zero were fixed before the original evaluation. The same example is retained, without selecting a favorable replacement from the fresh replication.}\label{fig:story}
 \end{figure}
 
-\subsection{Exact preservation of fully supported tasks}
+\subsection{Exact Preservation of Fully Supported Tasks}
 For a locally known task $t$ with weight $w_t$ and required source count $k_t$, let $n_t(S)$ count distinct eligible physical sensors represented in records $S$. Eligibility includes the locally checkable spatial, temporal and modality rules. Define
 \begin{equation}
  W(S)=\sum_t w_t\ind[n_t(S)\geq k_t],\qquad
@@ -150,14 +176,14 @@ At cap four, at most 16 subsets are checked; the bounded general interface allow
 
 Algorithm~\ref{alg:method} describes the corrected interface used in the fresh replication; the original factorial study omitted explicit motion limits from $m$. Both selectors and encodings share the same physical-capability information within the replication. Its runtime validator checks schema, references and plan admission. Separately, the offline auditor verifies that the final projected observation list equals $S$ and still supports $K$ in every reported decision. This audit assertion is not an additional online controller or a correction of generated actions.
 
-\subsection{Compact references and guardrail boundaries}
+\subsection{Compact References and Guardrail Boundaries}
 Each request binds the selected immutable IDs to a bijection, scoped by request identity and a digest of the complete original context. The compact encoding uses $e_0,e_1,\ldots$; the literal encoding uses the original IDs. Both share the same semantic action grammar, targets, sampling handle and common instruction. Empty \texttt{requires} is legal in both: action references are independently checked, so the literal baseline is not forced to duplicate identifiers.
 
 The model chooses every action and transmitted reference. The adapter validates the wire proposal, translates only explicit references and validates the decoded plan against the original private context. Unknown, stale or altered bindings are rejected. It does not insert transmissions or repair malformed proposals. Raw server text, binding and decoded text are retained independently. Aliases shorten model transport; full authentic records still cross the simulated radio. Pruning changes physical payloads as well as the model view.
 
 These guardrails do not guarantee physically useful plans. The corrected interface supplies current speed and the actual limits: speed 0.5\,m/s, acceleration 0.25\,m/s$^2$, turn rate 1\,rad/s, body radius 0.25\,m, minimum center separation 0.5\,m, move-completion radius 0.25\,m, sensing radius 2\,m and sampling period 1\,s. Shared instructions distinguish initial velocity from a speed ceiling, request free waypoints, and account for acceleration, turns, clearance, inference and radio time before choosing travel. These are common physical facts, not task-coverage hints, hidden evidence or repaired actions. The underlying physics, action semantics, selectors, model and sampling settings are unchanged. Sect.~\ref{sec:failure} explains the trajectory evidence motivating this correction.
 
-\subsection{Why additional evidence can reduce delivered service}
+\subsection{Why Additional Evidence Can Reduce Delivered Service}
 For a loss-free atomic upload, write arrival time as
 \begin{equation}\label{eq:arrival}
  A(S)=a+\tau(S)+\sigma(B(S),R,b_0)+D,
@@ -167,7 +193,7 @@ where $\tau$ is decision latency, $B$ serialized message bytes, $\sigma$ packet 
 This is a sufficient counterexample to monotonicity of realized service in local fractional coverage. It is not a dominance theorem: loss, changed model choices, accuracy-enhancing redundancy and future rounds can reverse the comparison. A prior CPU sweep with synthetic latencies selected the timing-stress range; it supplies development evidence only.
 
 \section{Separate Frozen Studies and Fair Comparisons}
-We distinguish the \emph{original study} from the \emph{fresh replication}. The original study used seeds 9141000--9141031, a full selector-by-encoding factorial, capacity controls and a conventional ordering control. After its readout and a trajectory audit, we specified a shared capability correction and froze the replication before any fresh main call. Its seeds 9151000--9151031 are disjoint from all prior banks. We retain the original outcomes and unchanged hypothesis margins; no cross-study pooling or outcome-based extension is used.
+Table~\ref{tab:design} summarizes the \emph{original study} and the \emph{fresh replication}. The original study used seeds 9141000--9141031, a full selector-by-encoding factorial, capacity controls and a conventional ordering control. After its readout and a trajectory audit, we specified a shared capability correction and froze the replication before any fresh main call. Its seeds 9151000--9151031 are disjoint from all prior banks. We retain the original outcomes and unchanged hypothesis margins; no cross-study pooling or outcome-based extension is used.
 
 \begin{table}[t]
 \caption{Separate prospectively fixed evaluations. $J$: full selection; $M$: certificate. Primary generations are averaged within each world. Pilots are feasibility-only and excluded from main contrasts. No training is added.}\label{tab:design}
@@ -200,20 +226,20 @@ The original primary factorial contains 256 model and 64 CPU episodes; its gener
 An earlier 24-world exact-fractional-selector study favored complete sets (44.8\% versus 27.3\% service). Its cap-six results were at a floor: 4.1\% generative versus 91.7\% conventional service, with 82/96 truncated outputs. These historical outcomes do not test the present certificate method or establish evolutionary gains.
 
 \section{Measured Improvements and Their Practical Value}
-\subsection{Fresh primary support; separate original outcome}
+\subsection{Primary Service in the Fresh and Original Studies}
 The replication raises service from \JointCompact\% to \MinCompact\%, a \CompactGain-point gain with 95\% interval \CompactCI. Its one-sided lower bound is \CompactLower\ points, above the unchanged five-point H1 margin. Exposure is \Exposure\%; generous compact service ratios are \GenerousJointRatio\% for $J$ and \GenerousMinRatio\% for $M$, exceeding the 80\% usefulness gate. Thus fresh H1 is \HOne. Of 32 world differences, \WorldPositive\ are positive, \WorldZero\ zero and \WorldNegative\ negative; the gain is not uniform across worlds.
 
 The original study's gain was \OldCompactGain\ points, interval \OldCompactCI, but its \OldCompactLower-point one-sided bound failed the five-point margin. Original H1 remains unsupported and original H2 remains gated. Its literal-selector gain of \OldLiteralGain\ points, interval \OldLiteralCI, is descriptive. Figure~\ref{fig:service} keeps the two primary estimates separate. Differences between world banks and interface versions prevent attributing the old/new contrast solely to the capability correction.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\textwidth]{02_service.pdf}
+\centering\includegraphics[width=.96\textwidth]{02_service.pdf}
+\Description{In the fresh study, full sets deliver 49.3 percent of the task weight and certificates deliver 72.9 percent. Of 32 paired worlds, 11 favor certificates, 20 are tied and one favors full sets. The one-sided lower bounds on the gain are 3.2 points in the original study and 13.6 in the fresh study. Only the fresh bound exceeds five points.}
 \caption{Primary service evidence. A: fresh compact-selector means. B: all 32 fresh world differences, averaging two generations first. C: separate original and fresh estimates with 95\% two-sided intervals; triangles mark one-sided 95\% lower bounds and the dashed line marks the five-point margin. Only the fresh bound clears that margin. Studies are not pooled; C is not a causal test of the interface correction.}\label{fig:service}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[!t]
 \caption{Measured benefits and their limits. Service differences are percentage points; brackets are paired-world 95\% intervals. Original and fresh hypotheses are evaluated separately.}\label{tab:results}
 \centering\small
-\renewcommand{\arraystretch}{1.10}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
 Comparison & Measured effect & Practical value and qualification \\\midrule
 Certificate,\newline original & $+\OldCompactGain$ \OldCompactCI\newline Lower bound \OldCompactLower & Positive estimate; original five-point H1 failed.\\
@@ -225,28 +251,30 @@ Record payload, fresh & \PayloadJoint\ $\to$ \PayloadMin\,B\newline \PayloadSavi
 \end{tabularx}
 \end{table}
 
-\subsection{Efficiency persists, but H2 does not pass}
-For generous-link full sets, compact output averages \CompactTokens\ versus \JointTokens\ tokens. Mean paired proportional saving is \TokenSaving\%, interval \TokenSavingCI; its \TokenLower\% one-sided lower bound exceeds 20\%. Mean response time falls from \JointLatency\ to \CompactLatency\,s, a \LatencySaving\,s saving (interval \LatencyCI) and \LatencyPercent\% reduction in the ratio of means. These token and latency percentages use different stated summaries.
+\subsection{Encoding Efficiency and the H2 Service Criterion}
+For generous-link full sets (Fig.~\ref{fig:costs}), compact output averages \CompactTokens\ versus \JointTokens\ tokens. Mean paired proportional saving is \TokenSaving\%, interval \TokenSavingCI; its \TokenLower\% one-sided lower bound exceeds 20\%. Mean response time falls from \JointLatency\ to \CompactLatency\,s, a \LatencySaving\,s saving (interval \LatencyCI) and \LatencyPercent\% reduction in the ratio of means. These token and latency percentages use different stated summaries.
 
 H2 is reached after fresh H1, but is \HTwo: generous-link encoding service differs by $+\EncodingService$ points, interval \EncodingServiceCI, with a \EncodingLower-point lower bound below $-5$. The interval does not establish harm, and it also does not establish the required service preservation. Lower generation cost therefore survives as an observed engineering benefit, without a formal efficiency-without-service-loss claim.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\textwidth]{03_costs.pdf}
+\centering\includegraphics[width=.96\textwidth]{03_costs.pdf}
+\Description{Paired points show fewer output tokens and shorter responses with compact references on generous links. Separate bars show smaller radio payloads with certificate selection under the same conventional forwarder. The one-sided lower bound for the encoding service difference is minus 7.4 points, below the required minus 5.}
 \caption{Fresh cost and service tradeoffs. A--B pair each of 32 generous-link worlds' literal and compact full-set responses; diamonds mark means. C uses the same conventional forwarder to isolate full-record payload size, including protocol overhead. D shows the encoding service difference with its 95\% interval, one-sided lower bound (triangle), and $-5$-point margin. Token savings pass their component; service preservation fails, so H2 is unsupported.}\label{fig:costs}
 \end{figure}
 
 The conventional payload comparison changes \PayloadJoint\ to \PayloadMin\,bytes (\PayloadSaving\% reduction), without zero-upload failures inflating the saving. Aliases shorten model references; they do not replace radio records. Fresh compact-selector response means are \PrimaryJointLatency\ versus \PrimaryMinLatency\,s. Selection and reference encoding are distinct interventions, and neither guarantees deadline success.
 
-\subsection{A repeated mechanism with a checkable invariant}
+\subsection{A Repeated Mechanism with a Checkable Invariant}
 In both studies, $C(J)=C(M)$ in all 64 paired primary compact decisions, and $J$ has strictly greater fractional support in every pair. The fresh audit identifies \MechanismPairs\ pairs in which both models upload every selected record once, full evidence arrives late, and certificates realize their supported service on time. The original count is 15. These are episode pairs, not additional independent worlds or an unbiased success rate conditional on transmission.
 
 Figure~\ref{fig:story} retains the original prospectively selected case: $C(J)=C(M)=\{t_0,t_2\}$ while a partial $t_1$ record is removed. The 871-to-690-byte change moves arrival from 25.8 to 19.8\,s around a 24\,s deadline; service rises from 0 to 90.9\%. It illustrates the same mechanism observed in the fresh bank, without replacing the anecdote after seeing new outcomes. The value is a checkable distinction between locally available support and support delivered before a deadline.
 
-\subsection{Conventional controls and the mobility correction}\label{sec:failure}
-Fresh conventional service is \PrimaryJointCPU\% for full sets and \PrimaryMinCPU\% for certificates, compared with \MinCompact\% for generative certificates. Thus the replication does not establish general generative superiority. Fresh generous compact service is \GenerousJoint\% for $J$ and \GenerousMin\% for $M$, against conventional \GenerousJointCPU\% and \GenerousMinCPU\%; both usefulness gates pass.
+\subsection{Conventional Controls and the Mobility Correction}\label{sec:failure}
+Fresh conventional service is \PrimaryJointCPU\% for full sets and \PrimaryMinCPU\% for certificates, compared with \MinCompact\% for generative certificates (Fig.~\ref{fig:controls}). Thus the replication does not establish general generative superiority. Fresh generous compact service is \GenerousJoint\% for $J$ and \GenerousMin\% for $M$, against conventional \GenerousJointCPU\% and \GenerousMinCPU\%; both usefulness gates pass.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\textwidth]{04_controls.pdf}
+\centering\includegraphics[width=.96\textwidth]{04_controls.pdf}
+\Description{On the fresh constrained link, generative and conventional certificates deliver 72.9 and 79.0 percent of the task weight. Both generative selectors exceed the 80 percent conventional-service gate on generous links. The lower panels show original-study controls for transmission order and a six-record cap. Sending complete-task evidence first matches certificate-only service.}
 \caption{Strong baselines and explicitly historical controls. A: fresh constrained model/CPU service (bar labels in percent). B: fresh generous model service divided by its corresponding CPU mean; dashed line is the 80\% gate. C: original CPU ordering control; complete-first forwarding matches certificates while retaining the partial remainder. D: original nonbinding cap-six controls, with output caps in tokens. C--D were not repeated in the fresh study and do not represent fresh superiority tests.}\label{fig:controls}
 \end{figure}
 
@@ -256,7 +284,7 @@ The original primary arms generated one $J$ and eleven $M$ move--sample--transmi
 
 The common correction in Algorithm~\ref{alg:method} exposes the actual limits. All 224 fresh main responses were admitted, none truncated, and all chose direct transmission. Each primary arm has 0/64 move plans and 0/64 absent uploads; all outcomes remain in denominators. This supports the primary evidence-selection result under accurate capability information. Because no fresh model plan chose movement, it does not validate navigation to crowded waypoints. We neither disable movement nor repair generated actions, and the separate world banks do not isolate the correction's causal effect.
 
-\subsection{Evidence integrity and resource cost}
+\subsection{Evidence Integrity and Resource Cost}
 Audits cover all 352 fresh main and 18 pilot episodes, plus the original 640 main, 120 pilot and 64 ordering-control episodes. They reconstruct private possession and check source distinctness, timing, accuracy, selection, projection, aliases and radio service. Fifty-five targeted/regression tests and sixteen fresh CPU checks passed. Failed actions retain their costs and outcomes. Calls and tokens reconcile with the model server; checksums and verified backups preserve the evidence.
 
 The fresh study used \Calls\ actual model calls, \InputTokens\ input and \OutputTokens\ output tokens, with zero training or remote inference. Episode GPU collector intervals total \GPUHours\,h and \EnergyMJ\,MJ of board energy. The first-pilot-through-shutdown sample window is \ServerMinutes\,min and \ServerEnergyMJ\,MJ; measurements occupy \StorageMiB\,MiB. Original corresponding totals are 542 calls, 0.7064 episode-GPU hours and 0.3265\,MJ. These are allocation intervals, not kernel-active time; they exclude startup before the first sample, host electricity and physical robots. Storage excludes shared weights, environment, reports and backups. No new trials were run to prepare this revision.
@@ -272,6 +300,9 @@ One model decision follows scripted acquisition and common failover. The study d
 On 32 fresh worlds, certificates improve service by \CompactGain\ points; the \CompactLower-point lower bound exceeds the five-point primary margin. Compact references reduce output tokens by \TokenSaving\% and mean response time by \LatencySaving\,s, but fail the secondary service-preservation criterion. Eighteen fresh upload pairs demonstrate how extra locally useful evidence delays the same supported tasks beyond their deadline. This supports the bounded evidence-selection method, with original outcomes retained and navigation and broader superiority claims left unproven.
 
 \FloatBarrier
+\begin{credits}
+\subsubsection{\discintname} The authors have no relevant competing interests.
+\end{credits}
 \bibliographystyle{splncs04}
 \bibliography{references}
 \end{document}
