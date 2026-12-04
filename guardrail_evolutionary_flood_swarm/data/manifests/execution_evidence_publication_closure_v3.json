@@ -1,0 +1,31 @@
+{
+  "schema": "gprme.execution_publication_closure.v3",
+  "status": "completed_reviewed_reproduced_backed_up",
+  "recorded_utc": "2026-12-04T02:25:40.552664+00:00",
+  "publication_commit": "669d424842b942644d0f87b7aacf3ec5ff593606",
+  "publication": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/execution_evidence_publication_v3.json",
+    "sha256": "a947c7e5c7acfd22b136871e93de73a0a5e42dfd3914585c2abf4270c77491ef"
+  },
+  "backup_receipt": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/data/manifests/closed_evidence_backup_20261204T022509873938Z.json",
+    "sha256": "f2c96a38f92ac64c1ab7488bc872b4ea1a684c1d33cfa4f3c6350544e4bec129"
+  },
+  "backup_archive": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/verified_backups/closed-evidence-20261204T022509873938Z.tar.gz",
+    "sha256": "d38aa37d61c65b36a3f221deff9ea2598ed0989ed5d019011f7fb80ad75500fe",
+    "bytes": 7793283,
+    "verified_members": 115
+  },
+  "backup_scope": "Second copy on the same filesystem, with every member read back and unchanged source inventory; not off-device recovery.",
+  "delivered_pdf": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-execution-aware-evidence-paper-with-replication.pdf",
+    "sha256": "04d5bbf3110fd174ec0f35a6029608afc7c42355b7cefcb77c5fd5960a682ca4"
+  },
+  "pages": 12,
+  "new_model_calls": 0,
+  "new_training": 0,
+  "prior_artifacts_unchanged": 52,
+  "pushed": false,
+  "submitted": false
+}

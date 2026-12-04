@@ -39,6 +39,15 @@ PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM
 
 All prior publications and closed experiment archives remain unchanged.
 No active experiment or model server. No push or submission.
+Publication milestone: `669d424`. Verified final revision archive:
+`work/verified_backups/closed-evidence-20261204T022509873938Z.tar.gz`
+(SHA256 `d38aa37d61c65b36a3f221deff9ea2598ed0989ed5d019011f7fb80ad75500fe`),
+7,793,283 archive bytes, 115 read-back-verified files / 8,889,352 source bytes.
+Receipt: `data/manifests/closed_evidence_backup_20261204T022509873938Z.json`; closure:
+`data/manifests/execution_evidence_publication_closure_v3.json`.
+Only final publication artifacts were copied; prior study archives remain intact.
+This is a second local copy on the same filesystem. Archived inputs are closed.
+
 Earlier completion records below are historical and superseded where noted.
 
 # Completed: fresh mobility-interface replication; no active experiment
