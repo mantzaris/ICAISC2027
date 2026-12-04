@@ -1,0 +1,96 @@
+{
+  "schema": "gprme.execution_publication_visual_review.v3",
+  "status": "all_pages_visually_reviewed_single_document",
+  "recorded_utc": "2026-12-04T02:23:31.366629+00:00",
+  "pdf": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/paper.pdf",
+    "sha256": "04d5bbf3110fd174ec0f35a6029608afc7c42355b7cefcb77c5fd5960a682ca4"
+  },
+  "pages": 12,
+  "manual_page_review": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "review_scope": "All 12 final Poppler page images inspected directly: title/abstract, equations, algorithm, all four figures, both tables, captions, hypothesis wording, mobility correction and references. No clipping, overlaps, unreadable labels, unresolved references or blank pages observed. This is artifact QA, not external peer review.",
+  "render_directory": "work/execution_evidence_publication_v3/paper2",
+  "render_sha256": {
+    "page-01.png": "55c487900a0bfe581a89946d8ad069cadee88cd9f508d48b86ff6c36b167b7f8",
+    "page-02.png": "d533343f199919513c234db7a79094828338bd6c5b35117895c2eb6c0ef7f754",
+    "page-03.png": "5dc1a95d7b9ea30afb193562e83cf4b7923312338c13befac60ae80dc7f412bf",
+    "page-04.png": "2d8e580a9e222f9dc4876a87a18792cf7524fadcac3789b5e1b4af10f5808a78",
+    "page-05.png": "cc07599fa2b9bfc0475f40f539dec8dcc1ddde54a58bd316837e23f540bdf20a",
+    "page-06.png": "a92c99679ebebd9dc9a8edb4d2efaa22fce59fc038b409e4d57aae0adf7f1887",
+    "page-07.png": "3505ff51477a84ab8bf512ddb8bc4eb137af6180ed3b02a38c40c75bc5d8871d",
+    "page-08.png": "59e2230d544aa3dc7bb1a0d66462d62bbc1b6a4bb69c4763e435ad73f3eef85d",
+    "page-09.png": "1ae41bf9c1685bc2ff250a7cd97d7e2f49f7e095a08e226264e0815e990d04e0",
+    "page-10.png": "fa0dd5ef69064243435057afa80a7c99fd411461bc996311353f78ac3069a150",
+    "page-11.png": "4ae034bad32e240a8e7bfbf457900a2cc3db9d4ef9d0c9ea15a8b7ef1d1778d3",
+    "page-12.png": "856a4cbd0a0c9d52c06d3711a548c2eea89c146c9e90d7fce9ce36346d028522"
+  },
+  "bound_inputs": [
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/main.tex",
+      "sha256": "946fee184cf35a68b1c6200f7103ae94af2b4c47cc1c1f9e7f614efc31f5800f"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/numbers.tex",
+      "sha256": "20b388b2eb74c62c142e283700812c61e3017fa99756665b377d9dd7c2fe6015"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/diagnostics.tex",
+      "sha256": "ab41fb40f395b31e479c9fa6b67d53bc49ddcf8178672ddf3c13a10445dc45f2"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/report1/report.json",
+      "sha256": "8927e10d3d776a3f0ac2a09d9644c6cc744032ab521ce4fb7c9f3d911486e5e2"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/report1/figure_data.json",
+      "sha256": "324fd0a9a7920ccabe6aafe5107d93e69a7b39a60c11beb20f8bafac5f0c4b64"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/report1/diagnostics.json",
+      "sha256": "5617d24dd501f4bf354d5e090d10be08d0c66eab23b3545aaee123a5784a5602"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/verify.py",
+      "sha256": "7217a59f6d4070a64f6367af36b8bc770579903882831e28e61c0b2b47d39810"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/build.py",
+      "sha256": "1bd3f9d7a02c3d65c540b0bcac113862b752ffc6850cd6d2b218a19f5ae3aaf2"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v3/01_storyboard.pdf",
+      "sha256": "b7651e6bef8ae8ec6ce57f5cfb3fecada49bb43726c6cce13c2f7c6c36898349"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v3/02_service.pdf",
+      "sha256": "c5ce7961bab3ddf96f625aa6e53d08a86ade9830eb0f858b7b81de17d55c4680"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v3/03_costs.pdf",
+      "sha256": "d24901e4eaf295b6de6c066a595d5d0c529da65093a77d019da8ac303239db41"
+    },
+    {
+      "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/figures/execution_evidence_v3/04_controls.pdf",
+      "sha256": "86f2c8342f090220ac2a127805592e8f59209b8c9df5a9b6987a78fbca45d33c"
+    }
+  ],
+  "counts": {
+    "figures": 4,
+    "tables": 2,
+    "algorithms": 1
+  },
+  "latex_issues": []
+}

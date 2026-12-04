@@ -1,0 +1,88 @@
+{
+  "schema": "gprme.execution_publication.v3",
+  "status": "integrated_pdf_verified_and_delivered",
+  "recorded_utc": "2026-12-04T02:25:01.623031+00:00",
+  "base_commit": "4ad15c8f574c663595ae084452ce66de8aaf7b74",
+  "scope": "Publication-only integration of the already completed original study and fresh replication. No new experiments, training, changes to experimental code or result pooling.",
+  "paper": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/paper.pdf",
+    "sha256": "04d5bbf3110fd174ec0f35a6029608afc7c42355b7cefcb77c5fd5960a682ca4"
+  },
+  "delivered_pdf": {
+    "path": "/home/meow/Documents/Codex/2026-12-01/files-pasted-by-the-user-continue/outputs/ICAISC2027-execution-aware-evidence-paper-with-replication.pdf",
+    "sha256": "04d5bbf3110fd174ec0f35a6029608afc7c42355b7cefcb77c5fd5960a682ca4"
+  },
+  "pages": 12,
+  "figures": 4,
+  "tables": 2,
+  "algorithms": 1,
+  "review": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/visual_review.json",
+    "sha256": "9145f4a896887f8d1e1c5d2e532d0f0f17c154f412688358581e2a381394da28"
+  },
+  "independent_verification": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/verification1.json",
+    "sha256": "6510fb8dc01ceb810e9257c81a49fde52c6132716eee7f8adc4990ba6caf5291"
+  },
+  "report": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/report1/report.json",
+    "sha256": "8927e10d3d776a3f0ac2a09d9644c6cc744032ab521ce4fb7c9f3d911486e5e2"
+  },
+  "portable_verification": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/portable0/verification.json",
+    "sha256": "3c436a96c5cf11446a5f92f5d19f88dd6d69d17adbc71e6cad1168ec0aa798d2"
+  },
+  "portable_source_archive": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/portable0/anonymous-paper-sources.zip",
+    "sha256": "e45595e2a49bfbb9614eb4785b9b69a9d759c173a96f30dd0594e1865dd1a8e9",
+    "bytes": 124655
+  },
+  "source": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/manuscript/execution_evidence_v3/main.tex",
+    "sha256": "946fee184cf35a68b1c6200f7103ae94af2b4c47cc1c1f9e7f614efc31f5800f"
+  },
+  "reporter": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/analysis/build_execution_evidence_report_v3.py",
+    "sha256": "ac272ec135908252796572cc9a725424e5c3ea61995b0803afde04f2e1a5e9c7"
+  },
+  "protected_inputs": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_publication_v3/revision_start.json",
+    "sha256": "b545c3c259453357703b4c9cd468712881cee229c78264cd3877cc7e0bc3f7b0"
+  },
+  "original_results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/execution_evidence_v1/evaluation0/measurements/analysis/results.json",
+    "sha256": "619a45b18b67b1b58ce628bc4421b3204335c96ac8d0ec1489f395ed7c6a9764"
+  },
+  "fresh_results": {
+    "path": "/home/meow/Documents/repos/ICAISC2027/guardrail_evolutionary_flood_swarm/work/mobility_replication_v1/evaluation0/measurements/analysis/results.json",
+    "sha256": "aa5864f331731de8f5c907ae25497935ad6d25f58b0ce4123c01a4f581a5ee20"
+  },
+  "prior_artifacts_preserved": 52,
+  "new_model_calls": 0,
+  "new_training_transitions": 0,
+  "hypothesis_decisions": {
+    "fresh_H1": "supported",
+    "fresh_H2": "not supported: service preservation lower bound fails",
+    "original_H1": "not supported",
+    "original_H2": "not reached under the original hierarchy"
+  },
+  "revision_summary": [
+    "Lead with fresh 23.6-point primary gain and 13.6-point lower bound against five-point margin.",
+    "Preserve original result and original prospectively selected episode without pooling or replacement.",
+    "Expose physical limits in Algorithm 1 and correct the mistaken immobility interpretation using trajectory evidence.",
+    "Regenerate all four figures and both tables with clear original/fresh labeling; plot the failed H2 service margin.",
+    "Retain strong conventional baselines and explicitly identify omitted fresh controls and unvalidated navigation.",
+    "Keep the complete method, study design, results and limitations within the single PDF."
+  ],
+  "conference_guidance": {
+    "url": "https://icaisc.eu/",
+    "checked_utc_date": "2026-12-03",
+    "preferred_length": "around 12 pages",
+    "review": "double blind",
+    "submission_deadline": "2026-12-22",
+    "submission_performed": false
+  },
+  "latex_issues": [],
+  "pushed": false,
+  "submitted": false
+}

@@ -1,3 +1,46 @@
+# Completed: fresh replication integrated into the self-contained paper
+
+The publication revision is complete. Current paper:
+`manuscript/execution_evidence_v3/paper.pdf`, 12 pages, four multi-panel figures,
+two tables and one algorithm. Delivered as
+`ICAISC2027-execution-aware-evidence-paper-with-replication.pdf` in the chat outputs.
+PDF SHA256: `04d5bbf3110fd174ec0f35a6029608afc7c42355b7cefcb77c5fd5960a682ca4`.
+
+The abstract, algorithm, methods, tables, figures, results and conclusion now
+reflect the shared factual capability interface and fresh 32-world replication.
+Fresh H1 passes: service 49.3% -> 72.9%, +23.6 points [11.8, 36.0], one-sided
+lower 13.6 > 5. Fresh H2 is reached but fails: token-saving lower 46.1% > 20%,
+service lower -7.4 < -5 points. Encoding latency is 3.504 -> 1.865 seconds.
+The original H1 failure / gated H2 remain separate; no cross-study pooling.
+The original fixed storyboard is retained and explicitly labeled. Historical
+ordering/capacity controls are distinguished from fresh CPU baselines.
+
+The old immobility diagnosis is corrected: all twelve old failed move plans
+moved; the new interface exposes actual speed, acceleration, turning, clearance,
+arrival and sensing limits. Physics and generated actions were not repaired.
+All fresh plans transmitted directly, so improved navigation and a causal
+old/new prompt effect remain unproven. Conventional certificate service remains
+79.0% versus 72.9% generative, and no general generative superiority is claimed.
+
+Every final page was visually reviewed. Independent verification recomputed
+both studies, all plot coordinates and 114 numeric macros, reconstructed all
+18 fresh mechanism pairs, and checked 52 preserved prior artifacts. Zero LaTeX
+issues. Portable rebuild matches PDF bytes, extracted text and all 12 page
+rasters exactly. No new runs, calls, training or runtime changes for this revision.
+
+Final report: `work/execution_evidence_publication_v3/report1`; reviewed build:
+`paper2`; portable rebuild: `portable0`; visual review:
+`manuscript/execution_evidence_v3/visual_review.json`. Receipt:
+`data/manifests/execution_evidence_publication_v3.json`. Verification command:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python manuscript/execution_evidence_v3/verify.py --report work/execution_evidence_publication_v3/report1/report.json --review manuscript/execution_evidence_v3/visual_review.json
+```
+
+All prior publications and closed experiment archives remain unchanged.
+No active experiment or model server. No push or submission.
+Earlier completion records below are historical and superseded where noted.
+
 # Completed: fresh mobility-interface replication; no active experiment
 
 The requested lightweight evaluation is complete: 32 fresh worlds, 352 main
