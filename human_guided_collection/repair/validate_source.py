@@ -34,7 +34,8 @@ def main():
                     raise ValueError("Unsafe source ZIP path")
             bundle.extractall(folder)
             members=len(bundle.infolist())
-        paper=folder/"source/paper"
+        # Older submission ZIPs used a source/paper directory.
+        paper = folder if (folder / "main.tex").is_file() else folder / "source/paper"
         with (ROOT/".runtime/repair_source_build.log").open("w") as log:
             subprocess.run(["make","all","named","supplement"],cwd=paper,stdout=log,stderr=subprocess.STDOUT,check=True)
         for name in ("main","named","supplement"):

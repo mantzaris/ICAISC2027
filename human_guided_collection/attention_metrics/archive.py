@@ -21,7 +21,7 @@ def main():
     paths += list((ROOT/"runs/attention_metrics").glob("*.jsonl.gz"))
     paths += list((ROOT/"artifacts/submission").glob("*"))
     paths += list((ROOT/"paper").glob("*.tex"))
-    paths += [ROOT/n for n in ("references.bib","README.md","progress.md","docs/attention_focus.md",
+    paths += [ROOT/n for n in ("paper/references.bib", "runtime/publication_tables.py","README.md","progress.md","docs/attention_focus.md",
         "figures/attention_synthetic.pdf","figures/attention_semi_native.pdf","runtime/verify_archive.py",
         "runtime/paper_package.json","runtime/paper_attention_metrics_revision.json",
         "repair/artifact_inventory.json","repair/results/source_bundle_validation.json")]

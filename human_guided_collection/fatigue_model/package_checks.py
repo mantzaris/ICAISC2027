@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from runtime.publication_tables import publication_hash
 from .freeze import verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +55,7 @@ def completed_fatigue_evidence():
     if sha(ROOT / "fatigue_model/present.py") != publication["script_sha256"]:
         raise ValueError("Figure renderer changed")
     for name, checksum in {**publication["source_hashes"], **publication["artifacts"]}.items():
-        if sha(ROOT / name) != checksum:
+        if publication_hash(ROOT, name) != checksum:
             raise ValueError("Publication input or artifact changed: " + name)
     return dict(status=protocol["status"], protocol_sha256=canonical,
         rollouts=total, contrasts=24, grid_settings_per_domain=12915,

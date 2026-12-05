@@ -29,14 +29,13 @@ policy, native never-review equivalence and report-reliability stress.
 Human usability, visual-comprehension gains and arbitrary deception robustness
 are not claimed.
 
-Build with make, make named and make supplement from this directory.
-The repository defaults to anonymous authors. The [review bundle](../artifacts/submission/)
-includes anonymous/named PDFs, an anonymous supplement, and a source ZIP
-that builds named authors by default, as required for the conference source
-upload. Submission remains the author's decision.
+Read the [anonymous paper](main.pdf) or download the [named submission sources](ICAISC2027_named_source.zip). Edit [main.tex](main.tex) for the paper and its supplement. All figure PDFs, the bibliography, and the Springer class and style sit beside it.
 
-The [package manifest](../runtime/paper_package.json) checks all three studies,
-frozen sources, replay/audits, figure hashes, author metadata and counts.
-The builder rejects overfull content and undefined references.
-Compiled manuscript PDFs, temporary LaTeX output and archives are ignored.
-Small publication figure PDFs and source text are tracked on main.
+| Command in this directory | Output |
+| --- | --- |
+| `make` | Anonymous paper, `main.pdf` |
+| `make named` | Author version, `named.pdf` |
+| `make supplement` | Anonymous supporting material, `supplement.pdf` |
+| `make source-zip` | A standalone ZIP that builds the named paper by default |
+
+The [package manifest](../runtime/paper_package.json) records evidence checks, figure hashes, author metadata, and page counts. The full packager checks for overfull content and undefined references.

@@ -1,30 +1,20 @@
-export TEXINPUTS := ./template:
-export BSTINPUTS := ./template:
-export BIBINPUTS := ../:
-
-.PHONY: all named supplement clean
+.PHONY: all named supplement source-zip clean
 all: main.pdf
 named: named.pdf
 supplement: supplement.pdf
-TEX_SOURCES := $(wildcard *.tex) ../references.bib $(wildcard ../figures/*.pdf)
 
-main.pdf: $(TEX_SOURCES)
-	pdflatex -interaction=nonstopmode -halt-on-error main.tex
-	bibtex main
-	pdflatex -interaction=nonstopmode -halt-on-error main.tex
-	pdflatex -interaction=nonstopmode -halt-on-error main.tex
+OUTPUTS := main.pdf named.pdf supplement.pdf
+FIGURES := $(filter-out $(OUTPUTS),$(wildcard *.pdf))
+named.pdf: MODE := \def\NamedAuthors{1}
+supplement.pdf: MODE := \def\BuildSupplement{1}
+$(OUTPUTS): main.tex references.bib llncs.cls splncs04.bst $(FIGURES)
+	pdflatex -jobname=$(basename $@) -interaction=nonstopmode -halt-on-error '$(MODE)\input{main.tex}'
+	bibtex $(basename $@)
+	pdflatex -jobname=$(basename $@) -interaction=nonstopmode -halt-on-error '$(MODE)\input{main.tex}'
+	pdflatex -jobname=$(basename $@) -interaction=nonstopmode -halt-on-error '$(MODE)\input{main.tex}'
 
-named.pdf: $(TEX_SOURCES)
-	pdflatex -jobname=named -interaction=nonstopmode -halt-on-error '\def\NamedAuthors{1}\input{main.tex}'
-	bibtex named
-	pdflatex -jobname=named -interaction=nonstopmode -halt-on-error '\def\NamedAuthors{1}\input{main.tex}'
-	pdflatex -jobname=named -interaction=nonstopmode -halt-on-error '\def\NamedAuthors{1}\input{main.tex}'
-
-supplement.pdf: $(TEX_SOURCES)
-	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
-	bibtex supplement
-	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
-	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
+source-zip:
+	python3 build_source_zip.py
 
 clean:
-	rm -f main.aux main.log main.out main.bbl main.blg main.toc named.aux named.log named.out named.bbl named.blg named.toc supplement.aux supplement.log supplement.out DescriptionTexts.txt
+	rm -f $(foreach name,main named supplement,$(addprefix $(name).,aux log out bbl blg toc)) DescriptionTexts.txt

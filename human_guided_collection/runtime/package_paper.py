@@ -7,7 +7,6 @@ import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -87,7 +86,11 @@ def main():
                 raise ValueError("Network artifact changed: " + filename)
         network_counts[domain] = count
     paper = ROOT / "paper"
-    subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
+    figures = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", (paper / "main.tex").read_text())
+    for figure in set(figures):
+        if digest(paper / figure) != digest(ROOT / "figures" / figure):
+            raise ValueError("Manuscript figure differs from the study export: " + figure)
+    subprocess.run(["make", "-B", "all", "named", "supplement", "source-zip"], cwd=paper, check=True)
     for name in ("main", "named", "supplement"):
         log = (paper / (name + ".log")).read_text()
         if re.search(r"Overfull \\[hv]box|LaTeX Warning:.*undefined|There were undefined references", log):
@@ -117,19 +120,8 @@ def main():
                            ("named.pdf", "ICAISC2027_named.pdf"),
                            ("supplement.pdf", "supplement_anonymous.pdf")):
         shutil.copy2(paper / source, output / target)
-    archive_path = output / "ICAISC2027_named_source.zip"
-    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        sources = sorted(paper.glob("*.tex")) + [paper / "Makefile"]
-        sources += sorted((paper / "template").glob("*"))
-        sources += sorted((ROOT / "figures").glob("*.pdf")) + [ROOT / "references.bib"]
-        for path in sources:
-            if not path.is_file(): continue
-            name = "source/" + str(path.relative_to(ROOT))
-            if path == paper / "main.tex":
-                archive.writestr(name, "% Named source for the conference source-file upload.\n\\def\\NamedAuthors{1}\n" + path.read_text())
-            else:
-                archive.write(path, name)
-        archive.writestr("README.txt", "ICAISC 2027 named source package\n\nThe separate ICAISC2027_anonymous.pdf is the review PDF.\nThis source package builds the named version by default, as requested by the conference.\nRun `make` in source/paper with a LaTeX installation.\nThe supplement is supporting material; include it only if the submission system permits.\nNo submission or publication has been performed.\n")
+    source_zip = paper / "ICAISC2027_named_source.zip"
+    shutil.copy2(source_zip, output / source_zip.name)
     files = {}
     for path in sorted(output.iterdir()):
         if path.is_file():

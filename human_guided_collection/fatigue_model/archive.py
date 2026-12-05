@@ -31,7 +31,7 @@ def main():
     paths += [ROOT / name for name in (
         "runs/fatigue_model/grid.pt", "study/__init__.py", "study/common.py",
         "analysis/__init__.py", "analysis/statistics.py", "README.md", "progress.md",
-        "references.bib", "docs/submission_notes.md", "docs/attention_focus.md",
+        "paper/references.bib", "runtime/publication_tables.py", "docs/submission_notes.md", "docs/attention_focus.md",
         "attention_metrics/protocol.json", "attention_metrics/results/final.json",
         "attention_metrics/artifact_inventory.json", "repair/artifact_inventory.json",
         "figures/fatigue_model.pdf", "figures/fatigue_sensitivity.pdf",

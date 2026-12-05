@@ -25,7 +25,10 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.blg
 paper/*.bbl
-paper/*.pdf
+paper/named.pdf
+paper/supplement.pdf
+paper/*_table.tex
+!paper/ICAISC2027_named_source.zip
 paper/DescriptionTexts.txt
 figures/*.png
 figures/*.svg

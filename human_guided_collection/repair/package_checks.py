@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from runtime.publication_tables import publication_hash
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -43,7 +44,7 @@ def completed_repair_evidence(require_completion=True):
     publication=values["results/publication_figures.json"]
     if sha(ROOT/"repair/plots.py")!=publication["script_sha256"]:raise ValueError("Renderer changed after final rendering")
     for n,h in {**publication["source_artifacts"],**publication["artifacts"]}.items():
-        if sha(ROOT/n)!=h:raise ValueError("Publication artifact changed: "+n)
+        if publication_hash(ROOT, n)!=h:raise ValueError("Publication artifact changed: "+n)
     if values["results/gpu_telemetry.json"]["rollouts"]!=audit["rollouts"]:raise ValueError("Telemetry cohort differs")
     amendment=values["amendments/pre_scoring_seed_boundary.json"]
     if amendment["evaluation_chunks_before_correction"] or amendment["development_grid_maximum_change"]:
