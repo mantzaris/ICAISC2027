@@ -1,6 +1,6 @@
 # Generative evolutionary agentic swarms with embedded guardrails
 
-[Current paper](manuscript/main.pdf) · [LaTeX source](manuscript/main.tex) · [Bibliography](manuscript/references.bib) · [Named LaTeX source ZIP](submission/named-source.zip) · [Study results ZIP](submission/study-results.zip)
+[Current paper](manuscript/main.pdf) · [LaTeX source](manuscript/main.tex) · [Bibliography](manuscript/references.bib) · [Named LaTeX source ZIP](manuscript/named-source.zip) · [Study results ZIP](submission/study-results.zip)
 
 The four figure PDFs sit beside the source. To rebuild `main.pdf` and keep temporary files in `work/`, run this command from `manuscript/`.
 

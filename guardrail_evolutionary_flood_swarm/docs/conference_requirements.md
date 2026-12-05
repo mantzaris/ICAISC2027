@@ -6,7 +6,7 @@ Checked on December 4, 2026 for the 26th International Conference on Artificial 
 
 ICAISC requests a full paper in English, preferably around 12 pages, with an abstract, prior work, research objective, methods, results and references. Double-blind review requires an anonymous PDF and a separate set of sources containing the authors’ identities. Identifying details in acknowledgments, links and self-references should be removed from the review PDF. The conference lists December 22, 2026 as the submission date. [ICAISC author instructions and dates](https://icaisc.eu/)
 
-The current [review PDF](../manuscript/main.pdf) is 12 pages including references. Its title page, running heads and PDF author metadata are anonymous. The manuscript directory contains the PDF, a single LaTeX source, one BibTeX database and the four figure PDFs.
+The current [review PDF](../manuscript/main.pdf) is 12 pages including references. Its title page, running heads and PDF author metadata are anonymous. The manuscript directory contains the PDF, a single LaTeX source, one BibTeX database, the four figure PDFs and the named source ZIP.
 
 ## Springer proceedings format
 
@@ -18,6 +18,6 @@ The first page points to the AI assistance disclosure before the references. The
 
 ## Author information and final files
 
-The review source keeps the publication-order author list and affiliations in LaTeX comments. To produce the named sources, replace the anonymous header with this commented block and compile with the same figures and bibliography. The [named source ZIP](../submission/named-source.zip) includes the publisher’s class and bibliography style in addition to the six manuscript inputs. Alexander V. Mantzaris is the corresponding author and James H. Korris is the second author. Both versions include the authors’ confirmed disclosure of no relevant competing interests. [ICAISC review policy](https://icaisc.eu/) and [Springer author instructions](https://link.springer.com/series/558/information-for-authors-and-editors)
+The review source keeps the publication-order author list and affiliations in LaTeX comments. To produce the named sources, replace the anonymous header with this commented block and compile with the same figures and bibliography. The [named source ZIP](../manuscript/named-source.zip) includes the publisher’s class and bibliography style in addition to the six manuscript inputs. Alexander V. Mantzaris is the corresponding author and James H. Korris is the second author. Both versions include the authors’ confirmed disclosure of no relevant competing interests. [ICAISC review policy](https://icaisc.eu/) and [Springer author instructions](https://link.springer.com/series/558/information-for-authors-and-editors)
 
 After acceptance, ICAISC asks for the final LaTeX sources, figures, applicable templates and fonts, matching PDF and a consent-to-publish form signed by the corresponding author. [ICAISC final-paper requirements](https://icaisc.eu/)
