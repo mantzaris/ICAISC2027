@@ -138,8 +138,11 @@ def main():
                 assert not any('supplement' in entry.lower() for entry in entries)
                 used = re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',
                                   archive.read('main.tex').decode())
-                packaged = {entry for entry in entries if entry.startswith('figures/')}
-                assert packaged == {'figures/' + figure for figure in used}
+                assert digest(artifacts / name) == digest(ROOT / 'paper' / name)
+                packaged = {entry for entry in entries if entry.endswith('.pdf')}
+                assert packaged == set(used)
+                for figure in used:
+                    assert archive.read(figure) == (ROOT / 'paper' / figure).read_bytes(), figure
                 archive.extractall(stage)
     assert check_source_layout(stage) == source_layout
     # Clean builds from the extracted archive use only its bundled sources/assets.

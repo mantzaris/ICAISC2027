@@ -19,7 +19,7 @@ paper/*.blg
 paper/*.bbl
 paper/DescriptionTexts.txt
 
-# Delivery files and build outputs are local; rebuild them from tracked sources.
+# Bulk delivery files and intermediate outputs stay local.
 artifacts/
 *.pdf
 *.png
@@ -32,7 +32,11 @@ artifacts/
 *.parquet
 *.jsonl.gz
 
-# These five PDFs are inputs to the current manuscript's LaTeX build.
+# Keep the ready-to-read paper, its submission sources and the published figures.
+!paper/*.pdf
+!paper/ICAISC2027_submission_sources.zip
+
+# Original figure exports accompany the study's plotting manifests.
 !followup/figures/followup01_method.pdf
 !followup/figures/followup02_synthetic.pdf
 !followup/figures/followup03_real.pdf

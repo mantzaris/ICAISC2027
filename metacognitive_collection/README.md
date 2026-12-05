@@ -9,11 +9,12 @@ This directory contains the software, experimental evidence, and ICAISC 2027 man
 | File | Purpose |
 | --- | --- |
 | [paper/main.pdf](paper/main.pdf) | Read this compiled paper. It is 12 pages including references. |
+| [paper/ICAISC2027_submission_sources.zip](paper/ICAISC2027_submission_sources.zip) | Download the self-contained named submission sources. |
 | [paper/main.tex](paper/main.tex) | Edit this manuscript source. All manuscript text, essential equations, tables, captions, and author details are here. |
 | [paper/references.bib](paper/references.bib) | Edit the bibliography here. |
 | [paper/submission_guide.md](paper/submission_guide.md) | Build and submission-file instructions. |
 
-The paper contains **five figures, ten labeled equations, and two result tables**, including all primary comparisons and the tests intended to detect harmful adaptation. There is no supplemental manuscript or reference to one in `main.tex` or `main.pdf`. Figure assets remain under [followup/figures/](followup/figures/); publisher files remain under [paper/template/](paper/template/). Keep these assets with the source when compiling.
+The paper contains **five figures, ten labeled equations, and two result tables**, including all primary comparisons and the tests intended to detect harmful adaptation. There is no supplemental manuscript or reference to one in `main.tex` or `main.pdf`. All five figure PDFs, the bibliography, and the required Springer class and style sit beside `main.tex` in [paper/](paper/).
 
 The working `main.tex` uses `\anonymoustrue`, so `main.pdf` hides author details. Changing that line to `\anonymousfalse` displays the supplied authors and affiliations. Both modes have been built at 12 pages. Files under `artifacts/` are generated delivery copies and archives; ordinary reading and editing should use `paper/main.pdf` and `paper/main.tex`.
 
@@ -68,9 +69,9 @@ Model inference, simulation, belief updates, collection scoring, numerical repla
 | [preregistration.json](preregistration.json), [followup/protocol.json](followup/protocol.json) | Separate protocols frozen before their respective evaluations. These are timestamped local records, not public registrations. |
 | [followup/first_study/](followup/first_study/) | Historical manuscript and delivery record for the original study. |
 
-`runs/` and `followup/runs/` contain the detailed local experiment records. Git retains source code, frozen protocols and inputs, compact reference results, manuscript sources, and the five figure PDFs needed to compile the current paper. Model weights, environments, caches, raw runs, Parquet outputs, large derived traces, rendered PNG/SVG files, compiled manuscripts, and delivery archives are local outputs excluded from Git. The small original UCI ZIP remains tracked because the frozen protocol validates its exact hash.
+`runs/` and `followup/runs/` contain the detailed local experiment records. Git retains source code, frozen protocols and inputs, compact reference results, the compiled paper, its submission source ZIP, and all manuscript inputs. Model weights, environments, caches, raw runs, Parquet outputs, large derived traces, rendered PNG/SVG files, and bulk delivery archives are local outputs excluded from Git. The small original UCI ZIP remains tracked because the frozen protocol validates its exact hash.
 
-A fresh clone can compile `paper/main.pdf` with `make -C paper`; the PDF is generated locally. It can inspect the compact results and rerun the experiments with the pinned GPU environment. Replaying the original generations additionally requires the separately preserved run-record archives. See [repository contents and history cleanup](docs/repository_contents.md) and the [reproduction instructions](followup/REPRODUCIBILITY.md).
+A fresh clone includes the readable PDF. Run `make -C paper source-zip` to rebuild the PDF and refresh the submission ZIP after edits. It can inspect the compact results and rerun the experiments with the pinned GPU environment. Replaying the original generations additionally requires the separately preserved run-record archives. See [repository contents and history cleanup](docs/repository_contents.md) and the [reproduction instructions](followup/REPRODUCIBILITY.md).
 
 ## What was accomplished
 
