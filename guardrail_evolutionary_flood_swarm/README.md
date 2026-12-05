@@ -1,12 +1,14 @@
 # Generative evolutionary agentic swarms with embedded guardrails
 
-[Current paper](manuscript/main.pdf) · [LaTeX source](manuscript/main.tex) · [Bibliography](manuscript/references.bib)
+[Current paper](manuscript/main.pdf) · [LaTeX source](manuscript/main.tex) · [Bibliography](manuscript/references.bib) · [Named LaTeX source ZIP](submission/named-source.zip) · [Study results ZIP](submission/study-results.zip)
 
 The four figure PDFs sit beside the source. To rebuild `main.pdf` and keep temporary files in `work/`, run this command from `manuscript/`.
 
 ```sh
 latexmk -pdf -emulate-aux-dir -auxdir=../work/latex main.tex
 ```
+
+For ICAISC, use the anonymous review PDF and the named source ZIP. The separate study results ZIP contains the episode records for both studies, their pilots and controls, the deadline analysis and the code and data used to redraw all four figures.
 
 The author list is in comments below the anonymous header in `main.tex`. The [ICAISC author requirements](docs/conference_requirements.md) describe the review PDF and the separate named source package.
 
@@ -31,4 +33,4 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python manuscript/compact/verify_reviewed_bu
 
 For manuscript regeneration and scope boundaries, read [the compact manuscript README](manuscript_archive/compact/README.md), [NEXT_SESSION](NEXT_SESSION.md) and [progress](progress.md). The latest entry supersedes historical running-job notices. [Final completion](data/manifests/compact_study_complete_v1.json) binds the review, costs, process closure and verified backup. Original runtime source captures and failures remain immutable; the disclosed post-closure analyzer repair only distinguishes physical LLM timestamps from reference-clock baseline responses.
 
-Work stays on `main`, with explicit project-only commits. Nothing has been pushed or submitted.
+Conference submission is handled by the authors.
