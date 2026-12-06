@@ -64,26 +64,26 @@
 
 \ifmainpaper
 \begin{abstract}
-In multi-domain intelligence collection, operators must produce reliable
-forecasts before a deadline. A report about a shared sensor source can
-prevent a redundant measurement, but reading it costs time and attention.
-Our selective structural review planner weighs that cost against the report's
-expected value for later sensor choices. Its workbench links each proposed
-model change to a supporting passage. Simulations used two language models
-to interpret reports in 8,192 synthetic episodes and 1,416 semi-synthetic
-episodes based on measured river discharge. Compared with reviewing both
-reports, the planner requested 57.3\% fewer synthetic reviews and no river
-reviews while meeting the .005 Brier noninferiority margin in both domains.
-These outcomes met four of five primary targets. When synthetic sensor
-relationships changed, the upper end of the 99\% interval for improvement
-over sensing alone was .00431 Brier, below the .005 target. Overall synthetic
-Brier loss fell from .10650 with sensing alone to .09773 with selective
-review in a corrected secondary comparison. Controls isolated a verifier
-error on shared-source reports and quantified the cost of trusting unreliable
-notices. Under unit linear costs, modeled synthetic load fell 28.0\% versus
-reviewing both reports and 9.8\% versus encoding review alone. The planner
-gives operators a rule for allocating scarce review time and a testable
-prediction about when fewer reviews could ease fatigue.
+In multi-domain intelligence collection, reading a report takes time an
+operator could spend acquiring another measurement. Learning that sensors
+share a source can change which reading to seek next even when the current
+forecast stays the same. We introduce selective structural review, which
+values an unread report by estimating how its possible interpretations would
+change later sensor choices. Each proposed change in the sensor model links
+to a passage the operator can inspect. We tested the planner across thousands
+of episodes with language models interpreting reports. Alongside synthetic
+scenarios, we evaluated forecasts of rising river flow using historical
+readings from upstream and downstream U.S. Geological Survey gauges. We
+simulated sensor faults and reports and checked forecasts against later
+downstream measurements. Using gauge readings alone, the planner met the
+forecast-quality target relative to reviewing every report. In synthetic
+scenarios, it met the same target with far fewer reviews and lower modeled
+effort. A secondary comparison found that selective review also lowered
+overall synthetic forecast loss relative to sensing alone. Tests on changed
+sensor relationships showed that any gain there was smaller than the study
+had targeted. The planner offers a traceable rule for allocating scarce
+review time. Future operator studies can test whether the reading effort
+saved outweighs the work of resolving rejected reports and eases fatigue.
 \keywords{Cognitive fatigue \and Multi-domain intelligence \and Orchestration \and Knowledge engineering \and Human--computer interaction}
 \end{abstract}
 
