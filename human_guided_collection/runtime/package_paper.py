@@ -7,7 +7,6 @@ import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,26 +56,6 @@ def completed_evidence():
             "audited_and_replayed_decisions": replay["decisions"]}
 
 
-def write_named_sources(root, archive_path):
-    from runtime.publication_paths import figure_names, manuscript_sources
-
-    paper = root / "paper"
-    main = paper / "main.tex"
-    supplement = sorted((root / "supplement").glob("*.tex"))
-    sources = set(manuscript_sources(paper)) | set(supplement)
-    for source in supplement:
-        sources.update(root / "figures" / name for name in figure_names(source))
-    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("source/paper/main.tex",
-                         "% Named source for the conference source-file upload.\n\\def\\NamedAuthors{1}\n" + main.read_text())
-        for path in sorted(sources - {main}):
-            archive.write(path, "source/" + path.relative_to(root).as_posix())
-        archive.writestr("README.txt",
-                         "Run `make` in source/paper for the named ICAISC 2027 manuscript.\n"
-                         "That directory contains all manuscript sources and figures.\n"
-                         "Run `make supplement` from the same directory to build the supporting material.\n")
-
-
 def main():
     evidence = completed_evidence()
     followup = (ROOT / "followup/protocol.json").exists()
@@ -107,8 +86,11 @@ def main():
                 raise ValueError("Network artifact changed: " + filename)
         network_counts[domain] = count
     paper = ROOT / "paper"
-    # A clean checkout includes main.pdf. Rebuild to produce the logs audited below.
-    subprocess.run(["make", "-B", "all", "named", "supplement"], cwd=paper, check=True)
+    figures = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", (paper / "main.tex").read_text())
+    for figure in set(figures):
+        if digest(paper / figure) != digest(ROOT / "figures" / figure):
+            raise ValueError("Manuscript figure differs from the study export: " + figure)
+    subprocess.run(["make", "-B", "all", "named", "supplement", "source-zip"], cwd=paper, check=True)
     for name in ("main", "named", "supplement"):
         log = (paper / (name + ".log")).read_text()
         if re.search(r"Overfull \\[hv]box|LaTeX Warning:.*undefined|There were undefined references", log):
@@ -138,8 +120,8 @@ def main():
                            ("named.pdf", "ICAISC2027_named.pdf"),
                            ("supplement.pdf", "supplement_anonymous.pdf")):
         shutil.copy2(paper / source, output / target)
-    archive_path = output / "ICAISC2027_named_source.zip"
-    write_named_sources(ROOT, archive_path)
+    source_zip = paper / "ICAISC2027_named_source.zip"
+    shutil.copy2(source_zip, output / source_zip.name)
     files = {}
     for path in sorted(output.iterdir()):
         if path.is_file():

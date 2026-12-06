@@ -141,16 +141,16 @@ and GEXF exports specify every node, typed link, citation attribute and position
 Case selection uses fixed development identifiers, never performance. The paper
 packager verifies these exports and requires at least four main-PDF figures.
 
-The `paper/` directory is self-contained. From it, `make` builds the anonymous PDF and `make named` builds the author version. In the repository, `make supplement` builds the supporting material in `supplement/`. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. `runtime/package_paper.py` requires complete registered-run coverage, matching protocol hashes, and passing source/audit/replay evidence before checking anonymous/named metadata and producing a named-source ZIP. Its compact manifest records evidence coverage, hashes and page counts. Commit the rebuilt `paper/main.pdf` with its sources. The named paper, supplement and submission ZIP are local build products. [Delivery notes](docs/submission_notes.md).
+From `paper/`, `make` builds the anonymous PDF, `make named` builds the author version, and `make supplement` builds extended supporting material. The named version lists Alexander V. Mantzaris, Haley Stinebrickner and James H. Korris. `runtime/package_paper.py` requires complete registered-run coverage, matching protocol hashes, and passing source/audit/replay evidence before checking anonymous/named metadata and producing a named-source ZIP. Its compact manifest records evidence coverage, hashes and page counts. Git includes `paper/main.pdf` and `paper/ICAISC2027_named_source.zip`. The scientific renderers write table fragments under `supplement/`. After regenerating tables or figures, run `python3 -m runtime.publication_tables` from the study directory to refresh the marked tables in `paper/main.tex` and its figure copies. Then run `make -C paper all source-zip` and commit the rebuilt PDF and ZIP with their sources. See the [delivery notes](docs/submission_notes.md) for conference submission.
 
 ## Attention-focused manuscript revision
 
 The three science archives preserve their original source/PDF snapshots.
 A later editorial revision emphasizes operator attention and adds a future
 visual-clutter/fatigue validation design. It changes no numerical study result
-or frozen primary claim. The current review PDF is tracked at `paper/main.pdf`.
-Packaging writes the named source ZIP to `artifacts/submission/`.
-The record in `runtime/paper_attention_revision.json` links the revision's
-validation to the immutable science archive. Rebuild the current source ZIP
+or frozen primary claim. Git tracks the PDF and named source ZIP in `paper/`.
+The full packager also copies them to `artifacts/submission/`.
+`runtime/paper_attention_revision.json` links the earlier editorial revision to
+the immutable science archive. Rebuild the current source ZIP
 for the current wording, rather than expecting its PDF hash to match the
 earlier PDF inside the third-stage science archive.

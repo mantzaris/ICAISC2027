@@ -1,22 +1,38 @@
+% The Makefile builds the main paper and its separate supplement from this file.
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\newif\ifmainpaper
+\ifdefined\BuildSupplement\mainpaperfalse\else\mainpapertrue\fi
+\ifmainpaper\else\usepackage{longtable}\fi
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration},
- pdfsubject={Conditional computational fatigue-load model with generative analyst substitutes},
- pdfkeywords={Cognitive fatigue, Multi-domain intelligence, Orchestration, Knowledge engineering, Human-computer interaction}}
 \newcommand{\JS}{\operatorname{JS}}
 \newcommand{\clip}{\operatorname{clip}}
 \newcommand{\E}{\mathbb{E}}
 \newif\ifanonymous
-\ifdefined\NamedAuthors\anonymousfalse\else\anonymoustrue\fi
+\anonymoustrue
+\ifmainpaper
+  % Defining NamedAuthors selects the author version of the paper.
+  \ifdefined\NamedAuthors\anonymousfalse\fi
+\hypersetup{pdftitle={Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration},
+ pdfsubject={Conditional computational fatigue-load model with generative analyst substitutes},
+ pdfkeywords={Cognitive fatigue, Multi-domain intelligence, Orchestration, Knowledge engineering, Human-computer interaction}}
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\textfraction}{0.06}
 \renewcommand{\floatpagefraction}{0.85}
+\else
+\hypersetup{pdftitle={Supplement: Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration},
+  pdfsubject={Extended methods, registered controls and reproducibility evidence}}
+\fi
 \begin{document}
+\ifmainpaper
 \title{Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration}
 \titlerunning{Cognitive Fatigue Modeling for Intelligence Orchestration}
+\else
+\title{Supplement: Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration}
+\titlerunning{Supplement: Cognitive Fatigue Modeling}
+\fi
 % Author list supplied by the user on 26 November 2026.
 % Existing project details reused as requested; anonymity remains the default.
 \ifanonymous
@@ -37,6 +53,8 @@
   \hypersetup{pdfauthor={Alexander V. Mantzaris, Haley Stinebrickner, James H. Korris}}
 \fi
 \maketitle
+
+\ifmainpaper
 \begin{abstract}
 Operators must allocate limited attention across measurements, reports and
 competing explanations. Reducing avoidable review is a plausible route toward
@@ -364,6 +382,7 @@ pass but the joint claim is unsupported. Native selective review exactly
 matches never-review, so its efficiency result is avoiding review expense,
 not evidence of successful native structural repair.
 
+% BEGIN TABLE repair_losses_table
 \begin{table}[t]
 \caption{All primary-model controllers. Brier is terminal mean squared probability error; calls are mean charged reviews. *The oracle is privileged and not a fair operator baseline.}
 \label{tab:repair-losses}
@@ -384,6 +403,7 @@ Structure oracle* & 0.0671 & 0.000 & 0.1383 & 0.000\\
 \bottomrule
 \end{tabular}
 \end{table}
+% END TABLE repair_losses_table
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{repair_primary.pdf}
@@ -544,7 +564,1962 @@ target fails, native predictions match never-review, and semantic/reliability
 failures remain. Visual clutter, workload and fatigue require human evaluation.
 \paragraph{AI use declaration.}
 OpenAI Codex assisted methodological exploration, software implementation, literature checking, figure-generation code and manuscript drafting. Numerical results are computed from retained data and executable code; figures render those outputs or documented development demonstrations. The experimental roles of Qwen3 and Phi-3.5 are described in the methods. Scientific interpretation and submission remain the responsibility of the named authors.
-\space % Preserve the spacing before the references in the original layout.
+
+\else
+% Supplement (make supplement)
+
+\section{Scope of the Computational Experiment}
+The material preceding Sect.~\ref{sec:followup-supplement} documents the original
+completed experiment. Section~\ref{sec:followup-supplement} specifies the completed IPV follow-up;
+Sect.~\ref{sec:repair-supplement} documents the new selective structural-review
+study. All three protocols, failed targets and controls remain visible. Their
+different targets and acquisition schedules are not pooled.
+The deployed workbench accepts a human's report-grounded annotation and collection override. The experiment uses generative reasoning agents as substitutes for annotation decisions. Graph inputs are structured node/edge records, not screenshots. Consequently, neither the graph--list comparison nor any downstream predictive improvement measures human perception, workload, trust, or domain expertise. A future participant study would require a distinct protocol, recruitment, consent and appropriate institutional review; none is claimed here.
+
+The synthetic task supplies controlled source faults and misleading reports. The native environmental task tests chronological ingestion of actual measurements and reports. It has simulated collection costs and communication delays, and is not an intelligence benchmark. A delayed-native-report control additionally alters receipt times. These distinctions are preserved in the run registry and results.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{workflow.pdf}
+\caption{Original intervention and collection loop. Model inference, graph kernels, probabilistic updates and statistical resampling use CUDA; rendering, parsing, bookkeeping and orchestration use the CPU.}
+\end{figure}
+
+The retained original expanded networks have 44 synthetic and 32 native nodes.
+They include cumulative decisions and resources, extending the compact actor
+graph for publication. Their first lexicographic Full development identifiers
+were selected without target labels or loss, and include only packets returned
+by epoch 9. The retained IPV development networks at epoch 8 each have 36 nodes.
+The current main paper shows structural-review networks with 40 nodes each.
+All three sets retain typed JSON/GEXF exports, citations, hashes and CUDA positions. Layout proximity is not an inferential probability.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{workbench_network.pdf}
+\caption{Original interactive workbench preview after fixed development requests A, B and C. A cited annotation previews changes in candidate scores before commitment. AI-assisted plotting code renders the saved CUDA layout. This scripted demonstration was not selected from held-out outcomes and is not a human-performance result.}
+\label{fig:workbench-preview}
+\end{figure}
+
+\section{Original Contraction: Properties and a Counterexample}
+For a binary target, Jensen--Shannon divergence with base-2 logarithms lies in $[0,1]$. Let $C_g(a)$ denote current divergence minus expected post-observation divergence, where the expectation uses the arithmetic mixture of the two observation forecasts. Since both divergences lie in $[0,1]$ and the mixture is a probability distribution, $-1\leq C_g(a)\leq1$.
+
+Reliability and validity give nonnegative weights $\omega_g$. Therefore the normalized verification term obeys
+\[
+ \left|\frac{\sum_g\omega_g C_g(a)}{\max(1,\sum_g\omega_g)}\right|
+ \leq\frac{\sum_g\omega_g}{\max(1,\sum_g\omega_g)}\leq1.
+\]
+It follows that the proposed score differs from target information gain by at most $\lambda$ bits. This is a bounded-influence property, not a bound on prediction error or regret. With no active annotations, zero weights, or $\lambda=0$, the score reduces exactly to information gain.
+
+Contraction need not be positive. Consider four hypotheses with target labels $(0,0,1,1)$ and baseline probabilities $(.45,.05,.45,.05)$. Add one annotation factor $(-2,2,-2,2)$ to the log weights. Both models still have target marginal $(.5,.5)$ and hence zero current target divergence. A candidate with positive-reading probabilities $(.1,.9,.9,.1)$ couples target and annotation mechanism. Updating the two models after either reading can separate their target marginals, so expected post-observation divergence is positive and $C_g(a)$ is negative. The CUDA diagnostic in \texttt{analysis/mathematical\_check.py} gives $C_g(a)=-0.285378$ bits without sampling, while target information gain is $0.252425$ bits. This construction rules out a general nonnegativity claim.
+
+The arithmetic average of the two updated target distributions is not, in general, the posterior of an equally weighted model mixture: observation likelihoods change model weights. Thus the implemented expression is not identified with conditional mutual information of a model-selector variable. It is a proposed acquisition heuristic with explicit deletion semantics.
+
+The counterexample also identifies a design risk: a measurement that reveals useful disagreement receives a negative verification contribution. Minimizing disagreement can favor premature consensus. Information gain remains in the score, but the combination is not guaranteed to prefer disconfirmation of a false report. The held-out misleading-report comparison is therefore essential to the proposed interpretation.
+
+\section{Annotation Semantics and Reliability}
+An annotation is a scoped model preference. Its confidence controls a generalized exponential factor, not a calibrated probability that the reported mechanism is true. With compatibility values $+1$ and $-1$, an unclipped support log-odds $\ell$ multiplies the odds between compatible and incompatible hypotheses by $\exp(2\ell)$. This distinction matters when interpreting a nominal confidence such as .8. The influence cap is $\kappa=2$, and the confidence bounds independently restrict $\ell$ to the logit range of .05--.95. The ``no cap'' control removes the additional $\kappa=2$ clipping, while those confidence bounds remain.
+
+The ontology is deliberately finite. Synthetic predicates describe nominal behavior, individual or shared faults, and genuine change, without introducing a new onset value. Native high-flow and low-flow predicates directly support the terminal target classes; they do not encode an unrestricted hydrological causal model. Additional report concepts require an explicit extension of the compatibility predicates and numerical hypothesis model. Free-text annotation alone cannot add a new latent mechanism.
+
+The two-report review context also restricts citation IDs used for retraction. An older, distinct-provider claim can become inaccessible to direct retraction once its report leaves that context, although its factor remains subject to expiry. This bounded-memory contract is part of the tested surrogate, and should not be interpreted as unrestricted expert control over a knowledge base.
+
+The reliability update compares a returned packet's probability under the full and group-removal forecasts committed at request time. It updates only provenance groups that remain active when the packet returns. A repeated citation of the same predicate preserves its current support; a changed predicate starts with the new proposal's confidence. The same data also enter the observation likelihood. The rule is therefore explicitly a bounded generalized update, not exact Bayesian inference under a fully specified joint generative model.
+
+The public knowledge view reports the latest proposal's confidence, not the adapted internal log-odds. Re-citation can update that displayed proposal value while preserving the learned support of an unchanged predicate. Actors observe the resulting target probability and option scores, but do not directly inspect the adapted group weight. Complete numerical records retain it for replay. This restricted feedback contract limits interpretation of the surrogate's metacognitive access.
+
+An exactly neutral factor has another limitation. For forecasts committed while its support is zero, removing it leaves the predictive distribution unchanged, so its reliability increment is zero. A group that starts neutral and has no older non-neutral pending forecast cannot acquire support through this feedback alone. Re-citing the same predicate also preserves its weight, even if the displayed confidence changes. Resetting the claim with nonzero support is required to leave this state. The Phi synthetic traces expose this case; it is a property of the implemented update, not a general limitation of Bayesian learning.
+
+In particular, a positive predictive log-ratio increases the support log-odds even when its current value is negative. It can then weaken opposition to the named predicate. The rule has no general guarantee of correcting the direction or calibration of a claim's support; the constant-reliability control evaluates its empirical effect.
+
+Packet forecasts are keyed by provenance group rather than an immutable claim version. If the predicate changes while a packet is in flight, the old predicate's precommitted comparison can therefore adjust that group's replacement claim on arrival. The record audit counts this exposure separately. This is a limitation of the implemented group-level credit assignment; replay consistency does not establish that it is the best reliability rule.
+
+Removal of a report group holds the observation history, other current support weights, and past actions fixed. It does not reconstruct the policy trajectory that would have occurred without the report, nor undo that group's historical influence on adaptation. The within-state action diagnostic and the on-policy zero-term experiment answer different questions and are reported separately.
+
+Changing the acquisition coefficient also changes the scores visible in later agent inputs. Consequently, the on-policy zero-term comparison includes any resulting changes in generated annotations as well as numerical action selection. It does not identify a direct ranking effect alone. The same-history diagnostic instead recalculates the action with the verification term removed while holding that record's current knowledge and feasible set fixed.
+
+Provenance validity is also distinct from semantic validity. A verbatim passage can be paired with an unsupported interpretation. In particular, the generic synthetic monitoring protocol describes how to assess claims but asserts no particular source mechanism. The outcome-blind template audit separately counts mechanism claims derived from this generic passage, faithful interpretations of useful or misleading bulletins, and agreement with the simulator's actual mechanism. No automated semantic truth label is assigned to unrestricted native report prose.
+
+\section{Chronology, Missingness and Native Calibration}
+Native hypotheses are complete calibration-day trajectories for each catchment, with their later binary downstream labels. All thresholds and trajectory hypotheses use 2021--2022. The year 2023 supplies development selection; 2024--2025 supply evaluation. Coverage eligibility uses measurement availability, not the target value or report usefulness. Calibration discretization thresholds are stored in \texttt{runtime/real\_data\_summary.json}.
+
+The four binary inputs test upstream discharge above its calibration 75th percentile, its three-hour rise above its 60th percentile, hourly precipitation above .01 inch, and current downstream discharge above the calibration 95th percentile. The later target uses that same downstream threshold. Candidate source periods are $(1,1,4,1)$ decision epochs. Thus the rise and level features are derived from related measurements rather than independent sensing modalities.
+
+The upstream/downstream USGS station pairs are 05464000/05464500 for Cedar, 05454500/05465500 for Iowa, and 05471500/05474000 for Skunk. Their ASOS stations are CID, IOW and BRL, respectively. The benchmark uses AFDDVN and FLSDVN products; the complete download inventory also contains auxiliary sources. Candidate dates advance daily from 3 January 2021 for calibration, every fourteen days from 3 January 2023 for development, and every seven days from 3 January 2024 continuously through evaluation. Eligibility requires a finite target measurement, at least one available reading from each source during the decision window, and a report available during that window. No outcome-value or report-usefulness filter is applied.
+
+All arms receive deterministic excerpts of at most 6000 characters per report. Multi-river flood products use matching river-specific WHERE sections. At most four report packets enter an episode, and the two most recent available packets may be inspected at a review. The generic synthetic protocol packet asserts no particular mechanism and expires at epoch 12; contextual synthetic bulletins expire at epoch 10. Native report annotations expire at epoch 12.
+
+Citation offsets index the whitespace-normalized excerpt shown to the actor. An annotation's document hash identifies that excerpt; the full-report hash identifies the normalized full report. Original downloaded archive bytes have separate acquisition checksums. Thus exact quotation is checked against the visible text, while raw-source reconciliation verifies the retained source files.
+
+At each decision clock, the most recent measurement at or before that clock is used only if it meets the registered maximum age. Report availability uses issuance plus a receipt lag; deterministic excerpts and provider grouping are shared by all arms. Original archive bytes remain available for provenance checks. A report arriving later cannot remove a report from the initial evidence set. Distinct products at an identical issuance minute were checked before freeze; the retained archive contains no conflicting same-minute product texts for the two benchmark products.
+
+The measurement archives are retained as downloaded. A complete history of measurement revisions and original ingestion latencies was not reconstructed. Alignment enforces observation and report-issuance timestamps; it does not establish that every archived measurement value was published unchanged at its historical decision time. This is retrospective event-time replay, with explicitly simulated collection and receipt delays.
+
+The .85/.15 matching likelihood is a fixed smoothing approximation, not a learned sensor-accuracy estimate. Calibration missing values have likelihood .5. Missing returned measurements contribute no evidence, but the binary acquisition calculation does not forecast the missing-return outcome. Native sources are acquired at most once. These choices limit repeated-value inflation, but they do not establish a fully calibrated hydrological model.
+
+The surrogate receives gauge identifiers and feature descriptions, together with river-scoped flood excerpts, but no separate gauge-to-river map or physical calibration-threshold values. This can limit interpretation of regional forecast prose and applies to all report-aware arms. The human workbench's catchment/date label is navigation metadata in a development demonstration, not an evaluated human input condition. The native experiment therefore tests this particular metadata contract, not unrestricted expert hydrological reasoning.
+
+\section{Replay, Randomness and Computation}
+The frozen registry fixes source/resource hashes, generative model revisions, all configurations, cohorts, coefficient selection and primary analysis. The initial registration is a repository artifact created before held-out scoring, not an external preregistration. Original-byte public-data hashes protect the retained benchmark; future downloads may have different archive metadata or revised measurements.
+
+The complete processed native bundle, including flood-report excerpts, was hashed at freeze. The separately frozen raw-file manifest contains the initial 170 acquisitions. Sixty additional flood-report archives were subsequently reconciled against their pre-freeze download log, preserving all byte counts, checksums and original acquisition times in a supplemental inventory. All 230 files match those records. This documentation repair changes neither the processed benchmark nor the frozen manifest.
+
+Synthetic randomness is generated on CUDA from disjoint split seeds. The same latent world's report variants share its observations and outcome. Generative requests are keyed by model manifest, complete rendered prompt, structured schema, decoding parameters and episode/epoch seed. Identical requests reuse their exact saved output. A fresh inference call on different hardware is not asserted to be bitwise reproducible.
+
+Generation uses temperature .2, top-$p$ .9, and an 8192-token context including the 256-token output allowance. Qwen3's explicit thinking mode is disabled. Structured output contains a report identifier, ontology predicate, exact quote, confidence, optional source selection and short reason. The validator limits quotes to 180 characters and confidence to [.05,.95]. The requested decoding grammar enumerates identifiers and actions; quote-length checks occur after generation. Schema guidance is not treated as proof that emitted text is valid: truncation, parsing and context-limit failures remain in the evaluated cohort. Model revisions and inference settings are recorded in the frozen manifests.
+
+The synthetic prior is fixed at .6 nominal and .1 each for A fault, B fault, shared A/B fault, and genuine change. Conditional target values and modeled onsets are equiprobable. The evaluated population instead balances stable, genuine-change, single-fault and shared-fault regimes. The analytically correct conditional sensor likelihoods therefore do not imply a matched prior. All numerical arms share this nominal-favoring prior; it is not estimated from the held-out outcomes.
+
+Replay reconstructs the causal history, visible actor messages, structured action schema, knowledge state, numerical arrays and discrete decisions using recorded generations. An independent record audit matches each saved world and controller setting to its registered source inputs, then checks cohort completeness, budgets, packet chronology, citations, outcome scoring and hidden-field exclusion. These checks detect implementation inconsistencies; they cannot demonstrate that a public historical report was absent from model pretraining.
+
+Scientific tensors, simulation, graph calculations, posterior updates and resampling run on CUDA. CPU work is limited to parsing, tokenization, orchestration, serialization and rendering. Device telemetry measures the shared study workflow, including initialization, generation, numerical control and idle gaps. Cache reuse and shared execution prevent interpreting those measurements as isolated per-arm latency or energy estimates. The batch checkpoint's PyTorch peak covers the numerical controller process; device-level samples also include the separate inference worker's memory.
+
+For $G$ active report groups, $A$ candidate sources and $H$ hypotheses, the acquisition kernel materializes a $(G+1)\times A\times H\times2$ joint tensor. Its binary-outcome scoring therefore uses $O((G+1)AH)$ arithmetic and storage. Floating-point controller, graph and resampling calculations use float64; language-model inference uses BF16. Affinity propagation maintains quadratic pairwise matrices within each candidate window and runs forty fixed iterations. The experiment uses four sources and bounded windows; it demonstrates GPU execution, not a measured speedup over a CPU implementation or a large-network scaling result.
+
+Agent inference and report-reading time do not advance the simulated decision clock. Collection delays and deadline feasibility are modeled, while output tokens and physical workflow telemetry describe computation separately. Thus an advantage in simulated decision epochs would not establish an end-to-end latency advantage once human reading and inference overhead are included. Logical input tokens include bounded-context failures; uncached-request counts exclude them. vLLM's internal prefix reuse is distinct from exact whole-output reuse and is not converted into an inferred timing benefit.
+
+\section{Additional Evidence}
+\subsection{Coverage and primary comparisons}
+The frozen preparation summary supplies Table~\ref{tab:coverage}; its inspection flags describe the acquisition checkpoint and are not updated after evaluation. The later dated analysis records contain the measured held-out outcomes. Native evaluation has 48 positive targets among 261 episodes, with 52 shared calendar-fortnight clusters. Blocks are anchored at 1 January 2021; the 28-day sensitivity merges adjacent fortnights and has 27 occupied blocks. Synthetic evaluation has 320 independent latent worlds, each reused across three report conditions and nine methods. Repeated conditions and decoding runs do not increase the number of independent worlds.
+
+% BEGIN TABLE coverage_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Native coverage from the frozen preparation summary. Calibration positives are shown in parentheses. Flood denotes evaluation episodes containing a river-specific FLSDVN statement. The downstream target threshold is the calibration 95th percentile, in cubic feet per second.}
+\label{tab:coverage}
+\begin{tabular}{lrrrrr}
+\toprule
+Catchment & Calibration & Dev. & Eval. & Flood & Threshold\\
+\midrule
+Cedar & 618 (34) & 22 & 87 & 6 & 10600\\
+Iowa & 568 (32) & 23 & 97 & 7 & 17700\\
+Skunk & 633 (28) & 19 & 77 & 1 & 8300\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE coverage_table
+
+% BEGIN TABLE development_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small
+\caption{Frozen development selection. Coefficients minimize the equally weighted domain mean, using all synthetic report conditions. Comparator selection uses useful synthetic reports and all native cases. These are development results, not held-out estimates.}
+\label{tab:development}
+\begin{tabular}{rrrr}
+\toprule
+$\lambda$ & Synthetic & Native & Selection mean\\
+\midrule
+0 & 0.139337 & 0.014740 & 0.077038\\
+0.25 & 0.135034 & 0.014740 & 0.074887\\
+0.5 & 0.135041 & 0.014740 & 0.074890\\
+1 & 0.134808 & 0.014740 & 0.074774\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{lrrl}
+\toprule
+Primary population & Automatic & Agentic & Selected\\
+\midrule
+Useful synthetic & 0.088764 & 0.147444 & Automatic\\
+Native & 0.017186 & 0.014889 & Agentic\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE development_table
+Table~\ref{tab:development} records selection before held-out scoring. Native development loss is identical across the coefficient grid. The synthetic development mean determines the selected coefficient; zero remains eligible. The reported comparator ranking is also fixed at this stage and is not revised when evaluation reverses it.
+
+% BEGIN TABLE claim_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Frozen claim tests. Differences are Full minus the specified comparator; lower is better. Bounds are cluster-bootstrap 95\% intervals, whose endpoints provide one-sided 97.5\% bounds.}
+\label{tab:claims}
+\begin{tabular}{lrrl}
+\toprule
+Claim & Difference & Interval & Decision\\
+\midrule
+H1: useful synthetic & 0.0112 & [-0.0058, 0.0287] & Margin ruled out\\
+H1: native replay & -0.0543 & [-0.0830, -0.0286] & Supported\\
+H2: misleading vs. zero & 0.0000 & [-0.0092, 0.0092] & Margin ruled out\\
+Guard: irrelevant & 0.0061 & [-0.0057, 0.0183] & Supported\\
+Guard: misleading & 0.0018 & [-0.0135, 0.0170] & Supported\\
+Guard: genuine change & 0.0075 & [-0.0167, 0.0292] & Inconclusive\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE claim_table
+% BEGIN TABLE loss_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small
+\caption{Mean terminal Brier scores. Synthetic columns each contain 320 latent worlds; native replay contains 261 catchment/date episodes. Bold identifies Full.}
+\label{tab:losses}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Useful & Irrelevant & Misleading & Native\\
+\midrule
+Autonomous & 0.1449 & 0.1449 & 0.1449 & 0.0698\\
+Lexical & 0.1280 & 0.1449 & 0.1354 & 0.0662\\
+Automatic & 0.1492 & 0.1698 & 0.1590 & 0.0222\\
+Agentic & 0.1356 & 0.1354 & 0.1352 & 0.0729\\
+Pre-mission & 0.1587 & 0.1759 & 0.1645 & 0.0192\\
+Full & \textbf{0.1604} & \textbf{0.1759} & \textbf{0.1608} & \textbf{0.0185}\\
+List & 0.1639 & 0.1738 & 0.1563 & 0.0179\\
+Display & 0.1449 & 0.1449 & 0.1449 & 0.0698\\
+Zero term & 0.1634 & 0.1793 & 0.1608 & 0.0185\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE loss_table
+
+Figure~\ref{fig:primary-intervals} presents all frozen claim intervals and their practical margins. These margins are benchmark design targets in Brier units, not elicited mission utilities. The useful-synthetic and new-equation margins are ruled out; the native component is supported. Protection for genuine changes remains inconclusive, so neither the H1 nor protection conjunction is established. Figure~\ref{fig:all-losses} displays the nine arms without selecting a favorable comparator from held-out performance.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{primary_effects.pdf}
+\caption{Paired Brier differences and 95\% cluster-bootstrap intervals. Blue points are means; orange ticks are the frozen practical targets, and dotted lines mark zero. Lower values favor Full. The first two improvement targets are $-.02$, the equation target is $-.01$, and protection targets are $+.02$.}
+\label{fig:primary-intervals}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{method_losses.pdf}
+\caption{All main-arm mean Brier losses with 95\% cluster-bootstrap intervals. Native and synthetic panels use different horizontal scales. These marginal intervals are descriptive; paired contrasts, rather than overlap of these intervals, determine the registered decisions.}
+\label{fig:all-losses}
+\end{figure}
+
+The all-condition Full--List difference is $+.0010$ with interval $[-.0049,.0073]$ for synthetic cases and $+.0006$ with interval $[-.0007,.0025]$ for native cases. Full--Pre-mission is $-.0006$ with interval $[-.0043,.0031]$ and $-.0007$ with interval $[-.0030,.0008]$, respectively. These comparisons do not establish an advantage from graph serialization or repeated intervention. Native Full--Automatic is $-.0037$ with interval $[-.0095,-.0002]$, but its secondary Holm-adjusted one-sided randomization $p$-value is .246. The unadjusted interval and multiplicity-adjusted test answer different questions.
+
+The secondary sign-randomization test additionally assumes symmetry of cluster-level paired contributions. Holm correction applies to its specified comparison family; it does not remove uncertainty about the benchmark, generative model or selected acquisition coefficient.
+
+Native outcome strata remain descriptive. On the 48 positive-target episodes, Full has mean Brier loss .08944 and mean predicted probability .78475; Agentic has loss .39130 and mean probability .38241. On the 213 negative-target episodes, their losses are .00255 and .00110, respectively. Automatic's corresponding positive/negative losses are .09068/.00677, and Pre-mission's are .09480/.00219. These conditional summaries explain the overall loss difference without redefining the primary population or excluding adverse outcomes.
+
+\subsection{Interpretation of the registered controls}
+The five component removals each use 160 synthetic worlds under all three report conditions and all 261 native episodes. Other controls use the subsets fixed in the registry. Cross-run comparisons pair the same method on matching episode identifiers; stress comparisons stay within the altered task. The synthetic tight-budget, source-denial and unmodeled-onset controls each use 64 worlds per report condition. The Phi and decoding repeats use 32 synthetic worlds per report condition and all native episodes. A decoding repeat is nested within those worlds, not a new independent population.
+
+The paired main Full reference on the component subset has synthetic mean loss .160681; it is not the .165686 mean from the larger main cohort. The registered fixed-window control selects the largest currently available candidate from $\{4,8,12\}$, using the available prefix when shorter than four epochs. It bypasses adaptive ranking; its realized window can grow during startup. This control differs by approximately $-1.5\times10^{-9}$ in synthetic cases and $-.00020$ in native cases. Removing grouping differs by $-.000031$ and zero, respectively. Removing the extra influence cap gives identical terminal losses in both component cohorts. Small values can round to zero in the tables; unrounded estimates are retained in the JSON artifacts.
+
+Removing expiry reduces all-condition synthetic loss by .004965, with interval $[-.009141,-.001343]$. The useful-report difference is $-.015913$ with interval $[-.026453,-.007034]$; the misleading difference is $+.001187$ with interval $[-.004761,.006444]$, and the irrelevant difference is $-.000168$ with interval $[-.000518,.000014]$. Thus the average benefit of retaining context does not establish a benefit on misleading reports. Native expiry removal has zero loss difference, consistent with expiry lying beyond its last scored epoch.
+
+With constant reliability, synthetic loss rises by .015087; its interval is $[.007123,.023967]$. Native loss rises by .005396, with interval $[.002823,.008394]$. These descriptive controls support the empirical usefulness of online weight adaptation, without establishing calibration or a general Bayesian guarantee. Each control is an end-to-end rerun: changed scores and knowledge can also alter subsequent agent inputs and proposals. It is not an intervention holding all generated annotations fixed.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{component_controls.pdf}
+\caption{Registered component removals minus matched main Full, with descriptive, unadjusted 95\% cluster-bootstrap intervals. Synthetic comparisons include all three report conditions from 160 latent worlds; native comparisons use all 261 episodes. Negative values favor the control.}
+\label{fig:component-controls}
+\end{figure}
+
+The raw generated likelihood control retains an early probability-elicitation failure. Against 864 analytically specified hypothetical probabilities, its mean absolute error is 0.33113, maximum error .88, and 384 entries differ by more than .1. These hypothetical inputs never contain an evaluated world's hidden state. The diagnostic justifies the primary analytical conditional model for this study; it does not estimate language models' general ability to construct scientific likelihoods.
+
+On held-out nested cases, the generated-forecast Full mean is .254945. Its increase over matched main Full is .094264, with interval $[.052036,.137601]$. Automatic rises to .289035, while the report-free controller scores .219371 within the same generated-forecast task. Full is better than Automatic here but worse than the report-free controller: a relative advantage inside a degraded forecasting model is not a recovery of the primary result. Its useful-report Full--Automatic difference is $-.029602$, with interval $[-.052258,-.010106]$; the misleading Full--zero-term difference is only $-.000106$, with interval $[-.000289,.000015]$.
+
+Removing the term from Automatic changes all-condition synthetic loss by $+.001014$, with interval $[-.003978,.005364]$, and leaves native loss unchanged. The useful synthetic difference is $-.005675$, with interval $[-.018381,.002604]$. These descriptive automatic-score controls do not establish a consistent benefit from the verification term.
+
+The correct-mechanism diagnostic receives an evaluator-only annotation at epoch 3 without the target outcome. It scores .122344 in each report condition. The dedicated provenance group receives confidence .95 and expires at epoch 10. Its prescribed content and intervention policy differ from agent proposals, so it is neither a matched test of extraction accuracy alone nor a mathematical upper bound on achievable performance. It remains separate from agent-visible evidence. The weight-one control is redundant with the selected $\lambda=1$ setting. It reproduces every paired terminal loss for Automatic and Full on 160 worlds under three report conditions, using exact-output reuse throughout. It is a consistency check, not additional evidence of efficacy.
+
+Table~\ref{tab:sensitivity} collects the same-method sensitivity comparisons; Table~\ref{tab:synthetic-controls} preserves within-task synthetic contrasts on the original claim populations. These unadjusted controls do not replace the frozen primary decisions.
+
+% BEGIN TABLE sensitivity_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Other registered controls, paired with the same method in the main run. S denotes all synthetic report conditions; N denotes native replay. The evaluated arm is Automatic for the first two rows and Full otherwise. $n$ counts episodes, including paired report variants, not independent worlds. Intervals are descriptive and unadjusted.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrc}
+\toprule
+Setting & $n$ & Mean Brier & Control $-$ main\\
+\midrule
+Automatic, zero term (S) & 480 & 0.1557 & \shortstack{0.0010\\{}[-0.0040, 0.0054]}\\[3pt]
+Automatic, zero term (N) & 261 & 0.0222 & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+Generated forecasts (S) & 480 & 0.2549 & \shortstack{0.0943\\{}[0.0520, 0.1376]}\\[3pt]
+Phi substitute (S) & 96 & 0.1403 & \shortstack{0.0101\\{}[-0.0172, 0.0425]}\\[3pt]
+Decode offset 100003 (S) & 96 & 0.1353 & \shortstack{0.0051\\{}[-0.0188, 0.0284]}\\[3pt]
+Decode offset 200003 (S) & 96 & 0.1366 & \shortstack{0.0064\\{}[-0.0174, 0.0295]}\\[3pt]
+Phi substitute (N) & 261 & 0.0698 & \shortstack{0.0513\\{}[0.0270, 0.0781]}\\[3pt]
+Decode offset 100003 (N) & 261 & 0.0196 & \shortstack{0.0011\\{}[0.0000, 0.0030]}\\[3pt]
+Decode offset 200003 (N) & 261 & 0.0196 & \shortstack{0.0010\\{}[-0.0017, 0.0040]}\\[3pt]
+Weight-one consistency (S) & 480 & 0.1607 & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE sensitivity_table
+% BEGIN TABLE synthetic_controls_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Within-run synthetic contrasts on the original primary populations: useful reports for Full versus Automatic, misleading reports for Full versus zero term. $n$ is the number of latent worlds in each report condition. Stress rows change the collection task and are compared internally. Intervals are descriptive and unadjusted.}
+\label{tab:synthetic-controls}
+\begin{tabular}{lrcc}
+\toprule
+Setting & $n$ & Full $-$ Automatic & Full $-$ zero\\
+\midrule
+Generated forecasts & 160 & \shortstack{-0.0296\\{}[-0.0523, -0.0101]} & \shortstack{-0.0001\\{}[-0.0003, 0.0000]}\\[3pt]
+Tight budget & 64 & \shortstack{0.0216\\{}[-0.0007, 0.0507]} & \shortstack{-0.0001\\{}[-0.0005, 0.0002]}\\[3pt]
+Source D denied & 64 & \shortstack{-0.0009\\{}[-0.0274, 0.0285]} & \shortstack{0.0045\\{}[-0.0022, 0.0153]}\\[3pt]
+Unmodeled onset & 64 & \shortstack{-0.0209\\{}[-0.0712, 0.0280]} & \shortstack{-0.0055\\{}[-0.0356, 0.0175]}\\[3pt]
+Phi substitute & 32 & \shortstack{0.0000\\{}[0.0000, 0.0000]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+Decode offset 100003 & 32 & \shortstack{0.0078\\{}[-0.0003, 0.0183]} & \shortstack{0.0007\\{}[-0.0111, 0.0125]}\\[3pt]
+Decode offset 200003 & 32 & \shortstack{0.0304\\{}[0.0017, 0.0787]} & \shortstack{0.0035\\{}[-0.0056, 0.0147]}\\[3pt]
+Weight-one consistency & 160 & \shortstack{0.0070\\{}[-0.0176, 0.0333]} & ---\\[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE synthetic_controls_table
+
+\subsection{Registered synthetic stress tests}
+Each stress setting contains 64 worlds under all three report conditions, with four methods, for 768 rollouts. Comparisons stay within the altered task. With halved budgets, Full's useful-report difference from Automatic is $+.0216$, with interval $[-.0007,.0507]$. Denying source D gives $-.0009$, with interval $[-.0274,.0285]$. Moving the actual onset to epoch 6, outside the model's $\{4,8\}$ catalog, gives $-.0209$, with interval $[-.0712,.0280]$. These descriptive intervals all include zero; the last point estimate alone is not evidence that the practical primary margin generalizes.
+
+For misleading reports under tight budgets, Full minus zero term is $-.0001$; its interval is $[-.0005,.0002]$. With source D denied, the difference is $+.0045$, with interval $[-.0022,.0153]$. Under onset shift it is $-.0055$, with interval $[-.0356,.0175]$. None establishes a consistent benefit from the verification term. Under tight budgets, all-condition Full loss is .2555 versus the report-free controller's .2287; their paired difference is $+.0269$, with interval $[.0098,.0460]$. All arms exhaust the five-unit bandwidth budget in this control, but do not all spend the same energy. These losses are not compared directly with the main task's different opportunity set.
+
+\subsection{Native report delay}
+Delaying native reports by one hour gives Full mean loss .03136 versus Automatic's .03185. Their within-task difference is $-.00048$, with descriptive interval $[-.00550,.00430]$. Full and zero term again have identical terminal losses. Full is better than the report-free controller within this delayed task, with difference $-.03844$ and interval $[-.06026,-.01873]$, but this does not establish an advantage over automatic insertion. All four arms average two requests, spending $(5,3,1)$. The registry includes Automatic, not Agentic, in this stress test; it is not a repeat of the selected native primary comparison. Original report text remains native, while the extra receipt delay is imposed.
+
+% BEGIN TABLE native_controls_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Within-run native contrasts, each on all 261 episodes. The delayed-report registry has Automatic as its available report-aware comparison arm; the model and decoding repeats retain the selected Agentic reference. Full versus zero term always uses the same run. Intervals are descriptive and unadjusted.}
+\label{tab:native-controls}
+\begin{tabular}{llcc}
+\toprule
+Setting & Reference & Full $-$ ref. & Full $-$ zero\\
+\midrule
+Reports delayed 1 h & Automatic & \shortstack{-0.0005\\{}[-0.0055, 0.0043]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+Phi substitute & Agentic & \shortstack{0.0010\\{}[-0.0007, 0.0026]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+Decode offset 100003 & Agentic & \shortstack{-0.0532\\{}[-0.0812, -0.0281]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+Decode offset 200003 & Agentic & \shortstack{-0.0533\\{}[-0.0812, -0.0283]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE native_controls_table
+
+\subsection{Analyst-model sensitivity}
+The Phi substitute uses 32 synthetic worlds under each report condition. Full, Automatic and zero term each score .14030 in every condition; both within-run primary-population contrasts are zero. Full has 168 invalid interventions among 384 reviews, versus Automatic's 71. A post-hoc trace check explains why identical scores are a limited robustness result: all 216 accepted Full proposals and all 313 accepted Automatic proposals have confidence .5, giving zero initial log-odds. Full records knowledge at every epoch, but its verification contribution is zero at all 1152 decisions. The independent model therefore does not exercise influential report integration in this cohort. Invalid outputs and neutral annotations remain in evaluation.
+
+The Qwen decoding repeats use the same 32 synthetic worlds per condition. With offsets 100003 and 200003, useful-report Full minus Automatic is $+.0078$ and $+.0304$, respectively. The first interval is $[-.0003,.0183]$; the second is $[.0017,.0787]$. Neither recovers the proposed improvement. Misleading-report Full minus zero term is $+.0007$, with interval $[-.0111,.0125]$, and $+.0035$, with interval $[-.0056,.0147]$. These descriptive checks show no consistent verification-term benefit. Full's all-condition means are .13532 and .13664, compared with .13024 for the matched main subset; both control-minus-main intervals include zero. Repeated decoding is nested within worlds and is not additional independent evidence. Full rejects 26 and 19 of 384 interventions, compared with Automatic's two and one.
+
+On native data, Phi Full scores .069812 and Agentic .068828. Their difference is $+.000984$, with interval $[-.000697,.002589]$; Full and zero term again match. Relative to matched primary-Qwen Full, loss rises by .051287, with interval $[.027006,.078130]$. The primary native gain is not reproduced under this independent-model setup.
+
+This native control chiefly exposes failures of the model/output contract. Full has 702 invalid interventions among 1044 reviews: 190 truncated generations, 190 parsing failures, 239 inexact citations and 83 uncited annotations. Its remaining reviews are 327 no-change retractions, fourteen abstentions and one accepted proposal. Agentic has 547 invalid interventions and Automatic 589. All remain in their loss estimates. A filename-ordered example, selected without a target or loss filter, terminates with a normal stop but emits \texttt{0,05} as its confidence value, which is not valid JSON. The requested schema guidance therefore did not guarantee valid emitted text in this pinned stack; no particular backend cause is established here.
+
+The only accepted native Phi Full proposal cites a single comma, proposes \texttt{low\_flow}, and assigns confidence .222. This exact but uninformative citation passes the implemented substring check. Knowledge is present at only three of 3132 Full decisions; the score changes at those three, but no collection choice changes. The post-hoc inspection is a concrete provenance-versus-content failure, not an automated semantic-truth label for the native corpus. Together with the neutral synthetic proposals, it prevents interpreting the Phi check as a clean comparison of reasoning ability or evidence of robust transfer.
+
+Both native Qwen repeats retain the primary pattern. At offsets 100003 and 200003, Full scores .01964 and .01957 versus Agentic's .07286. Full--Agentic differences are $-.0532$ and $-.0533$, with descriptive intervals $[-.0812,-.0281]$ and $[-.0812,-.0283]$. Full and zero term match in each repeat. Full minus Automatic is $-.0016$, with interval $[-.0028,-.0005]$, and $-.0011$, with interval $[-.0040,.0016]$, respectively. These unadjusted sensitivity comparisons do not replace the primary multiplicity-adjusted analysis. Full has 184 and 190 invalid interventions among 1044 reviews; Agentic has 191 and 187. These are repeated decodes on the same 261 episodes, not an independent population replication.
+
+Table~\ref{tab:agent-failures} retains invalid interventions for both models and every decoding repeat. Their denominators count reviews, not independent episodes.
+
+% BEGIN TABLE agent_failures_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Invalid intervention counts over total reviews for model and decoding comparisons. Synthetic counts include all report conditions. The reference is Automatic for synthetic cases and Agentic for native cases. Invalid outputs remain in each arm's loss estimate.}
+\label{tab:agent-failures}
+\begin{tabular}{llrr}
+\toprule
+Setting & Domain & Full invalid/reviews & Ref. invalid/reviews\\
+\midrule
+Primary Qwen & Synthetic & 214/3840 & 11/3840\\
+Primary Qwen & Native & 195/1044 & 192/1044\\
+Phi substitute & Synthetic & 168/384 & 71/384\\
+Phi substitute & Native & 702/1044 & 547/1044\\
+Decode offset 100003 & Synthetic & 26/384 & 2/384\\
+Decode offset 100003 & Native & 184/1044 & 191/1044\\
+Decode offset 200003 & Synthetic & 19/384 & 1/384\\
+Decode offset 200003 & Native & 190/1044 & 187/1044\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE agent_failures_table
+
+\subsection{Trace mechanisms and semantic interpretation}
+Figure~\ref{fig:decision-curves} shows recorded target estimates across the twelve decision epochs. Useful synthetic loss rises when contextual annotations expire at epoch 10; native losses mostly settle after early returns. These curves are descriptive, and the simulated clock excludes generative inference and human reading time.
+
+Table~\ref{tab:confidence} reports a retrospective confidence diagnostic. Full's native mean epoch of sustained correct confidence is 2.86 versus Agentic's 2.68; its fraction ever confidently wrong is 3.8\% versus 18.4\%. Useful synthetic values are 7.13 and 28.4\% for Full, versus 6.80 and 22.8\% for Automatic. Neither confidence speed nor lower terminal loss alone establishes a reliable online stopping policy. The statistic uses the eventual target and subsequent trajectory, assigning epoch 12 when the condition is never attained.
+
+% BEGIN TABLE confidence_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Descriptive confidence summaries from the complete main traces. Each cell is mean epoch of sustained correct 90\% confidence / percentage ever confidently wrong. An episode that never attains sustained correct confidence is assigned epoch 12. Sustained correctness is evaluated retrospectively through the final epoch, not available as an online stopping rule. Synthetic columns each contain 320 worlds; native replay contains 261 episodes.}
+\label{tab:confidence}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Useful & Irrelevant & Misleading & Native\\
+\midrule
+Autonomous & 7.35 / 13.1\% & 7.35 / 13.1\% & 7.35 / 13.1\% & 2.68 / 18.4\%\\
+Lexical & 6.39 / 13.8\% & 7.35 / 13.1\% & 7.38 / 20.6\% & 2.74 / 16.5\%\\
+Automatic & 6.80 / 22.8\% & 7.24 / 25.0\% & 7.25 / 26.9\% & 3.31 / 3.4\%\\
+Agentic & 7.44 / 13.1\% & 7.42 / 13.1\% & 7.48 / 13.1\% & 2.68 / 18.4\%\\
+Pre-mission & 7.14 / 28.1\% & 7.20 / 29.4\% & 7.06 / 27.8\% & 2.78 / 3.8\%\\
+Full & 7.13 / 28.4\% & 7.20 / 29.4\% & 7.23 / 28.8\% & 2.86 / 3.8\%\\
+List & 7.10 / 29.1\% & 7.07 / 29.4\% & 7.12 / 28.1\% & 2.75 / 3.4\%\\
+Display & 7.35 / 13.1\% & 7.35 / 13.1\% & 7.35 / 13.1\% & 2.68 / 18.4\%\\
+Zero term & 7.13 / 28.4\% & 7.31 / 29.4\% & 7.29 / 28.8\% & 2.86 / 3.8\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE confidence_table
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{decision_curves.pdf}
+\caption{Mean Brier loss at each decision epoch in the complete primary cohorts. Report conditions reuse the same synthetic worlds. Curves summarize recorded forecasts without defining new success thresholds; overlapping Full and zero-term native curves are retained.}
+\label{fig:decision-curves}
+\end{figure}
+
+Same-history reranking removes the verification term while preserving each saved Full state's current annotations and feasible set. It changes 539 of 11,520 synthetic decisions and zero of 3132 native decisions. This is distinct from the on-policy comparison: Full and zero-term synthetic paths differ in 367 of 960 episodes, since their later annotations can also diverge. Native paths match in all 261 episodes. The maximum absolute verification contribution is .08258 bits for synthetic cases and .06740 bits for native cases. There are 23,158 negative feasible synthetic verification entries and none in native replay. Counts of changed scores also include candidates that resource constraints make infeasible; a changed score need not create an available decision opportunity.
+
+After inspecting the primary results, we added comparisons of complete action paths and first/last request epochs. All methods in the main native cohort issue requests at epochs 0 and 1 only. Full matches the paths of Automatic, Autonomous, Display, List, Pre-mission, Lexical and Zero term in every native episode; Agentic differs in 77. Thus common-path numerical comparisons measure belief changes on the same acquired observations. They do not show useful follow-up collection. This post-hoc diagnostic is not a new confirmatory claim or a randomized mediation analysis. Synthetic Full requests continue through epochs 6--9, so its follow-up interventions face additional collection opportunities.
+
+The template audit labels positive-support proposals separately from neutral or opposing confidence. Full has 740, 960 and 772 accepted mechanism claims from the generic protocol in the useful, irrelevant and misleading conditions, respectively. Automatic has 391, 525 and 422. These are repeated proposal counts, not independent events. No such mechanism is asserted by the protocol text. Among contextual bulletins, Full accepts 422 positive-support interpretations faithful to useful reports and 401 faithful to misleading reports. The latter are faithful extractions of false contextual information, not correct world knowledge. No positive-support proposal from an irrelevant passage passes citation validation in Full.
+
+For a fixed filename-ordered example, the agent cites ``A message about possible maintenance is a claim to assess, not a direct observation of the process'' from the generic protocol and proposes \texttt{nominal} with confidence .8. The citation is exact; the asserted nominal mechanism does not follow from it. Example selection uses neither loss nor benefit. These diagnostics demonstrate why provenance and semantic validity require separate treatment. Native free-form reports have no automated semantic-truth labels in this study.
+
+Full's synthetic review outcomes are 3356 knowledge updates, 266 abstentions, 214 inexact-citation rejections and four no-change retractions. Native Full has 846 updates, 169 inexact citations, 25 overlength citations, one truncated generation and three no-change retractions. These counts retain failures rather than conditioning the loss analysis on successful annotation. The audit counts 9415 retained synthetic group/packet support updates and 107 additional updates discarded by same-epoch expiry. Native Full has 405 retained group/packet updates. Neither main Full cohort exposes a delayed forecast update applied to a different replacement predicate; the implementation still permits that structural case.
+
+\subsection{Generation resources and computational integrity}
+% BEGIN TABLE tokens_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Main generative-arm accounting. S includes all synthetic report conditions; N is native replay. M and k denote millions and thousands of tokens. Fresh counts exclude exact-output reuse. Cache allocation depends on execution order and is not a per-arm runtime comparison. Invalid denotes failed interventions, all retained in loss evaluation.}
+\label{tab:tokens}
+\begin{tabular}{llrrrrrr}
+\toprule
+Domain & Arm & Reviews & In (M) & Out (k) & Fresh in (M) & Fresh out (k) & Invalid\\
+\midrule
+S & Automatic & 3840 & 5.262 & 319.0 & 5.262 & 319.0 & 11\\
+S & Agentic & 3840 & 4.607 & 312.9 & 4.607 & 312.9 & 37\\
+S & Pre-mission & 960 & 1.386 & 79.6 & 1.386 & 79.6 & 0\\
+S & Full & 3840 & 7.868 & 313.3 & 6.482 & 233.7 & 214\\
+S & List & 3840 & 7.858 & 312.1 & 7.858 & 312.1 & 211\\
+S & Display & 3840 & 6.708 & 313.8 & 5.322 & 234.2 & 0\\
+S & Zero term & 3840 & 7.838 & 313.6 & 6.452 & 234.0 & 225\\
+N & Automatic & 1044 & 2.703 & 111.0 & 2.703 & 111.0 & 151\\
+N & Agentic & 1044 & 2.540 & 107.8 & 2.540 & 107.8 & 192\\
+N & Pre-mission & 261 & 0.743 & 26.5 & 0.743 & 26.5 & 54\\
+N & Full & 1044 & 3.321 & 105.2 & 2.578 & 78.7 & 195\\
+N & List & 1044 & 3.317 & 105.0 & 3.317 & 105.0 & 203\\
+N & Display & 1044 & 3.103 & 105.5 & 1.902 & 63.4 & 240\\
+N & Zero term & 1044 & 3.321 & 105.2 & 2.100 & 62.7 & 195\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE tokens_table
+
+All 27 registered runs completed at 03:28:19 UTC on 27 November 2026, with 26,427 rollouts, 317,124 decision epochs and 166,336 collection requests. Independent audit matched every saved world to its frozen source inputs. Full numerical replay finished at 04:16:05 UTC, matching all 317,124 actions and knowledge states and 91,893 actor inputs, with maximum numerical error zero and no resource violations. Primary outputs equal the first analysis apart from its timestamp; scientific source, primary analysis and analysis-plan hashes remain unchanged.
+
+Device telemetry covers 24,990.86 seconds (6.94 hours) of the evaluation workflow, integrating 24,989.45 seconds across 4958 samples. No inter-sample gaps exceed thirty seconds. Time-weighted utilization is 78.50\%, power 250.18 W, and used device memory 40,690.77 MiB; peak device memory is 43,320 MiB. Trapezoidal integration gives 1.73665 kWh. These physical-device measurements include loading, controller work, gaps and occasional concurrent diagnostics. They exclude earlier development and later full replay, and are neither wall-plug energy nor isolated per-arm measurements. No CPU speedup claim is made.
+\clearpage
+\section{Prospective IPV Follow-up}
+\label{sec:followup-supplement}
+\subsection{Scoped knowledge that changes the model}
+History $\mathcal H_t$ contains returned observations, currently available reports,
+accepted annotations and remaining resources. A report claim is a bounded model
+preference, not an observation of its truth. Let $p_t^0(h)$ be the observation-based
+distribution over hypotheses and let $\phi_g(h)\in[-1,1]$ express compatibility with
+the current claim from provenance group $g$. We use
+\begin{equation}
+ p_t^K(h)\propto p_t^0(h)\exp\!\left\{
+ \sum_{g\in\mathcal G_t}\clip(\ell_{t,g},-2,2)\phi_g(h)\right\}.
+ \label{eq:knowledge}
+\end{equation}
+One active claim per provider prevents copied reports from multiplying evidence.
+Claims have explicit expiry and immutable versions. Synthetic claims specify a
+mechanism and onset; native claims concern rain or river rise over the next eight
+hours. Unrepresented concepts require extending the ontology and compatibility
+model; free text alone cannot add a latent mechanism.
+
+For each requested measurement, the system commits full-model and group-removal
+forecasts before receiving its value. If the same claim version remains active,
+a non-missing return $y$ updates its support by
+\[
+ \ell_{t+1,g}=\clip\!\left(\ell_{t,g}
+ +\tfrac12\log\frac{p_t^K(y\mid a)}{p_t^{-g}(y\mid a)},
+ \operatorname{logit}(.05),\operatorname{logit}(.95)\right).
+\]
+The removal model deletes only the current factor, keeping observations and other
+weights fixed. It does not reconstruct an alternative historical policy.
+Same-predicate synthetic reissues preserve learned support. Observations also
+enter the likelihood, so this bounded adaptation is not asserted to be a
+calibrated joint Bayesian update. Language-model weights remain frozen.
+
+\subsection{Influence-weighted predictive verification}
+The first experiment used expected contraction of full/removed-model target
+disagreement. That term can be negative when an observation reveals disagreement,
+and its registered improvement margin failed. The follow-up instead asks whether
+a measurement distinguishes a report factor whose presence changes the decision.
+Define
+\[
+ \Delta_{t,g}=p_t^K(Z=1)-p_t^{-g}(Z=1),\qquad
+ J_{t,g}(a)=\JS\!\left(p_t^K(Y_a),p_t^{-g}(Y_a)\right).
+\]
+Our proposed \emph{influence-weighted predictive verification} (IPV) score is
+\begin{equation}
+ \boxed{S_t^{\mathrm{IPV}}(a)=I_{p_t^K}(Z;Y_a\mid\mathcal H_t)
+ +\lambda\frac{\sum_g\omega_{t,g}\Delta_{t,g}^{2}J_{t,g}(a)}
+                    {\max(1,\sum_g\omega_{t,g})}},
+ \label{eq:ipv}
+\end{equation}
+where $\omega_{t,g}=4\rho_{t,g}(1-\rho_{t,g})v_{t,g}$,
+$\rho_{t,g}=\operatorname{sigmoid}(\ell_{t,g})$, and validity $v$ decreases
+linearly during a claim's last four epochs. All information quantities use bits.
+The novelty proposed here is this provenance-specific influence weighting of
+established quantities, not Jensen--Shannon divergence itself.
+
+To interpret the product, construct a fair binary selector $M$ between the full
+and group-removed models. Then $I(M;Y_a)=J_{t,g}(a)$. Under Brier loss, the two
+Bayes actions are their target probabilities, so
+\begin{equation}
+ \Delta_{t,g}^{2}J_{t,g}(a)
+ =4\operatorname{Var}_M\!\{\mathbb E[Z\mid M]\}\,I(M;Y_a).
+ \label{eq:interpretation}
+\end{equation}
+The fair selector is an explanatory construction, not a probability that the
+report is correct. This product prioritizes distinguishable model choices with
+consequential target influence; it is not a derived optimal-design objective.
+
+\textbf{Proposition.} For binary targets and readings, the normalized additional
+term lies in $[0,1]$. It vanishes if every positive-weight group has either
+$\Delta_{t,g}=0$ or identical predictive reading distributions. For $\lambda\geq0$,
+$I(Z;Y_a)\leq S_t^{\mathrm{IPV}}(a)\leq I(Z;Y_a)+\lambda\leq1+\lambda$.
+\emph{Proof.} Squared probability differences and binary JS divergences lie in
+$[0,1]$. Their product has the same bounds; the normalization forms a subconvex
+combination. Equal distributions have zero JS, giving the stated zero cases.
+
+Nonnegativity does not guarantee better decisions: both models may be wrong, a
+currently target-neutral report may matter after another observation, and scarce
+resources can be wasted on verification. We therefore compare IPV with target
+information gain, the original contraction, predictive JS without $\Delta^2$,
+information about the complete latent hypothesis, and one-step Brier-risk
+reduction $\operatorname{Var}_{Y_a}\{\mathbb E[Z\mid Y_a]\}$, exact under the
+current fixed report weights. It does not optimize subsequent adaptive updates.
+
+\subsection{Operator control and generative substitutes}
+The linked graph/list workbench exposes reports, annotations, source associations,
+candidate scores and their resource consequences. Selecting a cited passage
+previews its effect before commitment. The human can choose any feasible source
+or wait. A layout change has no inferential effect. GEXF export retains typed
+links, citations, hashes and claim attributes for inspection in Gephi.
+
+The experiment substitutes generative annotations for human input, while a common
+numerical policy selects collections. A proposal identifies an existing passage
+of at most 300 characters, a permitted predicate, onset where applicable, and
+moderate (.65) or strong (.80) support. A source-role check excludes procedural
+documents from event assertions. A separate generative scope check and a pinned
+CUDA DeBERTa entailment classifier~\cite{laurerdeberta} must both support a proposal;
+the classifier threshold is .70. The first checks time, place and ontology scope;
+the second checks content. Neither supplies expert ground truth or detects a
+factually deceptive but faithfully interpreted report. The human demonstration
+records the operator's attestation in place of this surrogate gate.
+
+Feasibility precedes ranking. At epochs $0,4,8$, available energy, bandwidth and
+emissions reset to $(3,2,1)$ with no carry-over. Requests at even epochs $0$--$10$
+return one epoch later. A/B/C cost $(1,1,0)$; D costs $(3,2,1)$. Among feasible
+Pareto options over higher score and lower costs/delay, the default policy
+maximizes $S/(E+0.5B+2M)$, with source-order ties. It waits if no positive option
+remains. This recurring capacity permits decisions after later report reviews.
+
+The ledger stores exact actor/checker inputs, raw outputs, citation offsets,
+claim versions, predictions, score components, feasibility, resources and action.
+``Why and why not'' explanations expose access-window, resource, dominance and
+preference checks. Replay reconstructs each input and decision using saved model
+outputs; it does not assert deterministic fresh language-model generation.
+\subsection{Development history and information boundaries}
+The first-stage findings motivated a separate implementation and prospective
+protocol, committed before opening the new evaluation. The original scientific source,
+protocol, results and exact archive remain unchanged. Follow-up readers exclude
+2024--2025; calibration is 2021--2022, selection is 2023, and fresh native
+evaluation is 2026. Synthetic evaluation seeds start at 19,800,000, excluding the
+few initial unit-test-only draws from an earlier unused seed range.
+
+Early development exposed implicit-schema vocabulary confusion, a nonapplicable
+onset being interpreted as literal time, procedural prose being mistaken for
+evidence of normal operation, and native context overflow. The final contract
+places the schema in the prompt, uses exact passage IDs, omits repeated hashes
+from model context while retaining them in the ledger, and forbids procedural
+sources from asserting event predicates. Synthetic normal-operation prose was
+clarified to make an explicit assessment rather than an absence-of-information
+claim. Short reports remain whole citation spans. These changes were made on
+development cases and are not results of the held-out semantic audit.
+
+The native onset field is fixed to a nonapplicable sentinel. Synthetic nominal
+claims have no mechanism onset; a nonapplicable emitted onset is canonicalized
+while preserving its raw output. Other synthetic onsets must appear explicitly
+in the cited passage. An abstention makes no new annotation and leaves prior
+claims to expire. The final GPU suite passed fourteen checks, including
+same-path inference identity, timing/citation restrictions, transactional
+overrides and the exact-text control's lack of target access.
+
+The generative checker evaluates complete scope. DeBERTa separately checks a
+coarse content hypothesis: correct polarity/unchanged state, an individual or
+shared reversal, genuine process change, rain, or river rise. It is not an
+ontology compiler. Timing, geography and single/shared exclusivity remain the
+scope checker's responsibility. Early strict and coarse NLI probes, including
+their errors, are retained; the model's training-task accuracy is not used as a
+native annotation-accuracy estimate. Acceptance requires both checks. Source
+truth is distinct: a semantically faithful annotation of a deceptive report is
+still accepted as that report's claim.
+
+The ungated control removes the two semantic acceptance checks while retaining
+parsing, exact-citation, source-role and onset constraints; the shared checker
+outputs remain recorded. The synthetic pre-mission control has no operational
+bulletin at epoch 0 because bulletins arrive at 3 and 7. It consequently coincides
+with sensor-only acquisition there and does not independently isolate interface
+presentation or annotation skill.
+
+\subsection{Exact models, repeated sensing and claim credit}
+Qwen3-8B and Phi-3.5-mini retain the original pinned revisions and BF16 inference
+stack. DeBERTa uses the pinned model manifest and CUDA float32; controller,
+simulation, graph and resampling tensors use float64. There is no CPU scientific
+fallback. CPU parsing, tokenization, orchestration, serialization and rendering
+remain necessary. The work demonstrates GPU execution, not measured acceleration
+over a CPU implementation.
+
+The residual kernel conditions each native candidate on the last returned
+non-missing reading of that source. For each calibration trajectory, the previous
+reading determines whether its residual was in error. Error persistence decays
+exponentially with lag toward .15. A missing previous prototype uses the marginal
+error rate; a missing current prototype yields .5. This is a declared smoothing
+and dependence approximation, not an estimated hydrological sensor model. All
+numerical arms share it, and missing-return probability is not modeled in
+acquisition. Calendar-block inference does not remove possible model misspecification.
+
+The fixed 2026 grid contains 300 candidate catchment/date pairs. Measurement
+eligibility retains 257: 80 Cedar, 99 Iowa and 78 Skunk cases. Starting discharge
+must be finite and positive, target discharge finite, and every source must have
+at least one available reading in the decision window. Availability is not
+uniform over catchments or seasons, so this cohort does not represent all
+calendar conditions equally. The corresponding calibration libraries contain
+539, 616 and 552 trajectories, respectively. Report usefulness and target class
+do not determine inclusion.
+
+Native report factors prefer calibration trajectories containing the asserted
+event in the four two-hour epochs beginning at acceptance. Any positive feature
+supports the event; all known-negative features oppose it; otherwise compatibility
+is neutral. A no-rain predicate reverses that compatibility. Native reacceptance
+is a new temporal claim version. Forecast credit is assigned only if the exact
+version that issued the forecast is still current when the packet returns.
+
+The report-group weighting is deliberately bounded. Proposal support .80 is not
+a posterior probability of report truth: before clipping, a factor with
+compatibilities $+1/-1$ changes their relative odds by $\exp(2\operatorname{logit}(.80))=16$.
+Online support revision also reuses observations entering the likelihood, so
+calibration and an ordinary joint Bayesian interpretation are not guaranteed.
+The public knowledge view displays the proposal's support, not its subsequently
+adapted internal log-odds. Reviewers see the resulting target probability and
+candidate scores; the full ledger retains the internal weights. This partial
+feedback contract applies to both graph and list review and limits conclusions
+about an operator's understanding of the adaptation.
+
+\subsection{IPV identities and limits}
+For a fair binary full/removed-model selector, predictive JS equals $I(M;Y_a)$.
+The between-model variance of the Brier Bayes action is $\Delta_g^2/4$. Their
+product gives the interpretation in Eq.~\ref{eq:ipv}. This is a new proposed
+combination of familiar quantities, not a theorem equating it with task-optimal
+information acquisition. Multiplying by squared target influence also creates a
+limitation: a factor with zero current target influence receives no verification
+bonus, even if it would matter after a later measurement.
+
+The unweighted predictive-JS comparator tests that influence weighting. The
+Brier comparator uses the law of total variance to compute exact one-step Bayes
+risk reduction under the current model with report weights held fixed. It does
+not integrate the later generalized reliability update into an optimal adaptive
+policy. Neither comparator is retuned after
+evaluation. The equal-domain selection objective includes all three synthetic
+report conditions; its selected coefficient is not chosen to maximize a favorable
+held-out contrast. Grid candidates and unfavorable development results remain
+available in the compact selection records.
+
+Matched shared-extraction arms have a useful identity. If their complete request
+paths agree, they receive the same readings, proposals and verdicts. Induction
+over the common update gives identical claim support and terminal forecasts.
+Thus, for paired Brier losses $L_i^A,L_i^B$ and request paths $\pi_i^A,\pi_i^B$,
+\[
+ \left|\frac1n\sum_i(L_i^A-L_i^B)\right|
+ \leq \frac1n\sum_i\mathbf 1\{\pi_i^A\ne\pi_i^B\}.
+\]
+Equal-path differences vanish and every remaining difference is bounded by one.
+This elementary diagnostic bound is not an improvement guarantee. It does not
+apply to state-dependent review: even along equal paths, different candidate
+scores can change the agent's inputs and annotations. Replay checks the identity
+only for the shared-extraction acquisition controls.
+
+\subsection{Interface and publication views}
+The revised workbench passed seventeen scripted browser checks: typed citation
+preview/discard, a diagnostic-source override, transactionally rejected invalid
+requests, resource renewal, graph/list selection, GEXF attributes, native 2023
+navigation, desktop/mobile layout and absence of JavaScript exceptions. Human
+attestations replace the surrogate semantic gate only in this development
+demonstration; their traces never enter experimental run folders. The check
+establishes functionality, not human judgment or report truth.
+
+Both retained IPV network figures use the first lexicographic selected-IPV development
+identifier, with useful reports for synthetic data. Their 36-node cumulative
+views add returned packets, prior decisions and resource links to the compact
+actor graph. The native case has no accepted active claim; it was retained under
+the fixed selection rule. The workbench illustration uses fixed A/wait/B/wait
+requests followed by a shared-fault annotation. None of these figures was
+selected using held-out performance.
+
+\subsection{Complete cohorts, selection and primary analysis}
+All five fixed runs completed: 19,968 Qwen synthetic rollouts, 3,341 Qwen native,
+1,536 Phi synthetic, 1,028 Phi native and 3,072 exact-text synthetic controls.
+The main synthetic cases are 512 latent worlds crossed with three report
+conditions; 250 worlds have a positive target. The 257 native cases contain 67
+positive targets and span 22 fortnight blocks. Phi uses the first 32 worlds per
+regime (128 worlds, 384 report-condition episodes) and every native case.
+These reused cases do not constitute an independent dataset replication.
+
+Table~\ref{tab:followup-selection} retains the complete coefficient grids.
+The synthetic/native development runs contain 5,760/945 rollouts across fifteen
+variants. The equal-domain objective chooses coefficient 1 for all three
+tunable scores. No choice was revised after evaluation.
+Table~\ref{tab:followup-claims} contains all four primary contrasts, including the
+two failed equation margins and two inconclusive review margins. The conjunction
+needed for either cross-domain claim is not satisfied.
+
+% BEGIN TABLE followup_selection_table
+\begin{table}[t]
+\caption{Complete development coefficient grids. Selection minimizes the equal-domain mean, using every synthetic report condition. All three selected coefficients are 1; these are development results, not held-out effects.}
+\label{tab:followup-selection}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Score & $\lambda$ & Synthetic & Native & Objective\\
+\midrule
+IPV & 1 & 0.10658 & 0.07428 & 0.09043\\
+IPV & 4 & 0.10862 & 0.07428 & 0.09145\\
+IPV & 16 & 0.10934 & 0.07443 & 0.09189\\
+IPV & 64 & 0.10655 & 0.07441 & 0.09048\\
+Predictive JS & 1 & 0.10808 & 0.07650 & 0.09229\\
+Predictive JS & 4 & 0.10848 & 0.07768 & 0.09308\\
+Predictive JS & 16 & 0.11050 & 0.07866 & 0.09458\\
+Predictive JS & 64 & 0.10866 & 0.08270 & 0.09568\\
+Contraction & 0.25 & 0.11310 & 0.07419 & 0.09365\\
+Contraction & 1 & 0.10757 & 0.07268 & 0.09013\\
+Contraction & 4 & 0.10963 & 0.07421 & 0.09192\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE followup_selection_table
+% BEGIN TABLE followup_claims_table
+\begin{table}[t]
+\caption{Every follow-up primary contrast, with 98.75\% per-contrast cluster-bootstrap intervals (Bonferroni nominal 95\% family coverage) and a fixed $-.005$ improvement target.}
+\label{tab:followup-claims}
+\centering\small
+\begin{tabular}{lrll}
+\toprule
+Contrast & $\Delta$ Brier & Interval & Decision\\
+\midrule
+Equation, synthetic & +0.00010 & $[-0.00027,+0.00052]$ & Margin ruled out\\
+Review, synthetic & -0.00340 & $[-0.01162,+0.00447]$ & Inconclusive\\
+Equation, native & +0.00000 & $[+0.00000,+0.00000]$ & Margin ruled out\\
+Review, native & +0.00037 & $[-0.00669,+0.00835]$ & Inconclusive\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE followup_claims_table
+
+The synthetic equation comparison uses 1,024 useful-plus-misleading episodes
+clustered into 512 worlds. Native comparisons use 257 cases and 22 blocks.
+Increasing the native block width to 28 days gives eleven blocks: the equation
+difference remains identically zero, while the review difference is $+.000368$
+with 98.75\% interval $[-.004138,.005511]$. The latter excludes the $-.005$ margin
+under the specified classification rule, whereas the primary fortnight interval
+$[-.006691,.008347]$ is inconclusive. Neither blocking establishes an improvement
+over zero. Finite blocks and longer-range dependence limit both analyses.
+
+\subsection{All methods and behavioral effects}
+Table~\ref{tab:followup-losses} reports every main arm. Shared EIG has useful,
+misleading and irrelevant mean losses .02014, .08511 and .05898; shared IPV has
+.02057, .08489 and .05898. Graph-review IPV has .02752, .07114 and .05898.
+Thus its better misleading-report mean accompanies a worse useful-report mean.
+Pooling only the favorable condition would change the prespecified estimand.
+
+% BEGIN TABLE followup_losses_table
+\begin{table}[t]
+\caption{All thirteen follow-up main arms; lower terminal Brier loss is better. Synthetic report conditions share the same latent worlds.}
+\label{tab:followup-losses}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Useful & Misleading & Irrelevant & Native\\
+\midrule
+Sensor EIG & 0.0590 & 0.0590 & 0.0590 & 0.1328\\
+Lexical EIG & 0.0328 & 0.0610 & 0.0590 & 0.1327\\
+Shared EIG & 0.0201 & 0.0851 & 0.0590 & 0.1240\\
+Shared Brier & 0.0227 & 0.0847 & 0.0454 & 0.1247\\
+Shared latent IG & 0.0314 & 0.0914 & 0.0818 & 0.1530\\
+Shared contraction & 0.0213 & 0.0879 & 0.0590 & 0.1241\\
+Shared predictive JS & 0.0223 & 0.0845 & 0.0590 & 0.1246\\
+Shared IPV & 0.0206 & 0.0849 & 0.0590 & 0.1240\\
+Graph-review IPV & 0.0275 & 0.0711 & 0.0590 & 0.1243\\
+Graph-review EIG & 0.0275 & 0.0712 & 0.0590 & 0.1243\\
+List-review IPV & 0.0287 & 0.0692 & 0.0590 & 0.1234\\
+Pre-mission IPV & 0.0590 & 0.0590 & 0.0590 & 0.1282\\
+Ungated IPV & 0.0206 & 0.0849 & 0.0590 & 0.1184\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE followup_losses_table
+
+Shared IPV differs from EIG on 75 of 1,536 synthetic paths, all after epoch 4;
+the same-history shadow comparison also changes 75 individual choices. Native
+shared IPV changes zero paths and zero shadow choices, although it makes 881
+requests after the later review boundary. Graph-review IPV differs from shared
+EIG on 540 synthetic and 51 native paths; 42 native paths differ after epoch 4.
+List-review IPV differs on 544 synthetic and 50 native paths. These counts
+establish behavioral opportunities and changes, not human usability.
+
+The alternative scores can change behavior: Brier acquisition changes 580
+synthetic and 16 native paths; predictive JS changes 712 and 37; contraction
+changes 182 and 11; latent-hypothesis information changes 1,464 and 252.
+Synthetic sensor-only and pre-mission losses agree by construction. The exact-text
+EIG/IPV paths and terminal forecasts exactly equal their shared Qwen counterparts
+in all 1,536 pairs per arm, with the same
+$+.000101$ useful-plus-misleading equation contrast; its descriptive 95\%
+interval is $[-.000187,.000420]$ and Holm $p=1$.
+
+A post-analysis descriptive audit distinguishes a weak bonus from a vanished
+one. Under shared IPV, synthetic data contain 8,533 feasible request epochs,
+3,583 with a bonus above $10^{-12}$; native data contain 1,395 and 552, respectively.
+Among feasible candidate cells, 12,368/30,207 synthetic and 1,944/4,956 native
+bonuses exceed that tolerance. Their conditional medians are $5.05\times10^{-5}$
+and $4.12\times10^{-7}$ bits, and maxima .04375 and .00474. Thus the native term
+is not identically zero, but does not change any selected action at the frozen
+coefficient. These repeated cells/epochs are descriptive checks, not independent
+samples, additional hypothesis tests or grounds for selecting a new coefficient.
+
+\subsection{Semantic checks and model failures}
+Table~\ref{tab:followup-semantics} distinguishes a proposal's report predicate/onset
+from its source truth. Qwen shared extraction proposes and accepts 2,048 supported
+synthetic claims. It abstains at 1,024 later review points and has no operational
+passage at the 1,536 initial points. State-dependent review proposes 2,531 claims,
+of which 489 are unsupported and all rejected. The 2,042 supported proposals are
+accepted. These results concern finite repeated templates, not independent
+language-understanding samples or confidence calibration.
+
+% BEGIN TABLE followup_semantics_table
+\begin{table}[t]
+\caption{Synthetic annotation semantics, including repeated reviews. S/U denotes matching/not matching the report's evaluator predicate and onset, even when the report is deceptive; confidence calibration is not assessed. These are annotation counts, not independent samples.}
+\label{tab:followup-semantics}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model/arm & Prop. & S & U & Acc. S & Acc. U\\
+\midrule
+Qwen Shared IPV & 2048 & 2048 & 0 & 2048 & 0\\
+Qwen Graph-review IPV & 2531 & 2042 & 489 & 2042 & 0\\
+Qwen Ungated IPV & 2048 & 2048 & 0 & 2048 & 0\\
+Phi Shared IPV & 640 & 355 & 285 & 355 & 0\\
+Phi Graph-review IPV & 746 & 266 & 480 & 266 & 0\\
+Phi Ungated IPV & 640 & 355 & 285 & 355 & 285\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE followup_semantics_table
+% BEGIN TABLE followup_phi_table
+\begin{table}[t]
+\caption{Second-model sensitivity with Phi: four arms on 128 of the same synthetic worlds and all native cases. The DeBERTa gate is unchanged. These are within-model arm comparisons, not an independent dataset replication.}
+\label{tab:followup-phi}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Useful & Misleading & Irrelevant & Native\\
+\midrule
+Shared EIG & 0.0494 & 0.0906 & 0.0822 & 0.1361\\
+Shared IPV & 0.0494 & 0.0906 & 0.0822 & 0.1361\\
+Graph-review IPV & 0.0556 & 0.0794 & 0.0822 & 0.1329\\
+Ungated IPV & 0.0781 & 0.0943 & 0.0911 & 0.1280\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE followup_phi_table
+
+Phi shared extraction proposes 640 synthetic claims: 355 supported and 285
+unsupported. Gating accepts only the supported claims, while the ungated arm
+accepts all 640. Its mean loss falls from .087843 to .074053, a difference of
+$-.013790$ with descriptive 95\% interval $[-.022136,-.006044]$. The secondary
+one-sided sign test gives raw $p=.000400$, adjusted to .024399 across 61 contrasts.
+This is a positive synthetic component result, not confirmation of either primary
+IPV or review claim. Phi graph review accepts 266 supported claims and rejects
+480 unsupported proposals.
+
+Native Qwen shared extraction produces 769 proposals and accepts 295; graph
+review produces 768 and accepts 314. The ungated shared arm's mean loss is
+.118381 versus gated IPV's .123978. The gated-minus-ungated difference is
+$+.005597$, with descriptive interval $[-.001472,.012892]$ and Holm $p=1$.
+No expert semantic labels are available to determine whether a rejected native
+interpretation was wrong or merely difficult for the automated checker.
+
+\begin{table}[t]
+\caption{Native output accounting. Each row has 771 review points. Length denotes
+the generation limit, Invalid a JSON/contract parsing failure, Context an input
+limit, and Accepted the intersection of both semantic checks. Failures remain in
+the evaluated cohort as no new annotation.}
+\label{tab:followup-native-contract}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule Model/role & Length & Invalid & Context & Abstain & Proposed & Accepted\\
+\midrule
+Qwen shared & 0 & 0 & 2 & 0 & 769 & 295\\
+Qwen graph & 0 & 0 & 2 & 1 & 768 & 314\\
+Phi shared & 67 & 132 & 4 & 111 & 457 & 21\\
+Phi graph & 39 & 169 & 10 & 38 & 515 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phi's native shared and review arms accept only 21 and 4 annotations,
+respectively. Their mean losses are .136067 and .132863. Ungated Phi instead
+scores .127960. These results do not show a native gating benefit, and the small
+number of accepted interventions limits the second model's usefulness as a
+review-policy check. Its EIG and IPV predictions are identical in both domains.
+
+\subsection{Complete secondary family}
+Table~\ref{tab:followup-secondary} retains all 61 contrasts. Only two one-sided
+tests survive Holm correction at .05: Phi's synthetic shared gating comparison
+and native shared IPV versus latent-hypothesis information gain ($p=.032998$).
+For the latter, target EIG has exactly the same forecasts as IPV, so this result
+does not support the new verification term. Graph review versus sensors has
+descriptive intervals below zero in both main domains, but adjusted values .860
+and .918 do not establish the advantage. Graph over list superiority and all
+four primary improvement claims remain unsupported.
+
+% BEGIN TABLE followup_secondary_table
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrl}
+\caption{Every secondary follow-up contrast. Differences are method minus reference; negative favors the first. Intervals are descriptive 95\% paired cluster-bootstrap intervals. One-sided sign-randomization $p$ values are Holm-adjusted across the entire secondary family. EIG, Brier, latent IG, contraction, predictive JS and IPV use shared gated extraction.}\label{tab:followup-secondary}\\
+\toprule Method & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endfirsthead
+\toprule Method & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{5}{l}{\textit{Qwen synthetic (all three report conditions)}}\\
+IPV & Brier & +0.00388 & $[-0.00125,+0.00896]$ & 1.0000\\
+IPV & Predictive JS & -0.00044 & $[-0.00524,+0.00440]$ & 1.0000\\
+IPV & Contraction & -0.00125 & $[-0.00409,+0.00155]$ & 1.0000\\
+IPV & EIG & +0.00007 & $[-0.00012,+0.00028]$ & 1.0000\\
+IPV & Latent IG & -0.01340 & $[-0.02550,-0.00140]$ & 0.8596\\
+IPV & Pre-mission & -0.00417 & $[-0.01137,+0.00290]$ & 1.0000\\
+IPV & Review EIG & +0.00226 & $[-0.00191,+0.00649]$ & 1.0000\\
+IPV & Review IPV & +0.00227 & $[-0.00189,+0.00651]$ & 1.0000\\
+IPV & List IPV & +0.00253 & $[-0.00172,+0.00682]$ & 1.0000\\
+IPV & Lexical & +0.00388 & $[-0.00078,+0.00868]$ & 1.0000\\
+IPV & Sensors & -0.00417 & $[-0.01137,+0.00290]$ & 1.0000\\
+IPV & Ungated & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+Review IPV & Brier & +0.00161 & $[-0.00563,+0.00871]$ & 1.0000\\
+Review IPV & Predictive JS & -0.00271 & $[-0.00839,+0.00304]$ & 1.0000\\
+Review IPV & Contraction & -0.00352 & $[-0.00792,+0.00075]$ & 1.0000\\
+Review IPV & EIG & -0.00220 & $[-0.00644,+0.00197]$ & 1.0000\\
+Review IPV & IPV & -0.00227 & $[-0.00651,+0.00189]$ & 1.0000\\
+Review IPV & Latent IG & -0.01567 & $[-0.02838,-0.00291]$ & 0.4417\\
+Review IPV & Pre-mission & -0.00643 & $[-0.01217,-0.00064]$ & 0.8596\\
+Review IPV & Review EIG & -0.00001 & $[-0.00004,+0.00001]$ & 1.0000\\
+Review IPV & List IPV & +0.00026 & $[-0.00143,+0.00175]$ & 1.0000\\
+Review IPV & Lexical & +0.00161 & $[-0.00079,+0.00402]$ & 1.0000\\
+Review IPV & Sensors & -0.00643 & $[-0.01217,-0.00064]$ & 0.8596\\
+Review IPV & Ungated & -0.00227 & $[-0.00651,+0.00189]$ & 1.0000\\
+\multicolumn{5}{l}{\textit{Qwen native (all cases)}}\\
+IPV & Brier & -0.00068 & $[-0.00253,+0.00041]$ & 1.0000\\
+IPV & Predictive JS & -0.00058 & $[-0.00476,+0.00372]$ & 1.0000\\
+IPV & Contraction & -0.00011 & $[-0.00078,+0.00039]$ & 1.0000\\
+IPV & EIG & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+IPV & Latent IG & -0.02903 & $[-0.04379,-0.01481]$ & 0.0330\\
+IPV & Pre-mission & -0.00419 & $[-0.00991,+0.00109]$ & 1.0000\\
+IPV & Review EIG & -0.00037 & $[-0.00657,+0.00522]$ & 1.0000\\
+IPV & Review IPV & -0.00037 & $[-0.00657,+0.00522]$ & 1.0000\\
+IPV & List IPV & +0.00053 & $[-0.00558,+0.00603]$ & 1.0000\\
+IPV & Lexical & -0.00869 & $[-0.01840,-0.00003]$ & 1.0000\\
+IPV & Sensors & -0.00883 & $[-0.01775,-0.00090]$ & 1.0000\\
+IPV & Ungated & +0.00560 & $[-0.00147,+0.01289]$ & 1.0000\\
+Review IPV & Brier & -0.00032 & $[-0.00639,+0.00626]$ & 1.0000\\
+Review IPV & Predictive JS & -0.00021 & $[-0.00928,+0.00966]$ & 1.0000\\
+Review IPV & Contraction & +0.00026 & $[-0.00565,+0.00663]$ & 1.0000\\
+Review IPV & EIG & +0.00037 & $[-0.00522,+0.00657]$ & 1.0000\\
+Review IPV & IPV & +0.00037 & $[-0.00522,+0.00657]$ & 1.0000\\
+Review IPV & Latent IG & -0.02866 & $[-0.04603,-0.01150]$ & 0.1799\\
+Review IPV & Pre-mission & -0.00382 & $[-0.00806,+0.00041]$ & 1.0000\\
+Review IPV & Review EIG & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+Review IPV & List IPV & +0.00090 & $[-0.00031,+0.00212]$ & 1.0000\\
+Review IPV & Lexical & -0.00832 & $[-0.01589,-0.00155]$ & 0.9010\\
+Review IPV & Sensors & -0.00847 & $[-0.01604,-0.00151]$ & 0.9178\\
+Review IPV & Ungated & +0.00597 & $[-0.00450,+0.01726]$ & 1.0000\\
+\multicolumn{5}{l}{\textit{Phi synthetic (all three report conditions)}}\\
+IPV & EIG & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+IPV & Review IPV & +0.00169 & $[-0.00550,+0.00959]$ & 1.0000\\
+IPV & Ungated & -0.01379 & $[-0.02214,-0.00604]$ & 0.0244\\
+Review IPV & EIG & -0.00169 & $[-0.00959,+0.00550]$ & 1.0000\\
+Review IPV & IPV & -0.00169 & $[-0.00959,+0.00550]$ & 1.0000\\
+Review IPV & Ungated & -0.01548 & $[-0.02695,-0.00420]$ & 0.2117\\
+\multicolumn{5}{l}{\textit{Phi native (all cases)}}\\
+IPV & EIG & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+IPV & Review IPV & +0.00320 & $[+0.00004,+0.00712]$ & 1.0000\\
+IPV & Ungated & +0.00811 & $[-0.00156,+0.02057]$ & 1.0000\\
+Review IPV & EIG & -0.00320 & $[-0.00712,-0.00004]$ & 1.0000\\
+Review IPV & IPV & -0.00320 & $[-0.00712,-0.00004]$ & 1.0000\\
+Review IPV & Ungated & +0.00490 & $[-0.00496,+0.01744]$ & 1.0000\\
+\multicolumn{5}{l}{\textit{Exact-text synthetic (useful + misleading)}}\\
+Exact-text IPV & Exact-text EIG & +0.00010 & $[-0.00019,+0.00042]$ & 1.0000\\
+\end{longtable}
+\endgroup
+% END TABLE followup_secondary_table
+
+\subsection{Reconstruction and execution evidence}
+Rebuilding the 2026 cohort directly from pinned raw sources reproduces every
+saved world field: 1,285 tensor-field comparisons and 2,827 metadata comparisons
+across 257 cases. The exact original processed-cache bytes are restored after
+the comparison. This checks the saved readers and data, not historical publication
+vintages or the physical accuracy of the environmental measurements.
+
+Full replay covers all 28,945 follow-up rollouts and 347,340 decisions, reconstructing
+79,514 actor/checker inputs and 129,940 active-citation checks. Maximum numerical
+error is zero. It checks 8,711 matched shared-extraction paths for identical
+inference and 7,302 common annotation states. These are repeated computational
+checks, not independent semantic-accuracy observations. Replay uses saved
+generations and makes no claim of deterministic fresh language-model output.
+
+The independent record audit covers the same complete cohort, verifies all 128
+frozen raw files and scientific/resource hashes, and finds no resource, chronology,
+citation or hidden-context violations. Fresh CUDA execution of all 1,148 distinct
+entailment pairs checks 34,671 recorded decisions. Maximum probability difference
+is $6.28\times10^{-6}$, below the $10^{-4}$ batching tolerance, with every acceptance
+decision unchanged. This establishes execution consistency, not the classifier's
+semantic correctness. No human demonstration record enters an experimental run.
+
+Table~\ref{tab:followup-resources} retains simulated collection use for all main
+arms. Shared IPV averages 5.56 requests synthetically and 5.43 natively, including
+3.56 and 3.43 at epochs 4 or later. These means use all three synthetic report
+conditions. All methods obey the same recurring resource envelope; their actual
+spending can differ. Physical inference costs and analyst reading time are not
+charged against this simulated collection budget.
+
+% BEGIN TABLE followup_resources_table
+\begin{table}[t]
+\caption{Mean simulated collection use per episode. Later counts requests at epochs 4 or later. E/B/M are energy, bandwidth and emissions in declared model units; they exclude inference, analyst time and physical GPU energy. These are descriptive totals under a common resource envelope, not isolated hardware costs.}
+\label{tab:followup-resources}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Arm & Requests & Later & E & B & M\\
+\midrule
+\multicolumn{6}{l}{\textit{Synthetic: all three report conditions}}\\
+Sensors & 5.13 & 3.13 & 6.87 & 6.00 & 0.87\\
+Lexical & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+EIG & 5.56 & 3.56 & 6.44 & 6.00 & 0.44\\
+Brier & 5.18 & 3.18 & 6.82 & 6.00 & 0.82\\
+Latent IG & 6.00 & 4.00 & 6.00 & 6.00 & 0.00\\
+Contraction & 5.59 & 3.59 & 6.38 & 5.98 & 0.39\\
+Predictive JS & 5.61 & 3.61 & 6.39 & 6.00 & 0.39\\
+IPV & 5.56 & 3.56 & 6.44 & 6.00 & 0.44\\
+Review IPV & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+Review EIG & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+List IPV & 5.53 & 3.53 & 6.47 & 6.00 & 0.47\\
+Pre-mission & 5.13 & 3.13 & 6.87 & 6.00 & 0.87\\
+Ungated & 5.56 & 3.56 & 6.44 & 6.00 & 0.44\\
+\multicolumn{6}{l}{\textit{Native: all eligible cases}}\\
+Sensors & 5.28 & 3.28 & 6.72 & 6.00 & 0.72\\
+Lexical & 5.31 & 3.31 & 6.69 & 6.00 & 0.69\\
+EIG & 5.43 & 3.43 & 6.57 & 6.00 & 0.57\\
+Brier & 5.41 & 3.41 & 6.59 & 6.00 & 0.59\\
+Latent IG & 6.00 & 4.00 & 6.00 & 6.00 & 0.00\\
+Contraction & 5.41 & 3.42 & 6.58 & 6.00 & 0.58\\
+Predictive JS & 5.47 & 3.47 & 6.53 & 6.00 & 0.53\\
+IPV & 5.43 & 3.43 & 6.57 & 6.00 & 0.57\\
+Review IPV & 5.40 & 3.40 & 6.60 & 6.00 & 0.60\\
+Review EIG & 5.40 & 3.40 & 6.60 & 6.00 & 0.60\\
+List IPV & 5.40 & 3.40 & 6.60 & 6.00 & 0.60\\
+Pre-mission & 5.28 & 3.28 & 6.72 & 6.00 & 0.72\\
+Ungated & 5.44 & 3.44 & 6.56 & 6.00 & 0.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE followup_resources_table
+
+The five-run evaluation workflow used one NVIDIA RTX 6000 Ada GPU with 48 GB of
+memory. It generated 21,420 fresh model responses and 1,054,394 output tokens;
+exact cached requests can be reused. The dedicated monitor spans 98.50 minutes,
+with 1,173 samples and no intersample gap above 30 seconds. Across 98.43 observed
+minutes, mean utilization is 64.1\%, mean device power 214 W, peak memory
+42,769 MiB and integrated device energy .351 kWh. The interval includes model
+initialization, annotation generation, numerical control, summary scans and brief
+concurrent development-interface/figure checks; it excludes later full replay
+and this independent audit. These are workflow device measurements, not wall-plug
+consumption, isolated per-arm costs or evidence of speedup over a CPU baseline.
+\clearpage
+\section{Selective Structural Review}
+\label{sec:repair-supplement}
+\subsection{Separate objective and prospective history}
+The third stage asks when structural review earns its time cost. It does not
+pool targets, episodes or forecasts with the first two stages. The five-target
+claim includes noninferiority and at least 30\% review savings in each domain,
+plus a .005 benefit on changed synthetic structures against a strong
+no-review mixture. All five are required, and that joint claim fails.
+Table~\ref{tab:repair-claims} gives every primary interval.
+
+The initial development probe used 64 contexts with ordinary sensor accuracies.
+Its expected correct-structure oracle advantage was .02272 Brier synthetically,
+but free review improved expected risk by only .00119. The corresponding
+semi-native values were .00186 and .00050. These were development calculations
+using a provisional .97-correct interpreter channel, not measured test results.
+Before evaluation we revised the synthetic generator to include a specialist,
+redundant sources and already-certain priors. The initial probe and rationale
+remain in the development-history record. Native eligibility was unchanged.
+
+The initial protocol was frozen at 16:27:36 UTC on November 27, 2026 and
+committed as \texttt{632a104}. During editor generation, before any numerical
+evaluation rollout or score existed, a seed-boundary inconsistency was found:
+the generator constructed domains separately while the runner concatenated
+them, changing the native notice's positional seed. A per-domain counter
+made both construction paths agree. The initial source, tests and protocol
+were preserved. A correction audit reconstructed 40,528 development/evaluation
+inputs, reproduced all 354 native snapshots and found zero change across the
+entire development selection grid. Policies, cohorts, margins and selected
+settings were unchanged. The corrected protocol was frozen at 16:49:28 UTC
+and committed as \texttt{17e5396} before scoring restarted. This is a documented
+pre-scoring correction, not an assertion that no evaluation objects had yet
+been parsed.
+
+The corrected canonical protocol digest is
+\begin{quote}\small\ttfamily
+f31fea75f1a0ad2b43cde6f89bfde6d4c2c0\\
+c233c58c2e2a5360317a96da0671.
+\end{quote}
+The original two source locks remain byte-identical. No test result selected
+a new policy parameter or semantic threshold.
+
+% BEGIN TABLE repair_claims_table
+\begin{table}[t]
+\caption{Complete five-target primary family. Two-sided 99\% cluster intervals; noninferiority threshold +.005, review-reduction threshold .30, and changed-synthetic benefit threshold -.005.}
+\label{tab:repair-claims}
+\centering\small
+\begin{tabular}{lrll}
+\toprule
+Target & Estimate & 99\% interval & Decision\\
+\midrule
+S quality & -0.00211 & $[-0.00525,+0.00104]$ & supported\\
+S review savings & +0.57306 & $[+0.54584,+0.59998]$ & supported\\
+N quality & -0.00400 & $[-0.00932,+0.00102]$ & supported\\
+N review savings & +1.00000 & $[+1.00000,+1.00000]$ & supported\\
+S changed benefit & +0.00071 & $[-0.00431,+0.00575]$ & target ruled out\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE repair_claims_table
+
+\subsection{Generating and compiling the finite benchmark}
+Synthetic priors are uniform on [.25,.75] for specialist cases and [.10,.90]
+for redundant cases. Already-certain cases alternate priors .02 and .98.
+Specialist/already-certain source accuracies for A/B/C/D are uniform on
+[.58,.70], [.94,.99], [.56,.68], [.58,.70]; redundant accuracies are
+[.88,.96], [.88,.96], [.75,.85], [.75,.85]. Original readings are independent
+conditional on the target in this synthetic generator. Every context shares
+its original readings and target across the four transformed structures and
+all policies. Structures M0--M3 respectively mean own/preserve, own/complement,
+copy-A/preserve and copy-A/complement. The balanced structure population agrees
+with the controller's uniform structure prior.
+
+The upstream/downstream station pairs are Wapsipinicon
+05421000/05422000, Maquoketa 05416900/05418500 and Turkey 05411850/05412500.
+The native features are indicators of downstream 3-hour rise above 2\%,
+downstream 24-hour rise above 5\%, upstream 3-hour rise above 2\%, and upstream
+24-hour rise above 5\%. Original measurements are aligned to a 15-minute grid
+using the most recent reading no more than 30 minutes old. At each year,
+candidate dates begin January 3 at 12:00 UTC; calibration advances daily,
+development every fourteen days and evaluation every seven days. The grid
+ends before December 29, or October 29 for 2026. Eligibility requires finite
+features/current/target observations and positive current downstream flow.
+It does not require a target class, fault effect or useful report.
+
+For each catchment, retained calibration snapshots carry their complete
+four-bit patterns and +46-hour binary labels. A prototype's seasonal weight
+is proportional to $\exp\{2\cos[2\pi(m_i-m)/12]\}$, where $m_i,m$ are
+calibration/query months. Conditional on that prototype, each feature matches
+its recorded bit with probability .90. Mixing labeled prototypes defines a
+joint target/feature distribution, preserving dependence through the mixture.
+The .10 smoothing is a declared approximation, not a sensor calibration claim.
+Each alias/polarity transformation pushes this complete joint law forward;
+a copied reading is never multiplied as a new independent feature.
+
+The report bit is correct about its associated structure bit with probability
+.90, independently by topic under the benchmark generator. Development and
+evaluation use different fixed wording for the same four propositions.
+The controller composes that declared channel with its own model's
+development-estimated false/true/abstention confusion, adding .5 to each cell
+before normalization. Rejected reports still consume a tick and can carry
+information through the calibrated abstention likelihood. This treatment
+depends on that calibration; evaluation wording shift breaks it.
+
+There are $16\times3^2=144$ complete sensor/report outcomes and
+$3^4\times4^2=1296$ partial-observation states: each sensor is unseen/0/1,
+and each report is unseen/0/1/abstention. Exact CUDA float64 posterior tables
+and backward recursion optimize Brier Bayes risk plus the review price over
+four ticks. Physical feasibility limits distinct sensor requests to three
+and reports to two. Stop remains feasible. A strict $10^{-12}$ comparison
+preserves stop on numerical ties, followed by A/B/C/D and lineage/polarity.
+This solves only the declared finite model.
+
+The six development prices are 0, .0003, .001, .003, .01 and .03. The fixed
+selection rule chooses the largest price meeting its development constraints,
+with zero-price fallback; .01 was selected. The fixed-topic and uncertainty
+rules minimize equal-domain development Brier plus this price, yielding
+polarity review and Brier-risk threshold .15. The exact-text and reliability
+controls retain that planner and its development confusion. They do not
+quietly give the policy an ideal interpretation channel.
+
+\subsection{Complete inference, controls and subgroups}
+All primary contrasts are episode-weighted paired estimates with 20,000 CUDA
+cluster-bootstrap draws. Synthetic contexts form 2,048 clusters. Native
+fortnight blocks form 66 clusters across all rivers and structures; the
+28-day sensitivity has 35. The quality requirement remains supported under
+28-day blocks: difference $-.00400$, 99\% interval $[-.00957,.00152]$.
+The review saving remains exactly 1.0. An interval for identical empirical
+review counts is degenerate; it does not ensure the same policy on a new domain.
+
+The 28 secondary comparisons form one Holm family across seven baselines,
+two domains and two model families. Their cluster sign-randomization tests
+assume symmetry; 95\% intervals are descriptive, rather than the simultaneous
+primary intervals. Table~\ref{tab:repair-secondary} retains the entire family.
+No privileged-oracle superiority test is included.
+
+Table~\ref{tab:repair-controls} includes all second-model, exact-text and
+.55-truth stress means. Exact-text faithfully reads the declared bit, even
+when the notice lies. The stress changes actual report truth but retains the
+planner's .90 assumption. These controls are descriptive and cannot repair
+the failed primary target. Table~\ref{tab:repair-subgroups} reports every
+prespecified structure and source-utility subgroup, without post hoc
+significance tests or selection.
+
+% BEGIN TABLE repair_controls_table
+\begin{table}[t]
+\caption{Complete second-model, exact-text and .55-truth stress means. The stress retains the planner's .90 truth assumption and is descriptive.}
+\label{tab:repair-controls}
+\centering\small
+\begin{tabular}{lllrr}
+\toprule
+Run & Domain & Controller & Brier & Calls\\
+\midrule
+secondary & S & Both reviews & 0.09983 & 2.000\\
+secondary & S & Closed graph & 0.25906 & 0.000\\
+secondary & S & Uncertainty review & 0.10039 & 1.417\\
+secondary & S & Fixed polarity & 0.09721 & 1.000\\
+secondary & S & Independent edit & 0.10170 & 0.666\\
+secondary & S & Myopic review & 0.10650 & 0.000\\
+secondary & S & Selective review & 0.09773 & 0.854\\
+secondary & S & Sensor mixture & 0.10650 & 0.000\\
+secondary & N & Both reviews & 0.14224 & 2.000\\
+secondary & N & Closed graph & 0.14098 & 0.000\\
+secondary & N & Uncertainty review & 0.14404 & 0.856\\
+secondary & N & Fixed polarity & 0.13799 & 1.000\\
+secondary & N & Independent edit & 0.13916 & 0.000\\
+secondary & N & Myopic review & 0.13824 & 0.000\\
+secondary & N & Selective review & 0.13824 & 0.000\\
+secondary & N & Sensor mixture & 0.13824 & 0.000\\
+exact text & S & Both reviews & 0.09695 & 2.000\\
+exact text & S & Selective review & 0.09338 & 0.658\\
+exact text & S & Sensor mixture & 0.10650 & 0.000\\
+exact text & N & Both reviews & 0.14187 & 2.000\\
+exact text & N & Selective review & 0.13824 & 0.000\\
+exact text & N & Sensor mixture & 0.13824 & 0.000\\
+deception stress & S & Both reviews & 0.14444 & 2.000\\
+deception stress & S & Selective review & 0.13534 & 0.659\\
+deception stress & S & Sensor mixture & 0.10650 & 0.000\\
+deception stress & N & Both reviews & 0.14234 & 2.000\\
+deception stress & N & Selective review & 0.13824 & 0.000\\
+deception stress & N & Sensor mixture & 0.13824 & 0.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE repair_controls_table
+% BEGIN TABLE repair_secondary_table
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrr}
+\caption{All 28 secondary contrasts: selective review minus reference. S/N denote synthetic/semi-native data. Descriptive 95\% intervals and one Holm family of one-sided cluster sign-randomization tests.}\label{tab:repair-secondary}\\
+\toprule Model/domain & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endfirsthead
+\toprule Model/domain & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endhead
+\bottomrule\endfoot
+Qwen / S & Closed graph & -0.16134 & $[-0.16805,-0.15472]$ & 0.0014\\
+Qwen / S & Sensor mixture & -0.00878 & $[-0.01269,-0.00486]$ & 0.0014\\
+Qwen / S & Both reviews & -0.00211 & $[-0.00449,+0.00031]$ & 0.5088\\
+Qwen / S & Fixed polarity & +0.00051 & $[-0.00162,+0.00262]$ & 1.0000\\
+Qwen / S & Uncertainty review & -0.00267 & $[-0.00501,-0.00031]$ & 0.2570\\
+Qwen / S & Myopic review & -0.00878 & $[-0.01269,-0.00486]$ & 0.0014\\
+Qwen / S & Independent edit & -0.00397 & $[-0.00677,-0.00119]$ & 0.0528\\
+Qwen / N & Closed graph & -0.00274 & $[-0.00538,+0.00002]$ & 0.4176\\
+Qwen / N & Sensor mixture & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+Qwen / N & Both reviews & -0.00400 & $[-0.00800,-0.00012]$ & 0.4176\\
+Qwen / N & Fixed polarity & +0.00025 & $[-0.00065,+0.00122]$ & 1.0000\\
+Qwen / N & Uncertainty review & -0.00580 & $[-0.01101,-0.00079]$ & 0.2610\\
+Qwen / N & Myopic review & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+Qwen / N & Independent edit & -0.00092 & $[-0.00391,+0.00182]$ & 1.0000\\
+Phi / S & Closed graph & -0.16134 & $[-0.16805,-0.15472]$ & 0.0014\\
+Phi / S & Sensor mixture & -0.00878 & $[-0.01269,-0.00486]$ & 0.0014\\
+Phi / S & Both reviews & -0.00211 & $[-0.00449,+0.00031]$ & 0.5088\\
+Phi / S & Fixed polarity & +0.00051 & $[-0.00162,+0.00262]$ & 1.0000\\
+Phi / S & Uncertainty review & -0.00267 & $[-0.00501,-0.00031]$ & 0.2570\\
+Phi / S & Myopic review & -0.00878 & $[-0.01269,-0.00486]$ & 0.0014\\
+Phi / S & Independent edit & -0.00397 & $[-0.00677,-0.00119]$ & 0.0528\\
+Phi / N & Closed graph & -0.00274 & $[-0.00538,+0.00002]$ & 0.4176\\
+Phi / N & Sensor mixture & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+Phi / N & Both reviews & -0.00400 & $[-0.00800,-0.00012]$ & 0.4176\\
+Phi / N & Fixed polarity & +0.00025 & $[-0.00065,+0.00122]$ & 1.0000\\
+Phi / N & Uncertainty review & -0.00580 & $[-0.01101,-0.00079]$ & 0.2610\\
+Phi / N & Myopic review & +0.00000 & $[+0.00000,+0.00000]$ & 1.0000\\
+Phi / N & Independent edit & -0.00092 & $[-0.00391,+0.00182]$ & 1.0000\\
+\end{longtable}
+\endgroup
+% END TABLE repair_secondary_table
+% BEGIN TABLE repair_subgroups_table
+\begingroup\small
+\begin{longtable}{lllrr}
+\caption{All prespecified structural/source-utility subgroups for Qwen. Descriptive means, not additional significance tests.}\label{tab:repair-subgroups}\\
+\toprule Subgroup & Domain & Controller & Brier & Calls\\\midrule\endfirsthead
+\toprule Subgroup & Domain & Controller & Brier & Calls\\\midrule\endhead
+\bottomrule\endfoot
+structure 0 & N & Sensor mixture & 0.13824 & 0.000\\
+structure 0 & N & Both reviews & 0.14227 & 2.000\\
+structure 0 & N & Selective review & 0.13824 & 0.000\\
+structure 0 & S & Sensor mixture & 0.10650 & 0.000\\
+structure 0 & S & Both reviews & 0.06941 & 2.000\\
+structure 0 & S & Selective review & 0.06925 & 0.857\\
+structure 1 & N & Sensor mixture & 0.13824 & 0.000\\
+structure 1 & N & Both reviews & 0.14157 & 2.000\\
+structure 1 & N & Selective review & 0.13824 & 0.000\\
+structure 1 & S & Sensor mixture & 0.10650 & 0.000\\
+structure 1 & S & Both reviews & 0.07709 & 2.000\\
+structure 1 & S & Selective review & 0.07756 & 0.858\\
+structure 2 & N & Sensor mixture & 0.13824 & 0.000\\
+structure 2 & N & Both reviews & 0.14250 & 2.000\\
+structure 2 & N & Selective review & 0.13824 & 0.000\\
+structure 2 & S & Sensor mixture & 0.10650 & 0.000\\
+structure 2 & S & Both reviews & 0.12799 & 2.000\\
+structure 2 & S & Selective review & 0.12358 & 0.851\\
+structure 3 & N & Sensor mixture & 0.13824 & 0.000\\
+structure 3 & N & Both reviews & 0.14262 & 2.000\\
+structure 3 & N & Selective review & 0.13824 & 0.000\\
+structure 3 & S & Sensor mixture & 0.10650 & 0.000\\
+structure 3 & S & Both reviews & 0.12485 & 2.000\\
+structure 3 & S & Selective review & 0.12051 & 0.850\\
+specialist & S & Sensor mixture & 0.18245 & 0.000\\
+specialist & S & Both reviews & 0.16540 & 2.000\\
+specialist & S & Selective review & 0.16489 & 1.708\\
+redundant & S & Sensor mixture & 0.04363 & 0.000\\
+redundant & S & Both reviews & 0.05174 & 2.000\\
+redundant & S & Selective review & 0.04363 & 0.000\\
+already certain & S & Sensor mixture & 0.01749 & 0.000\\
+already certain & S & Both reviews & 0.01678 & 2.000\\
+already certain & S & Selective review & 0.01749 & 0.000\\
+\end{longtable}
+\endgroup
+% END TABLE repair_subgroups_table
+
+\subsection{Shared semantic failure and equivalence}
+For each model, the four evaluated notice templates occur 4,798 times for
+own-feature routing, 4,810 for copied-source routing, 4,875 for preserved bits
+and 4,733 for complemented bits. All raw operation proposals agree with what
+their passage states. Entailment scores are approximately .98346, .00368,
+.98500 and .77080 respectively. At the frozen .70 threshold, all copied-source
+proposals are rejected and every other proposal is accepted. Hence each model
+has 14,406 accepted correct interpretations and 4,810 rejected supported ones.
+These labels concern text meaning, not the declaration's physical truth.
+Only four distinct semantic pairs are represented.
+
+Fresh CUDA evaluation of those four pairs reproduces every gate decision,
+with maximum probability discrepancy $1.49\times10^{-6}$. That check verifies
+execution, not semantic validity: it faithfully reproduces a systematic
+false veto. The model-family comparison has identical paths and predictions
+for 65,536 synthetic and 11,328 semi-native common pairs. This is explained
+by their shared accepted outputs, not evidence of independent expertise.
+
+Across the three exact-text control arms, 20,039 of 24,576 synthetic paths
+and 19,871 predictions match the generative primary run; native counts are
+3,824 of 4,248 paths and 4,148 predictions. Native selective review itself
+never opens a report and therefore remains unchanged. These differences
+belong to the structural-review stage; the prior IPV exact-text agreement
+remains a separate result.
+
+\subsection{Interface, computation and reproducibility}
+The workbench exposes only development snapshots and never the hidden target
+or true structure. Opening a report consumes its tick, and pending review
+blocks a new action. An operator may attest to an exact cited operation,
+preview changed structure weights and action values, commit, or abstain.
+The preview baseline is abstention \emph{after the same charged review tick};
+it does not confound the proposed edit with a different time budget.
+Discarding a preview leaves that tick spent. Human attestations are separate
+from the experimental entailment gate, and demonstration records never enter
+the evaluated agent traces.
+
+Fifteen scripted browser checks cover linked graph/list navigation, actual
+node dragging, citations and invalid edits, previews, commitment/discard,
+resource/action constraints, native development selection, exports, restart
+and narrow-screen rendering. They are functional checks, not a user study.
+Each displayed development graph contains 40 nodes and 58 typed links. The
+node/edge JSON and GEXF retain citation hashes, operations, model weights,
+action metadata, relationship types and CUDA coordinates. Label offsets in
+the paper affect rendering only. Graph positions and co-occurrences are not
+probability estimates or proof of causality.
+
+Ten scientific checks pass. Every one of 220,984 rollouts and 883,936 decision
+records is replayed with zero numerical difference. The independent audit
+reconstructs all 38,432 public editor inputs and checks source/resource locks,
+cohort completeness, costs, hidden-field exclusion and scores. Raw-native
+reconstruction validates 36 files, 354 snapshots, 708 tensor comparisons and
+2,478 metadata comparisons, with zero discrepancy.
+
+On the RTX 6000 Ada, the evaluation/audit monitor has 476 samples spanning
+39.8935 minutes, with maximum gap 5.081 seconds. Time-weighted mean utilization
+is 27.17\%, mean device power 131.98 W, peak device memory usage 41,822 MiB,
+and integrated device energy .08775 kWh. There are 38,432 fresh generations
+and 1,366,304 generated output tokens. The interval includes pre-scoring
+correction idle time, numerical evaluation, full replay/audit and brief
+concurrent interface/figure work; it excludes initial development. Device
+power is not wall-plug power. Shared output precomputation deliberately
+executes even responses a policy will not request, so simulated review savings
+cannot be translated into measured GPU-energy savings.
+
+A third exact-reproduction archive contains original source bytes, processed
+snapshots, saved editor outputs, all trajectories, frozen scientific source,
+compact evidence and the paper snapshot. Model weights and environments are
+excluded; immutable model revisions are recorded. Numerical replay consumes
+saved outputs, while fresh generative execution is not asserted to be
+bitwise reproducible. Earlier stage archives remain separate and unchanged.
+\clearpage
+\section{Exploratory Attention-Demand Diagnostics}
+\label{sec:attention-metrics}
+\subsection{Scope and definitions}
+This analysis followed a new request after closure of the original study window.
+The original results were known. Definitions, code and the 54-comparison family
+were hash-locked before extracting these diagnostics; that audit step does not
+make the analysis prospective or independent. We used six controllers sharing
+the same joint inference model in the Qwen and Phi runs, and three available
+matched controllers in each exact-text and low-truth run: 172,944 saved rollouts.
+There were no new generations, policy rollouts, participants or display changes.
+The original failed joint primary claim remains unchanged.
+
+For each episode we measure: (1) report-review requests; (2) scheduled report
+words, counted as whitespace-separated units in requested report bodies, once
+per request; (3) transitions between report and sensor actions in the executed
+sequence; (4) requested reports ending in interpreter abstention; (5) requests
+whose declaration is false relative to the simulated structure; (6) acquisition
+of both A and B when B copies A, possibly complemented; (7) reports with adverse
+terminal contributions, defined below; (8) total absolute target-probability
+movement immediately after reviews; and (9) total executed report/sensor actions.
+STOP and padding do not count as operations or transitions. Reports/sensors
+cannot be requested twice within an episode; repeated acquisitions are zero
+for every policy and cannot demonstrate a reduction.
+
+Word exposure is a schedule quantity, not words actually read, dwell time or
+display clutter. Mode changes are not measured human switch costs. Human
+task-switch experiments motivate investigating switching~\cite{rogers1995switch},
+but do not calibrate this simulated count. Misleading and duplicate labels are
+available only to the evaluator, never to the selector. A repeated source can
+still inform structural inference, and an abstention can still change beliefs.
+
+Let $H$ be the terminal acquired history, $\mathcal R(H)$ its reviewed reports,
+$y\in\{0,1\}$ the realized target, and $p_H=P(Y=1\mid H)$ the same calibrated
+posterior used during collection. Define the adverse-contribution diagnostic
+\begin{equation}
+ A(H,y)=\sum_{r\in\mathcal R(H)}
+ \mathbf 1\!\left\{(p_H-y)^2-(p_{H\setminus r}-y)^2>10^{-12}\right\}.
+ \label{eq:attention-adverse}
+\end{equation}
+Here $H\setminus r$ removes only the conditioning on report $r$'s interpretation;
+all sensor values and other reports stay fixed. No acquisition is replanned and
+no time is refunded. This newly specified diagnostic describes a realized
+contribution with hindsight, not the causal benefit of declining a review.
+The positive loss-difference sum is also reported descriptively. Useful learning
+may increase forecast movement, so that metric has no universal preferred
+direction. This archived diagnostic analysis did not combine the measures
+into a fatigue score. A separate conditional model is specified in
+Sect.~\ref{sec:fatigue-model}; it introduces no human calibration.
+
+\subsection{Inference, numerical precision and verification}
+The 54 Qwen contrasts cover nine metrics, three references (both-review, fixed
+polarity and entropy-triggered review), and two domains. We use all 8,192
+synthetic and 1,416 semi-native episodes per controller. Paired CUDA float64
+bootstrap inference uses 20,000 draws and the original 2,048 synthetic contexts
+or 66 shared native 14-day clusters. Intervals are marginal 95\%, not
+simultaneous; one-sided cluster sign randomizations assume cluster symmetry.
+One Holm correction covers the complete family. Relative reductions are ratios
+of means. Native 28-day sensitivity retains 35 shared clusters; for example,
+the text difference from fixed polarity is $-27.92$, interval $[-28.03,-27.82]$,
+and the operation difference remains $-1$. This is avoided review cost.
+
+Algebraically unchanged forecast probabilities can differ at approximately
+$10^{-16}$ through floating-point evaluation. After extraction, a reporting
+rule treats magnitudes at or below $10^{-12}$ as numerical zero and suppresses
+ratios with such baselines. Three raw native forecast-movement tests detect
+roundoff, which we do not interpret as behavioral reductions. Their raw tests
+remain in the full 54-test family, and all unmodified results and the subsequent
+reporting rule are archived. No favorable outcome is promoted to a primary target.
+
+Every original input chunk passes its SHA-256 check. Reconstructed terminal and
+intermediate probabilities match exactly; review counts and state transitions
+also match. Mean Brier reproduction differs by at most $2.78\times10^{-17}$.
+Four hand-derived checks cover STOP/padding, transitions, exposure counts and
+report deletion, including direct enumeration against the posterior table.
+All nine metrics agree exactly across 57,648 Qwen/Phi pairs. This is a shared-path
+consistency check, not independent model replication. CUDA extraction/inference
+takes 30.6 seconds, peaking at 635.1 MiB allocated memory on the RTX 6000 Ada.
+String counting, parsing, serialization and rendering use the CPU; no CPU
+versus GPU speedup or per-policy energy saving is claimed.
+
+\subsection{Complete outcomes and competing demands}
+Synthetic selective review reduces scheduled text 17.5\% against fixed polarity
+and 57.3\% against both-review. Operations fall 13.5\% against either.
+Misleading-notice exposure falls 11.9\% and 55.8\%, respectively, but its fraction
+per review is 10.58\%, versus 10.25\% for fixed polarity and 10.22\% for both.
+Thus the exposure reduction does not demonstrate improved truth selection.
+The same caution applies to correlated review/word/rejection reductions.
+
+Fixed polarity has zero rejected outputs, compared with .201 for selective;
+adverse report contributions are .200 versus .282. The synthetic mode-change
+reduction against fixed polarity and both-review is 6.4\%, with adjusted
+$p=.0497$, whereas mode changes increase 29.7\% against entropy review.
+Duplicate-source acquisitions show no supported synthetic reduction and are
+higher against entropy review. These tradeoffs rule out a uniform attention-demand
+advantage. Predictive quality remains the original result: noninferiority
+against both-review, no established superiority over fixed polarity, and a
+failed changed-structure target. No human fatigue percentage is inferred.
+
+% BEGIN TABLE attention_full_table
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Synthetic diagnostics for all six matched inference policies. Means per episode; report-conditional rates are ratios of totals.}
+\begin{tabular}{lrrrrrr}\toprule
+Measure & Sensor & Both & Fixed & Entropy & Myopic & Selective \\\midrule
+Review requests & 0 & 2.00000 & 1.00000 & 1.41699 & 0 & 0.85388 \\
+Report words & 0 & 53.96021 & 27.96191 & 38.21021 & 0 & 23.06726 \\
+Mode changes & 0 & 1.00000 & 1.00000 & 0.72168 & 0 & 0.93567 \\
+Rejected interpretations & 0 & 0.50085 & 0 & 0.35645 & 0 & 0.20105 \\
+Misleading notices & 0 & 0.20447 & 0.10254 & 0.14734 & 0 & 0.09033 \\
+Duplicate sources & 0 & 0.01135 & 0.01318 & 0.00781 & 0 & 0.01111 \\
+Adverse report contributions & 0 & 0.51685 & 0.19958 & 0.35083 & 0 & 0.28162 \\
+Forecast movement & 0 & 0 & 0 & 0 & 0 & 0.00015 \\
+Executed operations & 3.00000 & 4.00000 & 4.00000 & 3.70898 & 3.00000 & 3.45801 \\
+Brier loss & 0.10650 & 0.09983 & 0.09721 & 0.10039 & 0.10650 & 0.09773 \\
+Positive deletion loss sum & 0 & 0.04562 & 0.02933 & 0.04504 & 0 & 0.04084 \\
+\midrule
+Rejected per review & -- & 0.25043 & 0 & 0.25155 & -- & 0.23545 \\
+Misleading per review & -- & 0.10223 & 0.10254 & 0.10398 & -- & 0.10579 \\
+Adverse per review & -- & 0.25842 & 0.19958 & 0.24759 & -- & 0.32981 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Semi-native diagnostics for all six matched inference policies. Means per episode; report-conditional rates are ratios of totals.}
+\begin{tabular}{lrrrrrr}\toprule
+Measure & Sensor & Both & Fixed & Entropy & Myopic & Selective \\\midrule
+Review requests & 0 & 2.00000 & 1.00000 & 0.85593 & 0 & 0 \\
+Report words & 0 & 53.92090 & 27.91949 & 23.10452 & 0 & 0 \\
+Mode changes & 0 & 1.00000 & 1.00000 & 0.55085 & 0 & 0 \\
+Rejected interpretations & 0 & 0.49929 & 0 & 0.20480 & 0 & 0 \\
+Misleading notices & 0 & 0.20763 & 0.11229 & 0.09181 & 0 & 0 \\
+Duplicate sources & 0 & 0.00212 & 0.09040 & 0.00212 & 0 & 0 \\
+Adverse report contributions & 0 & 0.11723 & 0.14548 & 0.03884 & 0 & 0 \\
+Forecast movement & 0 & 0 & 0 & 0 & 0 & 0 \\
+Executed operations & 3.00000 & 4.00000 & 4.00000 & 3.43785 & 3.00000 & 3.00000 \\
+Brier loss & 0.13824 & 0.14224 & 0.13799 & 0.14404 & 0.13824 & 0.13824 \\
+Positive deletion loss sum & 0 & 0.00286 & 0.00291 & 0.00184 & 0 & 0 \\
+\midrule
+Rejected per review & -- & 0.24965 & 0 & 0.23927 & -- & -- \\
+Misleading per review & -- & 0.10381 & 0.11229 & 0.10726 & -- & -- \\
+Adverse per review & -- & 0.05862 & 0.14548 & 0.04538 & -- & -- \\
+\bottomrule\end{tabular}\end{table}
+% END TABLE attention_full_table
+% BEGIN TABLE attention_controls_table
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Exact-text control: all available matched controllers. Same calibrated model, no retuning.}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{Synthetic} & \multicolumn{3}{c}{Semi-native} \\
+Measure & Sensor & Both & Selective & Sensor & Both & Selective \\\midrule
+Review requests & 0 & 2.00000 & 0.65759 & 0 & 2.00000 & 0 \\
+Report words & 0 & 53.96021 & 17.58801 & 0 & 53.92090 & 0 \\
+Mode changes & 0 & 1.00000 & 0.84802 & 0 & 1.00000 & 0 \\
+Rejected interpretations & 0 & 0 & 0 & 0 & 0 & 0 \\
+Misleading notices & 0 & 0.20447 & 0.06982 & 0 & 0.20763 & 0 \\
+Duplicate sources & 0 & 0.01111 & 0.00793 & 0 & 0.00212 & 0 \\
+Adverse report contributions & 0 & 0.23218 & 0.08533 & 0 & 0.04661 & 0 \\
+Forecast movement & 0 & 0 & 0.00024 & 0 & 0 & 0 \\
+Executed operations & 3.00000 & 4.00000 & 3.45801 & 3.00000 & 4.00000 & 3.00000 \\
+Brier loss & 0.10650 & 0.09695 & 0.09338 & 0.13824 & 0.14187 & 0.13824 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Low-truth stress: all available matched controllers. Same calibrated model, no retuning.}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{Synthetic} & \multicolumn{3}{c}{Semi-native} \\
+Measure & Sensor & Both & Selective & Sensor & Both & Selective \\\midrule
+Review requests & 0 & 2.00000 & 0.65869 & 0 & 2.00000 & 0 \\
+Report words & 0 & 54.02417 & 17.65137 & 0 & 53.91949 & 0 \\
+Mode changes & 0 & 1.00000 & 0.85059 & 0 & 1.00000 & 0 \\
+Rejected interpretations & 0 & 0 & 0 & 0 & 0 & 0 \\
+Misleading notices & 0 & 0.91003 & 0.30811 & 0 & 0.91596 & 0 \\
+Duplicate sources & 0 & 0.05115 & 0.01892 & 0 & 0.00636 & 0 \\
+Adverse report contributions & 0 & 0.50928 & 0.22534 & 0 & 0.08757 & 0 \\
+Forecast movement & 0 & 0 & 0.00035 & 0 & 0 & 0 \\
+Executed operations & 3.00000 & 4.00000 & 3.45801 & 3.00000 & 4.00000 & 3.00000 \\
+Brier loss & 0.10650 & 0.14444 & 0.13534 & 0.13824 & 0.14234 & 0.13824 \\
+\bottomrule\end{tabular}\end{table}
+% END TABLE attention_controls_table
+\clearpage
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{attention_synthetic.pdf}
+\caption{All nine synthetic diagnostics and all three comparators. Filled
+points mark nonzero reductions supported after the complete Holm correction;
+intervals are marginal 95\%. Negative means fewer counted demands, not
+necessarily a psychological benefit. Forecast movement is scaled by 1,000.}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{attention_semi_native.pdf}
+\caption{All nine semi-native diagnostics. Selective review equals sensor-only
+inference and never opens a report. Forecast-movement differences are numerical
+roundoff, not a reduction in attention demands. Other zero-review outcomes
+describe avoided review cost, not demonstrated native report filtering.}
+\end{figure}
+\clearpage
+% BEGIN TABLE attention_family_table
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrr}
+\caption{All 54 exploratory contrasts: selective minus comparator. S = synthetic; N = semi-native. Intervals are marginal 95\%; one Holm family covers all rows. Percentages use ratios of means. Dashes indicate zero baselines; $\dagger$ denotes roundoff-scale differences, not substantive reductions.}\\
+\toprule Comparison & Measure & Difference [95\% interval] & Reduction & Holm $p$ \\\midrule\endfirsthead
+\toprule Comparison & Measure & Difference [95\% interval] & Reduction & Holm $p$ \\\midrule\endhead
+S/Both & Review requests & $-1.14612\;[-1.18701,-1.10486]$ & 57.3\% & 0.0027 \\
+S/Both & Report words & $-30.89294\;[-32.00526,-29.77672]$ & 57.3\% & 0.0027 \\
+S/Both & Mode changes & $-0.06433\;[-0.10999,-0.01819]$ & 6.4\% & 0.0497 \\
+S/Both & Rejected & $-0.29980\;[-0.31152,-0.28821]$ & 59.9\% & 0.0027 \\
+S/Both & Misleading & $-0.11414\;[-0.12219,-0.10608]$ & 55.8\% & 0.0027 \\
+S/Both & Duplicate & $-0.00024\;[-0.00354,0.00317]$ & 2.2\% & 1.0000 \\
+S/Both & Adverse & $-0.23523\;[-0.25024,-0.22046]$ & 45.5\% & 0.0027 \\
+S/Both & Forecast movement & $0.00015\;[0.00003,0.00031]$ & -- & 1.0000 \\
+S/Both & Executed operations & $-0.54199\;[-0.56348,-0.52051]$ & 13.5\% & 0.0027 \\
+S/Fixed & Review requests & $-0.14612\;[-0.18701,-0.10486]$ & 14.6\% & 0.0027 \\
+S/Fixed & Report words & $-4.89465\;[-6.00598,-3.77832]$ & 17.5\% & 0.0027 \\
+S/Fixed & Mode changes & $-0.06433\;[-0.10999,-0.01819]$ & 6.4\% & 0.0497 \\
+S/Fixed & Rejected & $0.20105\;[0.18958,0.21240]$ & -- & 1.0000 \\
+S/Fixed & Misleading & $-0.01221\;[-0.01990,-0.00452]$ & 11.9\% & 0.0165 \\
+S/Fixed & Duplicate & $-0.00208\;[-0.00586,0.00171]$ & 15.7\% & 1.0000 \\
+S/Fixed & Adverse & $0.08203\;[0.06689,0.09717]$ & -41.1\% & 1.0000 \\
+S/Fixed & Forecast movement & $0.00015\;[0.00003,0.00031]$ & -- & 1.0000 \\
+S/Fixed & Executed operations & $-0.54199\;[-0.56348,-0.52051]$ & 13.5\% & 0.0027 \\
+S/Entropy & Review requests & $-0.56311\;[-0.60095,-0.52636]$ & 39.7\% & 0.0027 \\
+S/Entropy & Report words & $-15.14294\;[-16.16248,-14.15137]$ & 39.6\% & 0.0027 \\
+S/Entropy & Mode changes & $0.21399\;[0.17456,0.25342]$ & -29.7\% & 1.0000 \\
+S/Entropy & Rejected & $-0.15540\;[-0.16626,-0.14478]$ & 43.6\% & 0.0027 \\
+S/Entropy & Misleading & $-0.05701\;[-0.06323,-0.05090]$ & 38.7\% & 0.0027 \\
+S/Entropy & Duplicate & $0.00330\;[0.00024,0.00647]$ & -42.2\% & 1.0000 \\
+S/Entropy & Adverse & $-0.06921\;[-0.07825,-0.06055]$ & 19.7\% & 0.0027 \\
+S/Entropy & Forecast movement & $0.00015\;[0.00003,0.00031]$ & -- & 1.0000 \\
+S/Entropy & Executed operations & $-0.25098\;[-0.27002,-0.23242]$ & 6.8\% & 0.0027 \\
+N/Both & Review requests & $-2.00000\;[-2.00000,-2.00000]$ & 100.0\% & 0.0027 \\
+N/Both & Report words & $-53.92090\;[-54.03902,-53.80357]$ & 100.0\% & 0.0027 \\
+N/Both & Mode changes & $-1.00000\;[-1.00000,-1.00000]$ & 100.0\% & 0.0027 \\
+N/Both & Rejected & $-0.49929\;[-0.51448,-0.48425]$ & 100.0\% & 0.0027 \\
+N/Both & Misleading & $-0.20763\;[-0.23257,-0.18300]$ & 100.0\% & 0.0027 \\
+N/Both & Duplicate & $-0.00212\;[-0.00571,0]$ & 100.0\% & 1.0000 \\
+N/Both & Adverse & $-0.11723\;[-0.14662,-0.08902]$ & 100.0\% & 0.0027 \\
+N/Both & Forecast movement & $\simeq0$ & -- & 0.0027$\dagger$ \\
+N/Both & Executed operations & $-1.00000\;[-1.00000,-1.00000]$ & 25.0\% & 0.0027 \\
+N/Fixed & Review requests & $-1.00000\;[-1.00000,-1.00000]$ & 100.0\% & 0.0027 \\
+N/Fixed & Report words & $-27.91949\;[-28.03211,-27.80824]$ & 100.0\% & 0.0027 \\
+N/Fixed & Mode changes & $-1.00000\;[-1.00000,-1.00000]$ & 100.0\% & 0.0027 \\
+N/Fixed & Rejected & $0\;[0,0]$ & -- & 1.0000 \\
+N/Fixed & Misleading & $-0.11229\;[-0.13198,-0.09319]$ & 100.0\% & 0.0027 \\
+N/Fixed & Duplicate & $-0.09040\;[-0.11528,-0.06792]$ & 100.0\% & 0.0027 \\
+N/Fixed & Adverse & $-0.14548\;[-0.17603,-0.11560]$ & 100.0\% & 0.0027 \\
+N/Fixed & Forecast movement & $\simeq0$ & -- & 0.0027$\dagger$ \\
+N/Fixed & Executed operations & $-1.00000\;[-1.00000,-1.00000]$ & 25.0\% & 0.0027 \\
+N/Entropy & Review requests & $-0.85593\;[-1.00548,-0.71240]$ & 100.0\% & 0.0027 \\
+N/Entropy & Report words & $-23.10452\;[-27.11243,-19.24926]$ & 100.0\% & 0.0027 \\
+N/Entropy & Mode changes & $-0.55085\;[-0.64286,-0.46070]$ & 100.0\% & 0.0027 \\
+N/Entropy & Rejected & $-0.20480\;[-0.24446,-0.16689]$ & 100.0\% & 0.0027 \\
+N/Entropy & Misleading & $-0.09181\;[-0.11577,-0.07003]$ & 100.0\% & 0.0027 \\
+N/Entropy & Duplicate & $-0.00212\;[-0.00571,0]$ & 100.0\% & 1.0000 \\
+N/Entropy & Adverse & $-0.03884\;[-0.06324,-0.01885]$ & 100.0\% & 0.0032 \\
+N/Entropy & Forecast movement & $\simeq0$ & -- & 0.0027$\dagger$ \\
+N/Entropy & Executed operations & $-0.43785\;[-0.51247,-0.36559]$ & 12.7\% & 0.0027 \\
+\bottomrule\end{longtable}}
+% END TABLE attention_family_table
+\clearpage
+\section{Conditional Computational Fatigue-Load Model}
+\label{sec:fatigue-model}
+\subsection{Separate conditional analysis and construct boundaries}
+Following the completed trace analysis, a further request motivated an explicit
+computational fatigue proxy. This is a separate post-hoc model of known data.
+The earlier nine-diagnostic analysis and its 54-test family are unchanged;
+the present model does not relabel those counts as human fatigue observations.
+All coefficients and scenarios were hash-locked before computing these model
+outputs, without claiming prospective validation or independence.
+
+Matthews et al.~\cite{matthews2023fatigue} fit fatigue-related models to human
+ratings and effort choices, using recoverable/persistent components and an
+error-related contribution in the cognitive domain. That work motivates the
+structure and convexity sensitivity here, but supplies no calibrated mapping
+from our reports to fatigue. Gate rejection is not a measured human error,
+frustration response or workload score.
+
+The observable input is $E=O+aW/25+bS+cV$, with $L=E^q$.
+The operation term represents common action overhead; text, mode changes and
+rejection handling add costs. Twenty-five words are an explicit scaling unit,
+not an empirical reading-time conversion. Only schedule quantities and returned
+gate outputs enter this model. Hidden report truth, source duplication, target
+outcomes and hindsight adverse-contribution labels do not enter $E$.
+Cross-case navigation, setup and common pre-existing fatigue are outside its
+scope. No modeled fatigue feeds back into forecasts, decisions or compliance.
+
+\subsection{Accumulation and a falsifiable calibration boundary}
+Starting with $R_0=U_0=0$, the common-cadence recurrence is
+$R_{k+1}=\rho R_k+L_{i(k)}$, $U_{k+1}=U_k+\eta L_{i(k)}$ and $F_k=R_k+U_k$.
+This coarse surrogate differs from the cited fitted participant model.
+It assumes a common retention factor between cases and does not infer rest
+from shorter simulated action sequences. For any task sequence whose
+marginal distribution has common mean load $\mu_\pi$ under policy $\pi$,
+linearity of expectation gives
+\begin{equation}
+ \mathbb E[F_{k,\pi}]
+ =\left(\sum_{j=0}^{k-1}\rho^j+\eta k\right)\mu_\pi,
+ \qquad \mu_\pi=\mathbb E[E_{i,\pi}^{q}].
+ \label{eq:fatigue-factor}
+\end{equation}
+No independence between adjacent cases is required for this mean identity.
+For common $\rho\in[0,1]$, $\eta\ge0$ and $k>0$, the factor is positive and
+cancels from ratios of expected incremental loads. Thus the plotted curves
+illustrate a workload assumption; they do not create evidence of human fatigue
+from a short episode. The four counterfactual structures are not treated as
+an observed chronological session. The illustration uses 32 hypothetical cases,
+$\rho=.95$ and $\eta=.1$; an added nonzero initial fatigue changes percentages
+of total fatigue, though a common initial state does not change load differences.
+
+For the linear model ($q=1$), let $\Delta$ denote a selective-minus-fixed-one
+mean difference. Since $\Delta V>0$, selective review has lower mean load when
+\begin{equation}
+ c<c^*(a,b)=
+ -\frac{\Delta O+(a/25)\Delta W+b\Delta S}{\Delta V}.
+ \label{eq:fatigue-boundary}
+\end{equation}
+With $a=b=1$, $c^*=3.99$ operation-equivalents, marginal bootstrap interval
+$[3.27,4.79]$. With $a=b=0$, the boundary is 2.70, interval $[2.46,2.96]$.
+Because mean words and mode changes also fall against fixed-one, the latter
+is a sufficient mean condition for nonnegative additional reading/switching
+costs within this linear model. These are derived boundaries, not observed
+human rejection costs. A participant calibration study could falsify the
+benefit by estimating costs outside the favorable region. The convex model
+need not share this boundary: concentrated effort can reverse a mean advantage.
+
+\subsection{Fixed scenarios, uncertainty and complete sensitivity}
+Four scenarios were retained without retuning: unit linear
+($a=b=c=q=1$), unit convex ($a=b=c=1,q=2$), high rejection cost
+($a=b=1,c=8,q=1$), and operations only ($a=b=c=0,q=1$).
+The four scenarios, three review references and two domains form a separate
+24-comparison exploratory family. We use 20,000 paired CUDA cluster-bootstrap
+draws (seed 96217), marginal 95\% intervals, and one-sided cluster sign
+randomization (seed 96218) with one Holm correction. The latter retains the
+cluster-symmetry assumption. Synthetic cases use 2,048 contexts; native cases
+use 66 shared 14-day blocks, with a 35-block, 28-day sensitivity retained in
+the machine-readable results. These intervals concern variation in task inputs,
+not human variability, coefficient uncertainty or psychological validation.
+
+The full grid crosses 21 word costs $a=0,.1,\ldots,2$, five mode costs
+$b=0,.5,\ldots,2$, 41 rejection costs $c=0,.2,\ldots,8$, and
+$q\in\{1,1.5,2\}$: 12,915 settings per domain. All mean synthetic loads are
+lower than always-review in this specified grid, by 1.6--55.8\%.
+The fixed-one range is $-137.1$ to $+23.7$\% reduction; the entropy range is
+$-24.4$ to $+39.2$\%. Grid settings are sensitivity assumptions, not independent
+trials or probabilities of population benefit. No favorable region was selected
+after seeing results, and no claim extends beyond these ranges.
+
+% BEGIN TABLE fatigue_model_table
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Conditional synthetic fatigue-load reductions (percent, marginal 95\% intervals). Positive favors selective review. These are modeled incremental loads, not human fatigue ratings.}
+\label{tab:fatigue-model}
+\begin{tabular}{lrrr}\toprule
+Scenario & vs Both & vs Fixed-one & vs Entropy \\\midrule
+Unit-cost linear & 28.0 [26.4, 29.5] & 9.8 [7.8, 11.8] & 12.6 [11.1, 14.2] \\
+Unit-cost convex & 34.9 [32.5, 37.3] & -2.3 [-6.2, 1.5] & 14.0 [11.4, 16.7] \\
+High rejection cost & 38.0 [36.2, 39.7] & -13.2 [-16.4, -10.0] & 21.4 [19.6, 23.2] \\
+Operations only & 13.5 [13.0, 14.1] & 13.5 [13.0, 14.1] & 6.8 [6.3, 7.3] \\
+\bottomrule\end{tabular}\end{table}
+% END TABLE fatigue_model_table
+
+The convex fixed-one estimate is $-2.3$\% reduction, interval $[-6.2,1.5]\%$;
+its advantage is inconclusive. High rejection cost instead yields a clear
+modeled increase: $-13.2$\% reduction, interval $[-16.4,-10.0]\%$.
+The lower expected-load results therefore support a conditional computational
+claim, with retained counterexamples. They do not repair the original failed
+joint primary target or establish quality superiority over fixed-one.
+
+Native selective review never requests a report and exactly matches sensor-only
+predictions. Its unit-linear proxy falls 50.96\% against fixed-one, reflecting
+avoided scheduled review effort. Synthetic sensor-only has still lower load
+than selective review but worse Brier (.10650 versus .09773); fixed-one has
+slightly lower mean Brier (.09721). The complete Phi, exact-text and low-truth
+scenario means remain in the numerical artifact. No fatigue assumptions alter
+their original predictive scores, including the deception-related failures.
+
+Five hand-derived CUDA checks cover effort units, a convexity-induced ranking
+reversal, retention limits, the linear rejection boundary and unequal cluster
+sizes. All four input hashes match. Mean Brier reconstruction differs by at most
+$2.78\times10^{-17}$; all Phi scenario means match exactly. The common-retention
+identity agrees numerically within $2.23\times10^{-16}$ across six retention
+and three persistence values. Scientific computation uses the RTX 6000 Ada,
+takes 3.26 seconds and peaks at 629.1 MiB of allocated CUDA memory. Parsing
+and rendering use the CPU. Raw grid tensors and all results are retained.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fatigue_sensitivity.pdf}
+\caption{Conditional cost sensitivity against fixed-one at $b=1$. Colors
+show linear-model reductions, saturated at $\pm30$\% for readability;
+the complete numerical grid is retained. Contours indicate zero mean benefit
+for each exponent, and the star marks unit costs. Native no-review is equivalent
+to sensor-only. These axes are assumed costs, not estimated human parameters.}
+\end{figure}
+% BEGIN TABLE fatigue_full_table
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrr}
+\caption{All 24 conditional-model comparisons. S = synthetic; N = semi-native. Difference is selective minus reference; reduction is a ratio of means. One Holm correction covers all rows. No test measures human fatigue.}\\
+\toprule Scenario & Comparison & Difference & Reduction [95\% interval] & Holm $p$ \\\midrule\endfirsthead
+\toprule Scenario & Comparison & Difference & Reduction [95\% interval] & Holm $p$ \\\midrule\endhead
+Unit-cost linear & S/Both & -2.1418 & 27.96 [26.39, 29.54] & 0.0012 \\
+Unit-cost linear & S/Fixed & -0.6011 & 9.82 [7.84, 11.80] & 0.0012 \\
+Unit-cost linear & S/Entropy & -0.7981 & 12.64 [11.06, 14.21] & 0.0012 \\
+Unit-cost convex & S/Both & -20.5712 & 34.93 [32.50, 37.34] & 0.0012 \\
+Unit-cost convex & S/Fixed & 0.8703 & -2.32 [-6.16, 1.48] & 1.0000 \\
+Unit-cost convex & S/Entropy & -6.2526 & 14.03 [11.38, 16.66] & 0.0012 \\
+High rejection cost & S/Both & -4.2405 & 37.98 [36.23, 39.71] & 0.0012 \\
+High rejection cost & S/Fixed & 0.8063 & -13.18 [-16.39, -9.99] & 1.0000 \\
+High rejection cost & S/Entropy & -1.8859 & 21.40 [19.55, 23.23] & 0.0012 \\
+Operations only & S/Both & -0.5420 & 13.55 [13.01, 14.10] & 0.0012 \\
+Operations only & S/Fixed & -0.5420 & 13.55 [13.01, 14.10] & 0.0012 \\
+Operations only & S/Entropy & -0.2510 & 6.77 [6.28, 7.26] & 0.0012 \\
+Unit-cost linear & N/Both & -4.6561 & 60.82 [60.74, 60.89] & 0.0012 \\
+Unit-cost linear & N/Fixed & -3.1168 & 50.95 [50.92, 50.99] & 0.0012 \\
+Unit-cost linear & N/Entropy & -2.1177 & 41.38 [37.01, 45.25] & 0.0012 \\
+Unit-cost convex & N/Both & -49.8436 & 84.71 [84.65, 84.76] & 0.0012 \\
+Unit-cost convex & N/Fixed & -28.4294 & 75.95 [75.92, 75.99] & 0.0012 \\
+Unit-cost convex & N/Entropy & -23.1903 & 72.04 [68.18, 75.09] & 0.0012 \\
+High rejection cost & N/Both & -8.1512 & 73.10 [72.81, 73.38] & 0.0012 \\
+High rejection cost & N/Fixed & -3.1168 & 50.95 [50.92, 50.99] & 0.0012 \\
+High rejection cost & N/Entropy & -3.5513 & 54.21 [49.43, 58.23] & 0.0012 \\
+Operations only & N/Both & -1.0000 & 25.00 [25.00, 25.00] & 0.0012 \\
+Operations only & N/Fixed & -1.0000 & 25.00 [25.00, 25.00] & 0.0012 \\
+Operations only & N/Entropy & -0.4379 & 12.74 [10.82, 14.60] & 0.0012 \\
+\bottomrule\end{longtable}}
+% END TABLE fatigue_full_table
+\clearpage
+\section{Operator Attention: Interpretation and Future Validation}
+\subsection{Status and construct boundaries}
+The attention interpretation was added after the three completed experiments,
+followed by the separately identified exploratory trace analysis in
+Sect.~\ref{sec:attention-metrics}. The display and participant designs below
+remain future work. Neither addition replaces
+the frozen five-target primary family, converts a failed target into a success,
+or introduces new held-out cases. All original experimental outcomes are unchanged.
+
+The original attention proxy was the number of charged report reviews; the
+additional diagnostics quantify scheduled text and operations. They do not
+measure a person's reading time, eye fixations or subjective state.
+The earlier workbench exposes a full graph
+and a linked list; it does not implement the focused display proposed below.
+Large provenance diagrams document what can be audited. Their node counts
+are not evidence of perceptual ease.
+
+Keep four constructs separate: (i) requested review opportunities,
+(ii) rendered visual exposure and clutter, (iii) experienced workload, and
+(iv) fatigue over time. Visual clutter has perceptual measures that cannot be
+replaced by a count of graph nodes~\cite{rosenholtz2007clutter}.
+NASA-TLX assesses workload across multiple dimensions~\cite{nasaTLX};
+it is not, by itself, a fatigue instrument. Experimental fatigue work examines
+performance after sustained demanding activity~\cite{vanderlinden2003fatigue},
+which a four-tick simulated episode does not reproduce.
+
+\subsection{Proposed display behavior, not yet evaluated}
+A future focused view would start from the complete provenance graph and
+reduce default emphasis on material with low current decision value.
+Candidate actions, uncertainty, source limitations and available contradictory
+evidence must remain inspectable. Group repeated items by verified common
+provenance, not merely similar wording; a group must show its member count
+and expose every member on request. Keep node positions stable when expanding
+a group to limit navigation disruption. Provide a visible count of
+de-emphasized items, a reason for each deferral and a one-action full-view
+override shared by graph and list.
+
+Do not label an unread report false, irrelevant or redundant using hidden
+ground truth. A low expected review gain is a model-based prediction whose
+errors must be measured. Previously rejected interpretations require an
+inspectable record. The observed copied-source false veto is a reason to
+retain a route for challenging the filter, not evidence that automatic
+filtering is safe. Both missed important evidence and unnecessary attention
+demands belong in the evaluation.
+
+\subsection{Future computational and participant tests}
+First test a specified display selector on new scenarios and source wording,
+using development cases to choose all presentation thresholds. Compare the
+complete graph/list with its focused counterpart under identical acquisition
+histories, then compare review schedules separately. Include both-review,
+fixed-polarity and selective-review schedules; keep task facts, report
+availability and numerical models matched. Separating these factors prevents
+a graph presentation effect from being confused with a different policy.
+
+A computational test can measure rendered labels/links, repeated provenance
+items, viewport occlusion, number of review openings and loss of designated
+critical cues. Where real display time is recorded, item-seconds provide an
+exposure description, not a validated fatigue score. A smaller display alone
+is insufficient: predeclare a critical-cue retention requirement and report
+all omissions, reveals and deferral errors. Synthetic criticality labels
+should be fixed by the task generator; native annotations require an
+independent task-relevance assessment without seeing method outcomes.
+Agent substitutes can check these contracts and assess task accuracy, but
+their behavior cannot establish human fatigue.
+
+The participant study should counterbalance task/interface order, match
+evidence and scenario difficulty, and analyze participants as the independent
+units with repeated-task effects. Record baseline and repeated fatigue
+measurements over sustained blocks, block-level workload, review/search time,
+task accuracy, calibration and missed critical cues. Count voluntary reveals
+and repeated self-checking: fewer system prompts may transfer effort into
+manual monitoring~\cite{iqbal2010notifications}.
+
+A falsifiable workload claim would require lower prespecified workload together
+with noninferior decision quality and acceptable critical-cue detection.
+A fatigue claim additionally requires a smaller increase on a separately chosen
+fatigue measure across time, not merely fewer clicks or lower workload.
+Choose the instrument, smallest worthwhile change, quality/detection margins,
+block duration, participant sample size and multiplicity plan from external
+evidence and a disjoint pilot before collecting confirmatory data.
+No participant data, fatigue reduction percentage, display-clutter reduction
+or human time saving is reported in the present study.
+\fi
 \bibliographystyle{splncs04}
 \bibliography{references}
 \end{document}
+
+% The study also generated these two tables for its reporting records.
+% They are retained after the document for verification and are not typeset.
+% BEGIN TABLE attention_metrics_table
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Exploratory attention-demand diagnostics, means per episode. Both = always-review; Fixed = one polarity report. Counts describe scheduled operations, not human experience.}
+\label{tab:attention-demands}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{Synthetic} & \multicolumn{3}{c}{Semi-native} \\
+Measure & Both & Fixed & Selective & Both & Fixed & Selective \\\midrule
+Review requests & 2.000 & 1.000 & 0.854 & 2.000 & 1.000 & 0 \\
+Report words & 53.960 & 27.962 & 23.067 & 53.921 & 27.919 & 0 \\
+Mode changes & 1.000 & 1.000 & 0.936 & 1.000 & 1.000 & 0 \\
+Rejected outputs & 0.501 & 0 & 0.201 & 0.499 & 0 & 0 \\
+Misleading notices & 0.204 & 0.103 & 0.090 & 0.208 & 0.112 & 0 \\
+Duplicate sources & 0.011 & 0.013 & 0.011 & 0.002 & 0.090 & 0 \\
+Adverse contributions & 0.517 & 0.200 & 0.282 & 0.117 & 0.145 & 0 \\
+Forecast movement & 0 & 0 & 0.00015 & 0 & 0 & 0 \\
+Executed operations & 4.000 & 4.000 & 3.458 & 4.000 & 4.000 & 3.000 \\
+\bottomrule\end{tabular}
+\end{table}
+% END TABLE attention_metrics_table
+
+% BEGIN TABLE component_table
+% Generated by analysis/manuscript_tables.py; do not edit numerical cells.
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Component removal minus the main Full setting, paired on the registered nested cohort. These intervals are descriptive and unadjusted. Negative values favor the control.}
+\begin{tabular}{lrr}
+\toprule
+Control & Synthetic (all) & Native\\
+\midrule
+Fixed graph window & \shortstack{0.0000\\{}[0.0000, 0.0000]} & \shortstack{-0.0002\\{}[-0.0008, 0.0001]}\\
+No provenance grouping & \shortstack{0.0000\\{}[-0.0001, 0.0000]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\
+No expiry & \shortstack{-0.0050\\{}[-0.0091, -0.0013]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\
+No extra influence cap & \shortstack{0.0000\\{}[0.0000, 0.0000]} & \shortstack{0.0000\\{}[0.0000, 0.0000]}\\
+Constant reliability & \shortstack{0.0151\\{}[0.0071, 0.0240]} & \shortstack{0.0054\\{}[0.0028, 0.0084]}\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END TABLE component_table

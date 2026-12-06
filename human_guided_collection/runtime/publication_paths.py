@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 import re
+from runtime.publication_tables import publication_hash
 
 
 def figure_names(source):
@@ -10,7 +11,7 @@ def figure_names(source):
 
 def manuscript_sources(paper):
     main = paper / "main.tex"
-    names = ["references.bib", "llncs.cls", "splncs04.bst", "Makefile", *figure_names(main)]
+    names = ["references.bib", "llncs.cls", "splncs04.bst", "Makefile", "build_source_zip.py", *figure_names(main)]
     return [main, *(paper / name for name in names)]
 
 
@@ -33,3 +34,6 @@ def verify_publication(root, renderer, receipt):
                 path = Path("supplement") / path.name
             if hashlib.sha256((root / path).read_bytes()).hexdigest() != checksum:
                 raise ValueError("Publication artifact changed: " + name)
+            if path.parent == Path("supplement") and path.name.endswith("_table.tex"):
+                if publication_hash(root, path) != checksum:
+                    raise ValueError("Manuscript table differs from its recorded source: " + name)

@@ -1,25 +1,20 @@
-.PHONY: all named supplement clean
+.PHONY: all named supplement source-zip clean
 all: main.pdf
 named: named.pdf
 supplement: supplement.pdf
 
-STYLES := llncs.cls splncs04.bst
-FIGURES := $(filter-out main.pdf named.pdf supplement.pdf,$(wildcard *.pdf))
-PAPER_INPUTS := main.tex references.bib $(STYLES) $(FIGURES)
-LATEX_SOURCE := main.tex
-
-main.pdf named.pdf: $(PAPER_INPUTS)
-named.pdf: LATEX_SOURCE := \def\NamedAuthors{1}\input{main.tex}
-
-supplement.pdf: ../supplement/supplement.tex $(wildcard ../supplement/*.tex ../figures/*.pdf) references.bib $(STYLES)
-supplement.pdf: export TEXINPUTS := .:../supplement:
-supplement.pdf: LATEX_SOURCE := ../supplement/supplement.tex
-
-main.pdf named.pdf supplement.pdf:
-	pdflatex -interaction=nonstopmode -halt-on-error -jobname=$(basename $@) '$(LATEX_SOURCE)'
+OUTPUTS := main.pdf named.pdf supplement.pdf
+FIGURES := $(filter-out $(OUTPUTS),$(wildcard *.pdf))
+named.pdf: MODE := \def\NamedAuthors{1}
+supplement.pdf: MODE := \def\BuildSupplement{1}
+$(OUTPUTS): main.tex references.bib llncs.cls splncs04.bst $(FIGURES)
+	pdflatex -jobname=$(basename $@) -interaction=nonstopmode -halt-on-error '$(MODE)\input{main.tex}'
 	bibtex $(basename $@)
-	pdflatex -interaction=nonstopmode -halt-on-error -jobname=$(basename $@) '$(LATEX_SOURCE)'
-	pdflatex -interaction=nonstopmode -halt-on-error -jobname=$(basename $@) '$(LATEX_SOURCE)'
+	pdflatex -jobname=$(basename $@) -interaction=nonstopmode -halt-on-error '$(MODE)\input{main.tex}'
+	pdflatex -jobname=$(basename $@) -interaction=nonstopmode -halt-on-error '$(MODE)\input{main.tex}'
+
+source-zip:
+	python3 build_source_zip.py
 
 clean:
-	$(RM) $(foreach job,main named supplement,$(addprefix $(job).,aux log out bbl blg toc fls fdb_latexmk synctex.gz)) DescriptionTexts.txt
+	rm -f $(foreach name,main named supplement,$(addprefix $(name).,aux log out bbl blg toc)) DescriptionTexts.txt

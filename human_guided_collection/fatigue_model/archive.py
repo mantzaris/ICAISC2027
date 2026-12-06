@@ -32,7 +32,7 @@ def main():
     paths += [ROOT / name for name in (
         "runs/fatigue_model/grid.pt", "study/__init__.py", "study/common.py",
         "analysis/__init__.py", "analysis/statistics.py", "README.md", "progress.md",
-        "references.bib", "docs/submission_notes.md", "docs/attention_focus.md",
+        "paper/references.bib", "docs/submission_notes.md", "docs/attention_focus.md",
         "attention_metrics/protocol.json", "attention_metrics/results/final.json",
         "attention_metrics/artifact_inventory.json", "repair/artifact_inventory.json",
         "figures/fatigue_model.pdf", "figures/fatigue_sensitivity.pdf",
@@ -42,7 +42,7 @@ def main():
     paths += list((ROOT / "attention_metrics/results").glob("*_extraction.json"))
     paths += manuscript_sources(ROOT / "paper")
     paths += list((ROOT / "supplement").glob("*.tex"))
-    paths += [ROOT / "runtime/publication_paths.py"]
+    paths += [ROOT / "runtime/publication_paths.py", ROOT / "runtime/publication_tables.py"]
     excluded = {"artifact_inventory.json", "archive_verification_local.json",
         "archive_verification_remote.json", "completion.json"}
     paths = sorted({p for p in paths if p.is_file() and "__pycache__" not in p.parts

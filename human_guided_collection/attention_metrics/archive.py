@@ -23,8 +23,8 @@ def main():
     paths += list((ROOT/"artifacts/submission").glob("*"))
     paths += manuscript_sources(ROOT / "paper")
     paths += list((ROOT/"supplement").glob("*.tex"))
-    paths += [ROOT / "runtime/publication_paths.py"]
-    paths += [ROOT/n for n in ("references.bib","README.md","progress.md","docs/attention_focus.md",
+    paths += [ROOT / "runtime/publication_paths.py", ROOT / "runtime/publication_tables.py"]
+    paths += [ROOT/n for n in ("paper/references.bib","README.md","progress.md","docs/attention_focus.md",
         "figures/attention_synthetic.pdf","figures/attention_semi_native.pdf","runtime/verify_archive.py",
         "runtime/paper_package.json","runtime/paper_attention_metrics_revision.json",
         "repair/artifact_inventory.json","repair/results/source_bundle_validation.json")]

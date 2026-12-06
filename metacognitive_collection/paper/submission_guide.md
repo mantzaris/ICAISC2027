@@ -4,6 +4,8 @@ Manuscript title: **Autonomous Metacognitive Collection Orchestration for Multi-
 
 This is a main-only submission, prepared on the assumption that no supplemental material will be accepted. Edit [main.tex](main.tex) directly. It contains the text, essential equations, complete primary comparison/guard tables, all five main figures and captions, and anonymous/named author block. It has no external TeX includes or references to a supplement. The single [references.bib](references.bib) holds the bibliography. The source ZIP includes only this manuscript, the five referenced figure PDFs, and required publisher/build assets. Table formatting updates marked blocks inside `main.tex`.
 
+Open [main.pdf](main.pdf) to read the anonymous paper, or download the [named source ZIP](ICAISC2027_submission_sources.zip). All five figure PDFs, `references.bib`, `llncs.cls`, and `splncs04.bst` sit beside `main.tex`. When regenerating a figure, copy its updated PDF from `../followup/figures/` into this directory. After edits, run `make source-zip` here to refresh both the PDF and the ZIP. To build from the ZIP, extract it and run `latexmk -pdf main.tex`.
+
 The completed package contains the files below. Packaging checks experiment counts, the frozen scientific-source hash, replay, figure inputs, and PDF anonymity, and compiles the named sources. Temporary layout checks under `.runtime/` are not submission artifacts.
 
 | File under `../artifacts/` | Intended use |

@@ -10,7 +10,7 @@ import subprocess
 import tarfile
 import zipfile
 from pathlib import Path
-from runtime.audit_delivery import MAX_MANUSCRIPT_PAGES
+from runtime.audit_delivery import MAX_MANUSCRIPT_PAGES, check_source_layout
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -50,6 +50,8 @@ def main():
         assert manifest['implementation_commit']==protocol['implementation_commit']
         for extension in ('pdf','svg','png'): assert (root/'figures'/f'{name}.{extension}').stat().st_size>1000
         for name,d in manifest['inputs'].items(): assert digest(root/'figures/data'/name)==d
+    paper = root / 'paper'
+    check_source_layout(paper)
     followup=root/'followup'
     if (followup/'protocol.json').exists():
         fp=json.loads((followup/'protocol.json').read_text())
@@ -71,7 +73,11 @@ def main():
             assert manifest['protocol_sha256']==digest(followup/'protocol.json')
             for extension in ('pdf','svg','png'): assert (followup/'figures'/f'{name}.{extension}').stat().st_size>1000
             for name,d in manifest['inputs'].items(): assert digest(followup/'figures/data'/name)==d
-    review=root/'paper/main.pdf'
+        used = re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', (paper / 'main.tex').read_text())
+        for figure in used:
+            assert digest(paper / figure) == digest(followup / 'figures' / figure), figure
+    subprocess.run(['make', 'source-zip'], cwd=paper, check=True)
+    review = paper / 'main.pdf'
     check_page_count(review)
     text=subprocess.check_output(['pdftotext',str(review),'-'],text=True)
     authors=json.loads((root/'paper/authors.json').read_text())
@@ -82,49 +88,19 @@ def main():
     shutil.copy2(review,output/'ICAISC2027_anonymous_review.pdf')
     obsolete=output/'ICAISC2027_anonymous_supplement.pdf'
     if obsolete.exists(): obsolete.unlink()
-    # Flat, publisher-friendly source bundle, with the user-supplied author details.
-    stage=root/'.runtime/submission_source'
-    # Rebuild this generated staging directory so retired fragments cannot leak
-    # into a later submission archive.
+    # Build the named proof from the exact source ZIP distributed with the paper.
+    source_zip = paper / 'ICAISC2027_submission_sources.zip'
+    shutil.copy2(source_zip, output / source_zip.name)
+    stage = root / '.runtime/submission_source'
     if stage.exists(): shutil.rmtree(stage)
     stage.mkdir(parents=True)
-    (stage/'figures').mkdir(exist_ok=True)
-    for name in ('main.tex','references.bib'):
-        p=root/'paper'/name
-        if p.suffix=='.tex':
-            source=p.read_text()
-            assert not re.search(r'\\(?:input|include)\b',source),name
-            assert 'supplement' not in source.lower(),name
-            (stage/name).write_text(source.replace('../followup/figures/','figures/').replace('../figures/','figures/').replace('{template/splncs04}','{splncs04}'))
-        else: shutil.copy2(p,stage/name)
-    main_tex=(stage/'main.tex').read_text().replace('\\anonymoustrue','\\anonymousfalse').replace('{{../figures/}}','{{figures/}}').replace('{template/splncs04}','{splncs04}')
-    (stage/'main.tex').write_text(main_tex)
-    for name in ('llncs.cls','splncs04.bst'): shutil.copy2(root/'paper/template'/name,stage/name)
-    # Include only figures actually used by the main manuscript.
-    figure_names=re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',main_tex)
-    for name in sorted(set(figure_names)):
-        assert Path(name).name==name and Path(name).suffix=='.pdf',name
-        paths=[folder/name for folder in (followup/'figures',root/'figures') if (folder/name).is_file()]
-        assert len(paths)==1,(name,paths)
-        shutil.copy2(paths[0],stage/'figures'/name)
-    (stage/'README.txt').write_text(
-        'ICAISC 2027 main-paper submission sources. Compile main.tex with latexmk -pdf.\n'
-        'main.tex contains the complete text, equations, comparison tables, captions, and author block, with no external TeX includes.\n'
-        'Edit the single references.bib for references. Figure PDFs and the publisher class/style remain separate assets.\n'
-        'Only the figures used in main.tex are included. There is no supplementary manuscript or additional review attachment.\n'
-        'Both versions fit within the project ceiling of 12 pages including references, following ICAISC\'s preferred length.\n'
-        'The source defaults to named mode with the supplied author details. Set anonymoustrue for review or anonymousfalse for named output.\n'
-        'The separately supplied review PDF is anonymous.\n')
+    with zipfile.ZipFile(source_zip) as archive:
+        archive.extractall(stage)
     subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=stage,check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     check_page_count(stage/'main.pdf')
     named_text=subprocess.check_output(['pdftotext',str(stage/'main.pdf'),'-'],text=True)
     for author in authors['authors']: assert author['name'] in named_text
     shutil.copy2(stage/'main.pdf',output/'ICAISC2027_author_version.pdf')
-    with zipfile.ZipFile(output/'ICAISC2027_submission_sources.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for p in sorted(stage.rglob('*')):
-            if p.is_file() and p.name!='DescriptionTexts.txt' and p.suffix in ('.tex','.bib','.bbl','.cls','.bst','.pdf','.txt'):
-                if p.suffix=='.pdf' and p.parent==stage: continue
-                archive.write(p,p.relative_to(stage))
     # Full compact reproducibility bundle. Bulk runs and weights stay separate.
     excluded={'.runtime','.cache','.venv','runs','artifacts','__pycache__','.pytest_cache','models','third_party'}
     with zipfile.ZipFile(output/'ICAISC2027_reproducibility.zip','w',zipfile.ZIP_DEFLATED) as archive:
