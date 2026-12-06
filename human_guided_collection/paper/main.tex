@@ -492,30 +492,7 @@ the retained data and code.
 The shared evaluation/audit workflow used .08775 kWh on one RTX 6000 Ada.
 Full telemetry, controls and provenance remain in the supplement; fewer
 reviews do not establish GPU-energy savings.
-\section{Operator Attention and Limitations}
-The traces count requests and scheduled words. Visual search, experienced
-workload and fatigue require observations of people over time. Selective review
-opens fewer reports than fixed polarity but has slightly higher mean synthetic
-Brier and more rejections. The effort of resolving those extra rejections
-can outweigh the modeled saving from opening fewer reports. Noninferiority
-was registered only against always-review.
 
-\paragraph{Display design and participant validation.}
-A truthful report may be redundant, while contradictory evidence may be
-essential. A focused view could group verified duplicates while retaining
-uncertainty, counterevidence and access to the full network. The verifier's
-false veto illustrates why operators need a way to challenge filtering.
-Suppressing notifications can also prompt extra self-checking~\cite{iqbal2010notifications}.
-
-A participant study should separate scheduling from presentation, retain the
-fixed-one comparator, and measure actual review/search time, critical-cue
-omissions and decision quality. NASA-TLX measures workload~\cite{nasaTLX}; fatigue
-requires separate repeated measurements over sustained blocks. These data must
-also calibrate effort and rejection costs before testing the conditional model.
-
-The finite edit vocabulary, simulated faults and four-tick snapshots limit
-transfer to operational settings and larger, asynchronous streams. In the
-river analysis, calendar blocks can still leave long-range dependence.
 \section{Conclusion}
 Valuing a report by how it could change the next sensor choice saved reviews
 at noninferior forecast quality against always-review. The overall synthetic
@@ -523,6 +500,8 @@ gain was secondary. The required gain on changed structures was ruled out,
 and river forecasts matched sensor-only predictions. Measuring how much effort
 operators spend resolving rejected reports would help test whether the
 simulated savings translate into lower fatigue.
+
+\clearpage
 \paragraph{AI use declaration.}
 OpenAI Codex assisted with methods, software, literature checks, figure code
 and drafting. Qwen3 and Phi-3.5 interpreted reports. The authors are
