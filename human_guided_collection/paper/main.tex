@@ -268,36 +268,37 @@ entry, and the interface records the operator's acquisition choice.}
 \label{fig:repair-workbench}
 \end{figure}
 
-\section{Prospective Evaluation}
-\subsection{Data, development and resource envelope}
-We hash-locked the protocol, code, selections and analysis before opening
-evaluation outcomes. A development probe found little review value with
-ordinary sensors despite headroom under the correct structure. Our designed
-benchmark therefore assigns a high-quality specialist B to 50\% of contexts,
-redundant strong channels to 25\% and a near-certain prior to 25\%.
-After 64 development contexts, we crossed 2,048 fresh contexts with all four
-alias/polarity combinations for 8,192 held-out episodes.
+\section{Testing When a Report Is Worth Reading}
+We tested whether fewer reviews could preserve forecast quality and
+whether review improved on sensing alone when a synthetic sensor's source
+or coding changed. An \emph{episode} is one run of a \emph{controller},
+the rule that chooses when to read, measure or stop. Language models
+served as \emph{analyst substitutes} by interpreting reports. We scored
+forecasts with \emph{Brier loss}, the squared difference between the
+forecast probability and the observed outcome (zero or one). The
+\emph{noninferiority margin} limits the extra loss allowed relative to
+reviewing every report.
 
-The semi-native test uses new USGS~\cite{usgswaterdata} gauge pairs for
-Wapsipinicon, Maquoketa and Turkey, identified in the supplement.
-Calibration is 2021--2022, development 2023, and evaluation
-2024--2026 through October. Four features indicate downstream/upstream
-3-hour and 24-hour discharge rises. The target is a downstream rise exceeding
-10\% at +46 hours. A seasonally weighted, smoothed mixture of calibration
-prototypes defines $P_0$. Fixed calendar dates and finite-data eligibility
-retain 354 evaluation snapshots, crossed with the four structures for
-1,416 episodes. No target-value or usefulness filter is applied.
+\subsection{Test Cases and Limits}
+After 64 development cases, we fixed the protocol, code and analysis before scoring.
+The 2,048 synthetic test cases featured a specialist sensor (50\%),
+redundant reliable sensors (25\%) or a nearly certain starting forecast
+(25\%). Four combinations of copying and code reversal per case yielded
+8,192 episodes.
 
-The river trajectories and targets are measured. The faults and notices are
-simulated, with each notice stating its structure bit correctly with
-probability .90. The archive does not establish which data versions were
-public at the time. The supplement reports earlier stages using native
-weather and flood prose.
+The \emph{semi-native} test paired USGS readings from the Wapsipinicon,
+Maquoketa and Turkey rivers~\cite{usgswaterdata} with simulated faults
+and notices. We used 3- and 24-hour rise indicators at upstream and
+downstream gauges to forecast whether downstream flow would be over 10\%
+higher 46 hours later. We fitted the smoothed seasonal model $P_0$ to
+2021--2022 records and chose settings in 2023. Fixed dates and data
+availability yielded 354 test snapshots from 2024 through October 2026
+(1,416 episodes). Archived flows may include later revisions.
 
-Each snapshot allows four decision ticks and at most three distinct sensor
-requests. A review or acquisition returns on the next tick. Each sensor
-request costs one simulated energy/bandwidth unit, and D costs one additional
-emissions unit.
+Both tests allowed four steps and up to three distinct sensors per episode.
+Each notice was correct with probability .90. A measurement used one
+simulated unit of energy and one of bandwidth, plus one emissions unit
+for sensor D.
 
 \subsection{Matched controllers and analyst substitutes}
 All reviewing controllers receive the same report text, editor outputs,
