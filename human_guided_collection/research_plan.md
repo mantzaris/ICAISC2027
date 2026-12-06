@@ -21,20 +21,18 @@ The paper will introduce a method for turning report-grounded analyst interventi
 
 All performance thresholds below are proposed acceptance criteria, not observed results. This plan must become a frozen evaluation protocol after a disjoint development study.
 
-## Research scope and relationship to DARPA
+## Research scope
 
-The motivating topic is **DPA27BZ02-DV002, Autonomous Metacognitive Collection Orchestration for Multi-Domain Intelligence**. Its official description calls for asynchronous collection, hard resource constraints, inspectable option sets, reproducible explanations, and local adaptation. It also confines operator interaction to pre-mission intent and after-action audit. The requested interactive research therefore extends the topic's interaction boundary. [Official DARPA topic](https://www.darpa.mil/research/programs/amcom-di)
+The plan considers asynchronous measurements under time and resource limits. An analyst can inspect the available collection options and trace changes in a decision to the evidence that prompted them.
 
 Implement two modes:
 
 1. **Pre-mission knowledge configuration:** the analyst supplies available reports, hypotheses, and constraints before collection; execution is autonomous and the graph supports subsequent audit.
 2. **During-mission knowledge intervention:** the analyst can introduce or challenge report-grounded knowledge at bounded review opportunities while collection continues.
 
-The second mode is the main scientific subject. Compare it with the first rather than presenting both as equivalent to the solicitation's operating model. Use public environmental monitoring as a real-data analogue and synthetic heterogeneous sensing for controlled experiments.
+The main comparison tests whether intervention during collection adds value beyond pre-mission configuration. Use public environmental monitoring as a real-data analogue and synthetic heterogeneous sensing for controlled experiments.
 
-The topic lists export-control restrictions and projected CMMC Level 2 self-assessment. Those are solicitation metadata, not certifications conferred on this academic project. The user's supplied fit score is discovery metadata and is not a scientific performance target. [Official topic metadata](https://www.darpa.mil/research/programs/amcom-di)
-
-The conference and funding schedules differ. ICAISC lists December 22, 2026 for papers; DARPA lists January 6, 2027 at 12:00 PM ET for the opportunity. As of this plan, those dates are 26 and 41 calendar days away, respectively. [ICAISC instructions](https://icaisc.eu/), [DARPA opportunity](https://www.darpa.mil/work-with-us/opportunities/dpa27bz02-dv002)
+When this plan was prepared, ICAISC listed December 22, 2026 as the paper deadline. [ICAISC instructions](https://icaisc.eu/)
 
 ## Scientific contribution and prior work
 

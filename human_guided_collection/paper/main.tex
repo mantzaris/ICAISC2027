@@ -93,12 +93,11 @@ sensors share a source or use different encodings. Either fact can change the
 choice even when it leaves the current forecast unchanged. We study when the
 benefit of interpreting such a report justifies the time it takes.
 
-DARPA's Autonomous Metacognitive Collection Orchestration for Multi-Domain
-Intelligence topic motivates resource- and time-constrained collection
-~\cite{darpa2026amcomdi}. In synthetic worlds and public environmental data,
-our planner chooses among sensing, review and stopping. The workbench allows
-operator intervention during collection, extending the topic's stated
-mission-entry/exit boundary.
+In our synthetic scenarios and river forecasting tasks, the planner can
+acquire a measurement, review a report or stop with its current forecast.
+A measurement and a review each use one decision step. During collection,
+the workbench lets an operator inspect a cited passage and preview how the
+proposed change to the sensor model would affect the next measurement choice.
 
 An earlier annotation method helped one native comparison but failed its
 cross-domain target. A subsequent influence-weighted predictive verification

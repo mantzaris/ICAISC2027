@@ -109,9 +109,8 @@ All scientific inference, planning and resampling use CUDA; generative models
 interpret reports. Parsing, orchestration and rendering use CPU. No CPU/GPU
 speedup or measured per-policy energy saving is claimed.
 
-DARPA topic DPA27BZ02-DV002 motivates resource-constrained orchestration.
-During-collection human intervention deliberately extends its mission-entry/exit
-interaction boundary. Public environmental data and controlled notices do not
+The workbench supports operator intervention during collection.
+Public environmental data and controlled notices do not
 constitute an operational intelligence evaluation. The [initial research
 plan](research_plan.md) remains as planning history.
 
