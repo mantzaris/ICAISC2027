@@ -8,8 +8,8 @@ Creative Technologies Inc.
 ICAISC requests an anonymous PDF and non-anonymous source files, prefers
 around twelve pages and lists December 22, 2026 for submission.
 [Official instructions, checked November 27, 2026](https://icaisc.eu/#submission).
-The current main versions have 14 pages and five figures; the supplement has
-55 pages. Both main networks have 40 nodes and 58 typed links.
+The current main versions each have 13 pages and five figures. The supplement
+has 55 pages. Both main networks have 40 nodes and 58 typed links.
 The package records exact counts, checksums and author metadata.
 
 The title is **Cognitive Fatigue Modeling for Human-Guided Multi-Domain

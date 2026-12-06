@@ -12,7 +12,7 @@ validation requirements; no primary result has changed.
 Earlier experiments, failed hypotheses and complete controls remain in the
 supplement and their unchanged evidence archives.
 
-The anonymous and named main PDFs each have **14 LNCS pages and five figures**.
+The anonymous and named main PDFs each have **13 LNCS pages and five figures**.
 The anonymous supplement has **55 pages**. Both main network diagrams have
 **40 nodes and 58 typed links**, with JSON/GEXF exports. The official preference
 is around twelve pages, not a stated hard maximum.

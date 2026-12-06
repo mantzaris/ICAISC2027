@@ -1,6 +1,6 @@
 {
-  "packaged_utc": "2026-12-05T21:24:08.818013+00:00",
-  "git_commit": "4446e535cb55228993ca7839901b4e0883f6ba6a",
+  "packaged_utc": "2026-12-06T04:39:19.175282+00:00",
+  "git_commit": "abbac65a2688021d7cd6b0778b48a67d03ffa835",
   "completed_evidence": {
     "protocol_sha256": "3e66a8b875de071ebc4cddad4736fa7603804aa8f68f5259b51028af31aa9021",
     "registered_runs": 27,
@@ -40,27 +40,27 @@
     "synthetic": 40,
     "native": 40
   },
-  "local_directory": "/home/resort/Documents/repos/ICAISC2027/human_guided_collection/artifacts/submission",
+  "local_directory": "/home/meow/Documents/repos/ICAISC2027/human_guided_collection/artifacts/submission",
   "files": {
     "ICAISC2027_anonymous.pdf": {
-      "bytes": 472540,
-      "sha256": "acdb731148ed6f7422601e2f28a8ad95ce0860c1f96026c47784ef6522947f89",
-      "pages": 14,
+      "bytes": 486729,
+      "sha256": "bf986821c6eb3bf1b98bd00efa40b32ccaf55e6d47735de3cad328f0e64d95b7",
+      "pages": 13,
       "author_metadata": "Anonymous authors"
     },
     "ICAISC2027_named.pdf": {
-      "bytes": 491608,
-      "sha256": "a174931d0741b75dfe7f10e290e2dfc5300ad3cc4216254c0417add39d05bc31",
-      "pages": 14,
+      "bytes": 507514,
+      "sha256": "17d1d860264405e29be4521a1cd52e08914ad771281856cabebc07125aaa2059",
+      "pages": 13,
       "author_metadata": "Alexander V. Mantzaris, Haley Stinebrickner, James H. Korris"
     },
     "ICAISC2027_named_source.zip": {
-      "bytes": 504787,
-      "sha256": "dc7f92c8f68ec65fe4418bfdcd0c33c85759777e05484632d65ed2706b5dcd44"
+      "bytes": 503342,
+      "sha256": "3c34ee753224ee3926a779219d2dd4f17f7ac376fec06c0972170e6515f333d1"
     },
     "supplement_anonymous.pdf": {
-      "bytes": 827309,
-      "sha256": "765b19e3f7899ed34461ff48a9fe269b47dc8d8c5376f2a96dc9b5ba3e1599ad",
+      "bytes": 848705,
+      "sha256": "285f10a66928d93bb46dcb769796f17e896ced698f6394776aed4fb07d40f5f9",
       "pages": 55,
       "author_metadata": "Anonymous authors"
     }

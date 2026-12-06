@@ -63,9 +63,9 @@ human fatigue reductions. The [main figure](figures/fatigue_model.pdf),
 table retain those limits. The expected accumulation curves are transformations
 of proxy means, not independent psychological evidence.
 
-The anonymous main paper has **14 LNCS pages and five figures**, including
-two networks with **40 nodes and 58 typed links each**. The named version also
-has 14 pages; the supplement has 55. The workbench passes fifteen scripted
+The anonymous and named papers each have **13 LNCS pages and five figures**,
+including two networks with **40 nodes and 58 typed links each**. The
+supplement has 55 pages. The workbench passes fifteen scripted
 browser checks. These establish functionality, not human usability or a
 graph-over-list benefit. [Launch and reproduction guide](repair/REPRODUCE.md).
 
