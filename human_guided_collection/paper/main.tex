@@ -139,7 +139,19 @@ the sensing clock. Following prediction- and loss-driven acquisition
 ~\cite{bickfordsmith2023prediction,huang2026loss}, we evaluate terminal forecast
 loss. Agent substitutes limit inference about human behavior~\cite{seshadri2026simulation}.
 
-\section{Selective Structural Review}
+\section{Choosing What to Collect Next}
+The planner can read a report, take a measurement or issue a forecast.
+Its \emph{target} is the outcome to predict, such as whether downstream
+flow will rise by a specified amount. A \emph{snapshot} holds one case's
+sensor readings at a given time, and the planner sees only those it
+requests. A report may suggest a change to the sensor model, called an
+\emph{edit}. For example, one feed might copy another (an \emph{alias})
+or swap its codes for yes and no (a \emph{polarity reversal}). Reading or
+measuring takes one decision step, or \emph{tick}, so the planner weighs
+whether a review could help it choose a more informative sensor later.
+The operator can inspect the cited passage and preview how the edit would
+affect that choice.
+
 \subsection{Cited edits that compile a joint observation law}
 Let $Z\in\{0,1\}$ be the target and $X=(X_A,X_B,X_C,X_D)$ the original
 snapshot. An edit $\theta=(a,f)\in\{0,1\}^2$ specifies whether B copies A
