@@ -88,26 +88,29 @@ saved outweighs the work of resolving rejected reports and eases fatigue.
 \end{abstract}
 
 \section{Introduction}
-An operator choosing the next measurement may first need to know whether two
-sensors share a source or use different encodings. Either fact can change the
-choice even when it leaves the current forecast unchanged. We study when the
-benefit of interpreting such a report justifies the time it takes.
+Imagine a river forecaster late in a shift. Two displays show rising water,
+but the forecaster can no longer recall whether they share a gauge. Rereading
+a service notice to settle the question leaves less time to check an
+upstream gauge. Matthews et al.\ modeled how effort and errors
+shaped the fatigue people reported during a mental arithmetic
+task~\cite{matthews2023fatigue}.
 
-In our synthetic scenarios and river forecasting tasks, the planner can
-acquire a measurement, review a report or stop with its current forecast.
-A measurement and a review each use one decision step. During collection,
-the workbench lets an operator inspect a cited passage and preview how the
-proposed change to the sensor model would affect the next measurement choice.
+The operator must decide which sources to trust, what to collect next and
+when to issue the forecast. In a navigation experiment, operators with
+lower situation awareness took longer to decide how to proceed after
+automation failed~\cite{endsley1995outofloop}. Our workbench keeps the
+operator in the loop by showing the passage behind each suggested change.
+The operator can question the interpretation and redirect collection to
+another gauge.
 
-An earlier annotation method helped one native comparison but failed its
-cross-domain target. A subsequent influence-weighted predictive verification
-(IPV) bonus missed its .005 Brier-improvement target and changed no native
-collection paths. Even exact report interpretation reproduced the main
-synthetic forecasts. We therefore registered an objective for selective
-structural review that requires fewer reviews at noninferior forecast quality
-and a nontrivial benefit over never reviewing.
-Generative agents act as interpreters. Their traces supply inputs to a
-conditional fatigue-load model.
+Our planner weighs the time to read a report against the benefit of using
+it to choose the next sensor. We test selective review in synthetic
+scenarios and in forecasts based on historical river records. Language
+models interpret the notices. We use the logged actions to model how
+reading, switching tasks and handling rejected interpretations could
+contribute to fatigue. Our practical objective is to give operators fewer
+reports to review before a deadline while preserving the forecast accuracy
+they could achieve by reading them all.
 
 \section{Related Work and Methodological Inheritance}
 Mantzaris et al.~\cite{mantzaris2019adaptive} build event co-occurrence networks
@@ -402,8 +405,8 @@ repetition of four templates and a shared failure on one of them.
 
 The exact-text control lowers selective synthetic Brier to .09338 while
 using .658 reviews; this is descriptive evidence that the gate limits this
-stage. It does not overturn the earlier IPV exact-text result, which tested
-a different intervention. Under .55 actual notice truth with .90 assumed,
+stage. The earlier exact-text test of influence-weighted predictive verification
+evaluated a different intervention. Under .55 actual notice truth with .90 assumed,
 selective Brier deteriorates to .13534, compared with .10650 for sensor-only
 inference. Correct extraction cannot compensate for false reports.
 
