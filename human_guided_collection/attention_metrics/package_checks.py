@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from runtime.publication_paths import verify_publication
 from .freeze import verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,10 +49,9 @@ def completed_attention_evidence(check_records=True):
         total+=entry["rows"]
     if total != 172944: raise ValueError("Incorrect total coverage")
     publication=json.loads((results/"publication.json").read_text())
-    if sha(ROOT/"attention_metrics/present.py") != publication["script_sha256"] or sha(results/"final.json") != publication["raw_results_sha256"]:
+    verify_publication(ROOT, "attention_metrics/present.py", publication)
+    if sha(results/"final.json") != publication["raw_results_sha256"]:
         raise ValueError("Publication source changed")
-    for name,checksum in publication["artifacts"].items():
-        if sha(ROOT/name) != checksum:raise ValueError("Publication artifact changed: "+name)
     reporting=json.loads((results/"reporting.json").read_text())
     if reporting["raw_results_sha256"] != sha(results/"final.json") or len(reporting["contrasts"]) != 54:
         raise ValueError("Reporting layer is incomplete")

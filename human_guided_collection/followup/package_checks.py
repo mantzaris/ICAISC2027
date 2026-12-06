@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from runtime.publication_paths import verify_publication
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,11 +44,7 @@ def completed_followup_evidence():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected_hash:
             raise ValueError("Human workbench changed after validation: " + name)
     publication = values["results/publication_figures.json"]
-    if hashlib.sha256((ROOT / "followup/plots.py").read_bytes()).hexdigest() != publication["script_sha256"]:
-        raise ValueError("Publication renderer changed after the final render")
-    for name, expected_hash in {**publication["source_artifacts"], **publication["artifacts"]}.items():
-        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected_hash:
-            raise ValueError("Publication input/output changed: " + name)
+    verify_publication(ROOT, "followup/plots.py", publication)
     if values["results/gpu_telemetry.json"]["rollouts"] != replay["rollouts"]:
         raise ValueError("GPU accounting does not cover the complete follow-up")
     return dict(protocol_sha256=signature, registered_runs=len(expected), audited_and_replayed_rollouts=replay["rollouts"],

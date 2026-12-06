@@ -144,7 +144,7 @@ def results():
         r"\toprule Model/domain & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endfirsthead",
         r"\toprule Model/domain & Reference & $\Delta$ Brier & 95\% interval & Holm $p$\\\midrule\endhead",r"\bottomrule\endfoot"]
     lines += [" & ".join(row)+r"\\" for row in rows]+[r"\end{longtable}",r"\endgroup"]
-    (ROOT/"paper/repair_secondary_table.tex").write_text("\n".join(lines)+"\n")
+    (ROOT/"supplement/repair_secondary_table.tex").write_text("\n".join(lines)+"\n")
     rows=[]
     for tag in ("repair_secondary","repair_exact_text","repair_deception_stress"):
         for domain in ("synthetic","semi_native"):
@@ -160,7 +160,7 @@ def results():
     lines=[r"\begingroup\small",r"\begin{longtable}{lllrr}",r"\caption{All prespecified structural/source-utility subgroups for Qwen. Descriptive means, not additional significance tests.}\label{tab:repair-subgroups}\\",
         r"\toprule Subgroup & Domain & Controller & Brier & Calls\\\midrule\endfirsthead",r"\toprule Subgroup & Domain & Controller & Brier & Calls\\\midrule\endhead",r"\bottomrule\endfoot"]
     lines += [" & ".join(row)+r"\\" for row in rows]+[r"\end{longtable}",r"\endgroup"]
-    (ROOT/"paper/repair_subgroups_table.tex").write_text("\n".join(lines)+"\n")
+    (ROOT/"supplement/repair_subgroups_table.tex").write_text("\n".join(lines)+"\n")
 
 
 if __name__=="__main__":
@@ -168,7 +168,7 @@ if __name__=="__main__":
     if not args.development_only:
         results()
         paths=["figures/network_repair_synthetic.pdf","figures/network_repair_native.pdf","figures/repair_workbench.pdf","figures/repair_primary.pdf"]
-        paths += [str(p.relative_to(ROOT)) for p in (ROOT/"paper").glob("repair_*_table.tex")]
+        paths += [str(p.relative_to(ROOT)) for p in (ROOT/"supplement").glob("repair_*_table.tex")]
         inputs=["repair/results/final.json","repair/results/interface_validation.json","repair/results/network_figures.json"]
         write_json(ROOT/"repair/results/publication_figures.json",dict(created_utc=now(),script_sha256=digest(Path(__file__).read_bytes()),
             source_artifacts={p:digest((ROOT/p).read_bytes()) for p in inputs},artifacts={p:digest((ROOT/p).read_bytes()) for p in paths}))

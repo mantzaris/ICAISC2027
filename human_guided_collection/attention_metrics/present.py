@@ -73,7 +73,7 @@ def main():
         vals = [summary[d][m][k] for d in ("synthetic","semi_native") for m in ("all_review","fixed_one","selective_value")]
         lines.append(short.get(k,LABELS[k]) + " & " + " & ".join(fmt(v) for v in vals) + r" \\")
     lines += [r"\bottomrule\end{tabular}", r"\end{table}"]
-    (ROOT / "paper/attention_metrics_table.tex").write_text("\n".join(lines)+"\n")
+    (ROOT / "supplement/attention_metrics_table.tex").write_text("\n".join(lines)+"\n")
 
     full = []
     for domain, name in (("synthetic","Synthetic"),("semi_native","Semi-native")):
@@ -88,7 +88,7 @@ def main():
             values=[summary[domain][m]["per_review_rates"][k] for m in POLICIES]
             full.append(label + " & " + " & ".join("--" if v is None else fmt(v,5) for v in values) + r" \\")
         full += [r"\bottomrule\end{tabular}\end{table}"]
-    (ROOT / "paper/attention_full_table.tex").write_text("\n".join(full)+"\n")
+    (ROOT / "supplement/attention_full_table.tex").write_text("\n".join(full)+"\n")
 
     controls = []
     for tag,name in (("repair_exact_text","Exact-text control"),("repair_deception_stress","Low-truth stress")):
@@ -101,7 +101,7 @@ def main():
             vals=[r["summary"][tag][d][m][k] for d in ("synthetic","semi_native") for m in ("sensor_mixture","all_review","selective_value")]
             controls.append(LABELS.get(k,"Brier loss")+" & "+" & ".join(fmt(v,5) for v in vals)+r" \\")
         controls += [r"\bottomrule\end{tabular}\end{table}"]
-    (ROOT / "paper/attention_controls_table.tex").write_text("\n".join(controls)+"\n")
+    (ROOT / "supplement/attention_controls_table.tex").write_text("\n".join(controls)+"\n")
 
     family = [r"{\scriptsize\setlength{\tabcolsep}{3pt}",r"\begin{longtable}{llrrr}",
         r"\caption{All 54 exploratory contrasts: selective minus comparator. S = synthetic; N = semi-native. Intervals are marginal 95\%; one Holm family covers all rows. Percentages use ratios of means. Dashes indicate zero baselines; $\dagger$ denotes roundoff-scale differences, not substantive reductions.}\\",
@@ -119,7 +119,7 @@ def main():
         mark=r"$\dagger$" if c["numerically_negligible"] and ci["mean"]!=0 else ""
         family.append(s+" & "+shorter.get(c["metric"],LABELS[c["metric"]])+" & "+result+" & "+percent+" & "+fmt(c["p_holm"],4)+mark+r" \\")
     family += [r"\bottomrule\end{longtable}}"]
-    (ROOT / "paper/attention_family_table.tex").write_text("\n".join(family)+"\n")
+    (ROOT / "supplement/attention_family_table.tex").write_text("\n".join(family)+"\n")
 
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":8,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42})
     colors = {"all_review":"#0072B2","fixed_one":"#D55E00","entropy_review":"#009E73"}
@@ -181,8 +181,8 @@ def main():
         "[Locked exploratory plan](design.md) · [Metric definitions and code](metrics.py) · [Synthetic forest plot](../figures/attention_synthetic.pdf) · [Native forest plot](../figures/attention_semi_native.pdf)","",
         "The original 28-hour study window is closed and unchanged. This additional saved-data analysis follows a new user request on 28 November 2026. It introduces no participants, retraining, held-out rollouts, or display intervention. A sustained participant experiment is still required to measure workload and cognitive fatigue.",""]
     (ROOT/"attention_metrics/README.md").write_text("\n".join(report))
-    artifacts=["paper/attention_metrics_table.tex","paper/attention_full_table.tex","paper/attention_controls_table.tex",
-        "paper/attention_family_table.tex","figures/attention_synthetic.pdf","figures/attention_semi_native.pdf",
+    artifacts=["supplement/attention_metrics_table.tex","supplement/attention_full_table.tex","supplement/attention_controls_table.tex",
+        "supplement/attention_family_table.tex","figures/attention_synthetic.pdf","figures/attention_semi_native.pdf",
         "attention_metrics/README.md","attention_metrics/results/reporting.json"]
     manifest=dict(created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),script_sha256=sha(Path(__file__)),
         raw_results_sha256=sha(path),pdf_fonts="Embedded TrueType, subset with Ghostscript; vector geometry retained",

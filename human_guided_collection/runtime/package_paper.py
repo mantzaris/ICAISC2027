@@ -57,6 +57,26 @@ def completed_evidence():
             "audited_and_replayed_decisions": replay["decisions"]}
 
 
+def write_named_sources(root, archive_path):
+    from runtime.publication_paths import figure_names, manuscript_sources
+
+    paper = root / "paper"
+    main = paper / "main.tex"
+    supplement = sorted((root / "supplement").glob("*.tex"))
+    sources = set(manuscript_sources(paper)) | set(supplement)
+    for source in supplement:
+        sources.update(root / "figures" / name for name in figure_names(source))
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("source/paper/main.tex",
+                         "% Named source for the conference source-file upload.\n\\def\\NamedAuthors{1}\n" + main.read_text())
+        for path in sorted(sources - {main}):
+            archive.write(path, "source/" + path.relative_to(root).as_posix())
+        archive.writestr("README.txt",
+                         "Run `make` in source/paper for the named ICAISC 2027 manuscript.\n"
+                         "That directory contains all manuscript sources and figures.\n"
+                         "Run `make supplement` from the same directory to build the supporting material.\n")
+
+
 def main():
     evidence = completed_evidence()
     followup = (ROOT / "followup/protocol.json").exists()
@@ -87,7 +107,8 @@ def main():
                 raise ValueError("Network artifact changed: " + filename)
         network_counts[domain] = count
     paper = ROOT / "paper"
-    subprocess.run(["make", "all", "named", "supplement"], cwd=paper, check=True)
+    # A clean checkout includes main.pdf. Rebuild to produce the logs audited below.
+    subprocess.run(["make", "-B", "all", "named", "supplement"], cwd=paper, check=True)
     for name in ("main", "named", "supplement"):
         log = (paper / (name + ".log")).read_text()
         if re.search(r"Overfull \\[hv]box|LaTeX Warning:.*undefined|There were undefined references", log):
@@ -118,18 +139,7 @@ def main():
                            ("supplement.pdf", "supplement_anonymous.pdf")):
         shutil.copy2(paper / source, output / target)
     archive_path = output / "ICAISC2027_named_source.zip"
-    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        sources = sorted(paper.glob("*.tex")) + [paper / "Makefile"]
-        sources += sorted((paper / "template").glob("*"))
-        sources += sorted((ROOT / "figures").glob("*.pdf")) + [ROOT / "references.bib"]
-        for path in sources:
-            if not path.is_file(): continue
-            name = "source/" + str(path.relative_to(ROOT))
-            if path == paper / "main.tex":
-                archive.writestr(name, "% Named source for the conference source-file upload.\n\\def\\NamedAuthors{1}\n" + path.read_text())
-            else:
-                archive.write(path, name)
-        archive.writestr("README.txt", "ICAISC 2027 named source package\n\nThe separate ICAISC2027_anonymous.pdf is the review PDF.\nThis source package builds the named version by default, as requested by the conference.\nRun `make` in source/paper with a LaTeX installation.\nThe supplement is supporting material; include it only if the submission system permits.\nNo submission or publication has been performed.\n")
+    write_named_sources(ROOT, archive_path)
     files = {}
     for path in sorted(output.iterdir()):
         if path.is_file():

@@ -33,7 +33,7 @@ def main():
     # Generated outputs are small text, not model weights. Retain all cache
     # entries so early development requests remain replayable as recorded.
     paths += [p for p in (ROOT / ".cache/generations").rglob("*.json")]
-    for prefix in ("study", "tests", "analysis", "runtime", "docs", "interface", "paper", "figures", "results", "followup"):
+    for prefix in ("study", "tests", "analysis", "runtime", "docs", "interface", "paper", "supplement", "figures", "results", "followup"):
         paths += [p for p in (ROOT / prefix).rglob("*") if p.is_file() and "__pycache__" not in p.parts
                   and p.suffix not in (".pyc", ".png", ".aux", ".log", ".out", ".blg", ".toc", ".zip")
                   and p.name != "DescriptionTexts.txt"
@@ -48,7 +48,7 @@ def main():
     detailed = ROOT / "artifacts/followup_exact_reproduction_files.json"
     write_json(detailed, dict(created_utc=now(), protocol_sha256=digest(protocol), files=inventory))
     temporary = output.with_name("followup_exact_reproduction.partial.tar.gz")
-    with tarfile.open(temporary, "w:gz", compresslevel=6) as archive:
+    with tarfile.open(temporary, "w:gz", compresslevel=6, dereference=True) as archive:
         for path in paths:
             archive.add(path, arcname="human_guided_collection/" + str(path.relative_to(ROOT)), recursive=False)
         archive.add(detailed, arcname="human_guided_collection/artifact_files.json", recursive=False)

@@ -25,7 +25,9 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.blg
 paper/*.bbl
-paper/*.pdf
+!paper/main.pdf
+paper/named.pdf
+paper/supplement.pdf
 paper/DescriptionTexts.txt
 figures/*.png
 figures/*.svg

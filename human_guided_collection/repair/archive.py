@@ -37,7 +37,7 @@ def main():
     paths+=list((ROOT/"data/processed").glob("repair_*.pt"))
     paths += [p for p in (ROOT/"runs/repair").rglob("*") if p.is_file()]
     # Editor records preserve public views, raw outputs, prompt/schema hashes and seeds.
-    for prefix in ("study","tests","analysis","runtime","docs","interface","paper","figures","results","followup","repair"):
+    for prefix in ("study","tests","analysis","runtime","docs","interface","paper","supplement","figures","results","followup","repair"):
         paths += [p for p in (ROOT/prefix).rglob("*") if p.is_file()
             and "__pycache__" not in p.parts
             and p.suffix not in (".pyc",".png",".aux",".log",".out",".blg",".bbl",".toc",".zip")
@@ -56,7 +56,7 @@ def main():
     detailed=ROOT/"artifacts/repair_exact_reproduction_files.json"
     write_json(detailed,dict(created_utc=now(),protocol_sha256=digest(protocol),files=inventory))
     temporary=output.with_name("repair_exact_reproduction.partial.tar.gz")
-    with tarfile.open(temporary,"w:gz",compresslevel=6) as archive:
+    with tarfile.open(temporary,"w:gz",compresslevel=6, dereference=True) as archive:
         for path in paths:
             archive.add(path,arcname="human_guided_collection/"+str(path.relative_to(ROOT)),recursive=False)
         archive.add(detailed,arcname="human_guided_collection/artifact_files.json",recursive=False)

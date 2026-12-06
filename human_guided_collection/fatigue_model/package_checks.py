@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from runtime.publication_paths import verify_publication
 from .freeze import verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,11 +52,7 @@ def completed_fatigue_evidence():
     if sha(ROOT / grid["path"]) != grid["sha256"] or (ROOT / grid["path"]).stat().st_size != grid["bytes"]:
         raise ValueError("Full GPU sensitivity artifact changed")
     publication = json.loads((results / "publication.json").read_text())
-    if sha(ROOT / "fatigue_model/present.py") != publication["script_sha256"]:
-        raise ValueError("Figure renderer changed")
-    for name, checksum in {**publication["source_hashes"], **publication["artifacts"]}.items():
-        if sha(ROOT / name) != checksum:
-            raise ValueError("Publication input or artifact changed: " + name)
+    verify_publication(ROOT, "fatigue_model/present.py", publication)
     return dict(status=protocol["status"], protocol_sha256=canonical,
         rollouts=total, contrasts=24, grid_settings_per_domain=12915,
         raw_results_sha256=sha(results / "final.json"),

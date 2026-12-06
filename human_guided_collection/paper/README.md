@@ -29,7 +29,11 @@ policy, native never-review equivalence and report-reliability stress.
 Human usability, visual-comprehension gains and arbitrary deception robustness
 are not claimed.
 
-Build with make, make named and make supplement from this directory.
+Edit the complete manuscript in `main.tex` and its bibliography in `references.bib`.
+The five figure PDFs, LNCS class and bibliography style sit beside them. Copy this
+directory on its own and run `make` for the anonymous paper or `make named` for
+the author version. In the repository, `make supplement` builds the separate
+[supplement](../supplement/supplement.tex).
 The repository defaults to anonymous authors. The [review bundle](../artifacts/submission/)
 includes anonymous/named PDFs, an anonymous supplement, and a source ZIP
 that builds named authors by default, as required for the conference source
@@ -38,5 +42,5 @@ upload. Submission remains the author's decision.
 The [package manifest](../runtime/paper_package.json) checks all three studies,
 frozen sources, replay/audits, figure hashes, author metadata and counts.
 The builder rejects overfull content and undefined references.
-Compiled manuscript PDFs, temporary LaTeX output and archives are ignored.
-Small publication figure PDFs and source text are tracked on main.
+After editing the manuscript, bibliography or figures, run `make` and commit
+the updated `main.pdf` with its source changes. [Compiled review PDF](main.pdf)

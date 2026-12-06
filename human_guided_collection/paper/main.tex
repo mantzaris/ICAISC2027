@@ -6,7 +6,6 @@
 \hypersetup{pdftitle={Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration},
  pdfsubject={Conditional computational fatigue-load model with generative analyst substitutes},
  pdfkeywords={Cognitive fatigue, Multi-domain intelligence, Orchestration, Knowledge engineering, Human-computer interaction}}
-\graphicspath{{../figures/}}
 \newcommand{\JS}{\operatorname{JS}}
 \newcommand{\clip}{\operatorname{clip}}
 \newcommand{\E}{\mathbb{E}}
@@ -18,10 +17,49 @@
 \begin{document}
 \title{Cognitive Fatigue Modeling for Human-Guided Multi-Domain Intelligence Orchestration}
 \titlerunning{Cognitive Fatigue Modeling for Intelligence Orchestration}
-\input{authors}
+% Author list supplied by the user on 26 November 2026.
+% Existing project details reused as requested; anonymity remains the default.
+\ifanonymous
+  \author{Anonymous authors}
+  \authorrunning{Anonymous authors}
+  \institute{Anonymous institution}
+  \hypersetup{pdfauthor={Anonymous authors}}
+\else
+  \author{Alexander V. Mantzaris\inst{1}\thanks{Corresponding author.}
+    \and Haley Stinebrickner\inst{1}
+    \and James H. Korris\inst{2}}
+  \authorrunning{A. V. Mantzaris et al.}
+  \institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences\\
+    University of Central Florida, 4000 University Blvd, Orlando, FL 32816, USA\\
+    \email{alexander.mantzaris@ucf.edu}, \email{haley.stinebrickner@ucf.edu}
+    \and
+    Creative Technologies Inc., \email{james.korris@cretecinc.com}}
+  \hypersetup{pdfauthor={Alexander V. Mantzaris, Haley Stinebrickner, James H. Korris}}
+\fi
 \maketitle
 \begin{abstract}
-\input{abstract}
+Operators must allocate limited attention across measurements, reports and
+competing explanations. Reducing avoidable review is a plausible route toward
+lower workload and fatigue, but those human outcomes require direct measurement.
+We introduce selective structural review: cited annotations compile candidate
+joint observation laws, and a downstream review-gain equation values their
+consequences for later collection under a shared time budget. A linked
+network/list workbench exposes edits, alternatives and reproducible traces.
+GPU experiments use generative analyst substitutes on 8,192 synthetic episodes
+and 1,416 semi-synthetic episodes built from public river measurements.
+Charged report reviews are a computational proxy for potential attention demands.
+Compared with reviewing both reports, selective review saves 57.3\% of synthetic
+reviews and all semi-native reviews, meeting a prespecified .005 Brier
+noninferiority margin in both domains. Four of five primary targets pass;
+the required .005 improvement on changed synthetic structures is ruled out,
+so the joint claim fails. Overall synthetic Brier improves from .10650 to
+.09773 in a corrected secondary comparison. A shared verifier rejects
+copied-source declarations, and a low-truth stress harms prediction.
+An exploratory, uncalibrated fatigue-load model yields 28.0\% lower incremental
+load than always-review and 9.8\% lower than fixed polarity under unit linear
+costs; the latter advantage does not persist under all effort assumptions.
+The evidence supports selective review efficiency; reductions in visual
+clutter, cognitive fatigue and human error remain untested.
 \keywords{Cognitive fatigue \and Multi-domain intelligence \and Orchestration \and Knowledge engineering \and Human--computer interaction}
 \end{abstract}
 
@@ -94,7 +132,95 @@ have known validity limits~\cite{seshadri2026simulation}; no participant inferen
 is made here.
 
 \section{Selective Structural Review}
-\input{repair_method}
+\subsection{Cited edits that compile a joint observation law}
+Let $Z\in\{0,1\}$ be the target and $X=(X_A,X_B,X_C,X_D)$ the original
+snapshot. An edit $\theta=(a,f)\in\{0,1\}^2$ specifies whether B copies A
+($a=1$) and whether its input is complemented ($f=1$). The transformation
+$T_\theta$ leaves A,C,D unchanged and sets
+$S_B=(X_A\text{ if }a=1\text{ else }X_B)\oplus f$.
+Compile the full observation law by a push-forward:
+\begin{equation}
+ P_\theta(z,s)=\sum_x {\bf1}\{s=T_\theta(x)\}P_0(z,x).
+ \label{eq:repair-compile}
+\end{equation}
+For an alias, A and B carry the same underlying reading; treating them as
+independent would count noise twice. Equation~\ref{eq:repair-compile} preserves
+both this dependence and any correlations already present in $P_0$.
+It applies executable operators from a finite known vocabulary, rather than
+discovering unrestricted graph structures.
+
+Each of two report topics describes one structure bit. A bounded generative
+editor selects an operation and an existing passage ID, or abstains. The
+validator retains the exact text and hash, checks topic/operation compatibility,
+and requires a pinned entailment model's support score to be at least .70.
+This tests support by the passage, not truth about the source. A rejected
+interpretation remains an abstention and still costs a review tick.
+
+Let $D_q$ be a notice's stated bit and $R_q\in\{0,1,\bot\}$ its interpreted
+output. With prior $\pi_\theta=1/4$, declared notice channel
+$P(D_q\mid\theta_q)$ and development-calibrated editor confusion $C_q$, use
+\begin{equation}
+ P(\theta,z,s,r)=\pi_\theta P_\theta(z,s)
+   \prod_{q=0}^1\sum_{d=0}^1P(D_q=d\mid\theta_q)C_q(r_q\mid d).
+ \label{eq:repair-joint}
+\end{equation}
+Only acquired measurements and requested report outputs condition this
+distribution. The selector sees report topic and availability, never unread
+text or a cached response. Report evidence changes the weights of compiled
+structures coherently; it does not force a hard overwrite. Online conditioning
+requires no offline retraining, but handles only this declared model family.
+
+\subsection{Downstream structural-review gain}
+For belief $b$, the Bayes risk of the posterior-mean Brier forecast is
+$r(b)=p_b(1-p_b)$. With $h$ remaining ticks and physical budget $B$, define
+$Q_h(\mathrm{stop}\mid b,B)=r(b)$ and
+\begin{align}
+ Q_h(u\mid b,B)&=\kappa{\bf1}\{u\text{ is review}\}
+       +\E_y[J_{h-1}(b^{u,y},B-c_u)], \label{eq:repair-q}\\
+ J_h(b,B)&=\min_{u\in\mathcal A(b,B)\cup\{\mathrm{stop}\}}Q_h(u\mid b,B),
+ \qquad J_0(b,B)=r(b). \nonumber
+\end{align}
+Both acquisition and review consume a tick; at most three distinct sensors
+may be acquired. Our downstream structural-review gain is
+\begin{equation}
+ \mathcal G_h(q\mid b,B)=
+ \min_{u\in\mathcal A_{\rm sensor}\cup\{\mathrm{stop}\}}
+       Q_h(u\mid b,B)-Q_h(q\mid b,B).
+ \label{eq:repair-gain}
+\end{equation}
+A positive gain favors reviewing $q$ now over sensing or stopping now.
+Both terms retain later conditional actions, including later review.
+The controller minimizes $Q_h$; improvements over stopping must exceed
+$10^{-12}$. Exact computed ties follow source order. This is an
+application-specific value-of-information formulation using standard Bellman
+recursion, not a new general optimality theorem.
+
+\paragraph{Zero immediate influence can hide useful review.}
+Let $Z,M$ be independent fair bits and $S_B=Z\oplus M$. A report reveals $M$
+with .90 accuracy. Since $R\perp Z$, reviewing alone provides zero target
+information and leaves Brier Bayes risk at .25. B alone also leaves risk .25.
+Together they give $P(Z=S_B\oplus R)=.90$, with risk $.90(.10)=.09$.
+Thus review has .16 downstream value despite zero immediate target influence.
+This diagnostic, reproduced by a CUDA check, motivates looking beyond a
+current-target influence bonus.
+
+\subsection{Human interaction and reproducible explanations}
+The workbench exposes the same finite edits through linked network and list
+views. Opening a report consumes its tick; an operator cites a passage,
+previews the changed graph weights and action values, then commits or abstains.
+Discarding a preview does not refund the already opened review. Dragging a
+node changes layout only. An acquisition override records its alternatives,
+resource constraints, interpretation and exact source hash.
+Figures~\ref{fig:repair-synthetic}--\ref{fig:repair-workbench} show fixed
+development examples. The human demonstration uses explicit operator
+attestations and never inserts those records into the agent experiment.
+
+The finite model has 144 complete sensor/report outcomes and 1,296 partial
+observation states. Joint-law compilation, posterior tables, dynamic
+programming, event networks, layouts and statistical resampling use CUDA
+float64. Generation uses BF16 and the entailment model FP32 on the GPU.
+Tokenization, parsing, orchestration and publication rendering use the CPU.
+Exact enumeration is practical here; it is not a large-scale planning claim.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{network_repair_synthetic.pdf}
@@ -130,14 +256,295 @@ human-performance result.}
 \end{figure}
 
 \section{Prospective Evaluation}
-\input{repair_design}
+\subsection{Data, development and resource envelope}
+The new protocol, scientific source, selections and analysis were hash-locked
+and committed before opening evaluation outcomes. An initial development probe
+found correct-structure headroom but little value in its ordinary sensor
+configuration. We therefore declared a heterogeneous synthetic benchmark:
+50\% contexts have a high-quality specialist B, 25\% have redundant strong
+channels, and 25\% already have a near-certain prior. This is a designed
+mixture, not an operational prevalence estimate. All four alias/polarity
+combinations are crossed within each context. Sixty-four development contexts
+and 2,048 fresh evaluation contexts give 8,192 held-out episodes.
+
+The semi-native test uses new USGS~\cite{usgswaterdata} gauge pairs for
+Wapsipinicon, Maquoketa and Turkey, identified in the supplement.
+Calibration is 2021--2022, development 2023, and evaluation
+2024--2026 through October. Four features indicate downstream/upstream
+3-hour and 24-hour discharge rises. The target is a downstream rise exceeding
+10\% at +46 hours. A seasonally weighted, smoothed mixture of calibration
+prototypes defines $P_0$. Fixed calendar dates and finite-data eligibility
+retain 354 evaluation snapshots, crossed with the four structures for
+1,416 episodes. No target-value or usefulness filter is applied.
+
+The trajectories and targets are native measurements. Transformations and
+processing notices are generated, with each notice correct about its structure
+bit with probability .90. They are explicitly \emph{semi-synthetic}; they do
+not describe documented station faults. Retrospective archive timestamps do
+not establish historical publication vintages. Earlier stages with native
+weather/flood prose remain separately reported in the supplement.
+
+Each episode has four decision ticks and at most three distinct sensor
+requests. One review or acquisition returns on the next tick. Sensor requests
+cost one simulated energy/bandwidth unit; D additionally has one emissions
+unit for accounting. These abstract resources are not measured hardware
+demands. The new experiment concerns a snapshot, not asynchronous multirate
+stream performance.
+
+\subsection{Matched controllers and analyst substitutes}
+All reviewing controllers receive the same report text, editor outputs,
+permitted edits and charged review time. Strong sensor-only inference uses
+the same four-structure mixture without reports. Comparators are: always
+reviewing both notices; fixed one-topic review; uncertainty-triggered review;
+myopic review based on immediate Brier-risk reduction; and an independence
+ablation that retains target-conditional sensor marginals while discarding
+dependence. A closed nominal graph is a weaker descriptive baseline.
+A privileged correct-structure oracle diagnoses available headroom.
+
+Development selects $\kappa=.01$ from six fixed prices, a polarity-only fixed
+review, and an uncertainty threshold of .15 in Brier-risk units. The price
+selection rule maximizes savings subject to recorded development quality,
+call-count and nontrivial-benefit constraints; it is not fitted to test outcomes.
+Every arm uses the same numerical continuation planner except for its declared
+review rule or inference ablation.
+
+Pinned Qwen3-8B~\cite{yang2025qwen} and Phi-3.5-mini~\cite{microsoft2024phi}
+independently interpret reports, with temperature .2, top-$p$ .9, an
+8192-token context, and 192 output tokens. Pinned DeBERTa entailment
+~\cite{laurerdeberta} gates interpretations. Editor confusion is fitted on
+development with .5 cell smoothing. Generations are precomputed so paired
+policies face identical interpretations, but unopened outputs are inaccessible
+to their selectors. Only requested reviews are charged in the simulated
+ledger. Hence fewer charged reviews do not imply measured inference-time
+savings in this deliberately shared-output experiment.
+
+\subsection{Falsifiable targets and analysis}
+The five primary requirements are: selective review is within .005 Brier loss
+of always-review in each domain; it uses at least 30\% fewer reviews in each
+domain; and it improves Brier loss by .005 over the sensor mixture on synthetic
+changed structures. The last requirement prevents never reviewing from
+satisfying the joint claim. The .005 tolerance is a declared engineering
+margin, not a validated operational threshold.
+
+Twenty thousand paired CUDA cluster-bootstrap draws give five two-sided 99\%
+intervals, with nominal Bonferroni family coverage of 95\%. Synthetic contexts
+are clusters; native 14-day calendar blocks are shared across catchments and
+structures, with a 28-day sensitivity. Noninferiority requires the full
+interval below +.005. All five requirements must pass. A fixed secondary
+family contains 28 one-sided cluster sign-randomization comparisons, with
+Holm adjustment; its symmetry assumption and approximate interval coverage
+remain limitations.
+
+An exact-text control interprets the notice's stated bit, even when wrong,
+under the same calibrated planner. A registered deception stress reduces
+actual notice reliability to .55 while retaining the .90 planning assumption.
+Both are separate from the primary inference. Full numerical replay,
+public-input reconstruction, fresh entailment checks and reconstruction from
+the 36 original USGS files audit the execution.
 \section{Results}
-\input{repair_results}
+\subsection{Review efficiency and the failed joint target}
+Figure~\ref{fig:repair-primary} reports every primary interval, and
+Table~\ref{tab:repair-losses} includes the stronger and simpler comparators.
+Selective review uses .854 reviews per synthetic episode instead of two:
+a 57.3\% reduction, with 99\% interval $[54.6,60.0]\%$.
+Its Brier difference from always-review is $-.00211$, with interval
+$[-.00525,.00104]$, whose upper bound is below the +.005 noninferiority margin.
+For semi-native episodes it requests no reviews. Its difference from
+always-review is $-.00400$, interval $[-.00932,.00102]$, also meeting the
+margin. Both review-reduction requirements exceed 30\%.
+The native conclusions persist with 28-day blocks, where the quality
+interval is $[-.00957,.00152]$.
+
+The nontrivial-benefit requirement fails. For changed synthetic structures,
+the Brier difference from the sensor mixture is $+.00071$.
+The 99\% interval $[-.00431,.00575]$ rules out the declared .005 improvement.
+It does
+not establish equivalence or harm. Consequently, four primary requirements
+pass but the joint claim is unsupported. Native selective review exactly
+matches never-review, so its efficiency result is avoiding review expense,
+not evidence of successful native structural repair.
+
+\begin{table}[t]
+\caption{All primary-model controllers. Brier is terminal mean squared probability error; calls are mean charged reviews. *The oracle is privileged and not a fair operator baseline.}
+\label{tab:repair-losses}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Controller & S Brier & S calls & N Brier & N calls\\
+\midrule
+Closed graph & 0.2591 & 0.000 & 0.1410 & 0.000\\
+Sensor mixture & 0.1065 & 0.000 & 0.1382 & 0.000\\
+Both reviews & 0.0998 & 2.000 & 0.1422 & 2.000\\
+Fixed polarity & 0.0972 & 1.000 & 0.1380 & 1.000\\
+Uncertainty review & 0.1004 & 1.417 & 0.1440 & 0.856\\
+Myopic review & 0.1065 & 0.000 & 0.1382 & 0.000\\
+Independent edit & 0.1017 & 0.666 & 0.1392 & 0.000\\
+Selective review & 0.0977 & 0.854 & 0.1382 & 0.000\\
+Structure oracle* & 0.0671 & 0.000 & 0.1383 & 0.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{repair_primary.pdf}
+\caption{All five primary targets. Lines are paired 99\% cluster-bootstrap
+intervals; orange marks show the prespecified thresholds. Lower Brier
+differences and higher review savings favor the proposal. The red interval
+rules out the required changed-structure benefit. Four supported components
+do not imply support for the joint claim.}
+\label{fig:repair-primary}
+\end{figure}
+
+\subsection{Secondary comparisons and failure diagnosis}
+Across all synthetic structures, selective review improves on the strong
+sensor mixture by .00878 Brier, from .10650 to .09773; the descriptive 95\%
+interval is $[-.01269,-.00486]$ and Holm-adjusted $p=.0014$.
+This secondary gain does not replace the failed changed-structure target.
+Within the fixed 28-comparison family, only comparisons with the sensor
+mixture, identical myopic policy, and weak closed graph are significant for
+each model. Fixed polarity review has slightly lower mean Brier (.09721)
+with one review. Superiority over that simpler policy, always-review or the
+independence ablation is not established.
+
+Qwen and Phi produce identical downstream paths and forecasts across all
+76,864 common episode--controller pairs. Their raw proposals interpret all
+four evaluation notice templates correctly, but the common entailment gate
+rejects every alias-positive declaration: 4,810 of 19,216 inputs per model.
+Its support probability for that wording is approximately .00368, below .70.
+Thus agreement reflects a shared bottleneck, not independent validation of
+analyst capability. Repeated instances of four templates are not thousands of
+independent semantic challenges.
+
+The exact-text control lowers selective synthetic Brier to .09338 while
+using .658 reviews; this is descriptive evidence that the gate limits this
+stage. It does not overturn the earlier IPV exact-text result, which tested
+a different intervention. Under .55 actual notice truth with .90 assumed,
+selective Brier deteriorates to .13534, compared with .10650 for sensor-only
+inference. Correct extraction cannot compensate for false reports.
+
+\subsection{Exploratory attention-demand diagnostics}
+After the study, we analyzed nine trace diagnostics across 172,944 saved
+matched-policy rollouts. The supplement retains all 54 comparisons and their
+Holm correction. Synthetic scheduled text falls 17.5\% against fixed polarity
+and 57.3\% against both-review; operations fall 13.5\% against either.
+The text difference from fixed polarity is $-4.89$ words per episode,
+95\% interval $[-6.01,-3.78]$, adjusted $p=.0027$.
+Rejected outputs fall 59.9\% against both-review but rise from zero to .201
+against fixed polarity. Adverse terminal report contributions also increase
+against fixed polarity, and mode changes increase against entropy review.
+Fewer misleading notices are encountered because fewer reports are requested,
+without better truth selection. These tradeoffs motivate conditional modeling
+rather than equating fewer requests with less fatigue.
+
+\subsection{Conditional computational fatigue-load model}
+To connect these demands computationally, we separately model accumulated
+load, motivated by effort-dependent fatigue models~\cite{matthews2023fatigue}.
+Their human calibration does not transfer to this task. For episode $i$, let
+$O,W,S,V$ denote operations, scheduled words, mode changes and rejected outputs.
+One operation is the base unit; other costs are additional:
+\begin{align}
+ E_i&=O_i+aW_i/25+bS_i+cV_i,\qquad L_i=E_i^q, \label{eq:fatigue-effort}\\
+ R_{k+1}&=\rho R_k+L_{i(k)},\quad U_{k+1}=U_k+\eta L_{i(k)},\quad F_k=R_k+U_k.
+ \label{eq:fatigue-load}
+\end{align}
+Recoverable $R$ and persistent $U$ start at zero; costs are nonnegative.
+Retention is common across policies. For a stationary empirical task mix,
+expected $F_k$ is a common positive factor times mean $L$: accumulation
+curves add no independent evidence.
+
+With illustrative $a=b=c=q=1$, synthetic modeled load falls 28.0\% against
+always-review and 9.8\% against fixed-one, with marginal 95\% intervals
+$[26.4,29.5]\%$ and $[7.8,11.8]\%$; both adjusted $p=.0012$ in a separate
+24-contrast exploratory family. Across all 12,915 specified cost settings,
+the mean reduction against always-review ranges from 1.6\% to 55.8\%.
+This is a finite sensitivity grid, not a probability of human benefit.
+
+The fixed-one comparison depends on assumptions: squaring effort ($q=2$)
+gives 2.3\% higher mean load, with an interval spanning lower and higher load;
+charging eight units per rejection gives 13.2\% higher load.
+With unit linear reading/switch costs, the break-even rejection cost is
+3.99 operations, interval $[3.27,4.79]$; this is a future calibration target.
+Concentrated effort or expensive rejection handling can therefore reverse
+the average-exposure advantage (Fig.~\ref{fig:fatigue-model}). These predictions
+are uncalibrated; human fatigue and visual clutter remain unmeasured.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fatigue_model.pdf}
+\caption{Conditional fatigue-load model on synthetic episodes. A: expected
+incremental load over hypothetical cases, with unit linear costs, $\rho=.95$
+and $\eta=.1$; bands show uncertainty in mean inputs. Sensor-only has lower
+load but worse Brier (.10650 versus .09773). B: all four specified cost
+scenarios, with marginal 95\% intervals; filled points pass the 24-test Holm
+correction. Positive percentages favor selective review. Neither panel
+measures human fatigue or validates the assumed effort costs.}
+\label{fig:fatigue-model}
+\end{figure}
+
+\subsection{Execution and interface evidence}
+All 220,984 rollouts and 883,936 decisions reproduce exactly. An independent
+audit reconstructs 38,432 editor inputs; 354 native snapshots rebuilt from
+36 raw files also match exactly. Ten scientific and fifteen browser checks
+establish implementation consistency, not model validity or human usability.
+Both displayed networks have 40 nodes and 58 typed links with exported records.
+
+The shared evaluation/audit workflow used .08775 kWh on one RTX 6000 Ada.
+Full telemetry, controls and provenance remain in the supplement; fewer
+reviews do not establish GPU-energy savings.
 \section{Operator Attention and Limitations}
-\input{repair_discussion}
+Cited structural knowledge can change the value of later collection without
+changing the current forecast. The compiler makes that knowledge executable,
+and the interface exposes citations, alternatives and consequences.
+Fewer reviews and lower scheduled text support allocating attention within
+this benchmark. The fatigue-load model adds explicit conditions under which
+these savings translate into a lower accumulated proxy.
+
+\paragraph{Attention demand is not a human fatigue measurement.}
+Review counts describe requested inspections; clutter concerns perceptual
+search, workload concerns experienced demands, and fatigue concerns a person's
+state during sustained activity. The agent performs no human visual search,
+and the full audit networks have not been evaluated for clutter. The model's
+costs are uncalibrated; its accumulation curves transform the input means and
+provide no additional psychological observations. Convex effort and rejection
+costs can remove the advantage over fixed-one review.
+
+Fixed polarity has slightly lower mean Brier and fewer rejected outputs;
+noninferiority was registered against both-review, not fixed polarity.
+The changed-structure target fails. Native selective review matches sensor-only
+prediction, avoiding review expense without demonstrating better use of native
+report knowledge. These facts remain visible under the attention interpretation.
+
+\paragraph{Display design and participant validation.}
+A truthful report may be redundant, while contradictory evidence may be
+essential. A future focused view should group verified duplicate provenance,
+retain uncertainty and counterevidence, and preserve access to the complete
+network/list. Those are proposed requirements, not evaluated features.
+The verifier's false veto illustrates why filtering needs a challenge route;
+notification removal may also induce extra self-checking~\cite{iqbal2010notifications}.
+
+A participant study should separate scheduling from presentation, retain the
+fixed-one comparator, and measure actual review/search time, critical-cue
+omissions and decision quality. NASA-TLX measures workload~\cite{nasaTLX}; fatigue
+requires separate repeated measurements over sustained blocks. These data must
+also calibrate effort and rejection costs before testing the conditional model.
+
+The finite edit vocabulary, controlled notices and designed task mixture limit
+transfer. Native discharge does not make simulated faults genuine incidents.
+Four ticks and exact enumeration establish neither asynchronous-stream nor
+large-scale performance. Calendar blocks cannot eliminate long-range dependence.
+Review savings are not measured GPU-energy savings, and the original joint
+primary claim remains unsupported.
 \section{Conclusion}
-\input{repair_conclusion}
-\input{ai_declaration}
+Selective structural review connects cited knowledge to the value of later
+collection while charging review against a limited decision budget.
+GPU experiments support fewer reviews at noninferior quality against
+always-review, with an overall synthetic secondary gain. Exploratory diagnostics
+and a conditional fatigue-load model identify savings and their limits against
+simpler policies. The changed-structure
+target fails, native predictions match never-review, and semantic/reliability
+failures remain. Visual clutter, workload and fatigue require human evaluation.
+\paragraph{AI use declaration.}
+OpenAI Codex assisted methodological exploration, software implementation, literature checking, figure-generation code and manuscript drafting. Numerical results are computed from retained data and executable code; figures render those outputs or documented development demonstrations. The experimental roles of Qwen3 and Phi-3.5 are described in the methods. Scientific interpretation and submission remain the responsibility of the named authors.
+\space % Preserve the spacing before the references in the original layout.
 \bibliographystyle{splncs04}
 \bibliography{references}
 \end{document}

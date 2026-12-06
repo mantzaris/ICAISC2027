@@ -23,7 +23,7 @@ def table(path, caption, label, headers, rows, columns):
     value += " & ".join(headers) + "\\\\\n\\midrule\n"
     value += "\n".join(" & ".join(row) + "\\\\" for row in rows)
     value += "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
-    (ROOT / "paper" / path).write_text(value)
+    (ROOT / "supplement" / path).write_text(value)
 
 
 def main():
@@ -94,7 +94,7 @@ def main():
         lines.append(" & ".join([SHORT[row["method"]], SHORT[row["reference"]], f"{row['mean']:+.5f}",
             f"$[{row['lower']:+.5f},{row['upper']:+.5f}]$", f"{row['holm_p']:.4f}"]) + r"\\")
     lines += [r"\end{longtable}", r"\endgroup"]
-    (ROOT / "paper/followup_secondary_table.tex").write_text("\n".join(lines) + "\n")
+    (ROOT / "supplement/followup_secondary_table.tex").write_text("\n".join(lines) + "\n")
     selection = json.loads((ROOT / "followup/selection_details.json").read_text())
     rows = [[dict(ipv="IPV", committee="Predictive JS", contraction="Contraction")[method], f"{item['coefficient']:g}",
              f"{item['domain_means'][0]:.5f}", f"{item['domain_means'][1]:.5f}", f"{item['objective']:.5f}"]
@@ -117,10 +117,10 @@ def main():
                 + [f"{value:.2f}" for value in item["mean_spent_energy_bandwidth_emissions"]])
     table("followup_resources_table.tex", "Mean simulated collection use per episode. Later counts requests at epochs 4 or later. E/B/M are energy, bandwidth and emissions in declared model units; they exclude inference, analyst time and physical GPU energy. These are descriptive totals under a common resource envelope, not isolated hardware costs.",
           "tab:followup-resources", ["Arm", "Requests", "Later", "E", "B", "M"], rows, "lrrrrr")
-    files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "figures/followup_workbench.pdf", "paper/followup_losses_table.tex",
-             "paper/followup_claims_table.tex", "paper/followup_semantics_table.tex",
-             "paper/followup_secondary_table.tex", "paper/followup_selection_table.tex", "paper/followup_phi_table.tex",
-             "paper/followup_resources_table.tex"]
+    files = ["figures/followup_primary.pdf", "figures/followup_all_methods.pdf", "figures/followup_workbench.pdf", "supplement/followup_losses_table.tex",
+             "supplement/followup_claims_table.tex", "supplement/followup_semantics_table.tex",
+             "supplement/followup_secondary_table.tex", "supplement/followup_selection_table.tex", "supplement/followup_phi_table.tex",
+             "supplement/followup_resources_table.tex"]
     inputs = ["followup/results/" + name + ".json" for name in ("final", "followup_eval_synthetic",
         "followup_eval_real", "followup_eval_phi_synthetic", "followup_eval_phi_real")]
     inputs += ["followup/selection_details.json", "followup/results/record_audit.json"]

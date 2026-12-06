@@ -108,7 +108,7 @@ def main():
             vals.append("{:.1f} [{:.1f}, {:.1f}]".format(*[100*c[k] for k in ("reduction","reduction_lower","reduction_upper")]))
         table.append(label+" & "+" & ".join(vals)+r" \\")
     table += [r"\bottomrule\end{tabular}\end{table}"]
-    (ROOT/"paper/fatigue_model_table.tex").write_text("\n".join(table)+"\n")
+    (ROOT/"supplement/fatigue_model_table.tex").write_text("\n".join(table)+"\n")
     full=[r"{\scriptsize\setlength{\tabcolsep}{3pt}",r"\begin{longtable}{llrrr}",
         r"\caption{All 24 conditional-model comparisons. S = synthetic; N = semi-native. Difference is selective minus reference; reduction is a ratio of means. One Holm correction covers all rows. No test measures human fatigue.}\\",
         r"\toprule Scenario & Comparison & Difference & Reduction [95\% interval] & Holm $p$ \\\midrule\endfirsthead",
@@ -119,7 +119,7 @@ def main():
         reduction="{:.2f} [{:.2f}, {:.2f}]".format(*[100*c[k] for k in ("reduction","reduction_lower","reduction_upper")])
         full.append(SCENARIOS[c["scenario"]]+" & "+comparison+" & {:.4f} & ".format(c["difference"])+reduction+" & {:.4f}".format(c["p_holm"])+r" \\")
     full += [r"\bottomrule\end{longtable}}"]
-    (ROOT/"paper/fatigue_full_table.tex").write_text("\n".join(full)+"\n")
+    (ROOT/"supplement/fatigue_full_table.tex").write_text("\n".join(full)+"\n")
 
     report=["# Conditional computational fatigue-load model","",
         "The unit-cost linear model predicts **28.0% less accumulated fatigue-related load than always-review** and **9.8% less than fixed-one review** on synthetic episodes. These are conditional predictions of an uncalibrated proxy, not measured human fatigue reductions.","",
@@ -145,8 +145,8 @@ def main():
         "Five hand-derived CUDA checks pass. Computation took {:.2f} seconds on the RTX 6000 Ada. All four input archives match their saved SHA-256 values; original Brier means are preserved within {:.2g}, and all Phi scenario means match exactly. The 24 model comparisons form a separate exploratory family with one Holm correction; confidence intervals describe task-sample uncertainty, not human variability.".format(r["resources"]["seconds"],r["checks"]["original_brier_maximum_error"]),"",
         "This newly requested model analysis follows the completed original study. It does not reset the original deadline, retrain models, change policies, calibrate human fatigue, or alter any previous primary finding.",""]
     (ROOT/"fatigue_model/README.md").write_text("\n".join(report))
-    artifacts=["figures/fatigue_model.pdf","figures/fatigue_sensitivity.pdf","paper/fatigue_model_table.tex",
-        "paper/fatigue_full_table.tex","fatigue_model/README.md"]
+    artifacts=["figures/fatigue_model.pdf","figures/fatigue_sensitivity.pdf","supplement/fatigue_model_table.tex",
+        "supplement/fatigue_full_table.tex","fatigue_model/README.md"]
     record=dict(created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),script_sha256=sha(Path(__file__)),
         source_hashes={"fatigue_model/results/"+n:sha(ROOT/"fatigue_model/results"/n) for n in ("final.json","plot_synthetic.json","plot_semi_native.json")},
         artifacts={n:sha(ROOT/n) for n in artifacts},font_processing="Ghostscript TrueType subsetting; vector geometry retained")

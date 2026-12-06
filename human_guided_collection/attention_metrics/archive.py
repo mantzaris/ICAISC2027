@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tarfile
 from .package_checks import completed_attention_evidence, sha
+from runtime.publication_paths import manuscript_sources
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -20,7 +21,9 @@ def main():
     paths=list((ROOT/"attention_metrics").rglob("*"))
     paths += list((ROOT/"runs/attention_metrics").glob("*.jsonl.gz"))
     paths += list((ROOT/"artifacts/submission").glob("*"))
-    paths += list((ROOT/"paper").glob("*.tex"))
+    paths += manuscript_sources(ROOT / "paper")
+    paths += list((ROOT/"supplement").glob("*.tex"))
+    paths += [ROOT / "runtime/publication_paths.py"]
     paths += [ROOT/n for n in ("references.bib","README.md","progress.md","docs/attention_focus.md",
         "figures/attention_synthetic.pdf","figures/attention_semi_native.pdf","runtime/verify_archive.py",
         "runtime/paper_package.json","runtime/paper_attention_metrics_revision.json",
@@ -32,7 +35,7 @@ def main():
     inventory=dict(protocol_sha256=evidence["protocol_sha256"],files=files,
         requires_base_archive_sha256=base["archive_sha256"])
     raw=(json.dumps(inventory,indent=2)+"\n").encode()
-    with tarfile.open(output,"w:gz",compresslevel=6) as bundle:
+    with tarfile.open(output,"w:gz",compresslevel=6, dereference=True) as bundle:
         for path in paths:bundle.add(path,arcname="human_guided_collection/"+str(path.relative_to(ROOT)),recursive=False)
         entry=tarfile.TarInfo("human_guided_collection/artifact_files.json");entry.size=len(raw)
         bundle.addfile(entry,io.BytesIO(raw))

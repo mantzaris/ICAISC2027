@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from runtime.publication_paths import verify_publication
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -41,9 +42,7 @@ def completed_repair_evidence(require_completion=True):
     for n,h in values["results/interface_validation.json"]["source_hashes"].items():
         if sha(ROOT/n)!=h:raise ValueError("Interface changed after validation: "+n)
     publication=values["results/publication_figures.json"]
-    if sha(ROOT/"repair/plots.py")!=publication["script_sha256"]:raise ValueError("Renderer changed after final rendering")
-    for n,h in {**publication["source_artifacts"],**publication["artifacts"]}.items():
-        if sha(ROOT/n)!=h:raise ValueError("Publication artifact changed: "+n)
+    verify_publication(ROOT, "repair/plots.py", publication)
     if values["results/gpu_telemetry.json"]["rollouts"]!=audit["rollouts"]:raise ValueError("Telemetry cohort differs")
     amendment=values["amendments/pre_scoring_seed_boundary.json"]
     if amendment["evaluation_chunks_before_correction"] or amendment["development_grid_maximum_change"]:

@@ -69,9 +69,10 @@ has 14 pages; the supplement has 55. The workbench passes fifteen scripted
 browser checks. These establish functionality, not human usability or a
 graph-over-list benefit. [Launch and reproduction guide](repair/REPRODUCE.md).
 
-Review files are local artifacts, excluded from Git:
+The anonymous review PDF is tracked alongside its LaTeX source. The packaging
+script also produces local review files.
 
-- [Anonymous paper](artifacts/submission/ICAISC2027_anonymous.pdf)
+- [Anonymous paper](paper/main.pdf)
 - [Named paper](artifacts/submission/ICAISC2027_named.pdf)
 - [Anonymous supplement](artifacts/submission/supplement_anonymous.pdf)
 - [Named source ZIP](artifacts/submission/ICAISC2027_named_source.zip)
@@ -124,5 +125,5 @@ All three stages and delivery completed within the original 28-hour limit;
 [session metadata](repair/session.json) records the elapsed time. All owned study
 jobs have stopped; **the Pod itself remains running**.
 The original execution deadline is November 27, 2026, 22:13:07 UTC.
-All commits stay on main; **nothing is pushed or submitted**. The user handles
-pushing and submission. [Delivery notes](docs/submission_notes.md).
+The original study ended with a local handoff on `main`. The author handles
+conference submission. [Delivery notes](docs/submission_notes.md).

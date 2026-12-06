@@ -50,7 +50,7 @@ def main():
               if p.is_file() and (p.suffix == ".log" or p.name in (
                   "likelihood_generations.json", "gpu_monitor.jsonl", "workbench_figure_state.json",
                   "interface_session.json"))]
-    for prefix in ("study", "tests", "analysis", "runtime", "docs", "interface", "paper", "figures", "results"):
+    for prefix in ("study", "tests", "analysis", "runtime", "docs", "interface", "paper", "supplement", "figures", "results"):
         paths += [p for p in sorted((ROOT / prefix).rglob("*")) if p.is_file()
                   and "__pycache__" not in p.parts and p.suffix not in (
                       ".pyc", ".png", ".aux", ".log", ".out", ".bbl", ".blg", ".toc")
@@ -65,7 +65,7 @@ def main():
     detailed = folder / "exact_reproduction_files.json"
     write_json(detailed, {"created_utc": now(), "protocol_sha256": digest(protocol), "files": inventory})
     temporary = folder / "exact_reproduction.partial.tar.gz"
-    with tarfile.open(temporary, "w:gz", compresslevel=6) as archive:
+    with tarfile.open(temporary, "w:gz", compresslevel=6, dereference=True) as archive:
         for path in paths:
             archive.add(path, arcname="human_guided_collection/" + str(path.relative_to(ROOT)), recursive=False)
         archive.add(detailed, arcname="human_guided_collection/artifact_files.json", recursive=False)

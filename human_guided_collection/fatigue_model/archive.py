@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tarfile
 from .package_checks import completed_fatigue_evidence, sha
+from runtime.publication_paths import manuscript_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,7 +40,9 @@ def main():
         "runtime/verify_archive.py", "runtime/paper_package.json",
         "runtime/paper_fatigue_model_revision.json", "repair/results/source_bundle_validation.json")]
     paths += list((ROOT / "attention_metrics/results").glob("*_extraction.json"))
-    paths += list((ROOT / "paper").glob("*.tex"))
+    paths += manuscript_sources(ROOT / "paper")
+    paths += list((ROOT / "supplement").glob("*.tex"))
+    paths += [ROOT / "runtime/publication_paths.py"]
     excluded = {"artifact_inventory.json", "archive_verification_local.json",
         "archive_verification_remote.json", "completion.json"}
     paths = sorted({p for p in paths if p.is_file() and "__pycache__" not in p.parts
@@ -49,7 +52,7 @@ def main():
     inventory = dict(protocol_sha256=evidence["protocol_sha256"], files=files,
         unchanged_previous_archives=previous)
     raw = (json.dumps(inventory, indent=2) + "\n").encode()
-    with tarfile.open(output, "w:gz", compresslevel=6) as bundle:
+    with tarfile.open(output, "w:gz", compresslevel=6, dereference=True) as bundle:
         for path in paths:
             bundle.add(path, arcname="human_guided_collection/" + str(path.relative_to(ROOT)), recursive=False)
         member = tarfile.TarInfo("human_guided_collection/artifact_files.json")
