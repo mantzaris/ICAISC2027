@@ -1,8 +1,8 @@
 {
-  "checked_utc": "2026-12-06T04:39:26.989359+00:00",
-  "source_zip_sha256": "3c34ee753224ee3926a779219d2dd4f17f7ac376fec06c0972170e6515f333d1",
-  "named_reference_sha256": "17d1d860264405e29be4521a1cd52e08914ad771281856cabebc07125aaa2059",
-  "supplement_reference_sha256": "285f10a66928d93bb46dcb769796f17e896ced698f6394776aed4fb07d40f5f9",
+  "checked_utc": "2026-12-06T04:57:12.985140+00:00",
+  "source_zip_sha256": "6561b7816ece44ebc4dc21af80523cad7f1748001edf1aed66af7a9cc673b34f",
+  "named_reference_sha256": "c69ca02bf7ed347fca560698537030fcdc6521208de99d0464c63aac3d84cb3d",
+  "supplement_reference_sha256": "8eac5eb9040cbec504b7cd79d5f24a25e9b21a17ceecb675b90093c653a9f49b",
   "zip_members": 21,
   "default_build_named": true,
   "named_text_identical": true,
