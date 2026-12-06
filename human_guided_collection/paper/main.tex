@@ -397,6 +397,11 @@ benefit on changed structures.}
 \label{fig:repair-primary}
 \end{figure}
 
+The planner opened synthetic notices only in cases designed around a
+specialist sensor (supplement). That pattern suggests giving a notice
+priority when clarifying one feed could change which gauge a forecaster
+checks next.
+
 \subsection{Secondary comparisons and failure diagnosis}
 Across all synthetic structures, selective review improves on the strong
 sensor mixture by .00878 Brier, from .10650 to .09773; the descriptive 95\%
@@ -420,7 +425,14 @@ using .658 reviews; this is descriptive evidence that the gate limits this
 stage. The earlier exact-text test of influence-weighted predictive verification
 evaluated a different intervention. Under .55 actual notice truth with .90 assumed,
 selective Brier deteriorates to .13534, compared with .10650 for sensor-only
-inference. Correct extraction cannot compensate for false reports.
+inference.
+
+In the descriptive synthetic subgroup comparisons (supplement), mean
+forecast loss was lower with selective review than with sensing alone
+when B used its own reading and higher when B copied A. A forecaster
+investigating two matching displays can check the software's
+interpretation against the notice, then check the notice against the
+source records for the two feeds.
 
 \subsection{Exploratory attention-demand diagnostics}
 After the study, we examined nine diagnostics across 172,944 matched rollouts
@@ -430,8 +442,13 @@ After the study, we examined nine diagnostics across 172,944 matched rollouts
 both-review. Operations fell 13.5\% against either. Rejections fell 59.9\%
 against both-review but rose from zero under fixed polarity to .201 per
 episode. Adverse terminal report contributions also increased against fixed
-polarity, and mode changes increased against entropy review. Requesting fewer
-reports reduced exposure to misleading notices without improving truth selection.
+polarity, and mode changes increased against entropy review.
+
+Opening fewer reports reduced total exposure to misleading notices.
+Under selective, fixed-polarity and full review alike, roughly one in ten
+opened notices was misleading (supplement). A forecast desk can use
+selective review to shorten its reading queue while retaining a separate
+check on the credibility of each notice it acts on.
 
 \subsection{Conditional computational fatigue-load model}
 Effort-dependent fatigue models~\cite{matthews2023fatigue} motivate a
@@ -461,12 +478,9 @@ This is a finite sensitivity grid, not a probability of human benefit.
 
 The fixed-one comparison depends on assumptions: squaring effort ($q=2$)
 gives 2.3\% higher mean load, with an interval spanning lower and higher load;
-charging eight units per rejection gives 13.2\% higher load.
-With unit linear reading/switch costs, the break-even rejection cost is
-3.99 operations, interval $[3.27,4.79]$; this is a future calibration target.
-Concentrated effort or expensive rejection handling can therefore reverse
-the average-exposure advantage (Fig.~\ref{fig:fatigue-model}). These predictions
-are uncalibrated; human fatigue and visual clutter remain unmeasured.
+charging eight units per rejection gives 13.2\% higher load
+(Fig.~\ref{fig:fatigue-model}). Human fatigue and visual clutter remain
+unmeasured.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{fatigue_model.pdf}
@@ -479,6 +493,13 @@ correction. Positive percentages favor selective review. Neither panel
 measures human fatigue or validates the assumed effort costs.}
 \label{fig:fatigue-model}
 \end{figure}
+
+In the linear model with unit reading and switching costs, one scheduled
+polarity check per case yields less load than selective review when
+handling a rejection costs more than 3.99 routine operations (break-even
+interval $[3.27,4.79]$). A study with forecasters could measure that
+relative effort and collect fatigue ratings under both schedules to test
+the prediction.
 
 \subsection{Execution and interface evidence}
 All 220,984 rollouts and 883,936 decisions reproduce exactly. An independent
@@ -493,6 +514,12 @@ The shared evaluation/audit workflow used .08775 kWh on one RTX 6000 Ada.
 Full telemetry, controls and provenance remain in the supplement; fewer
 reviews do not establish GPU-energy savings.
 
+Exact replay lets a reviewer trace a disputed recommendation back to the
+readings available at the time. In the development workbench, a forecaster
+can compare accepting a cited edit with setting it aside. Holding the
+readings and time left fixed isolates what the interpretation contributes
+to the next sensor choice.
+
 \section{Conclusion}
 Valuing a report by how it could change the next sensor choice saved reviews
 at noninferior forecast quality against always-review. The overall synthetic
@@ -501,7 +528,6 @@ and river forecasts matched sensor-only predictions. Measuring how much effort
 operators spend resolving rejected reports would help test whether the
 simulated savings translate into lower fatigue.
 
-\clearpage
 \paragraph{AI use declaration.}
 OpenAI Codex assisted with methods, software, literature checks, figure code
 and drafting. Qwen3 and Phi-3.5 interpreted reports. The authors are
