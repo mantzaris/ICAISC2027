@@ -35,51 +35,82 @@ University of Central Florida\\
 \maketitle
 % BEGIN GENERATED: ABSTRACT
 \begin{abstract}
-Configurable synthetic participants can support repeated dispatch exercises and analysis of operator assumptions. We investigate behavior controls, interface robustness, auditable traces, scenario-pairing precision and uncertainty estimation after preserving an initial study's null fidelity results. A development-selected protocol evaluates 12,960 fresh episodes across synthetic worlds and 12 October NYC arrival days, with exact replay. At matched timing and policy targets, conditional relative-entropy projection changes the learned distribution 22.2\% less than adjacent-delay replacement (mean KL comparison). Canonical ordering removes tested menu-order error and the interface rejects 1,200/1,200 injected faults. Exact evidence cards deliver numerical support for 52/52 eligible traces; semantic superiority is not established. Independent generative auditors retain calibration failures and disagreement. Controls reduce teacher agreement and service misses remain near ceiling. A finite-reference correction improves interval coverage on declared artificial problems. These results support scoped capabilities for synthetic scenario exercises, not human behavioral validity, trainee learning gains, or a new optimization principle.
+In a municipal dispatch exercise, an operator can send a crew to a fallen tree,
+request an update, or wait. Asking a simulated dispatcher to check more often
+leaves open which decisions those checks will displace. We propose a way to
+configure and audit a compact dispatcher trained to imitate how a generative
+model responds to changes in operator settings. Its controller sets the mean
+decision time and limits assignments based on stale reports. We tested the
+method in matched simulations using synthetic demand and recorded New York
+City 311 service requests. The controller met its targets while preserving more
+of the learned pattern of actions and delays than a simpler timing rule. To
+audit a wait with several assignments on offer, we hid one urgency report at
+a time. The trace showed that some removals made waiting more likely and
+others less likely. A retrospective comparison showed that extra checks
+displaced both waits and assignment proposals for the careful learned
+dispatcher, which proposed no assignments on stale reports. The hand-coded
+dispatcher mainly replaced waits with checks and still proposed some assignments
+on stale reports. This distinction gives instructors a choice between a
+dispatcher that enforces verification and one whose lapses participants can
+diagnose. How these roles affect trainee decisions remains open.
 \keywords{Configurable operators \and Generative distillation \and Simulation \and Auditable traces}
 \end{abstract}
 % END GENERATED: ABSTRACT
 
 \section{Purpose and Contribution}
-Configurable synthetic participants support repeated exercises and analysis of
-operator assumptions through behavioral settings, repeatable ensembles, a
-documented interface and inspectable traces. Imitation accuracy alone does not
-establish these capabilities. We evaluate them using observed NYC 311 arrivals
-and lightweight municipal-dispatch simulations; human learning, actual dispatcher
-proficiency and operational validity are not tested.
+A municipal exercise may call for a dispatcher that verifies stale reports or
+one whose occasional lapses participants can spot. Both can check status more
+often. What matters is whether checks displace waits or assignments and whether
+the assignments respect the rule. We study these choices using synthetic
+demand and observed NYC 311 arrivals.\footnote{The authors used AI assistance.
+See the AI Disclosure at the end of this paper.}
+
+\begin{samepage}
+We train a compact dispatcher by repeatedly asking a generative model to
+propose an action and a delay for the same situation. The exercise author sets
+the target mean delay and a limit on assignments based on stale reports. We
+run the learned dispatcher and a dispatcher built from rules on the same
+arrivals to compare their proposals. During replay, we keep the available
+actions fixed and hide one urgency report at a time to measure its effect on
+the probability of the recorded choice.\par
+\end{samepage}
 
 % BEGIN GENERATED: STORYBOARD
-Figure~\ref{fig:application} illustrates the intended application: an exercise designer configures synthetic participants, runs matched municipal scenarios, and inspects their decisions and consequences. Its recorded inset uses the same prospectively selected case discussed in the results.
+Figure~\ref{fig:application} follows an exercise from scenario setup to a debrief. Its inset shows the prospectively selected decision examined in the results.
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{application_storyboard.pdf}
-\Description{Four connected panels show municipal scenario setup, synthetic operator configuration, repeated runs with shared seeds, and decision replay with evidence contrasts. The recorded inset shows a four-minute wait and a 1.14 percentage-point decrease in wait probability when reported urgency is hidden. The map and paths are schematic; the inset is a model-output contrast.}
-\caption{Application storyboard for configurable operator decision models. (1) Assemble municipal requests and available crews. (2) Set synthetic operator profiles. (3) Repeat scenarios with shared random seeds and save actions and delays. (4) Replay decisions, compare simulated outcomes and inspect evidence contrasts. The map and run paths are schematic. The inset uses the prospectively selected nominal controlled-operator trace from a synthetic world: a 4-minute wait and a 1.14 percentage-point decrease in wait probability when one reported urgency is hidden. This is a model-output contrast; pp denotes percentage points. NYC arrivals are observed where used; decisions and service outcomes are simulated.}\label{fig:application}
+\Description{Four panels show scenario setup, operator profiles, repeated runs with shared seeds and replay of a decision. The map and paths are schematic. The recorded inset shows a wait with a decision delay of four simulated minutes. Hiding one urgency report lowers the probability of waiting by 1.14 percentage points.}
+\caption{A municipal dispatch exercise from setup to debrief. The map and paths are schematic. In the prospectively selected synthetic case, the nominal controlled dispatcher chose to wait with a delay of 4 simulated minutes. Hiding one urgency report lowered its probability of waiting by 1.14 percentage points (pp). NYC records supply observed arrivals. Decisions and service outcomes are simulated.}\label{fig:application}
 \end{figure}
 % END GENERATED: STORYBOARD
 
-After an initial frozen study failed to establish its main fidelity and
-explanation targets, we conduct bounded development and freeze a fresh
-confirmation study. It evaluates behavior controls, interface robustness, trace
-delivery, scenario-comparison precision and uncertainty estimation. Development
-selects showcase candidates; all frozen comparisons, failures and alternatives
-remain reported.
+The profiles specify how each dispatcher treats stale reports. Which decisions
+would give way to checks over an episode was unknown for these scenarios. We
+answer this question retrospectively and examine a prospectively selected case.
 
-We test a composition of established methods, separating learned behavior,
-analyst constraints and generated text. Minimum-relative-entropy projection and
-canonicalization are inherited techniques; their usefulness requires matched
-controls, stochastic variation, scenario consequences and cost measurements.
-Executable cards provide a strong deterministic comparator to generated
-explanations, without claiming generative reasoning.
+The first study tested imitation of a generative teacher. The prespecified
+extension evaluated policy control, menu robustness, trace delivery and
+uncertainty in comparisons of simulated participants.
 
 \section{Foundations and the Preserved First Study}
+\begin{samepage}
+Running a generative model at every decision can make repeated exercises slow.
+A smaller model should still respond like the teacher when an instructor gives
+urgency more weight. On the same pairs of decisions, we compared ordinary
+imitation with training that also matches the teacher's response to a change
+in settings. We tested whether training on scenarios drawn from observed
+arrivals improved agreement and timed full episodes including the work of
+building their decision traces.\par
+\end{samepage}
+
 Controllable simulation motivates behavioral settings
 \cite{tennenholtz2026controllable}, while coherence and proxy failures caution
 against attributing human traits to models \cite{mooney2025coherent,seshadri2026lost}.
-We inherit generative distillation, Sobolev-style response transfer
-\cite{czarnecki2017sobolev}, distance-wise relational knowledge distillation (RKD)
-\cite{park2019relational}, and a probability-tree comparator inspired by tree
-distillation \cite{ceder2026teaching}. The first proposed loss is
+We combine ordinary distillation with a response term inspired by Sobolev
+training \cite{czarnecki2017sobolev}. Comparators include relational knowledge
+distillation (RKD) using distances \cite{park2019relational} and a probability
+tree inspired by tree distillation \cite{ceder2026teaching}. The proposed loss is
 \begin{equation}
 \begin{aligned}
 \mathcal L=\sum_{s\in\{S,H\}}w_s\mathbb E_s\Bigl[
@@ -90,70 +121,81 @@ distillation \cite{ceder2026teaching}. The first proposed loss is
 \end{equation}
 Here $y=(a,d)$ has at most eight actions and delays $d\in\{1,2,4,8\}$ simulated
 minutes. Independent generations estimate the teacher distribution $q_T$.
-$f$ contains eight action marginals and three delay-CDF coordinates;
-$\Delta$ contrasts fixed-prefix profile endpoints. Each source receives weight
-$w_S=w_H=1/2$; $W$ assigns half its weight to each coordinate family. D sets
+$f$ gives eight action marginals and three cumulative delay probabilities.
+$\Delta$ compares profile settings at the same decision history. We use
+$w_S=w_H=1/2$ and give each coordinate family half the weight in $W$. D sets
 $\lambda=0$, P uses Eq.~\ref{eq:distill}, and K substitutes an unsigned RKD
-distance penalty. This finite-difference extension does not define a new loss class.
+distance penalty. The loss extends response transfer using finite differences.
 
-The original 507,844-parameter masked neural model combines candidate encoding,
-context and a four-step GRU. D/K/P share architecture, 800 optimization steps,
-three seeds and six development trials. Mixed training uses 400 synthetic and
-400 historical pairs; the matched synthetic-trajectory comparison replaces the
-latter with 400 new synthetic pairs while retaining training-only demand
-calibration. There are 9,600 unique training and 3,200 development teacher draws.
-The frozen evaluation contains 380 probe pairs and 13,440 exactly replayed episodes.
-It retains a configurable rule R, a conventional conditional model C, the
-probability tree, a shuffled-response ablation and the synthetic-source ablation.
+D, K and P share a masked model with 507,844 parameters. It encodes candidate
+actions and context and reads four history steps with a gated recurrent unit.
+Training used 800 optimization steps, three seeds and six development trials.
+Mixed training used 400 synthetic and 400 historical pairs. The synthetic
+ablation replaced the latter with 400 new synthetic pairs under the same
+demand calibration fitted on training data. The study used 9,600 training
+and 3,200 development teacher draws, 380 frozen probe pairs and 13,440 exactly
+replayed episodes. Comparators included a hand-coded rule R, a conditional model
+C, the probability tree and an ablation that shuffled the response targets.
 
-The first study found response error 0.013924 for P versus 0.013860 for D.
-Improvements over D and the development-selected prior comparator, mixed-data
-benefit and the explanation hypothesis were not established. Complete-episode
-speedup including interventions was 111.6-fold on the study Pod. These preserved
-findings are not fresh extension results. The original nested finite-reference
-squared-error intervals lacked coverage validation and could exclude plug-in
-estimates; we retain their decisions and separately investigate the estimator.
+On synthetic adapter A, response errors were 0.013924 for P and 0.013860 for
+ordinary distillation (D).
+Gains over D and the selected comparator remained unconfirmed, as did the
+benefit of mixing training sources. Ordinary distillation thus remains a
+relevant baseline. For complete episodes including interventions, the compact
+model was 111.6 times as fast as the teacher on the study hardware. The unresolved
+explanation hypothesis motivated the comparison with executable evidence cards.
+Intervals for squared error could exclude their plug-in estimates, prompting
+a separate coverage study.
 
 \section{Civilian Scenarios and Configurable Operators}
-\subsection{Observed Arrivals and Simulated Consequences}
-NYC 311 records \cite{nyc311requests} supply identifier, creation time, complaint
-type, descriptor and borough only. Drainage, fallen-tree and debris families
-follow a fixed category mapping. Observed completion times, addresses and outcomes
-are excluded. Urgency, deadlines, service durations, information loss, crew
-availability, decisions and service outcomes are synthetic. Reporting bias and
-selection constrain interpretation of request counts \cite{boxer2025reporting}.
+A configurable operator is a simulated dispatcher with an adjustable profile.
+An exercise author can set how quickly it should decide and when it should
+verify stale reports.
 
-The initial training days are in April--June 2026, development days in July and
-test days in August--September. The new development inventory uses six existing
-July days and 12 new synthetic worlds. Fresh confirmation uses 24 other synthetic
-worlds in two adapters and 12 hash-selected October days, inaccessible before
-the source/selection lock. No ineligible day is replaced. The extraction cap is
-500 records/day; busier days use at most 20 chronologically ordered records/hour.
-Hash thinning retains at most 64 requests and rescales 24 hours into 100 arrival
-minutes. The full downloaded count and simulation retention are distinguished.
+\subsection{Observed Arrivals and Simulated Consequences}
+NYC 311 records \cite{nyc311requests} supply identifiers, creation times,
+complaint types, descriptors and boroughs. A fixed mapping selects requests
+about drainage, fallen trees and debris. We exclude addresses, completion
+times and observed outcomes. Urgency, deadlines, service durations, information
+loss, crew availability, decisions and outcomes are simulated. Reporting bias
+and selection affect request counts \cite{boxer2025reporting}.
+
+The first study used April through June 2026 for training, July for development,
+and August and September for testing. Extension development used six July days
+and 12 new synthetic worlds. Confirmation used 24 other worlds in both adapters
+and 12 October days selected by hash without replacing ineligible days.
+Extraction capped each day at 500 records and kept at most 20 per hour in
+time order on busier days. We thinned each day by hash to at most 64 requests
+and compressed arrivals into 100 minutes.
 
 Each episode lasts 128 simulated minutes with three complementary crews.
-Drainage/debris take one stage; tree requests require clearance then pickup.
-Adapter A rounds events to half minutes; B uses continuous events and keyed
-regional travel. They share one small CPU event core. Synthetic worlds use
-training-calibrated counts, categories, hours and boroughs; balanced stresses
-compress arrivals or multiply service durations by 1.5. This is a sensitivity
-test, not a city forecast. A physical guard records infeasible proposals and
-falls back to wait; soft-policy errors remain measurable.
+Drainage and debris take one stage. Fallen trees require clearance and pickup.
+Both adapters share a CPU event core. A rounds times up to multiples of half
+a minute, while B uses continuous times and keyed regional travel. We calibrate
+synthetic request counts, categories, hours and boroughs on training data and
+balance ordinary demand, compressed arrivals and service durations multiplied
+by 1.5. The dispatcher can wait, check status (\texttt{update}) or propose a
+crew assignment. A check requests fresh crew reports and queues verification
+of visible requests. The simulator flags verification violations at proposal
+time and records any infeasible proposal that falls back to a wait at execution.
 
 \subsection{Controls and Strong Comparators}
 Profiles specify proficiency, distraction, latency, priorities, information loss
-and a stale-information policy. Of twelve development profiles, confirmation
+and a policy on stale information. Of twelve development profiles, confirmation
 retains four mandatory profiles (nominal, novice/slow, careful and low information)
-and the two most behaviorally separated, quick and fast/policy. Compound profiles
-test scenario assumptions, not causal human traits.
+and the two most behaviorally separated, quick and fast/policy. Relative to
+nominal, the careful profile raises proficiency from 0.5 to 1 and switches on
+verification of stale reports. Latency, information loss and other settings
+stay fixed. The comparison evaluates this combination of settings.
 
-The controller declares mean delay $m=1+6\ell$, with latency $\ell\in[0,1]$,
-and soft stale-assignment budget $b=(1-u)/2$ under verify-stale policy, with proficiency
-$u$. Other policies impose no extra budget. These synthetic targets were not
-promised by native distillation. When the budget is exceeded, rescale stale versus
-other action mass, preserving within-group odds. Then minimize conditional KL
-at fixed action marginals subject to the requested delay mean:
+The controller sets mean delay $m=1+6\ell$ for latency $\ell\in[0,1]$.
+Under the verification rule, proficiency $u$ limits the probability of a stale
+assignment to $b=(1-u)/2$. A request is stale more than 12 simulated minutes
+after its most recent verification, or after arrival if unverified. Other policies impose no
+extra budget. If the limit is exceeded, the controller rescales stale and
+other action probabilities, preserving the odds within each group. It then
+holds those action probabilities fixed and minimizes conditional KL divergence
+subject to the requested mean delay in Eq.~\ref{eq:control}.
 \begin{equation}
  q(a,d)=\widetilde p(a)
  \frac{\widetilde p(d\mid a)\exp(\eta d)}
@@ -163,125 +205,170 @@ at fixed action marginals subject to the requested delay mean:
 \end{equation}
 A scalar dual search supplies $\eta$. At the minimum attainable delay, timing
 necessarily becomes deterministic. This sequential projection is related to
-posterior regularization \cite{ganchev2010posterior}; we do not claim joint
-optimality over all possible action/timing changes.
+posterior regularization \cite{ganchev2010posterior}. Optimality holds
+conditional on the adjusted action probabilities.
 
 The strong alternative replaces delays with the two adjacent categories attaining
 the same mean and applies the same policy projection, canonical menu and frozen
 predictor. Comparisons measure KL to native P, entropy, target error, outcomes
-and cost. Delay-only and policy-only ablations isolate components; applying full
-control to ordinary D tests dependence on the P loss. Native R/D/K/P and
-canonical-only P remain in the snapshot matrix; six operators enter closed loops.
+and cost. Separate timing and policy controls isolate their effects. Applying
+both to ordinary D tests dependence on the P loss. Snapshots also compare
+native R, D, K and P and P with canonical menu ordering alone. Six operators
+run in complete episodes.
 
 \subsection{Interfaces, Ensembles and Traces}
-A versioned JSON boundary validates controls, evidence times and permitted fields. Stable
-ordering removes learned display-rank dependence; reversed-menu probes compare
-native R/D/P with canonical D/P. Injected faults cover future crew evidence,
-hidden outcomes, duplicate actions, invalid profiles and unsupported schemas.
-Round-trip identity tests this contract, not third-party or government integration.
+A versioned JSON interface validates controls, evidence times and permitted
+fields. Faults include future crew reports, hidden outcomes, duplicate actions,
+invalid profiles and unsupported schemas. Reversed menus test native R/D/P
+and canonically ordered D/P. Within each operator, profiles share worlds,
+exogenous draws and decision uniforms \cite{glasserman1992common}. Timing
+and state histories can still diverge.
 
-Ensembles share worlds and exogenous draws; operator uniforms exclude profile
-from their keys, enabling common-random-number contrasts \cite{glasserman1992common}.
-Timing and state histories can still differ. Independent-to-paired variance ratios
-at equal inventory are descriptive; lower misses do not establish behavioral fidelity.
-
-The second original proposed equation specializes removal-based explanation
-\cite{covert2021removing} to executable model-output contrasts:
+Following work on explanation by feature removal \cite{covert2021removing}, we
+measure how hiding one urgency report changes the probability of action $a$
+and mean decision delay at state $x$.
 \begin{equation}
  \delta_j(x,a)=\left[p(a\mid x)-p(a\mid I_jx),\quad
  \mathbb E[d\mid x]-\mathbb E[d\mid I_jx]\right].
 \label{eq:trace}
 \end{equation}
-$I_j$ sets one reported urgency to unknown, retaining identity and timestamps. Each
-ledger uses the acting operator and retains up to four stable-ID items, including
-near-zero effects. Timing control can make the delay coordinate zero. Exact cards
-report signed probability/minute contrasts, not human reasoning or service causation.
+$I_j$ hides urgency $j$ while preserving request identity, timestamps and menu.
+Using the acting operator, the ledger records up to four contrasts in stable ID
+order, including effects close to zero. Exact cards report signed changes in
+probability and minutes.
 
-We compare free rendering capped at 192/512 output tokens, single-item rendering,
-deterministic cards and generative selection of validated card IDs, with separately
-counted card fallback for invalid selections. Qwen3.5-9B is the pinned teacher/renderer;
-independent Gemma-4-12B and Ministral-3-8B audit blinded packets. Revisions and raw
-generations are retained. Plausible text can be unfaithful \cite{turpin2023unfaithful}.
-Executable checks verify IDs, times, assignment feasibility and signed numbers; semantic
-judges assess direction, causal subject, units and zero-effect claims.
+Qwen3.5-9B serves as teacher and renderer. We compare free text capped at 192
+or 512 tokens, rendering a single item, deterministic cards and generative selection of
+validated card IDs, with card fallback on invalid selections. Plausible prose
+can be unfaithful \cite{turpin2023unfaithful}. Executable checks verify IDs,
+times, feasibility and signed numbers. Independent Gemma-4-12B and Ministral-3-8B
+audit direction, causal subject, units and claims of zero effect in blinded packets.
 
-\section{Prospective Confirmation and Uncertainty}
-Development uses 2,160 replayed episodes and 24 traces. Trace selection maximizes
-the smaller supported fraction across auditors, breaking ties by fewer calls,
-then name. The 512-token renderer is the strong baseline; the short renderer is
-diagnostic. Control distortion, trace failure and menu-order tests remain regardless
-of showcase selection. Holm adjusts one-sided bootstrap tests; each also requires
-a negative upper 95\% bound and its capability gates. We use 2,000 cluster
-bootstrap draws over independent worlds/days, averaging A/B and training seeds
-within units.
+\subsection{How We Tested the Dispatchers}
+We specified three comparisons before testing new scenarios
+(Table~\ref{tab:capabilities}). At matched timing and verification targets,
+which controller better preserved the learned distribution of actions and
+delays? Did menu order affect action probabilities? How often did the trace
+support a debrief explanation?
 
-Fresh episodes cross six profiles, six operators, three training seeds and two
-rollout replicates. Confirmation selects 120 traces by hash/group round robin,
-20 per adapter/source and operator (P or controlled P), without replacing
-low-effect or failed records. Directional eligibility requires an action effect
-of at least 0.05 or delay effect of at least 0.25 minutes. Invalid, abstaining,
-uncovered or unsupported eligible traces count as failures.
+Six profiles and six operators shared scenarios across three training seeds
+and two replicates. We resampled paired differences by world or arrival day
+2,000 times. Support required a 95\% interval below zero, a one-sided
+$p<0.05$ after Holm adjustment and the prespecified performance criteria.
 
-Each auditor receives 96 clean and 96 corrupted fresh packets across eight
-classes. Half of reversal corruptions alter prose only, retaining correct
-numeric fields. The combined pipeline must detect at least 85\% with at most
-10\% false alarms; each generative judge must also detect at least 85\% of
-semantic corruptions. Model-only gates are retained separately. Development
-exposed subtraction-direction errors and contradictory verdicts; two bounded
-shared-prompt revisions preceded freeze. Failed calibration prevents semantic
-improvement claims. No humans rate outputs or adjudicate disagreements.
+We compared evidence cards chosen in development with free text capped at
+512 tokens. Of 120 traces sampled by hash across scenario groups, we scored
+those where hiding a report shifted action probability by at least 5 percentage
+points or mean delay by at least 0.25 minutes. Missing, invalid or unsupported
+explanations counted as failures. On 96 clean and 96 corrupted cases, each
+auditor had to detect at least 85\% of corruptions with executable checks
+(at most 10\% false alarms) and at least 85\% of semantic errors unaided.
 
-For uncertainty, write $z=f(Y)$ for a sampled teacher action/delay. An unbiased
-finite-reference estimate of the squared response discrepancy subtracts the
-estimated sampling variance:
+A separate check measured agreement with the teacher as latency changed.
+With few teacher draws $z=f(Y)$, sampling variation can inflate squared
+response error. Equation~\ref{eq:unbiased} subtracts the estimated sampling variance.
 \begin{equation}
  \widehat E_u=\sum_k W_k\left[
  (\Delta f(p)_k-\bar z_{1k}+\bar z_{0k})^2
  -\frac{s_{0k}^2}{n_0}-\frac{s_{1k}^2}{n_1}\right].
 \label{eq:unbiased}
 \end{equation}
-Negative estimates are possible and remain reported. Four development-only
-Bernoulli problems cross 24/48 worlds and 16/64 draws per endpoint, each with
-400 repetitions and known error. Corrected percentile intervals still
-undercovered, motivating studentized whole-world intervals before confirmation.
-Fresh diagnostic probes use 32 fixed-prefix latency pairs (0.25 versus 0.75),
-16 independent teacher draws per endpoint, and the first neural seed. Their
-small scope and conditional checkpoint comparison do not replace the original
-fidelity hypotheses or establish universal interval coverage.
+We kept negative estimates and checked interval coverage in four Bernoulli
+settings with known error. For 32 matched histories we used 16 draws at each
+latency (0.25 and 0.75) and resampled whole scenarios for studentized intervals.
 
 \section{Empirical Results}
 % BEGIN GENERATED: RESULTS
-The frozen confirmation completed 12,960 episodes, all exactly replayed, over 36 independent worlds/days (24 synthetic worlds shared by A/B and 12 eligible historical days). The October extraction retained 426 observed records from 426 category-filtered requests; 425 records entered the thinned scenarios. All three frozen comparisons are reported in Table~\ref{tab:capabilities}, including the trace comparison that did not qualify as a development showcase.
-
-\begin{table}[t]\centering\small
-\caption{Frozen fresh comparisons. Effects are first minus comparator; negative favors the first method. Intervals cluster by world/day. Trace rows share one Holm family and require both judges' calibration.}\label{tab:capabilities}
+\begin{table}[tbp]\centering\small
+\caption{Prespecified comparisons. Negative effects favor the first method. Intervals cluster by world/day. The two trace rows share a Holm family and require both auditors to pass calibration.}\label{tab:capabilities}
 \begin{tabular}{p{.37\linewidth}p{.31\linewidth}p{.20\linewidth}}\toprule Comparison & Effect [95\% interval] & Decision\\\midrule
 
-Control vs adjacent: KL (nats) & -0.368 [-0.374, -0.362] & supported\\
+KL (nats), control vs adjacent & -0.368 [-0.374, -0.362] & supported\\
 
-Canonical vs native P: order error & -0.060 [-0.065, -0.056] & supported\\
+Order error, canonical vs native P & -0.060 [-0.065, -0.056] & supported\\
 
-Cards vs free512: failure (Gemma) & -0.662 [-0.818, -0.490] & not established\\
+Failure (Gemma), cards vs free512 & -0.662 [-0.818, -0.490] & not established\\
 
-Cards vs free512: failure (Ministral) & -0.177 [-0.303, -0.066] & not established\\
+Failure (Ministral), cards vs free512 & -0.177 [-0.303, -0.066] & not established\\
 
 \bottomrule\end{tabular}\end{table}
 
-Holm-adjusted one-sided $p$-values are 0.0015, 0.0015 and 0.0025 for control, interface and trace families, respectively. The trace decision also incorporates the independent calibration gates; a small comparative $p$-value alone is insufficient.
+All 12,960 confirmation episodes replayed exactly. The 36 independent units comprise 24 synthetic worlds shared by adapters A and B and 12 October arrival days. Of the 426 NYC requests in the selected categories, 425 entered the thinned scenarios. Table~\ref{tab:capabilities} reports all three prespecified comparisons.
+
+
+After Holm adjustment, the one-sided $p$ values are 0.0015, 0.0015 and 0.0025 for the control, interface and trace families, respectively. The trace decision also requires both auditors to pass calibration.
+
+\subsection{Retrospective Comparison of Status Checks}
+\label{sec:checks}
+After confirmation we compared the nominal and careful profiles using 360
+episodes per dispatcher and profile (Table~\ref{tab:checks}). We computed
+proposal shares in each episode, averaged them over seeds, replicates and available
+adapters within each world or day, then weighted the 36 units equally. Earlier choices
+can change later menus, so these contrasts describe net shifts in action shares.
+
+\begin{samepage}
+Both dispatchers increased their share of checks in every world and day.
+For controlled P, checks rose by 14.3 percentage points, while assignments
+fell by 8.7 points and waits by 5.6. For R, checks rose by 14.4 points,
+waits fell by 14.6 and assignments rose by 0.2. Relative to R,
+P shifted further away from assigning crews in every unit, by 8.85 points on average.
+Mean sampled decision delays changed little within either dispatcher
+(4.02 to 4.03 minutes for P and 4.11 to 4.15 for R).\par
+\end{samepage}
+
+At full proficiency under the verification rule, controlled P excludes stale
+assignments. R lowers the score for some stale assignments and still allows
+them. In the careful runs, 10.16\% of all R proposals violated the rule and
+33.43\% were compliant assignments. Controlled P therefore fits an exercise
+requiring strict verification. R maintains its overall assignment share while
+providing lapses an instructor can use in a debrief.
+
+
+\begin{table}[tbp]\centering\small
+\caption{Retrospective comparison of nominal and careful dispatch decisions. Entries are percentages of all proposals. The final column counts the subset of assignments that violated the verification rule.}\label{tab:checks}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrr}\toprule
+Dispatcher & Profile & Check & Wait & Assign & Flagged\\\midrule
+Controlled learned (P) & Nominal & 13.59 & 61.99 & 24.42 & 0.00\\
+                      & Careful & 27.85 & 56.40 & 15.75 & 0.00\\
+\addlinespace[2pt]
+Hand-coded (R)        & Nominal & 29.84 & 26.75 & 43.40 & 0.00\\
+                      & Careful & 44.28 & 12.14 & 43.59 & 10.16\\
+\bottomrule\end{tabular}
+\end{table}
+
+\noindent\begin{minipage}{\linewidth}
+\setlength{\parindent}{1em}
+\subsubsection{Worked example of a wait with four requests on offer.}
+In the nominal controlled case in Fig.~\ref{fig:application} (synthetic adapter
+B), the dispatcher proposed \texttt{wait} with a sampled decision delay of four
+simulated minutes. The ledger records urgency only for requests on the assignment
+menu. Its four distinct request IDs therefore establish that the nominal policy
+permitted a crew assignment for at least four requests at that decision.
+
+Hiding one urgency report at a time, with the menu fixed, changed the
+probability of waiting by $-1.14$ percentage points for \texttt{r000}, $+2.82$
+for \texttt{r003}, $-1.28$ for \texttt{r004} and $+1.55$ for \texttt{r005}
+(hidden minus original, the reverse of Eq.~\ref{eq:trace}). Each change in
+mean decision delay was below $10^{-8}$ minutes in magnitude. An instructor
+can show that assignments were available and that two reports moved the model
+toward waiting when hidden and two moved it away. None reached the directional
+thresholds. We selected the case by hash within the stratum with the median
+effect during development, without filtering on confirmation effect size. Estimating how often a dispatcher waited
+with an assignment available would require the menu at each proposal.
+\end{minipage}
 
 \subsection{Behavior Control and Scenario Consequences}
 
-The controlled P model's maximum requested-delay error is $8.02\times10^{-11}$ simulated minutes and its maximum soft-policy exceedance is $8.33\times10^{-17}$. These numerical conformance results follow the declared constraints. The stronger empirical question is their cost relative to a transparent exact-target alternative. Mean KL to native P is 1.293 for projection versus 1.661 for adjacent replacement (22.2\% less distortion). Joint entropy is 1.589 versus 1.024 nats. The D-based controller also attains the targets (mean delay error $2.07\times10^{-11}$); the capability does not require the proposed P loss. Component ablations and native comparators remain in Fig.~\ref{fig:cap1} and the full matrix.
+For controlled P the maximum error in requested mean delay was $8.02\times10^{-11}$ simulated minutes and the largest excess over the policy budget was $8.33\times10^{-17}$. At the same targets, mean KL divergence from native P was 1.293 nats for projection and 1.661 for adjacent replacement (22.2\% less distortion). Joint entropy was 1.589 and 1.024 nats, respectively. Applying projection to ordinary D also attained the targets (mean delay error $2.07\times10^{-11}$ minutes), giving designers a second choice of underlying predictor (Fig.~\ref{fig:cap1}).
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{figure1.pdf}
-\Description{Four panels compare requested and realized delay, KL distortion, stale-assignment budget exceedance, and action-delay entropy. Both controllers attain the specified mean delays; conditional projection preserves more of the native distribution than adjacent replacement. Component ablations and ordinary-distillation controls remain visible.}
-\caption{Declared behavior and distribution preservation on fresh confirmation snapshots. (a) Requested versus realized mean decision delay; the adjacent replacement attains the same means as the controlled model. (b) KL divergence from native P, with both controllers evaluated at identical settings. (c) Stale-assignment budget exceedance in applicable states, including component ablations. (d) Joint action-delay entropy by profile. Error bars are 95\% whole-world bootstrap intervals. Meeting an analyst specification is not evidence of human validity or a novel optimization principle. Can. means canonical menu; Adj. adjacent replacement; Ctrl. controlled.}\label{fig:cap1}
+\Description{Four panels compare requested and realized delay, KL distortion, excess over the budget for stale assignments, and joint entropy of actions and delays. Both controllers attain the specified mean delays. Conditional projection preserves more of the native distribution than adjacent replacement. The panels also show component ablations and controls using ordinary distillation.}
+\caption{Control on fresh snapshots. (a) Requested and realized mean delay. (b) KL divergence from native P at matched targets. (c) Excess over the budget for stale assignments in applicable states. (d) Joint entropy of actions and delays. Bars show 95\% bootstrap intervals from resampling worlds or days. Can., Adj.\ and Ctrl.\ denote canonical menu, adjacent replacement and controlled.}\label{fig:cap1}
 \end{figure}
 
-Figure~\ref{fig:cap2} separates configurable actor behavior from municipal outcomes. The scenario-change table retains every nonnominal confirmation profile. Controlled miss fractions range from 0.982 to 0.999 across these profile/stress means, producing a strong ceiling effect. No municipal service improvement is established. Pooling the frozen profiles gives mean misses 0.975 for rule R, 0.993 for D, 0.993 for P and 0.992 for controlled P; the generative models are not service-optimal comparators. Pairing variance ratios describe estimated precision at equal inventory, not guaranteed efficiency in every future scenario.
-
-\begin{table}[t]\centering\small\caption{Controlled-P scenario contrasts against nominal, including all selected profiles. Miss changes and intervals use worlds/days; variance ratios estimate independent over paired variance.}\label{tab:scenarios}
+\begin{table}[htbp]\centering\small\caption{Change from nominal in the miss fraction for controlled P, with intervals by world or day. Ratios compare estimated independent and paired variances for the same number of runs.}\label{tab:scenarios}
 \begin{tabular}{lll}\toprule Profile & Miss change [95\% interval] & Variance ratio\\\midrule
 
 Novice/slow & +0.003 [+0.002, +0.004] & 3.12\\
@@ -297,65 +384,68 @@ Fast/policy & -0.004 [-0.007, -0.003] & 3.05\\
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{figure2.pdf}
-\Description{Four panels show profile-induced changes in simulated misses, absolute miss fractions by demand stress, estimated gains from paired scenarios, and observed, extracted, and retained NYC request counts. Simulated misses remain near ceiling. Observed arrivals are distinguished from synthetic decisions and outcomes.}
-\caption{Scenario analysis on fresh worlds and observed October arrivals. (a) Profile-induced simulated miss-fraction changes relative to nominal, with paired whole-world intervals. (b) Absolute simulated miss fractions for the controlled operator by demand stress. (c) Estimated independent-to-paired variance ratios at equal rollout inventory; ratios above one favor pairing and are descriptive. (d) Observed category-filtered NYC request counts, extracted records and records retained for simulation. Request attributes are observed; decisions, urgency, service and outcomes are synthetic. Heatmap rows are categorical profiles, not a numerical probability axis; arrival ticks are the 12 selected calendar dates.}\label{fig:cap2}
+\Description{Four panels show changes in simulated misses across profiles, absolute miss fractions by demand stress, estimated gains from pairing scenarios, and counts of NYC requests observed, extracted and retained. Simulated misses remain near ceiling. Arrivals are observed where NYC records are used. Decisions and outcomes are synthetic.}
+\caption{Simulated service outcomes and observed demand. (a) Changes in missed deadlines from nominal, with paired intervals by world or day. (b) Absolute miss fractions for controlled P by profile and demand stress. (c) Ratio of estimated independent variance to paired variance. (d) NYC requests in the selected categories, extracted records and requests retained on the 12 selected October dates.}\label{fig:cap2}
 \end{figure}
 
-\subsection{Trace Delivery and Disagreement}
+Simulated deadline misses ranged from 0.982 to 0.999 for controlled P across profile and stress means (Fig.~\ref{fig:cap2}). Pooling the frozen profiles gave mean miss fractions of 0.975 for R, 0.993 for D, 0.993 for P and 0.992 for controlled P. With misses this close to ceiling, the proposal shares in Table~\ref{tab:checks} distinguish exercise roles more clearly than service outcomes. Table~\ref{tab:scenarios} reports all five profile contrasts and the estimated precision gained by pairing scenarios.
 
-Of 120 hash-selected native/controlled traces, 52 meet the directional eligibility threshold. Exact cards cover all 52 with numerically supported fields, using zero rendering-model calls. The two auditors support 47/52 and 51/52 card cases, compared with 13/52 and 43/52 for free512. The short renderer produces 57/120 invalid delivered outputs; free512 produces 0/120. Guarded selection invokes its declared fallback 0/120 times. Figure~\ref{fig:cap3} retains all five conditions, operator-specific transfer and judge disagreement. Exact numerical support by construction does not establish semantic adequacy.
-
-Gemma: raw model detection 85.4\%, false alarms 0.0\%; combined pipeline detection 100.0\%, false alarms 0.0\%; separate semantic detection 100.0\%. Its combined calibration passes; 0 invalid judgements across trace and calibration packets remain counted.
-Ministral: raw model detection 53.1\%, false alarms 0.0\%; combined pipeline detection 86.5\%, false alarms 0.0\%; separate semantic detection 66.7\%. Its combined calibration fails; 51 invalid judgements across trace and calibration packets remain counted.
-No judge is treated as ground truth, and there is no human adjudication.
-
-The prospectively chosen illustration is an adapter-B nominal trace with action \texttt{wait} and sampled delay 4 minutes. Its first urgency intervention gives a base-minus-hidden selected-action probability contrast +0.01136 and expected-decision-delay contrast +0.00000 minutes. The card names the intervention and units without turning this model-output difference into a claim about service causation. The case was hash-selected in the median development-effect stratum, not chosen for favorable confirmation behavior.
+\subsection{What a Decision Trace Can Establish}
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{figure3.pdf}
-\Description{Four panels compare all five rendering conditions using numerical and generative support, corruption detection, invalid renderings and model-call cost, and support by operator. Exact cards cover eligible numerical evidence, while judge disagreement and a failed semantic calibration gate prevent a semantic-improvement conclusion.}
-\caption{Trace delivery and auditor failures, retaining all five rendering conditions. (a) Eligible-case numerical and two independently judged support rates. (b) Raw-model and executable-check-plus-model corruption detection by error type; false alarms and semantic gates are reported in the text. (c) Invalid delivered renderings and model attempts per selected trace, including retries. (d) Eligible-case support for native and controlled operators, with Wilson intervals. Eligibility does not drive selection or replacement. A failed auditor gate prevents a semantic-improvement headline. G/M denote Gemma/Ministral; Card/Guard denote exact cards/guarded selection. Native/controlled eligible counts are 29/23. Heatmap rows are categorical error types.}\label{fig:cap3}
+\Description{Four panels compare all five rendering conditions on numerical and auditor support, corruption detection, invalid renderings, calls to the model and support by operator. Exact cards cover all eligible numerical evidence. Auditor disagreement and a failed calibration test leave the question of semantic improvement open.}
+\caption{Trace delivery across five rendering conditions. (a) Numerical and auditor support. (b) Corruption detection by error type, with and without executable checks. (c) Invalid outputs and model calls including retries. (d) Support for eligible native (29) and controlled (23) cases, with Wilson intervals. G/M denote Gemma/Ministral and Card/Guard denote exact cards/guarded selection.}\label{fig:cap3}
 \end{figure}
+
+Of 120 traces selected by hash, 52 met the directional threshold. Exact cards delivered numerically supported fields in all 52 without calling the rendering model. Gemma and Ministral supported 47/52 and 51/52 card cases, respectively, compared with 13/52 and 43/52 for free512. The short renderer produced 57/120 invalid outputs and free512 produced 0/120. Guarded selection invoked its fallback 0/120 times (Fig.~\ref{fig:cap3}).
+
+Gemma detected 85.4\% of corruptions alone, 100\% with executable checks and 100\% on the separate semantic test. The corresponding rates for Ministral were 53.1\%, 86.5\% and 66.7\%. Both had zero false alarms. Gemma returned zero invalid judgements and Ministral returned 51 across trace and calibration packets. Ministral missed the 85\% semantic threshold, leaving the registered claim of semantic superiority unresolved. For debriefs, the cards provide verifiable numerical contrasts, while stronger claims about the prose require a calibrated assessment.
+
 
 \subsection{Interfaces, Execution Cost and Estimation}
 
-The versioned boundary detects 1,200/1,200 injected faults; maximum JSON-transport and canonical-P reordering errors are both zero. Canonical D provides the same architectural invariance control. Native R is also order insensitive, so the result concerns removal of a neural display-rank dependency. Five warmed interleaved CPU blocks show the runtime cost of adding validation and projection (Fig.~\ref{fig:cap4}); offline ledger construction, text rendering and audits are excluded. This is separate from the original teacher-versus-student comparison that included ledger construction.
-
-The known-probability experiment gives 0\% coverage for the nested plug-in procedure, 90.75--92.75\% for corrected percentile intervals and 94.5--95.25\% for corrected studentized intervals across four settings. The latter's Monte Carlo standard errors are about one percentage point, and validation is restricted to the declared Bernoulli problems. Fresh corrected teacher-response error is 0.0039 [0.0002, 0.0092] for P and 0.0441 [0.0319, 0.0557] for controlled P. Their clipped teacher cross-entropies (probability floor $10^{-8}$) are 2.166 and 2.890 nats. Hard policy budgets can assign zero mass to teacher actions, so clipped CE does not imply finite unmodified log loss. There are 0/1024 invalid final reference decisions, retained with the shared fallback. These diagnostic contrasts show the compatibility or cost of imposing new targets; they do not retest the original fidelity hypotheses.
-
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{figure4.pdf}
-\Description{Four panels show menu-order sensitivity, complete-episode CPU timings, interval coverage on artificial problems, and corrected teacher-response errors. Canonical ordering removes tested menu error. Studentized corrected intervals improve coverage in the four tested settings; explicit controls worsen teacher fidelity. Negative corrected estimates remain shown.}
-\caption{Interfaces, cost and uncertainty diagnostics. (a) Menu-reordering probability error; exact zeros are displayed at the stated plotting floor. JSON transport and injected faults are separately checked. (b) Five warmed interleaved complete-episode CPU timings, with all blocks shown; offline ledger construction, rendering and auditing are excluded. (c) Coverage in four development-only artificial Bernoulli settings (worlds/draws per endpoint), 400 repetitions each, with binomial Wilson intervals; this is limited validation, not universal coverage. (d) Fresh latency-pair teacher-response error with signed finite-reference correction and studentized whole-world intervals. Negative estimates remain visible. Explicit controls need not preserve teacher fidelity when their targets differ.}\label{fig:cap4}
+\Description{Four panels show sensitivity to menu order, CPU times for full episodes, interval coverage on artificial problems and corrected errors in matching the teacher's response. Canonical ordering removes the tested menu error. Corrected studentized intervals improve coverage in the four settings. Explicit controls reduce agreement with the teacher. The plot includes negative corrected estimates.}
+\caption{Interface, cost and uncertainty checks. (a) Error after reordering the menu, with exact zeros at the plotting floor. (b) CPU times for full episodes in all five blocks. (c) Coverage in four artificial Bernoulli settings, with 400 repetitions and Wilson intervals. (d) Corrected error in matching the teacher's response on fresh latency pairs, with studentized intervals based on resampling whole worlds.}\label{fig:cap4}
 \end{figure}
+
+The interface detected all 1,200 injected faults. JSON transport and menu reordering after canonicalization gave zero maximum error for P. Canonical D and native R were also insensitive to menu order. Figure~\ref{fig:cap4} reports the cost of validation and projection over five warmed, interleaved CPU runs, excluding offline ledger construction, rendering and audits.
+
+In four settings with known probabilities, the nested plug-in procedure had 0\% coverage. Coverage ranged from 90.75\% to 92.75\% for corrected percentile intervals and from 94.5\% to 95.25\% for corrected studentized intervals. The Monte Carlo standard error for the latter was about one percentage point. On fresh probes, the corrected error in matching the teacher's response to a change in latency was 0.0039 [0.0002, 0.0092] for P and 0.0441 [0.0319, 0.0557] for controlled P. Clipped teacher cross-entropies were 2.166 and 2.890 nats (floor $10^{-8}$). A hard policy budget can give a teacher action zero probability and hence infinite unclipped loss. All 1,024 final reference decisions were valid.
+
 % END GENERATED: RESULTS
 
-\section{Use, Limitations and Reproducibility}
-Configurable behavior, repeatable ensembles and inspectable traces support
-scenario exercises, sensitivity analysis and interface testing. Designers must
-justify targets and calibration; human-learning gains and realistic human
-profiles remain untested.
-
-Learned models inherit generative biases; controls can reduce teacher fidelity.
-Card accuracy follows construction, not generative reasoning. Auditor corruptions
-are templated; calibration failures limit semantic claims. October samples are
-small and capped, with simulated urgency and service. Adapters share a core;
-menu tests establish no broad interoperability; timings use one GPU/CPU Pod.
-Prospective power adequacy is unclaimed. Findings condition on fixed training
-data and model revisions, following the first study.
-
-All computation ran on RunPod. Thirteen contract/optimality/replay checks passed,
-including comparison with an independent constrained optimizer. Tables, figures,
-source hashes, protocol locks and manifests link to SHA256-verified raw evidence,
-data and weights outside Git. The source/selection lock predates October extraction
-and confirmation access; original nulls, failures, auditor errors and all
-alternatives remain archived.
+\subsection{Interpreting the Profile Comparison}
+The careful profile raised proficiency and enabled verification of stale
+reports. The shifts in Table~\ref{tab:checks} reflect those changes together.
+The table counts an assignment proposal even if the simulator later executes
+a wait. We capped the number of October arrivals from NYC 311 and simulated
+urgency and service outcomes. Effects on trainee learning or municipal
+performance require separate study.
 
 % BEGIN GENERATED: CONCLUSION
 \section{Conclusion}
-Behavior control is supported; interface repeatability is supported. Semantic trace superiority is not established. The configuration-and-audit workflow supports synthetic scenario exercises, retaining fidelity nulls, teacher-fidelity costs and auditor failures. No new optimization principle or human-training benefit is established.
+We developed a simulated dispatcher that lets instructors set the pace and
+rules of an exercise and replay a decision to test which reports influenced
+it. The small model ran exercises much faster than the larger model it
+learned from. It followed the exercise rules at the chosen pace while
+preserving more variety in its responses than a simpler timing rule
+allowed.
+
+The retrospective comparison identified two uses for the same training
+scenario. The trained dispatcher consistently followed the rule for
+assigning crews, giving instructors a way to demonstrate good practice.
+The dispatcher built from written rules provided examples of missed checks
+that trainees can identify and discuss.
 % END GENERATED: CONCLUSION
 \begin{credits}
+\subsubsection*{AI Disclosure.}
+Codex from OpenAI was used for the coding, managing simulation, and the
+improvement of the manuscript draft. Authors have gone over the manuscript
+and results to ensure consistency.
+
 \subsubsection{\discintname}
 The authors declare no competing interests.
 \end{credits}

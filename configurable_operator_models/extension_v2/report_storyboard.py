@@ -46,15 +46,12 @@ def main():
     # Do not select another trace or rerun any model locally.
 
     caption = (
-        "Application storyboard for configurable operator decision models. "
-        "(1) Assemble municipal requests and available crews. (2) Set synthetic operator profiles. "
-        "(3) Repeat scenarios with shared random seeds and save actions and delays. "
-        "(4) Replay decisions, compare simulated outcomes and inspect evidence contrasts. "
-        "The map and run paths are schematic. The inset uses the prospectively selected nominal "
-        f"controlled-operator trace from a synthetic world: a {case['delay']}-minute wait and a "
-        f"{abs(probability_change_pp):.2f} percentage-point decrease in wait probability when one "
-        "reported urgency is hidden. This is a model-output contrast; pp denotes percentage points. "
-        "NYC arrivals are observed where used; decisions and service outcomes are simulated."
+        "A municipal dispatch exercise from setup to debrief. The map and paths are schematic. "
+        "In the prospectively selected synthetic case, the nominal controlled dispatcher "
+        "chose to wait with a delay of "
+        f"{case['delay']} simulated minutes. Hiding one urgency report lowered its probability "
+        f"of waiting by {abs(probability_change_pp):.2f} percentage points (pp). "
+        "NYC records supply observed arrivals. Decisions and service outcomes are simulated."
     )
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": MIN_FONT,
         "pdf.fonttype": 42, "svg.fonttype": "none", "svg.hashsalt": "operator-storyboard-v1"})
@@ -189,13 +186,11 @@ def main():
     plt.close(fig)
     sync_figure("application_storyboard.pdf")
     narrative = (
-        "Figure~\\ref{fig:application} illustrates the intended application: an exercise designer "
-        "configures synthetic participants, runs matched municipal scenarios, and inspects "
-        "their decisions and consequences. Its recorded inset uses the same prospectively "
-        "selected case discussed in the results.\n\n"
+        "Figure~\\ref{fig:application} follows an exercise from scenario setup to a debrief. "
+        "Its inset shows the prospectively selected decision examined in the results.\n\n"
         "\\begin{figure}[tbp]\\centering\n"
         "\\includegraphics[width=\\linewidth]{application_storyboard.pdf}\n"
-        "\\Description{Four connected panels show municipal scenario setup, synthetic operator configuration, repeated runs with shared seeds, and decision replay with evidence contrasts. The recorded inset shows a four-minute wait and a 1.14 percentage-point decrease in wait probability when reported urgency is hidden. The map and paths are schematic; the inset is a model-output contrast.}\n"
+        "\\Description{Four panels show scenario setup, operator profiles, repeated runs with shared seeds and replay of a decision. The map and paths are schematic. The recorded inset shows a wait with a decision delay of four simulated minutes. Hiding one urgency report lowers the probability of waiting by 1.14 percentage points.}\n"
         "\\caption{"+caption.replace("%",r"\%")+"}\\label{fig:application}\n"
         "\\end{figure}\n"
     )
