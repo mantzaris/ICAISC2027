@@ -1,8 +1,8 @@
 {
-  "checked_utc": "2026-12-07T00:05:25.875246+00:00",
-  "source_zip_sha256": "7af77eaba0fe22c8921541c70c582301474af82ef8c14f950c62bb95b22502e8",
-  "named_reference_sha256": "1d3bc1867b1b7b866b78783086c09c8f41a4b26d8c58802e784ba41aa0f6959d",
-  "supplement_reference_sha256": "c9dace5be81f31d171eee0d14e26e22594ad55a14547a8a2ffdb0d4029100846",
+  "checked_utc": "2026-12-07T00:31:51.561710+00:00",
+  "source_zip_sha256": "38dbd317f38ed9c89562378589e4b4c474bd2d7723edcad19ac504e41d8c2111",
+  "named_reference_sha256": "6f982f9336e152f993c12b3bcbcd1511553de921386f0f72df178e1aaa427328",
+  "supplement_reference_sha256": "e70950100fe617d29965aa84f5dd32b23f02c15e0741a8cd0d58f5feaea4e45c",
   "zip_members": 21,
   "default_build_named": true,
   "named_text_identical": true,

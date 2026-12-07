@@ -64,53 +64,47 @@
 
 \ifmainpaper
 \begin{abstract}
-In multi-domain intelligence collection, reading a report takes time an
-operator could spend acquiring another measurement. Learning that sensors
-share a source can change which reading to seek next even when the current
-forecast stays the same. We introduce selective structural review, which
-values an unread report by estimating how its possible interpretations would
-change later sensor choices. Each proposed change in the sensor model links
-to a passage the operator can inspect. We tested the planner across thousands
-of episodes with language models interpreting reports. Alongside synthetic
-scenarios, we evaluated forecasts of rising river flow using historical
-readings from upstream and downstream U.S. Geological Survey gauges. We
-simulated sensor faults and reports and checked forecasts against later
-downstream measurements. Using gauge readings alone, the planner met the
-forecast-quality target relative to reviewing every report. In synthetic
-scenarios, it met the same target with far fewer reviews and lower modeled
-effort. A secondary comparison found that selective review also lowered
-overall synthetic forecast loss relative to sensing alone. Tests on changed
-sensor relationships showed that any gain there was smaller than the study
-had targeted. The planner offers a traceable rule for allocating scarce
-review time. Future operator studies can test whether the reading effort
-saved outweighs the work of resolving rejected reports and eases fatigue.
+In multi-domain intelligence collection, operators must choose what to
+measure as cognitive fatigue builds over a shift. Reading costs time, yet
+a notice may reveal that two sensors share a source. Selective structural
+review values an unread report by how it could change the next sensor
+choice. Each proposed change cites a passage the operator can inspect.
+Language models interpreted notices across thousands of episodes. We
+tested synthetic cases and forecasts of rising downstream flow using
+historical U.S. Geological Survey gauge readings with simulated faults
+and notices. The planner met the forecast-quality target relative to full
+review with far fewer synthetic reviews and with gauge readings alone in
+the river tests. Across the tested costs of reading, switching tasks and
+resolving rejections, selective review accumulated less modeled
+fatigue-related load than full review. A secondary comparison found lower
+overall synthetic loss than sensing alone, with any gain on altered
+sensor relationships below the target. The rule helps identify which
+reports merit an operator's attention. A shift study can test whether
+that focus eases cognitive fatigue and improves judgment.
 \keywords{Cognitive fatigue \and Multi-domain intelligence \and Orchestration \and Knowledge engineering \and Human--computer interaction}
 \end{abstract}
 
 \section{Introduction}
-Imagine a river forecaster late in a shift. Two displays show rising water,
-but the forecaster can no longer recall whether they share a gauge. Rereading
-a service notice to settle the question leaves less time to check an
-upstream gauge. Matthews et al.\ modeled how effort and errors
-shaped the fatigue people reported during a mental arithmetic
-task~\cite{matthews2023fatigue}.
+Late in a shift, a river forecaster sees two displays reporting rising
+water and tries to recall whether they share a gauge. Rereading a notice
+leaves less time to check upstream flow. Repeated across cases, such
+checks could contribute to cognitive fatigue. Matthews et al.\ modeled
+how effort and errors shaped fatigue ratings during mental
+arithmetic~\cite{matthews2023fatigue}.
 
-The operator must decide which sources to trust, what to collect next and
-when to issue the forecast. In a navigation experiment, operators with
-lower situation awareness took longer to decide how to proceed after
-automation failed~\cite{endsley1995outofloop}. Our workbench keeps the
-operator in the loop by showing the passage behind each suggested change.
-The operator can question the interpretation and redirect collection to
-another gauge.
+The forecaster must decide which sources to trust and when to issue a
+forecast. In a navigation experiment, operators with lower situation
+awareness took longer to decide how to proceed after automation
+failed~\cite{endsley1995outofloop}. Our workbench keeps operators in the
+loop by letting them inspect the passage behind a proposed change,
+question its interpretation and redirect collection.
 
-Our planner weighs the time to read a report against the benefit of using
-it to choose the next sensor. We test selective review in synthetic
-scenarios and in forecasts based on historical river records. Language
-models interpret the notices. We use the logged actions to model how
-reading, switching tasks and handling rejected interpretations could
-contribute to fatigue. Our practical objective is to give operators fewer
-reports to review before a deadline while preserving the forecast accuracy
-they could achieve by reading them all.
+Our objective is to reduce fatigue-related workload while helping
+operators choose informative measurements before a deadline. The planner
+weighs the time to read a report against the value of the sensor choices
+it could change. With language models as report readers, we score
+forecasts in synthetic cases and historical river records and model
+effort across successive cases.
 
 \section{Related Work}
 Mantzaris et al.~\cite{mantzaris2019adaptive} build event co-occurrence networks
@@ -133,11 +127,13 @@ selects costly editor invocations under partial feedback
 ~\cite{mirrokni2026edit}. LLM-elicited feature acquisition separates probabilistic
 knowledge from numerical planning~\cite{perets2026acquisition}.
 
-Our planner values a cited dependency edit by its effect on \emph{future
-acquisition}, preserving shared-source dependence and charging review against
-the sensing clock. Following prediction- and loss-driven acquisition
-~\cite{bickfordsmith2023prediction,huang2026loss}, we evaluate terminal forecast
-loss. Agent substitutes limit inference about human behavior~\cite{seshadri2026simulation}.
+We value a cited edit by its effect on \emph{future acquisition},
+preserving shared-source dependence and charging review against the time
+left for sensing. We pair terminal forecast
+loss~\cite{bickfordsmith2023prediction,huang2026loss} with modeled
+workload to examine the demands that could contribute to cognitive
+fatigue. Agent substitutes limit inference about human
+behavior~\cite{seshadri2026simulation}.
 
 \section{Choosing What to Collect Next}
 The planner can read a report, take a measurement or issue a forecast.
@@ -225,13 +221,14 @@ This diagnostic, reproduced by a CUDA check, motivates looking beyond a
 current-target influence bonus.
 
 \subsection{Human interaction and reproducible explanations}
-In the linked network and list views, an operator opens a report, cites a
-passage and previews graph weights and action values before committing or
-abstaining. Opening costs one tick even if the preview is discarded. Dragging
-a node changes only its layout. An acquisition override records alternatives,
-constraints, interpretation and source hash. Figures~\ref{fig:repair-synthetic}--%
-\ref{fig:repair-workbench} use fixed development examples. The operator
-attestations belong to a separate demonstration.
+In the linked graph and list, an operator can cite a passage and preview
+how its interpretation changes graph weights and the value of each
+available measurement. The comparison with abstaining charges the same
+review tick. Dragging a node changes only its layout. Overrides record
+alternatives, constraints, interpretation and source hash.
+Figures~\ref{fig:repair-synthetic}--\ref{fig:repair-workbench} show fixed
+development cases. Operator attestations come from a separate
+demonstration.
 
 The finite model has 144 complete sensor/report outcomes and 1,296 partial
 observation states. Joint-law compilation, posterior tables, dynamic
@@ -269,15 +266,15 @@ entry, and the interface records the operator's acquisition choice.}
 \end{figure}
 
 \section{Testing When a Report Is Worth Reading}
-We tested whether fewer reviews could preserve forecast quality and
-whether review improved on sensing alone when a synthetic sensor's source
-or coding changed. An \emph{episode} is one run of a \emph{controller},
-the rule that chooses when to read, measure or stop. Language models
-served as \emph{analyst substitutes} by interpreting reports. We scored
-forecasts with \emph{Brier loss}, the squared difference between the
-forecast probability and the observed outcome (zero or one). The
-\emph{noninferiority margin} limits the extra loss allowed relative to
-reviewing every report.
+We tested whether fewer reviews preserved forecast quality and whether
+review improved on sensing alone when a synthetic sensor's source or
+coding changed. An \emph{episode} is one run of a \emph{controller} that
+reads, measures or stops. Language models interpreted notices as
+\emph{analyst substitutes}. \emph{Brier loss} is the squared difference
+between the forecast probability and the binary outcome. We set a
+\emph{noninferiority margin} for the extra loss allowed relative to full
+review and separately modeled fatigue-related workload from the recorded
+actions.
 
 \subsection{Test Cases and Limits}
 After 64 development cases, we fixed the protocol, code and analysis before scoring.
@@ -445,40 +442,41 @@ episode. Adverse terminal report contributions also increased against fixed
 polarity, and mode changes increased against entropy review.
 
 Opening fewer reports reduced total exposure to misleading notices.
-Under selective, fixed-polarity and full review alike, roughly one in ten
-opened notices was misleading (supplement). A forecast desk can use
-selective review to shorten its reading queue while retaining a separate
-check on the credibility of each notice it acts on.
+Roughly one in ten opened notices was misleading under selective,
+fixed-polarity and full review alike (supplement). A shorter reading
+queue could ease cognitive fatigue. Any notice used to redirect
+collection still warrants a credibility check.
 
-\subsection{Conditional computational fatigue-load model}
-Effort-dependent fatigue models~\cite{matthews2023fatigue} motivate a
-task-specific, uncalibrated load model. For episode $i$, let $O,W,S,V$ count
-operations, scheduled words, mode changes and rejected outputs. Measuring
-effort in units of one operation gives
+\subsection{Cognitive fatigue and modeled workload}
+Effort-based accounts of cognitive fatigue~\cite{matthews2023fatigue}
+motivate our uncalibrated workload model. Let $O,W,S,V$ count operations,
+scheduled words, mode changes and rejections in episode $i$. With effort
+in units of one operation,
 \begin{align}
  E_i&=O_i+aW_i/25+bS_i+cV_i,\qquad L_i=E_i^q, \label{eq:fatigue-effort}\\
  R_{k+1}&=\rho R_k+L_{i(k)},\quad U_{k+1}=U_k+\eta L_{i(k)},\quad F_k=R_k+U_k.
  \label{eq:fatigue-load}
 \end{align}
-Here $a$ is the cost of 25 scheduled words, $b$ the cost of switching modes
-and $c$ the cost of handling one rejection. Costs are nonnegative. The
-exponent $q$ sets how strongly high-effort episodes contribute to load.
-Recoverable load $R$ retains a fraction $\rho$ between episodes, while a
-fraction $\eta$ of each episode's load accumulates in the persistent
-component $U$. Both start at zero. For a stationary task mix with the same
-$\rho$ and $\eta$ across policies, expected $F_k$ is proportional to mean
-$L$. The curves show how differences in mean modeled load accumulate.
+Costs $a,b,c\geq 0$ apply to 25 scheduled words, a mode switch and a
+rejection, respectively. Larger $q$ gives more weight to demanding cases.
+Recoverable load $R$ and persistent load $U$ start at zero. Between cases
+$R$ retains a fraction $\rho$ of its value and $U$ accumulates a fraction
+$\eta$ of each increment. For a stationary task mix and common
+$\rho,\eta$, expected $F_k$ is proportional to mean $L$.
 
-With illustrative $a=b=c=q=1$, synthetic modeled load falls 28.0\% against
-always-review and 9.8\% against fixed-one, with marginal 95\% intervals
-$[26.4,29.5]\%$ and $[7.8,11.8]\%$; both adjusted $p=.0012$ in a separate
-24-contrast exploratory family. Across all 12,915 specified cost settings,
-the mean reduction against always-review ranges from 1.6\% to 55.8\%.
-This is a finite sensitivity grid, not a probability of human benefit.
+In the linear model with illustrative unit costs ($a=b=c=q=1$), mean
+synthetic load falls 28.0\% against full review and 9.8\% against
+fixed-one review (marginal 95\% intervals $[26.4,29.5]\%$ and
+$[7.8,11.8]\%$). Both contrasts have Holm-adjusted $p=.0012$ in a
+separate family of 24 tests. Selective review met the full-review
+forecast tolerance with 1.6\% to 55.8\% lower mean load across the 12,915
+tested settings. Sensing alone required less unit-cost effort, while
+selective review yielded lower overall synthetic forecast loss in the
+secondary comparison (Table~\ref{tab:repair-losses}).
 
-The fixed-one comparison depends on assumptions: squaring effort ($q=2$)
-gives 2.3\% higher mean load, with an interval spanning lower and higher load;
-charging eight units per rejection gives 13.2\% higher load
+Against fixed-one review, squaring effort ($q=2$) gives 2.3\% higher mean
+load, with an interval spanning lower and higher load. Charging eight
+units per rejection gives 13.2\% higher load
 (Fig.~\ref{fig:fatigue-model}). Human fatigue and visual clutter remain
 unmeasured.
 
@@ -494,12 +492,12 @@ measures human fatigue or validates the assumed effort costs.}
 \label{fig:fatigue-model}
 \end{figure}
 
-In the linear model with unit reading and switching costs, one scheduled
-polarity check per case yields less load than selective review when
-handling a rejection costs more than 3.99 routine operations (break-even
-interval $[3.27,4.79]$). A study with forecasters could measure that
-relative effort and collect fatigue ratings under both schedules to test
-the prediction.
+With unit linear reading and switching costs, one scheduled polarity
+check per case yields less load once a rejection costs more than 3.99
+routine operations (break-even interval $[3.27,4.79]$). Measuring the
+effort of resolving rejections, fatigue ratings and forecast accuracy
+over a shift would test this prediction with forecasters under both
+schedules.
 
 \subsection{Execution and interface evidence}
 All 220,984 rollouts and 883,936 decisions reproduce exactly. An independent
@@ -521,24 +519,26 @@ readings and time left fixed isolates what the interpretation contributes
 to the next sensor choice.
 
 \section{Conclusion}
-We sought to reduce reading before a deadline while preserving forecast
-quality. In synthetic trials the planner opened fewer than half the
-notices and met the prespecified quality target relative to full review.
+Our goal was to ease the demands that contribute to cognitive fatigue
+while helping operators choose the next measurement. In synthetic trials,
+selective review opened fewer than half the notices and met the
+forecast-quality target relative to full review. Modeled fatigue-related
+load was also lower than under full review at every tested cost setting.
 With historical USGS gauge records from three rivers and simulated faults
-and notices, it met that target for downstream forecasts using
-measurements alone. Overall synthetic loss also fell relative to sensing
-alone in a secondary comparison, although tests on altered sensor
-relationships ruled out the targeted gain.
+and notices, the planner met the same target using measurements alone.
+Overall synthetic loss fell relative to sensing alone in a secondary
+comparison, with any gain on altered sensor relationships below the
+prespecified target.
 
-Our contribution is selective structural review, which values an unread
-report by how its contents could change the next sensor choice. The
-operator can inspect the passage behind that choice even when the
-forecast stays the same. In industrial monitoring, this rule could guide
-a choice between reading a maintenance notice about shared sensors and
-checking an independent instrument. The linear load model favors
-scheduled review when resolving rejections becomes sufficiently costly. A
-field study comparing review time and fatigue under both schedules could
-identify when selective review leaves operators more time for collection.
+Our contribution to intelligence orchestration is to value a report by
+how it could change the next sensor choice. In industrial monitoring, a
+cited maintenance notice could help an operator judge whether a second
+instrument adds independent evidence. In the linear model, one scheduled
+check can require less effort than selective review if rejections are
+costly to resolve. Tracking operators' sensor choices, forecasts and
+fatigue ratings across shifts would test whether selective review eases
+cognitive fatigue relative to full review and improves decisions relative
+to sensing alone.
 
 \paragraph{AI use declaration.}
 OpenAI Codex assisted with methods, software, literature checks, figure code
