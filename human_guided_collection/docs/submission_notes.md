@@ -1,9 +1,8 @@
 # Manuscript delivery notes
 
-The review PDF is anonymous. Named source/PDF list Alexander V. Mantzaris,
-Haley Stinebrickner and James H. Korris, using the supplied affiliations and
-email addresses. Mantzaris is the corresponding author; Korris is at
-Creative Technologies Inc.
+The review PDF is anonymous. The named source and PDF list Alexander V. Mantzaris
+(University of Central Florida, corresponding author) and James H. Korris
+(Creative Technologies Inc.).
 
 ICAISC requests an anonymous PDF and non-anonymous source files, prefers
 around twelve pages and lists December 22, 2026 for submission.

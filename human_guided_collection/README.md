@@ -71,8 +71,8 @@ graph-over-list benefit. [Launch and reproduction guide](repair/REPRODUCE.md).
 
 Read the [anonymous paper](paper/main.pdf), edit the [single LaTeX source](paper/main.tex), or download the [named source ZIP](paper/ICAISC2027_named_source.zip). The [paper directory](paper/) also contains every figure and the bibliography. To build the author version or the anonymous supplement, run `make named` or `make supplement` in that directory.
 
-The named authors are Alexander V. Mantzaris and Haley Stinebrickner at UCF,
-and James H. Korris at Creative Technologies Inc. The submission PDF remains
+The named authors are Alexander V. Mantzaris at UCF and James H. Korris
+at Creative Technologies Inc. The submission PDF remains
 anonymous. The [package manifest](runtime/paper_package.json) records page counts,
 author checks, five figures, network counts and evidence coverage.
 

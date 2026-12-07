@@ -53,7 +53,7 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - Fixed empty/stale graph handling and prevented missingness from mediating two-step associations. The stopped v4 run is debugging history only; v5 restarts corrected development.
 - Added exact generation-output reuse, keyed by complete inputs and seed, plus explicit context-limit failures. Nineteen scientific/infrastructure/statistical checks pass on the Pod in an isolated source snapshot, without changing the active development process.
 - Wrote the prospective cluster-bootstrap analysis and coefficient/comparator selection rule before held-out scoring. The zero coefficient remains eligible.
-- Added the user-specified named authors: Alexander V. Mantzaris and Haley Stinebrickner at the shared UCF department, and James H. Korris at Creative Technologies Inc. The first-submission PDF remains anonymous by default.
+- Added the supplied byline and affiliations to the named build. The review PDF defaults to anonymous.
 - Corrected synthetic development is complete; native-data development is running. Next: execute the coefficient grid and independent-model feasibility check, then freeze the protocol.
 
 ## Checkpoint 4
@@ -82,7 +82,7 @@ These are upper scheduling targets, not a requirement to wait. Reduce explorator
 - The entire evaluation registry runs before final descriptive controls and independent record audits. Full replay will use four independent run processes after language-model generation ends; each run preserves its original arithmetic and recorded generations.
 - The manuscript's network figure is a fixed, explicitly labeled development demonstration with operator requests A, B and C. It was not selected from held-out outcomes.
 - Extended the independent record audit to distinguish logical token demand, uncached requests, exact-output reuse and bounded-context failures. The complete 864-rollout development audit passes with this accounting. Full held-out auditing remains scheduled after all registered runs.
-- Confirmed both manuscript modes: the anonymous layout excludes author identities; the named layout includes Alexander V. Mantzaris and Haley Stinebrickner at UCF, and James H. Korris at Creative Technologies Inc. Final PDFs will be built with measured results.
+- Confirmed the byline and affiliations in the named layout and the anonymous byline in the review layout. Final PDFs will be built with measured results.
 - At 22:03 UTC, 6,912 of 8,640 main synthetic rollouts were saved. All frozen scientific and primary-analysis hashes remain unchanged.
 - Added a structural audit for delayed group-level reliability updates applied after a predicate replacement. The complete development audit passes and finds zero such replacements; held-out counts remain pending. The mechanism and its versioning limitation are documented without changing the frozen method.
 - The human workbench now rejects attempts to reactivate expired reports. Browser validation passes with the additional expiry case, original native-report interactions and GEXF provenance checks. This presentation validation uses development scenarios only.

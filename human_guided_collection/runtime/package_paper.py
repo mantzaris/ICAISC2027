@@ -95,24 +95,27 @@ def main():
         log = (paper / (name + ".log")).read_text()
         if re.search(r"Overfull \\[hv]box|LaTeX Warning:.*undefined|There were undefined references", log):
             raise ValueError("Unresolved publication layout/reference issue: " + name)
+    authors = ("Alexander V. Mantzaris", "James H. Korris")
+    author_details = (*authors, "Creative Technologies Inc.", "alexander.mantzaris@ucf.edu",
+                      "james.korris@cretecinc.com")
     for filename in ("main.pdf", "supplement.pdf"):
         info = pdf_info(paper / filename)
         if info.get("Author") != "Anonymous authors":
             raise ValueError("Anonymous author metadata is missing from " + filename)
         text = subprocess.check_output(["pdftotext", str(paper / filename), "-"], text=True)
-        for identifying in ("Haley Stinebrickner", "James H. Korris", "Creative Technologies Inc.",
-                            "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu", "james.korris@cretecinc.com"):
+        for identifying in author_details:
             if identifying in text:
                 raise ValueError(filename + " contains author-identifying text: " + identifying)
         if filename == "main.pdf":
             figure_numbers = sorted(set(int(n) for n in re.findall(r"(?m)^Fig\.\s+(\d+)\.", text)))
             if len(figure_numbers) < 4:
                 raise ValueError("The main paper must contain at least four figure captions")
-    named = subprocess.check_output(["pdftotext", str(paper / "named.pdf"), "-"], text=True)
-    for required in ("Alexander V. Mantzaris", "Haley Stinebrickner", "James H. Korris",
-                     "Creative Technologies Inc.", "james.korris@cretecinc.com",
-                     "alexander.mantzaris@ucf.edu", "haley.stinebrickner@ucf.edu"):
-        if required not in named:
+    named_pdf = paper / "named.pdf"
+    if pdf_info(named_pdf).get("Author") != ", ".join(authors):
+        raise ValueError("Named PDF author metadata must list " + " and ".join(authors))
+    title_page = subprocess.check_output(["pdftotext", "-f", "1", "-l", "1", str(named_pdf), "-"], text=True)
+    for required in author_details:
+        if required not in title_page:
             raise ValueError("Named PDF is missing author information: " + required)
     output = ROOT / "artifacts/submission"
     output.mkdir(parents=True, exist_ok=True)
