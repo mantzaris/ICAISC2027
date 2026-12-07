@@ -1,0 +1,311 @@
+% In manuscript/, use latexmk -pdf -emulate-aux-dir -auxdir=../work/latex main.tex.
+\documentclass[runningheads,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx,booktabs,tabularx,microtype,algorithm,algpseudocode,placeins}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\urlstyle{rm}
+\renewcommand{\UrlFont}{\color{blue}\rmfamily}
+
+% Older LNCS installations can export the same figure descriptions as v2.25.
+\ifdefined\Description\else
+  \newwrite\figuredescriptions
+  \AtBeginDocument{\immediate\openout\figuredescriptions=DescriptionTexts.txt}
+  \newcommand{\Description}[1]{%
+    \begingroup
+    \advance\value{figure} by 1
+    \immediate\write\figuredescriptions{\arabic{figure} (Fig. \thefigure) - \detokenize{#1}}%
+    \endgroup}
+  \AtEndDocument{\immediate\closeout\figuredescriptions}
+\fi
+
+% Study values used in the text, tables, and captions.
+\newcommand{\OldCompactGain}{16.6}
+\newcommand{\OldCompactCI}{[0.6, 32.3]}
+\newcommand{\OldCompactLower}{3.2}
+\newcommand{\OldLiteralGain}{32.5}
+\newcommand{\OldLiteralCI}{[18.5, 46.5]}
+\newcommand{\OldCapSixLiteral}{90.5}
+\newcommand{\OldCapSixCompact}{84.6}
+\newcommand{\OldCapSixLarge}{84.3}
+\newcommand{\OldCapSixCPU}{87.5}
+\newcommand{\StorySeed}{9141000}
+\newcommand{\StoryJointService}{0.0}
+\newcommand{\StoryMinService}{90.9}
+\newcommand{\JointCompact}{49.3}
+\newcommand{\MinCompact}{72.9}
+\newcommand{\CompactGain}{23.6}
+\newcommand{\CompactCI}{[11.8, 36.0]}
+\newcommand{\CompactLower}{13.6}
+\newcommand{\TokenSaving}{47.7}
+\newcommand{\TokenSavingCI}{[45.8, 49.3]}
+\newcommand{\TokenLower}{46.1}
+\newcommand{\EncodingService}{1.0}
+\newcommand{\EncodingServiceCI}{[-9.2, 11.1]}
+\newcommand{\EncodingLower}{-7.4}
+\newcommand{\LatencySaving}{1.64}
+\newcommand{\LatencyCI}{[1.54, 1.73]}
+\newcommand{\LatencyPercent}{46.8}
+\newcommand{\HOne}{supported}
+\newcommand{\HTwo}{not supported}
+\newcommand{\PayloadJoint}{872.38}
+\newcommand{\PayloadMin}{689.53}
+\newcommand{\PayloadSaving}{21.0}
+\newcommand{\Exposure}{100.0}
+\newcommand{\MechanismPairs}{18}
+\newcommand{\WorldPositive}{11}
+\newcommand{\WorldZero}{20}
+\newcommand{\WorldNegative}{1}
+\newcommand{\JointTokens}{99.03}
+\newcommand{\JointLatency}{3.504}
+\newcommand{\CompactTokens}{51.25}
+\newcommand{\CompactLatency}{1.865}
+\newcommand{\PrimaryJointCPU}{71.2}
+\newcommand{\GenerousJoint}{68.2}
+\newcommand{\GenerousJointCPU}{76.8}
+\newcommand{\GenerousJointRatio}{88.8}
+\newcommand{\PrimaryJointLatency}{1.88}
+\newcommand{\PrimaryMinCPU}{79.0}
+\newcommand{\GenerousMin}{70.6}
+\newcommand{\GenerousMinCPU}{79.0}
+\newcommand{\GenerousMinRatio}{89.3}
+\newcommand{\PrimaryMinLatency}{1.74}
+\newcommand{\Calls}{234}
+\newcommand{\InputTokens}{510,765}
+\newcommand{\OutputTokens}{13,247}
+\newcommand{\GPUHours}{0.2650}
+\newcommand{\EnergyMJ}{0.1129}
+\newcommand{\ServerMinutes}{26.10}
+\newcommand{\ServerEnergyMJ}{0.1382}
+\newcommand{\StorageMiB}{55.49}
+
+\newcommand{\ind}{\mathbf{1}}
+\title{Generative Agentic Swarms with Embedded Guardrail Enforcers: Execution-Aware Evidence for Resilient Monitoring}{}}
+\titlerunning{Execution-Aware Evidence for Resilient Generative Swarms}
+\author{Anonymous author(s)}
+\authorrunning{Anonymous author(s)}
+\institute{Anonymous institution}
+
+% For named submissions, replace the anonymous header above with this author block.
+% \author{Alexander V. Mantzaris\inst{1,\boxtimes}\orcidID{0000-0002-0026-5725}
+%   \and James H. Korris\inst{2}}
+% \authorrunning{A. V. Mantzaris and J. H. Korris}
+% \institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences,\\
+%   University of Central Florida, Orlando, FL 32816, USA\\
+%   \(\boxtimes\) Corresponding author \email{alexander.mantzaris@ucf.edu}
+%   \and Creative Technologies Inc., Los Angeles, CA, USA\\
+%   \email{james.korris@cretecinc.com}}
+% \hypersetup{pdfauthor={Alexander V. Mantzaris and James H. Korris}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In flood monitoring, a robot swarm must deliver readings from scattered sensors in time for a receiving station to verify local conditions.
+On a disrupted link, a reading that adds only partial evidence for one site can hold up an entire message carrying sufficient evidence for others.
+We introduce a minimum structural certificate for a relay guided by a language model. The certificate is the smallest subset of a candidate message that still provides readings from enough distinct sensors for every task the full message supports.
+The model can use short record identifiers that a guardrail checks against the original readings before transmission.
+In an initial study and a replication on new scenarios, we ran the model and traced its decisions through simulated radio delivery after relay failures or breaks in connectivity.
+Certificates increased average on-time task completion, weighted by task priority, in both studies. Only the replication established a gain beyond the prespecified margin.
+In some paired runs, the certificate arrived on time and the full message supporting the same tasks arrived late.
+Short identifiers also reduced output length and response time, although their effect on task completion remained uncertain.
+Choosing which readings travel together can therefore help a disrupted swarm complete more monitoring work with the evidence it already holds.
+\keywords{Generative agents \and Evidence selection \and Swarm resilience \and Communication constraints \and Provenance}
+\end{abstract}
+
+\section{Introduction}
+Robots in a flood monitoring swarm can cover several sites by sharing what they sense. The relay with a link to the receiving station may never have visited the site it must report on. In a generative swarm, a language model lets an agent use its local tasks, readings and contacts to plan its next actions. LLM2Swarm, for example, used shared observations to help robots detect anomalies~\cite{llm2swarm}. In our setting, a relay with corroborating readings can propose sending them at once. If a site still needs corroboration, it can propose moving and sampling first.
+
+Even a sensible plan can miss the deadline. In the original episode in Fig.~\ref{fig:story}, a standby relay takes over after the primary fails. Two readings corroborate conditions at one site, and one suffices at a second. A fourth reading concerns a third site where a second independent source is still needed. Naming that record takes model time, and sending it adds radio traffic. The station can use the evidence only after the whole message arrives. In paired runs, sending all four records missed the deadline, while sending the three sufficient records allowed the station to verify both sites in time.
+
+We introduce a \emph{minimum structural certificate} that keeps the fewest records supporting exactly the same tasks as the candidate message. Separately, the model can name records with short identifiers. An embedded guardrail checks each reference against the relay's local observations before the radio sends the original records chosen by the model. Both studies give the model one decision after a disruption and use the same scripted handover.
+
+Prior work considers how robots gather information after losing teammates~\cite{resilient}, choose observations worth relaying~\cite{dora} and coordinate communication with inference~\cite{codesign}. Delay affects information value in networked control~\cite{voi}. VIL2C can stop reception once enough information has arrived~\cite{vil2c}. Our station needs the whole upload, so the relay must judge sufficiency before transmission.
+
+MORSE selects complementary evidence~\cite{morse}, PACT uses compact action messages~\cite{pact}, and AGORA preserves action structure in compressed prompts~\cite{agora}. A team can hold enough evidence yet fail to select or use it, and one compact message can sometimes match a longer exchange~\cite{communicate}. We vary selection and encoding separately, tracing model decisions through simulated delivery to distinguish generation time, radio bytes and timely task completion. Both studies include a conventional forwarder, motivated by the strength of conventional policies under deadlines~\cite{deadline}. All fresh main plans chose direct transmission. The primary service gain therefore concerns which records the relay sent (Table~\ref{tab:results}).
+
+\section{Evidence Selection and Reference Encoding}
+\subsection{Private Evidence and the Shared Physical Setting}
+Eight simulated bodies comprise six sensor sources, a primary relay and a standby. They start at specified positions with zero speed. The shared motion controller handles acceleration and collision clearance. A common scripted sequence announces tasks, acquires readings at 4\,s, and exchanges records over lossy links. At 10\,s, either the primary fails or a partition separates it from the gateway. At 12\,s, a shared rule based on local contacts permits one relay decision. The model sees only causally received tasks, private records, public geometry, local contacts and bounded memory. It has no access to evaluator truth, a global observation store or future faults.
+
+An immutable record identifies its physical sensor, host, acquisition time, location, modality, value and quality. Gateway completion requires distinct physical sources, acquisition after release, delivery by deadline, spatial eligibility, freshness and the accuracy check. Copied records and replicated software do not add a sensor. The model may choose one to four actions. The shared prompt requests a single immediate upload of useful visible records, empty \texttt{requires}, and no optional reflection. This instruction encourages a bundle while leaving the choice of actions to the model.
+
+Physics advances in 0.1\,s ticks while inference is pending. Execution waits for the model's measured response time. Each fragment carries up to 480 bytes of payload and a 32-byte header. A 512-byte token bucket controls transmission, and the gateway sees a message only after full reassembly. The initial links use 2,048\,B/s. At 12\,s the constrained link drops to 32\,B/s and retains its accumulated tokens. The loss probability is 0.03 and the propagation delay is uniform from 0.1 to 0.6\,s. We chose the rate to stress the timing mechanism in simulation.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.96\textwidth]{01_storyboard.pdf}
+\Description{Three maps show the relay failing 10 seconds into the original episode and the standby taking over. A timeline shows the four-record upload arriving at 25.8 seconds and its three-record certificate at 19.8 seconds, on opposite sides of the 24-second deadline. Both selections support the same two tasks. The final diagram shows short references being decoded back to full sensor records for transmission.}
+\caption{Recorded episode from the original study. Panels A to C show the readings acquired and shared, the relay failure at 10\,s and the standby's gateway path. In D, light bars show time from decision to queue entry and dark bars show queueing and delivery. Four records arrive at 25.8\,s, past the 24\,s deadline. Three arrive at 19.8\,s, raising service from \StoryJointService\% to \StoryMinService\%. Panel E shows the preserved tasks and the decoding of short references into full radio records. Task labels give ID, weight and required sources. Seed \StorySeed\ and repeat zero were fixed before the original evaluation and retained for the replication report. OpenAI Codex (GPT-6, December 2026) assisted with the plotting code and caption.}\label{fig:story}
+\end{figure}
+
+\subsection{Exact Preservation of Fully Supported Tasks}
+For a locally known task $t$ with weight $w_t$ and required source count $k_t$, let $n_t(S)$ count distinct eligible physical sensors represented in records $S$. Eligibility includes the locally checkable spatial, temporal and modality rules. Define
+\begin{equation}
+ W(S)=\sum_t w_t\ind[n_t(S)\geq k_t],\qquad
+ H(S)=\sum_t w_t\min\{n_t(S)/k_t,1\}.
+\end{equation}
+The original selector chooses $J$ lexicographically by $(W,H,-|S|)$ under the cap, breaking ties by identifier. It considers only private records and keeps the newest structurally equivalent reading per sensor, with deterministic ties. It enumerates up to 12 candidate equivalence classes. Scaling fractional scores to integers avoids floating-point tie changes.
+
+Let $C(S)=\{t:n_t(S)\geq k_t\}$ denote the \emph{fully supported task set}, not tasks already completed at the gateway. The minimum structural certificate is
+\begin{equation}\label{eq:certificate}
+ M(J)=\mathop{\arg\min}_{S\subseteq J:\,C(S)=C(J)}
+       \bigl(|S|,B_{\mathrm{records}}(S),\mathrm{IDs}(S)\bigr),
+\end{equation}
+where $B_{\mathrm{records}}$ is canonical serialized record size. The implementation enumerates subsets by increasing cardinality, then breaks ties by bytes and sorted IDs. The original $J$ is always feasible, so a solution exists. Equality in the constraint proves exact support preservation before prompt projection. It also preserves $W$ for positive task weights, even when dropping partial records decreases $H$.
+
+The selector checks at most 16 subsets at a cap of four records. Its general interface permits up to eight selected records. The minimum is taken over subsets of $J$, and a discarded record could still help in a later round. Selection uses only local information and leaves the private store and all retained records intact. Completion also depends on accuracy, the model's actions and timely delivery. Because the tasks have separate sites, a partial reading at a third site cannot affect the accuracy checks at the two fully supported sites.
+
+\begin{algorithm}[t]
+\caption{Certificate selection and validation of record references for each request}\label{alg:method}
+\begin{algorithmic}[1]
+\Require Private records $P$, received tasks $T$, time $a$, cap $b$
+\Require Selector $s$, encoding $e$, request $q$, current physical state $m$
+\State $J\gets\operatorname{FullSet}(P,T,a,b)$ and $K\gets C(J)$
+\If{$s=\mathrm{certificate}$}
+  \State $S\gets M(J)$ by Eq.~\eqref{eq:certificate}
+\Else
+  \State $S\gets J$
+\EndIf
+\State $X\gets\operatorname{ProjectPrivateContext}(S,T,a,m)$ and log the selection and projection
+\State Bind $q$, the digest of $X$, and a bijection between visible IDs and references
+\State Use original IDs for literal encoding and sorted aliases $e_0,e_1,\ldots$ for compact encoding
+\State Encode $X$, use the shared prompt with motion limits and measure response availability
+\State Verify the binding for this request and validate the proposal against the encoded view
+\State Decode only explicit observation arguments and validate against original $X$
+\If{validation fails}
+  \State Reject the proposal and record the failure and its resource use
+\Else
+  \State Execute admitted actions once available and send full records for any transmission
+\EndIf
+\State Retain raw proposal, binding, decoded plan and physical execution trace
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:method} describes the fresh interface. The original omitted explicit motion limits from $m$. In the replication all variants receive the same limits. The validator checks the schema, references and plan admission. A separate audit verifies that the projected records equal $S$ and support $K$ at every decision.
+
+\subsection{Compact References and Guardrail Boundaries}
+A bijection links visible references to immutable record IDs for each request. The binding includes the request identity and a digest of the complete original context. Compact encoding uses $e_0,e_1,\ldots$ and literal encoding uses the original IDs. Both share the action grammar, targets, sampling handle and instructions. Either permits empty \texttt{requires} because the guardrail checks action references independently, allowing the literal model to omit duplicate IDs.
+
+The model chooses every action and transmitted reference. The adapter validates the wire proposal, translates only explicit references and validates the decoded plan against the original private context. Unknown, stale or altered bindings are rejected. It does not insert transmissions or repair malformed proposals. Raw server text, binding and decoded text are retained independently. Aliases shorten references in the model's input and output. The simulated radio carries the full sensor records. Pruning changes physical payloads as well as the model view.
+
+A valid plan can still be physically impractical. The corrected interface gives current speed and the limits on speed (0.5\,m/s), acceleration (0.25\,m/s$^2$) and turn rate (1\,rad/s). It specifies body radius (0.25\,m), minimum center separation (0.5\,m), arrival radius (0.25\,m), sensing radius (2\,m) and sampling period (1\,s). Shared instructions distinguish initial speed from its ceiling, request free waypoints and account for acceleration, turns, clearance, inference and radio time. All arms receive these facts without hints on task coverage, hidden evidence or plan repairs. Physics, action semantics, selectors, model and sampling settings are common to both studies. Sect.~\ref{sec:failure} gives the trajectory evidence behind the correction.
+
+\subsection{Why Additional Evidence Can Reduce Delivered Service}
+For a loss-free atomic upload, write arrival time as
+\begin{equation}\label{eq:arrival}
+ A(S)=a+\tau(S)+\sigma(B(S),R,b_0)+D,
+\end{equation}
+where $\tau$ is decision latency, $B$ serialized message bytes, $\sigma$ packet service time at rate $R$ with initial tokens $b_0$, and $D$ propagation delay. Suppose a partial extra record raises $H$ but leaves $C$ and the validity of fully supported tasks unchanged. If $A(M)\leq d<A(J)$, the certificate delivers its supported weight by deadline $d$ while the full bundle delivers none, despite $H(J)>H(M)$ and $W(J)=W(M)>0$.
+
+This example shows that greater local fractional coverage can reduce realized service. Packet loss, different model choices, redundant readings that improve accuracy or later rounds can reverse the comparison. We selected the timing range in an earlier CPU sweep with synthetic latencies and used that sweep only for development.
+
+\section{Study Design and Replication}
+We tested whether choosing fewer readings helps the station verify more tasks on time. Table~\ref{tab:design} separates the choice of records from the way the model names them.
+
+\begin{table}[t]
+\caption{Planned comparisons and the one-sided 95\% lower bounds required for each. OpenAI Codex (GPT-6, December 2026) assisted with table wording and formatting.}\label{tab:design}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.29\textwidth}@{}}\toprule
+Test & Paired conditions & Required lower bounds \\\midrule
+Selection (H1) & Full set or minimum certificate on a constrained link. Both use compact references and support the same tasks. & Service gain above five percentage points.\\
+Encoding (H2) & Literal or compact references for the same full set on a generous link. & Output token saving above 20\% and service difference above $-5$ percentage points.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The original study used Qwen3-8B~\cite{qwen} in 32 simulated worlds and also examined record limits and transmission order. After auditing the original trajectories, we corrected the description of motion limits for every replication variant and ran the same model in 32 new worlds reserved for the replication. Within each world, paired variants faced the same tasks and the same disruption, either a relay failure or a network partition. The main comparisons allowed up to four records. Deadlines were 24, 26 or 28\,s on constrained links and 40\,s on generous links.
+
+We measured service as the fraction of total task weight the station verified on time. Before each main evaluation, we specified this endpoint, the sample size and the decision margins. We excluded feasibility pilots, retained failed plans and reported each study separately. We averaged the two primary runs per condition within each world, then used a paired bootstrap across worlds to estimate uncertainty~\cite{bootstrap}. H1 also required an opportunity to remove a record in at least 80\% of primary decisions. On generous links, each selector with compact references had to deliver at least 80\% of the mean service of its conventional forwarder. We assessed H2 only if H1 passed.
+
+The fresh worlds test whether the predicted benefit recurs under the corrected interface. Future studies can repeat the comparison with a different model or radio link and ask whether certificates still help the station verify more work on time from the evidence the relay already holds.
+
+\section{Measured Improvements and Their Practical Value}
+\subsection{Monitoring Work Verified Before the Deadline}
+A monitoring task earns its priority weight only when the station verifies the site conditions by the deadline. One percentage point of service represents one unit per 100 units of assigned task weight. In 32 fresh worlds on the slow uplink (32\,B/s), both variants used short record names. On average, the station verified \JointCompact\% of the assigned weight with full sets and \MinCompact\% with certificates. Giving the standby just the readings needed for complete reports let the station verify nearly another quarter of the assigned work from evidence the swarm already held.
+
+The gain of \CompactGain\ percentage points had a 95\% paired interval of \CompactCI. Its one-sided lower bound of \CompactLower\ points cleared the five-point margin. Pruning exposure reached \Exposure\% because every fresh primary model decision allowed one of four records to be dropped without losing support for any task.
+
+Both selectors met the conventional benchmark on the faster link (Sect.~\ref{sec:failure}), so fresh H1 passed. Of the 32 worlds, \WorldPositive\ favored certificates, \WorldZero\ tied and one favored the full set.
+
+Certificates helped most often at the shortest reporting deadline. The station verified more assigned task weight on time with certificates in nine of ten fresh worlds with a 24\,s deadline and two of eleven with a 26\,s deadline. The two methods tied in all eleven worlds with a 28\,s deadline. Each world faced one deadline on the slow link, so these counts describe where the gains occurred in the replication. In paired runs, omitting one partial reading let the station verify a complete site report using evidence that arrived too late in the full message.
+
+In the original study the full set delivered about 47 of every 100 units of assigned priority on time and the certificate delivered about 64. The estimated gain of \OldCompactGain\ percentage points (95\% interval \OldCompactCI) had a one-sided lower bound of \OldCompactLower\ points. That fell short of five, so original H1 missed its margin and H2 was never tested. The original gain with literal references, \OldLiteralGain\ points (interval \OldLiteralCI), was descriptive. Both the worlds and the motion information changed between studies, so the estimates in Fig.~\ref{fig:service} cannot isolate the effect of the interface correction.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.96\textwidth]{02_service.pdf}
+\Description{In the fresh study, full sets deliver 49.3 percent of the task weight and certificates deliver 72.9 percent. Of 32 paired worlds, 11 favor certificates, 20 are tied and one favors full sets. The one-sided lower bounds on the gain are 3.2 points in the original study and 13.6 in the fresh study. Only the fresh bound exceeds five points.}
+\caption{On the constrained link, the station verified about half of the assigned task weight in time with full sets and nearly three quarters with certificates (A). Most of the 32 fresh worlds tied (B, two generations averaged per world). Panel C shows each study's mean gain and two-sided 95\% interval. Only the fresh one-sided lower bound (triangle) clears the five-point margin (dashed line). OpenAI Codex (GPT-6, December 2026) assisted with plot formatting and the caption.}\label{fig:service}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Service differences are percentage points of assigned task weight verified on time. Token and byte savings are percentage reductions relative to literal names and full sets, respectively. Brackets give paired 95\% intervals across worlds. OpenAI Codex (GPT-6, December 2026) assisted with table wording and formatting.}\label{tab:results}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Comparison & Measured effect & Meaning for swarm operation \\\midrule
+Certificate,\newline fresh & \JointCompact\% $\to$ \MinCompact\%\newline $+\CompactGain$ \CompactCI & The station verified more work on time from readings the relay already held.\\
+Certificate,\newline original & $+\OldCompactGain$ \OldCompactCI\newline Lower bound \OldCompactLower & The mean favored certificates. The lower bound fell short of five points.\\
+Compact references, fresh & \TokenSaving\% fewer tokens\newline \TokenSavingCI & The model used fewer tokens to name the same readings.\\
+Response time, fresh & \JointLatency\ $\to$ \CompactLatency\,s\newline Saving \LatencyCI\,s & An earlier decision left more time to send the report.\\
+Encoding service, fresh & $+\EncodingService$ $\EncodingServiceCI$\newline Lower bound $\EncodingLower$ & The data allow a loss greater than five points with short names.\\
+Record payload, fresh & \PayloadJoint\ $\to$ \PayloadMin\,B\newline \PayloadSaving\% reduction & The relay had fewer bytes to send. Both uploads still required two fragments.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Shorter Record Names and Time Available for Delivery}
+The generous link gave the standby more bandwidth and a later deadline, 2,048\,B/s and 40\,s from the start of the episode, compared with 32\,B/s and 24 to 28\,s in the primary test. The model saw the same full set with literal or compact names. The radio still sent full readings. Short names cut mean output from \JointTokens\ to \CompactTokens\ tokens. The mean paired saving of \TokenSaving\% had a one-sided lower bound of \TokenLower\%, above the required 20\%. Mean response time fell from \JointLatency\ to \CompactLatency\,s, giving the relay its decision \LatencySaving\,s earlier on average (Fig.~\ref{fig:costs}).
+
+With either encoding, the station verified about two thirds of the assigned task weight. The estimated difference favored short names by \EncodingService\ percentage point (95\% interval $\EncodingServiceCI$). To pass H2, the data had to rule out losing five or more units of timely service per 100 units of assigned weight. The one-sided lower bound was $\EncodingLower$ points, below $-5$. A loss beyond the allowed margin remained possible despite faster decisions, so fresh H2 fell short.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.96\textwidth]{03_costs.pdf}
+\Description{Paired points show fewer output tokens and shorter responses with compact references on generous links. Separate bars show smaller radio payloads with certificate selection under the same conventional forwarder. The one-sided lower bound for the encoding service difference is minus 7.4 points, below the required minus 5.}
+\caption{Short names reduced output length (A) and made decisions available sooner (B) for the same readings on the generous link. Lines pair observations within each fresh world and diamonds mark means. Sending fewer records reduced radio bytes on the constrained link with the forwarder held fixed (C). Panel D shows why faster decisions alone were insufficient for H2. The 95\% interval and one-sided lower bound (triangle) extend below the allowed five-point service loss. OpenAI Codex (GPT-6, December 2026) assisted with the plotting code and caption.}\label{fig:costs}
+\end{figure}
+
+On the slow link both selectors used compact names. Mean decision times were \PrimaryJointLatency\,s for full sets and \PrimaryMinLatency\,s for certificates. With the same fixed forwarder, certificates cut mean upload size by \PayloadSaving\%. The radio still needed two fragments for either message (Table~\ref{tab:results}).
+
+\subsection{When One Partial Reading Delays a Complete Report}
+In the original failure shown in Fig.~\ref{fig:story}, the standby held enough readings to verify two sites. A fourth reading concerned a third site that still needed corroboration. The 871-byte upload carrying all four records arrived at 25.8\,s, past the 24\,s deadline, and earned zero service. Omitting the partial reading let the 690-byte certificate arrive at 19.8\,s. The station could then verify both sites, which accounted for \StoryMinService\% of the assigned task weight.
+
+In each study, the full set and its certificate supported exactly the same tasks in all 64 paired primary decisions with compact references. The full set held more partial evidence in every pair. In \MechanismPairs\ fresh episode pairs and 15 original pairs, the standby sent every selected record once in both runs. The full set arrived late and the certificate reached the station in time to verify the supported tasks. These counts describe repeated runs within worlds. They show when a standby can protect a complete report by keeping a partial reading out of that upload.
+
+\subsection{Conventional Forwarding and the Limits of Motion Planning}\label{sec:failure}
+For a standby that only needs to forward readings, a fixed rule remains a strong benchmark. On the fresh constrained link it delivered \PrimaryJointCPU\% of the assigned task weight with full sets and \PrimaryMinCPU\% with certificates. The model reached \MinCompact\% with certificates (Fig.~\ref{fig:controls}A). Selecting a certificate helped the generative relay use its evidence, while the fixed rule achieved the higher observed certificate mean.
+
+On the generous link, the model using certificates verified \GenerousMin\% of the assigned weight against \GenerousMinCPU\% for the fixed rule. Their ratio, \GenerousMinRatio\%, is the share of conventional service retained by the model. Full sets retained \GenerousJointRatio\% of their conventional baseline. Both cleared the prespecified 80\% threshold (Fig.~\ref{fig:controls}B).
+
+\begin{figure}[t]
+\centering\includegraphics[width=.96\textwidth]{04_controls.pdf}
+\Description{On the fresh constrained link, generative and conventional certificates deliver 72.9 and 79.0 percent of the task weight. Both generative selectors exceed the 80 percent conventional-service gate on generous links. The lower panels show original-study controls for transmission order and a six-record cap. Sending complete-task evidence first matches certificate-only service.}
+\caption{The fixed forwarder achieved the highest mean certificate service on the fresh constrained link (A). On the generous link both model variants retained more than 80\% of the service of the corresponding fixed rule (B). In the original study, sending the certificate first let the relay forward the remaining readings separately while matching certificate-only service (C). All three original model settings cleared the usefulness threshold with room for six records (D, output limits in tokens). OpenAI Codex (GPT-6, December 2026) assisted with plot formatting and the caption.}\label{fig:controls}
+\end{figure}
+
+A swarm may also want to forward partial readings for later use. In the original ordering control, sending the certificate first let the station use it without waiting for a second message carrying the remainder. This matched certificate-only service in every world (73.4\% on constrained links). The unsplit full set reached 78.2\%. Splitting those same records raised the mean upload from 872.4 to 982.4 bytes.
+
+The original capacity checks asked how the model fared with more or less room for evidence. With room for six records, the three model settings verified between \OldCapSixLarge\% and \OldCapSixLiteral\% of the assigned weight, against \OldCapSixCPU\% for the fixed rule (Fig.~\ref{fig:controls}D). At a cap of two, both selectors chose identical records. The certificate mean was still 3.1 points lower (95\% interval for certificate minus full set $[-9.4,0.0]$), consistent with packet outcomes that depend on timing.
+
+The original primary runs with compact references show the cost of an unfinished sampling trip. One full-set plan and eleven certificate plans called for movement, sampling and transmission. All twelve relays moved and had energy left, but their approaches ended near other robots, outside the waypoint arrival radius. None sampled or uploaded. The trajectories were consistent with clearance constraints missing from the original prompt.
+
+With the motion limits explicit (Algorithm~\ref{alg:method}), all 224 fresh main model plans were admitted without truncation and chose direct transmission. The fresh gain therefore applies to evidence already aboard the standby. Whether the relay can reach a crowded sampling site and return usable evidence remains open.
+
+\subsection{Evidence Integrity and Resource Cost}
+Across both studies, the audits traced credited tasks to readings the relay held and checked source counts, report accuracy and arrival times. Failed plans counted in the service estimates and resource totals. A separate calculation from the episode records reproduced the fresh selection and encoding comparisons. The replication used local inference without training and consumed \EnergyMJ\,MJ of GPU board energy across the measured episode intervals. A field energy budget would also need to cover sensing, motion, radios and host power.
+
+\section{Implications for Swarm Monitoring}
+In a monitoring swarm, the value of sending a reading during a brief contact depends on which other readings reach the station with it. A relay may have readings from enough distinct sensors to verify one site and only a first observation from another. If the station must receive a whole message before using it, including that first observation on a slow link can delay the complete report past its deadline. The relay can send the corroborating readings together and keep the partial observation for a later exchange.
+
+The minimum structural certificate gives a generative relay the smallest subset of a candidate message that supports exactly the same tasks as the full set. In some paired runs, the station verified reports on time with the certificate even when the same supporting readings arrived late in the larger message. Certificates increased the average share of assigned task weight verified on time in both studies, and the fresh replication established a gain beyond the prespecified margin. Short record names also let the model return its decision sooner while the guardrail kept each reference tied to its original sensor reading.
+
+\section{Conclusion}
+Choosing which readings travel together helped the receiving station verify more of the swarm's monitoring work before the deadline. Our relay constructs a minimum structural certificate before the language model plans an upload, keeping the fewest readings from the candidate message that still support exactly the same tasks. Across 32 fresh simulated worlds with a slow radio link, certificates raised the average share of assigned task weight verified on time from \JointCompact\% with full messages to \MinCompact\%, a gain of \CompactGain\ percentage points. The original study estimated a gain of \OldCompactGain\ points. The replication established that the gain exceeded the prespecified five-point margin.
+
+In \MechanismPairs\ paired runs of the replication, the station verified reports on time with the certificate even though the full message carrying the same supporting readings arrived late. A separate comparison on a faster link tested short names that the guardrail checked against the original sensor records. With short names the model generated \TokenSaving\% fewer output tokens and responded sooner in all 32 fresh worlds, leaving the relay an average of \LatencySaving\,s more time to transmit. In future flood surveys, a relay could update its certificate whenever teammates pool readings and send a newly corroborated site report at the next radio contact. That report would give the monitoring team fresh evidence for deciding where to send the swarm next.
+
+\FloatBarrier
+\begin{credits}
+\subsubsection{Disclosure of AI assistance.} Codex of OpenAI assisted with the coding required for this study, managing the simulations and improving the draft manuscript. The December 2026 revision used GPT-6 in Codex. Both authors reviewed the text, figures, tables and reported results and take responsibility for the final manuscript.
+\subsubsection{\discintname} The authors have no relevant competing interests.
+\end{credits}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
